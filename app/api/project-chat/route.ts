@@ -2,13 +2,14 @@
 import { NextResponse } from 'next/server'
 import { getSupabaseAdmin } from '@/lib/supabase'
 import { retrieveContext, formatContextForPrompt } from '@/lib/retrieval'
-import { chat } from '@/lib/ai'
+import { orchestrate, TeachingMode } from '@/lib/orchestrator'
+import { logEvent } from '@/lib/logger'
 
 export const maxDuration = 60
 
 export async function POST(req: Request) {
   try {
-    const { projectId, question } = await req.json()
+    const { projectId, question, mode } = await req.json()
 
     if (!projectId || !question) {
       return NextResponse.json(
@@ -18,6 +19,14 @@ export async function POST(req: Request) {
     }
 
     const supabase = getSupabaseAdmin()
+
+    // Detect explore mode from message
+    const teachingMode: TeachingMode =
+      question.toLowerCase().trim() === 'explore' ||
+      question.toLowerCase().includes('explore this') ||
+      mode === 'explore'
+        ? 'explore'
+        : 'exam'
 
     // Load chat history
     const { data: history } = await supabase
@@ -30,43 +39,75 @@ export async function POST(req: Request) {
     // Retrieve context from knowledge base
     const chunks = await retrieveContext(projectId, question)
     const context = formatContextForPrompt(chunks)
+    const pdfChunks = chunks.map(c => c.content)
 
-    // Build system prompt
-    const systemPrompt = context
-      ? `You are LearnOS, an expert adaptive tutor. You have access to the student's study materials below. Use them to answer questions accurately and helpfully.
-
-STUDY MATERIALS:
-${context}`
-      : `You are LearnOS, an expert adaptive tutor. The student hasn't uploaded any study materials yet. Encourage them to upload their notes, textbooks, or PDFs so you can give more targeted help.`
-
-    // Build messages
-    const messages = [
-      { role: 'system' as const, content: systemPrompt },
-      ...(history ?? []).map(m => ({
+    // Run through orchestrator
+    const result = await orchestrate({
+      projectId,
+      question,
+      history: (history ?? []).map(m => ({
         role: m.role as 'user' | 'assistant',
-        content: m.content
+        content: m.content,
       })),
-      { role: 'user' as const, content: question }
-    ]
+      context,
+      pdfChunks,
+      mode: teachingMode,
+    })
 
-    // Get AI response (multi-model router)
-    const result = await chat(messages)
-
-    // Save both messages
+    // Save both messages to database
     await supabase.from('project_messages').insert([
       { project_id: projectId, role: 'user', content: question },
-      { project_id: projectId, role: 'assistant', content: result.answer }
+      { project_id: projectId, role: 'assistant', content: result.answer },
     ])
 
-    // Return answer and provider separately
+    // Extract and save concepts mentioned
+    if (result.topic && result.topic !== 'general') {
+      await supabase
+        .from('concept_mastery')
+        .upsert({
+          project_id: projectId,
+          concept_name: result.topic,
+          difficulty: 'medium',
+        }, { onConflict: 'project_id,concept_name' })
+    }
+
+    await logEvent('chat', 'CHAT_COMPLETE', {
+      topic: result.topic,
+      mode: result.mode,
+      experts: result.expertsUsed,
+    }, projectId)
+
     return NextResponse.json({
       answer: result.answer,
-      provider: result.provider
+      provider: result.provider,
+      mode: result.mode,
+      topic: result.topic,
+      expertsUsed: result.expertsUsed,
+      hasExploreContent: result.hasExploreContent,
     })
   } catch (err) {
-    return NextResponse.json(
-      { error: err instanceof Error ? err.message : 'Chat failed' },
-      { status: 500 }
-    )
+    const message = err instanceof Error ? err.message : 'Chat failed'
+    console.error('Chat error:', message)
+    await logEvent('error', 'CHAT_FAILED', { error: message })
+    return NextResponse.json({ error: message }, { status: 500 })
   }
+}
+
+export async function GET(req: Request) {
+  const { searchParams } = new URL(req.url)
+  const projectId = searchParams.get('projectId')
+
+  if (!projectId) {
+    return NextResponse.json({ error: 'projectId required' }, { status: 400 })
+  }
+
+  const supabase = getSupabaseAdmin()
+  const { data, error } = await supabase
+    .from('project_messages')
+    .select('*')
+    .eq('project_id', projectId)
+    .order('created_at', { ascending: true })
+
+  if (error) return NextResponse.json({ error: error.message }, { status: 500 })
+  return NextResponse.json(data)
 }
