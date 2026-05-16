@@ -682,7 +682,7 @@ export default function ProjectPage() {
                         }`}
                   </div>
 
-                  {msg.content}
+                  {msg.content}{typeof msg.content === 'string' ? msg.content : msg.content?.answer || JSON.stringify(msg.content)}
                 </div>
               </div>
             )
