@@ -12,7 +12,6 @@ export async function GET(req: Request) {
 
   const supabase = getSupabaseAdmin()
 
-  // Run all queries in parallel
   const [
     chunksResult,
     filesResult,
@@ -21,51 +20,18 @@ export async function GET(req: Request) {
     quizResult,
     logsResult,
   ] = await Promise.all([
-    // Total knowledge chunks
-    supabase
-      .from('project_chunks')
-      .select('id', { count: 'exact', head: true })
-      .eq('project_id', projectId),
-
-    // Files uploaded
-    supabase
-      .from('project_files')
-      .select('file_name, created_at')
-      .eq('project_id', projectId),
-
-    // Total messages
-    supabase
-      .from('project_messages')
-      .select('id', { count: 'exact', head: true })
-      .eq('project_id', projectId),
-
-    // All concepts
-    supabase
-      .from('concept_mastery')
-      .select('*')
-      .eq('project_id', projectId),
-
-    // Quiz history
-    supabase
-      .from('quiz_history')
-      .select('was_correct, created_at')
-      .eq('project_id', projectId)
-      .order('created_at', { ascending: false })
-      .limit(50),
-
-    // Recent logs
-    supabase
-      .from('app_logs')
-      .select('event, category, created_at, data')
-      .eq('project_id', projectId)
-      .order('created_at', { ascending: false })
-      .limit(20),
+    supabase.from('project_chunks').select('id', { count: 'exact', head: true }).eq('project_id', projectId),
+    supabase.from('project_files').select('file_name, created_at').eq('project_id', projectId),
+    supabase.from('project_messages').select('id', { count: 'exact', head: true }).eq('project_id', projectId),
+    supabase.from('concept_mastery').select('*').eq('project_id', projectId),
+    supabase.from('quiz_history').select('was_correct, created_at').eq('project_id', projectId).order('created_at', { ascending: false }).limit(100),
+    supabase.from('app_logs').select('event, category, created_at, data').eq('project_id', projectId).order('created_at', { ascending: false }).limit(20),
   ])
 
   const concepts = conceptsResult.data || []
   const quizHistory = quizResult.data || []
+  const totalChunks = chunksResult.count || 0
 
-  // Calculate stats
   const totalConcepts = concepts.length
   const masteredConcepts = concepts.filter(c => c.confidence_score >= 80).length
   const weakConcepts = concepts.filter(c => c.times_wrong > c.times_correct && c.times_reviewed > 0)
@@ -73,22 +39,30 @@ export async function GET(req: Request) {
 
   const totalQuizzes = quizHistory.length
   const correctQuizzes = quizHistory.filter(q => q.was_correct).length
-  const quizAccuracy = totalQuizzes > 0 ? Math.round((correctQuizzes / totalQuizzes) * 100) : 0
 
-  // Proficiency score (weighted)
-  const avgConfidence = concepts.length > 0
-    ? Math.round(concepts.reduce((sum, c) => sum + c.confidence_score, 0) / concepts.length)
+  // Only count quiz accuracy after 10+ attempts to prevent score inflation
+  const quizAccuracy = totalQuizzes >= 10
+    ? Math.round((correctQuizzes / totalQuizzes) * 100)
     : 0
 
+  // Knowledge base score: capped at 100 chunks = full score
+  const knowledgeScore = Math.min(100, Math.round((totalChunks / 100) * 100))
+
+  // Concept confidence: average of all concept scores
+  const avgConfidence = concepts.length > 0
+    ? Math.round(concepts.reduce((sum, c) => sum + (c.confidence_score || 0), 0) / concepts.length)
+    : 0
+
+  // Proficiency = 60% concept confidence + 20% knowledge base + 20% quiz accuracy (after 10 attempts)
   const proficiencyScore = Math.round(
-    (avgConfidence * 0.5) +
-    (quizAccuracy * 0.3) +
-    (Math.min(100, (chunksResult.count || 0) / 5) * 0.2)
+    avgConfidence * 0.6 +
+    knowledgeScore * 0.2 +
+    quizAccuracy * 0.2
   )
 
   return NextResponse.json({
     proficiencyScore,
-    totalChunks: chunksResult.count || 0,
+    totalChunks,
     filesUploaded: (filesResult.data || []).length,
     files: filesResult.data || [],
     totalMessages: messagesResult.count || 0,
@@ -103,8 +77,8 @@ export async function GET(req: Request) {
     },
     quiz: {
       totalAttempted: totalQuizzes,
-      accuracy: quizAccuracy,
-      recentHistory: quizHistory.slice(0, 10),
+      accuracy: totalQuizzes >= 10 ? quizAccuracy : 0,
+      quizzesTillAccuracyActive: Math.max(0, 10 - totalQuizzes),
     },
     recentLogs: logsResult.data || [],
   })

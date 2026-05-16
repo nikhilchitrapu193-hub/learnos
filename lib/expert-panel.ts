@@ -2,126 +2,14 @@
 import { chat } from './ai'
 import { LearnerProfile } from './learner-profile'
 
-export type Expert = {
-  name: string
-  role: string
-  emoji: string
-  angle: string
-  explanation: string
-  isExamSafe: boolean
-  isExploreOnly: boolean
-}
-
 export type ExpertPanel = {
   topic: string
-  experts: Expert[]
+  experts: { name: string; role: string; emoji: string }[]
   examAnswer: string
   exploreContent: string
 }
 
-// Step 1: Ask AI to generate relevant experts for a topic
-async function generateExperts(
-  topic: string,
-  profile: LearnerProfile
-): Promise<{ name: string; role: string; emoji: string; angle: string; isExploreOnly: boolean }[]> {
-
-  const interestHint = profile.interest_anchors?.length > 0
-    ? `The student is interested in: ${profile.interest_anchors.join(', ')}.`
-    : ''
-
-  const result = await chat([
-    {
-      role: 'system',
-      content: 'You are an expert panel curator. Always respond with valid JSON only. No markdown, no explanation outside JSON.'
-    },
-    {
-      role: 'user',
-      content: `Topic to teach: "${topic}"
-${interestHint}
-
-Generate 4 expert personas to teach this topic from different angles.
-
-Rules:
-- Expert 1: ALWAYS a pure academic/examiner who gives the exam-safe definition. isExploreOnly: false
-- Expert 2: A real-world practitioner in an interesting field. isExploreOnly: false  
-- Expert 3: Someone from a field the student finds interesting (use their interests if provided). isExploreOnly: false
-- Expert 4: A cutting-edge researcher or cross-domain expert for deep exploration. isExploreOnly: true
-
-Return ONLY this JSON:
-{
-  "experts": [
-    {
-      "name": "Dr. Sarah Chen",
-      "role": "University Professor",
-      "emoji": "🎓",
-      "angle": "The exam-safe definition and rules you must know",
-      "isExploreOnly": false
-    }
-  ]
-}`
-    }
-  ])
-
-  try {
-    const cleaned = result.answer.replace(/```json|```/g, '').trim()
-    const parsed = JSON.parse(cleaned)
-    return parsed.experts
-  } catch {
-    // Fallback experts if parsing fails
-    return [
-      { name: 'Professor', role: 'Academic Expert', emoji: '🎓', angle: 'Exam-safe explanation', isExploreOnly: false },
-      { name: 'Practitioner', role: 'Industry Expert', emoji: '💼', angle: 'Real-world application', isExploreOnly: false },
-      { name: 'Engineer', role: 'Technical Expert', emoji: '⚙️', angle: 'Practical implementation', isExploreOnly: false },
-      { name: 'Researcher', role: 'Research Expert', emoji: '🔬', angle: 'Advanced concepts', isExploreOnly: true },
-    ]
-  }
-}
-
-// Step 2: Get each expert's explanation
-async function getExpertExplanation(
-  expert: { name: string; role: string; emoji: string; angle: string; isExploreOnly: boolean },
-  topic: string,
-  question: string,
-  context: string,
-  profile: LearnerProfile
-): Promise<Expert> {
-
-  const dyslexiaInstructions = profile.dyslexia_mode
-    ? 'IMPORTANT: Use very short sentences. Bold key terms with **asterisks**. Use bullet points. Give examples first.'
-    : ''
-
-  const paceInstructions = profile.pace === 'slow'
-    ? 'Explain slowly and thoroughly. One concept at a time.'
-    : profile.pace === 'fast'
-    ? 'Be concise. Student learns fast. Skip basics.'
-    : ''
-
-  const result = await chat([
-    {
-      role: 'system',
-      content: `You are ${expert.name}, a ${expert.role}. Your angle: ${expert.angle}.
-${dyslexiaInstructions}
-${paceInstructions}
-Keep your response to 150 words maximum. Be specific and useful.`
-    },
-    {
-      role: 'user',
-      content: `Topic: ${topic}
-Student question: ${question}
-${context ? `Relevant study material:\n${context}` : ''}
-
-Explain from your expert perspective in 150 words or less.`
-    }
-  ])
-
-  return {
-    ...expert,
-    explanation: result.answer,
-    isExamSafe: !expert.isExploreOnly && expert.angle.toLowerCase().includes('exam'),
-  }
-}
-
-// Main function: build full expert panel
+// Single AI call that generates experts AND synthesises one unified response
 export async function buildExpertPanel(
   topic: string,
   question: string,
@@ -130,53 +18,107 @@ export async function buildExpertPanel(
   includeExplore: boolean = false
 ): Promise<ExpertPanel> {
 
-  // Generate expert personas
-  const expertDefs = await generateExperts(topic, profile)
+  const interestHint = profile.interest_anchors?.length > 0
+    ? `Student interests: ${profile.interest_anchors.join(', ')}.`
+    : ''
 
-  // Filter based on mode
-  const activeExperts = includeExplore
-    ? expertDefs
-    : expertDefs.filter(e => !e.isExploreOnly)
+  const dyslexiaHint = profile.dyslexia_mode
+    ? 'IMPORTANT: Student has dyslexia. Use short sentences. Bold key terms with **bold**. Use bullet points. Give examples before abstract rules.'
+    : ''
 
-  // Get all explanations in parallel
-  const expertResults = await Promise.all(
-    activeExperts.map(expert =>
-      getExpertExplanation(expert, topic, question, context, profile)
-    )
-  )
+  const paceHint = profile.pace === 'slow'
+    ? 'Teaching pace: slow and thorough. One concept at a time.'
+    : profile.pace === 'fast'
+    ? 'Teaching pace: fast. Skip basic definitions.'
+    : ''
 
-  // Build exam answer from exam-safe experts
-  const examExperts = expertResults.filter(e => !e.isExploreOnly)
-  const exploreExperts = expertResults.filter(e => e.isExploreOnly)
+  const exploreInstruction = includeExplore
+    ? `Also include an EXPLORE section showing 2-3 real-world applications beyond the exam — how this topic appears in other fields.`
+    : `End with one sentence: "💡 Type 'explore' to see how this applies in the real world."`
 
-  const examAnswer = examExperts
-    .map(e => `**${e.emoji} ${e.name} (${e.role}):**\n${e.explanation}`)
-    .join('\n\n')
+  const systemPrompt = `You are LearnOS, an expert adaptive tutor. You synthesise knowledge from multiple expert perspectives into ONE clear, unified teaching response.
 
-  const exploreContent = exploreExperts
-    .map(e => `**${e.emoji} ${e.name} (${e.role}):**\n${e.explanation}`)
-    .join('\n\n')
+You internally consult 3 expert viewpoints:
+1. An academic examiner — what must the student write in the exam
+2. A real-world practitioner — how this applies in practice  
+3. A domain expert relevant to the student's interests: ${interestHint || 'general interest'}
 
-  return {
-    topic,
-    experts: expertResults,
-    examAnswer,
-    exploreContent,
+${dyslexiaHint}
+${paceHint}
+
+Rules:
+- Write ONE unified response. Do NOT label sections with expert names.
+- Start with the exam-safe definition (what to write in the exam)
+- Follow with a real-world example or analogy
+- Use markdown formatting: **bold** key terms, bullet points for lists
+- Maximum 400 words for exam mode
+${exploreInstruction}
+
+At the very end, on a new line, output this JSON (do not include it in the main text):
+EXPERTS_JSON:{"experts":[{"name":"name","role":"role","emoji":"emoji"}]}`
+
+  const userPrompt = `Topic: ${topic}
+Student question: ${question}
+${context ? `\nRelevant study material:\n${context}` : ''}`
+
+  const result = await chat([
+    { role: 'system', content: systemPrompt },
+    { role: 'user', content: userPrompt },
+  ])
+
+  // Extract experts JSON from end of response
+  let experts = [
+    { name: 'Academic Examiner', role: 'Professor', emoji: '🎓' },
+    { name: 'Practitioner', role: 'Industry Expert', emoji: '💼' },
+    { name: 'Domain Expert', role: 'Specialist', emoji: '⚡' },
+  ]
+
+  let mainAnswer = result.answer
+
+  const jsonMarker = result.answer.indexOf('EXPERTS_JSON:')
+  if (jsonMarker !== -1) {
+    const jsonStr = result.answer.slice(jsonMarker + 13).trim()
+    mainAnswer = result.answer.slice(0, jsonMarker).trim()
+    try {
+      const parsed = JSON.parse(jsonStr)
+      if (parsed.experts) experts = parsed.experts
+    } catch {}
   }
+
+  // Separate explore content if present
+  let examAnswer = mainAnswer
+  let exploreContent = ''
+
+  const exploreMarker = mainAnswer.indexOf('## 🌍')
+  if (exploreMarker !== -1) {
+    examAnswer = mainAnswer.slice(0, exploreMarker).trim()
+    exploreContent = mainAnswer.slice(exploreMarker).trim()
+  }
+
+  return { topic, experts, examAnswer, exploreContent }
 }
 
-// Extract topic from a question
+// Extract topic from a question — lightweight, single call
 export async function extractTopic(question: string, context: string): Promise<string> {
+  // Try to extract topic without an AI call first (faster)
+  const quickTopics = [
+    'prince2', 'agile', 'scrum', 'kanban', 'waterfall',
+    'matrix', 'algebra', 'calculus', 'physics', 'chemistry',
+    'biology', 'history', 'economics', 'statistics',
+  ]
+  const lower = question.toLowerCase()
+  for (const t of quickTopics) {
+    if (lower.includes(t)) return t.charAt(0).toUpperCase() + t.slice(1)
+  }
+
+  // Fall back to AI for unknown topics
   const result = await chat([
     {
       role: 'system',
-      content: 'Extract the main academic topic from a student question. Return ONLY the topic name, 2-5 words maximum. No explanation.'
+      content: 'Extract the main academic topic from this student question. Return ONLY 2-4 words. No punctuation.',
     },
-    {
-      role: 'user',
-      content: `Question: "${question}"\nContext hint: "${context.slice(0, 200)}"`
-    }
+    { role: 'user', content: `"${question}"` },
   ])
 
-  return result.answer.trim().replace(/['"]/g, '').slice(0, 50)
+  return result.answer.trim().slice(0, 50)
 }

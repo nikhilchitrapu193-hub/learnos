@@ -1,6 +1,7 @@
 // app/project/[id]/page.tsx
 "use client";
 
+import ReactMarkdown from 'react-markdown'
 import { useEffect, useRef, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 
@@ -30,7 +31,6 @@ export default function ProjectPage() {
     chatEndRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages, loading]);
 
-  // ── Load Files ─────────────────────────────────────
   async function loadFiles() {
     try {
       const response = await fetch("/api/project-files", {
@@ -45,7 +45,6 @@ export default function ProjectPage() {
     }
   }
 
-  // ── Load Messages ──────────────────────────────────
   async function loadMessages() {
     try {
       const response = await fetch("/api/get-project-messages", {
@@ -60,7 +59,6 @@ export default function ProjectPage() {
     }
   }
 
-  // ── Upload Files ───────────────────────────────────
   async function uploadFile(e: any) {
     try {
       setUploading(true);
@@ -110,7 +108,6 @@ export default function ProjectPage() {
     }
   }
 
-  // ── Ask AI ─────────────────────────────────────────
   async function askAI() {
     try {
       if (!question.trim()) return;
@@ -120,7 +117,7 @@ export default function ProjectPage() {
 
       setMessages((prev) => [...prev, { role: "user", content: userQuestion }]);
       setLoading(true);
-      setSystemStatus("Assembling expert panel...");
+      setSystemStatus("Consulting expert panel...");
       setExploreAvailable(false);
 
       const response = await fetch("/api/project-chat", {
@@ -133,6 +130,7 @@ export default function ProjectPage() {
 
       if (!response.ok) {
         alert(data.error || "AI request failed");
+        setLoading(false);
         return;
       }
 
@@ -148,12 +146,16 @@ export default function ProjectPage() {
         },
       ]);
 
-      if (data.topic) setCurrentTopic(data.topic);
-      if (data.expertsUsed) setExpertsUsed(data.expertsUsed);
+      if (data.topic && data.topic !== 'memory' && data.topic !== 'general') {
+        setCurrentTopic(data.topic);
+      }
+      if (data.expertsUsed?.length > 0) setExpertsUsed(data.expertsUsed);
       if (data.hasExploreContent) setExploreAvailable(true);
 
       setSystemStatus(
-        data.topic
+        data.provider === 'Memory Manager'
+          ? 'Memory updated ✓'
+          : data.topic && data.topic !== 'general'
           ? `Teaching: ${data.topic} • ${data.provider}`
           : `Response from ${data.provider}`
       );
@@ -165,13 +167,6 @@ export default function ProjectPage() {
     }
   }
 
-  // ── Explore mode ───────────────────────────────────
-  async function triggerExplore() {
-    setQuestion("explore");
-    await askAI();
-  }
-
-  // ── Delete File ────────────────────────────────────
   async function deleteFile(fileId: string, fileUrl: string) {
     try {
       const response = await fetch("/api/delete-project-file", {
@@ -191,7 +186,6 @@ export default function ProjectPage() {
     }
   }
 
-  // ── Handle Enter key ───────────────────────────────
   function handleKeyDown(e: React.KeyboardEvent) {
     if (e.key === "Enter" && !e.shiftKey) {
       e.preventDefault();
@@ -199,14 +193,48 @@ export default function ProjectPage() {
     }
   }
 
-  // ── Extract message content safely ────────────────
   function getMessageContent(msg: any): string {
     if (typeof msg.content === "string") return msg.content;
     if (msg.content?.answer) return msg.content.answer;
     return JSON.stringify(msg.content);
   }
 
-  // ── UI ─────────────────────────────────────────────
+  const markdownComponents = {
+    p: ({ children }: any) => (
+      <p style={{ margin: '0 0 10px', lineHeight: 1.7 }}>{children}</p>
+    ),
+    strong: ({ children }: any) => (
+      <strong style={{ color: '#e2e8f0', fontWeight: 600 }}>{children}</strong>
+    ),
+    h2: ({ children }: any) => (
+      <h2 style={{ fontSize: 16, fontWeight: 600, margin: '16px 0 8px', color: '#f1f5f9', borderBottom: '1px solid #1e293b', paddingBottom: 6 }}>{children}</h2>
+    ),
+    h3: ({ children }: any) => (
+      <h3 style={{ fontSize: 14, fontWeight: 600, margin: '12px 0 6px', color: '#cbd5e1' }}>{children}</h3>
+    ),
+    ul: ({ children }: any) => (
+      <ul style={{ paddingLeft: 20, margin: '6px 0 10px' }}>{children}</ul>
+    ),
+    ol: ({ children }: any) => (
+      <ol style={{ paddingLeft: 20, margin: '6px 0 10px' }}>{children}</ol>
+    ),
+    li: ({ children }: any) => (
+      <li style={{ margin: '4px 0', color: '#cbd5e1', lineHeight: 1.6 }}>{children}</li>
+    ),
+    hr: () => (
+      <hr style={{ border: 'none', borderTop: '1px solid #1e293b', margin: '14px 0' }} />
+    ),
+    em: ({ children }: any) => (
+      <em style={{ color: '#94a3b8' }}>{children}</em>
+    ),
+    code: ({ children }: any) => (
+      <code style={{ background: '#0f172a', padding: '2px 6px', borderRadius: 4, fontSize: 12, color: '#38bdf8' }}>{children}</code>
+    ),
+    blockquote: ({ children }: any) => (
+      <blockquote style={{ borderLeft: '3px solid #334155', paddingLeft: 12, margin: '8px 0', color: '#94a3b8' }}>{children}</blockquote>
+    ),
+  }
+
   return (
     <div style={{
       display: "flex",
@@ -229,7 +257,6 @@ export default function ProjectPage() {
         gap: 20,
       }}>
 
-        {/* Logo + Overview link */}
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
           <h1 style={{ fontSize: 20, margin: 0 }}>LearnOS 🚀</h1>
           <button
@@ -258,7 +285,6 @@ export default function ProjectPage() {
           <div style={{ fontSize: 11, color: "#64748b", marginBottom: 6, textTransform: "uppercase", letterSpacing: "0.05em" }}>Status</div>
           <div style={{ color: "#38bdf8", fontSize: 13, lineHeight: 1.6 }}>{systemStatus}</div>
 
-          {/* Expert panel used */}
           {expertsUsed.length > 0 && (
             <div style={{ marginTop: 10, borderTop: "1px solid #1e293b", paddingTop: 10 }}>
               <div style={{ fontSize: 11, color: "#64748b", marginBottom: 6 }}>Experts consulted</div>
@@ -278,6 +304,20 @@ export default function ProjectPage() {
               </div>
             </div>
           )}
+        </div>
+
+        {/* Memory tip */}
+        <div style={{
+          background: "#111827",
+          padding: 12,
+          borderRadius: 10,
+          border: "1px solid #1e293b",
+          fontSize: 11,
+          color: "#64748b",
+          lineHeight: 1.6,
+        }}>
+          💡 <strong style={{ color: "#94a3b8" }}>Memory commands:</strong>
+          <br />Type "forget that", "delete my last message", or "clear chat history" to manage your memory
         </div>
 
         {/* Upload */}
@@ -348,7 +388,6 @@ export default function ProjectPage() {
           )}
         </div>
 
-        {/* Quiz shortcut */}
         <button
           onClick={() => router.push(`/project/${id}/quiz`)}
           style={{
@@ -389,16 +428,13 @@ export default function ProjectPage() {
             <div style={{ color: "#94a3b8", fontSize: 12, marginTop: 4 }}>
               {currentTopic
                 ? `Currently teaching: ${currentTopic}`
-                : "Adaptive AI tutoring powered by multi-model intelligence"}
+                : "Adaptive AI tutoring • multi-model intelligence"}
             </div>
           </div>
           <div style={{ display: "flex", gap: 8 }}>
             {exploreAvailable && (
               <button
-                onClick={() => {
-                  setQuestion("explore");
-                  setTimeout(askAI, 50);
-                }}
+                onClick={() => { setQuestion("explore"); setTimeout(askAI, 50); }}
                 style={{
                   padding: "8px 16px",
                   background: "#15803d22",
@@ -436,10 +472,11 @@ export default function ProjectPage() {
           {messages.length === 0 && (
             <div style={{ textAlign: "center", marginTop: 80, color: "#94a3b8" }}>
               <div style={{ fontSize: 48, marginBottom: 16 }}>🚀</div>
-              <h2 style={{ marginBottom: 12 }}>Start Learning</h2>
+              <h2 style={{ marginBottom: 12, color: 'white' }}>Start Learning</h2>
               <p style={{ marginBottom: 24, lineHeight: 1.8 }}>
                 Upload your study materials and ask anything.<br />
-                Type <strong style={{ color: "#a78bfa" }}>"explore"</strong> after any answer to unlock deeper expert insights.
+                Type <strong style={{ color: "#a78bfa" }}>"explore"</strong> after any answer for deeper insights.<br />
+                Type <strong style={{ color: "#f59e0b" }}>"forget that"</strong> to delete the last exchange.
               </p>
               <div style={{ display: "flex", gap: 10, justifyContent: "center", flexWrap: "wrap" }}>
                 {[
@@ -483,14 +520,12 @@ export default function ProjectPage() {
                 padding: "16px 20px",
                 borderRadius: msg.role === "user" ? "18px 18px 4px 18px" : "18px 18px 18px 4px",
                 border: "1px solid #1e293b",
-                lineHeight: 1.8,
-                whiteSpace: "pre-wrap",
               }}>
 
                 {/* Message header */}
                 <div style={{
                   fontSize: 11,
-                  color: "#94a3b8",
+                  color: msg.role === "user" ? "#93c5fd" : "#64748b",
                   marginBottom: 8,
                   display: "flex",
                   alignItems: "center",
@@ -498,11 +533,9 @@ export default function ProjectPage() {
                   flexWrap: "wrap",
                 }}>
                   <span>
-                    {msg.role === "user"
-                      ? "You"
-                      : `AI • ${msg.provider || "AI"}`}
+                    {msg.role === "user" ? "You" : `AI • ${msg.provider || "AI"}`}
                   </span>
-                  {msg.topic && msg.role === "assistant" && (
+                  {msg.topic && msg.role === "assistant" && msg.topic !== 'general' && msg.topic !== 'memory' && (
                     <span style={{
                       background: "#7c3aed22",
                       color: "#a78bfa",
@@ -524,18 +557,34 @@ export default function ProjectPage() {
                       🌍 Explore
                     </span>
                   )}
+                  {msg.provider === "Memory Manager" && (
+                    <span style={{
+                      background: "#f59e0b22",
+                      color: "#f59e0b",
+                      padding: "1px 8px",
+                      borderRadius: 99,
+                      fontSize: 10,
+                    }}>
+                      🗑️ Memory
+                    </span>
+                  )}
                 </div>
 
-                {/* Message content */}
+                {/* Message content with markdown */}
                 <div style={{ fontSize: 14 }}>
-                  {getMessageContent(msg)}
+                  {msg.role === "user" ? (
+                    <div style={{ lineHeight: 1.7, color: 'white' }}>{getMessageContent(msg)}</div>
+                  ) : (
+                    <ReactMarkdown components={markdownComponents}>
+                      {getMessageContent(msg)}
+                    </ReactMarkdown>
+                  )}
                 </div>
 
               </div>
             </div>
           ))}
 
-          {/* Loading indicator */}
           {loading && (
             <div style={{ display: "flex", justifyContent: "flex-start", marginBottom: 24 }}>
               <div style={{
@@ -573,7 +622,7 @@ export default function ProjectPage() {
               onChange={(e) => setQuestion(e.target.value)}
               onKeyDown={handleKeyDown}
               rows={3}
-              placeholder="Ask AI Tutor anything... (Enter to send, Shift+Enter for new line)"
+              placeholder='Ask anything... (Enter to send, Shift+Enter for new line). Try "forget that" to delete memory.'
               style={{
                 flex: 1,
                 background: "#111827",
@@ -605,10 +654,7 @@ export default function ProjectPage() {
                 {loading ? "Thinking..." : "Ask AI"}
               </button>
               <button
-                onClick={() => {
-                  setQuestion("explore");
-                  setTimeout(askAI, 50);
-                }}
+                onClick={() => { setQuestion("explore"); setTimeout(askAI, 50); }}
                 disabled={loading || !exploreAvailable}
                 style={{
                   width: 120,
@@ -626,11 +672,7 @@ export default function ProjectPage() {
               </button>
             </div>
           </div>
-          <div style={{ fontSize: 11, color: "#475569", marginTop: 8 }}>
-            Type <strong style={{ color: "#64748b" }}>explore</strong> to unlock deeper expert insights on the last topic
-          </div>
         </div>
-
       </div>
 
       {/* ── RIGHT SIDEBAR ── */}
@@ -647,7 +689,7 @@ export default function ProjectPage() {
 
         <h2 style={{ margin: 0, fontSize: 16 }}>Learning Intelligence</h2>
 
-        {/* Current session info */}
+        {/* Session info */}
         <div style={{
           background: "#111827",
           border: "1px solid #1e293b",
@@ -671,9 +713,28 @@ export default function ProjectPage() {
             <div style={{ display: "flex", justifyContent: "space-between", fontSize: 12 }}>
               <span style={{ color: "#94a3b8" }}>Explore mode</span>
               <span style={{ color: exploreAvailable ? "#22c55e" : "#475569" }}>
-                {exploreAvailable ? "Available ✓" : "Ask a question first"}
+                {exploreAvailable ? "Available ✓" : "Not yet"}
               </span>
             </div>
+          </div>
+        </div>
+
+        {/* Memory commands */}
+        <div style={{
+          background: "#111827",
+          border: "1px solid #f59e0b22",
+          borderRadius: 12,
+          padding: 16,
+        }}>
+          <div style={{ fontSize: 11, color: "#f59e0b", marginBottom: 10, textTransform: "uppercase", letterSpacing: "0.05em" }}>
+            Memory Commands
+          </div>
+          <div style={{ display: "flex", flexDirection: "column", gap: 6, fontSize: 11, color: "#94a3b8", lineHeight: 1.7 }}>
+            <div><strong style={{ color: "#f59e0b" }}>"forget that"</strong> — delete last exchange</div>
+            <div><strong style={{ color: "#f59e0b" }}>"delete my last message"</strong> — same</div>
+            <div><strong style={{ color: "#f59e0b" }}>"forget [topic name]"</strong> — remove from concept map</div>
+            <div><strong style={{ color: "#f59e0b" }}>"clear chat history"</strong> — fresh start</div>
+            <div><strong style={{ color: "#f59e0b" }}>"clear quiz history"</strong> — reset scores</div>
           </div>
         </div>
 
@@ -688,11 +749,11 @@ export default function ProjectPage() {
             How to use
           </div>
           <div style={{ display: "flex", flexDirection: "column", gap: 10, fontSize: 12, color: "#94a3b8", lineHeight: 1.6 }}>
-            <div>📄 <strong style={{ color: "#e2e8f0" }}>Upload PDFs</strong> — your study materials become the AI's knowledge base</div>
-            <div>💬 <strong style={{ color: "#e2e8f0" }}>Ask anything</strong> — the AI assembles experts to teach you from multiple angles</div>
-            <div>🌍 <strong style={{ color: "#e2e8f0" }}>Type "explore"</strong> — unlock real-world applications beyond the exam</div>
-            <div>🧠 <strong style={{ color: "#e2e8f0" }}>Take quizzes</strong> — test yourself and track weak concepts</div>
-            <div>📊 <strong style={{ color: "#e2e8f0" }}>Check progress</strong> — see your proficiency score and learning path</div>
+            <div>📄 <strong style={{ color: "#e2e8f0" }}>Upload PDFs</strong> — study materials become the AI knowledge base</div>
+            <div>💬 <strong style={{ color: "#e2e8f0" }}>Ask anything</strong> — experts teach from multiple angles</div>
+            <div>🌍 <strong style={{ color: "#e2e8f0" }}>Type "explore"</strong> — unlock real-world applications</div>
+            <div>🧠 <strong style={{ color: "#e2e8f0" }}>Take quizzes</strong> — track weak concepts</div>
+            <div>📊 <strong style={{ color: "#e2e8f0" }}>Check progress</strong> — see your proficiency score</div>
           </div>
         </div>
 

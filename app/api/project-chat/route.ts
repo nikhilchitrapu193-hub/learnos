@@ -4,6 +4,7 @@ import { getSupabaseAdmin } from '@/lib/supabase'
 import { retrieveContext, formatContextForPrompt } from '@/lib/retrieval'
 import { orchestrate, TeachingMode } from '@/lib/orchestrator'
 import { logEvent } from '@/lib/logger'
+import { detectMemoryIntent, executeMemoryOperation } from '@/lib/memory-manager'
 
 export const maxDuration = 60
 
@@ -20,7 +21,32 @@ export async function POST(req: Request) {
 
     const supabase = getSupabaseAdmin()
 
-    // Detect explore mode from message
+    // ── Check for memory operation requests ──────────────────
+    const memoryIntent = detectMemoryIntent(question)
+    if (memoryIntent.operation !== 'none') {
+      const memoryResponse = await executeMemoryOperation(
+        projectId,
+        memoryIntent.operation,
+        memoryIntent.target
+      )
+
+      // Save this exchange to chat (so user can see the confirmation)
+      await supabase.from('project_messages').insert([
+        { project_id: projectId, role: 'user', content: question },
+        { project_id: projectId, role: 'assistant', content: memoryResponse },
+      ])
+
+      return NextResponse.json({
+        answer: memoryResponse,
+        provider: 'Memory Manager',
+        mode: 'chat',
+        topic: 'memory',
+        expertsUsed: [],
+        hasExploreContent: false,
+      })
+    }
+
+    // ── Normal teaching flow ─────────────────────────────────
     const teachingMode: TeachingMode =
       question.toLowerCase().trim() === 'explore' ||
       question.toLowerCase().includes('explore this') ||
@@ -54,27 +80,26 @@ export async function POST(req: Request) {
       mode: teachingMode,
     })
 
-    // Save both messages to database
+    // Save messages
     await supabase.from('project_messages').insert([
       { project_id: projectId, role: 'user', content: question },
       { project_id: projectId, role: 'assistant', content: result.answer },
     ])
 
-    // Extract and save concepts mentioned
+    // Track concept
     if (result.topic && result.topic !== 'general') {
       await supabase
         .from('concept_mastery')
-        .upsert({
-          project_id: projectId,
-          concept_name: result.topic,
-          difficulty: 'medium',
-        }, { onConflict: 'project_id,concept_name' })
+        .upsert(
+          { project_id: projectId, concept_name: result.topic, difficulty: 'medium' },
+          { onConflict: 'project_id,concept_name' }
+        )
     }
 
     await logEvent('chat', 'CHAT_COMPLETE', {
       topic: result.topic,
       mode: result.mode,
-      experts: result.expertsUsed,
+      provider: result.provider,
     }, projectId)
 
     return NextResponse.json({
@@ -96,10 +121,7 @@ export async function POST(req: Request) {
 export async function GET(req: Request) {
   const { searchParams } = new URL(req.url)
   const projectId = searchParams.get('projectId')
-
-  if (!projectId) {
-    return NextResponse.json({ error: 'projectId required' }, { status: 400 })
-  }
+  if (!projectId) return NextResponse.json({ error: 'projectId required' }, { status: 400 })
 
   const supabase = getSupabaseAdmin()
   const { data, error } = await supabase
