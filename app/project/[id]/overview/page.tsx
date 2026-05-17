@@ -68,10 +68,25 @@ export default function OverviewPage() {
   const [roadmap, setRoadmap] = useState<Roadmap | null>(null)
   const [roadmapLoading, setRoadmapLoading] = useState(false)
   const [roadmapError, setRoadmapError] = useState<string | null>(null)
-  const [activeTab, setActiveTab] = useState<'overview' | 'roadmap'>('overview')
+
+  // FIX 1: Read tab from URL param so ?tab=roadmap works
+  const [activeTab, setActiveTab] = useState<'overview' | 'roadmap'>(() => {
+    if (typeof window !== 'undefined') {
+      const tab = new URLSearchParams(window.location.search).get('tab')
+      return tab === 'roadmap' ? 'roadmap' : 'overview'
+    }
+    return 'overview'
+  })
 
   useEffect(() => {
     loadData()
+    // If URL says roadmap, auto-load it
+    if (typeof window !== 'undefined') {
+      const tab = new URLSearchParams(window.location.search).get('tab')
+      if (tab === 'roadmap') {
+        loadRoadmap()
+      }
+    }
   }, [])
 
   async function loadData() {
@@ -97,12 +112,10 @@ export default function OverviewPage() {
   async function loadRoadmap(forceRegenerate = false) {
     setRoadmapLoading(true)
     setRoadmapError(null)
-
     try {
       if (forceRegenerate) {
         await fetch(`/api/topics?projectId=${projectId}`, { method: 'DELETE' })
       }
-
       const res = await fetch(`/api/topics?projectId=${projectId}`)
       if (!res.ok) {
         const err = await res.json()
@@ -156,27 +169,20 @@ export default function OverviewPage() {
   }
 
   function startTopicQuiz(topic: RoadmapTopic) {
-    const params = new URLSearchParams({
-      topic: topic.title,
-      keywords: topic.keywords.join(','),
-    })
-    router.push(`/project/${projectId}/quiz?${params.toString()}`)
+    router.push(`/project/${projectId}/quiz?topic=${encodeURIComponent(topic.title)}`)
   }
 
   function studyTopic(topic: RoadmapTopic) {
-    // Navigate to chat with a pre-filled message about this topic
     const message = encodeURIComponent(`Teach me about "${topic.title}"`)
     router.push(`/project/${projectId}?message=${message}`)
   }
 
-  // Get mastery status for a roadmap topic
   function getTopicMastery(topic: RoadmapTopic) {
     if (!data?.concepts.all) return null
-    const match = data.concepts.all.find(
+    return data.concepts.all.find(
       c => c.concept_name.toLowerCase() === topic.title.toLowerCase() ||
-           topic.keywords.some(k => c.concept_name.toLowerCase().includes(k.toLowerCase()))
-    )
-    return match || null
+           topic.keywords.some((k: string) => c.concept_name.toLowerCase().includes(k.toLowerCase()))
+    ) || null
   }
 
   if (loading) {
@@ -246,13 +252,10 @@ export default function OverviewPage() {
               if (tab.key === 'roadmap' && !roadmap && !roadmapLoading) loadRoadmap()
             }}
             style={{
-              padding: '12px 20px',
-              background: 'none',
-              border: 'none',
+              padding: '12px 20px', background: 'none', border: 'none',
               borderBottom: activeTab === tab.key ? '2px solid #2563eb' : '2px solid transparent',
               color: activeTab === tab.key ? '#60a5fa' : '#64748b',
-              cursor: 'pointer',
-              fontSize: 13,
+              cursor: 'pointer', fontSize: 13,
               fontWeight: activeTab === tab.key ? 500 : 400,
             }}
           >
@@ -263,7 +266,7 @@ export default function OverviewPage() {
 
       <div style={{ padding: '32px', maxWidth: 1400, margin: '0 auto' }}>
 
-        {/* ─── OVERVIEW TAB ─── */}
+        {/* ── OVERVIEW TAB ── */}
         {activeTab === 'overview' && (
           <>
             {/* TOP STATS */}
@@ -275,13 +278,11 @@ export default function OverviewPage() {
                   {proficiency >= 70 ? 'Strong' : proficiency >= 40 ? 'Developing' : 'Getting Started'}
                 </div>
               </div>
-
               <div style={{ background: '#0f172a', border: '1px solid #1e293b', borderRadius: 16, padding: 24, textAlign: 'center' }}>
                 <div style={{ fontSize: 48, fontWeight: 'bold', color: '#38bdf8' }}>{data?.totalChunks || 0}</div>
                 <div style={{ color: '#94a3b8', fontSize: 13, marginTop: 4 }}>Knowledge Chunks</div>
                 <div style={{ fontSize: 11, color: '#64748b', marginTop: 8 }}>from {data?.filesUploaded || 0} files</div>
               </div>
-
               <div style={{ background: '#0f172a', border: '1px solid #1e293b', borderRadius: 16, padding: 24, textAlign: 'center' }}>
                 <div style={{ fontSize: 48, fontWeight: 'bold', color: '#a78bfa' }}>
                   {data?.quiz.totalAttempted && data.quiz.totalAttempted >= 10
@@ -295,13 +296,10 @@ export default function OverviewPage() {
                     : `${data?.quiz.totalAttempted} questions attempted`}
                 </div>
               </div>
-
               <div style={{ background: '#0f172a', border: '1px solid #1e293b', borderRadius: 16, padding: 24, textAlign: 'center' }}>
                 <div style={{ fontSize: 48, fontWeight: 'bold', color: '#34d399' }}>{data?.totalMessages || 0}</div>
                 <div style={{ color: '#94a3b8', fontSize: 13, marginTop: 4 }}>Tutor Interactions</div>
-                <div style={{ fontSize: 11, color: '#64748b', marginTop: 8 }}>
-                  {data?.concepts.dueForReview || 0} concepts due for review
-                </div>
+                <div style={{ fontSize: 11, color: '#64748b', marginTop: 8 }}>{data?.concepts.dueForReview || 0} concepts due for review</div>
               </div>
             </div>
 
@@ -366,9 +364,7 @@ export default function OverviewPage() {
                         <div key={concept.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: '#1e293b', padding: '10px 14px', borderRadius: 10 }}>
                           <div>
                             <div style={{ fontSize: 13 }}>{concept.concept_name}</div>
-                            <div style={{ fontSize: 11, color: '#94a3b8', marginTop: 2 }}>
-                              {concept.times_wrong} wrong / {concept.times_reviewed} reviews
-                            </div>
+                            <div style={{ fontSize: 11, color: '#94a3b8', marginTop: 2 }}>{concept.times_wrong} wrong / {concept.times_reviewed} reviews</div>
                           </div>
                           <button
                             onClick={() => router.push(`/project/${projectId}/quiz?topic=${encodeURIComponent(concept.concept_name)}`)}
@@ -522,18 +518,15 @@ export default function OverviewPage() {
           </>
         )}
 
-        {/* ─── ROADMAP TAB ─── */}
+        {/* ── ROADMAP TAB ── */}
         {activeTab === 'roadmap' && (
           <div>
-            {/* Header */}
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 24 }}>
               <div>
                 <h2 style={{ margin: 0, fontSize: 22 }}>
                   {roadmap ? `📖 ${roadmap.subject}` : '📖 Course Roadmap'}
                 </h2>
-                {roadmap && (
-                  <p style={{ color: '#94a3b8', fontSize: 13, marginTop: 6 }}>{roadmap.description}</p>
-                )}
+                {roadmap && <p style={{ color: '#94a3b8', fontSize: 13, marginTop: 6 }}>{roadmap.description}</p>}
               </div>
               <div style={{ display: 'flex', gap: 10 }}>
                 {roadmap && (
@@ -556,7 +549,6 @@ export default function OverviewPage() {
               </div>
             </div>
 
-            {/* Loading */}
             {roadmapLoading && (
               <div style={{ textAlign: 'center', padding: '60px 0' }}>
                 <div style={{ fontSize: 32, marginBottom: 16 }}>🧠</div>
@@ -565,7 +557,6 @@ export default function OverviewPage() {
               </div>
             )}
 
-            {/* Error */}
             {roadmapError && !roadmapLoading && (
               <div style={{ textAlign: 'center', padding: '40px 0' }}>
                 <div style={{ color: '#ef4444', marginBottom: 12 }}>⚠️ {roadmapError}</div>
@@ -585,18 +576,15 @@ export default function OverviewPage() {
               </div>
             )}
 
-            {/* Empty state */}
             {!roadmap && !roadmapLoading && !roadmapError && (
               <div style={{ textAlign: 'center', padding: '60px 0' }}>
                 <div style={{ fontSize: 48, marginBottom: 16 }}>🗺️</div>
                 <h3 style={{ marginBottom: 12, color: 'white' }}>Generate Your Course Roadmap</h3>
                 <p style={{ color: '#94a3b8', fontSize: 14, maxWidth: 500, margin: '0 auto 24px', lineHeight: 1.7 }}>
-                  LearnOS will read your uploaded PDFs and automatically extract all the topics you need to learn, ordered from foundational to advanced. Each topic links directly to a quiz.
+                  LearnOS will read your uploaded PDFs and automatically extract all the topics you need to learn, ordered from foundational to advanced.
                 </p>
                 {(data?.filesUploaded || 0) === 0 ? (
-                  <div style={{ color: '#f59e0b', fontSize: 13 }}>
-                    Upload study materials first to generate a roadmap.
-                  </div>
+                  <div style={{ color: '#f59e0b', fontSize: 13 }}>Upload study materials first to generate a roadmap.</div>
                 ) : (
                   <button
                     onClick={() => loadRoadmap()}
@@ -608,10 +596,8 @@ export default function OverviewPage() {
               </div>
             )}
 
-            {/* Roadmap topics grid */}
             {roadmap && !roadmapLoading && (
               <>
-                {/* Stats bar */}
                 <div style={{ display: 'flex', gap: 16, marginBottom: 24, flexWrap: 'wrap' }}>
                   {[
                     { label: 'Total Topics', value: roadmap.totalTopics, color: '#38bdf8' },
@@ -625,7 +611,6 @@ export default function OverviewPage() {
                   ))}
                 </div>
 
-                {/* Topic cards */}
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: 16 }}>
                   {roadmap.topics.map((topic, index) => {
                     const mastery = getTopicMastery(topic)
@@ -635,15 +620,8 @@ export default function OverviewPage() {
                     return (
                       <div
                         key={topic.id}
-                        style={{
-                          background: '#0f172a',
-                          border: `1px solid ${mastery ? masteryColor + '44' : '#1e293b'}`,
-                          borderRadius: 16,
-                          padding: 20,
-                          position: 'relative',
-                        }}
+                        style={{ background: '#0f172a', border: `1px solid ${mastery ? masteryColor + '44' : '#1e293b'}`, borderRadius: 16, padding: 20 }}
                       >
-                        {/* Topic number + difficulty */}
                         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 }}>
                           <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                             <div style={{ width: 28, height: 28, borderRadius: '50%', background: '#1e293b', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 12, fontWeight: 'bold', color: '#94a3b8' }}>
@@ -659,25 +637,17 @@ export default function OverviewPage() {
                           </div>
                         </div>
 
-                        {/* Title + description */}
                         <h3 style={{ margin: '0 0 6px', fontSize: 15, color: 'white' }}>{topic.title}</h3>
                         <p style={{ margin: '0 0 12px', fontSize: 12, color: '#94a3b8', lineHeight: 1.5 }}>{topic.description}</p>
 
-                        {/* Keywords */}
                         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4, marginBottom: 14 }}>
-                          {topic.keywords.slice(0, 4).map(kw => (
-                            <span key={kw} style={{ fontSize: 10, padding: '2px 6px', borderRadius: 4, background: '#1e293b', color: '#64748b' }}>
-                              {kw}
-                            </span>
+                          {topic.keywords.slice(0, 4).map((kw: string) => (
+                            <span key={kw} style={{ fontSize: 10, padding: '2px 6px', borderRadius: 4, background: '#1e293b', color: '#64748b' }}>{kw}</span>
                           ))}
                         </div>
 
-                        {/* Time estimate */}
-                        <div style={{ fontSize: 11, color: '#475569', marginBottom: 14 }}>
-                          ⏱ ~{topic.estimatedMinutes} min
-                        </div>
+                        <div style={{ fontSize: 11, color: '#475569', marginBottom: 14 }}>⏱ ~{topic.estimatedMinutes} min</div>
 
-                        {/* Action buttons */}
                         <div style={{ display: 'flex', gap: 8 }}>
                           <button
                             onClick={() => studyTopic(topic)}
