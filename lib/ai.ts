@@ -4,12 +4,14 @@ import Groq from 'groq-sdk'
 const groq = new Groq({ apiKey: process.env.GROQ_API_KEY })
 const OLLAMA_BASE_URL = 'http://127.0.0.1:11434'
 
+// Rate limit tracker — skips Gemini for 60s after a 429
+let geminiRateLimitUntil = 0
+
 export type ChatMessage = {
   role: 'user' | 'assistant' | 'system'
   content: string
 }
 
-// ── Gemini ─────────────────────────────────────────────────────
 async function chatWithGemini(messages: ChatMessage[]): Promise<{ answer: string; provider: string }> {
   const GEMINI_API_KEY = process.env.GEMINI_API_KEY!
 
@@ -48,6 +50,11 @@ async function chatWithGemini(messages: ChatMessage[]): Promise<{ answer: string
       }
     )
 
+    if (response.status === 429) {
+      geminiRateLimitUntil = Date.now() + 60000
+      throw new Error('Gemini rate limited — skipping for 60s')
+    }
+
     if (!response.ok) throw new Error(`Gemini error: ${response.status}`)
 
     const data = await response.json()
@@ -60,7 +67,6 @@ async function chatWithGemini(messages: ChatMessage[]): Promise<{ answer: string
   }
 }
 
-// ── Groq ───────────────────────────────────────────────────────
 async function chatWithGroq(messages: ChatMessage[]): Promise<{ answer: string; provider: string }> {
   const completion = await groq.chat.completions.create({
     model: 'llama-3.3-70b-versatile',
@@ -75,7 +81,6 @@ async function chatWithGroq(messages: ChatMessage[]): Promise<{ answer: string; 
   }
 }
 
-// ── Ollama ─────────────────────────────────────────────────────
 async function chatWithOllama(messages: ChatMessage[]): Promise<{ answer: string; provider: string }> {
   const controller = new AbortController()
   const timeout = setTimeout(() => controller.abort(), 30000)
@@ -97,7 +102,6 @@ async function chatWithOllama(messages: ChatMessage[]): Promise<{ answer: string
   }
 }
 
-// ── OpenAI fallback ────────────────────────────────────────────
 async function chatWithOpenAI(messages: ChatMessage[]): Promise<{ answer: string; provider: string }> {
   const response = await fetch('https://api.openai.com/v1/chat/completions', {
     method: 'POST',
@@ -113,13 +117,17 @@ async function chatWithOpenAI(messages: ChatMessage[]): Promise<{ answer: string
   return { answer: data.choices[0]?.message?.content || '', provider: 'OpenAI GPT-4o-mini' }
 }
 
-// ── Router: Gemini → Groq → Ollama → OpenAI ───────────────────
 export async function chat(messages: ChatMessage[]): Promise<{ answer: string; provider: string }> {
-  try {
-    console.log('🔹 Trying Gemini...')
-    return await chatWithGemini(messages)
-  } catch (err) {
-    console.warn('⚠️  Gemini failed:', err instanceof Error ? err.message : err)
+  // Skip Gemini entirely if rate limited
+  if (Date.now() >= geminiRateLimitUntil) {
+    try {
+      console.log('🔹 Trying Gemini...')
+      return await chatWithGemini(messages)
+    } catch (err) {
+      console.warn('⚠️  Gemini failed:', err instanceof Error ? err.message : err)
+    }
+  } else {
+    console.log('⏭️  Skipping Gemini (rate limited, cooldown active)...')
   }
 
   try {
