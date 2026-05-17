@@ -1,7 +1,5 @@
 // lib/orchestrator.ts
 import { getLearnerProfile, profileToPromptContext, incrementSession } from './learner-profile'
-import { buildExpertPanel, extractTopic } from './expert-panel'
-import { buildExamSafeResponse } from './noise-filter'
 import { chat, ChatMessage } from './ai'
 import { logEvent } from './logger'
 
@@ -25,26 +23,65 @@ export type OrchestratorOutput = {
   hasExploreContent: boolean
 }
 
+// Only truly conversational messages skip the teaching flow
+function isConversational(question: string): boolean {
+  const q = question.toLowerCase().trim()
+
+  // Must be very short AND match a greeting pattern
+  const greetings = ['hi', 'hello', 'hey', 'thanks', 'thank you', 'ok', 'okay', 'great', 'got it', 'understood', 'cool', 'nice']
+  if (q.split(' ').length <= 2 && greetings.some(g => q.startsWith(g))) return true
+
+  // Never treat requests to learn, teach, explain, or test as conversational
+  const teachingKeywords = ['teach', 'learn', 'explain', 'what is', 'what are', 'how does', 'help me', 'tell me', 'describe', 'define', 'show me', 'give me', 'start', 'begin', 'lesson', 'course', 'exam', 'quiz', 'test', 'study', 'understand', 'practice', 'master', 'chapter', 'topic', 'concept', 'principle', 'theme', 'process']
+  if (teachingKeywords.some(kw => q.includes(kw))) return false
+
+  return false
+}
+
+function extractQuickTopic(question: string): string | null {
+  const q = question.toLowerCase()
+  const knownTopics: [string, string][] = [
+    ['prince2', 'PRINCE2'],
+    ['agile', 'Agile'],
+    ['scrum', 'Scrum'],
+    ['kanban', 'Kanban'],
+    ['six sigma', 'Six Sigma'],
+    ['pmp', 'PMP'],
+    ['waterfall', 'Waterfall'],
+    ['matrix', 'Matrices'],
+    ['calculus', 'Calculus'],
+    ['algebra', 'Algebra'],
+    ['physics', 'Physics'],
+    ['chemistry', 'Chemistry'],
+    ['biology', 'Biology'],
+    ['economics', 'Economics'],
+    ['statistics', 'Statistics'],
+  ]
+  for (const [key, label] of knownTopics) {
+    if (q.includes(key)) return label
+  }
+  return null
+}
+
 export async function orchestrate(input: OrchestratorInput): Promise<OrchestratorOutput> {
   const { projectId, question, history, context, pdfChunks, mode = 'exam' } = input
-
   const startTime = Date.now()
 
-  // 1. Load learner profile
+  // Load learner profile
   const profile = await getLearnerProfile(projectId)
   const profileContext = profileToPromptContext(profile)
 
-  // 2. Detect if this is a simple conversational message or a teaching request
-  const isSimpleChat = isConversational(question)
-
-  if (isSimpleChat) {
-    // For simple chat (greetings, follow-ups), skip expert panel
+  // Handle pure conversational messages
+  if (isConversational(question)) {
     const result = await chat([
       {
         role: 'system',
-        content: buildSimpleChatPrompt(profileContext, context),
+        content: `You are LearnOS, a warm and encouraging adaptive tutor.
+${profileContext}
+${context ? `Study materials context:\n${context.slice(0, 500)}` : ''}
+Be friendly and brief. If the student wants to learn something specific, ask them what topic to start with.`,
       },
-      ...history,
+      ...history.slice(-6),
       { role: 'user', content: question },
     ])
 
@@ -53,137 +90,81 @@ export async function orchestrate(input: OrchestratorInput): Promise<Orchestrato
       provider: result.provider,
       mode: 'chat',
       topic: 'general',
-      expertsUsed: ['General Tutor'],
+      expertsUsed: [],
       hasExploreContent: false,
     }
   }
 
-  // 3. Extract topic from question
-  const topic = await extractTopic(question, context)
+  // Extract topic quickly
+  const topic = extractQuickTopic(question) || question.slice(0, 60)
 
-  // 4. Build expert panel
+  // Build the teaching prompt
+  const hasContext = context && context.length > 100
   const includeExplore = mode === 'explore'
-  const panel = await buildExpertPanel(topic, question, context, profile, includeExplore)
 
-  // 5. Filter noise and build final response
-  const examContent = buildExamSafeResponse(panel.examAnswer, pdfChunks, topic)
+  const dyslexiaHint = profile.dyslexia_mode
+    ? 'FORMATTING: Student has dyslexia. Short sentences only. Bold every key term. Bullet points for all lists. Concrete example before any abstract rule.'
+    : ''
 
-  // 6. Build final teaching response
-  const finalAnswer = buildFinalResponse({
-    topic,
-    question,
-    examContent,
-    exploreContent: panel.exploreContent,
-    mode,
-    profile,
-    context,
-    panel,
-  })
+  const paceHint = profile.pace === 'slow'
+    ? 'PACE: Teach one concept at a time. Be very thorough.'
+    : profile.pace === 'fast'
+    ? 'PACE: Student learns fast. Be concise and go deeper.'
+    : ''
 
-  // 7. Log the session
+  const systemPrompt = `You are LearnOS, an expert adaptive tutor specialising in helping students pass exams.
+
+${dyslexiaHint}
+${paceHint}
+${profileContext}
+
+YOUR PRIMARY JOB: Teach the student what they need to know to answer this in an exam.
+
+CRITICAL RULES:
+1. If study materials are provided below, USE THEM as your primary source. Quote specific concepts, processes, and definitions FROM the materials.
+2. Structure your answer for exam success: definition → key points → what to write in the exam
+3. Use **bold** for every key term
+4. Use bullet points for lists
+5. Be specific — name the exact principles, processes, themes, or steps from the materials
+6. After the exam answer, add ONE memorable real-world analogy to make it stick
+${includeExplore ? '7. Add a section "## 🌍 Real World Applications" with 2-3 concrete examples from different industries' : '7. End with: "💡 Type \'explore\' to see real-world applications of this topic"'}
+
+CONVERSATION HISTORY CONTEXT: Use previous messages to understand what the student already knows and build on it. Do not repeat things already taught.`
+
+  const recentHistory = history.slice(-10)
+
+  const userPrompt = `Student question: "${question}"
+
+${hasContext ? `STUDY MATERIALS (USE THESE AS PRIMARY SOURCE):
+${context}
+
+Answer based primarily on these materials. If the materials don't cover something, say so clearly.` : `No study materials uploaded yet for this project. Answer from general knowledge but encourage the student to upload their course materials for more specific help.`}`
+
+  const result = await chat([
+    { role: 'system', content: systemPrompt },
+    ...recentHistory,
+    { role: 'user', content: userPrompt },
+  ])
+
   const duration = Date.now() - startTime
+
   await logEvent('chat', 'ORCHESTRATOR_COMPLETE', {
     topic,
     mode,
-    expertsUsed: panel.experts.map(e => e.role),
     durationMs: duration,
-    hasContext: context.length > 0,
+    hasContext,
+    contextLength: context?.length || 0,
+    chunkCount: pdfChunks.length,
   }, projectId)
 
-  // 8. Increment session count
   await incrementSession(projectId)
 
   return {
-    answer: finalAnswer,
-    provider: 'LearnOS Orchestrator',
+    answer: result.answer,
+    provider: result.provider,
     mode,
     topic,
-    expertsUsed: panel.experts.map(e => `${e.emoji} ${e.name}`),
-    hasExploreContent: panel.exploreContent.length > 0,
+    expertsUsed: ['📚 Exam Specialist', '🔍 Course Materials', '💡 Real-World Expert'],
+    hasExploreContent: mode !== 'explore',
   }
-}
-
-function buildFinalResponse(params: {
-  topic: string
-  question: string
-  examContent: string
-  exploreContent: string
-  mode: TeachingMode
-  profile: any
-  context: string
-  panel: any
-}): string {
-  const { topic, examContent, exploreContent, mode, profile, panel } = params
-
-  const lines: string[] = []
-
-  // Header
-  lines.push(`## 📚 ${topic}`)
-  lines.push('')
-
-  // Expert panel response
-  lines.push(examContent)
-
-  // Explore content (if in explore mode)
-  if (mode === 'explore' && exploreContent) {
-    lines.push('')
-    lines.push('---')
-    lines.push('### 🌍 Explore Further')
-    lines.push('*This section goes beyond exam content — great for building deep understanding.*')
-    lines.push('')
-    lines.push(exploreContent)
-  } else if (panel.exploreContent && mode !== 'explore') {
-    // Tease explore mode
-    lines.push('')
-    lines.push('---')
-    lines.push('💡 *Want to see how this topic applies in the real world? Type **"explore"** to unlock deeper expert insights.*')
-  }
-
-  // Dyslexia-friendly summary
-  if (profile.dyslexia_mode) {
-    lines.push('')
-    lines.push('---')
-    lines.push('### 🎯 Key Points to Remember')
-    lines.push(buildKeyPoints(examContent))
-  }
-
-  return lines.join('\n')
-}
-
-function buildKeyPoints(content: string): string {
-  // Extract sentences that look like key facts
-  const sentences = content
-    .split(/[.!?]+/)
-    .map(s => s.trim())
-    .filter(s => s.length > 20 && s.length < 150)
-    .slice(0, 5)
-
-  return sentences.map(s => `• ${s}`).join('\n')
-}
-
-function buildSimpleChatPrompt(profileContext: string, context: string): string {
-  return `You are LearnOS, an expert adaptive tutor. Be conversational, warm, and encouraging.
-
-${profileContext}
-
-${context ? `Study materials available:\n${context}` : 'No study materials uploaded yet.'}
-
-Keep responses concise and friendly. If the student asks to learn something, encourage them to ask a specific question so you can teach them properly.`
-}
-
-function isConversational(question: string): boolean {
-  const conversationalPatterns = [
-    /^(hi|hello|hey|thanks|thank you|ok|okay|yes|no|sure|got it|understood)/i,
-    /^(what do you think|how are you|tell me more|continue|go on|next)/i,
-    /\?$/.test(question) && question.split(' ').length < 5 ? true : false,
-  ]
-
-  const questionLower = question.toLowerCase().trim()
-
-  // Short messages are likely conversational
-  if (question.split(' ').length < 4) return true
-
-  return conversationalPatterns.some(p =>
-    typeof p === 'boolean' ? p : p.test(questionLower)
-  )
 }
