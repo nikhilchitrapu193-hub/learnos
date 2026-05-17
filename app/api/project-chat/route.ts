@@ -109,12 +109,25 @@ export async function POST(req: Request) {
       { project_id: projectId, role: 'assistant', content: result.answer },
     ])
 
-    // ── Track concept ────────────────────────────────────────
-    if (result.topic && result.topic !== 'general' && result.topic !== 'memory') {
+    // ── Track concept — only save clean short topic names ────
+    const cleanTopic = result.topic?.trim()
+    const isCleanTopic = cleanTopic &&
+      cleanTopic !== 'general' &&
+      cleanTopic !== 'memory' &&
+      cleanTopic.split(' ').length <= 6 &&  // reject full sentences
+      cleanTopic.length <= 50 &&
+      !cleanTopic.includes('?') &&
+      !cleanTopic.startsWith('from') &&
+      !cleanTopic.startsWith('what') &&
+      !cleanTopic.startsWith('how') &&
+      !cleanTopic.startsWith('forget') &&
+      !cleanTopic.startsWith('teach')
+
+    if (isCleanTopic) {
       await supabase
         .from('concept_mastery')
         .upsert(
-          { project_id: projectId, concept_name: result.topic, difficulty: 'medium' },
+          { project_id: projectId, concept_name: cleanTopic, difficulty: 'medium' },
           { onConflict: 'project_id,concept_name' }
         )
     }

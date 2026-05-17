@@ -1,66 +1,46 @@
-import {
-    NextRequest,
-    NextResponse,
-  } from "next/server";
-  
-  import { supabase } from "@/lib/supabase";
-  
-  export async function POST(
-    req: NextRequest
-  ) {
-    try {
-      const body =
-        await req.json();
-  
-      const {
-        fileId,
-        fileUrl,
-      } = body;
-  
-      if (!fileId) {
-        return NextResponse.json(
-          {
-            error:
-              "Missing fileId",
-          },
-          { status: 400 }
-        );
-      }
-  
-      // DELETE DATABASE RECORD
-      await supabase
-        .from("project_files")
-        .delete()
-        .eq("id", fileId);
-  
-      // DELETE STORAGE FILE
-      if (fileUrl) {
-        const fileName =
-          fileUrl
-            .split("/")
-            .pop();
-  
-        if (fileName) {
-          await supabase.storage
-            .from("uploads")
-            .remove([
-              fileName,
-            ]);
-        }
-      }
-  
-      return NextResponse.json({
-        success: true,
-      });
-    } catch (error: any) {
-      console.log(error);
-  
-      return NextResponse.json(
-        {
-          error:
-            error.message,
-        },
-        { status: 500 }
-      );
+// app/api/delete-project-file/route.ts
+import { NextRequest, NextResponse } from 'next/server'
+import { getSupabaseAdmin } from '@/lib/supabase-admin'
+
+export async function POST(req: NextRequest) {
+  try {
+    const { fileId, fileUrl } = await req.json()
+
+    if (!fileId) {
+      return NextResponse.json({ error: 'Missing fileId' }, { status: 400 })
     }
+
+    const supabase = getSupabaseAdmin()
+
+    // Get file details first
+    const { data: fileRecord } = await supabase
+      .from('project_files')
+      .select('storage_path, file_name, project_id')
+      .eq('id', fileId)
+      .single()
+
+    // Delete chunks from vector store
+    if (fileRecord) {
+      await supabase
+        .from('project_chunks')
+        .delete()
+        .eq('project_id', fileRecord.project_id)
+        .eq('file_name', fileRecord.file_name)
+
+      // Delete from storage if path exists
+      if (fileRecord.storage_path) {
+        await supabase.storage
+          .from('project-files')
+          .remove([fileRecord.storage_path])
+      }
+    }
+
+    // Delete file record
+    await supabase.from('project_files').delete().eq('id', fileId)
+
+    return NextResponse.json({ success: true })
+  } catch (error: any) {
+    console.log(error)
+    return NextResponse.json({ error: error.message }, { status: 500 })
   }
+}

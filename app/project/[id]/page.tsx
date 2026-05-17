@@ -25,6 +25,15 @@ export default function ProjectPage() {
   useEffect(() => {
     loadFiles();
     loadMessages();
+
+    // Pre-fill message from URL param (set when clicking Study from roadmap)
+    if (typeof window !== 'undefined') {
+      const urlParams = new URLSearchParams(window.location.search)
+      const prefillMessage = urlParams.get('message')
+      if (prefillMessage) {
+        setQuestion(decodeURIComponent(prefillMessage))
+      }
+    }
   }, []);
 
   useEffect(() => {
@@ -317,7 +326,7 @@ export default function ProjectPage() {
           lineHeight: 1.6,
         }}>
           💡 <strong style={{ color: "#94a3b8" }}>Memory commands:</strong>
-          <br />Type "forget that", "delete my last message", or "clear chat history" to manage your memory
+          <br />"forget that" · "clear chat history" · "forget [topic]"
         </div>
 
         {/* Upload */}
@@ -481,9 +490,11 @@ export default function ProjectPage() {
               <div style={{ display: "flex", gap: 10, justifyContent: "center", flexWrap: "wrap" }}>
                 {[
                   "Teach me the basics",
+                  "Teach me from lesson 1",
                   "What are the key concepts?",
-                  "Give me an overview",
                   "What should I know for the exam?",
+                  "Give me a summary of everything",
+                  "What topics are most important?",
                 ].map((suggestion) => (
                   <button
                     key={suggestion}
@@ -521,8 +532,6 @@ export default function ProjectPage() {
                 borderRadius: msg.role === "user" ? "18px 18px 4px 18px" : "18px 18px 18px 4px",
                 border: "1px solid #1e293b",
               }}>
-
-                {/* Message header */}
                 <div style={{
                   fontSize: 11,
                   color: msg.role === "user" ? "#93c5fd" : "#64748b",
@@ -570,7 +579,6 @@ export default function ProjectPage() {
                   )}
                 </div>
 
-                {/* Message content with markdown */}
                 <div style={{ fontSize: 14 }}>
                   {msg.role === "user" ? (
                     <div style={{ lineHeight: 1.7, color: 'white' }}>{getMessageContent(msg)}</div>
@@ -580,7 +588,6 @@ export default function ProjectPage() {
                     </ReactMarkdown>
                   )}
                 </div>
-
               </div>
             </div>
           ))}
@@ -595,11 +602,10 @@ export default function ProjectPage() {
                 maxWidth: "78%",
               }}>
                 <div style={{ color: "#38bdf8", marginBottom: 8, fontSize: 12 }}>
-                  Expert panel thinking...
+                  Thinking...
                 </div>
                 <div style={{ color: "#64748b", lineHeight: 2, fontSize: 13 }}>
-                  • Identifying topic and relevant experts<br />
-                  • Retrieving from knowledge base<br />
+                  • Retrieving from your knowledge base<br />
                   • Filtering and verifying content<br />
                   • Crafting personalised response
                 </div>
@@ -622,7 +628,7 @@ export default function ProjectPage() {
               onChange={(e) => setQuestion(e.target.value)}
               onKeyDown={handleKeyDown}
               rows={3}
-              placeholder='Ask anything... (Enter to send, Shift+Enter for new line). Try "forget that" to delete memory.'
+              placeholder='Ask anything... (Enter to send, Shift+Enter for new line)'
               style={{
                 flex: 1,
                 background: "#111827",
@@ -731,8 +737,7 @@ export default function ProjectPage() {
           </div>
           <div style={{ display: "flex", flexDirection: "column", gap: 6, fontSize: 11, color: "#94a3b8", lineHeight: 1.7 }}>
             <div><strong style={{ color: "#f59e0b" }}>"forget that"</strong> — delete last exchange</div>
-            <div><strong style={{ color: "#f59e0b" }}>"delete my last message"</strong> — same</div>
-            <div><strong style={{ color: "#f59e0b" }}>"forget [topic name]"</strong> — remove from concept map</div>
+            <div><strong style={{ color: "#f59e0b" }}>"forget [topic]"</strong> — remove from concept map</div>
             <div><strong style={{ color: "#f59e0b" }}>"clear chat history"</strong> — fresh start</div>
             <div><strong style={{ color: "#f59e0b" }}>"clear quiz history"</strong> — reset scores</div>
           </div>
@@ -749,11 +754,11 @@ export default function ProjectPage() {
             How to use
           </div>
           <div style={{ display: "flex", flexDirection: "column", gap: 10, fontSize: 12, color: "#94a3b8", lineHeight: 1.6 }}>
-            <div>📄 <strong style={{ color: "#e2e8f0" }}>Upload PDFs</strong> — study materials become the AI knowledge base</div>
-            <div>💬 <strong style={{ color: "#e2e8f0" }}>Ask anything</strong> — experts teach from multiple angles</div>
-            <div>🌍 <strong style={{ color: "#e2e8f0" }}>Type "explore"</strong> — unlock real-world applications</div>
+            <div>📄 <strong style={{ color: "#e2e8f0" }}>Upload PDFs</strong> — becomes the AI knowledge base</div>
+            <div>💬 <strong style={{ color: "#e2e8f0" }}>Ask anything</strong> — AI teaches from your materials</div>
+            <div>🌍 <strong style={{ color: "#e2e8f0" }}>Type "explore"</strong> — real-world applications</div>
             <div>🧠 <strong style={{ color: "#e2e8f0" }}>Take quizzes</strong> — track weak concepts</div>
-            <div>📊 <strong style={{ color: "#e2e8f0" }}>Check progress</strong> — see your proficiency score</div>
+            <div>🗺️ <strong style={{ color: "#e2e8f0" }}>Course Roadmap</strong> — in Progress tab</div>
           </div>
         </div>
 
@@ -773,6 +778,21 @@ export default function ProjectPage() {
             }}
           >
             📊 View Progress Dashboard
+          </button>
+          <button
+            onClick={() => router.push(`/project/${id}/overview?tab=roadmap`)}
+            style={{
+              padding: "10px 16px",
+              background: "#15803d22",
+              border: "1px solid #22c55e44",
+              borderRadius: 10,
+              color: "#22c55e",
+              cursor: "pointer",
+              fontSize: 13,
+              textAlign: "left",
+            }}
+          >
+            🗺️ Course Roadmap
           </button>
           <button
             onClick={() => router.push(`/project/${id}/quiz`)}

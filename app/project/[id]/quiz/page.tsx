@@ -1,7 +1,7 @@
 // app/project/[id]/quiz/page.tsx
 "use client"
 
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import { useParams, useRouter } from "next/navigation"
 import { getMasteryColor } from "@/lib/spaced-repetition"
 
@@ -33,10 +33,22 @@ export default function QuizPage() {
   const [score, setScore] = useState(0)
   const [answers, setAnswers] = useState<{ correct: boolean; concept: string }[]>([])
   const [generating, setGenerating] = useState(false)
-  const [topic, setTopic] = useState("")
   const [difficulty, setDifficulty] = useState("mixed")
   const [quizDone, setQuizDone] = useState(false)
   const [startTime, setStartTime] = useState<number>(0)
+
+  const [topic, setTopic] = useState(() => {
+    if (typeof window !== 'undefined') {
+      return new URLSearchParams(window.location.search).get('topic') || ''
+    }
+    return ''
+  })
+
+  useEffect(() => {
+    if (topic && !quiz && !generating) {
+      generateQuiz()
+    }
+  }, [])
 
   async function generateQuiz() {
     setGenerating(true)
@@ -158,6 +170,18 @@ export default function QuizPage() {
           ← Overview
         </button>
         <div style={{ fontSize: 20, fontWeight: "bold" }}>🧠 Practice Quiz</div>
+        {topic && (
+          <div style={{
+            fontSize: 12,
+            padding: "4px 12px",
+            background: "#7c3aed22",
+            border: "1px solid #7c3aed44",
+            borderRadius: 99,
+            color: "#a78bfa",
+          }}>
+            📌 {topic}
+          </div>
+        )}
         <button
           onClick={() => router.push(`/project/${projectId}`)}
           style={{
@@ -183,39 +207,59 @@ export default function QuizPage() {
       <div style={{ padding: "40px 32px", maxWidth: 800, margin: "0 auto" }}>
 
         {/* QUIZ SETUP */}
-        {!quiz && (
+        {!quiz && !generating && (
           <div style={{
             background: "#0f172a",
             border: "1px solid #1e293b",
             borderRadius: 20,
             padding: 40,
           }}>
-            <h2 style={{ margin: "0 0 8px", fontSize: 24 }}>Start a Practice Session</h2>
+            <h2 style={{ margin: "0 0 8px", fontSize: 24 }}>
+              {topic ? `Quiz: ${topic}` : 'Start a Practice Session'}
+            </h2>
+
+            {topic && (
+              <div style={{
+                marginBottom: 16,
+                fontSize: 13,
+                color: '#a78bfa',
+                background: '#7c3aed22',
+                padding: '8px 14px',
+                borderRadius: 8,
+                display: 'inline-block',
+                border: '1px solid #7c3aed33',
+              }}>
+                📌 Topic locked from roadmap: <strong>{topic}</strong>
+              </div>
+            )}
+
             <p style={{ color: "#94a3b8", margin: "0 0 32px", lineHeight: 1.7 }}>
               Questions are generated from your uploaded study materials.
-              Wrong answers just help us figure out what to review — no pressure!
+              Wrong answers help us figure out what to review — no pressure!
             </p>
 
-            <div style={{ marginBottom: 20 }}>
-              <label style={{ fontSize: 13, color: "#94a3b8", display: "block", marginBottom: 8 }}>
-                Topic (optional — leave blank for a general quiz)
-              </label>
-              <input
-                value={topic}
-                onChange={(e) => setTopic(e.target.value)}
-                placeholder="e.g. PRINCE2 Principles, Project Board roles..."
-                style={{
-                  width: "100%",
-                  padding: "14px",
-                  background: "#1e293b",
-                  border: "1px solid #334155",
-                  borderRadius: 10,
-                  color: "white",
-                  fontSize: 14,
-                  boxSizing: "border-box",
-                }}
-              />
-            </div>
+            {!topic && (
+              <div style={{ marginBottom: 20 }}>
+                <label style={{ fontSize: 13, color: "#94a3b8", display: "block", marginBottom: 8 }}>
+                  Topic (optional — leave blank for a general quiz)
+                </label>
+                <input
+                  value={topic}
+                  onChange={(e) => setTopic(e.target.value)}
+                  placeholder="e.g. PRINCE2 Principles, Risk Management..."
+                  style={{
+                    width: "100%",
+                    padding: "14px",
+                    background: "#1e293b",
+                    border: "1px solid #334155",
+                    borderRadius: 10,
+                    color: "white",
+                    fontSize: 14,
+                    boxSizing: "border-box",
+                  }}
+                />
+              </div>
+            )}
 
             <div style={{ marginBottom: 32 }}>
               <label style={{ fontSize: 13, color: "#94a3b8", display: "block", marginBottom: 8 }}>
@@ -249,17 +293,36 @@ export default function QuizPage() {
               style={{
                 width: "100%",
                 padding: "16px",
-                background: generating ? "#475569" : "#7c3aed",
+                background: "#7c3aed",
                 border: "none",
                 borderRadius: 12,
                 color: "white",
                 fontWeight: "bold",
                 fontSize: 16,
-                cursor: generating ? "not-allowed" : "pointer",
+                cursor: "pointer",
               }}
             >
-              {generating ? "⏳ Generating your quiz..." : "🚀 Generate Quiz"}
+              🚀 Generate Quiz
             </button>
+          </div>
+        )}
+
+        {/* GENERATING STATE */}
+        {generating && (
+          <div style={{
+            background: "#0f172a",
+            border: "1px solid #1e293b",
+            borderRadius: 20,
+            padding: 60,
+            textAlign: "center",
+          }}>
+            <div style={{ fontSize: 40, marginBottom: 16 }}>🧠</div>
+            <div style={{ color: "#94a3b8", fontSize: 15, marginBottom: 8 }}>
+              {topic ? `Generating quiz on "${topic}"...` : 'Generating your quiz...'}
+            </div>
+            <div style={{ color: "#64748b", fontSize: 13 }}>
+              Reading your study materials and crafting questions
+            </div>
           </div>
         )}
 
@@ -465,6 +528,9 @@ export default function QuizPage() {
             <h2 style={{ fontSize: 28, margin: "0 0 8px" }}>
               {score} / {quiz.questions.length} correct
             </h2>
+            {topic && (
+              <div style={{ fontSize: 13, color: "#a78bfa", marginBottom: 12 }}>Topic: {topic}</div>
+            )}
             <div style={{ fontSize: 15, color: "#94a3b8", marginBottom: 32, lineHeight: 1.7 }}>
               {score >= quiz.questions.length * 0.8
                 ? "Excellent work! You're really getting this."
@@ -472,7 +538,7 @@ export default function QuizPage() {
                 ? "Good progress! Keep going."
                 : score >= quiz.questions.length * 0.4
                 ? "You're learning! Review the weak areas and try again."
-                : "This is a tough topic — let's review the material together in the tutor."}
+                : "This is a tough topic — let's review it together in the tutor."}
             </div>
 
             {/* Per-question results */}
@@ -507,7 +573,12 @@ export default function QuizPage() {
 
             <div style={{ display: "flex", gap: 12 }}>
               <button
-                onClick={() => { setQuiz(null); setQuizDone(false) }}
+                onClick={() => {
+                  setQuiz(null)
+                  setQuizDone(false)
+                  setAnswers([])
+                  setScore(0)
+                }}
                 style={{
                   flex: 1,
                   padding: "14px",
@@ -519,10 +590,10 @@ export default function QuizPage() {
                   fontSize: 14,
                 }}
               >
-                Try Another Quiz
+                Try Again
               </button>
               <button
-                onClick={() => router.push(`/project/${projectId}`)}
+                onClick={() => router.push(`/project/${projectId}${topic ? `?message=${encodeURIComponent(`Teach me more about ${topic}`)}` : ''}`)}
                 style={{
                   flex: 1,
                   padding: "14px",
