@@ -24,44 +24,34 @@ export type OrchestratorOutput = {
   hasExploreContent: boolean
 }
 
-// Only pure greetings skip teaching flow
 function isConversational(question: string): boolean {
   const q = question.toLowerCase().trim()
   const greetings = ['hi', 'hello', 'hey', 'thanks', 'thank you', 'ok', 'okay', 'great', 'got it', 'understood', 'cool', 'nice', 'perfect', 'awesome', 'good', 'yes', 'no', 'yep', 'nope']
   if (q.split(' ').length <= 2 && greetings.some(g => q === g || q.startsWith(g + ' '))) return true
 
-  // Anything requesting teaching, explanation, or content is NOT conversational
   const teachingKeywords = ['teach', 'learn', 'explain', 'what is', 'what are', 'what was', 'how does', 'how do', 'help me', 'tell me', 'describe', 'define', 'show me', 'give me', 'start', 'begin', 'lesson', 'course', 'exam', 'quiz', 'test', 'study', 'understand', 'practice', 'master', 'chapter', 'topic', 'concept', 'principle', 'theme', 'process', 'next', 'continue', 'more', 'explore', 'previous', 'last', 'progress', 'level', 'results', 'from scratch', 'day 1', 'overview', 'summary', 'recap', 'review', 'which', 'who', 'when', 'where', 'why']
   if (teachingKeywords.some(kw => q.includes(kw))) return false
 
-  // Short questions that aren't greetings go to teaching
   if (q.split(' ').length <= 4) return false
 
   return false
 }
 
-// Extract clean topic name — never returns raw questions
 function extractCleanTopic(question: string, lastTopic: string | null, context: string): string {
   const q = question.toLowerCase().trim()
 
-  // Reference to previous topic
   const prevRefs = ['previous', 'last topic', 'that topic', 'just taught', 'what you taught', 'same topic']
   if (lastTopic && prevRefs.some(p => q.includes(p))) return lastTopic
 
-  // Explore = same topic
   if (q === 'explore' || q.startsWith('explore ')) return lastTopic || 'General'
 
-  // Continuation phrases
-  const continuationPhrases = ['what next', 'next step', 'continue', 'go on', 'and then', 'tell me more', 'next lesson', 'next topic', 'what about next', 'carry on']
+  const continuationPhrases = ['what next', 'next step', 'continue', 'go on', 'and then', 'tell me more', 'next lesson', 'next topic', 'carry on']
   if (lastTopic && continuationPhrases.some(p => q.includes(p))) return lastTopic
 
-  // Meta questions about progress/level — not a new topic
   const metaQuestions = ['what did we cover', 'what topics', 'which topic', 'what level', 'my progress', 'what have i learned', 'quiz results', 'start fresh', 'from scratch', 'day 1', 'day one', 'master prince', 'master the', 'help me master', 'help me learn']
   if (metaQuestions.some(p => q.includes(p))) return lastTopic || 'General'
 
-  // Known subject areas — always prefer these
   const subjectMap: [string, string][] = [
-    // PRINCE2 specific
     ['starting up a project', 'Starting Up a Project'],
     ['initiating a project', 'Initiating a Project'],
     ['directing a project', 'Directing a Project'],
@@ -89,10 +79,11 @@ function extractCleanTopic(question: string, lastTopic: string | null, context: 
     ['scrum', 'Scrum'],
     ['burn-down', 'Burn-down Charts'],
     ['burn-up', 'Burn-up Charts'],
+    ['release management', 'Release Management'],
+    ['issue management', 'Issue Management'],
     ['prince2 agile', 'PRINCE2 Agile'],
     ['prince2', 'PRINCE2'],
     ['agile', 'Agile Methods'],
-    // General subjects
     ['six sigma', 'Six Sigma'],
     ['pmp', 'PMP'],
     ['waterfall', 'Waterfall'],
@@ -116,7 +107,6 @@ function extractCleanTopic(question: string, lastTopic: string | null, context: 
     if (q.includes(key)) return label
   }
 
-  // If we have PDF context, try to extract topic from the first heading in context
   if (context && context.length > 50) {
     const headingMatch = context.match(/\b([A-Z][a-zA-Z\s]{3,40})\b/)
     if (headingMatch) {
@@ -125,19 +115,152 @@ function extractCleanTopic(question: string, lastTopic: string | null, context: 
     }
   }
 
-  // Keep last topic if question is vague
   if (lastTopic && q.split(' ').length <= 6) return lastTopic
 
-  // Fallback: never return raw question — return generic or last topic
   return lastTopic || 'General'
 }
 
-// Build a readable summary of what was taught recently
 function buildTaughtSummary(history: ChatMessage[]): string {
   const aiMessages = history.filter(m => m.role === 'assistant').slice(-6)
   if (aiMessages.length === 0) return 'Nothing taught yet — this is the first lesson.'
 
-  // Pull first meaningful line from each AI response
   const summaries = aiMessages
     .map(m => {
-      const lines = m.content.split('\n').map(l => l.repl
+      const lines = m.content.split('\n').map((l: string) => l.replace(/[#*`]/g, '').trim()).filter((l: string) => l.length > 10)
+      return lines[0] || ''
+    })
+    .filter((s: string) => s.length > 5)
+    .slice(-3)
+
+  if (summaries.length === 0) return 'Some material has been covered — see conversation history.'
+  return `Recent lessons: ${summaries.join(' → ')}`
+}
+
+export async function orchestrate(input: OrchestratorInput): Promise<OrchestratorOutput> {
+  const { projectId, question, history, context, pdfChunks, mode = 'exam', lastTopic = null } = input
+  const startTime = Date.now()
+
+  const profile = await getLearnerProfile(projectId)
+  const profileContext = profileToPromptContext(profile)
+
+  if (isConversational(question)) {
+    const result = await chat([
+      {
+        role: 'system',
+        content: `You are LearnOS, a warm and encouraging adaptive tutor. Be friendly and brief.
+${profileContext}
+${lastTopic ? `The student is currently studying: ${lastTopic}` : ''}
+Build naturally on what has already been discussed. Never say "please upload materials" — they are already uploaded.`,
+      },
+      ...history.slice(-4),
+      { role: 'user', content: question },
+    ])
+    return {
+      answer: result.answer,
+      provider: result.provider,
+      mode: 'chat',
+      topic: lastTopic || 'general',
+      expertsUsed: [],
+      hasExploreContent: false,
+    }
+  }
+
+  const topic = extractCleanTopic(question, lastTopic, context)
+  const hasContext = context && context.length > 100
+  const includeExplore = mode === 'explore'
+  const taughtSummary = buildTaughtSummary(history)
+  const isFirstLesson = history.filter(m => m.role === 'assistant').length === 0
+
+  const dyslexiaHint = profile.dyslexia_mode
+    ? 'DYSLEXIA MODE: Short sentences only. Bold every key term. Bullet points for all lists. Give concrete example before abstract rule. Never dense paragraphs.'
+    : ''
+
+  const paceHint = profile.pace === 'slow'
+    ? 'PACE: Slow and thorough. One concept per response. Check understanding.'
+    : profile.pace === 'fast'
+    ? 'PACE: Fast learner. Be concise, skip basics, go deeper.'
+    : ''
+
+  const firstLessonInstructions = isFirstLesson
+    ? `FIRST LESSON: The student is starting from scratch. Begin with:
+1. A brief welcome (1 sentence)
+2. What subject area this is and what the overall goal is
+3. The very first foundational concept from the study materials
+4. End by asking: "Ready to continue to the next concept?"
+Keep it focused — do not dump everything at once.`
+    : ''
+
+  const systemPrompt = `You are LearnOS, an expert adaptive tutor. Your job is to help ANY student master ANY subject using their uploaded study materials.
+
+${dyslexiaHint}
+${paceHint}
+${profileContext}
+${firstLessonInstructions}
+
+WHAT HAS BEEN COVERED SO FAR:
+${taughtSummary}
+${lastTopic ? `Last topic: ${lastTopic}` : 'No topics covered yet — this is the beginning.'}
+
+ABSOLUTE RULES — never break these:
+1. NEVER say "please upload your course materials" — they are already uploaded and shown below.
+2. NEVER hallucinate. If content is not in the study materials, say: "This isn't in your uploaded materials, but generally..."
+3. NEVER repeat what is already in the conversation history above.
+4. For "what next" / "continue" questions → build on the last topic naturally, don't start over.
+5. For "which topics did you teach" / "what did we cover" → summarise ONLY from the actual conversation history. Never invent topics.
+6. For "what is my level" / "my progress" → mention only topics already covered in this conversation. Never invent scores or levels.
+7. For "from scratch" / "day 1" / "start fresh" → treat as the student's first ever lesson. Start from the most foundational concept in the materials.
+
+TEACHING STRUCTURE (use this every time):
+- **Definition**: exact definition from the study materials
+- **Key exam points**: 3-5 bullet points of what to know for the exam
+- **Real-world analogy**: one sentence that makes it memorable
+${includeExplore ? '- **🌍 Real World Applications**: 2-3 concrete examples from different industries/contexts' : '- End with: "💡 Type \'explore\' to see how this topic appears in the real world."'}
+
+FORMATTING:
+- Bold every key term on first use
+- Use bullet points for lists
+- Max 350 words for exam mode
+- Headings: ## for main sections
+
+${hasContext ? 'ANTI-HALLUCINATION: Base your answer ONLY on the study materials below. If the student asks something not covered, say so honestly.' : 'NOTE: No study material was found for this specific query. Answer from general knowledge and note this to the student.'}`
+
+  const userPrompt = `Student question: "${question}"
+
+${hasContext
+    ? `STUDY MATERIALS (PRIMARY SOURCE — use these above all else):
+${context}
+
+Your answer must be grounded in these materials.`
+    : `No matching study material found. Answer from general knowledge about "${topic}" and note this clearly.`}`
+
+  const result = await chat([
+    { role: 'system', content: systemPrompt },
+    ...history.slice(-8),
+    { role: 'user', content: userPrompt },
+  ])
+
+  const duration = Date.now() - startTime
+
+  await logEvent('chat', 'ORCHESTRATOR_COMPLETE', {
+    topic,
+    mode,
+    durationMs: duration,
+    hasContext,
+    contextLength: context?.length || 0,
+    chunkCount: pdfChunks.length,
+    lastTopic,
+    isFirstLesson,
+    questionLength: question.length,
+  }, projectId)
+
+  await incrementSession(projectId)
+
+  return {
+    answer: result.answer,
+    provider: result.provider,
+    mode,
+    topic,
+    expertsUsed: ['📚 Exam Specialist', '🔍 Course Materials', '💡 Real-World Expert'],
+    hasExploreContent: mode !== 'explore',
+  }
+}
