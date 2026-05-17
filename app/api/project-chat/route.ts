@@ -1,6 +1,6 @@
 // app/api/project-chat/route.ts
 import { NextResponse } from 'next/server'
-import { getSupabaseAdmin } from '@/lib/supabase'
+import { getSupabaseAdmin } from '@/lib/supabase-admin'
 import { retrieveContext, formatContextForPrompt } from '@/lib/retrieval'
 import { orchestrate, TeachingMode } from '@/lib/orchestrator'
 import { logEvent } from '@/lib/logger'
@@ -21,7 +21,7 @@ export async function POST(req: Request) {
 
     const supabase = getSupabaseAdmin()
 
-    // ── Check for memory operation requests ──────────────────
+    // ── Memory operations ────────────────────────────────────
     const memoryIntent = detectMemoryIntent(question)
     if (memoryIntent.operation !== 'none') {
       const memoryResponse = await executeMemoryOperation(
@@ -29,13 +29,10 @@ export async function POST(req: Request) {
         memoryIntent.operation,
         memoryIntent.target
       )
-
-      // Save this exchange to chat (so user can see the confirmation)
       await supabase.from('project_messages').insert([
         { project_id: projectId, role: 'user', content: question },
         { project_id: projectId, role: 'assistant', content: memoryResponse },
       ])
-
       return NextResponse.json({
         answer: memoryResponse,
         provider: 'Memory Manager',
@@ -46,7 +43,7 @@ export async function POST(req: Request) {
       })
     }
 
-    // ── Normal teaching flow ─────────────────────────────────
+    // ── Teaching mode ────────────────────────────────────────
     const teachingMode: TeachingMode =
       question.toLowerCase().trim() === 'explore' ||
       question.toLowerCase().includes('explore this') ||
@@ -54,40 +51,66 @@ export async function POST(req: Request) {
         ? 'explore'
         : 'exam'
 
-    // Load chat history
+    // ── Load full chat history ───────────────────────────────
     const { data: history } = await supabase
       .from('project_messages')
       .select('role, content')
       .eq('project_id', projectId)
       .order('created_at', { ascending: true })
-      .limit(20)
+      .limit(30)
 
-    // Retrieve context from knowledge base
-    const chunks = await retrieveContext(projectId, question)
+    const historyMessages = (history ?? []).map(m => ({
+      role: m.role as 'user' | 'assistant',
+      content: m.content,
+    }))
+
+    // ── Build smart retrieval query ──────────────────────────
+    // For short/vague questions, use last AI topic + question together
+    const shortQuestion = question.trim().split(' ').length <= 5
+    const lastAiMessage = historyMessages.filter(m => m.role === 'assistant').slice(-1)[0]
+    
+    let retrievalQuery = question
+    if (shortQuestion && lastAiMessage) {
+      // Expand short queries using recent context
+      const lastContent = lastAiMessage.content.slice(0, 200)
+      retrievalQuery = `${question} ${lastContent}`
+    }
+
+    // ── Retrieve PDF context ─────────────────────────────────
+    const chunks = await retrieveContext(projectId, retrievalQuery)
     const context = formatContextForPrompt(chunks)
     const pdfChunks = chunks.map(c => c.content)
 
-    // Run through orchestrator
+    // ── Get last taught topic for continuity ─────────────────
+    const { data: lastConcept } = await supabase
+      .from('concept_mastery')
+      .select('concept_name')
+      .eq('project_id', projectId)
+      .order('created_at', { ascending: false })
+      .limit(1)
+      .single()
+
+    const lastTopic = lastConcept?.concept_name || null
+
+    // ── Orchestrate ──────────────────────────────────────────
     const result = await orchestrate({
       projectId,
       question,
-      history: (history ?? []).map(m => ({
-        role: m.role as 'user' | 'assistant',
-        content: m.content,
-      })),
+      history: historyMessages,
       context,
       pdfChunks,
       mode: teachingMode,
+      lastTopic,
     })
 
-    // Save messages
+    // ── Save messages ────────────────────────────────────────
     await supabase.from('project_messages').insert([
       { project_id: projectId, role: 'user', content: question },
       { project_id: projectId, role: 'assistant', content: result.answer },
     ])
 
-    // Track concept
-    if (result.topic && result.topic !== 'general') {
+    // ── Track concept ────────────────────────────────────────
+    if (result.topic && result.topic !== 'general' && result.topic !== 'memory') {
       await supabase
         .from('concept_mastery')
         .upsert(
@@ -100,6 +123,8 @@ export async function POST(req: Request) {
       topic: result.topic,
       mode: result.mode,
       provider: result.provider,
+      contextChunks: chunks.length,
+      questionLength: question.length,
     }, projectId)
 
     return NextResponse.json({

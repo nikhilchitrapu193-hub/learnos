@@ -1,6 +1,6 @@
 // app/api/quiz/route.ts
 import { NextResponse } from 'next/server'
-import { getSupabaseAdmin } from '@/lib/supabase'
+import { getSupabaseAdmin } from '@/lib/supabase-admin'
 import { retrieveContext, formatContextForPrompt } from '@/lib/retrieval'
 import { chat } from '@/lib/ai'
 import { logEvent } from '@/lib/logger'

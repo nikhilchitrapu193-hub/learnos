@@ -1,5 +1,5 @@
 // lib/logger.ts
-import { getSupabaseAdmin } from './supabase'
+import { getSupabaseAdmin } from './supabase-admin'
 
 export type LogCategory = 'upload' | 'chat' | 'quiz' | 'error' | 'auth' | 'system'
 

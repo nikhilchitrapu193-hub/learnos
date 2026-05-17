@@ -1,5 +1,5 @@
 // lib/learner-profile.ts
-import { getSupabaseAdmin } from './supabase'
+import { getSupabaseAdmin } from './supabase-admin'
 
 export type LearnerProfile = {
   id: string

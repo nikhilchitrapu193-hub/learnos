@@ -1,7 +1,7 @@
 // app/api/health/route.ts
 // Read-only health check — never modifies anything
 import { NextResponse } from 'next/server'
-import { getSupabaseAdmin } from '@/lib/supabase'
+import { getSupabaseAdmin } from '@/lib/supabase-admin'
 
 export async function GET() {
   const checks: Record<string, { ok: boolean; detail: string }> = {}

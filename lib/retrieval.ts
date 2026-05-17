@@ -1,5 +1,5 @@
 // lib/retrieval.ts
-import { getSupabaseAdmin } from './supabase'
+import { getSupabaseAdmin } from './supabase-admin'
 import { generateEmbedding } from './embeddings'
 
 export type RetrievedChunk = {

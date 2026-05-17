@@ -1,9 +1,10 @@
 // app/api/projects/route.ts
 import { NextResponse } from 'next/server'
-import { supabaseAdmin } from '@/lib/supabase'
+import { getSupabaseAdmin } from '@/lib/supabase-admin'
 
 export async function GET() {
-  const { data, error } = await supabaseAdmin
+  const supabase = getSupabaseAdmin()
+  const { data, error } = await supabase
     .from('projects')
     .select('*')
     .order('created_at', { ascending: false })
@@ -14,12 +15,12 @@ export async function GET() {
 
 export async function POST(req: Request) {
   const { name, description } = await req.json()
-
   if (!name?.trim()) {
     return NextResponse.json({ error: 'Project name is required' }, { status: 400 })
   }
 
-  const { data, error } = await supabaseAdmin
+  const supabase = getSupabaseAdmin()
+  const { data, error } = await supabase
     .from('projects')
     .insert({ name: name.trim(), description: description?.trim() ?? null })
     .select()

@@ -1,6 +1,6 @@
 // app/api/overview/route.ts
 import { NextResponse } from 'next/server'
-import { getSupabaseAdmin } from '@/lib/supabase'
+import { getSupabaseAdmin } from '@/lib/supabase-admin'
 
 export async function GET(req: Request) {
   const { searchParams } = new URL(req.url)

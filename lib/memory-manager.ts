@@ -2,7 +2,7 @@
 // Handles precise memory deletion — chat, concepts, quiz history
 // NEVER touches: project_chunks, project_files, storage, system tables
 
-import { getSupabaseAdmin } from './supabase'
+import { getSupabaseAdmin } from './supabase-admin'
 import { logEvent } from './logger'
 
 export type MemoryOperation =

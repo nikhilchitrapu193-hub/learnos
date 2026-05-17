@@ -1,5 +1,5 @@
 // lib/ingestion.ts
-import { getSupabaseAdmin } from './supabase'
+import { getSupabaseAdmin } from './supabase-admin'
 import { generateEmbeddingsBatch } from './embeddings'
 
 const CHUNK_SIZE = 800
