@@ -121,19 +121,38 @@ function extractCleanTopic(question: string, lastTopic: string | null, context: 
 }
 
 function buildTaughtSummary(history: ChatMessage[]): string {
-  const aiMessages = history.filter(m => m.role === 'assistant').slice(-6)
+  const aiMessages = history.filter(m => m.role === 'assistant').slice(-8)
   if (aiMessages.length === 0) return 'Nothing taught yet — this is the first lesson.'
 
-  const summaries = aiMessages
-    .map(m => {
-      const lines = m.content.split('\n').map((l: string) => l.replace(/[#*`]/g, '').trim()).filter((l: string) => l.length > 10)
-      return lines[0] || ''
-    })
-    .filter((s: string) => s.length > 5)
-    .slice(-3)
+  // Extract meaningful content: look for bold terms (** wrapped) as topic indicators
+  // This is more reliable than grabbing the first line which may start with "From", "Let's", etc.
+  const topics: string[] = []
+  for (const msg of aiMessages) {
+    // Extract **bold terms** — these are the key concepts being taught
+    const boldTerms = [...msg.content.matchAll(/\*\*([^*]{3,40})\*\*/g)]
+      .map(m => m[1].trim())
+      .filter(t => t.split(' ').length <= 5)
+      .slice(0, 2)
+    topics.push(...boldTerms)
+  }
 
-  if (summaries.length === 0) return 'Some material has been covered — see conversation history.'
-  return `Recent lessons: ${summaries.join(' → ')}`
+  const unique = [...new Set(topics)].slice(-6)
+  if (unique.length === 0) {
+    // Fallback: first non-trivial line that isn't a filler starter
+    const lines = aiMessages
+      .map(m => {
+        const firstLine = m.content.split('\n')
+          .map(l => l.replace(/[#*`]/g, '').trim())
+          .find(l => l.length > 15 && !/^(from|let'?s|here|great|sure|okay|now|next|to|in|the|this|a |an )/i.test(l))
+        return firstLine || ''
+      })
+      .filter(Boolean)
+      .slice(-3)
+    if (lines.length === 0) return 'Some material has been covered — see conversation history.'
+    return `Recent lessons covered: ${lines.join(' → ')}`
+  }
+
+  return `Key concepts taught so far: ${unique.join(', ')}`
 }
 
 // NEW: Use detected_level (from calibration) not self_reported_level
@@ -233,7 +252,7 @@ Build naturally on what has already been discussed. Never say "please upload mat
 Keep it focused — do not dump everything at once.`
     : ''
 
-  const systemPrompt = `You are LearnOS, an expert adaptive tutor. Your job is to help ANY student master ANY subject using their uploaded study materials.
+const systemPrompt = `You are LearnOS, an expert adaptive tutor. Your job is to help ANY student master ANY subject using their uploaded study materials.
 
 ${dyslexiaHint}
 ${paceHint}
@@ -243,16 +262,17 @@ ${firstLessonInstructions}
 
 WHAT HAS BEEN COVERED SO FAR:
 ${taughtSummary}
-${lastTopic ? `Last topic: ${lastTopic}` : 'No topics covered yet — this is the beginning.'}
+${lastTopic ? `Last topic taught: ${lastTopic}` : 'No topics covered yet — this is the beginning.'}
 
 ABSOLUTE RULES — never break these:
 1. NEVER say "please upload your course materials" — they are already uploaded and shown below.
 2. NEVER hallucinate. If content is not in the study materials, say: "This isn't in your uploaded materials, but generally..."
-3. NEVER repeat what is already in the conversation history above.
-4. For "what next" / "continue" questions → build on the last topic naturally, don't start over.
-5. For "which topics did you teach" / "what did we cover" → summarise ONLY from the actual conversation history. Never invent topics.
-6. For "what is my level" / "my progress" → mention only topics already covered in this conversation. Never invent scores or levels.
+3. NEVER re-introduce or re-explain concepts already listed in "WHAT HAS BEEN COVERED SO FAR" — treat those as known by the student.
+4. For "what next" / "continue" / "next" → move to the NEXT concept not yet covered. Never repeat the last topic.
+5. For "which topics did you teach" / "what did we cover" → list ONLY the concepts from "WHAT HAS BEEN COVERED SO FAR". Never invent topics.
+6. For "what is my level" / "my progress" → reference only real covered topics. Never invent scores.
 7. For "from scratch" / "day 1" / "start fresh" → treat as the student's first ever lesson. Start from the most foundational concept in the materials.
+8. DEVIATIONS ARE OK: if the student asks about a side topic, answer it fully, then offer to return: "Want to continue where we left off on [lastTopic]?"
 
 TEACHING STRUCTURE (use this every time):
 - **Definition**: exact definition from the study materials

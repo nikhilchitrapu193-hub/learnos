@@ -82,15 +82,24 @@ export async function POST(req: Request) {
     const pdfChunks = chunks.map(c => c.content)
 
     // ── Get last taught topic for continuity ─────────────────
-    const { data: lastConcept } = await supabase
+    // Fetch several recent concepts and pick the first clean one (filters out "From", single words, etc)
+    const { data: recentConcepts } = await supabase
       .from('concept_mastery')
       .select('concept_name')
       .eq('project_id', projectId)
       .order('created_at', { ascending: false })
-      .limit(1)
-      .single()
+      .limit(10)
 
-    const lastTopic = lastConcept?.concept_name || null
+    const TOPIC_NOISE = new Set(['from', 'the', 'a', 'an', 'general', 'memory', 'unknown', 'let', 'here', 'now', 'next'])
+    const lastTopic = recentConcepts
+      ?.map(c => c.concept_name)
+      .find(name =>
+        name &&
+        name.split(' ').length >= 2 &&
+        name.length >= 4 &&
+        !TOPIC_NOISE.has(name.toLowerCase().split(' ')[0]) &&
+        !/^(from|let|here|the|what|how|why|teach|forget|start)/i.test(name)
+      ) || null
 
     // ── Orchestrate ──────────────────────────────────────────
     const result = await orchestrate({
@@ -111,17 +120,25 @@ export async function POST(req: Request) {
 
     // ── Track concept — only save clean short topic names ────
     const cleanTopic = result.topic?.trim()
+
+    // Reject: single words, sentence starters, question words, and common noise
+    const NOISE_WORDS = new Set([
+      'from', 'the', 'a', 'an', 'this', 'that', 'these', 'those',
+      'general', 'memory', 'unknown', 'none', 'null', 'undefined',
+      'let', 'here', 'now', 'next', 'back', 'yes', 'no', 'ok', 'okay',
+    ])
+
     const isCleanTopic = cleanTopic &&
       cleanTopic !== 'general' &&
       cleanTopic !== 'memory' &&
-      cleanTopic.split(' ').length <= 6 &&  // reject full sentences
+      cleanTopic.split(' ').length >= 2 &&     // must be at least 2 words
+      cleanTopic.split(' ').length <= 6 &&      // reject full sentences
+      cleanTopic.length >= 4 &&
       cleanTopic.length <= 50 &&
       !cleanTopic.includes('?') &&
-      !cleanTopic.startsWith('from') &&
-      !cleanTopic.startsWith('what') &&
-      !cleanTopic.startsWith('how') &&
-      !cleanTopic.startsWith('forget') &&
-      !cleanTopic.startsWith('teach')
+      !cleanTopic.includes('.') &&
+      !NOISE_WORDS.has(cleanTopic.toLowerCase().split(' ')[0]) &&  // reject noise starters
+      !/^(from|let|here|the|a |an |this|that|these|those|what|how|why|when|where|who|which|teach|forget|start|begin|okay|sure)/i.test(cleanTopic)
 
     if (isCleanTopic) {
       await supabase
