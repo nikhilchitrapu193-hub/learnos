@@ -136,18 +136,61 @@ function buildTaughtSummary(history: ChatMessage[]): string {
   return `Recent lessons: ${summaries.join(' → ')}`
 }
 
+// NEW: Use detected_level (from calibration) not self_reported_level
+function buildLevelContext(profile: any): string {
+  const detected = profile.detected_level || 'unknown'
+  const calibrationScore = profile.calibration_score ?? -1
+  const examGoal = profile.exam_goal || ''
+  const examDate = profile.exam_date || ''
+  const background = profile.background_domain || ''
+  const timeAvailable = profile.time_available || ''
+  const learningStyle = profile.learning_style || ''
+
+  let levelInstruction = ''
+
+  if (detected === 'complete_beginner' || (calibrationScore !== -1 && calibrationScore === 0)) {
+    levelInstruction = 'STUDENT LEVEL: Complete beginner — confirmed by calibration quiz. Start from absolute basics. Define every single term. Use very simple analogies. Never assume prior knowledge.'
+  } else if (detected === 'beginner' || (calibrationScore !== -1 && calibrationScore === 1)) {
+    levelInstruction = 'STUDENT LEVEL: Beginner — confirmed by calibration quiz. Cover fundamentals carefully. Brief definitions before diving deeper.'
+  } else if (detected === 'intermediate' || (calibrationScore !== -1 && calibrationScore === 2)) {
+    levelInstruction = 'STUDENT LEVEL: Intermediate — confirmed by calibration quiz. Skip very basic definitions. Build on existing knowledge. Challenge the student a little.'
+  } else if (detected === 'advanced' || (calibrationScore !== -1 && calibrationScore === 3)) {
+    levelInstruction = 'STUDENT LEVEL: Advanced — confirmed by calibration quiz. Use technical language freely. Focus on nuance, edge cases, and exam traps.'
+  } else {
+    // Not calibrated — use self_reported but flag it as unconfirmed
+    const selfReported = profile.self_reported_level || 'unknown'
+    if (selfReported !== 'unknown') {
+      levelInstruction = `STUDENT LEVEL: ${selfReported} (self-reported, not yet confirmed by quiz data — if their answers suggest otherwise, adjust your pace accordingly).`
+    }
+  }
+
+  const parts = [levelInstruction]
+
+  if (examGoal) parts.push(`STUDENT GOAL: ${examGoal}`)
+  if (examDate) parts.push(`EXAM DATE: ${examDate} — factor urgency into how much detail to cover per session`)
+  if (background) parts.push(`BACKGROUND: ${background} — use analogies from this domain where possible`)
+  if (timeAvailable) parts.push(`DAILY STUDY TIME: ${timeAvailable} minutes — keep responses appropriately sized`)
+  if (learningStyle === 'example-first') parts.push('LEARNING STYLE: Give concrete examples BEFORE explaining the theory')
+  if (learningStyle === 'analogy-based') parts.push('LEARNING STYLE: Lead with real-world analogies, then explain the concept')
+  if (learningStyle === 'text-heavy') parts.push('LEARNING STYLE: Full detailed explanations preferred')
+
+  return parts.filter(Boolean).join('\n')
+}
+
 export async function orchestrate(input: OrchestratorInput): Promise<OrchestratorOutput> {
   const { projectId, question, history, context, pdfChunks, mode = 'exam', lastTopic = null } = input
   const startTime = Date.now()
 
   const profile = await getLearnerProfile(projectId)
   const profileContext = profileToPromptContext(profile)
+  const levelContext = buildLevelContext(profile)  // NEW
 
   if (isConversational(question)) {
     const result = await chat([
       {
         role: 'system',
         content: `You are LearnOS, a warm and encouraging adaptive tutor. Be friendly and brief.
+${levelContext}
 ${profileContext}
 ${lastTopic ? `The student is currently studying: ${lastTopic}` : ''}
 Build naturally on what has already been discussed. Never say "please upload materials" — they are already uploaded.`,
@@ -194,6 +237,7 @@ Keep it focused — do not dump everything at once.`
 
 ${dyslexiaHint}
 ${paceHint}
+${levelContext}
 ${profileContext}
 ${firstLessonInstructions}
 
@@ -251,6 +295,7 @@ Your answer must be grounded in these materials.`
     lastTopic,
     isFirstLesson,
     questionLength: question.length,
+    detectedLevel: profile.detected_level || 'unknown',
   }, projectId)
 
   await incrementSession(projectId)

@@ -22,14 +22,14 @@ export async function GET(req: Request) {
 }
 
 export async function POST(req: Request) {
-  const body = await req.json()
-  const { projectId, ...updates } = body
-
-  if (!projectId) {
-    return NextResponse.json({ error: 'projectId required' }, { status: 400 })
-  }
-
   try {
+    const body = await req.json()
+    const { projectId, ...updates } = body
+
+    if (!projectId) {
+      return NextResponse.json({ error: 'projectId required' }, { status: 400 })
+    }
+
     const profile = await updateLearnerProfile(projectId, updates)
     return NextResponse.json(profile)
   } catch (err) {

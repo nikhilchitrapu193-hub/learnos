@@ -26,6 +26,28 @@ export default function ProjectPage() {
     loadFiles();
     loadMessages();
 
+    // NEW: Check onboarding status — redirect if not complete and no messages yet
+    fetch(`/api/learner-profile?projectId=${id}`)
+      .then(r => r.json())
+      .then(profile => {
+        if (profile && profile.onboarding_complete === false) {
+          fetch('/api/get-project-messages', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ projectId: id }),
+          })
+            .then(r => r.json())
+            .then(data => {
+              const msgs = Array.isArray(data.messages) ? data.messages : []
+              if (msgs.length === 0) {
+                router.push(`/project/${id}/onboarding`)
+              }
+            })
+            .catch(() => {})
+        }
+      })
+      .catch(() => {})
+
     // Pre-fill message from URL param (set when clicking Study from roadmap)
     if (typeof window !== 'undefined') {
       const urlParams = new URLSearchParams(window.location.search)
