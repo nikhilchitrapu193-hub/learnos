@@ -24,8 +24,9 @@ const args = Object.fromEntries(
 const PROJECT_ID = args.projectId
 const BASE_URL = args.baseUrl || 'http://localhost:3000'
 
-if (!PROJECT_ID) {
-  console.error('Usage: node eval.mjs --projectId=YOUR_PROJECT_ID [--baseUrl=http://localhost:3000]')
+if (!PROJECT_ID || PROJECT_ID === 'YOUR_DEV_PROJECT_ID') {
+  console.error('\n❌  Usage: node eval.mjs --projectId=YOUR_ACTUAL_PROJECT_ID [--baseUrl=http://localhost:3000]')
+  console.error('    Get your project ID from the URL: /project/[THIS-PART-HERE]/overview\n')
   process.exit(1)
 }
 
@@ -316,6 +317,19 @@ async function main() {
   console.log(C.info(`Base URL: ${BASE_URL}`))
   console.log(C.dim('\nWARNING: This test WRITES to your project (chat history, concepts).'))
   console.log(C.dim('It will clear and re-write data. Use a test/dev project ID.\n'))
+
+  // ── Pre-flight: check server is reachable ────────────────────
+  console.log(C.dim('Checking server connectivity...'))
+  try {
+    const ping = await fetch(`${BASE_URL}/api/health`)
+    if (!ping.ok) throw new Error(`Health check returned ${ping.status}`)
+  } catch (e) {
+    console.error('\n' + C.fail(`Cannot reach ${BASE_URL}`))
+    console.error(C.dim('  Make sure your dev server is running:  npm run dev'))
+    console.error(C.dim('  Then run this eval in a separate terminal.\n'))
+    process.exit(1)
+  }
+  console.log(C.pass(`Server reachable at ${BASE_URL}\n`))
 
   const t0 = Date.now()
 

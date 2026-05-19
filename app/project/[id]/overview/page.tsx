@@ -3,7 +3,6 @@
 
 import { useEffect, useState } from "react"
 import { useParams, useRouter, useSearchParams } from "next/navigation"
-import { supabase } from "@/lib/supabase"
 import { getMasteryColor, getMasteryLabel } from "@/lib/spaced-repetition"
 
 type OverviewData = {
@@ -96,16 +95,13 @@ export default function OverviewPage() {
   async function loadData() {
     setLoading(true)
     try {
-      const { data: proj } = await supabase
-        .from('projects')
-        .select('*')
-        .eq('id', projectId)
-        .single()
-      setProject(proj)
-
-      const res = await fetch(`/api/overview?projectId=${projectId}`)
-      const overview = await res.json()
-      setData(overview)
+      // Use the API route — never call Supabase directly from a client component
+      const [projRes, overviewRes] = await Promise.all([
+        fetch(`/api/projects/${projectId}`),
+        fetch(`/api/overview?projectId=${projectId}`),
+      ])
+      if (projRes.ok) setProject(await projRes.json())
+      if (overviewRes.ok) setData(await overviewRes.json())
     } catch (err) {
       console.error(err)
     } finally {
