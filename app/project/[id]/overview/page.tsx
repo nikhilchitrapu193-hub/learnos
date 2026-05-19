@@ -2,7 +2,7 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { useParams, useRouter } from "next/navigation"
+import { useParams, useRouter, useSearchParams } from "next/navigation"
 import { supabase } from "@/lib/supabase"
 import { getMasteryColor, getMasteryLabel } from "@/lib/spaced-repetition"
 
@@ -59,6 +59,7 @@ const difficultyBg: Record<string, string> = {
 export default function OverviewPage() {
   const params = useParams()
   const router = useRouter()
+  const searchParams = useSearchParams()
   const projectId = params.id as string
 
   const [data, setData] = useState<OverviewData | null>(null)
@@ -69,25 +70,28 @@ export default function OverviewPage() {
   const [roadmapLoading, setRoadmapLoading] = useState(false)
   const [roadmapError, setRoadmapError] = useState<string | null>(null)
 
-  // FIX 1: Read tab from URL param so ?tab=roadmap works
-  const [activeTab, setActiveTab] = useState<'overview' | 'roadmap'>(() => {
-    if (typeof window !== 'undefined') {
-      const tab = new URLSearchParams(window.location.search).get('tab')
-      return tab === 'roadmap' ? 'roadmap' : 'overview'
-    }
-    return 'overview'
-  })
+  // Use useSearchParams() — the correct App Router hook, works on both server and client
+  const tabParam = searchParams.get('tab')
+  const [activeTab, setActiveTab] = useState<'overview' | 'roadmap'>(
+    tabParam === 'roadmap' ? 'roadmap' : 'overview'
+  )
 
   useEffect(() => {
     loadData()
-    // If URL says roadmap, auto-load it
-    if (typeof window !== 'undefined') {
-      const tab = new URLSearchParams(window.location.search).get('tab')
-      if (tab === 'roadmap') {
+  }, [])
+
+  // Sync tab state when URL param changes (e.g. navigating to ?tab=roadmap)
+  useEffect(() => {
+    const tab = searchParams.get('tab')
+    if (tab === 'roadmap') {
+      setActiveTab('roadmap')
+      if (!roadmap && !roadmapLoading) {
         loadRoadmap()
       }
+    } else {
+      setActiveTab('overview')
     }
-  }, [])
+  }, [searchParams])
 
   async function loadData() {
     setLoading(true)
@@ -248,8 +252,11 @@ export default function OverviewPage() {
           <button
             key={tab.key}
             onClick={() => {
-              setActiveTab(tab.key as any)
-              if (tab.key === 'roadmap' && !roadmap && !roadmapLoading) loadRoadmap()
+              if (tab.key === 'roadmap') {
+                router.push(`/project/${projectId}/overview?tab=roadmap`)
+              } else {
+                router.push(`/project/${projectId}/overview`)
+              }
             }}
             style={{
               padding: '12px 20px', background: 'none', border: 'none',

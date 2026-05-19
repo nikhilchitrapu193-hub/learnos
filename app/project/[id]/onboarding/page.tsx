@@ -19,8 +19,9 @@ type FormData = {
 type CalibrationQuestion = {
   question: string
   options: string[]
-  correct: string
+  correct_answer: string
   difficulty: 'easy' | 'medium' | 'hard'
+  type?: string
 }
 
 export default function OnboardingPage() {
@@ -54,13 +55,17 @@ export default function OnboardingPage() {
           projectId,
           topic: '',
           difficulty: 'mixed',
-          questionCount: 3,
+          questionCount: 5, // request extra so we have enough after filtering
           calibration: true,
         }),
       })
       const data = await res.json()
       if (data.questions) {
-        setCalibrationQuestions(data.questions.slice(0, 3))
+        // Filter out short_answer questions (they have no options, so can't be answered)
+        const answerable = data.questions.filter(
+          (q: any) => Array.isArray(q.options) && q.options.length > 0
+        )
+        setCalibrationQuestions(answerable.slice(0, 3))
       }
     } catch (err) {
       console.error(err)
@@ -75,7 +80,7 @@ export default function OnboardingPage() {
       // Score calibration
       let correct = 0
       calibrationAnswers.forEach((ans, i) => {
-        if (ans && calibrationQuestions[i] && ans === calibrationQuestions[i].correct) {
+        if (ans && calibrationQuestions[i] && ans === calibrationQuestions[i].correct_answer) {
           correct++
         }
       })
@@ -434,7 +439,7 @@ export default function OnboardingPage() {
   }
 
   // ── DONE ───────────────────────────────────────────────────
-  const score = calibrationAnswers.filter((ans, i) => ans && calibrationQuestions[i] && ans === calibrationQuestions[i]?.correct).length
+  const score = calibrationAnswers.filter((ans, i) => ans && calibrationQuestions[i] && ans === calibrationQuestions[i]?.correct_answer).length
   const detectedLevel = score === 3 ? 'Advanced' : score === 2 ? 'Intermediate' : score >= 1 ? 'Beginner' : 'Complete beginner'
   const levelColor = score === 3 ? '#22c55e' : score === 2 ? '#f59e0b' : '#ef4444'
 
