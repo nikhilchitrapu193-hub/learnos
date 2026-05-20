@@ -1,9 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-
 import { supabase } from "@/lib/supabase";
-
 import { useRouter } from "next/navigation";
 
 type Project = {
@@ -15,19 +13,10 @@ type Project = {
 export default function Dashboard() {
   const router = useRouter();
 
-  const [email, setEmail] =
-    useState("");
-
-  const [projects, setProjects] =
-    useState<Project[]>([]);
-
-  const [projectName, setProjectName] =
-    useState("");
-
-  const [
-    projectDescription,
-    setProjectDescription,
-  ] = useState("");
+  const [email, setEmail] = useState("");
+  const [projects, setProjects] = useState<Project[]>([]);
+  const [projectName, setProjectName] = useState("");
+  const [projectDescription, setProjectDescription] = useState("");
 
   useEffect(() => {
     getUser();
@@ -35,97 +24,60 @@ export default function Dashboard() {
   }, []);
 
   async function getUser() {
-    const {
-      data: { user },
-    } = await supabase.auth.getUser();
-
+    // Auth still uses supabase client — this is correct, auth doesn't touch RLS-protected tables
+    const { data: { user } } = await supabase.auth.getUser();
     if (!user) {
       router.push("/login");
-
       return;
     }
-
     setEmail(user.email || "");
   }
 
   async function fetchProjects() {
-    const { data, error } =
-      await supabase
-        .from("projects")
-        .select("*")
-        .order("created_at", {
-          ascending: false,
-        });
-
-    if (error) {
-      console.log(error);
-
+    // Use the API route — avoids RLS permission errors from the browser anon client
+    const res = await fetch("/api/projects");
+    if (!res.ok) {
+      console.error("Failed to load projects:", res.status);
       return;
     }
-
-    setProjects(data || []);
+    const data = await res.json();
+    setProjects(Array.isArray(data) ? data : []);
   }
 
   async function createProject() {
     if (!projectName) {
       alert("Enter project name");
-
       return;
     }
 
-    const {
-      data: { user },
-    } = await supabase.auth.getUser();
+    const res = await fetch("/api/projects", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        name: projectName,
+        description: projectDescription,
+      }),
+    });
 
-    if (!user) {
-      alert("User not found");
-
-      return;
-    }
-
-    const { error } =
-      await supabase
-        .from("projects")
-        .insert([
-          {
-            name: projectName,
-            description:
-              projectDescription,
-            user_id: user.id,
-          },
-        ]);
-
-    if (error) {
-      alert(error.message);
-
+    if (!res.ok) {
+      const err = await res.json();
+      alert(err.error || "Failed to create project");
       return;
     }
 
     setProjectName("");
-
     setProjectDescription("");
-
     fetchProjects();
   }
 
-  async function deleteProject(
-    id: string
-  ) {
-    const confirmed = confirm(
-      "Delete project?"
-    );
-
+  async function deleteProject(id: string) {
+    const confirmed = confirm("Delete project?");
     if (!confirmed) return;
 
-    const { error } =
-      await supabase
-        .from("projects")
-        .delete()
-        .eq("id", id);
-
-    if (error) {
-      alert(error.message);
-
+    const res = await fetch(`/api/projects/${id}`, { method: "DELETE" });
+    if (!res.ok) {
+      const err = await res.json();
+      alert(err.error || "Failed to delete project");
       return;
     }
 
@@ -134,7 +86,6 @@ export default function Dashboard() {
 
   async function logout() {
     await supabase.auth.signOut();
-
     router.push("/login");
   }
 
@@ -151,28 +102,14 @@ export default function Dashboard() {
       <div
         style={{
           display: "flex",
-          justifyContent:
-            "space-between",
+          justifyContent: "space-between",
           alignItems: "center",
           marginBottom: "40px",
         }}
       >
         <div>
-          <h1
-            style={{
-              fontSize: "42px",
-            }}
-          >
-            LearnOS 🚀
-          </h1>
-
-          <p
-            style={{
-              color: "#cbd5e1",
-            }}
-          >
-            {email}
-          </p>
+          <h1 style={{ fontSize: "42px" }}>LearnOS 🚀</h1>
+          <p style={{ color: "#cbd5e1" }}>{email}</p>
         </div>
 
         <button
@@ -198,23 +135,13 @@ export default function Dashboard() {
           marginBottom: "40px",
         }}
       >
-        <h2
-          style={{
-            marginBottom: "20px",
-          }}
-        >
-          Create Project
-        </h2>
+        <h2 style={{ marginBottom: "20px" }}>Create Project</h2>
 
         <input
           type="text"
           placeholder="Project Name"
           value={projectName}
-          onChange={(e) =>
-            setProjectName(
-              e.target.value
-            )
-          }
+          onChange={(e) => setProjectName(e.target.value)}
           style={{
             width: "100%",
             padding: "14px",
@@ -228,11 +155,7 @@ export default function Dashboard() {
         <textarea
           placeholder="Project Description"
           value={projectDescription}
-          onChange={(e) =>
-            setProjectDescription(
-              e.target.value
-            )
-          }
+          onChange={(e) => setProjectDescription(e.target.value)}
           style={{
             width: "100%",
             padding: "14px",
@@ -259,19 +182,12 @@ export default function Dashboard() {
         </button>
       </div>
 
-      <h2
-        style={{
-          marginBottom: "20px",
-        }}
-      >
-        Your Projects
-      </h2>
+      <h2 style={{ marginBottom: "20px" }}>Your Projects</h2>
 
       <div
         style={{
           display: "grid",
-          gridTemplateColumns:
-            "repeat(auto-fill,minmax(300px,1fr))",
+          gridTemplateColumns: "repeat(auto-fill,minmax(300px,1fr))",
           gap: "20px",
         }}
       >
@@ -279,40 +195,22 @@ export default function Dashboard() {
           <div
             key={project.id}
             style={{
-              backgroundColor:
-                "#1e293b",
+              backgroundColor: "#1e293b",
               padding: "25px",
               borderRadius: "16px",
             }}
           >
-            <h3
-              style={{
-                marginBottom: "10px",
-              }}
-            >
-              {project.name}
-            </h3>
+            <h3 style={{ marginBottom: "10px" }}>{project.name}</h3>
 
-            <p
-              style={{
-                color: "#cbd5e1",
-                marginBottom: "20px",
-              }}
-            >
+            <p style={{ color: "#cbd5e1", marginBottom: "20px" }}>
               {project.description}
             </p>
 
             <button
-              onClick={() =>
-                router.push(
-                  `/project/${project.id}`
-                )
-              }
+              onClick={() => router.push(`/project/${project.id}`)}
               style={{
-                padding:
-                  "10px 16px",
-                backgroundColor:
-                  "#16a34a",
+                padding: "10px 16px",
+                backgroundColor: "#16a34a",
                 border: "none",
                 borderRadius: "10px",
                 color: "white",
@@ -324,16 +222,10 @@ export default function Dashboard() {
             </button>
 
             <button
-              onClick={() =>
-                deleteProject(
-                  project.id
-                )
-              }
+              onClick={() => deleteProject(project.id)}
               style={{
-                padding:
-                  "10px 16px",
-                backgroundColor:
-                  "#dc2626",
+                padding: "10px 16px",
+                backgroundColor: "#dc2626",
                 border: "none",
                 borderRadius: "10px",
                 color: "white",
