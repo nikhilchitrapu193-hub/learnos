@@ -65,13 +65,27 @@ export async function POST(req: Request) {
     }))
 
     // ── Build smart retrieval query ──────────────────────────
-    // For short/vague questions, use last AI topic + question together
+    const q = question.toLowerCase().trim()
+    const isExplore = teachingMode === 'explore'
+    const isDepthRequest = /in (more |greater |full )?depth|deeper|elaborate|expand|more detail|tell me more about|explain more|examples of/i.test(question)
+    const isContinuation = /^(next|yes|continue|go on|okay|ok|sure|and then|what('?s| is) next)$/i.test(q)
     const shortQuestion = question.trim().split(' ').length <= 5
     const lastAiMessage = historyMessages.filter(m => m.role === 'assistant').slice(-1)[0]
-    
+
     let retrievalQuery = question
-    if (shortQuestion && lastAiMessage) {
-      // Expand short queries using recent context
+
+    if (isExplore && lastTopic) {
+      // For explore: fetch real-world applications and examples — different angle from the definition
+      retrievalQuery = `${lastTopic} real world application example industry case study`
+    } else if (isDepthRequest && lastTopic) {
+      // For depth: fetch sub-topics and detailed mechanics, not the overview definition
+      retrievalQuery = `${lastTopic} detailed steps phases tools techniques how to`
+    } else if (isContinuation && lastTopic) {
+      // For "next": fetch the NEXT concept after the last one, not the same topic
+      const lastContent = lastAiMessage?.content.slice(0, 100) || ''
+      retrievalQuery = `after ${lastTopic} next concept ${lastContent}`
+    } else if (shortQuestion && lastAiMessage) {
+      // Short vague questions: expand with recent context
       const lastContent = lastAiMessage.content.slice(0, 200)
       retrievalQuery = `${question} ${lastContent}`
     }

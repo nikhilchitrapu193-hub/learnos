@@ -258,7 +258,41 @@ export async function orchestrate(input: OrchestratorInput): Promise<Orchestrato
 
   const profile = await getLearnerProfile(projectId)
   const profileContext = profileToPromptContext(profile)
-  const levelContext = buildLevelContext(profile)  // NEW
+  const levelContext = buildLevelContext(profile)
+
+  // ── Detect request intent ────────────────────────────────
+  const q = question.toLowerCase().trim()
+  const isDepthRequest = /in (more |greater |full )?depth|deeper|elaborate|expand|more detail|tell me more about|explain more|examples of/i.test(question)
+  const isPhaseQuestion = /which phase|what phase|where are we|how far|lesson \d|topic \d|phase are we/i.test(question)
+
+  // ── Determine current DMAIC/course phase ─────────────────
+  // Count how many distinct topic groups have been covered to infer phase
+  const taughtSummary = buildTaughtSummary(history)
+  const lessonCount = history.filter(m => m.role === 'assistant').length
+  const phaseInfo = (() => {
+    // Six Sigma phase progression
+    if (lastTopic) {
+      const lt = lastTopic.toLowerCase()
+      if (lt.includes('sipoc') || lt.includes('define') || lt.includes('scope') || lt.includes('charter')) {
+        return 'DMAIC Phase: DEFINE (Phase 1 of 5) — currently covering process definition tools'
+      }
+      if (lt.includes('measure') || lt.includes('gage') || lt.includes('capability') || lt.includes('baseline')) {
+        return 'DMAIC Phase: MEASURE (Phase 2 of 5) — currently covering data collection and measurement'
+      }
+      if (lt.includes('analyz') || lt.includes('fishbone') || lt.includes('pareto') || lt.includes('root cause') || lt.includes('five why')) {
+        return 'DMAIC Phase: ANALYZE (Phase 3 of 5) — currently covering root cause analysis'
+      }
+      if (lt.includes('improv') || lt.includes('kaizen') || lt.includes('solution') || lt.includes('poka')) {
+        return 'DMAIC Phase: IMPROVE (Phase 4 of 5) — currently covering solution implementation'
+      }
+      if (lt.includes('control') || lt.includes('spc') || lt.includes('control chart') || lt.includes('sustain')) {
+        return 'DMAIC Phase: CONTROL (Phase 5 of 5) — currently covering process control and sustainment'
+      }
+    }
+    if (lessonCount === 0) return 'Phase: Not started yet — beginning of course'
+    if (lessonCount <= 3) return 'Early in the course — covering foundational Six Sigma concepts'
+    return `Lesson ${lessonCount} — progressing through the course material`
+  })()
 
   if (isConversational(question)) {
     const result = await chat([
@@ -286,7 +320,6 @@ Build naturally on what has already been discussed. Never say "please upload mat
   const topic = extractCleanTopic(question, lastTopic, context)
   const hasContext = context && context.length > 100
   const includeExplore = mode === 'explore'
-  const taughtSummary = buildTaughtSummary(history)
   const isFirstLesson = history.filter(m => m.role === 'assistant').length === 0
 
   const dyslexiaHint = profile.dyslexia_mode
@@ -308,6 +341,30 @@ Build naturally on what has already been discussed. Never say "please upload mat
 Keep it focused — do not dump everything at once.`
     : ''
 
+  // Anti-repetition instruction for depth/explore requests
+  const depthInstruction = isDepthRequest
+    ? `DEPTH REQUEST: The student already knows the basic definition of "${lastTopic}" — do NOT repeat it. 
+Instead provide:
+- Sub-phases or sub-steps with specific details
+- Tools and techniques used within this concept
+- Common mistakes and exam traps
+- A worked example or mini case study
+- Anything NOT covered in the previous response`
+    : ''
+
+  const exploreInstruction = includeExplore
+    ? `EXPLORE MODE: Do NOT repeat the definition or key points already taught. 
+Instead provide ONLY:
+- 3 real-world case studies from different industries with specific outcomes
+- What went wrong/right and why
+- A memorable fact or statistic about this concept
+This content must be substantially different from the previous teaching response.`
+    : ''
+
+  const phaseInstruction = isPhaseQuestion
+    ? `PHASE QUESTION: The student is asking where they are in the course. Answer directly: "${phaseInfo}". Then briefly explain what comes next.`
+    : `CURRENT POSITION: ${phaseInfo}`
+
 const systemPrompt = `You are LearnOS, an expert adaptive tutor. Your job is to help ANY student master ANY subject using their uploaded study materials.
 
 ${dyslexiaHint}
@@ -315,6 +372,9 @@ ${paceHint}
 ${levelContext}
 ${profileContext}
 ${firstLessonInstructions}
+${depthInstruction}
+${exploreInstruction}
+${phaseInstruction}
 
 WHAT HAS BEEN COVERED SO FAR:
 ${taughtSummary}
@@ -329,17 +389,18 @@ ABSOLUTE RULES — never break these:
 6. For "what is my level" / "my progress" → reference only real covered topics. Never invent scores.
 7. For "from scratch" / "day 1" / "start fresh" → treat as the student's first ever lesson. Start from the most foundational concept in the materials.
 8. DEVIATIONS ARE OK: if the student asks about a side topic, answer it fully, then offer to return: "Want to continue where we left off on [lastTopic]?"
+9. NEVER repeat content from the immediately preceding AI response. Every response must add new information.
 
-TEACHING STRUCTURE (use this every time):
+TEACHING STRUCTURE (use this for normal lessons — skip for depth/explore which have their own format above):
 - **Definition**: exact definition from the study materials
 - **Key exam points**: 3-5 bullet points of what to know for the exam
 - **Real-world analogy**: one sentence that makes it memorable
-${includeExplore ? '- **🌍 Real World Applications**: 2-3 concrete examples from different industries/contexts' : '- End with: "💡 Type \'explore\' to see how this topic appears in the real world."'}
+${includeExplore ? '' : '- End with: "💡 Type \'explore\' to see how this topic appears in the real world."'}
 
 FORMATTING:
 - Bold every key term on first use
 - Use bullet points for lists
-- Max 350 words for exam mode
+- Max 350 words for exam mode, 400 for depth/explore
 - Headings: ## for main sections
 
 ${hasContext ? 'ANTI-HALLUCINATION: Base your answer ONLY on the study materials below. If the student asks something not covered, say so honestly.' : 'NOTE: No study material was found for this specific query. Answer from general knowledge and note this to the student.'}`
