@@ -52,6 +52,39 @@ function extractCleanTopic(question: string, lastTopic: string | null, context: 
   if (metaQuestions.some(p => q.includes(p))) return lastTopic || 'General'
 
   const subjectMap: [string, string][] = [
+    // Six Sigma
+    ['sipoc', 'SIPOC Diagram'],
+    ['dmaic', 'DMAIC Methodology'],
+    ['dmadv', 'DMADV'],
+    ['sigma level', 'Sigma Levels'],
+    ['defects per million', 'DPMO and Sigma Levels'],
+    ['dpmo', 'DPMO and Sigma Levels'],
+    ['voice of the customer', 'Voice of the Customer'],
+    ['critical to quality', 'Critical to Quality'],
+    ['ctq', 'Critical to Quality'],
+    ['control chart', 'Control Charts'],
+    ['fishbone', 'Fishbone Diagram'],
+    ['ishikawa', 'Fishbone Diagram'],
+    ['pareto', 'Pareto Analysis'],
+    ['five whys', 'Five Whys'],
+    ['5 whys', 'Five Whys'],
+    ['value stream', 'Value Stream Mapping'],
+    ['muda', 'Muda and Waste'],
+    ['kaizen', 'Kaizen'],
+    ['jidoka', 'Jidoka'],
+    ['poka-yoke', 'Poka-Yoke'],
+    ['hypothesis test', 'Hypothesis Testing'],
+    ['regression', 'Regression Analysis'],
+    ['gage r&r', 'Gage R&R'],
+    ['measurement system', 'Measurement System Analysis'],
+    ['process capability', 'Process Capability'],
+    ['fmea', 'FMEA'],
+    ['failure mode', 'FMEA'],
+    ['lean six sigma', 'Lean Six Sigma'],
+    ['yellow belt', 'Six Sigma Yellow Belt'],
+    ['green belt', 'Six Sigma Green Belt'],
+    ['black belt', 'Six Sigma Black Belt'],
+    // PRINCE2 / PM
     ['starting up a project', 'Starting Up a Project'],
     ['initiating a project', 'Initiating a Project'],
     ['directing a project', 'Directing a Project'],
@@ -87,6 +120,7 @@ function extractCleanTopic(question: string, lastTopic: string | null, context: 
     ['six sigma', 'Six Sigma'],
     ['pmp', 'PMP'],
     ['waterfall', 'Waterfall'],
+    // General academic
     ['matrix', 'Matrices'],
     ['calculus', 'Calculus'],
     ['algebra', 'Algebra'],
@@ -107,11 +141,22 @@ function extractCleanTopic(question: string, lastTopic: string | null, context: 
     if (q.includes(key)) return label
   }
 
+  // Extract topic from context — but only accept multi-word capitalised phrases
+  // and explicitly reject noise words that appear at the start of AI responses
+  const NOISE_STARTERS = new Set([
+    'from', 'let', 'here', 'the', 'a', 'an', 'this', 'that', 'these', 'those',
+    'now', 'next', 'great', 'sure', 'okay', 'well', 'so', 'to', 'in', 'as',
+    'introduction', 'welcome', 'today',
+  ])
   if (context && context.length > 50) {
-    const headingMatch = context.match(/\b([A-Z][a-zA-Z\s]{3,40})\b/)
-    if (headingMatch) {
-      const extracted = headingMatch[1].trim()
-      if (extracted.split(' ').length <= 6) return extracted
+    // Match sequences of 2-5 capitalised words (real topic names, not sentence starters)
+    const multiWordMatch = context.match(/\b([A-Z][a-zA-Z]+(?:\s+[A-Z][a-zA-Z]+){1,4})\b/)
+    if (multiWordMatch) {
+      const extracted = multiWordMatch[1].trim()
+      const firstWord = extracted.split(' ')[0].toLowerCase()
+      if (!NOISE_STARTERS.has(firstWord) && extracted.split(' ').length >= 2) {
+        return extracted
+      }
     }
   }
 
@@ -121,38 +166,49 @@ function extractCleanTopic(question: string, lastTopic: string | null, context: 
 }
 
 function buildTaughtSummary(history: ChatMessage[]): string {
-  const aiMessages = history.filter(m => m.role === 'assistant').slice(-8)
+  const aiMessages = history.filter(m => m.role === 'assistant').slice(-10)
   if (aiMessages.length === 0) return 'Nothing taught yet — this is the first lesson.'
 
-  // Extract meaningful content: look for bold terms (** wrapped) as topic indicators
-  // This is more reliable than grabbing the first line which may start with "From", "Let's", etc.
-  const topics: string[] = []
+  // Use ## headings as the authoritative list of what was actually taught.
+  // Bold terms (**x**) are too noisy — they include examples, not just lesson topics.
+  const taughtTopics: string[] = []
+  const NOISE_HEADING = /^(introduction to|exploring|let'?s explore|real.world|from|welcome|topics covered|summary)/i
+
   for (const msg of aiMessages) {
-    // Extract **bold terms** — these are the key concepts being taught
-    const boldTerms = [...msg.content.matchAll(/\*\*([^*]{3,40})\*\*/g)]
-      .map(m => m[1].trim())
-      .filter(t => t.split(' ').length <= 5)
-      .slice(0, 2)
-    topics.push(...boldTerms)
+    const lines = msg.content.split('\n')
+    for (const line of lines) {
+      const heading = line.match(/^#{1,3}\s+(.+)/)
+      if (heading) {
+        const title = heading[1].replace(/[*`]/g, '').trim()
+        if (title.length >= 3 && title.length <= 60 && !NOISE_HEADING.test(title)) {
+          taughtTopics.push(title)
+        }
+      }
+    }
   }
 
-  const unique = [...new Set(topics)].slice(-6)
-  if (unique.length === 0) {
-    // Fallback: first non-trivial line that isn't a filler starter
-    const lines = aiMessages
-      .map(m => {
-        const firstLine = m.content.split('\n')
-          .map(l => l.replace(/[#*`]/g, '').trim())
-          .find(l => l.length > 15 && !/^(from|let'?s|here|great|sure|okay|now|next|to|in|the|this|a |an )/i.test(l))
-        return firstLine || ''
-      })
-      .filter(Boolean)
-      .slice(-3)
-    if (lines.length === 0) return 'Some material has been covered — see conversation history.'
-    return `Recent lessons covered: ${lines.join(' → ')}`
+  const unique = [...new Set(taughtTopics)].slice(-8)
+
+  if (unique.length > 0) {
+    return `Topics actually taught in this session (do NOT re-introduce these): ${unique.join(', ')}`
   }
 
-  return `Key concepts taught so far: ${unique.join(', ')}`
+  // Fallback: find the first substantive non-filler line from recent AI messages
+  const lines = aiMessages
+    .slice(-4)
+    .map(m => {
+      return m.content.split('\n')
+        .map(l => l.replace(/[#*`]/g, '').trim())
+        .find(l =>
+          l.length > 20 &&
+          !/^(from|let'?s|here|great|sure|okay|now|next|to|in|the|this|a |an |introduction|welcome|exploring)/i.test(l)
+        ) || ''
+    })
+    .filter(Boolean)
+    .slice(-3)
+
+  if (lines.length === 0) return 'Some material has been covered — see conversation history.'
+  return `Recent lessons covered: ${lines.join(' → ')}`
 }
 
 // NEW: Use detected_level (from calibration) not self_reported_level

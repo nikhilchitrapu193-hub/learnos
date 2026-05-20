@@ -3,11 +3,12 @@
 
 import ReactMarkdown from 'react-markdown'
 import { useEffect, useRef, useState } from "react";
-import { useParams, useRouter } from "next/navigation";
+import { useParams, useRouter, useSearchParams } from "next/navigation";
 
 export default function ProjectPage() {
   const params = useParams();
   const router = useRouter();
+  const searchParams = useSearchParams();
   const id = params.id as string;
 
   const [files, setFiles] = useState<any[]>([]);
@@ -49,12 +50,9 @@ export default function ProjectPage() {
       .catch(() => {})
 
     // Pre-fill message from URL param (set when clicking Study from roadmap)
-    if (typeof window !== 'undefined') {
-      const urlParams = new URLSearchParams(window.location.search)
-      const prefillMessage = urlParams.get('message')
-      if (prefillMessage) {
-        setQuestion(decodeURIComponent(prefillMessage))
-      }
+    const prefillMessage = searchParams.get('message')
+    if (prefillMessage) {
+      setQuestion(decodeURIComponent(prefillMessage))
     }
   }, []);
 
