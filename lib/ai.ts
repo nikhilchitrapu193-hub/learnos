@@ -36,7 +36,7 @@ async function chatWithCerebras(messages: ChatMessage[]): Promise<{ answer: stri
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${apiKey}` },
       body: JSON.stringify({
-        model: 'llama-3.3-70b',
+        model: 'gpt-oss-120b', // 120B model available on this Cerebras account
         messages,
         temperature: 0.7,
         max_tokens: 2048,

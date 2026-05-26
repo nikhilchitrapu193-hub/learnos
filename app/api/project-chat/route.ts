@@ -21,7 +21,7 @@ export async function POST(req: Request) {
 
     const supabase = getSupabaseAdmin()
 
-    // ── Memory operations ────────────────────────────────────
+    //  Memory operations 
     const memoryIntent = detectMemoryIntent(question)
     if (memoryIntent.operation !== 'none') {
       const memoryResponse = await executeMemoryOperation(
@@ -43,7 +43,7 @@ export async function POST(req: Request) {
       })
     }
 
-    // ── Teaching mode ────────────────────────────────────────
+    //  Teaching mode 
     const teachingMode: TeachingMode =
       question.toLowerCase().trim() === 'explore' ||
       question.toLowerCase().includes('explore this') ||
@@ -51,7 +51,7 @@ export async function POST(req: Request) {
         ? 'explore'
         : 'exam'
 
-    // ── Load full chat history ───────────────────────────────
+    //  Load full chat history 
     const { data: history } = await supabase
       .from('project_messages')
       .select('role, content')
@@ -64,7 +64,7 @@ export async function POST(req: Request) {
       content: m.content,
     }))
 
-    // ── Get last taught topic (must come BEFORE retrieval query) ─
+    //  Get last taught topic (must come BEFORE retrieval query) 
     const { data: recentConcepts } = await supabase
       .from('concept_mastery')
       .select('concept_name')
@@ -83,7 +83,7 @@ export async function POST(req: Request) {
         !/^(from|let|here|the|what|how|why|teach|forget|start)/i.test(name)
       ) || null
 
-    // ── Build smart retrieval query ──────────────────────────
+    //  Build smart retrieval query 
     const q = question.toLowerCase().trim()
     const isExplore = teachingMode === 'explore'
     const isDepthRequest = /in (more |greater |full )?depth|deeper|elaborate|expand|more detail|tell me more about|explain more|examples of/i.test(question)
@@ -97,8 +97,23 @@ export async function POST(req: Request) {
       chunks = await retrieveStructuralContext(projectId)
     } else {
       let retrievalQuery = question
-      if (isExplore && lastTopic) {
-        retrievalQuery = `${lastTopic} real world application example industry case study`
+
+      if (isExplore) {
+        // Extract the exact topic being taught from the last AI response
+        // This is more reliable than lastTopic from DB which can lag
+        let exploreTopic = lastTopic || ''
+        if (lastAiMessage) {
+          // Look for bold topic title in last response e.g. **Data Driven Processes**
+          const boldMatch = lastAiMessage.content.match(/\*\*([^*]{3,50})\*\*/)
+          if (boldMatch) exploreTopic = boldMatch[1].trim()
+          // Or look for ## heading
+          const headingMatch = lastAiMessage.content.match(/^#{1,3}\s+(.+)$/m)
+          if (headingMatch && !boldMatch) exploreTopic = headingMatch[1].replace(/[*`]/g, '').trim()
+        }
+        // Use specific topic in query so RAG fetches the right content
+        retrievalQuery = exploreTopic
+          ? `${exploreTopic} example application real world`
+          : 'real world application example'
       } else if (isDepthRequest && lastTopic) {
         retrievalQuery = `${lastTopic} detailed steps phases tools techniques how to`
       } else if (isContinuation && lastTopic) {
@@ -111,11 +126,11 @@ export async function POST(req: Request) {
       chunks = await retrieveContext(projectId, retrievalQuery)
     }
 
-    // ── Retrieve PDF context ─────────────────────────────────
+    //  Retrieve PDF context 
     const context = formatContextForPrompt(chunks)
     const pdfChunks = chunks.map(c => c.content)
 
-    // ── Orchestrate ──────────────────────────────────────────
+    //  Orchestrate 
     const result = await orchestrate({
       projectId,
       question,
@@ -126,7 +141,7 @@ export async function POST(req: Request) {
       lastTopic,
     })
 
-    // ── Save messages — BUG-010: only save if answer is non-empty ────────────
+    //  Save messages  BUG-010: only save if answer is non-empty 
     if (result.answer && result.answer.trim().length > 0) {
       await supabase.from('project_messages').insert([
         { project_id: projectId, role: 'user', content: question },
@@ -134,7 +149,7 @@ export async function POST(req: Request) {
       ])
     }
 
-    // ── Track concept — only save clean short topic names ────
+    //  Track concept  only save clean short topic names 
     const cleanTopic = result.topic?.trim()
 
     const NOISE_WORDS = new Set([

@@ -142,7 +142,7 @@ function extractCleanTopic(question: string, lastTopic: string | null, context: 
     if (q.includes(key)) return label
   }
 
-  // Extract topic from context — but only accept multi-word capitalised phrases
+  // Extract topic from context  but only accept multi-word capitalised phrases
   // and explicitly reject noise words that appear at the start of AI responses
   const NOISE_STARTERS = new Set([
     'from', 'let', 'here', 'the', 'a', 'an', 'this', 'that', 'these', 'those',
@@ -168,10 +168,10 @@ function extractCleanTopic(question: string, lastTopic: string | null, context: 
 
 function buildTaughtSummary(history: ChatMessage[]): string {
   const aiMessages = history.filter(m => m.role === 'assistant').slice(-10)
-  if (aiMessages.length === 0) return 'Nothing taught yet — this is the first lesson.'
+  if (aiMessages.length === 0) return 'Nothing taught yet  this is the first lesson.'
 
   // Use ## headings as the authoritative list of what was actually taught.
-  // Bold terms (**x**) are too noisy — they include examples, not just lesson topics.
+  // Bold terms (**x**) are too noisy  they include examples, not just lesson topics.
   const taughtTopics: string[] = []
   const NOISE_HEADING = /^(introduction to|exploring|let'?s explore|real.world|from|welcome|topics covered|summary)/i
 
@@ -208,8 +208,8 @@ function buildTaughtSummary(history: ChatMessage[]): string {
     .filter(Boolean)
     .slice(-3)
 
-  if (lines.length === 0) return 'Some material has been covered — see conversation history.'
-  return `Recent lessons covered: ${lines.join(' → ')}`
+  if (lines.length === 0) return 'Some material has been covered  see conversation history.'
+  return `Recent lessons covered: ${lines.join('  ')}`
 }
 
 // NEW: Use detected_level (from calibration) not self_reported_level
@@ -225,27 +225,27 @@ function buildLevelContext(profile: any): string {
   let levelInstruction = ''
 
   if (detected === 'complete_beginner' || (calibrationScore !== -1 && calibrationScore === 0)) {
-    levelInstruction = 'STUDENT LEVEL: Complete beginner — confirmed by calibration quiz. Start from absolute basics. Define every single term. Use very simple analogies. Never assume prior knowledge.'
+    levelInstruction = 'STUDENT LEVEL: Complete beginner  confirmed by calibration quiz. Start from absolute basics. Define every single term. Use very simple analogies. Never assume prior knowledge.'
   } else if (detected === 'beginner' || (calibrationScore !== -1 && calibrationScore === 1)) {
-    levelInstruction = 'STUDENT LEVEL: Beginner — confirmed by calibration quiz. Cover fundamentals carefully. Brief definitions before diving deeper.'
+    levelInstruction = 'STUDENT LEVEL: Beginner  confirmed by calibration quiz. Cover fundamentals carefully. Brief definitions before diving deeper.'
   } else if (detected === 'intermediate' || (calibrationScore !== -1 && calibrationScore === 2)) {
-    levelInstruction = 'STUDENT LEVEL: Intermediate — confirmed by calibration quiz. Skip very basic definitions. Build on existing knowledge. Challenge the student a little.'
+    levelInstruction = 'STUDENT LEVEL: Intermediate  confirmed by calibration quiz. Skip very basic definitions. Build on existing knowledge. Challenge the student a little.'
   } else if (detected === 'advanced' || (calibrationScore !== -1 && calibrationScore === 3)) {
-    levelInstruction = 'STUDENT LEVEL: Advanced — confirmed by calibration quiz. Use technical language freely. Focus on nuance, edge cases, and exam traps.'
+    levelInstruction = 'STUDENT LEVEL: Advanced  confirmed by calibration quiz. Use technical language freely. Focus on nuance, edge cases, and exam traps.'
   } else {
-    // Not calibrated — use self_reported but flag it as unconfirmed
+    // Not calibrated  use self_reported but flag it as unconfirmed
     const selfReported = profile.self_reported_level || 'unknown'
     if (selfReported !== 'unknown') {
-      levelInstruction = `STUDENT LEVEL: ${selfReported} (self-reported, not yet confirmed by quiz data — if their answers suggest otherwise, adjust your pace accordingly).`
+      levelInstruction = `STUDENT LEVEL: ${selfReported} (self-reported, not yet confirmed by quiz data  if their answers suggest otherwise, adjust your pace accordingly).`
     }
   }
 
   const parts = [levelInstruction]
 
   if (examGoal) parts.push(`STUDENT GOAL: ${examGoal}`)
-  if (examDate) parts.push(`EXAM DATE: ${examDate} — factor urgency into how much detail to cover per session`)
-  if (background) parts.push(`BACKGROUND: ${background} — use analogies from this domain where possible`)
-  if (timeAvailable) parts.push(`DAILY STUDY TIME: ${timeAvailable} minutes — keep responses appropriately sized`)
+  if (examDate) parts.push(`EXAM DATE: ${examDate}  factor urgency into how much detail to cover per session`)
+  if (background) parts.push(`BACKGROUND: ${background}  use analogies from this domain where possible`)
+  if (timeAvailable) parts.push(`DAILY STUDY TIME: ${timeAvailable} minutes  keep responses appropriately sized`)
   if (learningStyle === 'example-first') parts.push('LEARNING STYLE: Give concrete examples BEFORE explaining the theory')
   if (learningStyle === 'analogy-based') parts.push('LEARNING STYLE: Lead with real-world analogies, then explain the concept')
   if (learningStyle === 'text-heavy') parts.push('LEARNING STYLE: Full detailed explanations preferred')
@@ -261,15 +261,15 @@ export async function orchestrate(input: OrchestratorInput): Promise<Orchestrato
   const profileContext = profileToPromptContext(profile)
   const levelContext = buildLevelContext(profile)
 
-  // ── Load Course Brain (built automatically on PDF upload) ─
+  //  Load Course Brain (built automatically on PDF upload) 
   const courseBrainContext = await getCourseBrainContext(projectId).catch(() => '')
 
-  // ── Detect request intent ────────────────────────────────
+  //  Detect request intent 
   const q = question.toLowerCase().trim()
   const isDepthRequest = /in (more |greater |full )?depth|deeper|elaborate|expand|more detail|tell me more about|explain more|examples of/i.test(question)
   const isPhaseQuestion = /which phase|what phase|where are we|how far|lesson \d|topic \d|phase are we/i.test(question)
 
-  // ── Determine current DMAIC/course phase ─────────────────
+  //  Determine current DMAIC/course phase 
   // Count how many distinct topic groups have been covered to infer phase
   const taughtSummary = buildTaughtSummary(history)
   const lessonCount = history.filter(m => m.role === 'assistant').length
@@ -278,24 +278,24 @@ export async function orchestrate(input: OrchestratorInput): Promise<Orchestrato
     if (lastTopic) {
       const lt = lastTopic.toLowerCase()
       if (lt.includes('sipoc') || lt.includes('define') || lt.includes('scope') || lt.includes('charter')) {
-        return 'DMAIC Phase: DEFINE (Phase 1 of 5) — currently covering process definition tools'
+        return 'DMAIC Phase: DEFINE (Phase 1 of 5)  currently covering process definition tools'
       }
       if (lt.includes('measure') || lt.includes('gage') || lt.includes('capability') || lt.includes('baseline')) {
-        return 'DMAIC Phase: MEASURE (Phase 2 of 5) — currently covering data collection and measurement'
+        return 'DMAIC Phase: MEASURE (Phase 2 of 5)  currently covering data collection and measurement'
       }
       if (lt.includes('analyz') || lt.includes('fishbone') || lt.includes('pareto') || lt.includes('root cause') || lt.includes('five why')) {
-        return 'DMAIC Phase: ANALYZE (Phase 3 of 5) — currently covering root cause analysis'
+        return 'DMAIC Phase: ANALYZE (Phase 3 of 5)  currently covering root cause analysis'
       }
       if (lt.includes('improv') || lt.includes('kaizen') || lt.includes('solution') || lt.includes('poka')) {
-        return 'DMAIC Phase: IMPROVE (Phase 4 of 5) — currently covering solution implementation'
+        return 'DMAIC Phase: IMPROVE (Phase 4 of 5)  currently covering solution implementation'
       }
       if (lt.includes('control') || lt.includes('spc') || lt.includes('control chart') || lt.includes('sustain')) {
-        return 'DMAIC Phase: CONTROL (Phase 5 of 5) — currently covering process control and sustainment'
+        return 'DMAIC Phase: CONTROL (Phase 5 of 5)  currently covering process control and sustainment'
       }
     }
-    if (lessonCount === 0) return 'Phase: Not started yet — beginning of course'
-    if (lessonCount <= 3) return 'Early in the course — covering foundational Six Sigma concepts'
-    return `Lesson ${lessonCount} — progressing through the course material`
+    if (lessonCount === 0) return 'Phase: Not started yet  beginning of course'
+    if (lessonCount <= 3) return 'Early in the course  covering foundational Six Sigma concepts'
+    return `Lesson ${lessonCount}  progressing through the course material`
   })()
 
   if (isConversational(question)) {
@@ -306,7 +306,7 @@ export async function orchestrate(input: OrchestratorInput): Promise<Orchestrato
 ${levelContext}
 ${profileContext}
 ${lastTopic ? `The student is currently studying: ${lastTopic}` : ''}
-Build naturally on what has already been discussed. Never say "please upload materials" — they are already uploaded.`,
+Build naturally on what has already been discussed. Never say "please upload materials"  they are already uploaded.`,
       },
       ...history.slice(-4),
       { role: 'user', content: question },
@@ -342,12 +342,12 @@ Build naturally on what has already been discussed. Never say "please upload mat
 2. What subject area this is and what the overall goal is
 3. The very first foundational concept from the study materials
 4. End by asking: "Ready to continue to the next concept?"
-Keep it focused — do not dump everything at once.`
+Keep it focused  do not dump everything at once.`
     : ''
 
   // Anti-repetition instruction for depth/explore requests
   const depthInstruction = isDepthRequest
-    ? `DEPTH REQUEST: The student already knows the basic definition of "${lastTopic}" — do NOT repeat it. 
+    ? `DEPTH REQUEST: The student already knows the basic definition of "${lastTopic}"  do NOT repeat it. 
 Instead provide:
 - Sub-phases or sub-steps with specific details
 - Tools and techniques used within this concept
@@ -357,12 +357,14 @@ Instead provide:
     : ''
 
   const exploreInstruction = includeExplore
-    ? `EXPLORE MODE: Do NOT repeat the definition or key points already taught. 
-Instead provide ONLY:
-- 3 real-world case studies from different industries with specific outcomes
-- What went wrong/right and why
-- A memorable fact or statistic about this concept
-This content must be substantially different from the previous teaching response.`
+    ? `EXPLORE MODE for topic: "${lastTopic || 'current topic'}"
+Do NOT repeat the definition or key points already taught about this topic.
+Provide ONLY:
+- 3 real-world case studies SPECIFICALLY about ${lastTopic || 'this topic'} from 3 different industries
+- Each must mention the specific industry, what they did with ${lastTopic || 'this concept'}, and a measurable result
+- What went wrong or right in each case
+- One memorable statistic about ${lastTopic || 'this concept'}
+Every case study must directly relate to ${lastTopic || 'this topic'} - not Six Sigma in general.`
     : ''
 
   const phaseInstruction = isPhaseQuestion
@@ -385,24 +387,24 @@ ${courseBrainContext}
 
 ` : ''}WHAT HAS BEEN COVERED SO FAR:
 ${taughtSummary}
-${lastTopic ? `Last topic taught: ${lastTopic}` : 'No topics covered yet — this is the beginning.'}
+${lastTopic ? `Last topic taught: ${lastTopic}` : 'No topics covered yet  this is the beginning.'}
 
-ABSOLUTE RULES — never break these:
-1. NEVER say "please upload your course materials" — they are already uploaded and shown below.
+ABSOLUTE RULES  never break these:
+1. NEVER say "please upload your course materials"  they are already uploaded and shown below.
 2. NEVER hallucinate. If content is not in the study materials, say: "This isn't in your uploaded materials, but generally..."
-3. NEVER re-introduce or re-explain concepts already listed in "WHAT HAS BEEN COVERED SO FAR" — treat those as known by the student.
-4. For "what next" / "continue" / "next" → move to the NEXT concept not yet covered. Never repeat the last topic.
-5. For "which topics did you teach" / "what did we cover" → list ONLY the concepts from "WHAT HAS BEEN COVERED SO FAR". Never invent topics.
-6. For "what is my level" / "my progress" → reference only real covered topics. Never invent scores.
-7. For "from scratch" / "day 1" / "start fresh" → treat as the student's first ever lesson. Start from the most foundational concept in the materials.
+3. NEVER re-introduce or re-explain concepts already listed in "WHAT HAS BEEN COVERED SO FAR"  treat those as known by the student.
+4. For "what next" / "continue" / "next"  move to the NEXT concept not yet covered. Never repeat the last topic.
+5. For "which topics did you teach" / "what did we cover"  list ONLY the concepts from "WHAT HAS BEEN COVERED SO FAR". Never invent topics.
+6. For "what is my level" / "my progress"  reference only real covered topics. Never invent scores.
+7. For "from scratch" / "day 1" / "start fresh"  treat as the student's first ever lesson. Start from the most foundational concept in the materials.
 8. DEVIATIONS ARE OK: if the student asks about a side topic, answer it fully, then offer to return: "Want to continue where we left off on [lastTopic]?"
 9. NEVER repeat content from the immediately preceding AI response. Every response must add new information.
 
-TEACHING STRUCTURE (use this for normal lessons — skip for depth/explore which have their own format above):
+TEACHING STRUCTURE (use this for normal lessons  skip for depth/explore which have their own format above):
 - **Definition**: exact definition from the study materials
 - **Key exam points**: 3-5 bullet points of what to know for the exam
 - **Real-world analogy**: one sentence that makes it memorable
-${includeExplore ? '' : '- End with: "💡 Type \'explore\' to see how this topic appears in the real world."'}
+${includeExplore ? '' : '- End with: " Type \'explore\' to see how this topic appears in the real world."'}
 
 FORMATTING:
 - Bold every key term on first use
@@ -415,7 +417,7 @@ ${hasContext ? 'ANTI-HALLUCINATION: Base your answer ONLY on the study materials
   const userPrompt = `Student question: "${question}"
 
 ${hasContext
-    ? `STUDY MATERIALS (PRIMARY SOURCE — use these above all else):
+    ? `STUDY MATERIALS (PRIMARY SOURCE  use these above all else):
 ${context}
 
 Your answer must be grounded in these materials.`
@@ -449,7 +451,7 @@ Your answer must be grounded in these materials.`
     provider: result.provider,
     mode,
     topic,
-    expertsUsed: ['📚 Exam Specialist', '🔍 Course Materials', '💡 Real-World Expert'],
+    expertsUsed: [' Exam Specialist', ' Course Materials', ' Real-World Expert'],
     hasExploreContent: mode !== 'explore',
   }
 }
