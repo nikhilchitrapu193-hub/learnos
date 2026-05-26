@@ -1,10 +1,15 @@
 // lib/embeddings.ts
 // Uses Cohere Embed v4 (free, hosted, works on any cloud server)
-// Free tier: 1,000 req/month — enough for ~50 users uploading one PDF each
-// Sign up: cohere.com — no credit card needed for free tier
-// Falls back to Ollama if COHERE_API_KEY is not set (dev only)
+// Falls back to Ollama nomic-embed-text if COHERE_API_KEY is not set (dev only)
+//
+// IMPORTANT — dimension must match your Supabase vector column:
+//   Ollama nomic-embed-text = 768 dimensions
+//   Cohere embed-v4.0       = 1024 dimensions
+//
+// If you switch providers, run fix_vector_dimension.sql in Supabase
+// and re-upload all PDFs to re-index with the new dimension.
 
-export const EMBEDDING_DIMENSION = 1024 // Cohere embed-v4.0 dimension
+export const EMBEDDING_DIMENSION = process.env.COHERE_API_KEY ? 1024 : 768
 
 // ── Cohere embedding ──────────────────────────────────────────────────────────
 async function embedWithCohere(texts: string[]): Promise<number[][]> {

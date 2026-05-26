@@ -64,25 +64,53 @@ export async function GET() {
     checks.ollama = { ok: false, detail: 'Not running — start with: ollama serve' }
   }
 
-  // Check embeddings working
-  try {
-    const res = await fetch('http://127.0.0.1:11434/api/embeddings', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ model: 'nomic-embed-text', prompt: 'test' }),
-      signal: AbortSignal.timeout(5000),
-    })
-    if (res.ok) {
-      const data = await res.json()
-      checks.embeddings = {
-        ok: Array.isArray(data.embedding) && data.embedding.length > 0,
-        detail: `Working. Dimension: ${data.embedding?.length}`,
+  // Check embeddings working — test whichever provider is configured
+  if (process.env.COHERE_API_KEY) {
+    try {
+      const res = await fetch('https://api.cohere.com/v2/embed', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${process.env.COHERE_API_KEY}`,
+        },
+        body: JSON.stringify({
+          texts: ['test'],
+          model: 'embed-v4.0',
+          input_type: 'search_document',
+          embedding_types: ['float'],
+        }),
+      })
+      if (res.ok) {
+        const data = await res.json()
+        const dim = data.embeddings?.float?.[0]?.length
+        checks.embeddings = { ok: !!dim, detail: `Cohere embed-v4.0 working. Dimension: ${dim}` }
+      } else {
+        checks.embeddings = { ok: false, detail: `Cohere error: ${res.status}` }
       }
-    } else {
-      checks.embeddings = { ok: false, detail: `HTTP ${res.status}` }
+    } catch (err) {
+      checks.embeddings = { ok: false, detail: `Cohere failed: ${String(err)}` }
     }
-  } catch (err) {
-    checks.embeddings = { ok: false, detail: `Failed: ${String(err)}` }
+  } else {
+    // Fallback: check Ollama
+    try {
+      const res = await fetch('http://127.0.0.1:11434/api/embeddings', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ model: 'nomic-embed-text', prompt: 'test' }),
+        signal: AbortSignal.timeout(5000),
+      })
+      if (res.ok) {
+        const data = await res.json()
+        checks.embeddings = {
+          ok: Array.isArray(data.embedding) && data.embedding.length > 0,
+          detail: `Ollama nomic-embed-text working. Dimension: ${data.embedding?.length}`,
+        }
+      } else {
+        checks.embeddings = { ok: false, detail: `Ollama HTTP ${res.status}` }
+      }
+    } catch (err) {
+      checks.embeddings = { ok: false, detail: 'Ollama not running — start with: ollama serve' }
+    }
   }
 
   // Log this health check
