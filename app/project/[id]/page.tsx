@@ -117,7 +117,11 @@ export default function ProjectPage() {
         const ragResponse = await fetch("/api/project-rag", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ pdfUrl: uploadData.fileUrl, projectId: id }),
+          body: JSON.stringify({
+            pdfUrl: uploadData.fileUrl,
+            projectId: id,
+            fileName: uploadData.fileName || file.name, // pass original name
+          }),
         });
 
         const ragData = await ragResponse.json();

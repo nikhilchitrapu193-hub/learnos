@@ -6,7 +6,7 @@ export const maxDuration = 60
 
 export async function POST(req: Request) {
   try {
-    const { pdfUrl, projectId } = await req.json()
+    const { pdfUrl, projectId, fileName: passedFileName } = await req.json()
 
     if (!pdfUrl || !projectId) {
       return NextResponse.json(
@@ -15,19 +15,43 @@ export async function POST(req: Request) {
       )
     }
 
-    // Download file from URL
+    // Download file from URL (signed URL works for private buckets)
     const fileResponse = await fetch(pdfUrl)
+
+    if (!fileResponse.ok) {
+      return NextResponse.json(
+        { error: `Could not download file: HTTP ${fileResponse.status}. Check Supabase Storage bucket permissions.` },
+        { status: 500 }
+      )
+    }
+
+    const contentType = fileResponse.headers.get('content-type') || ''
+
+    // Verify we got a file, not an HTML error page
+    if (contentType.includes('text/html')) {
+      return NextResponse.json(
+        { error: 'Storage returned HTML instead of the file. The signed URL may have expired — try uploading again.' },
+        { status: 500 }
+      )
+    }
+
     const buffer = Buffer.from(await fileResponse.arrayBuffer())
-    
-    // Extract filename from URL
-    const fileName = pdfUrl.split('/').pop() || 'document.pdf'
-    
-    // Determine mime type
+
+    // Use the original filename passed from project-upload
+    // Fall back to extracting from URL only if not passed
+    const fileName = passedFileName || decodeURIComponent(pdfUrl.split('/').pop()?.split('?')[0] || 'document.pdf')
+
+    // Determine mime type from original filename
+    const lower = fileName.toLowerCase()
     let mimeType = 'application/pdf'
-    if (fileName.endsWith('.docx')) {
+    if (lower.endsWith('.docx')) {
       mimeType = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
-    } else if (fileName.match(/\.(jpg|jpeg|png|gif)$/i)) {
-      mimeType = 'image/' + fileName.split('.').pop()?.toLowerCase()
+    } else if (lower.endsWith('.txt') || lower.endsWith('.md')) {
+      mimeType = 'text/plain'
+    } else if (lower.match(/\.(jpg|jpeg)$/)) {
+      mimeType = 'image/jpeg'
+    } else if (lower.endsWith('.png')) {
+      mimeType = 'image/png'
     }
 
     // Ingest into pgvector
@@ -36,12 +60,12 @@ export async function POST(req: Request) {
     return NextResponse.json({
       success: true,
       chunks: result.chunks,
-      skipped: result.skipped
+      skipped: result.skipped,
+      fileName,
     })
   } catch (err) {
-    return NextResponse.json(
-      { error: err instanceof Error ? err.message : 'RAG processing failed' },
-      { status: 500 }
-    )
+    const message = err instanceof Error ? err.message : 'RAG processing failed'
+    console.error('project-rag error:', message)
+    return NextResponse.json({ error: message }, { status: 500 })
   }
 }

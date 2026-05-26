@@ -15,31 +15,36 @@ export async function POST(req: Request) {
       )
     }
 
-    // Upload file to Supabase Storage
     const supabase = getSupabaseAdmin()
     const fileExt = file.name.split('.').pop()
-    const fileName = `${projectId}/${Date.now()}.${fileExt}`
-    
-    const { data, error } = await supabase.storage
+    const storagePath = `${projectId}/${Date.now()}.${fileExt}`
+
+    // Upload to Supabase Storage
+    const { error } = await supabase.storage
       .from('project-files')
-      .upload(fileName, file)
+      .upload(storagePath, file)
 
     if (error) {
       return NextResponse.json({ error: error.message }, { status: 500 })
     }
 
-    const { data: { publicUrl } } = supabase.storage
+    // Use a signed URL (works whether bucket is public or private)
+    const { data: signedData, error: signedError } = await supabase.storage
       .from('project-files')
-      .getPublicUrl(fileName)
+      .createSignedUrl(storagePath, 300) // 5 minute expiry — enough for ingestion
 
-    // Store file record in database
+    if (signedError || !signedData?.signedUrl) {
+      return NextResponse.json({ error: 'Could not create signed URL' }, { status: 500 })
+    }
+
+    // Store file record — keep original file name for display
     const { data: fileRecord, error: dbError } = await supabase
       .from('project_files')
       .insert({
         project_id: projectId,
-        file_name: file.name,
-        file_url: publicUrl,
-        storage_path: fileName
+        file_name: file.name,           // original name for display
+        file_url: signedData.signedUrl, // signed URL for ingestion
+        storage_path: storagePath,
       })
       .select()
       .single()
@@ -48,10 +53,11 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: dbError.message }, { status: 500 })
     }
 
-    return NextResponse.json({ 
+    return NextResponse.json({
       success: true,
-      fileUrl: publicUrl,
-      fileId: fileRecord.id
+      fileUrl: signedData.signedUrl,  // pass signed URL to project-rag
+      fileName: file.name,            // pass original name so project-rag uses it
+      fileId: fileRecord.id,
     })
   } catch (err) {
     return NextResponse.json(
