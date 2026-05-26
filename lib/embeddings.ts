@@ -4,12 +4,11 @@
 //
 // IMPORTANT — dimension must match your Supabase vector column:
 //   Ollama nomic-embed-text = 768 dimensions
-//   Cohere embed-v4.0       = 1024 dimensions
+//   Cohere embed-v4.0       = 1536 dimensions (default, explicitly set below)
 //
-// If you switch providers, run fix_vector_dimension.sql in Supabase
-// and re-upload all PDFs to re-index with the new dimension.
+// Your Supabase match_project_chunks function must use vector(1536)
 
-export const EMBEDDING_DIMENSION = process.env.COHERE_API_KEY ? 1024 : 768
+export const EMBEDDING_DIMENSION = process.env.COHERE_API_KEY ? 1536 : 768
 
 // ── Cohere embedding ──────────────────────────────────────────────────────────
 async function embedWithCohere(texts: string[]): Promise<number[][]> {
@@ -27,6 +26,7 @@ async function embedWithCohere(texts: string[]): Promise<number[][]> {
       model: 'embed-v4.0',
       input_type: 'search_document',
       embedding_types: ['float'],
+      output_dimension: 1536,  // explicit — Cohere default is 1536, don't leave it implicit
     }),
   })
 
