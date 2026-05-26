@@ -98,93 +98,111 @@ async function analyseWithAI(
   const sampled = [...first, ...middle, ...last]
   const sampleText = sampled.map(c => c.content).join('\n\n---\n\n')
 
-  // Detect exam from content
   const examName = detectExam(sampleText)
   const bokTopics = examName ? EXAM_BOK[examName] || [] : []
 
-  const prompt = `You are an expert curriculum analyst. Analyse this study material and build a complete course brain.
+  // ── Call 1: Extract syllabus and summary ─────────────────────────────────
+  // Kept small so it never truncates
+  const syllabusPrompt = `You are a curriculum analyst. Extract a structured syllabus from this study material.
 
 FILE: ${fileName}
-TOTAL CHUNKS: ${total} (showing sample below)
-
 CONTENT SAMPLE:
-${sampleText.slice(0, 12000)}
+${sampleText.slice(0, 8000)}
 
-${bokTopics.length > 0 ? `
-OFFICIAL EXAM BODY OF KNOWLEDGE (${examName}):
-${bokTopics.join(', ')}
-
-Compare the PDF content against this official exam list and identify coverage gaps.
-` : ''}
-
-Return ONLY this exact JSON structure — no markdown, no code blocks, no explanation:
+Return ONLY this JSON — no markdown, no explanation:
 {
   "subject": "main subject name",
   "examName": "${examName || 'unknown'}",
-  "summary": "2-3 sentence overview of what this PDF covers and its suitability for exam prep",
-  "totalTopics": 0,
-  "totalEstimatedHours": 0,
+  "summary": "2-3 sentences about what this PDF covers and exam suitability",
+  "totalEstimatedHours": 12,
   "syllabus": [
     {
       "id": 1,
-      "title": "Topic Title (2-5 words)",
-      "description": "One sentence description",
+      "title": "Topic Title",
+      "description": "One sentence",
       "difficulty": "beginner",
       "estimatedMinutes": 20,
-      "unit": "Unit name if applicable",
-      "chapter": "Chapter name if applicable",
-      "keywords": ["keyword1", "keyword2", "keyword3"],
+      "unit": "Unit 1",
+      "chapter": "Chapter 1",
+      "keywords": ["key1", "key2"],
       "prerequisites": []
-    }
-  ],
-  "coverageGaps": ["Topic not in PDF but required for exam", "Another gap"],
-  "supplementTopics": ["Related topic worth knowing", "Another supplement"],
-  "lessonPlan": [
-    {
-      "lessonNumber": 1,
-      "topicId": 1,
-      "title": "Topic Title",
-      "durationMinutes": 20
     }
   ]
 }
 
 Rules:
-- syllabus: extract EVERY distinct topic from the PDF, ordered foundational → advanced
-- Include ALL units and chapters — do not truncate or summarise
-- difficulty: must be exactly "beginner", "intermediate", or "advanced"
-- prerequisites: list topic ids that must be learned first (empty array for foundational topics)
-- coverageGaps: topics in the official exam body of knowledge NOT covered in this PDF
-- supplementTopics: 3-5 additional topics the student should know beyond the PDF
-- lessonPlan: optimal teaching order accounting for prerequisites
-- estimatedMinutes: realistic study time per topic (15-60 minutes)
-- totalEstimatedHours: sum of all estimatedMinutes divided by 60`
+- Extract EVERY distinct topic, unit, and chapter — do not skip any
+- difficulty: exactly "beginner", "intermediate", or "advanced"
+- prerequisites: ids of topics that must come first (empty for first topics)
+- Aim for 15-25 topics`
 
-  const result = await chat([
-    {
-      role: 'system',
-      content: 'You are a curriculum analyst. Return only valid JSON. No markdown fences, no explanation, no text outside the JSON object.',
-    },
-    { role: 'user', content: prompt },
+  const syllabusResult = await chat([
+    { role: 'system', content: 'Return only valid JSON. No markdown, no code blocks.' },
+    { role: 'user', content: syllabusPrompt },
   ])
 
-  let cleaned = result.answer.trim()
-  cleaned = cleaned.replace(/^```json\s*/i, '').replace(/^```\s*/i, '').replace(/```\s*$/i, '').trim()
+  let syllabusJson = syllabusResult.answer.trim()
+    .replace(/^```json\s*/i, '').replace(/^```\s*/i, '').replace(/```\s*$/i, '').trim()
+  const s1 = syllabusJson.indexOf('{')
+  const s2 = syllabusJson.lastIndexOf('}')
+  if (s1 !== -1 && s2 !== -1) syllabusJson = syllabusJson.slice(s1, s2 + 1)
+  const syllabusData = JSON.parse(syllabusJson)
 
-  const jsonStart = cleaned.indexOf('{')
-  const jsonEnd = cleaned.lastIndexOf('}')
-  if (jsonStart === -1 || jsonEnd === -1) {
-    throw new Error('AI did not return valid JSON for course brain')
+  // ── Call 2: Gap analysis and lesson plan ─────────────────────────────────
+  const topicTitles = (syllabusData.syllabus || []).map((t: any) => t.title).join(', ')
+
+  const gapPrompt = `You are a Six Sigma curriculum analyst.
+
+TOPICS COVERED IN THIS PDF: ${topicTitles}
+
+${bokTopics.length > 0 ? `OFFICIAL EXAM BODY OF KNOWLEDGE (${examName}):
+${bokTopics.join(', ')}` : ''}
+
+Return ONLY this JSON — no markdown, no explanation:
+{
+  "coverageGaps": ["Topic required for exam but not in PDF"],
+  "supplementTopics": ["Useful related topic not in PDF"],
+  "lessonPlan": [
+    {"lessonNumber": 1, "topicId": 1, "title": "Topic Title", "durationMinutes": 20}
+  ]
+}
+
+Rules:
+- coverageGaps: topics in the official exam list that are NOT in the PDF topics above
+- supplementTopics: 3-5 additional useful topics
+- lessonPlan: optimal order accounting for prerequisites, one entry per topic`
+
+  const gapResult = await chat([
+    { role: 'system', content: 'Return only valid JSON. No markdown, no code blocks.' },
+    { role: 'user', content: gapPrompt },
+  ])
+
+  let gapJson = gapResult.answer.trim()
+    .replace(/^```json\s*/i, '').replace(/^```\s*/i, '').replace(/```\s*$/i, '').trim()
+  const g1 = gapJson.indexOf('{')
+  const g2 = gapJson.lastIndexOf('}')
+  if (g1 !== -1 && g2 !== -1) gapJson = gapJson.slice(g1, g2 + 1)
+
+  let gapData: any = { coverageGaps: [], supplementTopics: [], lessonPlan: [] }
+  try {
+    gapData = JSON.parse(gapJson)
+  } catch {
+    console.warn('Gap analysis JSON parse failed — using empty gaps')
   }
-  cleaned = cleaned.slice(jsonStart, jsonEnd + 1)
 
-  const brain = JSON.parse(cleaned) as CourseBrain
-  brain.generatedAt = new Date().toISOString()
-
-  // Ensure required arrays exist
-  brain.coverageGaps = brain.coverageGaps || []
-  brain.supplementTopics = brain.supplementTopics || []
-  brain.lessonPlan = brain.lessonPlan || []
+  // ── Merge results ─────────────────────────────────────────────────────────
+  const brain: CourseBrain = {
+    subject: syllabusData.subject || 'Unknown Subject',
+    examName: syllabusData.examName || examName || undefined,
+    totalTopics: (syllabusData.syllabus || []).length,
+    totalEstimatedHours: syllabusData.totalEstimatedHours || 0,
+    syllabus: syllabusData.syllabus || [],
+    coverageGaps: gapData.coverageGaps || [],
+    supplementTopics: gapData.supplementTopics || [],
+    lessonPlan: gapData.lessonPlan || [],
+    summary: syllabusData.summary || '',
+    generatedAt: new Date().toISOString(),
+  }
 
   return brain
 }

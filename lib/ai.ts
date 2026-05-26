@@ -39,7 +39,7 @@ async function chatWithCerebras(messages: ChatMessage[]): Promise<{ answer: stri
         Authorization: `Bearer ${apiKey}`,
       },
       body: JSON.stringify({
-        model: 'llama-4-scout-17b-16e-instruct', // fastest, best free model on Cerebras
+        model: 'llama-3.3-70b', // fastest available 70B on Cerebras — 2600 tok/s
         messages,
         temperature: 0.7,
         max_tokens: 2048,
