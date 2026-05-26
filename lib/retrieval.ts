@@ -31,6 +31,26 @@ export async function retrieveContext(
   return (data ?? []) as RetrievedChunk[]
 }
 
+// For broad structural queries (list all topics, table of contents, full overview)
+// fetch more chunks with a lower threshold so the full document structure is visible
+export async function retrieveStructuralContext(
+  projectId: string
+): Promise<RetrievedChunk[]> {
+  const supabase = getSupabaseAdmin()
+
+  // Fetch the first 60 chunks by index — these contain the TOC and chapter headers
+  const { data, error } = await supabase
+    .from('project_chunks')
+    .select('id, content, file_name, chunk_index')
+    .eq('project_id', projectId)
+    .order('chunk_index', { ascending: true })
+    .limit(60)
+
+  if (error) throw new Error(`Structural retrieval error: ${error.message}`)
+
+  return (data ?? []).map(c => ({ ...c, similarity: 1.0 })) as RetrievedChunk[]
+}
+
 export function formatContextForPrompt(chunks: RetrievedChunk[]): string {
   if (chunks.length === 0) return ''
 

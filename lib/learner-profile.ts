@@ -11,6 +11,11 @@ export type LearnerProfile = {
   weak_patterns: string[]
   memory_hooks: { topic: string; hook: string }[]
   total_sessions: number
+  detected_level?: 'complete_beginner' | 'beginner' | 'intermediate' | 'advanced' | null
+  self_reported_level?: string | null
+  exam_goal?: string | null
+  exam_date?: string | null
+  background?: string | null
 }
 
 export const DEFAULT_PROFILE: Omit<LearnerProfile, 'id' | 'project_id'> = {

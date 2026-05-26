@@ -2,6 +2,7 @@
 import { getLearnerProfile, profileToPromptContext, incrementSession } from './learner-profile'
 import { chat, ChatMessage } from './ai'
 import { logEvent } from './logger'
+import { getCourseBrainContext } from './course-brain'
 
 export type TeachingMode = 'exam' | 'explore' | 'quiz' | 'chat'
 
@@ -260,6 +261,9 @@ export async function orchestrate(input: OrchestratorInput): Promise<Orchestrato
   const profileContext = profileToPromptContext(profile)
   const levelContext = buildLevelContext(profile)
 
+  // ── Load Course Brain (built automatically on PDF upload) ─
+  const courseBrainContext = await getCourseBrainContext(projectId).catch(() => '')
+
   // ── Detect request intent ────────────────────────────────
   const q = question.toLowerCase().trim()
   const isDepthRequest = /in (more |greater |full )?depth|deeper|elaborate|expand|more detail|tell me more about|explain more|examples of/i.test(question)
@@ -376,7 +380,10 @@ ${depthInstruction}
 ${exploreInstruction}
 ${phaseInstruction}
 
-WHAT HAS BEEN COVERED SO FAR:
+${courseBrainContext ? `
+${courseBrainContext}
+
+` : ''}WHAT HAS BEEN COVERED SO FAR:
 ${taughtSummary}
 ${lastTopic ? `Last topic taught: ${lastTopic}` : 'No topics covered yet — this is the beginning.'}
 
