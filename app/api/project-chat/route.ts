@@ -121,16 +121,17 @@ export async function POST(req: Request) {
       lastTopic,
     })
 
-    // ── Save messages ────────────────────────────────────────
-    await supabase.from('project_messages').insert([
-      { project_id: projectId, role: 'user', content: question },
-      { project_id: projectId, role: 'assistant', content: result.answer },
-    ])
+    // ── Save messages — BUG-010: only save if answer is non-empty ────────────
+    if (result.answer && result.answer.trim().length > 0) {
+      await supabase.from('project_messages').insert([
+        { project_id: projectId, role: 'user', content: question },
+        { project_id: projectId, role: 'assistant', content: result.answer },
+      ])
+    }
 
     // ── Track concept — only save clean short topic names ────
     const cleanTopic = result.topic?.trim()
 
-    // Reject: single words, sentence starters, question words, and common noise
     const NOISE_WORDS = new Set([
       'from', 'the', 'a', 'an', 'this', 'that', 'these', 'those',
       'general', 'memory', 'unknown', 'none', 'null', 'undefined',
@@ -140,21 +141,30 @@ export async function POST(req: Request) {
     const isCleanTopic = cleanTopic &&
       cleanTopic !== 'general' &&
       cleanTopic !== 'memory' &&
-      cleanTopic.split(' ').length >= 2 &&     // must be at least 2 words
-      cleanTopic.split(' ').length <= 6 &&      // reject full sentences
+      cleanTopic.split(' ').length >= 2 &&
+      cleanTopic.split(' ').length <= 6 &&
       cleanTopic.length >= 4 &&
       cleanTopic.length <= 50 &&
       !cleanTopic.includes('?') &&
       !cleanTopic.includes('.') &&
-      !NOISE_WORDS.has(cleanTopic.toLowerCase().split(' ')[0]) &&  // reject noise starters
+      !NOISE_WORDS.has(cleanTopic.toLowerCase().split(' ')[0]) &&
       !/^(from|let|here|the|a |an |this|that|these|those|what|how|why|when|where|who|which|teach|forget|start|begin|okay|sure)/i.test(cleanTopic)
 
     if (isCleanTopic) {
+      // BUG-012 fix: set initial confidence=10 and next_review=24h from now
+      // so newly learned concepts don't immediately appear as "due for review"
+      const tomorrow = new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString()
       await supabase
         .from('concept_mastery')
         .upsert(
-          { project_id: projectId, concept_name: cleanTopic, difficulty: 'medium' },
-          { onConflict: 'project_id,concept_name' }
+          {
+            project_id: projectId,
+            concept_name: cleanTopic,
+            difficulty: 'medium',
+            confidence_score: 10,
+            next_review: tomorrow,
+          },
+          { onConflict: 'project_id,concept_name', ignoreDuplicates: true } // don't overwrite existing confidence
         )
     }
 
