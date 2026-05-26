@@ -1,5 +1,5 @@
 // lib/course-brain.ts
-// Course Brain — runs once after PDF ingestion
+// Course Brain - runs once after PDF ingestion
 // Builds: full syllabus, prereq map, gap analysis, lesson plan
 // Stored in: course_brain table (one row per project)
 // Read by: orchestrator on every chat turn so AI always knows full course structure
@@ -37,8 +37,8 @@ export type CourseBrain = {
   generatedAt: string
 }
 
-// ── Known exam bodies of knowledge ────────────────────────────────────────────
-// Used for gap analysis — what does the official exam require that might not be in the PDF?
+// -- Known exam bodies of knowledge --------------------------------------------
+// Used for gap analysis - what does the official exam require that might not be in the PDF?
 const EXAM_BOK: Record<string, string[]> = {
   'six sigma yellow belt': [
     'What is Six Sigma', 'Six Sigma History', 'DMAIC Overview', 'DMADV Overview',
@@ -84,7 +84,7 @@ function detectExam(text: string): string | null {
   return null
 }
 
-// ── Main analysis function ────────────────────────────────────────────────────
+// -- Main analysis function ----------------------------------------------------
 async function analyseWithAI(
   chunks: { content: string; chunk_index: number }[],
   fileName: string
@@ -101,7 +101,7 @@ async function analyseWithAI(
   const examName = detectExam(sampleText)
   const bokTopics = examName ? EXAM_BOK[examName] || [] : []
 
-  // ── Call 1: Extract syllabus and summary ─────────────────────────────────
+  // -- Call 1: Extract syllabus and summary ---------------------------------
   // Kept small so it never truncates
   const syllabusPrompt = `You are a curriculum analyst. Extract a structured syllabus from this study material.
 
@@ -109,7 +109,7 @@ FILE: ${fileName}
 CONTENT SAMPLE:
 ${sampleText.slice(0, 8000)}
 
-Return ONLY this JSON — no markdown, no explanation:
+Return ONLY this JSON - no markdown, no explanation:
 {
   "subject": "main subject name",
   "examName": "${examName || 'unknown'}",
@@ -131,7 +131,7 @@ Return ONLY this JSON — no markdown, no explanation:
 }
 
 Rules:
-- Extract EVERY distinct topic, unit, and chapter — do not skip any
+- Extract EVERY distinct topic, unit, and chapter - do not skip any
 - difficulty: exactly "beginner", "intermediate", or "advanced"
 - prerequisites: ids of topics that must come first (empty for first topics)
 - Aim for 15-25 topics`
@@ -148,7 +148,7 @@ Rules:
   if (s1 !== -1 && s2 !== -1) syllabusJson = syllabusJson.slice(s1, s2 + 1)
   const syllabusData = JSON.parse(syllabusJson)
 
-  // ── Call 2: Gap analysis and lesson plan ─────────────────────────────────
+  // -- Call 2: Gap analysis and lesson plan ---------------------------------
   const topicTitles = (syllabusData.syllabus || []).map((t: any) => t.title).join(', ')
 
   const gapPrompt = `You are a Six Sigma curriculum analyst.
@@ -158,7 +158,7 @@ TOPICS COVERED IN THIS PDF: ${topicTitles}
 ${bokTopics.length > 0 ? `OFFICIAL EXAM BODY OF KNOWLEDGE (${examName}):
 ${bokTopics.join(', ')}` : ''}
 
-Return ONLY this JSON — no markdown, no explanation:
+Return ONLY this JSON - no markdown, no explanation:
 {
   "coverageGaps": ["Topic required for exam but not in PDF"],
   "supplementTopics": ["Useful related topic not in PDF"],
@@ -187,10 +187,10 @@ Rules:
   try {
     gapData = JSON.parse(gapJson)
   } catch {
-    console.warn('Gap analysis JSON parse failed — using empty gaps')
+    console.warn('Gap analysis JSON parse failed - using empty gaps')
   }
 
-  // ── Merge results ─────────────────────────────────────────────────────────
+  // -- Merge results ---------------------------------------------------------
   const brain: CourseBrain = {
     subject: syllabusData.subject || 'Unknown Subject',
     examName: syllabusData.examName || examName || undefined,
@@ -207,7 +207,7 @@ Rules:
   return brain
 }
 
-// ── Public: build and store course brain ──────────────────────────────────────
+// -- Public: build and store course brain --------------------------------------
 export async function buildCourseBrain(
   projectId: string,
   fileName: string,
@@ -224,7 +224,7 @@ export async function buildCourseBrain(
       .maybeSingle()
 
     if (existing?.brain) {
-      console.log(`Course brain already exists for project ${projectId} — skipping`)
+      console.log(`Course brain already exists for project ${projectId} - skipping`)
       return existing.brain as CourseBrain
     }
   }
@@ -238,7 +238,7 @@ export async function buildCourseBrain(
 
   if (error) throw new Error(`Failed to fetch chunks: ${error.message}`)
   if (!chunks || chunks.length === 0) {
-    throw new Error('No chunks found — ingest the file first')
+    throw new Error('No chunks found - ingest the file first')
   }
 
   console.log(`Building course brain for ${fileName} (${chunks.length} chunks)...`)
@@ -292,7 +292,7 @@ export async function buildCourseBrain(
   return brain
 }
 
-// ── Public: get brain for a project ──────────────────────────────────────────
+// -- Public: get brain for a project ------------------------------------------
 export async function getCourseBrain(projectId: string): Promise<CourseBrain | null> {
   const supabase = getSupabaseAdmin()
   const { data } = await supabase
@@ -304,24 +304,24 @@ export async function getCourseBrain(projectId: string): Promise<CourseBrain | n
   return data?.brain as CourseBrain | null
 }
 
-// ── Public: get brain as a prompt-ready summary ───────────────────────────────
+// -- Public: get brain as a prompt-ready summary -------------------------------
 export async function getCourseBrainContext(projectId: string): Promise<string> {
   const brain = await getCourseBrain(projectId)
   if (!brain) return ''
 
   const topicList = brain.syllabus
-    .map(t => `  ${t.id}. ${t.title} [${t.difficulty}] — ${t.description}`)
+    .map(t => `  ${t.id}. ${t.title} [${t.difficulty}] - ${t.description}`)
     .join('\n')
 
   const gaps = brain.coverageGaps.length > 0
-    ? `\nKNOWLEDGE GAPS (in exam but not in PDF — teach from general knowledge):\n${brain.coverageGaps.map(g => `  - ${g}`).join('\n')}`
+    ? `\nKNOWLEDGE GAPS (in exam but not in PDF - teach from general knowledge):\n${brain.coverageGaps.map(g => `  - ${g}`).join('\n')}`
     : ''
 
   const supplements = brain.supplementTopics.length > 0
     ? `\nSUPPLEMENTARY TOPICS (worth knowing beyond the PDF):\n${brain.supplementTopics.map(s => `  - ${s}`).join('\n')}`
     : ''
 
-  return `COURSE BRAIN — ${brain.subject}${brain.examName ? ` (${brain.examName})` : ''}
+  return `COURSE BRAIN - ${brain.subject}${brain.examName ? ` (${brain.examName})` : ''}
 ${brain.summary}
 
 FULL SYLLABUS (${brain.totalTopics} topics, ~${brain.totalEstimatedHours}h total):
@@ -329,5 +329,5 @@ ${topicList}
 ${gaps}
 ${supplements}
 
-LESSON PLAN ORDER: ${brain.lessonPlan.map(l => l.title).join(' → ')}`
+LESSON PLAN ORDER: ${brain.lessonPlan.map(l => l.title).join(' -> ')}`
 }

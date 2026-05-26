@@ -1,69 +1,60 @@
 // lib/ai.ts
-// Provider cascade: Cerebras → Groq → Gemini → OpenRouter (free) → Ollama
-// Cerebras: free 1M tokens/day, 2600 tok/s — fastest available, no card needed
-// Groq: free 14,400 req/day, fast
-// Gemini: free 500 req/day, rate-limits aggressively
-// OpenRouter :free — 200 req/day fallback, no card needed
-// Ollama: local only, last resort
+// 6-provider cascade - designed to never fully fail
+//
+// Provider       | Free limit          | Speed      | Sign up
+// Cerebras       | 1M tokens/day       | 2600 tok/s | cloud.cerebras.ai
+// Groq           | 100K tokens/day     | 800 tok/s  | console.groq.com
+// SambaNova      | unlimited free tier | 500 tok/s  | cloud.sambanova.ai
+// Gemini         | 500 req/day         | 200 tok/s  | aistudio.google.com
+// OpenRouter     | 200 req/day free    | varies     | openrouter.ai
+// Ollama         | unlimited local     | depends    | ollama.ai (dev only)
 
 import Groq from 'groq-sdk'
 
 const groq = new Groq({ apiKey: process.env.GROQ_API_KEY })
 
-// Rate limit state — NOTE: resets on server restart (single instance only)
-// For multi-instance deployment, move these to Redis/Supabase
+// Rate limit state (resets on server restart - single instance only)
 let geminiRateLimitUntil = 0
 let cerebrasRateLimitUntil = 0
 let groqRateLimitUntil = 0
+let sambanovaRateLimitUntil = 0
 
 export type ChatMessage = {
   role: 'user' | 'assistant' | 'system'
   content: string
 }
 
-// ── Cerebras ─────────────────────────────────────────────────────────────────
-// Sign up: cloud.cerebras.ai — free, no credit card, instant key
-// OpenAI-compatible API, 1M tokens/day free, 2600 tok/s
+// -- Cerebras ------------------------------------------------------------------
 async function chatWithCerebras(messages: ChatMessage[]): Promise<{ answer: string; provider: string }> {
   const apiKey = process.env.CEREBRAS_API_KEY
   if (!apiKey) throw new Error('CEREBRAS_API_KEY not set')
 
   const controller = new AbortController()
-  const timeout = setTimeout(() => controller.abort(), 15000)
-
+  const timeout = setTimeout(() => controller.abort(), 20000)
   try {
     const response = await fetch('https://api.cerebras.ai/v1/chat/completions', {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${apiKey}`,
-      },
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${apiKey}` },
       body: JSON.stringify({
-        model: 'llama-3.3-70b', // fastest available 70B on Cerebras — 2600 tok/s
+        model: 'llama-3.3-70b',
         messages,
         temperature: 0.7,
         max_tokens: 2048,
       }),
       signal: controller.signal,
     })
-
-    if (response.status === 429) {
-      cerebrasRateLimitUntil = Date.now() + 60000
-      throw new Error('Cerebras rate limited — skipping for 60s')
-    }
+    if (response.status === 429) { cerebrasRateLimitUntil = Date.now() + 60000; throw new Error('Cerebras rate limited') }
     if (!response.ok) throw new Error(`Cerebras error: ${response.status}`)
-
     const data = await response.json()
     const text = data.choices?.[0]?.message?.content || ''
     if (!text) throw new Error('Cerebras returned empty response')
-
-    return { answer: text, provider: 'Cerebras Llama4 Scout' }
+    return { answer: text, provider: 'Cerebras Llama3.3-70B' }
   } finally {
     clearTimeout(timeout)
   }
 }
 
-// ── Groq ──────────────────────────────────────────────────────────────────────
+// -- Groq ----------------------------------------------------------------------
 async function chatWithGroq(messages: ChatMessage[]): Promise<{ answer: string; provider: string }> {
   const completion = await groq.chat.completions.create({
     model: 'llama-3.3-70b-versatile',
@@ -71,13 +62,41 @@ async function chatWithGroq(messages: ChatMessage[]): Promise<{ answer: string; 
     temperature: 0.7,
     max_tokens: 2048,
   })
-  return {
-    answer: completion.choices[0]?.message?.content || '',
-    provider: 'Groq Llama3.3-70B',
+  return { answer: completion.choices[0]?.message?.content || '', provider: 'Groq Llama3.3-70B' }
+}
+
+// -- SambaNova - unlimited free tier, no daily limit ---------------------------
+// Sign up: cloud.sambanova.ai - free, no credit card, generous limits
+async function chatWithSambaNova(messages: ChatMessage[]): Promise<{ answer: string; provider: string }> {
+  const apiKey = process.env.SAMBANOVA_API_KEY
+  if (!apiKey) throw new Error('SAMBANOVA_API_KEY not set')
+
+  const controller = new AbortController()
+  const timeout = setTimeout(() => controller.abort(), 20000)
+  try {
+    const response = await fetch('https://api.sambanova.ai/v1/chat/completions', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${apiKey}` },
+      body: JSON.stringify({
+        model: 'Meta-Llama-3.3-70B-Instruct',
+        messages,
+        temperature: 0.7,
+        max_tokens: 2048,
+      }),
+      signal: controller.signal,
+    })
+    if (response.status === 429) { sambanovaRateLimitUntil = Date.now() + 60000; throw new Error('SambaNova rate limited') }
+    if (!response.ok) throw new Error(`SambaNova error: ${response.status}`)
+    const data = await response.json()
+    const text = data.choices?.[0]?.message?.content || ''
+    if (!text) throw new Error('SambaNova returned empty response')
+    return { answer: text, provider: 'SambaNova Llama3.3-70B' }
+  } finally {
+    clearTimeout(timeout)
   }
 }
 
-// ── Gemini ────────────────────────────────────────────────────────────────────
+// -- Gemini --------------------------------------------------------------------
 async function chatWithGemini(messages: ChatMessage[]): Promise<{ answer: string; provider: string }> {
   const GEMINI_API_KEY = process.env.GEMINI_API_KEY
   if (!GEMINI_API_KEY) throw new Error('GEMINI_API_KEY not set')
@@ -98,19 +117,13 @@ async function chatWithGemini(messages: ChatMessage[]): Promise<{ answer: string
 
   const controller = new AbortController()
   const timeout = setTimeout(() => controller.abort(), 15000)
-
   try {
     const response = await fetch(
       `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${GEMINI_API_KEY}`,
       { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: controller.signal }
     )
-
-    if (response.status === 429) {
-      geminiRateLimitUntil = Date.now() + 60000
-      throw new Error('Gemini rate limited — skipping for 60s')
-    }
+    if (response.status === 429) { geminiRateLimitUntil = Date.now() + 60000; throw new Error('Gemini rate limited') }
     if (!response.ok) throw new Error(`Gemini error: ${response.status}`)
-
     const data = await response.json()
     const text = data.candidates?.[0]?.content?.parts?.[0]?.text ?? ''
     if (!text) throw new Error('Gemini returned empty response')
@@ -120,9 +133,7 @@ async function chatWithGemini(messages: ChatMessage[]): Promise<{ answer: string
   }
 }
 
-// ── OpenRouter free models ────────────────────────────────────────────────────
-// Sign up: openrouter.ai — free, no credit card
-// Free models end in :free, 20 RPM, 200 req/day
+// -- OpenRouter free models -----------------------------------------------------
 async function chatWithOpenRouter(messages: ChatMessage[]): Promise<{ answer: string; provider: string }> {
   const apiKey = process.env.OPENROUTER_API_KEY
   if (!apiKey) throw new Error('OPENROUTER_API_KEY not set')
@@ -135,26 +146,24 @@ async function chatWithOpenRouter(messages: ChatMessage[]): Promise<{ answer: st
       'HTTP-Referer': 'https://learnos.app',
     },
     body: JSON.stringify({
-      model: 'meta-llama/llama-4-maverick:free', // best free model on OpenRouter May 2026
+      model: 'meta-llama/llama-3.3-70b-instruct:free',
       messages,
       temperature: 0.7,
       max_tokens: 2048,
     }),
   })
-
   if (!response.ok) throw new Error(`OpenRouter error: ${response.status}`)
   const data = await response.json()
   const text = data.choices?.[0]?.message?.content || ''
   if (!text) throw new Error('OpenRouter returned empty response')
-  return { answer: text, provider: 'OpenRouter Llama4 Maverick' }
+  return { answer: text, provider: 'OpenRouter Llama3.3-70B' }
 }
 
-// ── Ollama (local fallback) ───────────────────────────────────────────────────
+// -- Ollama local fallback ------------------------------------------------------
 async function chatWithOllama(messages: ChatMessage[]): Promise<{ answer: string; provider: string }> {
   const baseUrl = process.env.OLLAMA_BASE_URL || 'http://127.0.0.1:11434'
   const controller = new AbortController()
   const timeout = setTimeout(() => controller.abort(), 30000)
-
   try {
     const response = await fetch(`${baseUrl}/api/chat`, {
       method: 'POST',
@@ -170,58 +179,48 @@ async function chatWithOllama(messages: ChatMessage[]): Promise<{ answer: string
   }
 }
 
-// ── Main cascade ──────────────────────────────────────────────────────────────
+// -- Main cascade --------------------------------------------------------------
 export async function chat(messages: ChatMessage[]): Promise<{ answer: string; provider: string }> {
 
-  // 1. Cerebras — fastest, most generous free tier
+  // 1. Cerebras - fastest, 1M tokens/day free
   if (Date.now() >= cerebrasRateLimitUntil && process.env.CEREBRAS_API_KEY) {
-    try {
-      console.log('🔹 Trying Cerebras...')
-      return await chatWithCerebras(messages)
-    } catch (err) {
-      console.warn('⚠️  Cerebras failed:', err instanceof Error ? err.message : err)
-    }
+    try { console.log('>> Trying Cerebras...'); return await chatWithCerebras(messages) }
+    catch (err) { console.warn('WARN: Cerebras failed:', err instanceof Error ? err.message : err) }
   }
 
-  // 2. Groq — fast, reliable free tier
+  // 2. Groq - fast, 100K tokens/day free
   if (Date.now() >= groqRateLimitUntil && process.env.GROQ_API_KEY) {
-    try {
-      console.log('🔹 Trying Groq...')
-      return await chatWithGroq(messages)
-    } catch (err) {
-      console.warn('⚠️  Groq failed:', err instanceof Error ? err.message : err)
+    try { console.log('>> Trying Groq...'); return await chatWithGroq(messages) }
+    catch (err) {
+      const msg = err instanceof Error ? err.message : String(err)
+      if (msg.includes('429') || msg.includes('rate')) groqRateLimitUntil = Date.now() + 30 * 60 * 1000 // 30 min backoff
+      console.warn('WARN: Groq failed:', msg)
     }
   }
 
-  // 3. Gemini — free but rate-limits frequently
+  // 3. SambaNova - generous free tier, no hard daily limit
+  if (Date.now() >= sambanovaRateLimitUntil && process.env.SAMBANOVA_API_KEY) {
+    try { console.log('>> Trying SambaNova...'); return await chatWithSambaNova(messages) }
+    catch (err) { console.warn('WARN: SambaNova failed:', err instanceof Error ? err.message : err) }
+  }
+
+  // 4. Gemini - 500 req/day free
   if (Date.now() >= geminiRateLimitUntil && process.env.GEMINI_API_KEY) {
-    try {
-      console.log('🔹 Trying Gemini...')
-      return await chatWithGemini(messages)
-    } catch (err) {
-      console.warn('⚠️  Gemini failed:', err instanceof Error ? err.message : err)
-    }
+    try { console.log('>> Trying Gemini...'); return await chatWithGemini(messages) }
+    catch (err) { console.warn('WARN: Gemini failed:', err instanceof Error ? err.message : err) }
   } else if (Date.now() < geminiRateLimitUntil) {
-    console.log('⏭️  Skipping Gemini (rate limited)...')
+    console.log('-- Skipping Gemini (rate limited)...')
   }
 
-  // 4. OpenRouter free models — last cloud fallback
+  // 5. OpenRouter free tier - 200 req/day
   if (process.env.OPENROUTER_API_KEY) {
-    try {
-      console.log('🔹 Trying OpenRouter (free)...')
-      return await chatWithOpenRouter(messages)
-    } catch (err) {
-      console.warn('⚠️  OpenRouter failed:', err instanceof Error ? err.message : err)
-    }
+    try { console.log('>> Trying OpenRouter (free)...'); return await chatWithOpenRouter(messages) }
+    catch (err) { console.warn('WARN: OpenRouter failed:', err instanceof Error ? err.message : err) }
   }
 
-  // 5. Ollama — local only, works in dev
-  try {
-    console.log('🔹 Trying Ollama (local)...')
-    return await chatWithOllama(messages)
-  } catch (err) {
-    console.warn('⚠️  Ollama failed:', err instanceof Error ? err.message : err)
-  }
+  // 6. Ollama - local dev only
+  try { console.log('>> Trying Ollama (local)...'); return await chatWithOllama(messages) }
+  catch (err) { console.warn('WARN: Ollama failed:', err instanceof Error ? err.message : err) }
 
   throw new Error('All AI providers failed. Check your API keys in .env.local')
 }
