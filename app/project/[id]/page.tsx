@@ -27,7 +27,7 @@ export default function ProjectPage() {
     loadFiles();
     loadMessages();
 
-    // NEW: Check onboarding status — redirect if not complete and no messages yet
+    // NEW: Check onboarding status - redirect if not complete and no messages yet
     fetch(`/api/learner-profile?projectId=${id}`)
       .then(r => r.json())
       .then(profile => {
@@ -131,7 +131,7 @@ export default function ProjectPage() {
       }
 
       await loadFiles();
-      setSystemStatus("Knowledge base ready ✓");
+      setSystemStatus("Knowledge base ready v");
       alert("Study materials processed successfully");
     } catch (error) {
       console.log(error);
@@ -187,9 +187,9 @@ export default function ProjectPage() {
 
       setSystemStatus(
         data.provider === 'Memory Manager'
-          ? 'Memory updated ✓'
+          ? 'Memory updated v'
           : data.topic && data.topic !== 'general'
-          ? `Teaching: ${data.topic} • ${data.provider}`
+          ? `Teaching: ${data.topic}  ${data.provider}`
           : `Response from ${data.provider}`
       );
     } catch (error) {
@@ -278,7 +278,7 @@ export default function ProjectPage() {
       fontFamily: "Arial, sans-serif",
     }}>
 
-      {/* ── LEFT SIDEBAR ── */}
+      {/* -- LEFT SIDEBAR -- */}
       <div style={{
         width: 300,
         background: "#0f172a",
@@ -291,7 +291,7 @@ export default function ProjectPage() {
       }}>
 
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-          <h1 style={{ fontSize: 20, margin: 0 }}>LearnOS 🚀</h1>
+          <h1 style={{ fontSize: 20, margin: 0 }}>LearnOS </h1>
           <button
             onClick={() => router.push(`/project/${id}/overview`)}
             style={{
@@ -304,7 +304,7 @@ export default function ProjectPage() {
               fontSize: 11,
             }}
           >
-            📊 Progress
+             Progress
           </button>
         </div>
 
@@ -349,8 +349,8 @@ export default function ProjectPage() {
           color: "#64748b",
           lineHeight: 1.6,
         }}>
-          💡 <strong style={{ color: "#94a3b8" }}>Memory commands:</strong>
-          <br />"forget that" · "clear chat history" · "forget [topic]"
+           <strong style={{ color: "#94a3b8" }}>Memory commands:</strong>
+          <br />"forget that"  "clear chat history"  "forget [topic]"
         </div>
 
         {/* Upload */}
@@ -364,7 +364,7 @@ export default function ProjectPage() {
           />
           {uploading && (
             <div style={{ marginTop: 10, color: "#38bdf8", fontSize: 12 }}>
-              ⏳ Processing and building AI memory...
+               Processing and building AI memory...
             </div>
           )}
         </div>
@@ -399,7 +399,7 @@ export default function ProjectPage() {
                   borderRadius: 10,
                 }}>
                   <div style={{ fontSize: 11, lineHeight: 1.5, wordBreak: "break-word", color: "#e2e8f0", marginBottom: 8 }}>
-                    {file.file_name.endsWith(".pdf") ? "📄" : file.file_name.endsWith(".docx") ? "📝" : "📎"} {file.file_name}
+                    {file.file_name.endsWith(".pdf") ? "" : file.file_name.endsWith(".docx") ? "" : ""} {file.file_name}
                   </div>
                   <button
                     onClick={() => deleteFile(file.id, file.file_url)}
@@ -434,12 +434,12 @@ export default function ProjectPage() {
             fontWeight: "bold",
           }}
         >
-          🧠 Practice Quiz
+           Practice Quiz
         </button>
 
       </div>
 
-      {/* ── MAIN CHAT ── */}
+      {/* -- MAIN CHAT -- */}
       <div style={{
         flex: 1,
         display: "flex",
@@ -461,7 +461,7 @@ export default function ProjectPage() {
             <div style={{ color: "#94a3b8", fontSize: 12, marginTop: 4 }}>
               {currentTopic
                 ? `Currently teaching: ${currentTopic}`
-                : "Adaptive AI tutoring • multi-model intelligence"}
+                : "Adaptive AI tutoring  multi-model intelligence"}
             </div>
           </div>
           <div style={{ display: "flex", gap: 8 }}>
@@ -479,7 +479,7 @@ export default function ProjectPage() {
                   fontWeight: "bold",
                 }}
               >
-                🌍 Explore this topic
+                 Explore this topic
               </button>
             )}
             <button
@@ -494,7 +494,7 @@ export default function ProjectPage() {
                 fontSize: 12,
               }}
             >
-              📊 View Progress
+               View Progress
             </button>
           </div>
         </div>
@@ -504,7 +504,7 @@ export default function ProjectPage() {
 
           {messages.length === 0 && (
             <div style={{ textAlign: "center", marginTop: 80, color: "#94a3b8" }}>
-              <div style={{ fontSize: 48, marginBottom: 16 }}>🚀</div>
+              <div style={{ fontSize: 48, marginBottom: 16 }}></div>
               <h2 style={{ marginBottom: 12, color: 'white' }}>Start Learning</h2>
               <p style={{ marginBottom: 24, lineHeight: 1.8 }}>
                 Upload your study materials and ask anything.<br />
@@ -566,7 +566,7 @@ export default function ProjectPage() {
                   flexWrap: "wrap",
                 }}>
                   <span>
-                    {msg.role === "user" ? "You" : `AI • ${msg.provider || "AI"}`}
+                    {msg.role === "user" ? "You" : `AI  ${msg.provider || "AI"}`}
                   </span>
                   {msg.topic && msg.role === "assistant" && msg.topic !== 'general' && msg.topic !== 'memory' && (
                     <span style={{
@@ -587,7 +587,7 @@ export default function ProjectPage() {
                       borderRadius: 99,
                       fontSize: 10,
                     }}>
-                      🌍 Explore
+                       Explore
                     </span>
                   )}
                   {msg.provider === "Memory Manager" && (
@@ -598,7 +598,7 @@ export default function ProjectPage() {
                       borderRadius: 99,
                       fontSize: 10,
                     }}>
-                      🗑️ Memory
+                       Memory
                     </span>
                   )}
                 </div>
@@ -629,9 +629,9 @@ export default function ProjectPage() {
                   Thinking...
                 </div>
                 <div style={{ color: "#64748b", lineHeight: 2, fontSize: 13 }}>
-                  • Retrieving from your knowledge base<br />
-                  • Filtering and verifying content<br />
-                  • Crafting personalised response
+                   Retrieving from your knowledge base<br />
+                   Filtering and verifying content<br />
+                   Crafting personalised response
                 </div>
               </div>
             </div>
@@ -698,14 +698,14 @@ export default function ProjectPage() {
                   fontWeight: "bold",
                 }}
               >
-                🌍 Explore
+                 Explore
               </button>
             </div>
           </div>
         </div>
       </div>
 
-      {/* ── RIGHT SIDEBAR ── */}
+      {/* -- RIGHT SIDEBAR -- */}
       <div style={{
         width: 280,
         background: "#0f172a",
@@ -737,13 +737,13 @@ export default function ProjectPage() {
             <div style={{ display: "flex", justifyContent: "space-between", fontSize: 12 }}>
               <span style={{ color: "#94a3b8" }}>Current topic</span>
               <span style={{ color: "#a78bfa", maxWidth: 120, textAlign: "right", fontSize: 11 }}>
-                {currentTopic || "—"}
+                {currentTopic || "-"}
               </span>
             </div>
             <div style={{ display: "flex", justifyContent: "space-between", fontSize: 12 }}>
               <span style={{ color: "#94a3b8" }}>Explore mode</span>
               <span style={{ color: exploreAvailable ? "#22c55e" : "#475569" }}>
-                {exploreAvailable ? "Available ✓" : "Not yet"}
+                {exploreAvailable ? "Available v" : "Not yet"}
               </span>
             </div>
           </div>
@@ -760,10 +760,10 @@ export default function ProjectPage() {
             Memory Commands
           </div>
           <div style={{ display: "flex", flexDirection: "column", gap: 6, fontSize: 11, color: "#94a3b8", lineHeight: 1.7 }}>
-            <div><strong style={{ color: "#f59e0b" }}>"forget that"</strong> — delete last exchange</div>
-            <div><strong style={{ color: "#f59e0b" }}>"forget [topic]"</strong> — remove from concept map</div>
-            <div><strong style={{ color: "#f59e0b" }}>"clear chat history"</strong> — fresh start</div>
-            <div><strong style={{ color: "#f59e0b" }}>"clear quiz history"</strong> — reset scores</div>
+            <div><strong style={{ color: "#f59e0b" }}>"forget that"</strong> - delete last exchange</div>
+            <div><strong style={{ color: "#f59e0b" }}>"forget [topic]"</strong> - remove from concept map</div>
+            <div><strong style={{ color: "#f59e0b" }}>"clear chat history"</strong> - fresh start</div>
+            <div><strong style={{ color: "#f59e0b" }}>"clear quiz history"</strong> - reset scores</div>
           </div>
         </div>
 
@@ -778,11 +778,11 @@ export default function ProjectPage() {
             How to use
           </div>
           <div style={{ display: "flex", flexDirection: "column", gap: 10, fontSize: 12, color: "#94a3b8", lineHeight: 1.6 }}>
-            <div>📄 <strong style={{ color: "#e2e8f0" }}>Upload PDFs</strong> — becomes the AI knowledge base</div>
-            <div>💬 <strong style={{ color: "#e2e8f0" }}>Ask anything</strong> — AI teaches from your materials</div>
-            <div>🌍 <strong style={{ color: "#e2e8f0" }}>Type "explore"</strong> — real-world applications</div>
-            <div>🧠 <strong style={{ color: "#e2e8f0" }}>Take quizzes</strong> — track weak concepts</div>
-            <div>🗺️ <strong style={{ color: "#e2e8f0" }}>Course Roadmap</strong> — in Progress tab</div>
+            <div> <strong style={{ color: "#e2e8f0" }}>Upload PDFs</strong> - becomes the AI knowledge base</div>
+            <div> <strong style={{ color: "#e2e8f0" }}>Ask anything</strong> - AI teaches from your materials</div>
+            <div> <strong style={{ color: "#e2e8f0" }}>Type "explore"</strong> - real-world applications</div>
+            <div> <strong style={{ color: "#e2e8f0" }}>Take quizzes</strong> - track weak concepts</div>
+            <div> <strong style={{ color: "#e2e8f0" }}>Course Roadmap</strong> - in Progress tab</div>
           </div>
         </div>
 
@@ -801,7 +801,7 @@ export default function ProjectPage() {
               textAlign: "left",
             }}
           >
-            📊 View Progress Dashboard
+             View Progress Dashboard
           </button>
           <button
             onClick={() => router.push(`/project/${id}/overview?tab=roadmap`)}
@@ -816,7 +816,7 @@ export default function ProjectPage() {
               textAlign: "left",
             }}
           >
-            🗺️ Course Roadmap
+             Course Roadmap
           </button>
           <button
             onClick={() => router.push(`/project/${id}/quiz`)}
@@ -831,7 +831,7 @@ export default function ProjectPage() {
               textAlign: "left",
             }}
           >
-            🧠 Practice Quiz
+             Practice Quiz
           </button>
           <button
             onClick={() => router.push("/dashboard")}
@@ -846,7 +846,7 @@ export default function ProjectPage() {
               textAlign: "left",
             }}
           >
-            ← Back to Dashboard
+            <- Back to Dashboard
           </button>
         </div>
 

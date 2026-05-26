@@ -169,24 +169,24 @@ export default function OnboardingPage() {
     marginBottom: 20,
   }
 
-  // ── INTRO ──────────────────────────────────────────────────
+  // -- INTRO --------------------------------------------------
   if (step === 'intro') {
     return (
       <div style={s}>
         <div style={card}>
-          <div style={{ fontSize: 40, marginBottom: 16, textAlign: 'center' }}>🎓</div>
+          <div style={{ fontSize: 40, marginBottom: 16, textAlign: 'center' }}></div>
           <h1 style={{ fontSize: 24, margin: '0 0 12px', textAlign: 'center' }}>
             Let's set up your learning profile
           </h1>
           <p style={{ color: '#94a3b8', lineHeight: 1.7, textAlign: 'center', marginBottom: 32 }}>
-            2 quick steps — a short form, then 3 questions to understand your current level.
+            2 quick steps - a short form, then 3 questions to understand your current level.
             Takes about 2 minutes.
           </p>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 12, marginBottom: 32 }}>
             {[
-              { icon: '📝', text: 'Tell us about your goal and background' },
-              { icon: '🧠', text: '3 questions to detect your actual knowledge level' },
-              { icon: '✨', text: 'AI personalises every lesson and quiz for you from day 1' },
+              { icon: '', text: 'Tell us about your goal and background' },
+              { icon: '', text: '3 questions to detect your actual knowledge level' },
+              { icon: '', text: 'AI personalises every lesson and quiz for you from day 1' },
             ].map((item, i) => (
               <div key={i} style={{ display: 'flex', gap: 12, alignItems: 'center', padding: '12px 16px', background: '#111827', borderRadius: 12 }}>
                 <span style={{ fontSize: 20 }}>{item.icon}</span>
@@ -198,7 +198,7 @@ export default function OnboardingPage() {
             onClick={() => setStep('form')}
             style={{ width: '100%', padding: '14px', background: '#2563eb', border: 'none', borderRadius: 12, color: 'white', fontWeight: 'bold', fontSize: 15, cursor: 'pointer' }}
           >
-            Get started →
+            Get started ->
           </button>
           <button
             onClick={() => router.push(`/project/${projectId}`)}
@@ -211,7 +211,7 @@ export default function OnboardingPage() {
     )
   }
 
-  // ── FORM ───────────────────────────────────────────────────
+  // -- FORM ---------------------------------------------------
   if (step === 'form') {
     return (
       <div style={s}>
@@ -250,7 +250,7 @@ export default function OnboardingPage() {
               onChange={e => setForm(f => ({ ...f, background: e.target.value }))}
             />
             <div style={{ fontSize: 11, color: '#475569', marginTop: 4 }}>
-              This helps the AI pick relatable examples — e.g. an engineer gets engineering analogies
+              This helps the AI pick relatable examples - e.g. an engineer gets engineering analogies
             </div>
           </div>
 
@@ -313,7 +313,7 @@ export default function OnboardingPage() {
               style={{ width: 18, height: 18, cursor: 'pointer' }}
             />
             <label htmlFor="dyslexia" style={{ ...label, marginBottom: 0, cursor: 'pointer' }}>
-              I have dyslexia — use shorter sentences and more bullet points
+              I have dyslexia - use shorter sentences and more bullet points
             </label>
           </div>
 
@@ -322,7 +322,7 @@ export default function OnboardingPage() {
               onClick={() => setStep('intro')}
               style={{ flex: 1, padding: '12px', background: '#1e293b', border: '1px solid #334155', borderRadius: 12, color: '#94a3b8', cursor: 'pointer', fontSize: 14 }}
             >
-              ← Back
+              <- Back
             </button>
             <button
               onClick={async () => {
@@ -336,7 +336,7 @@ export default function OnboardingPage() {
                 cursor: form.goal.trim() ? 'pointer' : 'not-allowed', fontSize: 14,
               }}
             >
-              Next: 3 quick questions →
+              Next: 3 quick questions ->
             </button>
           </div>
         </div>
@@ -344,14 +344,14 @@ export default function OnboardingPage() {
     )
   }
 
-  // ── CALIBRATION ────────────────────────────────────────────
+  // -- CALIBRATION --------------------------------------------
   if (step === 'calibration') {
     return (
       <div style={s}>
         <div style={card}>
           <div style={{ marginBottom: 20 }}>
             <div style={{ fontSize: 12, color: '#64748b', marginBottom: 8 }}>
-              Question {currentCalQ + 1} of 3 — knowledge check
+              Question {currentCalQ + 1} of 3 - knowledge check
             </div>
             <div style={{ height: 4, background: '#1e293b', borderRadius: 2, overflow: 'hidden' }}>
               <div style={{ height: '100%', width: `${((currentCalQ + 1) / 3) * 100}%`, background: '#7c3aed', borderRadius: 2, transition: 'width 0.3s' }} />
@@ -360,25 +360,25 @@ export default function OnboardingPage() {
 
           {loadingCalibration ? (
             <div style={{ textAlign: 'center', padding: '40px 0' }}>
-              <div style={{ fontSize: 32, marginBottom: 12 }}>🧠</div>
+              <div style={{ fontSize: 32, marginBottom: 12 }}></div>
               <div style={{ color: '#94a3b8' }}>Reading your study materials...</div>
             </div>
           ) : calibrationQuestions.length === 0 ? (
             <div style={{ textAlign: 'center', padding: '40px 0' }}>
               <div style={{ color: '#94a3b8', marginBottom: 16 }}>
-                No study materials uploaded yet — we'll skip the calibration for now.
+                No study materials uploaded yet - we'll skip the calibration for now.
               </div>
               <button
                 onClick={finishOnboarding}
                 style={{ padding: '12px 24px', background: '#2563eb', border: 'none', borderRadius: 12, color: 'white', cursor: 'pointer', fontWeight: 'bold' }}
               >
-                Finish setup →
+                Finish setup ->
               </button>
             </div>
           ) : (
             <>
               <p style={{ color: '#94a3b8', fontSize: 13, marginBottom: 20, lineHeight: 1.6 }}>
-                These 3 questions help us understand your starting point. There's no pressure — wrong answers just help us teach you better.
+                These 3 questions help us understand your starting point. There's no pressure - wrong answers just help us teach you better.
               </p>
 
               <h3 style={{ fontSize: 16, lineHeight: 1.5, margin: '0 0 20px' }}>
@@ -409,7 +409,7 @@ export default function OnboardingPage() {
                     onClick={() => setCurrentCalQ(q => q - 1)}
                     style={{ flex: 1, padding: '12px', background: '#1e293b', border: '1px solid #334155', borderRadius: 12, color: '#94a3b8', cursor: 'pointer', fontSize: 14 }}
                   >
-                    ← Back
+                    <- Back
                   </button>
                 )}
                 <button
@@ -428,7 +428,7 @@ export default function OnboardingPage() {
                     cursor: calibrationAnswers[currentCalQ] ? 'pointer' : 'not-allowed', fontSize: 14,
                   }}
                 >
-                  {saving ? 'Saving...' : currentCalQ < 2 ? 'Next →' : 'Finish setup →'}
+                  {saving ? 'Saving...' : currentCalQ < 2 ? 'Next ->' : 'Finish setup ->'}
                 </button>
               </div>
             </>
@@ -438,7 +438,7 @@ export default function OnboardingPage() {
     )
   }
 
-  // ── DONE ───────────────────────────────────────────────────
+  // -- DONE ---------------------------------------------------
   const score = calibrationAnswers.filter((ans, i) => ans && calibrationQuestions[i] && ans === calibrationQuestions[i]?.correct_answer).length
   const detectedLevel = score === 3 ? 'Advanced' : score === 2 ? 'Intermediate' : score >= 1 ? 'Beginner' : 'Complete beginner'
   const levelColor = score === 3 ? '#22c55e' : score === 2 ? '#f59e0b' : '#ef4444'
@@ -446,7 +446,7 @@ export default function OnboardingPage() {
   return (
     <div style={s}>
       <div style={card}>
-        <div style={{ fontSize: 48, marginBottom: 16, textAlign: 'center' }}>✅</div>
+        <div style={{ fontSize: 48, marginBottom: 16, textAlign: 'center' }}></div>
         <h2 style={{ fontSize: 22, textAlign: 'center', margin: '0 0 8px' }}>You're all set!</h2>
         <p style={{ color: '#94a3b8', textAlign: 'center', marginBottom: 28 }}>
           Your learning profile is ready. Here's what the AI now knows about you:
@@ -470,7 +470,7 @@ export default function OnboardingPage() {
 
         {score < 2 && (
           <div style={{ padding: '12px 16px', background: '#2563eb22', border: '1px solid #2563eb33', borderRadius: 12, marginBottom: 20, fontSize: 13, color: '#60a5fa', lineHeight: 1.6 }}>
-            💡 The AI will start from the fundamentals and build up gradually. As you answer quizzes correctly, it will automatically increase the depth and pace.
+             The AI will start from the fundamentals and build up gradually. As you answer quizzes correctly, it will automatically increase the depth and pace.
           </div>
         )}
 
@@ -478,7 +478,7 @@ export default function OnboardingPage() {
           onClick={() => router.push(`/project/${projectId}`)}
           style={{ width: '100%', padding: '14px', background: '#2563eb', border: 'none', borderRadius: 12, color: 'white', fontWeight: 'bold', fontSize: 15, cursor: 'pointer' }}
         >
-          Start learning →
+          Start learning ->
         </button>
       </div>
     </div>

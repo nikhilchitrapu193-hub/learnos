@@ -5,7 +5,7 @@ import { generateEmbeddingsBatch } from './embeddings'
 const CHUNK_SIZE = 800
 const CHUNK_OVERLAP = 100
 
-// ── Text chunking ──────────────────────────────────────────────
+// -- Text chunking ----------------------------------------------
 function chunkText(text: string): string[] {
   const chunks: string[] = []
   let start = 0
@@ -20,21 +20,21 @@ function chunkText(text: string): string[] {
   return chunks
 }
 
-// ── PDF extraction ─────────────────────────────────────────────
+// -- PDF extraction ---------------------------------------------
 async function extractPdf(buffer: Buffer): Promise<string> {
   const pdfParse = (await import('pdf-parse')).default
   const data = await pdfParse(buffer)
   return data.text
 }
 
-// ── DOCX extraction ────────────────────────────────────────────
+// -- DOCX extraction --------------------------------------------
 async function extractDocx(buffer: Buffer): Promise<string> {
   const mammoth = await import('mammoth')
   const result = await mammoth.extractRawText({ buffer })
   return result.value
 }
 
-// ── Image OCR ──────────────────────────────────────────────────
+// -- Image OCR --------------------------------------------------
 async function extractImage(buffer: Buffer, mimeType: string): Promise<string> {
   const Tesseract = await import('tesseract.js')
   const worker = await Tesseract.createWorker('eng')
@@ -45,12 +45,12 @@ async function extractImage(buffer: Buffer, mimeType: string): Promise<string> {
   return data.text
 }
 
-// ── Plain text ─────────────────────────────────────────────────
+// -- Plain text -------------------------------------------------
 function extractText(buffer: Buffer): string {
   return buffer.toString('utf-8')
 }
 
-// ── Main: extract text from any file type ─────────────────────
+// -- Main: extract text from any file type ---------------------
 export async function extractTextFromFile(
   buffer: Buffer,
   fileName: string,
@@ -85,7 +85,7 @@ export async function extractTextFromFile(
   throw new Error(`Unsupported file type: ${fileName}`)
 }
 
-// ── Check if file already ingested ────────────────────────────
+// -- Check if file already ingested ----------------------------
 export async function isFileIngested(
   projectId: string,
   fileName: string
@@ -100,7 +100,7 @@ export async function isFileIngested(
   return (count ?? 0) > 0
 }
 
-// ── Delete file chunks ─────────────────────────────────────────
+// -- Delete file chunks -----------------------------------------
 export async function deleteFileChunks(
   projectId: string,
   fileName: string
@@ -113,7 +113,7 @@ export async function deleteFileChunks(
     .eq('file_name', fileName)
 }
 
-// ── Main: ingest a file into pgvector ─────────────────────────
+// -- Main: ingest a file into pgvector -------------------------
 export async function ingestFile(
   projectId: string,
   fileName: string,
@@ -166,7 +166,7 @@ export async function ingestFile(
   return { chunks: chunks.length, skipped: false }
 }
 
-// ── List ingested files for a project ─────────────────────────
+// -- List ingested files for a project -------------------------
 export async function getProjectFiles(
   projectId: string
 ): Promise<{ file_name: string; chunk_count: number; created_at: string }[]> {

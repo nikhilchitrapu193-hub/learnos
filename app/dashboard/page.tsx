@@ -24,7 +24,7 @@ export default function Dashboard() {
   }, []);
 
   async function getUser() {
-    // Auth still uses supabase client — this is correct, auth doesn't touch RLS-protected tables
+    // Auth still uses supabase client - this is correct, auth doesn't touch RLS-protected tables
     const { data: { user } } = await supabase.auth.getUser();
     if (!user) {
       router.push("/login");
@@ -34,7 +34,7 @@ export default function Dashboard() {
   }
 
   async function fetchProjects() {
-    // Use the API route — avoids RLS permission errors from the browser anon client
+    // Use the API route - avoids RLS permission errors from the browser anon client
     const res = await fetch("/api/projects");
     if (!res.ok) {
       console.error("Failed to load projects:", res.status);
@@ -108,7 +108,7 @@ export default function Dashboard() {
         }}
       >
         <div>
-          <h1 style={{ fontSize: "42px" }}>LearnOS 🚀</h1>
+          <h1 style={{ fontSize: "42px" }}>LearnOS </h1>
           <p style={{ color: "#cbd5e1" }}>{email}</p>
         </div>
 
