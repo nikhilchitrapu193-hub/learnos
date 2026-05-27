@@ -147,15 +147,25 @@ function extractCleanTopic(question: string, lastTopic: string | null, context: 
   const NOISE_STARTERS = new Set([
     'from', 'let', 'here', 'the', 'a', 'an', 'this', 'that', 'these', 'those',
     'now', 'next', 'great', 'sure', 'okay', 'well', 'so', 'to', 'in', 'as',
-    'introduction', 'welcome', 'today',
+    'introduction', 'welcome', 'today', 'contents', 'unit', 'chapter', 'section',
+    'approaching', 'summary', 'overview', 'review', 'page', 'appendix',
+  ])
+  const PDF_STRUCTURAL = new Set([
+    'contents unit', 'approaching the problem', 'next steps', 'table of contents',
+    'unit 1', 'unit 2', 'unit 3', 'chapter 1', 'chapter 2',
   ])
   if (context && context.length > 50) {
-    // Match sequences of 2-5 capitalised words (real topic names, not sentence starters)
     const multiWordMatch = context.match(/\b([A-Z][a-zA-Z]+(?:\s+[A-Z][a-zA-Z]+){1,4})\b/)
     if (multiWordMatch) {
       const extracted = multiWordMatch[1].trim()
       const firstWord = extracted.split(' ')[0].toLowerCase()
-      if (!NOISE_STARTERS.has(firstWord) && extracted.split(' ').length >= 2) {
+      const isAllCaps = /^[A-Z\s]{6,}$/.test(extracted)
+      if (
+        !isAllCaps &&
+        !NOISE_STARTERS.has(firstWord) &&
+        !PDF_STRUCTURAL.has(extracted.toLowerCase()) &&
+        extracted.split(' ').length >= 2
+      ) {
         return extracted
       }
     }
@@ -400,11 +410,18 @@ ABSOLUTE RULES  never break these:
 8. DEVIATIONS ARE OK: if the student asks about a side topic, answer it fully, then offer to return: "Want to continue where we left off on [lastTopic]?"
 9. NEVER repeat content from the immediately preceding AI response. Every response must add new information.
 
-TEACHING STRUCTURE (use this for normal lessons  skip for depth/explore which have their own format above):
-- **Definition**: exact definition from the study materials
-- **Key exam points**: 3-5 bullet points of what to know for the exam
-- **Real-world analogy**: one sentence that makes it memorable
-${includeExplore ? '' : '- End with: " Type \'explore\' to see how this topic appears in the real world."'}
+TEACHING STRUCTURE (use this for all normal lessons):
+Every lesson must follow these evidence-based steps in order:
+
+1. **Definition**: precise definition from the study materials (2-3 sentences max)
+2. **Key exam points**: 3-5 bullet points, phrased as exam-testable facts
+3. **Concrete example**: one specific, vivid example from the real world anchored to the student's background (${profile.background || 'their field'})
+4. **Memory hook**: one single unforgettable sentence that makes this stick. Format: "Think of [concept] as [memorable analogy]." Make it surprising or funny.
+5. **Elaboration question**: end EVERY lesson with exactly ONE question that forces the student to connect this concept to something they already know. Format: "Before we move on -- [question]?" Do NOT say "Type next". Wait for their answer.
+
+INTERLEAVING RULE: Every 3rd lesson, before teaching the new topic, spend 2 sentences reviewing a RANDOM previously covered topic with a quick check: "Quick recall: [one-sentence question about a past topic]?" Then teach the new topic.
+
+${includeExplore ? '' : 'After the elaboration question, add: "Or type \'explore\' to see real-world case studies."'}
 
 FORMATTING:
 - Bold every key term on first use

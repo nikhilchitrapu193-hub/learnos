@@ -39,23 +39,24 @@ export type CourseBrain = {
 
 // -- Known exam bodies of knowledge --------------------------------------------
 // Used for gap analysis - what does the official exam require that might not be in the PDF?
+// Known exam bodies of knowledge for gap analysis
+// For unrecognised exams, AI generates gaps from general knowledge
 const EXAM_BOK: Record<string, string[]> = {
   'six sigma yellow belt': [
     'What is Six Sigma', 'Six Sigma History', 'DMAIC Overview', 'DMADV Overview',
     'Define Phase', 'Measure Phase', 'Analyze Phase', 'Improve Phase', 'Control Phase',
-    'SIPOC Diagram', 'Voice of the Customer', 'Critical to Quality (CTQ)',
+    'SIPOC Diagram', 'Voice of the Customer', 'Critical to Quality CTQ',
     'Process Mapping', 'Value Stream Mapping', 'Lean Concepts', 'Muda and Waste',
     'Five Whys', 'Fishbone Diagram', 'Pareto Analysis', 'Control Charts',
     'Process Capability', 'Statistical Process Control', 'Measurement System Analysis',
     'Hypothesis Testing Basics', 'Sigma Levels and DPMO', 'Project Charter',
     'Stakeholder Management', 'Team Roles and Responsibilities',
-    'Change Management', 'Kaizen', 'Poka-Yoke', 'Five S (5S)',
+    'Change Management', 'Kaizen', 'Poka-Yoke', 'Five S 5S',
   ],
   'six sigma green belt': [
     'DMAIC in depth', 'Statistical Analysis', 'Regression Analysis', 'DOE Basics',
-    'Gage R&R', 'FMEA', 'Control Plan', 'SPC Advanced', 'Hypothesis Testing',
+    'Gage RR', 'FMEA', 'Control Plan', 'SPC Advanced', 'Hypothesis Testing',
     'Confidence Intervals', 'Sample Size Determination', 'Correlation Analysis',
-    'Process Capability Indices', 'Advanced Process Mapping',
   ],
   'pmp': [
     'Project Integration Management', 'Scope Management', 'Schedule Management',
@@ -69,18 +70,41 @@ const EXAM_BOK: Record<string, string[]> = {
     'Controlling a Stage', 'Managing Product Delivery', 'Managing a Stage Boundary',
     'Closing a Project', 'Business Case Theme', 'Organization Theme',
     'Quality Theme', 'Plans Theme', 'Risk Theme', 'Change Theme', 'Progress Theme',
-    'Tailoring PRINCE2',
+  ],
+  'aws cloud practitioner': [
+    'Cloud Concepts', 'AWS Global Infrastructure', 'Core AWS Services',
+    'Security and Compliance', 'Pricing and Support', 'IAM', 'EC2', 'S3',
+    'RDS', 'VPC', 'CloudWatch', 'Shared Responsibility Model',
+  ],
+  'scrum master': [
+    'Scrum Framework', 'Sprint Planning', 'Daily Scrum', 'Sprint Review',
+    'Sprint Retrospective', 'Product Backlog', 'Definition of Done',
+    'Scrum Values', 'Empiricism', 'Self-Organization',
+  ],
+  'cfa level 1': [
+    'Ethical and Professional Standards', 'Quantitative Methods', 'Economics',
+    'Financial Statement Analysis', 'Corporate Finance', 'Equity Investments',
+    'Fixed Income', 'Derivatives', 'Alternative Investments', 'Portfolio Management',
+  ],
+  'cissp': [
+    'Security and Risk Management', 'Asset Security', 'Security Architecture',
+    'Communication and Network Security', 'Identity and Access Management',
+    'Security Assessment and Testing', 'Security Operations', 'Software Development Security',
   ],
 }
 
 function detectExam(text: string): string | null {
   const lower = text.toLowerCase()
   if (lower.includes('yellow belt')) return 'six sigma yellow belt'
-  if (lower.includes('green belt')) return 'six sigma green belt'
-  if (lower.includes('black belt')) return 'six sigma black belt'
+  if (lower.includes('green belt') && lower.includes('sigma')) return 'six sigma green belt'
+  if (lower.includes('black belt') && lower.includes('sigma')) return 'six sigma black belt'
   if (lower.includes('prince2')) return 'prince2'
   if (lower.includes('pmp') || lower.includes('project management professional')) return 'pmp'
-  if (lower.includes('six sigma')) return 'six sigma yellow belt' // default to yellow belt
+  if (lower.includes('aws') && lower.includes('cloud practitioner')) return 'aws cloud practitioner'
+  if (lower.includes('cissp')) return 'cissp'
+  if (lower.includes('cfa') && lower.includes('level 1')) return 'cfa level 1'
+  if (lower.includes('scrum') && (lower.includes('master') || lower.includes('csm'))) return 'scrum master'
+  if (lower.includes('six sigma')) return 'six sigma yellow belt'
   return null
 }
 

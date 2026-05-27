@@ -216,7 +216,7 @@ export default function OverviewPage() {
             onClick={() => router.push('/dashboard')}
             style={{ background: 'none', border: '1px solid #334155', color: '#94a3b8', padding: '8px 16px', borderRadius: 8, cursor: 'pointer', fontSize: 13 }}
           >
-            <- Dashboard
+       Dashboard
           </button>
           <div>
             <div style={{ fontSize: 20, fontWeight: 'bold' }}>{project?.name || 'Project'}</div>
@@ -373,7 +373,7 @@ export default function OverviewPage() {
                             onClick={() => router.push(`/project/${projectId}/quiz?topic=${encodeURIComponent(concept.concept_name)}`)}
                             style={{ background: '#ef444422', border: '1px solid #ef444444', color: '#ef4444', padding: '6px 12px', borderRadius: 8, cursor: 'pointer', fontSize: 12 }}
                           >
-                            Practice ->
+                            Practice
                           </button>
                         </div>
                       ))}
@@ -427,7 +427,7 @@ export default function OverviewPage() {
                       onClick={() => router.push(`/project/${projectId}/quiz`)}
                       style={{ width: '100%', padding: '12px', background: '#7c3aed', border: 'none', borderRadius: 10, color: 'white', fontWeight: 'bold', cursor: 'pointer', fontSize: 14 }}
                     >
-                      Review {data?.concepts.dueForReview} concepts now ->
+                      Review {data?.concepts.dueForReview} concepts now
                     </button>
                   ) : (
                     <div style={{ textAlign: 'center', color: '#22c55e', fontSize: 13, padding: '10px', background: '#15803d22', borderRadius: 10 }}>

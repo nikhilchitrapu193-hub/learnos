@@ -152,6 +152,14 @@ export async function POST(req: Request) {
     //  Track concept  only save clean short topic names 
     const cleanTopic = result.topic?.trim()
 
+    // Known PDF structural headers that must never be saved as concepts
+    const PDF_NOISE = new Set([
+      'contents unit', 'contents', 'unit', 'table of contents',
+      'approaching the problem', 'next steps', 'introduction',
+      'summary', 'overview', 'review', 'chapter', 'section',
+      'page', 'appendix', 'glossary', 'index', 'references',
+    ])
+
     const NOISE_WORDS = new Set([
       'from', 'the', 'a', 'an', 'this', 'that', 'these', 'those',
       'general', 'memory', 'unknown', 'none', 'null', 'undefined',
@@ -167,12 +175,14 @@ export async function POST(req: Request) {
       cleanTopic.length <= 50 &&
       !cleanTopic.includes('?') &&
       !cleanTopic.includes('.') &&
+      // Block all-caps strings (PDF headers like "APPROACHING THE PROBLEM")
+      !/^[A-Z\s]{6,}$/.test(cleanTopic) &&
+      // Block known PDF structural noise
+      !PDF_NOISE.has(cleanTopic.toLowerCase()) &&
       !NOISE_WORDS.has(cleanTopic.toLowerCase().split(' ')[0]) &&
-      !/^(from|let|here|the|a |an |this|that|these|those|what|how|why|when|where|who|which|teach|forget|start|begin|okay|sure)/i.test(cleanTopic)
+      !/^(from|let|here|the|a |an |this|that|these|those|what|how|why|when|where|who|which|teach|forget|start|begin|okay|sure|contents|unit\s|chapter|section)/i.test(cleanTopic)
 
     if (isCleanTopic) {
-      // BUG-012 fix: set initial confidence=10 and next_review=24h from now
-      // so newly learned concepts don't immediately appear as "due for review"
       const tomorrow = new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString()
       await supabase
         .from('concept_mastery')
@@ -184,8 +194,16 @@ export async function POST(req: Request) {
             confidence_score: 10,
             next_review: tomorrow,
           },
-          { onConflict: 'project_id,concept_name', ignoreDuplicates: true } // don't overwrite existing confidence
+          { onConflict: 'project_id,concept_name', ignoreDuplicates: true }
         )
+
+      // Extract and save memory hook from the AI response
+      // Looks for "Think of X as Y" pattern the teaching prompt generates
+      const hookMatch = result.answer.match(/Think of .{10,120}/i)
+      if (hookMatch) {
+        const { addMemoryHook } = await import('@/lib/learner-profile')
+        await addMemoryHook(projectId, cleanTopic, hookMatch[0]).catch(() => {})
+      }
     }
 
     await logEvent('chat', 'CHAT_COMPLETE', {

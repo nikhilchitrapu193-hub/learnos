@@ -27,8 +27,32 @@ export async function POST(req: Request) {
     const context = formatContextForPrompt(chunks)
 
     // Build topic-specific prompt
+    // Get previously covered topics for interleaving
+    let coveredTopics: string[] = []
+    try {
+      const { data: concepts } = await supabase
+        .from('concept_mastery')
+        .select('concept_name')
+        .eq('project_id', projectId)
+        .order('created_at', { ascending: false })
+        .limit(10)
+      coveredTopics = (concepts || [])
+        .map((c: any) => c.concept_name)
+        .filter((n: string) => n && n.split(' ').length >= 2 && n.length > 3)
+        .slice(0, 5)
+    } catch {}
+
+    // Interleaved quiz: mix current topic with up to 2 previously covered topics
+    const otherTopics = coveredTopics.filter(t => t !== topic).slice(0, 2)
+    const hasInterleaving = otherTopics.length > 0 && topic
+
     const topicInstruction = topic
-      ? `IMPORTANT: This quiz is SPECIFICALLY about "${topic}". Every question MUST be about "${topic}" only. Do NOT ask about other topics.`
+      ? hasInterleaving
+        ? `This is an INTERLEAVED quiz. Mix questions from these topics:
+- Primary topic (60% of questions): "${topic}"
+- Review topics (40% of questions): ${otherTopics.map(t => '"' + t + '"').join(', ')}
+Interleaving different topics strengthens long-term retention.`
+        : `IMPORTANT: This quiz is SPECIFICALLY about "${topic}". Every question MUST be about "${topic}" only.`
       : 'Create questions covering the main topics in the study materials.'
 
     const prompt = context
@@ -45,7 +69,7 @@ Rules:
 - EVERY question must relate directly to "${topic || 'these materials'}"
 - Mix types: multiple choice (A/B/C/D), true/false, short answer
 - Difficulty: ${diff}
-- Base questions on the study materials above — do not invent facts
+- Base questions on the study materials above  do not invent facts
 - Explanations must reference the correct concept clearly
 
 Return ONLY valid JSON, no other text:

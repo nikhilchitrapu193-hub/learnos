@@ -198,7 +198,7 @@ export default function OnboardingPage() {
             onClick={() => setStep('form')}
             style={{ width: '100%', padding: '14px', background: '#2563eb', border: 'none', borderRadius: 12, color: 'white', fontWeight: 'bold', fontSize: 15, cursor: 'pointer' }}
           >
-            Get started ->
+            Get started
           </button>
           <button
             onClick={() => router.push(`/project/${projectId}`)}
@@ -322,7 +322,7 @@ export default function OnboardingPage() {
               onClick={() => setStep('intro')}
               style={{ flex: 1, padding: '12px', background: '#1e293b', border: '1px solid #334155', borderRadius: 12, color: '#94a3b8', cursor: 'pointer', fontSize: 14 }}
             >
-              <- Back
+        Back
             </button>
             <button
               onClick={async () => {
@@ -336,7 +336,7 @@ export default function OnboardingPage() {
                 cursor: form.goal.trim() ? 'pointer' : 'not-allowed', fontSize: 14,
               }}
             >
-              Next: 3 quick questions ->
+              Next: 3 quick questions
             </button>
           </div>
         </div>
@@ -372,7 +372,7 @@ export default function OnboardingPage() {
                 onClick={finishOnboarding}
                 style={{ padding: '12px 24px', background: '#2563eb', border: 'none', borderRadius: 12, color: 'white', cursor: 'pointer', fontWeight: 'bold' }}
               >
-                Finish setup ->
+                Finish setup
               </button>
             </div>
           ) : (
@@ -409,7 +409,7 @@ export default function OnboardingPage() {
                     onClick={() => setCurrentCalQ(q => q - 1)}
                     style={{ flex: 1, padding: '12px', background: '#1e293b', border: '1px solid #334155', borderRadius: 12, color: '#94a3b8', cursor: 'pointer', fontSize: 14 }}
                   >
-                    <- Back
+           Back
                   </button>
                 )}
                 <button
@@ -478,7 +478,7 @@ export default function OnboardingPage() {
           onClick={() => router.push(`/project/${projectId}`)}
           style={{ width: '100%', padding: '14px', background: '#2563eb', border: 'none', borderRadius: 12, color: 'white', fontWeight: 'bold', fontSize: 15, cursor: 'pointer' }}
         >
-          Start learning ->
+          Start learning
         </button>
       </div>
     </div>

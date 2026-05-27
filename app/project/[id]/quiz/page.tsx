@@ -163,7 +163,7 @@ export default function QuizPage() {
           onClick={() => router.push(`/project/${projectId}/overview`)}
           style={{ background: "none", border: "1px solid #334155", color: "#94a3b8", padding: "8px 16px", borderRadius: 8, cursor: "pointer", fontSize: 13 }}
         >
-          <- Overview
+      Overview
         </button>
         {/* FIX 3: Back to Roadmap button */}
         <button
@@ -387,13 +387,13 @@ export default function QuizPage() {
                 onClick={() => router.push(`/project/${projectId}${topic ? `?message=${encodeURIComponent(`Teach me more about ${topic}`)}` : ''}`)}
                 style={{ flex: 1, padding: "14px", background: "#2563eb", border: "none", borderRadius: 12, color: "white", cursor: "pointer", fontWeight: "bold", fontSize: 14 }}
               >
-                Study with Tutor ->
+                Study with Tutor
               </button>
               <button
                 onClick={() => router.push(`/project/${projectId}/overview`)}
                 style={{ flex: 1, padding: "14px", background: "#7c3aed", border: "none", borderRadius: 12, color: "white", cursor: "pointer", fontWeight: "bold", fontSize: 14 }}
               >
-                View Progress ->
+                View Progress
               </button>
             </div>
           </div>

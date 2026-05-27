@@ -846,7 +846,7 @@ export default function ProjectPage() {
               textAlign: "left",
             }}
           >
-            <- Back to Dashboard
+       Back to Dashboard
           </button>
         </div>
 
