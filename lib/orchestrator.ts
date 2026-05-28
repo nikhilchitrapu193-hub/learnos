@@ -2,7 +2,11 @@
 import { getLearnerProfile, profileToPromptContext, incrementSession } from './learner-profile'
 import { chat, ChatMessage } from './ai'
 import { logEvent } from './logger'
-import { getCourseBrainContext } from './course-brain'
+import { getCourseBrainContext, getCourseBrain } from './course-brain'
+import { runDiagnosticAgent, SwitchSignal } from './diagnostic-agent'
+import { runGapAnalysisAgent, gapReportToPromptContext, GapReport } from './gap-analysis-agent'
+import { runQuizDifficultyAgent, QuizConfig } from './quiz-difficulty-agent'
+import { runStudyPlanAgent, studyPlanTodayContext, StudyPlan } from './study-plan-agent'
 
 export type TeachingMode = 'exam' | 'explore' | 'quiz' | 'chat'
 
@@ -23,6 +27,11 @@ export type OrchestratorOutput = {
   topic: string
   expertsUsed: string[]
   hasExploreContent: boolean
+  // Agent outputs
+  diagnosticSignal?: SwitchSignal
+  gapReport?: GapReport
+  quizConfig?: QuizConfig
+  studyPlan?: StudyPlan
 }
 
 function isConversational(question: string): boolean {
@@ -142,8 +151,6 @@ function extractCleanTopic(question: string, lastTopic: string | null, context: 
     if (q.includes(key)) return label
   }
 
-  // Extract topic from context  but only accept multi-word capitalised phrases
-  // and explicitly reject noise words that appear at the start of AI responses
   const NOISE_STARTERS = new Set([
     'from', 'let', 'here', 'the', 'a', 'an', 'this', 'that', 'these', 'those',
     'now', 'next', 'great', 'sure', 'okay', 'well', 'so', 'to', 'in', 'as',
@@ -180,8 +187,6 @@ function buildTaughtSummary(history: ChatMessage[]): string {
   const aiMessages = history.filter(m => m.role === 'assistant').slice(-10)
   if (aiMessages.length === 0) return 'Nothing taught yet  this is the first lesson.'
 
-  // Use ## headings as the authoritative list of what was actually taught.
-  // Bold terms (**x**) are too noisy  they include examples, not just lesson topics.
   const taughtTopics: string[] = []
   const NOISE_HEADING = /^(introduction to|exploring|let'?s explore|real.world|from|welcome|topics covered|summary)/i
 
@@ -204,7 +209,6 @@ function buildTaughtSummary(history: ChatMessage[]): string {
     return `Topics actually taught in this session (do NOT re-introduce these): ${unique.join(', ')}`
   }
 
-  // Fallback: find the first substantive non-filler line from recent AI messages
   const lines = aiMessages
     .slice(-4)
     .map(m => {
@@ -222,7 +226,6 @@ function buildTaughtSummary(history: ChatMessage[]): string {
   return `Recent lessons covered: ${lines.join('  ')}`
 }
 
-// NEW: Use detected_level (from calibration) not self_reported_level
 function buildLevelContext(profile: any): string {
   const detected = profile.detected_level || 'unknown'
   const calibrationScore = profile.calibration_score ?? -1
@@ -243,7 +246,6 @@ function buildLevelContext(profile: any): string {
   } else if (detected === 'advanced' || (calibrationScore !== -1 && calibrationScore === 3)) {
     levelInstruction = 'STUDENT LEVEL: Advanced  confirmed by calibration quiz. Use technical language freely. Focus on nuance, edge cases, and exam traps.'
   } else {
-    // Not calibrated  use self_reported but flag it as unconfirmed
     const selfReported = profile.self_reported_level || 'unknown'
     if (selfReported !== 'unknown') {
       levelInstruction = `STUDENT LEVEL: ${selfReported} (self-reported, not yet confirmed by quiz data  if their answers suggest otherwise, adjust your pace accordingly).`
@@ -263,6 +265,43 @@ function buildLevelContext(profile: any): string {
   return parts.filter(Boolean).join('\n')
 }
 
+function formatStudyPlanAsMarkdown(plan: StudyPlan): string {
+  const lines: string[] = [
+    `## 📅 Your Personalised Study Plan`,
+    ``,
+    `**${plan.weeklyGoal}**`,
+    ``,
+    `📊 Exam readiness: ${plan.days[0] ? '—' : '—'} | ⏱ Total study time: ${plan.totalStudyHours}h | 🎯 ${plan.examDate ? `Exam in ${plan.daysToExam} days` : 'No exam date set'}`,
+    ``,
+  ]
+
+  for (const day of plan.days) {
+    if (day.isRestDay) {
+      lines.push(`### ${day.dayLabel} — Rest Day 🧘`)
+      lines.push(day.motivationalNote)
+      lines.push('')
+      continue
+    }
+
+    lines.push(`### ${day.dayLabel} (${day.totalMinutes} min)`)
+    for (const session of day.sessions) {
+      const urgentFlag = session.isUrgent ? ' 🚨' : ''
+      lines.push(`- **${session.sessionType.replace('_', ' ').toUpperCase()}**${urgentFlag}: ${session.topic}`)
+      lines.push(`  *Goal: ${session.goal}*`)
+    }
+    lines.push(`> ${day.motivationalNote}`)
+    lines.push('')
+  }
+
+  if (plan.criticalTopicsThisWeek.length > 0) {
+    lines.push(`### 🚨 Critical Topics This Week`)
+    plan.criticalTopicsThisWeek.forEach(t => lines.push(`- ${t}`))
+    lines.push('')
+  }
+
+  return lines.join('\n')
+}
+
 export async function orchestrate(input: OrchestratorInput): Promise<OrchestratorOutput> {
   const { projectId, question, history, context, pdfChunks, mode = 'exam', lastTopic = null } = input
   const startTime = Date.now()
@@ -271,20 +310,93 @@ export async function orchestrate(input: OrchestratorInput): Promise<Orchestrato
   const profileContext = profileToPromptContext(profile)
   const levelContext = buildLevelContext(profile)
 
-  //  Load Course Brain (built automatically on PDF upload) 
-  const courseBrainContext = await getCourseBrainContext(projectId).catch(() => '')
+  // ── Load Course Brain ──────────────────────────────────────────────────────
+  const [courseBrainContext, courseBrainRaw] = await Promise.all([
+    getCourseBrainContext(projectId).catch(() => ''),
+    getCourseBrain(projectId).catch(() => null),
+  ])
 
-  //  Detect request intent 
+  // ── Detect request intent ──────────────────────────────────────────────────
   const q = question.toLowerCase().trim()
   const isDepthRequest = /in (more |greater |full )?depth|deeper|elaborate|expand|more detail|tell me more about|explain more|examples of/i.test(question)
   const isPhaseQuestion = /which phase|what phase|where are we|how far|lesson \d|topic \d|phase are we/i.test(question)
+  const isStudyPlanRequest = /study plan|schedule|what should i study|plan (for|my)/i.test(question)
+  const isGapRequest = /what (topics|am i missing|have i not covered)|gap|coverage|progress/i.test(question)
+  const isQuizRequest = /quiz|test me|practice questions/i.test(question)
 
-  //  Determine current DMAIC/course phase 
-  // Count how many distinct topic groups have been covered to infer phase
+  // ── Run agents in parallel ─────────────────────────────────────────────────
+  // Diagnostic always runs (fast heuristic path, only calls AI when confused)
+  const diagnosticSignalPromise = runDiagnosticAgent({ history, question, profile, lastTopic })
+
+  // Gap Analysis: on explicit request OR every 10 turns automatically
+  const gapReportPromise = (courseBrainRaw && (isGapRequest || history.length % 10 === 0))
+    ? runGapAnalysisAgent({ projectId, history, courseBrain: courseBrainRaw, profile }).catch(() => undefined)
+    : Promise.resolve(undefined)
+
+  // Quiz Difficulty: only when quiz is requested
+  const quizConfigPromise = (isQuizRequest || mode === 'quiz')
+    ? runQuizDifficultyAgent({
+        projectId,
+        topic: lastTopic || 'general',
+        profile,
+        recentScores: [],
+        currentRating: (profile as any).topic_ratings?.[lastTopic || ''] || 800,
+      }).catch(() => undefined)
+    : Promise.resolve(undefined)
+
+  const [diagnosticSignal, gapReport, quizConfig] = await Promise.all([
+    diagnosticSignalPromise,
+    gapReportPromise,
+    quizConfigPromise,
+  ])
+
+  // Study Plan: requires gapReport so runs after the parallel block
+  let studyPlan: StudyPlan | undefined
+  if (isStudyPlanRequest && gapReport) {
+    studyPlan = await runStudyPlanAgent({
+      profile,
+      gapReport,
+      reviewDueTopics: profile.weak_patterns || [],
+      weakPatterns: profile.weak_patterns || [],
+    }).catch(() => undefined)
+  }
+
+  // ── If student asked for a study plan, return it directly ─────────────────
+  if (isStudyPlanRequest && studyPlan) {
+    return {
+      answer: formatStudyPlanAsMarkdown(studyPlan),
+      provider: 'LearnOS Study Plan Agent',
+      mode: 'chat',
+      topic: 'Study Plan',
+      expertsUsed: ['📅 Study Plan Agent', '🔍 Gap Analysis Agent'],
+      hasExploreContent: false,
+      diagnosticSignal,
+      gapReport,
+      studyPlan,
+    }
+  }
+
+  // ── Build agent injections for system prompt ───────────────────────────────
+  const diagnosticInjection = diagnosticSignal.confusionLevel !== 'none'
+    ? diagnosticSignal.interventionPrompt
+    : ''
+
+  const gapInjection = gapReport
+    ? gapReportToPromptContext(gapReport)
+    : ''
+
+  const quizInjection = quizConfig
+    ? quizConfig.systemPromptAddition
+    : ''
+
+  const studyPlanInjection = studyPlan
+    ? studyPlanTodayContext(studyPlan)
+    : ''
+
+  // ── Determine course phase ─────────────────────────────────────────────────
   const taughtSummary = buildTaughtSummary(history)
   const lessonCount = history.filter(m => m.role === 'assistant').length
   const phaseInfo = (() => {
-    // Six Sigma phase progression
     if (lastTopic) {
       const lt = lastTopic.toLowerCase()
       if (lt.includes('sipoc') || lt.includes('define') || lt.includes('scope') || lt.includes('charter')) {
@@ -308,6 +420,7 @@ export async function orchestrate(input: OrchestratorInput): Promise<Orchestrato
     return `Lesson ${lessonCount}  progressing through the course material`
   })()
 
+  // ── Conversational fast path ───────────────────────────────────────────────
   if (isConversational(question)) {
     const result = await chat([
       {
@@ -328,9 +441,11 @@ Build naturally on what has already been discussed. Never say "please upload mat
       topic: lastTopic || 'general',
       expertsUsed: [],
       hasExploreContent: false,
+      diagnosticSignal,
     }
   }
 
+  // ── Main teaching path ─────────────────────────────────────────────────────
   const topic = extractCleanTopic(question, lastTopic, context)
   const hasContext = context && context.length > 100
   const includeExplore = mode === 'explore'
@@ -355,9 +470,8 @@ Build naturally on what has already been discussed. Never say "please upload mat
 Keep it focused  do not dump everything at once.`
     : ''
 
-  // Anti-repetition instruction for depth/explore requests
   const depthInstruction = isDepthRequest
-    ? `DEPTH REQUEST: The student already knows the basic definition of "${lastTopic}"  do NOT repeat it. 
+    ? `DEPTH REQUEST: The student already knows the basic definition of "${lastTopic}"  do NOT repeat it.
 Instead provide:
 - Sub-phases or sub-steps with specific details
 - Tools and techniques used within this concept
@@ -381,7 +495,7 @@ Every case study must directly relate to ${lastTopic || 'this topic'} - not Six 
     ? `PHASE QUESTION: The student is asking where they are in the course. Answer directly: "${phaseInfo}". Then briefly explain what comes next.`
     : `CURRENT POSITION: ${phaseInfo}`
 
-const systemPrompt = `You are LearnOS, an expert adaptive tutor. Your job is to help ANY student master ANY subject using their uploaded study materials.
+  const systemPrompt = `You are LearnOS, an expert adaptive tutor. Your job is to help ANY student master ANY subject using their uploaded study materials.
 
 ${dyslexiaHint}
 ${paceHint}
@@ -391,11 +505,12 @@ ${firstLessonInstructions}
 ${depthInstruction}
 ${exploreInstruction}
 ${phaseInstruction}
+${diagnosticInjection}
+${gapInjection}
+${quizInjection}
+${studyPlanInjection}
 
-${courseBrainContext ? `
-${courseBrainContext}
-
-` : ''}WHAT HAS BEEN COVERED SO FAR:
+${courseBrainContext ? `\n${courseBrainContext}\n\n` : ''}WHAT HAS BEEN COVERED SO FAR:
 ${taughtSummary}
 ${lastTopic ? `Last topic taught: ${lastTopic}` : 'No topics covered yet  this is the beginning.'}
 
@@ -421,7 +536,7 @@ Every lesson must follow these evidence-based steps in order:
 
 INTERLEAVING RULE: Every 3rd lesson, before teaching the new topic, spend 2 sentences reviewing a RANDOM previously covered topic with a quick check: "Quick recall: [one-sentence question about a past topic]?" Then teach the new topic.
 
-${includeExplore ? '' : 'After the elaboration question, add: "Or type \'explore\' to see real-world case studies."'}
+${includeExplore ? '' : "After the elaboration question, add: \"Or type 'explore' to see real-world case studies.\""}
 
 FORMATTING:
 - Bold every key term on first use
@@ -459,6 +574,8 @@ Your answer must be grounded in these materials.`
     isFirstLesson,
     questionLength: question.length,
     detectedLevel: profile.detected_level || 'unknown',
+    confusionLevel: diagnosticSignal.confusionLevel,
+    coveragePercent: gapReport?.coveragePercent,
   }, projectId)
 
   await incrementSession(projectId)
@@ -468,7 +585,11 @@ Your answer must be grounded in these materials.`
     provider: result.provider,
     mode,
     topic,
-    expertsUsed: [' Exam Specialist', ' Course Materials', ' Real-World Expert'],
+    expertsUsed: ['🎓 Exam Specialist', '📚 Course Materials', '💼 Real-World Expert'],
     hasExploreContent: mode !== 'explore',
+    diagnosticSignal,
+    gapReport,
+    quizConfig,
+    studyPlan,
   }
 }
