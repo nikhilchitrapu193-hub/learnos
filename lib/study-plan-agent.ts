@@ -15,7 +15,7 @@ import { chat } from './ai'
 import { LearnerProfile } from './learner-profile'
 import { GapReport } from './gap-analysis-agent'
 
-// ── Types ─────────────────────────────────────────────────────────────────────
+//  Types 
 
 export type StudySessionType =
   | 'new_topic'
@@ -64,7 +64,7 @@ export type StudyPlanInput = {
   dailyMinutesAvailable?: number  // pass this explicitly; LearnerProfile has no time_available field
 }
 
-// ── Day distribution logic ────────────────────────────────────────────────────
+//  Day distribution logic 
 
 function getDaysToExam(examDate: string | null): number | null {
   if (!examDate) return null
@@ -94,7 +94,7 @@ function allocateSessionTypes(
   return ['new_topic', 'review']
 }
 
-// ── Build daily sessions ──────────────────────────────────────────────────────
+//  Build daily sessions 
 
 function buildSessions(
   sessionTypes: StudySessionType[],
@@ -121,7 +121,7 @@ function buildSessions(
         topic: nextGap?.title || 'Continue current topic',
         durationMinutes: minutesPerSession,
         goal: `Understand and explain ${nextGap?.title || 'the next topic'} in your own words`,
-        resources: ['Uploaded study materials', 'LearnOS chat — just ask!'],
+        resources: ['Uploaded study materials', 'LearnOS chat  just ask!'],
         isUrgent: nextGap?.severity === 'critical',
       })
     }
@@ -132,8 +132,8 @@ function buildSessions(
         sessionType: 'gap_fill',
         topic: urgentGap?.title || 'Critical revision topic',
         durationMinutes: minutesPerSession,
-        goal: `Close the gap on "${urgentGap?.title || 'a critical topic'}" — this is likely exam tested`,
-        resources: ['Uploaded PDF — search this topic', 'LearnOS: "teach me [topic] quickly"'],
+        goal: `Close the gap on "${urgentGap?.title || 'a critical topic'}"  this is likely exam tested`,
+        resources: ['Uploaded PDF  search this topic', 'LearnOS: "teach me [topic] quickly"'],
         isUrgent: true,
       })
     }
@@ -146,7 +146,7 @@ function buildSessions(
         sessionType: 'review',
         topic: reviewTopic,
         durationMinutes: minutesPerSession,
-        goal: `Recall "${reviewTopic}" without looking at notes — test your memory`,
+        goal: `Recall "${reviewTopic}" without looking at notes  test your memory`,
         resources: ['LearnOS: "quiz me on [topic]"', 'Flashcard review in LearnOS'],
         isUrgent: weakPatterns.includes(reviewTopic),
       })
@@ -180,7 +180,7 @@ function buildSessions(
   return sessions
 }
 
-// ── AI weekly goal writer ─────────────────────────────────────────────────────
+//  AI weekly goal writer 
 
 async function generateWeeklyGoal(
   profile: LearnerProfile,
@@ -207,7 +207,7 @@ Write a motivating weekly goal.`,
   return result.answer.trim()
 }
 
-// ── Motivational note generator ───────────────────────────────────────────────
+//  Motivational note generator 
 
 function getMotivationalNote(
   dayIndex: number,
@@ -216,19 +216,19 @@ function getMotivationalNote(
 ): string {
   if (isRestDay) {
     const restNotes = [
-      "Rest day 🧘 Your brain consolidates memories while you sleep. Tomorrow you'll remember more.",
-      "Recovery day 💤 Science says breaks improve retention. You've earned this.",
-      "Rest is part of training 🏋️ Olympic athletes schedule recovery. So should you.",
+      "Rest day  Your brain consolidates memories while you sleep. Tomorrow you'll remember more.",
+      "Recovery day  Science says breaks improve retention. You've earned this.",
+      "Rest is part of training  Olympic athletes schedule recovery. So should you.",
     ]
     return restNotes[dayIndex % restNotes.length]
   }
-  if (coveragePercent >= 80) return "You're in the final stretch! Every session counts now. 🔥"
-  if (coveragePercent >= 50) return "Halfway there — the hardest part is behind you. Keep building! 💪"
-  if (coveragePercent >= 25) return "Momentum is everything. Show up today and tomorrow gets easier. ⚡"
-  return "Every expert started exactly where you are. One concept at a time. 🌱"
+  if (coveragePercent >= 80) return "You're in the final stretch! Every session counts now. "
+  if (coveragePercent >= 50) return "Halfway there  the hardest part is behind you. Keep building! "
+  if (coveragePercent >= 25) return "Momentum is everything. Show up today and tomorrow gets easier. "
+  return "Every expert started exactly where you are. One concept at a time. "
 }
 
-// ── Main export ───────────────────────────────────────────────────────────────
+//  Main export 
 
 export async function runStudyPlanAgent(input: StudyPlanInput): Promise<StudyPlan> {
   const {
@@ -315,13 +315,13 @@ export async function runStudyPlanAgent(input: StudyPlanInput): Promise<StudyPla
   }
 }
 
-// ── Utility: format today's plan as orchestrator prompt context ───────────────
+//  Utility: format today's plan as orchestrator prompt context 
 
 export function studyPlanTodayContext(plan: StudyPlan): string {
   const today = new Date().toISOString().split('T')[0]
   const todayPlan = plan.days.find(d => d.date === today)
   if (!todayPlan || todayPlan.isRestDay) {
-    return "TODAY: Scheduled rest day — if student wants to study anyway, offer a light review only."
+    return "TODAY: Scheduled rest day  if student wants to study anyway, offer a light review only."
   }
 
   const sessionSummary = todayPlan.sessions

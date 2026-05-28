@@ -18,6 +18,8 @@ export type OrchestratorInput = {
   pdfChunks: string[]
   mode?: TeachingMode
   lastTopic?: string | null
+  quizContext?: string
+  recentExamples?: string
 }
 
 export type OrchestratorOutput = {
@@ -267,17 +269,17 @@ function buildLevelContext(profile: any): string {
 
 function formatStudyPlanAsMarkdown(plan: StudyPlan): string {
   const lines: string[] = [
-    `## 📅 Your Personalised Study Plan`,
+    `##  Your Personalised Study Plan`,
     ``,
     `**${plan.weeklyGoal}**`,
     ``,
-    `📊 Exam readiness: ${plan.days[0] ? '—' : '—'} | ⏱ Total study time: ${plan.totalStudyHours}h | 🎯 ${plan.examDate ? `Exam in ${plan.daysToExam} days` : 'No exam date set'}`,
+    ` Exam readiness: ${plan.days[0] ? '' : ''} |  Total study time: ${plan.totalStudyHours}h |  ${plan.examDate ? `Exam in ${plan.daysToExam} days` : 'No exam date set'}`,
     ``,
   ]
 
   for (const day of plan.days) {
     if (day.isRestDay) {
-      lines.push(`### ${day.dayLabel} — Rest Day 🧘`)
+      lines.push(`### ${day.dayLabel}  Rest Day `)
       lines.push(day.motivationalNote)
       lines.push('')
       continue
@@ -285,7 +287,7 @@ function formatStudyPlanAsMarkdown(plan: StudyPlan): string {
 
     lines.push(`### ${day.dayLabel} (${day.totalMinutes} min)`)
     for (const session of day.sessions) {
-      const urgentFlag = session.isUrgent ? ' 🚨' : ''
+      const urgentFlag = session.isUrgent ? ' ' : ''
       lines.push(`- **${session.sessionType.replace('_', ' ').toUpperCase()}**${urgentFlag}: ${session.topic}`)
       lines.push(`  *Goal: ${session.goal}*`)
     }
@@ -294,7 +296,7 @@ function formatStudyPlanAsMarkdown(plan: StudyPlan): string {
   }
 
   if (plan.criticalTopicsThisWeek.length > 0) {
-    lines.push(`### 🚨 Critical Topics This Week`)
+    lines.push(`###  Critical Topics This Week`)
     plan.criticalTopicsThisWeek.forEach(t => lines.push(`- ${t}`))
     lines.push('')
   }
@@ -303,20 +305,20 @@ function formatStudyPlanAsMarkdown(plan: StudyPlan): string {
 }
 
 export async function orchestrate(input: OrchestratorInput): Promise<OrchestratorOutput> {
-  const { projectId, question, history, context, pdfChunks, mode = 'exam', lastTopic = null } = input
+  const { projectId, question, history, context, pdfChunks, mode = 'exam', lastTopic = null, quizContext = '', recentExamples = '' } = input
   const startTime = Date.now()
 
   const profile = await getLearnerProfile(projectId)
   const profileContext = profileToPromptContext(profile)
   const levelContext = buildLevelContext(profile)
 
-  // ── Load Course Brain ──────────────────────────────────────────────────────
+  //  Load Course Brain 
   const [courseBrainContext, courseBrainRaw] = await Promise.all([
     getCourseBrainContext(projectId).catch(() => ''),
     getCourseBrain(projectId).catch(() => null),
   ])
 
-  // ── Detect request intent ──────────────────────────────────────────────────
+  //  Detect request intent 
   const q = question.toLowerCase().trim()
   const isDepthRequest = /in (more |greater |full )?depth|deeper|elaborate|expand|more detail|tell me more about|explain more|examples of/i.test(question)
   const isPhaseQuestion = /which phase|what phase|where are we|how far|lesson \d|topic \d|phase are we/i.test(question)
@@ -324,7 +326,7 @@ export async function orchestrate(input: OrchestratorInput): Promise<Orchestrato
   const isGapRequest = /what (topics|am i missing|have i not covered)|gap|coverage|progress/i.test(question)
   const isQuizRequest = /quiz|test me|practice questions/i.test(question)
 
-  // ── Run agents in parallel ─────────────────────────────────────────────────
+  //  Run agents in parallel 
   // Diagnostic always runs (fast heuristic path, only calls AI when confused)
   const diagnosticSignalPromise = runDiagnosticAgent({ history, question, profile, lastTopic })
 
@@ -361,14 +363,14 @@ export async function orchestrate(input: OrchestratorInput): Promise<Orchestrato
     }).catch(() => undefined)
   }
 
-  // ── If student asked for a study plan, return it directly ─────────────────
+  //  If student asked for a study plan, return it directly 
   if (isStudyPlanRequest && studyPlan) {
     return {
       answer: formatStudyPlanAsMarkdown(studyPlan),
       provider: 'LearnOS Study Plan Agent',
       mode: 'chat',
       topic: 'Study Plan',
-      expertsUsed: ['📅 Study Plan Agent', '🔍 Gap Analysis Agent'],
+      expertsUsed: [' Study Plan Agent', ' Gap Analysis Agent'],
       hasExploreContent: false,
       diagnosticSignal,
       gapReport,
@@ -376,7 +378,7 @@ export async function orchestrate(input: OrchestratorInput): Promise<Orchestrato
     }
   }
 
-  // ── Build agent injections for system prompt ───────────────────────────────
+  //  Build agent injections for system prompt 
   const diagnosticInjection = diagnosticSignal.confusionLevel !== 'none'
     ? diagnosticSignal.interventionPrompt
     : ''
@@ -393,7 +395,7 @@ export async function orchestrate(input: OrchestratorInput): Promise<Orchestrato
     ? studyPlanTodayContext(studyPlan)
     : ''
 
-  // ── Determine course phase ─────────────────────────────────────────────────
+  //  Determine course phase 
   const taughtSummary = buildTaughtSummary(history)
   const lessonCount = history.filter(m => m.role === 'assistant').length
   const phaseInfo = (() => {
@@ -420,7 +422,7 @@ export async function orchestrate(input: OrchestratorInput): Promise<Orchestrato
     return `Lesson ${lessonCount}  progressing through the course material`
   })()
 
-  // ── Conversational fast path ───────────────────────────────────────────────
+  //  Conversational fast path 
   if (isConversational(question)) {
     const result = await chat([
       {
@@ -445,7 +447,7 @@ Build naturally on what has already been discussed. Never say "please upload mat
     }
   }
 
-  // ── Main teaching path ─────────────────────────────────────────────────────
+  //  Main teaching path 
   const topic = extractCleanTopic(question, lastTopic, context)
   const hasContext = context && context.length > 100
   const includeExplore = mode === 'explore'
@@ -585,7 +587,7 @@ Your answer must be grounded in these materials.`
     provider: result.provider,
     mode,
     topic,
-    expertsUsed: ['🎓 Exam Specialist', '📚 Course Materials', '💼 Real-World Expert'],
+    expertsUsed: [' Exam Specialist', ' Course Materials', ' Real-World Expert'],
     hasExploreContent: mode !== 'explore',
     diagnosticSignal,
     gapReport,
