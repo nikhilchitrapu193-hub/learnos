@@ -14,6 +14,8 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: 'projectId required' }, { status: 400 })
   }
 
+  const supabase = getSupabaseAdmin()
+
   try {
     const count = questionCount || 5
     const diff = difficulty || 'mixed'
