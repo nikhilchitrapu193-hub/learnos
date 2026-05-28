@@ -1,0 +1,170 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { supabase } from "@/lib/supabase";
+import { useRouter } from "next/navigation";
+
+type Project = { id: string; name: string; description: string; created_at?: string };
+
+export default function Dashboard() {
+  const router = useRouter();
+  const [email, setEmail] = useState("");
+  const [projects, setProjects] = useState<Project[]>([]);
+  const [projectName, setProjectName] = useState("");
+  const [projectDescription, setProjectDescription] = useState("");
+  const [creating, setCreating] = useState(false);
+  const [showForm, setShowForm] = useState(false);
+
+  useEffect(() => { getUser(); fetchProjects(); }, []);
+
+  async function getUser() {
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) { router.push("/login"); return; }
+    setEmail(user.email || "");
+  }
+
+  async function fetchProjects() {
+    const res = await fetch("/api/projects");
+    if (res.ok) setProjects(await res.json());
+  }
+
+  async function createProject() {
+    if (!projectName.trim()) return;
+    setCreating(true);
+    const res = await fetch("/api/projects", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name: projectName, description: projectDescription }),
+    });
+    setCreating(false);
+    if (res.ok) {
+      setProjectName(""); setProjectDescription(""); setShowForm(false);
+      fetchProjects();
+    }
+  }
+
+  async function deleteProject(id: string) {
+    if (!confirm("Delete this project and all its data?")) return;
+    await fetch(`/api/projects/${id}`, { method: "DELETE" });
+    fetchProjects();
+  }
+
+  async function logout() {
+    await supabase.auth.signOut();
+    router.push("/login");
+  }
+
+  const C = {
+    page: { minHeight: "100vh", background: "var(--bg-base)", color: "var(--text-primary)", fontFamily: "var(--font-sans)" },
+    nav: { background: "var(--bg-surface)", borderBottom: "1px solid var(--border)", padding: "0 32px", height: 56, display: "flex", alignItems: "center", justifyContent: "space-between" },
+    logo: { fontSize: 18, fontWeight: 700, letterSpacing: "-0.5px", background: "linear-gradient(135deg, #2f81f7 0%, #8b5cf6 100%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" },
+    body: { maxWidth: 960, margin: "0 auto", padding: "40px 24px" },
+    header: { marginBottom: 40 },
+    headerTitle: { fontSize: 28, fontWeight: 700, letterSpacing: "-0.5px", marginBottom: 6 },
+    headerSub: { color: "var(--text-secondary)", fontSize: 14 },
+    grid: { display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))", gap: 20, marginTop: 32 },
+    projectCard: { background: "var(--bg-surface)", border: "1px solid var(--border)", borderRadius: "var(--radius-lg)", padding: 24, cursor: "pointer", transition: "border-color 0.15s, box-shadow 0.15s", position: "relative" as const },
+    projectName: { fontSize: 16, fontWeight: 600, marginBottom: 8, color: "var(--text-primary)" },
+    projectDesc: { fontSize: 13, color: "var(--text-secondary)", lineHeight: 1.5, marginBottom: 20, minHeight: 40 },
+    actions: { display: "flex", gap: 8 },
+    openBtn: { flex: 1, background: "var(--accent)", color: "white", border: "none", borderRadius: "var(--radius-md)", padding: "9px 0", fontSize: 13, fontWeight: 600, cursor: "pointer" },
+    deleteBtn: { background: "transparent", color: "var(--text-muted)", border: "1px solid var(--border)", borderRadius: "var(--radius-md)", padding: "9px 14px", fontSize: 12, cursor: "pointer" },
+    newCard: { background: "var(--bg-elevated)", border: "1px dashed var(--border)", borderRadius: "var(--radius-lg)", padding: 24, cursor: "pointer", display: "flex", flexDirection: "column" as const, alignItems: "center", justifyContent: "center", minHeight: 160, transition: "border-color 0.15s", gap: 8 },
+    newCardText: { fontSize: 14, color: "var(--text-secondary)", fontWeight: 500 },
+    modal: { position: "fixed" as const, inset: 0, background: "rgba(0,0,0,0.7)", display: "flex", alignItems: "center", justifyContent: "center", zIndex: 100, padding: 24 },
+    modalBox: { background: "var(--bg-elevated)", border: "1px solid var(--border)", borderRadius: "var(--radius-xl)", padding: 32, width: "100%", maxWidth: 440, boxShadow: "var(--shadow-lg)" },
+    modalTitle: { fontSize: 20, fontWeight: 700, marginBottom: 24 },
+    label: { fontSize: 12, fontWeight: 600, color: "var(--text-secondary)", textTransform: "uppercase" as const, letterSpacing: "0.05em", display: "block", marginBottom: 8 },
+    formGroup: { marginBottom: 20 },
+    modalActions: { display: "flex", gap: 12, marginTop: 28 },
+  };
+
+  return (
+    <div style={C.page}>
+      <nav style={C.nav}>
+        <span style={C.logo}>LearnOS</span>
+        <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
+          <span style={{ fontSize: 13, color: "var(--text-secondary)" }}>{email}</span>
+          <button onClick={logout} style={{ background: "transparent", border: "1px solid var(--border)", color: "var(--text-secondary)", padding: "6px 14px", borderRadius: "var(--radius-md)", cursor: "pointer", fontSize: 13 }}>
+            Sign out
+          </button>
+        </div>
+      </nav>
+
+      <div style={C.body}>
+        <div style={C.header}>
+          <h1 style={C.headerTitle}>Your courses</h1>
+          <p style={C.headerSub}>Upload any study material and LearnOS builds an AI tutor for it</p>
+        </div>
+
+        <div style={C.grid}>
+          {projects.map(p => (
+            <div
+              key={p.id}
+              style={C.projectCard}
+              onMouseEnter={e => { (e.currentTarget as HTMLDivElement).style.borderColor = "var(--accent)"; (e.currentTarget as HTMLDivElement).style.boxShadow = "0 0 0 1px var(--accent), var(--shadow-md)"; }}
+              onMouseLeave={e => { (e.currentTarget as HTMLDivElement).style.borderColor = "var(--border)"; (e.currentTarget as HTMLDivElement).style.boxShadow = "none"; }}
+            >
+              <div style={C.projectName}>{p.name}</div>
+              <div style={C.projectDesc}>{p.description || "No description"}</div>
+              <div style={C.actions}>
+                <button style={C.openBtn} onClick={() => router.push(`/project/${p.id}`)}>
+                  Open
+                </button>
+                <button style={C.deleteBtn} onClick={() => deleteProject(p.id)}>Delete</button>
+              </div>
+            </div>
+          ))}
+
+          <div
+            style={C.newCard}
+            onClick={() => setShowForm(true)}
+            onMouseEnter={e => { (e.currentTarget as HTMLDivElement).style.borderColor = "var(--accent)"; }}
+            onMouseLeave={e => { (e.currentTarget as HTMLDivElement).style.borderColor = "var(--border)"; }}
+          >
+            <div style={{ fontSize: 28, color: "var(--accent)" }}>+</div>
+            <div style={C.newCardText}>New course</div>
+          </div>
+        </div>
+      </div>
+
+      {showForm && (
+        <div style={C.modal} onClick={e => { if (e.target === e.currentTarget) setShowForm(false); }}>
+          <div style={C.modalBox}>
+            <div style={C.modalTitle}>Create new course</div>
+            <div style={C.formGroup}>
+              <label style={C.label}>Course name *</label>
+              <input
+                value={projectName}
+                onChange={e => setProjectName(e.target.value)}
+                placeholder="e.g. Six Sigma Yellow Belt, AWS Cloud Practitioner..."
+                autoFocus
+                onKeyDown={e => e.key === 'Enter' && createProject()}
+              />
+            </div>
+            <div style={C.formGroup}>
+              <label style={C.label}>Goal (optional)</label>
+              <input
+                value={projectDescription}
+                onChange={e => setProjectDescription(e.target.value)}
+                placeholder="e.g. Pass the exam by July 2026"
+              />
+            </div>
+            <div style={C.modalActions}>
+              <button
+                onClick={createProject}
+                disabled={creating || !projectName.trim()}
+                style={{ ...C.openBtn, flex: 1, opacity: (!projectName.trim() || creating) ? 0.5 : 1 }}
+              >
+                {creating ? "Creating..." : "Create course"}
+              </button>
+              <button onClick={() => setShowForm(false)} style={{ ...C.deleteBtn, padding: "9px 20px" }}>
+                Cancel
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

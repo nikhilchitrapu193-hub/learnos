@@ -64,17 +64,17 @@ export async function POST(req: Request) {
       content: m.content,
     }))
 
-    //  Get last taught topic (must come BEFORE retrieval query) 
-    const { data: recentConcepts } = await supabase
-      .from('concept_mastery')
-      .select('concept_name')
+    // Get last taught topic from topic_performance (unified table)
+    const { data: recentTopics } = await supabase
+      .from('topic_performance')
+      .select('topic_name')
       .eq('project_id', projectId)
-      .order('created_at', { ascending: false })
+      .order('updated_at', { ascending: false })
       .limit(10)
 
     const TOPIC_NOISE = new Set(['from', 'the', 'a', 'an', 'general', 'memory', 'unknown', 'let', 'here', 'now', 'next'])
-    const lastTopic = recentConcepts
-      ?.map(c => c.concept_name)
+    const lastTopic = recentTopics
+      ?.map(c => c.topic_name)
       .find(name =>
         name &&
         name.split(' ').length >= 2 &&
@@ -82,6 +82,24 @@ export async function POST(req: Request) {
         !TOPIC_NOISE.has(name.toLowerCase().split(' ')[0]) &&
         !/^(from|let|here|the|what|how|why|teach|forget|start)/i.test(name)
       ) || null
+
+    // Load per-topic quiz performance when student asks about a specific topic
+    // This is targeted (< 300 tokens) not bulk-loaded (was causing 4000+ token waste)
+    const isQuizQuery = /what.*(wrong|incorrect|missed|failed|got wrong)|which.*(question|answer).*wrong|quiz.*result|my.*mistake/i.test(question)
+    let topicQuizContext = ''
+    if (isQuizQuery && lastTopic) {
+      const { data: topicPerf } = await supabase
+        .from('topic_performance')
+        .select('topic_name, times_correct, times_wrong, wrong_questions, confidence_score')
+        .eq('project_id', projectId)
+        .eq('topic_name', lastTopic)
+        .maybeSingle()
+
+      if (topicPerf && topicPerf.wrong_questions && topicPerf.wrong_questions.length > 0) {
+        const { formatWrongQuestionsForContext } = await import('@/lib/spaced-repetition')
+        topicQuizContext = formatWrongQuestionsForContext(topicPerf.wrong_questions, lastTopic, 5)
+      }
+    }
 
     //  Build smart retrieval query 
     const q = question.toLowerCase().trim()
@@ -139,6 +157,7 @@ export async function POST(req: Request) {
       pdfChunks,
       mode: teachingMode,
       lastTopic,
+      quizContext: topicQuizContext,
     })
 
     //  Save messages  BUG-010: only save if answer is non-empty 
@@ -185,16 +204,16 @@ export async function POST(req: Request) {
     if (isCleanTopic) {
       const tomorrow = new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString()
       await supabase
-        .from('concept_mastery')
+        .from('topic_performance')
         .upsert(
           {
             project_id: projectId,
-            concept_name: cleanTopic,
+            topic_name: cleanTopic,
             difficulty: 'medium',
             confidence_score: 10,
             next_review: tomorrow,
           },
-          { onConflict: 'project_id,concept_name', ignoreDuplicates: true }
+          { onConflict: 'project_id,topic_name', ignoreDuplicates: true }
         )
 
       // Extract and save memory hook from the AI response
