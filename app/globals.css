@@ -38,6 +38,14 @@
   --shadow-md:       0 4px 16px rgba(0,0,0,0.6);
   --shadow-lg:       0 8px 32px rgba(0,0,0,0.7);
   --shadow-glow:     0 0 24px rgba(77,158,255,0.25);
+  /* Chat bubbles */
+  --user-bubble-bg:    #4d9eff;
+  --user-bubble-text:  #ffffff;
+  --ai-bubble-bg:      #1e2636;
+  --ai-bubble-border:  #30394f;
+  /* Sidebar nav text - must be visible on dark bg */
+  --nav-text:          #c9d1d9;
+  --nav-text-active:   #ffffff;
 
   /* Answer option states */
   --answer-bg:       #1e2636;
@@ -111,6 +119,14 @@
 
   --answer-bg:       #000000;
   --answer-border:   #ffffff;
+  /* Chat bubbles - HC: white bubble black text (NOT yellow) */
+  --user-bubble-bg:    #ffffff;
+  --user-bubble-text:  #000000;
+  --ai-bubble-bg:      #111111;
+  --ai-bubble-border:  #ffffff;
+  /* Sidebar */
+  --nav-text:          #ffffff;
+  --nav-text-active:   #ffff00;
   --answer-correct:  rgba(0,255,0,0.15);
   --answer-wrong:    rgba(255,68,68,0.15);
   --answer-correct-border: #00ff00;

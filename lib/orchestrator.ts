@@ -512,7 +512,17 @@ ${gapInjection}
 ${quizInjection}
 ${studyPlanInjection}
 
-${courseBrainContext ? `\n${courseBrainContext}\n\n` : ''}WHAT HAS BEEN COVERED SO FAR:
+${courseBrainContext ? `\n${courseBrainContext}\n\n` : ''}${quizContext ? `
+STUDENT QUIZ PERFORMANCE (use this to address misconceptions during teaching):
+${quizContext}
+
+MISCONCEPTION CORRECTION RULES:
+- If the student previously got a question wrong about the current topic, address that specific misconception directly in your teaching
+- Say: "You previously answered [their wrong answer] for [question] - let me clarify why [correct answer] is right"
+- Do NOT wait for the student to ask - proactively correct misconceptions when teaching that topic
+- If they have correct answers, acknowledge their existing knowledge briefly
+
+` : ''}WHAT HAS BEEN COVERED SO FAR:
 ${taughtSummary}
 ${lastTopic ? `Last topic taught: ${lastTopic}` : 'No topics covered yet  this is the beginning.'}
 

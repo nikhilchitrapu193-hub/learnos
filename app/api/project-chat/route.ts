@@ -85,20 +85,33 @@ export async function POST(req: Request) {
 
     // Load per-topic quiz performance when student asks about a specific topic
     // This is targeted (< 300 tokens) not bulk-loaded (was causing 4000+ token waste)
-    const isQuizQuery = /what.*(wrong|incorrect|missed|failed|got wrong)|which.*(question|answer).*wrong|quiz.*result|my.*mistake/i.test(question)
+    // Load quiz performance for the current topic PROACTIVELY
+    // Not just when explicitly asked - injected into every teaching turn
+    // so AI can address misconceptions during teaching, not just on request
     let topicQuizContext = ''
-    if (isQuizQuery && lastTopic) {
-      const { data: topicPerf } = await supabase
-        .from('topic_performance')
-        .select('topic_name, times_correct, times_wrong, wrong_questions, confidence_score')
-        .eq('project_id', projectId)
-        .eq('topic_name', lastTopic)
-        .maybeSingle()
+    const topicToLoad = lastTopic
+    if (topicToLoad) {
+      try {
+        const { data: topicPerf } = await supabase
+          .from('topic_performance')
+          .select('topic_name, times_correct, times_wrong, wrong_questions, confidence_score')
+          .eq('project_id', projectId)
+          .eq('topic_name', topicToLoad)
+          .maybeSingle()
 
-      if (topicPerf && topicPerf.wrong_questions && topicPerf.wrong_questions.length > 0) {
-        const { formatWrongQuestionsForContext } = await import('@/lib/spaced-repetition')
-        topicQuizContext = formatWrongQuestionsForContext(topicPerf.wrong_questions, lastTopic, 5)
-      }
+        if (topicPerf) {
+          const wrongCount = Array.isArray(topicPerf.wrong_questions) ? topicPerf.wrong_questions.length : 0
+          if (wrongCount > 0) {
+            const { formatWrongQuestionsForContext } = await import('@/lib/spaced-repetition')
+            topicQuizContext = formatWrongQuestionsForContext(
+              topicPerf.wrong_questions, topicToLoad, 5
+            )
+          } else if (topicPerf.times_correct > 0 || topicPerf.times_wrong > 0) {
+            // Student has quiz history for this topic even if no wrong answers
+            topicQuizContext = `QUIZ PERFORMANCE for "${topicToLoad}": ${topicPerf.times_correct} correct, ${topicPerf.times_wrong} wrong out of ${(topicPerf.times_correct||0)+(topicPerf.times_wrong||0)} total attempts. Confidence score: ${topicPerf.confidence_score}/100.`
+          }
+        }
+      } catch {}
     }
 
     //  Build smart retrieval query 

@@ -184,20 +184,20 @@ export default function ProjectPage() {
     logoWrap: { display: "flex", alignItems: "center", justifyContent: "space-between", paddingBottom: 16, borderBottom: "1px solid var(--border)" },
     logo: { fontSize: 15, fontWeight: 700, background: "linear-gradient(135deg, #2f81f7 0%, #8b5cf6 100%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" },
     sidebarSection: { fontSize: 11, fontWeight: 600, color: "var(--text-muted)", textTransform: "uppercase" as const, letterSpacing: "0.08em", marginBottom: 8 },
-    fileChip: { background: "var(--bg-elevated)", border: "1px solid var(--border)", borderRadius: "var(--radius-sm)", padding: "8px 10px", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, marginBottom: 6 },
-    fileChipName: { fontSize: 12, color: "var(--text-secondary)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" as const, flex: 1 },
-    uploadBtn: { display: "flex", alignItems: "center", gap: 8, padding: "9px 12px", borderRadius: "var(--radius-md)", border: "1px dashed var(--border)", background: "transparent", color: "var(--text-secondary)", cursor: "pointer", fontSize: 12, width: "100%", justifyContent: "center", transition: "border-color 0.15s, color 0.15s" },
-    navBtn: { display: "flex", alignItems: "center", gap: 8, padding: "9px 12px", borderRadius: "var(--radius-md)", border: "none", background: "transparent", color: "var(--text-secondary)", cursor: "pointer", fontSize: 13, width: "100%", textAlign: "left" as const, transition: "background 0.15s, color 0.15s" },
+    fileChip: { background: "var(--ai-bubble-bg)", border: "1px solid var(--ai-bubble-border)", borderRadius: "var(--radius-sm)", padding: "8px 10px", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, marginBottom: 6 },
+    fileChipName: { fontSize: 12, color: "var(--nav-text)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" as const, flex: 1 },
+    uploadBtn: { display: "flex", alignItems: "center", gap: 8, padding: "9px 12px", borderRadius: "var(--radius-md)", border: "1px dashed var(--border)", background: "transparent", color: "var(--nav-text)", cursor: "pointer", fontSize: 12, width: "100%", justifyContent: "center", transition: "border-color 0.15s, color 0.15s" },
+    navBtn: { display: "flex", alignItems: "center", gap: 8, padding: "9px 12px", borderRadius: "var(--radius-md)", border: "none", background: "transparent", color: "var(--nav-text)", cursor: "pointer", fontSize: 13, width: "100%", textAlign: "left" as const, transition: "background 0.15s, color 0.15s" },
     main: { flex: 1, display: "flex", flexDirection: "column" as const, overflow: "hidden" },
     topbar: { height: 52, borderBottom: "1px solid var(--border)", display: "flex", alignItems: "center", padding: "0 20px", gap: 12, flexShrink: 0 },
     topbarTitle: { fontSize: 15, fontWeight: 600, flex: 1 },
-    topbarChip: { background: "var(--bg-elevated)", border: "1px solid var(--border)", borderRadius: 20, padding: "4px 12px", fontSize: 12, color: "var(--text-secondary)", cursor: "pointer", transition: "border-color 0.15s" },
+    topbarChip: { background: "var(--ai-bubble-bg)", border: "1px solid var(--ai-bubble-border)", borderRadius: 20, padding: "4px 12px", fontSize: 12, color: "var(--nav-text)", cursor: "pointer", transition: "border-color 0.15s" },
     chatArea: { flex: 1, overflow: "auto", padding: "24px 0" },
     chatInner: { maxWidth: 740, margin: "0 auto", padding: "0 24px" },
     msgWrap: (role: string) => ({ display: "flex", justifyContent: role === "user" ? "flex-end" : "flex-start", marginBottom: 20, gap: 10, alignItems: "flex-start" }),
     avatar: (role: string) => ({ width: 28, height: 28, borderRadius: "50%", background: role === "user" ? "var(--accent)" : "linear-gradient(135deg,#2f81f7,#8b5cf6)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 11, fontWeight: 700, flexShrink: 0, marginTop: 2 }),
-    userBubble: { background: "var(--accent)", color: "white", borderRadius: "18px 18px 4px 18px", padding: "10px 16px", fontSize: 14, maxWidth: "72%", lineHeight: 1.6 },
-    aiBubble: { background: "var(--bg-elevated)", border: "1px solid var(--border)", borderRadius: "4px 18px 18px 18px", padding: "14px 18px", fontSize: 14, maxWidth: "88%", lineHeight: 1.7, boxShadow: "var(--shadow-sm)" },
+    userBubble: { background: "var(--user-bubble-bg)", color: "var(--user-bubble-text)", borderRadius: "18px 18px 4px 18px", padding: "10px 16px", fontSize: 14, maxWidth: "72%", lineHeight: 1.6 },
+    aiBubble: { background: "var(--ai-bubble-bg)", border: "1px solid var(--ai-bubble-border)", borderRadius: "4px 18px 18px 18px", padding: "14px 18px", fontSize: 14, maxWidth: "88%", lineHeight: 1.7, boxShadow: "var(--shadow-sm)" },
     aiBubbleHeader: { display: "flex", alignItems: "center", gap: 8, marginBottom: 10, paddingBottom: 8, borderBottom: "1px solid var(--border)" },
     providerChip: { fontSize: 11, color: "var(--text-muted)", background: "var(--bg-surface)", padding: "2px 8px", borderRadius: 10, border: "1px solid var(--border)" },
     topicTag: { fontSize: 11, color: "var(--accent)", fontWeight: 600, background: "var(--accent-glow)", padding: "2px 8px", borderRadius: 10 },
@@ -205,7 +205,7 @@ export default function ProjectPage() {
     inputWrap: { maxWidth: 740, margin: "0 auto", display: "flex", flexDirection: "column" as const, gap: 10 },
     promptChips: { display: "flex", flexWrap: "wrap" as const, gap: 8 },
     inputRow: { display: "flex", gap: 10, alignItems: "flex-end" },
-    textarea: { flex: 1, background: "var(--bg-elevated)", border: "1px solid var(--border)", borderRadius: "var(--radius-lg)", color: "var(--text-primary)", fontFamily: "var(--font-sans)", fontSize: 14, padding: "12px 16px", resize: "none" as const, outline: "none", lineHeight: 1.6, maxHeight: 160, minHeight: 48, transition: "border-color 0.15s, box-shadow 0.15s" },
+    textarea: { flex: 1, background: "var(--ai-bubble-bg)", border: "1px solid var(--ai-bubble-border)", borderRadius: "var(--radius-lg)", color: "var(--text-primary)", fontFamily: "var(--font-sans)", fontSize: 14, padding: "12px 16px", resize: "none" as const, outline: "none", lineHeight: 1.6, maxHeight: 160, minHeight: 48, transition: "border-color 0.15s, box-shadow 0.15s" },
     sendBtn: { background: "var(--accent)", border: "none", borderRadius: "var(--radius-md)", color: "white", cursor: "pointer", fontSize: 18, padding: "12px 18px", flexShrink: 0, transition: "background 0.15s, opacity 0.15s", alignSelf: "flex-end" },
     typingWrap: { display: "flex", gap: 4, padding: "8px 0" },
     exploreCard: { background: "var(--bg-surface)", border: "1px solid var(--border)", borderRadius: "var(--radius-md)", padding: 14, marginTop: 12 },
@@ -214,10 +214,10 @@ export default function ProjectPage() {
     videoThumb: { width: 80, height: 45, borderRadius: "var(--radius-sm)", objectFit: "cover" as const, flexShrink: 0, background: "var(--bg-elevated)" },
     videoTitle: { fontSize: 12, color: "var(--text-primary)", lineHeight: 1.4, fontWeight: 500 },
     videoChannel: { fontSize: 11, color: "var(--text-muted)", marginTop: 3 },
-    searchChip: { display: "inline-flex", alignItems: "center", gap: 6, padding: "6px 12px", borderRadius: 20, border: "1px solid var(--border)", background: "var(--bg-elevated)", color: "var(--text-secondary)", fontSize: 12, cursor: "pointer", textDecoration: "none" as const, transition: "border-color 0.15s, color 0.15s" },
+    searchChip: { display: "inline-flex", alignItems: "center", gap: 6, padding: "6px 12px", borderRadius: 20, border: "1px solid var(--border)", background: "var(--bg-elevated)", color: "var(--nav-text)", fontSize: 12, cursor: "pointer", textDecoration: "none" as const, transition: "border-color 0.15s, color 0.15s" },
     emptyState: { textAlign: "center" as const, padding: "80px 24px", color: "var(--text-muted)" },
     emptyIcon: { fontSize: 40, marginBottom: 16 },
-    emptyTitle: { fontSize: 16, fontWeight: 600, color: "var(--text-secondary)", marginBottom: 8 },
+    emptyTitle: { fontSize: 16, fontWeight: 600, color: "var(--nav-text)", marginBottom: 8 },
     emptyText: { fontSize: 14, lineHeight: 1.6, maxWidth: 360, margin: "0 auto" },
   };
 
@@ -324,7 +324,7 @@ export default function ProjectPage() {
                 {files.length > 0 && (
                   <div style={{ display: "flex", gap: 8, justifyContent: "center", marginTop: 20, flexWrap: "wrap" }}>
                     {["Teach me from lesson 1", "What are all the topics?", "Give me a study plan"].map(prompt => (
-                      <button key={prompt} onClick={() => askAI(prompt)} style={{ background: "var(--bg-elevated)", border: "1px solid var(--border)", borderRadius: 20, padding: "8px 16px", fontSize: 13, color: "var(--text-secondary)", cursor: "pointer" }}>
+                      <button key={prompt} onClick={() => askAI(prompt)} style={{ background: "var(--ai-bubble-bg)", border: "1px solid var(--ai-bubble-border)", borderRadius: 20, padding: "8px 16px", fontSize: 13, color: "var(--nav-text)", cursor: "pointer" }}>
                         {prompt}
                       </button>
                     ))}
@@ -434,7 +434,7 @@ export default function ProjectPage() {
             {suggestedPrompts.length > 0 && (
               <div style={V.promptChips}>
                 {suggestedPrompts.map(p => (
-                  <button key={p} onClick={() => askAI(p)} style={{ background: "var(--bg-elevated)", border: "1px solid var(--border)", borderRadius: 20, padding: "6px 14px", fontSize: 12, color: "var(--text-secondary)", cursor: "pointer", transition: "border-color 0.15s, color 0.15s" }}
+                  <button key={p} onClick={() => askAI(p)} style={{ background: "var(--ai-bubble-bg)", border: "1px solid var(--ai-bubble-border)", borderRadius: 20, padding: "6px 14px", fontSize: 12, color: "var(--nav-text)", cursor: "pointer", transition: "border-color 0.15s, color 0.15s" }}
                     onMouseEnter={e => { (e.currentTarget as HTMLButtonElement).style.borderColor = "var(--accent)"; (e.currentTarget as HTMLButtonElement).style.color = "var(--accent)"; }}
                     onMouseLeave={e => { (e.currentTarget as HTMLButtonElement).style.borderColor = "var(--border)"; (e.currentTarget as HTMLButtonElement).style.color = "var(--text-secondary)"; }}>
                     {p}
