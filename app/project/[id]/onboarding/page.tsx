@@ -201,8 +201,18 @@ export default function OnboardingPage() {
             Get started
           </button>
           <button
-            onClick={() => router.push(`/project/${projectId}`)}
-            style={{ width: '100%', padding: '10px', background: 'none', border: 'none', color: '#64748b', fontSize: 13, cursor: 'pointer', marginTop: 10 }}
+            onClick={async () => {
+              // Mark onboarding complete so the project page doesn't redirect back here
+              try {
+                await fetch('/api/learner-profile', {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify({ projectId, onboarding_complete: true }),
+                })
+              } catch {}
+              router.push(`/project/${projectId}`)
+            }}
+            style={{ width: '100%', padding: '10px', background: 'none', border: 'none', color: 'var(--text-muted)', fontSize: 13, cursor: 'pointer', marginTop: 10 }}
           >
             Skip for now
           </button>

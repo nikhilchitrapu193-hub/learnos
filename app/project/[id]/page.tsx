@@ -42,18 +42,23 @@ export default function ProjectPage() {
     fetch(`/api/learner-profile?projectId=${id}`)
       .then(r => r.json())
       .then(profile => {
+        // Only redirect to onboarding if explicitly incomplete AND no messages yet
+        // onboarding_complete=null means never set (old accounts) - don't redirect those
         if (profile?.onboarding_complete === false) {
           fetch('/api/get-project-messages', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ projectId: id }),
           }).then(r => r.json()).then(data => {
-            if ((Array.isArray(data.messages) ? data.messages : []).length === 0) {
-              router.push(`/project/${id}/onboarding`);
+            const msgs = Array.isArray(data.messages) ? data.messages : []
+            // Only redirect if zero messages - prevents loop after reset
+            if (msgs.length === 0) {
+              router.push(`/project/${id}/onboarding`)
             }
-          }).catch(() => {});
+          }).catch(() => {})
         }
-      }).catch(() => {});
+        // If onboarding_complete is null or true - never redirect
+      }).catch(() => {})
 
     const prefill = searchParams.get('message');
     if (prefill) setQuestion(decodeURIComponent(prefill));

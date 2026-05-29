@@ -142,10 +142,12 @@ export default function OverviewPage() {
   }, [loadData])
 
   useEffect(() => {
-    if (activeTab === 'roadmap' && !roadmap && !roadmapLoading) {
+    // Only load roadmap if: on roadmap tab, no data, not already loading, and no prior error
+    // The error guard is critical - without it a 404 causes an infinite retry loop
+    if (activeTab === 'roadmap' && !roadmap && !roadmapLoading && !roadmapError) {
       void Promise.resolve().then(() => loadRoadmap())
     }
-  }, [activeTab, loadRoadmap, roadmap, roadmapLoading])
+  }, [activeTab, loadRoadmap, roadmap, roadmapLoading, roadmapError])
 
   async function handleReset(type: 'chat' | 'quiz' | 'concepts' | 'full') {
     const labels: Record<string, string> = {
