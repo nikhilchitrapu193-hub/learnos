@@ -15,7 +15,7 @@
 import { chat } from './ai'
 import { LearnerProfile } from './learner-profile'
 
-// ── Types ─────────────────────────────────────────────────────────────────────
+//  Types 
 
 export type DifficultyLevel = 1 | 2 | 3 | 4 | 5
 // 1 = recall basics, 2 = understand, 3 = apply, 4 = analyse, 5 = evaluate/synthesise
@@ -38,7 +38,7 @@ export type QuizConfig = {
   timeBoxMinutes: number
   systemPromptAddition: string   // inject this into the quiz generation prompt
   adaptationReason: string       // human-readable: why this difficulty was chosen
-  topicRating: number            // current Elo-style rating for this topic (100–2000)
+  topicRating: number            // current Elo-style rating for this topic (1002000)
 }
 
 export type QuizDifficultyInput = {
@@ -51,8 +51,8 @@ export type QuizDifficultyInput = {
   currentRating?: number         // pass from DB if available
 }
 
-// ── Elo-style rating system ───────────────────────────────────────────────────
-// Rating range: 100 (total beginner) → 2000 (mastered)
+//  Elo-style rating system 
+// Rating range: 100 (total beginner)  2000 (mastered)
 // Starting rating: 800
 
 const BASE_RATING = 800
@@ -70,7 +70,7 @@ export function updateDifficultyRating(
   return Math.round(Math.min(2000, Math.max(100, newRating)))
 }
 
-// ── Map rating to difficulty level ───────────────────────────────────────────
+//  Map rating to difficulty level 
 
 function ratingToDifficulty(rating: number): DifficultyLevel {
   if (rating < 500)  return 1
@@ -80,7 +80,7 @@ function ratingToDifficulty(rating: number): DifficultyLevel {
   return 5
 }
 
-// ── Compute score trend from recent attempts ──────────────────────────────────
+//  Compute score trend from recent attempts 
 
 function computeScoreTrend(
   recentScores: QuizDifficultyInput['recentScores'],
@@ -110,7 +110,7 @@ function computeScoreTrend(
   return { recentAccuracy: recent, trend }
 }
 
-// ── Select question types for the given difficulty ───────────────────────────
+//  Select question types for the given difficulty 
 
 function selectQuestionTypes(
   level: DifficultyLevel,
@@ -135,17 +135,17 @@ function selectQuestionTypes(
   return types
 }
 
-// ── Build system prompt addition ─────────────────────────────────────────────
+//  Build system prompt addition 
 
 function buildQuizPromptAddition(
   config: Omit<QuizConfig, 'systemPromptAddition' | 'adaptationReason'>
 ): string {
   const bloomLabels: Record<DifficultyLevel, string> = {
-    1: 'RECALL — test whether student can remember basic definitions and facts',
-    2: 'UNDERSTAND — test whether student can explain concepts in their own words',
-    3: 'APPLY — test whether student can use concepts in new scenarios',
-    4: 'ANALYSE — test whether student can break down complex problems and spot patterns',
-    5: 'EVALUATE — test whether student can justify choices, catch traps, and synthesise knowledge',
+    1: 'RECALL  test whether student can remember basic definitions and facts',
+    2: 'UNDERSTAND  test whether student can explain concepts in their own words',
+    3: 'APPLY  test whether student can use concepts in new scenarios',
+    4: 'ANALYSE  test whether student can break down complex problems and spot patterns',
+    5: 'EVALUATE  test whether student can justify choices, catch traps, and synthesise knowledge',
   }
 
   const typesDescription = config.questionTypes.map(t => {
@@ -170,14 +170,14 @@ ${typesDescription}
 QUIZ RULES:
 - Generate exactly ${config.numQuestions} questions
 - Each question must have exactly 4 answer options (A, B, C, D)
-- Only one answer is correct — no trick "all of the above" unless at level 4-5
+- Only one answer is correct  no trick "all of the above" unless at level 4-5
 - Distractors must be plausible (not obviously wrong)
 - At level 4-5, include at least one "trap" where a common mistake leads to a wrong answer
 - Explain why each wrong answer is wrong after the student answers
 - Time estimate for this quiz: ${config.timeBoxMinutes} minutes`
 }
 
-// ── Main export ───────────────────────────────────────────────────────────────
+//  Main export 
 
 export async function runQuizDifficultyAgent(input: QuizDifficultyInput): Promise<QuizConfig> {
   const {
@@ -225,8 +225,8 @@ export async function runQuizDifficultyAgent(input: QuizDifficultyInput): Promis
   const adaptationReason = [
     `Topic rating: ${adjustedRating}/2000`,
     trend !== 'stable' ? `Trend: ${trend}` : '',
-    consecutiveCorrect >= 3 ? `${consecutiveCorrect} correct in a row — bumped up` : '',
-    consecutiveWrong >= 3   ? `${consecutiveWrong} wrong in a row — eased down` : '',
+    consecutiveCorrect >= 3 ? `${consecutiveCorrect} correct in a row  bumped up` : '',
+    consecutiveWrong >= 3   ? `${consecutiveWrong} wrong in a row  eased down` : '',
   ].filter(Boolean).join('. ')
 
   const baseConfig = {

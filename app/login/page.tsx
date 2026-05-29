@@ -1,216 +1,145 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { supabase } from "@/lib/supabase";
 import { useRouter } from "next/navigation";
+import { supabase } from "@/lib/supabase";
+import ThemeToggle from "@/app/components/ThemeToggle";
 
 export default function LoginPage() {
   const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
+  const [message, setMessage] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    checkUser();
-  }, []);
+    supabase.auth.getSession().then(({ data: { session } }) => {
+      if (session) router.push("/dashboard");
+    });
+  }, [router]);
 
-  async function checkUser() {
-    const {
-      data: { session },
-    } = await supabase.auth.getSession();
-
-    if (session) {
-      router.push("/dashboard");
-    }
+  function resetFeedback() {
+    setError(null);
+    setMessage(null);
   }
 
   async function signUp() {
+    resetFeedback();
+    setLoading(true);
     try {
-      setLoading(true);
-      const { error } = await supabase.auth.signUp({
-        email,
-        password,
-      });
-
+      const { error } = await supabase.auth.signUp({ email, password });
       if (error) {
-        alert(error.message);
-        setLoading(false);
+        setError(error.message);
         return;
       }
-
-      alert("Account created successfully");
-      setLoading(false);
-    } catch (error: any) {
-      console.log(error);
-      alert(error.message);
+      setMessage("Account created. Check your email if confirmation is enabled.");
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : "Could not create account.");
+    } finally {
       setLoading(false);
     }
   }
 
   async function login() {
+    resetFeedback();
+    setLoading(true);
     try {
-      setLoading(true);
-      const { error } = await supabase.auth.signInWithPassword({
-        email,
-        password,
-      });
-
+      const { error } = await supabase.auth.signInWithPassword({ email, password });
       if (error) {
-        alert(error.message);
-        setLoading(false);
+        setError(error.message);
         return;
       }
-
       router.push("/dashboard");
-      setLoading(false);
-    } catch (error: any) {
-      console.log(error);
-      alert(error.message);
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : "Could not sign in.");
+    } finally {
       setLoading(false);
     }
   }
 
   async function googleLogin() {
-    try {
-      const { error } = await supabase.auth.signInWithOAuth({
-        provider: "google",
-        options: {
-          redirectTo: "http://localhost:3000/dashboard",
-        },
-      });
+    resetFeedback();
+    const redirectTo =
+      typeof window !== "undefined"
+        ? `${window.location.origin}/dashboard`
+        : "http://localhost:3000/dashboard";
 
-      if (error) {
-        alert(error.message);
-      }
-    } catch (error: any) {
-      console.log(error);
-      alert(error.message);
-    }
+    const { error } = await supabase.auth.signInWithOAuth({
+      provider: "google",
+      options: { redirectTo },
+    });
+
+    if (error) setError(error.message);
   }
 
+  const canSubmit = email.trim().length > 0 && password.length >= 6 && !loading;
+
   return (
-    <div
-      style={{
-        background: "linear-gradient(to right, #0f172a, #111827)",
-        minHeight: "100vh",
-        display: "flex",
-        justifyContent: "center",
-        alignItems: "center",
-        color: "white",
-        fontFamily: "Arial",
-      }}
-    >
-      <div
-        style={{
-          width: "420px",
-          backgroundColor: "#1e293b",
-          padding: "40px",
-          borderRadius: "16px",
-          boxShadow: "0px 0px 20px rgba(0,0,0,0.5)",
-        }}
-      >
-        <h1
-          style={{
-            textAlign: "center",
-            marginBottom: "10px",
-            fontSize: "36px",
-          }}
-        >
-          LearnOS 🚀
-        </h1>
-
-        <p
-          style={{
-            textAlign: "center",
-            marginBottom: "30px",
-            color: "#cbd5e1",
-          }}
-        >
-          AI Learning Platform
+    <main className="login-page">
+      <section className="login-rail" aria-label="LearnOS introduction">
+        <div className="login-brand">LearnOS</div>
+        <h1>Adaptive tutoring from the material you already have.</h1>
+        <p>
+          Upload notes, PDFs, or docs. LearnOS turns them into a tutor, roadmap,
+          practice loop, and progress system that adapts to each learner.
         </p>
+        <div className="login-proof">
+          <span>Diagnostic onboarding</span>
+          <span>Concept mastery</span>
+          <span>Spaced repetition</span>
+        </div>
+      </section>
 
+      <section className="login-panel" aria-label="Sign in">
+        <div className="login-panel-top">
+          <div>
+            <div className="login-kicker">Welcome back</div>
+            <h2>Sign in to continue</h2>
+          </div>
+          <ThemeToggle />
+        </div>
+
+        <label className="field-label" htmlFor="email">
+          Email
+        </label>
         <input
+          id="email"
           type="email"
-          placeholder="Email"
+          autoComplete="email"
+          placeholder="you@example.com"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          style={{
-            width: "100%",
-            padding: "14px",
-            marginBottom: "20px",
-            borderRadius: "10px",
-            border: "none",
-            fontSize: "16px",
-          }}
         />
 
+        <label className="field-label" htmlFor="password">
+          Password
+        </label>
         <input
+          id="password"
           type="password"
-          placeholder="Password"
+          autoComplete="current-password"
+          placeholder="At least 6 characters"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
-          style={{
-            width: "100%",
-            padding: "14px",
-            marginBottom: "20px",
-            borderRadius: "10px",
-            border: "none",
-            fontSize: "16px",
+          onKeyDown={(e) => {
+            if (e.key === "Enter" && canSubmit) login();
           }}
         />
 
-        <button
-          onClick={login}
-          disabled={loading}
-          style={{
-            width: "100%",
-            padding: "14px",
-            backgroundColor: "#2563eb",
-            color: "white",
-            border: "none",
-            borderRadius: "10px",
-            marginBottom: "15px",
-            cursor: "pointer",
-            fontSize: "16px",
-          }}
-        >
-          Login
-        </button>
+        {error && <div className="auth-alert error">{error}</div>}
+        {message && <div className="auth-alert success">{message}</div>}
 
-        <button
-          onClick={signUp}
-          disabled={loading}
-          style={{
-            width: "100%",
-            padding: "14px",
-            backgroundColor: "#16a34a",
-            color: "white",
-            border: "none",
-            borderRadius: "10px",
-            marginBottom: "15px",
-            cursor: "pointer",
-            fontSize: "16px",
-          }}
-        >
-          Create Account
+        <button className="primary-action" onClick={login} disabled={!canSubmit}>
+          {loading ? "Signing in..." : "Sign in"}
         </button>
-
-        <button
-          onClick={googleLogin}
-          style={{
-            width: "100%",
-            padding: "14px",
-            backgroundColor: "#dc2626",
-            color: "white",
-            border: "none",
-            borderRadius: "10px",
-            cursor: "pointer",
-            fontSize: "16px",
-          }}
-        >
+        <button className="secondary-action" onClick={signUp} disabled={!canSubmit}>
+          Create account
+        </button>
+        <button className="google-action" onClick={googleLogin} disabled={loading}>
           Continue with Google
         </button>
-      </div>
-    </div>
+      </section>
+    </main>
   );
 }

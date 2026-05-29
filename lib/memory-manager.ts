@@ -1,5 +1,5 @@
 // lib/memory-manager.ts
-// Handles precise memory deletion — chat, concepts, quiz history
+// Handles precise memory deletion  chat, concepts, quiz history
 // NEVER touches: project_chunks, project_files, storage, system tables
 
 import { getSupabaseAdmin } from './supabase-admin'
@@ -80,7 +80,7 @@ export async function executeMemoryOperation(
       }
 
       await logEvent('system', 'MEMORY_DELETE_LAST', { projectId }, projectId)
-      return "✓ Done — I've removed the last exchange from our conversation history."
+      return " Done  I've removed the last exchange from our conversation history."
     }
 
     case 'delete_concept': {
@@ -102,7 +102,7 @@ export async function executeMemoryOperation(
         .in('id', data.map(c => c.id))
 
       await logEvent('system', 'MEMORY_DELETE_CONCEPT', { target, count: data.length }, projectId)
-      return `✓ Done — I've removed "${data[0].concept_name}" from your concept mastery tracking. Your PDF knowledge base is untouched.`
+      return ` Done  I've removed "${data[0].concept_name}" from your concept mastery tracking. Your PDF knowledge base is untouched.`
     }
 
     case 'clear_chat_history': {
@@ -112,7 +112,7 @@ export async function executeMemoryOperation(
         .eq('project_id', projectId)
 
       await logEvent('system', 'MEMORY_CLEAR_CHAT', { projectId }, projectId)
-      return "✓ Done — Chat history cleared. Your uploaded files and knowledge base are still intact. We can start fresh!"
+      return " Done  Chat history cleared. Your uploaded files and knowledge base are still intact. We can start fresh!"
     }
 
     case 'clear_quiz_history': {
@@ -122,7 +122,7 @@ export async function executeMemoryOperation(
         .eq('project_id', projectId)
 
       await logEvent('system', 'MEMORY_CLEAR_QUIZ', { projectId }, projectId)
-      return "✓ Done — Quiz history cleared. Your concept mastery map and chat history are untouched."
+      return " Done  Quiz history cleared. Your concept mastery map and chat history are untouched."
     }
 
     case 'clear_concept_mastery': {
@@ -137,7 +137,7 @@ export async function executeMemoryOperation(
         .eq('project_id', projectId)
 
       await logEvent('system', 'MEMORY_CLEAR_CONCEPTS', { projectId }, projectId)
-      return "✓ Done — Concept mastery map and quiz history reset. Your chat history and uploaded files are intact."
+      return " Done  Concept mastery map and quiz history reset. Your chat history and uploaded files are intact."
     }
 
     case 'full_reset': {
@@ -155,7 +155,7 @@ export async function executeMemoryOperation(
         .eq('project_id', projectId)
 
       await logEvent('system', 'MEMORY_FULL_RESET', { projectId }, projectId)
-      return "✓ Full reset complete. Chat history, quiz scores, and concept map are all cleared. Your uploaded PDF files and knowledge base are still here — the AI still knows your study material."
+      return " Full reset complete. Chat history, quiz scores, and concept map are all cleared. Your uploaded PDF files and knowledge base are still here  the AI still knows your study material."
     }
 
     default:

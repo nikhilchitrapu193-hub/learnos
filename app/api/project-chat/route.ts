@@ -5,6 +5,7 @@ import { retrieveContext, retrieveStructuralContext, formatContextForPrompt } fr
 import { orchestrate, TeachingMode } from '@/lib/orchestrator'
 import { logEvent } from '@/lib/logger'
 import { detectMemoryIntent, executeMemoryOperation } from '@/lib/memory-manager'
+import { normalizeTopicName } from '@/lib/topics'
 
 export const maxDuration = 60
 
@@ -182,7 +183,7 @@ export async function POST(req: Request) {
     }
 
     //  Track concept  only save clean short topic names 
-    const cleanTopic = result.topic?.trim()
+    const cleanTopic = normalizeTopicName(result.topic)
 
     // Known PDF structural headers that must never be saved as concepts
     const PDF_NOISE = new Set([

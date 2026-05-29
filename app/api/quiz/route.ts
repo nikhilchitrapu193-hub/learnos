@@ -5,12 +5,28 @@ import { retrieveContext, formatContextForPrompt } from '@/lib/retrieval'
 import { chat } from '@/lib/ai'
 import { logEvent } from '@/lib/logger'
 import { calculateNextReview, quizAccuracyToRating } from '@/lib/spaced-repetition'
+import { normalizeTopicName } from '@/lib/topics'
 
 export const maxDuration = 60
+
+type CoveredTopicRow = {
+  topic_name: string | null
+}
+
+type GeneratedQuestion = {
+  type?: string
+  options?: string[]
+}
+
+type GeneratedQuiz = {
+  topic?: string
+  questions?: GeneratedQuestion[]
+}
 
 // POST: generate quiz questions
 export async function POST(req: Request) {
   const { projectId, topic, difficulty, questionCount, calibration } = await req.json()
+  const cleanTopic = normalizeTopicName(topic)
 
   if (!projectId) {
     return NextResponse.json({ error: 'projectId required' }, { status: 400 })
@@ -22,8 +38,8 @@ export async function POST(req: Request) {
     const count = questionCount || 5
     const diff = difficulty || 'mixed'
 
-    const query = topic
-      ? `${topic} definition concepts principles examples`
+    const query = cleanTopic
+      ? `${cleanTopic} definition concepts principles examples`
       : 'main concepts and important topics'
 
     const chunks = await retrieveContext(projectId, query, 12, 0.3)
@@ -39,20 +55,20 @@ export async function POST(req: Request) {
         .order('times_reviewed', { ascending: false })
         .limit(10)
       coveredTopics = (perf || [])
-        .map((c: any) => c.topic_name)
+        .map((c: CoveredTopicRow) => c.topic_name)
         .filter((n: string) => n && n.split(' ').length >= 2 && n.length > 3)
         .slice(0, 5)
     } catch {}
 
-    const otherTopics = coveredTopics.filter(t => t !== topic).slice(0, 2)
-    const hasInterleaving = otherTopics.length > 0 && topic && !calibration
+    const otherTopics = coveredTopics.filter(t => t !== cleanTopic).slice(0, 2)
+    const hasInterleaving = otherTopics.length > 0 && cleanTopic && !calibration
 
     const topicInstruction = calibration
       ? `Generate ${count} calibration questions to assess the student's existing knowledge level. Mix easy, medium, and hard questions. Include only multiple_choice and true_false types (no short_answer).`
-      : topic
+      : cleanTopic
       ? hasInterleaving
-        ? `This is an INTERLEAVED quiz. Mix questions:\n- Primary topic (60%): "${topic}"\n- Review topics (40%): ${otherTopics.map(t => '"' + t + '"').join(', ')}`
-        : `This quiz is SPECIFICALLY about "${topic}". Every question MUST be about "${topic}".`
+        ? `This is an INTERLEAVED quiz. Mix questions:\n- Primary topic (60%): "${cleanTopic}"\n- Review topics (40%): ${otherTopics.map(t => '"' + t + '"').join(', ')}`
+        : `This quiz is SPECIFICALLY about "${cleanTopic}". Every question MUST be about "${cleanTopic}".`
       : 'Cover the main topics in the study materials.'
 
     const prompt = `You are an expert quiz generator.
@@ -61,7 +77,7 @@ ${topicInstruction}
 
 ${context ? `STUDY MATERIALS:\n${context}\n\n` : ''}Create exactly ${count} questions. Return ONLY valid JSON:
 {
-  "topic": "${topic || 'General Review'}",
+  "topic": "${cleanTopic || 'General Review'}",
   "questions": [
     {
       "id": 1,
@@ -87,24 +103,24 @@ Rules:
       { role: 'user', content: prompt }
     ])
 
-    let quiz
+    let quiz: GeneratedQuiz
     try {
       const cleaned = result.answer.replace(/```json|```/g, '').trim()
       const jsonStart = cleaned.indexOf('{')
       const jsonEnd = cleaned.lastIndexOf('}')
-      quiz = JSON.parse(cleaned.slice(jsonStart, jsonEnd + 1))
+      quiz = JSON.parse(cleaned.slice(jsonStart, jsonEnd + 1)) as GeneratedQuiz
     } catch {
       return NextResponse.json({ error: 'Failed to generate quiz. Please try again.' }, { status: 500 })
     }
 
     // Filter out short_answer for calibration
     if (calibration && quiz.questions) {
-      quiz.questions = quiz.questions.filter((q: any) =>
+      quiz.questions = quiz.questions.filter((q) =>
         q.type !== 'short_answer' && Array.isArray(q.options) && q.options.length > 0
       )
     }
 
-    await logEvent('quiz', 'QUIZ_GENERATED', { projectId, topic, questionCount: count }, projectId)
+    await logEvent('quiz', 'QUIZ_GENERATED', { projectId, topic: cleanTopic, questionCount: count }, projectId)
     return NextResponse.json(quiz)
 
   } catch (err) {
@@ -117,10 +133,11 @@ Rules:
 export async function PUT(req: Request) {
   const {
     projectId, topic, question, userAnswer, correctAnswer,
-    wasCorrect, explanation, timeTaken
+    wasCorrect, explanation
   } = await req.json()
+  const cleanTopic = normalizeTopicName(topic)
 
-  if (!projectId || !topic) {
+  if (!projectId || !cleanTopic) {
     return NextResponse.json({ error: 'projectId and topic required' }, { status: 400 })
   }
 
@@ -131,7 +148,7 @@ export async function PUT(req: Request) {
     .from('topic_performance')
     .select('*')
     .eq('project_id', projectId)
-    .eq('topic_name', topic)
+    .eq('topic_name', cleanTopic)
     .maybeSingle()
 
   const current = existing || {
@@ -155,7 +172,7 @@ export async function PUT(req: Request) {
         correct_answer: correctAnswer,
         explanation: explanation || '',
         timestamp: new Date().toISOString(),
-        topic,
+        topic: cleanTopic,
       },
       ...wrongQuestions,
     ].slice(0, 50) // keep last 50 wrong answers per topic
@@ -173,7 +190,6 @@ export async function PUT(req: Request) {
 
   // Calculate next review using spaced repetition
   const totalAttempts = newTimesCorrect + newTimesWrong
-  const accuracy = totalAttempts > 0 ? newTimesCorrect / totalAttempts : 0.5
   const rating = quizAccuracyToRating(newTimesCorrect, totalAttempts)
   const { nextReview } = calculateNextReview(rating, newTimesReviewed, newConfidence)
 
@@ -181,7 +197,7 @@ export async function PUT(req: Request) {
     .from('topic_performance')
     .upsert({
       project_id: projectId,
-      topic_name: topic,
+      topic_name: cleanTopic,
       confidence_score: newConfidence,
       times_reviewed: newTimesReviewed,
       times_correct: newTimesCorrect,

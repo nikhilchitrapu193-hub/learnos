@@ -1,9 +1,10 @@
 // app/project/[id]/overview/page.tsx
 "use client"
 
-import { useEffect, useState } from "react"
+import { useCallback, useEffect, useState } from "react"
 import { useParams, useRouter, useSearchParams } from "next/navigation"
 import { getMasteryColor, getMasteryLabel } from "@/lib/spaced-repetition"
+import { normalizeTopicName } from "@/lib/topics"
 
 type OverviewData = {
   proficiencyScore: number
@@ -16,15 +17,36 @@ type OverviewData = {
     mastered: number
     learning: number
     beginner: number
-    weak: any[]
+    weak: TopicPerformance[]
     dueForReview: number
-    all: any[]
+    all: TopicPerformance[]
   }
   quiz: {
     totalAttempted: number
     accuracy: number
     quizzesTillAccuracyActive?: number
   }
+  activity?: {
+    studyStreak: number
+    activeDays: number
+  }
+}
+
+type TopicPerformance = {
+  id?: string
+  concept_name?: string
+  topic_name?: string
+  confidence_score: number
+  times_reviewed: number
+  times_correct: number
+  times_wrong: number
+  next_review?: string
+}
+
+type Project = {
+  id: string
+  name: string
+  description?: string
 }
 
 type RoadmapTopic = {
@@ -50,9 +72,13 @@ const difficultyColor: Record<string, string> = {
 }
 
 const difficultyBg: Record<string, string> = {
-  beginner: '#15803d22',
-  intermediate: '#92400e22',
-  advanced: '#7f1d1d22',
+  beginner: 'var(--answer-correct)',
+  intermediate: 'rgba(251, 191, 36, 0.14)',
+  advanced: 'var(--answer-wrong)',
+}
+
+function conceptName(concept: TopicPerformance): string {
+  return normalizeTopicName(concept.topic_name || concept.concept_name)
 }
 
 export default function OverviewPage() {
@@ -62,37 +88,17 @@ export default function OverviewPage() {
   const projectId = params.id as string
 
   const [data, setData] = useState<OverviewData | null>(null)
-  const [project, setProject] = useState<any>(null)
+  const [project, setProject] = useState<Project | null>(null)
   const [loading, setLoading] = useState(true)
   const [resetting, setResetting] = useState(false)
   const [roadmap, setRoadmap] = useState<Roadmap | null>(null)
   const [roadmapLoading, setRoadmapLoading] = useState(false)
   const [roadmapError, setRoadmapError] = useState<string | null>(null)
 
-  // Use useSearchParams() - the correct App Router hook, works on both server and client
   const tabParam = searchParams.get('tab')
-  const [activeTab, setActiveTab] = useState<'overview' | 'roadmap'>(
-    tabParam === 'roadmap' ? 'roadmap' : 'overview'
-  )
+  const activeTab: 'overview' | 'roadmap' = tabParam === 'roadmap' ? 'roadmap' : 'overview'
 
-  useEffect(() => {
-    loadData()
-  }, [])
-
-  // Sync tab state when URL param changes (e.g. navigating to ?tab=roadmap)
-  useEffect(() => {
-    const tab = searchParams.get('tab')
-    if (tab === 'roadmap') {
-      setActiveTab('roadmap')
-      if (!roadmap && !roadmapLoading) {
-        loadRoadmap()
-      }
-    } else {
-      setActiveTab('overview')
-    }
-  }, [searchParams])
-
-  async function loadData() {
+  const loadData = useCallback(async () => {
     setLoading(true)
     try {
       // Use the API route - never call Supabase directly from a client component
@@ -102,14 +108,14 @@ export default function OverviewPage() {
       ])
       if (projRes.ok) setProject(await projRes.json())
       if (overviewRes.ok) setData(await overviewRes.json())
-    } catch (err) {
-      console.error(err)
+    } catch {
+      console.error('Failed to load overview data')
     } finally {
       setLoading(false)
     }
-  }
+  }, [projectId])
 
-  async function loadRoadmap(forceRegenerate = false) {
+  const loadRoadmap = useCallback(async (forceRegenerate = false) => {
     setRoadmapLoading(true)
     setRoadmapError(null)
     try {
@@ -124,12 +130,22 @@ export default function OverviewPage() {
       }
       const data = await res.json()
       setRoadmap(data)
-    } catch (err) {
+    } catch {
       setRoadmapError('Failed to generate roadmap')
     } finally {
       setRoadmapLoading(false)
     }
-  }
+  }, [projectId])
+
+  useEffect(() => {
+    void Promise.resolve().then(() => loadData())
+  }, [loadData])
+
+  useEffect(() => {
+    if (activeTab === 'roadmap' && !roadmap && !roadmapLoading) {
+      void Promise.resolve().then(() => loadRoadmap())
+    }
+  }, [activeTab, loadRoadmap, roadmap, roadmapLoading])
 
   async function handleReset(type: 'chat' | 'quiz' | 'concepts' | 'full') {
     const labels: Record<string, string> = {
@@ -157,11 +173,11 @@ export default function OverviewPage() {
       })
       if (res.ok) {
         await loadData()
-        alert(`v Done! ${labels[type]} complete.`)
+        alert(`Done. ${labels[type]} complete.`)
       } else {
         alert('Reset failed. Please try again.')
       }
-    } catch (err) {
+    } catch {
       alert('Reset failed.')
     } finally {
       setResetting(false)
@@ -180,8 +196,8 @@ export default function OverviewPage() {
   function getTopicMastery(topic: RoadmapTopic) {
     if (!data?.concepts.all) return null
     return data.concepts.all.find(
-      c => c.concept_name.toLowerCase() === topic.title.toLowerCase() ||
-           topic.keywords.some((k: string) => c.concept_name.toLowerCase().includes(k.toLowerCase()))
+      c => conceptName(c).toLowerCase() === topic.title.toLowerCase() ||
+           topic.keywords.some((k: string) => conceptName(c).toLowerCase().includes(k.toLowerCase()))
     ) || null
   }
 
@@ -304,10 +320,15 @@ export default function OverviewPage() {
                 <div style={{ color: 'var(--text-secondary)', fontSize: 13, marginTop: 4 }}>Tutor Interactions</div>
                 <div style={{ fontSize: 11, color: 'var(--text-muted)', marginTop: 8 }}>{data?.concepts.dueForReview || 0} concepts due for review</div>
               </div>
+              <div style={{ background: 'var(--bg-surface)', border: '1px solid var(--border)', borderRadius: 16, padding: 24, textAlign: 'center' }}>
+                <div style={{ fontSize: 48, fontWeight: 'bold', color: 'var(--amber)' }}>{data?.activity?.studyStreak || 0}</div>
+                <div style={{ color: 'var(--text-secondary)', fontSize: 13, marginTop: 4 }}>Day Study Streak</div>
+                <div style={{ fontSize: 11, color: 'var(--text-muted)', marginTop: 8 }}>{data?.activity?.activeDays || 0} active study days</div>
+              </div>
             </div>
 
             {/* MAIN GRID */}
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 24 }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 420px), 1fr))', gap: 24 }}>
 
               {/* LEFT */}
               <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
@@ -321,10 +342,10 @@ export default function OverviewPage() {
                     </div>
                   ) : (
                     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-                      {data?.concepts.all.map((concept: any) => (
+                      {data?.concepts.all.map((concept) => (
                         <button
                           key={concept.id}
-                          onClick={() => router.push(`/project/${projectId}/quiz?topic=${encodeURIComponent(concept.concept_name)}`)}
+                          onClick={() => router.push(`/project/${projectId}/quiz?topic=${encodeURIComponent(conceptName(concept))}`)}
                           title={`${getMasteryLabel(concept.confidence_score)} - click to quiz on this topic`}
                           style={{
                             padding: '6px 12px', borderRadius: 99, fontSize: 12, cursor: 'pointer',
@@ -333,7 +354,7 @@ export default function OverviewPage() {
                             color: getMasteryColor(concept.confidence_score),
                           }}
                         >
-                          {concept.concept_name}
+                          {conceptName(concept)}
                         </button>
                       ))}
                     </div>
@@ -363,14 +384,14 @@ export default function OverviewPage() {
                   <div style={{ background: 'var(--bg-surface)', border: '1px solid #ef444433', borderRadius: 16, padding: 24 }}>
                     <h3 style={{ margin: '0 0 16px', fontSize: 16, color: 'var(--red)' }}> Needs More Practice</h3>
                     <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-                      {data?.concepts.weak.map((concept: any) => (
+                      {data?.concepts.weak.map((concept) => (
                         <div key={concept.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: 'var(--bg-elevated)', padding: '10px 14px', borderRadius: 10 }}>
                           <div>
-                            <div style={{ fontSize: 13 }}>{concept.concept_name}</div>
+                            <div style={{ fontSize: 13 }}>{conceptName(concept)}</div>
                             <div style={{ fontSize: 11, color: 'var(--text-secondary)', marginTop: 2 }}>{concept.times_wrong} wrong / {concept.times_reviewed} reviews</div>
                           </div>
                           <button
-                            onClick={() => router.push(`/project/${projectId}/quiz?topic=${encodeURIComponent(concept.concept_name)}`)}
+                            onClick={() => router.push(`/project/${projectId}/quiz?topic=${encodeURIComponent(conceptName(concept))}`)}
                             style={{ background: '#ef444422', border: '1px solid #ef444444', color: 'var(--red)', padding: '6px 12px', borderRadius: 8, cursor: 'pointer', fontSize: 12 }}
                           >
                             Practice
@@ -396,7 +417,7 @@ export default function OverviewPage() {
                       <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '10px 14px', background: step.done ? '#15803d22' : 'var(--bg-elevated)', borderRadius: 10, border: `1px solid ${step.done ? '#22c55e33' : 'var(--border)'}` }}>
                         <div style={{ fontSize: 18 }}>{step.icon}</div>
                         <div style={{ fontSize: 13, color: step.done ? 'var(--green)' : 'var(--text-secondary)' }}>{step.label}</div>
-                        {step.done && <div style={{ marginLeft: 'auto', color: 'var(--green)', fontSize: 16 }}>v</div>}
+                        {step.done && <div style={{ marginLeft: 'auto', color: 'var(--green)', fontSize: 12, fontWeight: 700 }}>Done</div>}
                       </div>
                     ))}
                   </div>
@@ -431,7 +452,7 @@ export default function OverviewPage() {
                     </button>
                   ) : (
                     <div style={{ textAlign: 'center', color: 'var(--green)', fontSize: 13, padding: '10px', background: '#15803d22', borderRadius: 10 }}>
-                      v All caught up! No reviews due right now.
+                      All caught up. No reviews due right now.
                     </div>
                   )}
                 </div>
@@ -459,7 +480,7 @@ export default function OverviewPage() {
                             <div style={{ fontSize: 10, color: 'var(--text-muted)', marginTop: 2 }}>{new Date(file.created_at).toLocaleDateString()}</div>
                           </div>
                           <div style={{ marginLeft: 'auto', fontSize: 10, color: 'var(--green)', background: '#15803d22', padding: '2px 8px', borderRadius: 99 }}>
-                            Indexed v
+                            Indexed
                           </div>
                         </div>
                       ))}
@@ -619,6 +640,10 @@ export default function OverviewPage() {
                     const mastery = getTopicMastery(topic)
                     const masteryColor = mastery ? getMasteryColor(mastery.confidence_score) : 'var(--text-muted)'
                     const masteryLabel = mastery ? getMasteryLabel(mastery.confidence_score) : 'Not started'
+                    const correct = mastery?.times_correct || 0
+                    const wrong = mastery?.times_wrong || 0
+                    const attempted = correct + wrong
+                    const quizScore = attempted > 0 ? Math.round((correct / attempted) * 100) : null
 
                     return (
                       <div
@@ -651,16 +676,25 @@ export default function OverviewPage() {
 
                         <div style={{ fontSize: 11, color: 'var(--text-muted)', marginBottom: 14 }}> ~{topic.estimatedMinutes} min</div>
 
+                        {quizScore !== null && (
+                          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, marginBottom: 14, padding: '8px 10px', background: 'var(--bg-elevated)', border: '1px solid var(--border)', borderRadius: 8 }}>
+                            <span style={{ fontSize: 11, color: 'var(--text-secondary)' }}>Quiz performance</span>
+                            <span style={{ fontSize: 12, fontWeight: 700, color: quizScore >= 70 ? 'var(--green)' : quizScore >= 50 ? 'var(--amber)' : 'var(--red)' }}>
+                              {correct} correct / {wrong} review
+                            </span>
+                          </div>
+                        )}
+
                         <div style={{ display: 'flex', gap: 8 }}>
                           <button
                             onClick={() => studyTopic(topic)}
-                            style={{ flex: 1, padding: '8px', background: '#2563eb22', border: '1px solid #2563eb44', borderRadius: 8, color: 'var(--accent)', cursor: 'pointer', fontSize: 12, fontWeight: 500 }}
+                            style={{ flex: 1, padding: '8px', background: 'var(--accent-glow)', border: '1px solid var(--accent)', borderRadius: 8, color: 'var(--accent)', cursor: 'pointer', fontSize: 12, fontWeight: 700 }}
                           >
                              Study
                           </button>
                           <button
                             onClick={() => startTopicQuiz(topic)}
-                            style={{ flex: 1, padding: '8px', background: '#7c3aed22', border: '1px solid #7c3aed44', borderRadius: 8, color: 'var(--purple)', cursor: 'pointer', fontSize: 12, fontWeight: 500 }}
+                            style={{ flex: 1, padding: '8px', background: 'var(--bg-elevated)', border: '1px solid var(--purple)', borderRadius: 8, color: 'var(--purple)', cursor: 'pointer', fontSize: 12, fontWeight: 700 }}
                           >
                              Quiz
                           </button>

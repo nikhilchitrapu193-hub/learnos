@@ -22,8 +22,8 @@ export async function GET(req: Request) {
   ] = await Promise.all([
     supabase.from('project_chunks').select('id', { count: 'exact', head: true }).eq('project_id', projectId),
     supabase.from('project_files').select('file_name, created_at').eq('project_id', projectId),
-    supabase.from('project_messages').select('id', { count: 'exact', head: true }).eq('project_id', projectId),
-    supabase.from('concept_mastery').select('*').eq('project_id', projectId),
+    supabase.from('project_messages').select('id, created_at', { count: 'exact' }).eq('project_id', projectId),
+    supabase.from('topic_performance').select('*').eq('project_id', projectId),
     supabase.from('quiz_history').select('was_correct, created_at').eq('project_id', projectId).order('created_at', { ascending: false }).limit(100),
     supabase.from('app_logs').select('event, category, created_at, data').eq('project_id', projectId).order('created_at', { ascending: false }).limit(20),
   ])
@@ -39,6 +39,31 @@ export async function GET(req: Request) {
 
   const totalQuizzes = quizHistory.length
   const correctQuizzes = quizHistory.filter(q => q.was_correct).length
+  const activityDates = [
+    ...(messagesResult.data || []).map(m => m.created_at),
+    ...quizHistory.map(q => q.created_at),
+  ]
+    .filter(Boolean)
+    .map(value => new Date(value).toISOString().slice(0, 10))
+
+  const activeDays = [...new Set(activityDates)].sort().reverse()
+  let studyStreak = 0
+  const cursor = new Date()
+  for (const day of activeDays) {
+    const expected = cursor.toISOString().slice(0, 10)
+    if (day === expected) {
+      studyStreak += 1
+      cursor.setDate(cursor.getDate() - 1)
+    } else if (studyStreak === 0) {
+      cursor.setDate(cursor.getDate() - 1)
+      if (day === cursor.toISOString().slice(0, 10)) {
+        studyStreak += 1
+        cursor.setDate(cursor.getDate() - 1)
+      }
+    } else {
+      break
+    }
+  }
 
   // Only count quiz accuracy after 10+ attempts to prevent score inflation
   const quizAccuracy = totalQuizzes >= 10
@@ -79,6 +104,10 @@ export async function GET(req: Request) {
       totalAttempted: totalQuizzes,
       accuracy: totalQuizzes >= 10 ? quizAccuracy : 0,
       quizzesTillAccuracyActive: Math.max(0, 10 - totalQuizzes),
+    },
+    activity: {
+      studyStreak,
+      activeDays: activeDays.length,
     },
     recentLogs: logsResult.data || [],
   })

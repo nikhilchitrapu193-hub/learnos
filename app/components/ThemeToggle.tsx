@@ -6,15 +6,19 @@ import { useState, useEffect } from "react";
 type Theme = "dark" | "light" | "high-contrast";
 
 export function useTheme() {
-  const [theme, setThemeState] = useState<Theme>("dark");
-  const [dyslexia, setDyslexiaState] = useState(false);
+  const [theme, setThemeState] = useState<Theme>(() => {
+    if (typeof window === "undefined") return "dark";
+    return (localStorage.getItem("learnos-theme") as Theme) || "dark";
+  });
+  const [dyslexia, setDyslexiaState] = useState(() => {
+    if (typeof window === "undefined") return false;
+    return localStorage.getItem("learnos-dyslexia") === "true";
+  });
 
   useEffect(() => {
-    const saved = localStorage.getItem("learnos-theme") as Theme || "dark";
-    const savedDyslexia = localStorage.getItem("learnos-dyslexia") === "true";
-    setThemeState(saved);
-    setDyslexiaState(savedDyslexia);
-  }, []);
+    document.documentElement.setAttribute("data-theme", theme);
+    document.documentElement.setAttribute("data-dyslexia", dyslexia ? "true" : "false");
+  }, [theme, dyslexia]);
 
   function setTheme(t: Theme) {
     setThemeState(t);
@@ -99,7 +103,7 @@ export default function ThemeToggle() {
             >
               <span style={{ fontSize: 11, fontWeight: 700, minWidth: 24, textAlign: "center" }}>{t.icon}</span>
               {t.label}
-              {theme === t.value && <span style={{ marginLeft: "auto", fontSize: 14 }}>v</span>}
+              {theme === t.value && <span style={{ marginLeft: "auto", fontSize: 12, fontWeight: 700 }}>On</span>}
             </button>
           ))}
 

@@ -4,12 +4,13 @@ import { NextResponse } from 'next/server'
 import { getSupabaseAdmin } from '@/lib/supabase-admin'
 import { logEvent } from '@/lib/logger'
 import { calculateNextReview } from '@/lib/spaced-repetition'
+import { normalizeTopicName } from '@/lib/topics'
 
 // GET: fetch all topics for a project (for spaced repetition queue and mastery map)
 export async function GET(req: Request) {
   const { searchParams } = new URL(req.url)
   const projectId = searchParams.get('projectId')
-  const topic = searchParams.get('topic') // optional: get single topic
+  const topic = normalizeTopicName(searchParams.get('topic')) // optional: get single topic
 
   if (!projectId) {
     return NextResponse.json({ error: 'projectId required' }, { status: 400 })
@@ -51,8 +52,9 @@ export async function GET(req: Request) {
 // POST: update topic after a review session (spaced repetition rating)
 export async function POST(req: Request) {
   const { projectId, conceptName, rating, difficulty } = await req.json()
+  const cleanConceptName = normalizeTopicName(conceptName)
 
-  if (!projectId || !conceptName) {
+  if (!projectId || !cleanConceptName) {
     return NextResponse.json({ error: 'projectId and conceptName required' }, { status: 400 })
   }
 
@@ -62,7 +64,7 @@ export async function POST(req: Request) {
     .from('topic_performance')
     .select('*')
     .eq('project_id', projectId)
-    .eq('topic_name', conceptName)
+    .eq('topic_name', cleanConceptName)
     .maybeSingle()
 
   if (rating) {
@@ -79,7 +81,7 @@ export async function POST(req: Request) {
       .from('topic_performance')
       .upsert({
         project_id: projectId,
-        topic_name: conceptName,
+        topic_name: cleanConceptName,
         difficulty: difficulty || existing?.difficulty || 'medium',
         confidence_score: newConfidence,
         times_reviewed: (current.times_reviewed || 0) + 1,
@@ -93,7 +95,7 @@ export async function POST(req: Request) {
       .single()
 
     if (error) return NextResponse.json({ error: error.message }, { status: 500 })
-    await logEvent('quiz', 'CONCEPT_REVIEWED', { conceptName, rating, newConfidence }, projectId)
+    await logEvent('quiz', 'CONCEPT_REVIEWED', { conceptName: cleanConceptName, rating, newConfidence }, projectId)
     return NextResponse.json({ ...data, concept_name: data.topic_name })
   } else {
     // Just ensure topic exists (called when AI teaches a new concept)
@@ -101,7 +103,7 @@ export async function POST(req: Request) {
       .from('topic_performance')
       .upsert({
         project_id: projectId,
-        topic_name: conceptName,
+        topic_name: cleanConceptName,
         difficulty: difficulty || 'medium',
       }, { onConflict: 'project_id,topic_name', ignoreDuplicates: true })
       .select()

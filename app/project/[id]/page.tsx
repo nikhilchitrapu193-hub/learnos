@@ -247,7 +247,7 @@ export default function ProjectPage() {
         <div style={V.sidebarInner}>
           <div style={V.logoWrap}>
             <span style={V.logo}>LearnOS</span>
-            <button onClick={() => setSidebarOpen(false)} style={{ background: "none", border: "none", color: "var(--text-muted)", cursor: "pointer", fontSize: 16, padding: 4 }}>x</button>
+            <button onClick={() => setSidebarOpen(false)} aria-label="Collapse sidebar" style={{ background: "none", border: "none", color: "var(--text-muted)", cursor: "pointer", fontSize: 13, padding: 4 }}>Close</button>
           </div>
 
           <button style={V.navBtn} onClick={() => router.push('/dashboard')}
@@ -273,14 +273,14 @@ export default function ProjectPage() {
             {files.map(f => (
               <div key={f.id} style={V.fileChip}>
                 <span style={V.fileChipName} title={f.file_name}>{f.file_name}</span>
-                <button onClick={() => deleteFile(f.id, f.file_url)} style={{ background: "none", border: "none", color: "var(--text-muted)", cursor: "pointer", fontSize: 13, padding: 2, flexShrink: 0 }}>x</button>
+                <button onClick={() => deleteFile(f.id, f.file_url)} aria-label={`Remove ${f.file_name}`} style={{ background: "none", border: "none", color: "var(--text-muted)", cursor: "pointer", fontSize: 12, padding: 2, flexShrink: 0 }}>Remove</button>
               </div>
             ))}
             <label style={V.uploadBtn}
               onMouseEnter={e => { (e.currentTarget as HTMLLabelElement).style.borderColor = "var(--accent)"; (e.currentTarget as HTMLLabelElement).style.color = "var(--accent)"; }}
               onMouseLeave={e => { (e.currentTarget as HTMLLabelElement).style.borderColor = "var(--border)"; (e.currentTarget as HTMLLabelElement).style.color = "var(--text-secondary)"; }}>
               <input type="file" multiple accept=".pdf,.docx,.txt,.md" onChange={uploadFile} style={{ display: "none" }} />
-              {uploading ? "Uploading..." : "+ Upload PDF"}
+              {uploading ? "Uploading..." : "+ Upload material"}
             </label>
           </div>
 
@@ -298,7 +298,7 @@ export default function ProjectPage() {
         {/* Topbar */}
         <div style={V.topbar}>
           {!sidebarOpen && (
-            <button onClick={() => setSidebarOpen(true)} style={{ background: "none", border: "none", color: "var(--text-muted)", cursor: "pointer", fontSize: 16, padding: "4px 8px" }}>Menu</button>
+            <button onClick={() => setSidebarOpen(true)} style={{ background: "none", border: "1px solid var(--border)", borderRadius: "var(--radius-sm)", color: "var(--text-secondary)", cursor: "pointer", fontSize: 13, padding: "4px 8px" }}>Menu</button>
           )}
           <div style={V.topbarTitle}>{projectName}</div>
           <div style={{ fontSize: 12, color: "var(--text-muted)" }}>{systemStatus}</div>
@@ -471,20 +471,16 @@ export default function ProjectPage() {
       {/* Mobile bottom nav */}
       <nav className="bottom-nav-mobile" role="navigation" aria-label="Main navigation">
         <button className="bottom-nav-item" onClick={() => router.push('/dashboard')} aria-label="Dashboard">
-          <span style={{ fontSize: 18 }}>H</span>
-          <span>Home</span>
+          <span style={{ fontSize: 13, fontWeight: 700 }}>Home</span>
         </button>
         <button className="bottom-nav-item active" aria-label="Chat" aria-current="page">
-          <span style={{ fontSize: 18 }}>C</span>
-          <span>Chat</span>
+          <span style={{ fontSize: 13, fontWeight: 700 }}>Chat</span>
         </button>
         <button className="bottom-nav-item" onClick={() => router.push(`/project/${id}/overview`)} aria-label="Progress">
-          <span style={{ fontSize: 18 }}>P</span>
-          <span>Progress</span>
+          <span style={{ fontSize: 13, fontWeight: 700 }}>Progress</span>
         </button>
         <button className="bottom-nav-item" onClick={() => router.push(`/project/${id}/quiz`)} aria-label="Quiz">
-          <span style={{ fontSize: 18 }}>Q</span>
-          <span>Quiz</span>
+          <span style={{ fontSize: 13, fontWeight: 700 }}>Quiz</span>
         </button>
       </nav>
     </div>

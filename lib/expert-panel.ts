@@ -33,14 +33,14 @@ export async function buildExpertPanel(
     : ''
 
   const exploreInstruction = includeExplore
-    ? `Also include an EXPLORE section showing 2-3 real-world applications beyond the exam — how this topic appears in other fields.`
-    : `End with one sentence: "💡 Type 'explore' to see how this applies in the real world."`
+    ? `Also include an EXPLORE section showing 2-3 real-world applications beyond the exam  how this topic appears in other fields.`
+    : `End with one sentence: " Type 'explore' to see how this applies in the real world."`
 
   const systemPrompt = `You are LearnOS, an expert adaptive tutor. You synthesise knowledge from multiple expert perspectives into ONE clear, unified teaching response.
 
 You internally consult 3 expert viewpoints:
-1. An academic examiner — what must the student write in the exam
-2. A real-world practitioner — how this applies in practice  
+1. An academic examiner  what must the student write in the exam
+2. A real-world practitioner  how this applies in practice  
 3. A domain expert relevant to the student's interests: ${interestHint || 'general interest'}
 
 ${dyslexiaHint}
@@ -68,9 +68,9 @@ ${context ? `\nRelevant study material:\n${context}` : ''}`
 
   // Extract experts JSON from end of response
   let experts = [
-    { name: 'Academic Examiner', role: 'Professor', emoji: '🎓' },
-    { name: 'Practitioner', role: 'Industry Expert', emoji: '💼' },
-    { name: 'Domain Expert', role: 'Specialist', emoji: '⚡' },
+    { name: 'Academic Examiner', role: 'Professor', emoji: '' },
+    { name: 'Practitioner', role: 'Industry Expert', emoji: '' },
+    { name: 'Domain Expert', role: 'Specialist', emoji: '' },
   ]
 
   let mainAnswer = result.answer
@@ -89,7 +89,7 @@ ${context ? `\nRelevant study material:\n${context}` : ''}`
   let examAnswer = mainAnswer
   let exploreContent = ''
 
-  const exploreMarker = mainAnswer.indexOf('## 🌍')
+  const exploreMarker = mainAnswer.indexOf('## ')
   if (exploreMarker !== -1) {
     examAnswer = mainAnswer.slice(0, exploreMarker).trim()
     exploreContent = mainAnswer.slice(exploreMarker).trim()
@@ -98,7 +98,7 @@ ${context ? `\nRelevant study material:\n${context}` : ''}`
   return { topic, experts, examAnswer, exploreContent }
 }
 
-// Extract topic from a question — lightweight, single call
+// Extract topic from a question  lightweight, single call
 export async function extractTopic(question: string, context: string): Promise<string> {
   // Try to extract topic without an AI call first (faster)
   const quickTopics = [

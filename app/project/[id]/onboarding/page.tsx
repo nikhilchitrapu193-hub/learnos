@@ -428,7 +428,7 @@ export default function OnboardingPage() {
                     cursor: calibrationAnswers[currentCalQ] ? 'pointer' : 'not-allowed', fontSize: 14,
                   }}
                 >
-                  {saving ? 'Saving...' : currentCalQ < 2 ? 'Next ->' : 'Finish setup ->'}
+              {saving ? 'Saving...' : currentCalQ < 2 ? 'Next question' : 'Finish setup'}
                 </button>
               </div>
             </>

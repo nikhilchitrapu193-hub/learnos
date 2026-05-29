@@ -1,8 +1,8 @@
 // app/project/[id]/quiz/page.tsx
 "use client"
 
-import { useState, useEffect } from "react"
-import { useParams, useRouter } from "next/navigation"
+import { useState, useEffect, useRef, useCallback } from "react"
+import { useParams, useRouter, useSearchParams } from "next/navigation"
 import { getMasteryColor } from "@/lib/spaced-repetition"
 
 type Question = {
@@ -23,6 +23,7 @@ type QuizData = {
 export default function QuizPage() {
   const params = useParams()
   const router = useRouter()
+  const searchParams = useSearchParams()
   const projectId = params.id as string
 
   const [quiz, setQuiz] = useState<QuizData | null>(null)
@@ -37,36 +38,42 @@ export default function QuizPage() {
   const [quizDone, setQuizDone] = useState(false)
   const [startTime, setStartTime] = useState<number>(0)
   const [topic, setTopic] = useState("")
+  const autoStartedTopic = useRef<string | null>(null)
 
-  // FIX 2: Read URL params and auto-start quiz in single useEffect
-  useEffect(() => {
-    const urlTopic = new URLSearchParams(window.location.search).get('topic') || ''
-    if (urlTopic) {
-      setTopic(urlTopic)
-      // Auto-generate quiz for this topic
+  const startTopicQuiz = useCallback(async (urlTopic: string) => {
+    setTopic(urlTopic)
+    try {
       setGenerating(true)
-      fetch('/api/quiz', {
+      const res = await fetch('/api/quiz', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ projectId, topic: urlTopic, difficulty: 'mixed', questionCount: 5 }),
       })
-        .then(r => r.json())
-        .then(data => {
-          if (data.error) { alert(data.error); return }
-          setQuiz(data)
-          setCurrentQ(0)
-          setScore(0)
-          setAnswers([])
-          setQuizDone(false)
-          setSelectedAnswer(null)
-          setShortAnswer('')
-          setShowResult(false)
-          setStartTime(Date.now())
-        })
-        .catch(() => alert('Failed to generate quiz'))
-        .finally(() => setGenerating(false))
+      const data = await res.json()
+      if (data.error) { alert(data.error); return }
+      setQuiz(data)
+      setCurrentQ(0)
+      setScore(0)
+      setAnswers([])
+      setQuizDone(false)
+      setSelectedAnswer(null)
+      setShortAnswer('')
+      setShowResult(false)
+      setStartTime(Date.now())
+    } catch {
+      alert('Failed to generate quiz')
+    } finally {
+      setGenerating(false)
     }
-  }, [])
+  }, [projectId])
+
+  useEffect(() => {
+    const urlTopic = searchParams.get('topic') || ''
+    if (urlTopic && autoStartedTopic.current !== urlTopic) {
+      autoStartedTopic.current = urlTopic
+      startTopicQuiz(urlTopic)
+    }
+  }, [searchParams, startTopicQuiz])
 
   async function generateQuiz() {
     setGenerating(true)
@@ -87,7 +94,7 @@ export default function QuizPage() {
       setShortAnswer("")
       setShowResult(false)
       setStartTime(Date.now())
-    } catch (err) {
+    } catch {
       alert("Failed to generate quiz")
     } finally {
       setGenerating(false)
@@ -309,7 +316,7 @@ export default function QuizPage() {
             {showResult && (
               <div style={{ marginTop: 20, padding: "16px 20px", background: answers[answers.length-1]?.correct ? "#15803d22" : "#7f1d1d22", border: `1px solid ${answers[answers.length-1]?.correct ? "#22c55e33" : "#ef444433"}`, borderRadius: 12 }}>
                 <div style={{ fontSize: 14, fontWeight: "bold", color: answers[answers.length-1]?.correct ? "#22c55e" : "#ef4444", marginBottom: 8 }}>
-                  {answers[answers.length-1]?.correct ? "v Correct! " : "x Not quite - but that's how we learn!"}
+                  {answers[answers.length-1]?.correct ? "Correct" : "Not quite - but that's how we learn"}
                 </div>
                 {!answers[answers.length-1]?.correct && (
                   <div style={{ fontSize: 13, color: "#94a3b8", marginBottom: 8 }}>
@@ -332,7 +339,7 @@ export default function QuizPage() {
               ) : (
                 <button onClick={nextQuestion}
                   style={{ width: "100%", padding: "14px", background: "#7c3aed", border: "none", borderRadius: 12, color: "white", fontWeight: "bold", cursor: "pointer", fontSize: 15 }}>
-                  {currentQ + 1 >= (quiz?.questions.length || 0) ? "See Results ->" : "Next Question ->"}
+                  {currentQ + 1 >= (quiz?.questions.length || 0) ? "See results" : "Next question"}
                 </button>
               )}
             </div>
@@ -357,7 +364,7 @@ export default function QuizPage() {
             <div style={{ display: "flex", flexDirection: "column", gap: 8, marginBottom: 32, textAlign: "left" }}>
               {answers.map((a, i) => (
                 <div key={i} style={{ display: "flex", alignItems: "center", gap: 12, padding: "10px 16px", background: "#1e293b", borderRadius: 10, border: `1px solid ${a.correct ? "#22c55e33" : "#ef444433"}` }}>
-                  <div style={{ fontSize: 16 }}>{a.correct ? "v" : "x"}</div>
+                  <div style={{ fontSize: 16 }}>{a.correct ? "OK" : "Review"}</div>
                   <div style={{ fontSize: 13, color: "#94a3b8" }}>Q{i + 1}</div>
                   <div style={{ fontSize: 12, padding: "2px 8px", borderRadius: 99, background: `${getMasteryColor(a.correct ? 70 : 10)}22`, color: getMasteryColor(a.correct ? 70 : 10) }}>
                     {a.concept}

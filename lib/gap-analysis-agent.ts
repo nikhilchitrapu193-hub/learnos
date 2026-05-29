@@ -1,6 +1,6 @@
 // lib/gap-analysis-agent.ts
 // Compares what a student has covered against the full exam syllabus (CourseBrain)
-// and surfaces the most critical uncovered topics — prioritised by exam weight.
+// and surfaces the most critical uncovered topics  prioritised by exam weight.
 //
 // HOW TO WIRE INTO orchestrator.ts:
 //   1. Import:
@@ -15,7 +15,7 @@ import { chat, ChatMessage } from './ai'
 import { CourseBrain, CourseTopic } from './course-brain'
 import { LearnerProfile } from './learner-profile'
 
-// ── Types ─────────────────────────────────────────────────────────────────────
+//  Types 
 
 export type GapSeverity = 'critical' | 'important' | 'nice_to_have'
 
@@ -34,7 +34,7 @@ export type GapReport = {
   coveragePercent: number
   topPriorityTopic: TopicGap | null   // the single best next topic to study
   studyPlanSummary: string            // 2-3 sentence AI-written summary for the student
-  examReadinessScore: number          // 0–100
+  examReadinessScore: number          // 0100
   urgentGaps: TopicGap[]              // topics marked critical with prereqs met
   estimatedHoursRemaining: number
 }
@@ -46,14 +46,14 @@ export type GapAnalysisInput = {
   profile: LearnerProfile
 }
 
-// ── Extract covered topics from conversation history ─────────────────────────
+//  Extract covered topics from conversation history 
 
 function extractCoveredTopicsFromHistory(history: ChatMessage[]): string[] {
   const covered: string[] = []
   const aiMessages = history.filter(m => m.role === 'assistant')
 
   for (const msg of aiMessages) {
-    // Extract ## headings — these are the authoritative lesson titles
+    // Extract ## headings  these are the authoritative lesson titles
     const headings = msg.content.match(/^#{1,3}\s+(.+)/gm) || []
     for (const heading of headings) {
       const title = heading.replace(/^#{1,3}\s+/, '').replace(/[*`]/g, '').trim()
@@ -84,14 +84,14 @@ function isTopicCovered(topic: CourseTopic, coveredTopics: string[]): boolean {
   return matchCount >= 2
 }
 
-// ── Prerequisite checker ──────────────────────────────────────────────────────
+//  Prerequisite checker 
 
 function arePrerequisitesMet(topic: CourseTopic, coveredTopicIds: Set<number>): boolean {
   if (!topic.prerequisites || topic.prerequisites.length === 0) return true
   return topic.prerequisites.every(prereqId => coveredTopicIds.has(prereqId))
 }
 
-// ── Severity scorer ───────────────────────────────────────────────────────────
+//  Severity scorer 
 
 function scoreSeverity(
   topic: CourseTopic,
@@ -119,7 +119,7 @@ function scoreSeverity(
   return 'nice_to_have'
 }
 
-// ── AI summary generator ──────────────────────────────────────────────────────
+//  AI summary generator 
 
 async function generateStudyPlanSummary(
   gaps: TopicGap[],
@@ -134,7 +134,7 @@ async function generateStudyPlanSummary(
     {
       role: 'system',
       content: `You are a study advisor. Write a short, encouraging 2-3 sentence summary for a student.
-Be specific, honest, and motivating. Never vague. Output plain text only — no markdown, no bullets.`,
+Be specific, honest, and motivating. Never vague. Output plain text only  no markdown, no bullets.`,
     },
     {
       role: 'user',
@@ -152,7 +152,7 @@ Write a 2-3 sentence personalised study plan summary.`,
   return result.answer.trim()
 }
 
-// ── Main export ───────────────────────────────────────────────────────────────
+//  Main export 
 
 export async function runGapAnalysisAgent(input: GapAnalysisInput): Promise<GapReport> {
   const { history, courseBrain, profile } = input
@@ -231,7 +231,7 @@ export async function runGapAnalysisAgent(input: GapAnalysisInput): Promise<GapR
   }
 }
 
-// ── Utility: format gap report as orchestrator-ready prompt context ───────────
+//  Utility: format gap report as orchestrator-ready prompt context 
 
 export function gapReportToPromptContext(report: GapReport): string {
   if (!report.topPriorityTopic) return ''
