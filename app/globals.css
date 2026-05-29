@@ -144,7 +144,7 @@
 
 /*  Base reset  */
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+/* scroll-behavior managed via data-scroll-behavior attribute on html */
 html, body { height: 100%; margin: 0; padding: 0; }
 body {
   background: var(--bg-base);
