@@ -111,9 +111,11 @@ export default function QuizPage() {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         projectId,
+        topic: quiz.topic || topic,        // FIXED: topic was missing, causing nothing to save
         question: question.question,
         userAnswer: answer,
         correctAnswer: question.correct_answer,
+        explanation: question.explanation || '',
         wasCorrect: isCorrect,
         timeTaken,
       }),

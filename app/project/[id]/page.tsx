@@ -3,6 +3,7 @@
 
 import ReactMarkdown from 'react-markdown'
 import { useEffect, useRef, useState, useCallback } from "react";
+import ThemeToggle from "@/app/components/ThemeToggle";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
 
 type ExploreResource = {
@@ -241,8 +242,8 @@ export default function ProjectPage() {
 
   return (
     <div style={V.page}>
-      {/* Sidebar */}
-      <aside style={V.sidebar}>
+      {/* Sidebar - hidden on mobile, shown on desktop */}
+      <aside style={V.sidebar} className="sidebar-desktop">
         <div style={V.sidebarInner}>
           <div style={V.logoWrap}>
             <span style={V.logo}>LearnOS</span>
@@ -305,6 +306,7 @@ export default function ProjectPage() {
           <button style={{ ...V.topbarChip, background: "var(--purple)", color: "white", border: "none", fontWeight: 600 }} onClick={() => router.push(`/project/${id}/quiz`)}>
             Quiz
           </button>
+          <ThemeToggle />
         </div>
 
         {/* Chat area */}
@@ -466,6 +468,25 @@ export default function ProjectPage() {
           </div>
         </div>
       </main>
+      {/* Mobile bottom nav */}
+      <nav className="bottom-nav-mobile" role="navigation" aria-label="Main navigation">
+        <button className="bottom-nav-item" onClick={() => router.push('/dashboard')} aria-label="Dashboard">
+          <span style={{ fontSize: 18 }}>H</span>
+          <span>Home</span>
+        </button>
+        <button className="bottom-nav-item active" aria-label="Chat" aria-current="page">
+          <span style={{ fontSize: 18 }}>C</span>
+          <span>Chat</span>
+        </button>
+        <button className="bottom-nav-item" onClick={() => router.push(`/project/${id}/overview`)} aria-label="Progress">
+          <span style={{ fontSize: 18 }}>P</span>
+          <span>Progress</span>
+        </button>
+        <button className="bottom-nav-item" onClick={() => router.push(`/project/${id}/quiz`)} aria-label="Quiz">
+          <span style={{ fontSize: 18 }}>Q</span>
+          <span>Quiz</span>
+        </button>
+      </nav>
     </div>
   );
 }
