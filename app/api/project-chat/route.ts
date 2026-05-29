@@ -65,6 +65,11 @@ export async function POST(req: Request) {
       content: m.content,
     }))
 
+    const [{ data: projectInfo }, { data: projectFiles }] = await Promise.all([
+      supabase.from('projects').select('name, description').eq('id', projectId).maybeSingle(),
+      supabase.from('project_files').select('file_name').eq('project_id', projectId).limit(20),
+    ])
+
     // Get last taught topic from topic_performance (unified table)
     const { data: recentTopics } = await supabase
       .from('topic_performance')
@@ -74,12 +79,27 @@ export async function POST(req: Request) {
       .limit(10)
 
     const TOPIC_NOISE = new Set(['from', 'the', 'a', 'an', 'general', 'memory', 'unknown', 'let', 'here', 'now', 'next'])
+    const courseContextText = [
+      projectInfo?.name || '',
+      projectInfo?.description || '',
+      ...(projectFiles || []).map(f => f.file_name || ''),
+      ...historyMessages.map(m => m.content),
+    ].join(' ').toLowerCase()
+
+    function isCrossCourseNoise(name: string): boolean {
+      const lower = name.toLowerCase()
+      const currentLooksPrince2 = courseContextText.includes('prince2') || courseContextText.includes('prince 2')
+      if (currentLooksPrince2 && /(six sigma|sigma|minitab|yellow belt|black belt|dmaic|dmadv)/i.test(lower)) return true
+      return false
+    }
+
     const lastTopic = recentTopics
       ?.map(c => c.topic_name)
       .find(name =>
         name &&
         name.split(' ').length >= 2 &&
         name.length >= 4 &&
+        !isCrossCourseNoise(name) &&
         !TOPIC_NOISE.has(name.toLowerCase().split(' ')[0]) &&
         !/^(from|let|here|the|what|how|why|teach|forget|start)/i.test(name)
       ) || null

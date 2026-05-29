@@ -4,6 +4,7 @@
 
 import { getSupabaseAdmin } from './supabase-admin'
 import { logEvent } from './logger'
+import { normalizeTopicName } from './topics'
 
 export type MemoryOperation =
   | 'delete_last_message'
@@ -84,25 +85,26 @@ export async function executeMemoryOperation(
     }
 
     case 'delete_concept': {
-      if (!target) return "I'm not sure which concept to forget. Can you be more specific?"
+      const cleanTarget = normalizeTopicName(target)
+      if (!cleanTarget) return "I'm not sure which concept to forget. Can you be more specific?"
 
       const { data } = await supabase
-        .from('concept_mastery')
-        .select('id, concept_name')
+        .from('topic_performance')
+        .select('id, topic_name')
         .eq('project_id', projectId)
-        .ilike('concept_name', `%${target}%`)
+        .ilike('topic_name', `%${cleanTarget}%`)
 
       if (!data || data.length === 0) {
-        return `I couldn't find any tracked concept matching "${target}". Your concept map is unchanged.`
+        return `I couldn't find any tracked topic matching "${cleanTarget}". Your concept map is unchanged.`
       }
 
       await supabase
-        .from('concept_mastery')
+        .from('topic_performance')
         .delete()
         .in('id', data.map(c => c.id))
 
-      await logEvent('system', 'MEMORY_DELETE_CONCEPT', { target, count: data.length }, projectId)
-      return ` Done  I've removed "${data[0].concept_name}" from your concept mastery tracking. Your PDF knowledge base is untouched.`
+      await logEvent('system', 'MEMORY_DELETE_CONCEPT', { target: cleanTarget, count: data.length }, projectId)
+      return `Done. I've removed "${data[0].topic_name}" from your topic mastery tracking. Your uploaded material is untouched.`
     }
 
     case 'clear_chat_history': {
@@ -121,13 +123,26 @@ export async function executeMemoryOperation(
         .delete()
         .eq('project_id', projectId)
 
+      await supabase
+        .from('topic_performance')
+        .update({
+          times_reviewed: 0,
+          times_correct: 0,
+          times_wrong: 0,
+          wrong_questions: [],
+          confidence_score: 10,
+          last_reviewed: null,
+          updated_at: new Date().toISOString(),
+        })
+        .eq('project_id', projectId)
+
       await logEvent('system', 'MEMORY_CLEAR_QUIZ', { projectId }, projectId)
-      return " Done  Quiz history cleared. Your concept mastery map and chat history are untouched."
+      return "Done. Quiz history and topic scores cleared. Your chat history and uploaded material are untouched."
     }
 
     case 'clear_concept_mastery': {
       await supabase
-        .from('concept_mastery')
+        .from('topic_performance')
         .delete()
         .eq('project_id', projectId)
 
@@ -137,13 +152,15 @@ export async function executeMemoryOperation(
         .eq('project_id', projectId)
 
       await logEvent('system', 'MEMORY_CLEAR_CONCEPTS', { projectId }, projectId)
-      return " Done  Concept mastery map and quiz history reset. Your chat history and uploaded files are intact."
+      return "Done. Topic mastery map and quiz history reset. Your chat history and uploaded files are intact."
     }
 
     case 'full_reset': {
       await supabase.from('project_messages').delete().eq('project_id', projectId)
       await supabase.from('quiz_history').delete().eq('project_id', projectId)
-      await supabase.from('concept_mastery').delete().eq('project_id', projectId)
+      await supabase.from('topic_performance').delete().eq('project_id', projectId)
+      await supabase.from('project_roadmaps').delete().eq('project_id', projectId)
+      await supabase.from('course_brain').delete().eq('project_id', projectId)
       await supabase
         .from('learner_profiles')
         .update({
@@ -155,7 +172,7 @@ export async function executeMemoryOperation(
         .eq('project_id', projectId)
 
       await logEvent('system', 'MEMORY_FULL_RESET', { projectId }, projectId)
-      return " Full reset complete. Chat history, quiz scores, and concept map are all cleared. Your uploaded PDF files and knowledge base are still here  the AI still knows your study material."
+      return "Full reset complete. Chat history, quiz scores, topic map, and generated roadmap are cleared. Your uploaded files are still here, so LearnOS can rebuild from your study material."
     }
 
     default:
@@ -177,9 +194,25 @@ export async function resetProjectData(
     await supabase.from('quiz_history').delete().eq('project_id', projectId)
   }
   if (type === 'concepts' || type === 'full') {
-    await supabase.from('concept_mastery').delete().eq('project_id', projectId)
+    await supabase.from('topic_performance').delete().eq('project_id', projectId)
+  }
+  if (type === 'quiz') {
+    await supabase
+      .from('topic_performance')
+      .update({
+        times_reviewed: 0,
+        times_correct: 0,
+        times_wrong: 0,
+        wrong_questions: [],
+        confidence_score: 10,
+        last_reviewed: null,
+        updated_at: new Date().toISOString(),
+      })
+      .eq('project_id', projectId)
   }
   if (type === 'full') {
+    await supabase.from('project_roadmaps').delete().eq('project_id', projectId)
+    await supabase.from('course_brain').delete().eq('project_id', projectId)
     await supabase
       .from('learner_profiles')
       .update({ total_sessions: 0, weak_patterns: [], memory_hooks: [], interest_anchors: [] })

@@ -91,7 +91,7 @@ Rules:
     let roadmap
     try {
       roadmap = JSON.parse(cleaned)
-    } catch (parseErr) {
+    } catch {
       console.error('Roadmap JSON parse error. Raw:', cleaned.slice(0, 500))
       return NextResponse.json(
         { error: 'AI returned invalid format. Please try again.' },
@@ -135,6 +135,7 @@ export async function DELETE(req: Request) {
 
   const supabase = getSupabaseAdmin()
   await supabase.from('project_roadmaps').delete().eq('project_id', projectId)
+  await supabase.from('course_brain').delete().eq('project_id', projectId)
 
   return NextResponse.json({ success: true })
 }

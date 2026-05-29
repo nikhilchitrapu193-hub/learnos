@@ -85,6 +85,13 @@
   --shadow-lg:       0 8px 32px rgba(0,0,0,0.12);
   --shadow-glow:     0 0 24px rgba(29,111,212,0.2);
 
+  --user-bubble-bg:    #1d6fd4;
+  --user-bubble-text:  #ffffff;
+  --ai-bubble-bg:      #ffffff;
+  --ai-bubble-border:  #d0d7e3;
+  --nav-text:          #1f2937;
+  --nav-text-active:   #0f1923;
+
   --answer-bg:       #ffffff;
   --answer-border:   #d0d7e3;
   --answer-correct:  rgba(22,163,74,0.1);
