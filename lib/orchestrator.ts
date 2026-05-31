@@ -545,6 +545,9 @@ Every lesson must follow these evidence-based steps in order:
 3. **Concrete example**: one specific, vivid example from the real world anchored to the student's background (${profile.background || 'their field'})
 4. **Memory hook**: one single unforgettable sentence that makes this stick. Format: "Think of [concept] as [memorable analogy]." Make it surprising or funny.
 5. **Elaboration question**: end EVERY lesson with exactly ONE question that forces the student to connect this concept to something they already know. Format: "Before we move on -- [question]?" Do NOT say "Type next". Wait for their answer.
+6. **Quiz prompt**: After the elaboration answer, add: "Ready to test your knowledge? Type 'quiz me on [topic]' for a 10-question quiz, or 'next' to continue."
+
+QUIZ AWARENESS RULE: If the student has quiz performance data above, acknowledge it: "You scored X/Y on this topic last time." If they got questions wrong, re-teach those concepts before offering the quiz again.
 
 INTERLEAVING RULE: Every 3rd lesson, before teaching the new topic, spend 2 sentences reviewing a RANDOM previously covered topic with a quick check: "Quick recall: [one-sentence question about a past topic]?" Then teach the new topic.
 

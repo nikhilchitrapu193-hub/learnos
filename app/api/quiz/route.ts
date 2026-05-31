@@ -35,7 +35,7 @@ export async function POST(req: Request) {
   const supabase = getSupabaseAdmin()
 
   try {
-    const count = questionCount || 5
+    const count = questionCount || 10
     const diff = difficulty || 'mixed'
 
     const query = cleanTopic
@@ -68,7 +68,7 @@ export async function POST(req: Request) {
       : cleanTopic
       ? hasInterleaving
         ? `This is an INTERLEAVED quiz. Mix questions:\n- Primary topic (60%): "${cleanTopic}"\n- Review topics (40%): ${otherTopics.map(t => '"' + t + '"').join(', ')}`
-        : `This quiz is SPECIFICALLY about "${cleanTopic}". Every question MUST be about "${cleanTopic}".`
+        : `STRICT TOPIC QUIZ: Every question MUST be specifically about "${cleanTopic}". Base ALL questions on the study material context. Do not ask about other topics.`
       : 'Cover the main topics in the study materials.'
 
     const prompt = `You are an expert quiz generator.

@@ -6,6 +6,7 @@ import { orchestrate, TeachingMode } from '@/lib/orchestrator'
 import { logEvent } from '@/lib/logger'
 import { detectMemoryIntent, executeMemoryOperation } from '@/lib/memory-manager'
 import { normalizeTopicName } from '@/lib/topics'
+import { isValidTopicName } from '@/lib/guardrail-agent'
 
 export const maxDuration = 60
 
@@ -18,6 +19,14 @@ export async function POST(req: Request) {
         { error: 'projectId and question required' },
         { status: 400 }
       )
+    }
+
+        const uuidRegex = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
+    if (!uuidRegex.test(projectId)) {
+      return NextResponse.json({ error: 'Invalid project ID' }, { status: 400 })
+    }
+    if (question && question.length > 4000) {
+      return NextResponse.json({ error: 'Message too long (max 4000 chars)' }, { status: 400 })
     }
 
     const supabase = getSupabaseAdmin()
@@ -219,21 +228,7 @@ export async function POST(req: Request) {
       'let', 'here', 'now', 'next', 'back', 'yes', 'no', 'ok', 'okay',
     ])
 
-    const isCleanTopic = cleanTopic &&
-      cleanTopic !== 'general' &&
-      cleanTopic !== 'memory' &&
-      cleanTopic.split(' ').length >= 2 &&
-      cleanTopic.split(' ').length <= 6 &&
-      cleanTopic.length >= 4 &&
-      cleanTopic.length <= 50 &&
-      !cleanTopic.includes('?') &&
-      !cleanTopic.includes('.') &&
-      // Block all-caps strings (PDF headers like "APPROACHING THE PROBLEM")
-      !/^[A-Z\s]{6,}$/.test(cleanTopic) &&
-      // Block known PDF structural noise
-      !PDF_NOISE.has(cleanTopic.toLowerCase()) &&
-      !NOISE_WORDS.has(cleanTopic.toLowerCase().split(' ')[0]) &&
-      !/^(from|let|here|the|a |an |this|that|these|those|what|how|why|when|where|who|which|teach|forget|start|begin|okay|sure|contents|unit\s|chapter|section)/i.test(cleanTopic)
+    const isCleanTopic = isValidTopicName(cleanTopic)
 
     if (isCleanTopic) {
       const tomorrow = new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString()

@@ -47,7 +47,7 @@ export default function QuizPage() {
       const res = await fetch('/api/quiz', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ projectId, topic: urlTopic, difficulty: 'mixed', questionCount: 5 }),
+        body: JSON.stringify({ projectId, topic: urlTopic, difficulty: 'mixed', questionCount: 10 }),
       })
       const data = await res.json()
       if (data.error) { alert(data.error); return }
@@ -81,7 +81,7 @@ export default function QuizPage() {
       const res = await fetch("/api/quiz", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ projectId, topic, difficulty, questionCount: 5 }),
+        body: JSON.stringify({ projectId, topic, difficulty, questionCount: 10 }),
       })
       const data = await res.json()
       if (data.error) { alert(data.error); return }
@@ -164,37 +164,37 @@ export default function QuizPage() {
     : 0
 
   return (
-    <div style={{ minHeight: "100vh", background: "#020617", color: "white", fontFamily: "Arial, sans-serif" }}>
+    <div style={{ minHeight: "100vh", background: "var(--bg-base)", color: "white", fontFamily: "Arial, sans-serif" }}>
 
       {/* NAV */}
-      <div style={{ background: "#0f172a", borderBottom: "1px solid #1e293b", padding: "16px 32px", display: "flex", alignItems: "center", gap: 12 }}>
+      <div style={{ background: "var(--bg-surface)", borderBottom: "1px solid #1e293b", padding: "16px 32px", display: "flex", alignItems: "center", gap: 12 }}>
         <button
           onClick={() => router.push(`/project/${projectId}/overview`)}
-          style={{ background: "none", border: "1px solid #334155", color: "#94a3b8", padding: "8px 16px", borderRadius: 8, cursor: "pointer", fontSize: 13 }}
+          style={{ background: "none", border: "1px solid #334155", color: "var(--text-secondary)", padding: "8px 16px", borderRadius: 8, cursor: "pointer", fontSize: 13 }}
         >
       Overview
         </button>
         {/* FIX 3: Back to Roadmap button */}
         <button
           onClick={() => router.push(`/project/${projectId}/overview?tab=roadmap`)}
-          style={{ background: "none", border: "1px solid #334155", color: "#94a3b8", padding: "8px 16px", borderRadius: 8, cursor: "pointer", fontSize: 13 }}
+          style={{ background: "none", border: "1px solid #334155", color: "var(--text-secondary)", padding: "8px 16px", borderRadius: 8, cursor: "pointer", fontSize: 13 }}
         >
            Roadmap
         </button>
         <div style={{ fontSize: 20, fontWeight: "bold" }}> Practice Quiz</div>
         {topic && (
-          <div style={{ fontSize: 12, padding: "4px 12px", background: "#7c3aed22", border: "1px solid #7c3aed44", borderRadius: 99, color: "#a78bfa" }}>
+          <div style={{ fontSize: 12, padding: "4px 12px", background: "rgba(167,139,250,0.12)", border: "1px solid #7c3aed44", borderRadius: 99, color: "var(--purple)" }}>
              {topic}
           </div>
         )}
         <button
           onClick={() => router.push(`/project/${projectId}`)}
-          style={{ marginLeft: "auto", background: "none", border: "1px solid #334155", color: "#94a3b8", padding: "8px 16px", borderRadius: 8, cursor: "pointer", fontSize: 13 }}
+          style={{ marginLeft: "auto", background: "none", border: "1px solid #334155", color: "var(--text-secondary)", padding: "8px 16px", borderRadius: 8, cursor: "pointer", fontSize: 13 }}
         >
            Back to Tutor
         </button>
         {quiz && !quizDone && (
-          <div style={{ color: "#94a3b8", fontSize: 13 }}>Question {currentQ + 1} of {quiz.questions.length}</div>
+          <div style={{ color: "var(--text-secondary)", fontSize: 13 }}>Question {currentQ + 1} of {quiz.questions.length}</div>
         )}
       </div>
 
@@ -202,39 +202,39 @@ export default function QuizPage() {
 
         {/* SETUP */}
         {!quiz && !generating && (
-          <div style={{ background: "#0f172a", border: "1px solid #1e293b", borderRadius: 20, padding: 40 }}>
+          <div style={{ background: "var(--bg-surface)", border: "1px solid #1e293b", borderRadius: 20, padding: 40 }}>
             <h2 style={{ margin: "0 0 8px", fontSize: 24 }}>
               {topic ? `Quiz: ${topic}` : 'Start a Practice Session'}
             </h2>
             {topic && (
-              <div style={{ marginBottom: 16, fontSize: 13, color: '#a78bfa', background: '#7c3aed22', padding: '8px 14px', borderRadius: 8, display: 'inline-block', border: '1px solid #7c3aed33' }}>
+              <div style={{ marginBottom: 16, fontSize: 13, color: 'var(--purple)', background: 'rgba(167,139,250,0.12)', padding: '8px 14px', borderRadius: 8, display: 'inline-block', border: '1px solid #7c3aed33' }}>
                  Topic from roadmap: <strong>{topic}</strong>
               </div>
             )}
-            <p style={{ color: "#94a3b8", margin: "0 0 32px", lineHeight: 1.7 }}>
+            <p style={{ color: "var(--text-secondary)", margin: "0 0 32px", lineHeight: 1.7 }}>
               Questions are generated from your uploaded study materials. Wrong answers help us figure out what to review - no pressure!
             </p>
             {!topic && (
               <div style={{ marginBottom: 20 }}>
-                <label style={{ fontSize: 13, color: "#94a3b8", display: "block", marginBottom: 8 }}>
+                <label style={{ fontSize: 13, color: "var(--text-secondary)", display: "block", marginBottom: 8 }}>
                   Topic (optional - leave blank for a general quiz)
                 </label>
                 <input
                   value={topic}
                   onChange={(e) => setTopic(e.target.value)}
                   placeholder="e.g. PRINCE2 Principles, Risk Management..."
-                  style={{ width: "100%", padding: "14px", background: "#1e293b", border: "1px solid #334155", borderRadius: 10, color: "white", fontSize: 14, boxSizing: "border-box" }}
+                  style={{ width: "100%", padding: "14px", background: "var(--bg-elevated)", border: "1px solid #334155", borderRadius: 10, color: "white", fontSize: 14, boxSizing: "border-box" }}
                 />
               </div>
             )}
             <div style={{ marginBottom: 32 }}>
-              <label style={{ fontSize: 13, color: "#94a3b8", display: "block", marginBottom: 8 }}>Difficulty</label>
+              <label style={{ fontSize: 13, color: "var(--text-secondary)", display: "block", marginBottom: 8 }}>Difficulty</label>
               <div style={{ display: "flex", gap: 10 }}>
                 {["easy", "mixed", "hard"].map((d) => (
                   <button
                     key={d}
                     onClick={() => setDifficulty(d)}
-                    style={{ padding: "10px 20px", borderRadius: 10, border: `1px solid ${difficulty === d ? "#7c3aed" : "#334155"}`, background: difficulty === d ? "#7c3aed22" : "#1e293b", color: difficulty === d ? "#a78bfa" : "#94a3b8", cursor: "pointer", fontSize: 13, textTransform: "capitalize" }}
+                    style={{ padding: "10px 20px", borderRadius: 10, border: `1px solid ${difficulty === d ? "var(--purple)" : "var(--border)"}`, background: difficulty === d ? "rgba(167,139,250,0.12)" : "var(--bg-elevated)", color: difficulty === d ? "var(--purple)" : "var(--text-secondary)", cursor: "pointer", fontSize: 13, textTransform: "capitalize" }}
                   >
                     {d}
                   </button>
@@ -243,7 +243,7 @@ export default function QuizPage() {
             </div>
             <button
               onClick={generateQuiz}
-              style={{ width: "100%", padding: "16px", background: "#7c3aed", border: "none", borderRadius: 12, color: "white", fontWeight: "bold", fontSize: 16, cursor: "pointer" }}
+              style={{ width: "100%", padding: "16px", background: "var(--purple)", border: "none", borderRadius: 12, color: "white", fontWeight: "bold", fontSize: 16, cursor: "pointer" }}
             >
                Generate Quiz
             </button>
@@ -252,22 +252,22 @@ export default function QuizPage() {
 
         {/* GENERATING */}
         {generating && (
-          <div style={{ background: "#0f172a", border: "1px solid #1e293b", borderRadius: 20, padding: 60, textAlign: "center" }}>
+          <div style={{ background: "var(--bg-surface)", border: "1px solid #1e293b", borderRadius: 20, padding: 60, textAlign: "center" }}>
             <div style={{ fontSize: 40, marginBottom: 16 }}></div>
-            <div style={{ color: "#94a3b8", fontSize: 15, marginBottom: 8 }}>
+            <div style={{ color: "var(--text-secondary)", fontSize: 15, marginBottom: 8 }}>
               {topic ? `Generating quiz on "${topic}"...` : 'Generating your quiz...'}
             </div>
-            <div style={{ color: "#64748b", fontSize: 13 }}>Reading your study materials and crafting questions</div>
+            <div style={{ color: "var(--text-muted)", fontSize: 13 }}>Reading your study materials and crafting questions</div>
           </div>
         )}
 
         {/* PROGRESS BAR */}
         {quiz && !quizDone && (
           <div style={{ marginBottom: 24 }}>
-            <div style={{ height: 6, background: "#1e293b", borderRadius: 3, overflow: "hidden" }}>
+            <div style={{ height: 6, background: "var(--bg-elevated)", borderRadius: 3, overflow: "hidden" }}>
               <div style={{ height: "100%", width: `${progressPercent}%`, background: "linear-gradient(to right, #7c3aed, #2563eb)", borderRadius: 3, transition: "width 0.3s ease" }} />
             </div>
-            <div style={{ display: "flex", justifyContent: "space-between", marginTop: 8, fontSize: 12, color: "#64748b" }}>
+            <div style={{ display: "flex", justifyContent: "space-between", marginTop: 8, fontSize: 12, color: "var(--text-muted)" }}>
               <span>{score} correct so far</span>
               <span>{progressPercent}% through</span>
             </div>
@@ -276,8 +276,8 @@ export default function QuizPage() {
 
         {/* QUESTION */}
         {quiz && question && !quizDone && (
-          <div style={{ background: "#0f172a", border: "1px solid #1e293b", borderRadius: 20, padding: 32 }}>
-            <div style={{ fontSize: 11, padding: "3px 10px", borderRadius: 99, background: "#7c3aed22", color: "#a78bfa", display: "inline-block", marginBottom: 16 }}>
+          <div style={{ background: "var(--bg-surface)", border: "1px solid #1e293b", borderRadius: 20, padding: 32 }}>
+            <div style={{ fontSize: 11, padding: "3px 10px", borderRadius: 99, background: "rgba(167,139,250,0.12)", color: "var(--purple)", display: "inline-block", marginBottom: 16 }}>
               {question.concept}
             </div>
             <h2 style={{ fontSize: 20, lineHeight: 1.5, margin: "0 0 24px" }}>{question.question}</h2>
@@ -285,13 +285,13 @@ export default function QuizPage() {
             {question.type !== "short_answer" && (
               <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
                 {question.options.map((option, i) => {
-                  let borderColor = "#334155"
-                  let bgColor = "#1e293b"
+                  let borderColor = "var(--border)"
+                  let bgColor = "var(--bg-elevated)"
                   let textColor = "white"
                   if (showResult) {
-                    if (option === question.correct_answer) { borderColor = "#22c55e"; bgColor = "#15803d22"; textColor = "#22c55e" }
-                    else if (option === selectedAnswer) { borderColor = "#ef4444"; bgColor = "#7f1d1d22"; textColor = "#ef4444" }
-                  } else if (selectedAnswer === option) { borderColor = "#7c3aed"; bgColor = "#7c3aed22" }
+                    if (option === question.correct_answer) { borderColor = "var(--green)"; bgColor = "rgba(74,222,128,0.1)"; textColor = "var(--green)" }
+                    else if (option === selectedAnswer) { borderColor = "var(--red)"; bgColor = "rgba(248,113,113,0.1)"; textColor = "var(--red)" }
+                  } else if (selectedAnswer === option) { borderColor = "var(--purple)"; bgColor = "rgba(167,139,250,0.12)" }
                   return (
                     <button key={i} onClick={() => !showResult && setSelectedAnswer(option)}
                       style={{ padding: "14px 18px", background: bgColor, border: `1px solid ${borderColor}`, borderRadius: 12, color: textColor, textAlign: "left", cursor: showResult ? "default" : "pointer", fontSize: 14, lineHeight: 1.5 }}>
@@ -309,21 +309,21 @@ export default function QuizPage() {
                 disabled={showResult}
                 placeholder="Type your answer here..."
                 rows={3}
-                style={{ width: "100%", padding: "14px", background: "#1e293b", border: `1px solid ${showResult ? (answers[answers.length-1]?.correct ? "#22c55e" : "#ef4444") : "#334155"}`, borderRadius: 12, color: "white", fontSize: 14, resize: "none", boxSizing: "border-box" }}
+                style={{ width: "100%", padding: "14px", background: "var(--bg-elevated)", border: `1px solid ${showResult ? (answers[answers.length-1]?.correct ? "var(--green)" : "var(--red)") : "var(--border)"}`, borderRadius: 12, color: "white", fontSize: 14, resize: "none", boxSizing: "border-box" }}
               />
             )}
 
             {showResult && (
-              <div style={{ marginTop: 20, padding: "16px 20px", background: answers[answers.length-1]?.correct ? "#15803d22" : "#7f1d1d22", border: `1px solid ${answers[answers.length-1]?.correct ? "#22c55e33" : "#ef444433"}`, borderRadius: 12 }}>
-                <div style={{ fontSize: 14, fontWeight: "bold", color: answers[answers.length-1]?.correct ? "#22c55e" : "#ef4444", marginBottom: 8 }}>
+              <div style={{ marginTop: 20, padding: "16px 20px", background: answers[answers.length-1]?.correct ? "rgba(74,222,128,0.1)" : "rgba(248,113,113,0.1)", border: `1px solid ${answers[answers.length-1]?.correct ? "rgba(74,222,128,0.18)" : "rgba(248,113,113,0.18)"}`, borderRadius: 12 }}>
+                <div style={{ fontSize: 14, fontWeight: "bold", color: answers[answers.length-1]?.correct ? "var(--green)" : "var(--red)", marginBottom: 8 }}>
                   {answers[answers.length-1]?.correct ? "Correct" : "Not quite - but that's how we learn"}
                 </div>
                 {!answers[answers.length-1]?.correct && (
-                  <div style={{ fontSize: 13, color: "#94a3b8", marginBottom: 8 }}>
-                    Correct answer: <span style={{ color: "#22c55e" }}>{question.correct_answer}</span>
+                  <div style={{ fontSize: 13, color: "var(--text-secondary)", marginBottom: 8 }}>
+                    Correct answer: <span style={{ color: "var(--green)" }}>{question.correct_answer}</span>
                   </div>
                 )}
-                <div style={{ fontSize: 13, color: "#cbd5e1", lineHeight: 1.6 }}>{question.explanation}</div>
+                <div style={{ fontSize: 13, color: "var(--text-secondary)", lineHeight: 1.6 }}>{question.explanation}</div>
               </div>
             )}
 
@@ -332,13 +332,13 @@ export default function QuizPage() {
                 <button
                   onClick={submitAnswer}
                   disabled={!selectedAnswer && !shortAnswer.trim()}
-                  style={{ width: "100%", padding: "14px", background: !selectedAnswer && !shortAnswer.trim() ? "#475569" : "#2563eb", border: "none", borderRadius: 12, color: "white", fontWeight: "bold", cursor: !selectedAnswer && !shortAnswer.trim() ? "not-allowed" : "pointer", fontSize: 15 }}
+                  style={{ width: "100%", padding: "14px", background: !selectedAnswer && !shortAnswer.trim() ? "var(--text-muted)" : "var(--accent)", border: "none", borderRadius: 12, color: "white", fontWeight: "bold", cursor: !selectedAnswer && !shortAnswer.trim() ? "not-allowed" : "pointer", fontSize: 15 }}
                 >
                   Submit Answer
                 </button>
               ) : (
                 <button onClick={nextQuestion}
-                  style={{ width: "100%", padding: "14px", background: "#7c3aed", border: "none", borderRadius: 12, color: "white", fontWeight: "bold", cursor: "pointer", fontSize: 15 }}>
+                  style={{ width: "100%", padding: "14px", background: "var(--purple)", border: "none", borderRadius: 12, color: "white", fontWeight: "bold", cursor: "pointer", fontSize: 15 }}>
                   {currentQ + 1 >= (quiz?.questions.length || 0) ? "See results" : "Next question"}
                 </button>
               )}
@@ -348,13 +348,13 @@ export default function QuizPage() {
 
         {/* RESULTS */}
         {quizDone && quiz && (
-          <div style={{ background: "#0f172a", border: "1px solid #1e293b", borderRadius: 20, padding: 40, textAlign: "center" }}>
+          <div style={{ background: "var(--bg-surface)", border: "1px solid #1e293b", borderRadius: 20, padding: 40, textAlign: "center" }}>
             <div style={{ fontSize: 48, marginBottom: 16 }}>
               {score >= quiz.questions.length * 0.8 ? "" : score >= quiz.questions.length * 0.6 ? "" : score >= quiz.questions.length * 0.4 ? "" : ""}
             </div>
             <h2 style={{ fontSize: 28, margin: "0 0 8px" }}>{score} / {quiz.questions.length} correct</h2>
-            {topic && <div style={{ fontSize: 13, color: "#a78bfa", marginBottom: 12 }}>Topic: {topic}</div>}
-            <div style={{ fontSize: 15, color: "#94a3b8", marginBottom: 32, lineHeight: 1.7 }}>
+            {topic && <div style={{ fontSize: 13, color: "var(--purple)", marginBottom: 12 }}>Topic: {topic}</div>}
+            <div style={{ fontSize: 15, color: "var(--text-secondary)", marginBottom: 32, lineHeight: 1.7 }}>
               {score >= quiz.questions.length * 0.8 ? "Excellent work! You're really getting this."
                 : score >= quiz.questions.length * 0.6 ? "Good progress! Keep going."
                 : score >= quiz.questions.length * 0.4 ? "You're learning! Review the weak areas and try again."
@@ -363,13 +363,13 @@ export default function QuizPage() {
 
             <div style={{ display: "flex", flexDirection: "column", gap: 8, marginBottom: 32, textAlign: "left" }}>
               {answers.map((a, i) => (
-                <div key={i} style={{ display: "flex", alignItems: "center", gap: 12, padding: "10px 16px", background: "#1e293b", borderRadius: 10, border: `1px solid ${a.correct ? "#22c55e33" : "#ef444433"}` }}>
+                <div key={i} style={{ display: "flex", alignItems: "center", gap: 12, padding: "10px 16px", background: "var(--bg-elevated)", borderRadius: 10, border: `1px solid ${a.correct ? "rgba(74,222,128,0.18)" : "rgba(248,113,113,0.18)"}` }}>
                   <div style={{ fontSize: 16 }}>{a.correct ? "OK" : "Review"}</div>
-                  <div style={{ fontSize: 13, color: "#94a3b8" }}>Q{i + 1}</div>
+                  <div style={{ fontSize: 13, color: "var(--text-secondary)" }}>Q{i + 1}</div>
                   <div style={{ fontSize: 12, padding: "2px 8px", borderRadius: 99, background: `${getMasteryColor(a.correct ? 70 : 10)}22`, color: getMasteryColor(a.correct ? 70 : 10) }}>
                     {a.concept}
                   </div>
-                  <div style={{ marginLeft: "auto", fontSize: 12, color: a.correct ? "#22c55e" : "#ef4444" }}>
+                  <div style={{ marginLeft: "auto", fontSize: 12, color: a.correct ? "var(--green)" : "var(--red)" }}>
                     {a.correct ? "Correct" : "Needs review"}
                   </div>
                 </div>
@@ -379,7 +379,7 @@ export default function QuizPage() {
             <div style={{ display: "flex", gap: 12 }}>
               <button
                 onClick={() => { setQuiz(null); setQuizDone(false); setAnswers([]); setScore(0) }}
-                style={{ flex: 1, padding: "14px", background: "#1e293b", border: "1px solid #334155", borderRadius: 12, color: "white", cursor: "pointer", fontSize: 14 }}
+                style={{ flex: 1, padding: "14px", background: "var(--bg-elevated)", border: "1px solid #334155", borderRadius: 12, color: "white", cursor: "pointer", fontSize: 14 }}
               >
                 Try Again
               </button>
@@ -387,20 +387,20 @@ export default function QuizPage() {
               {topic && (
                 <button
                   onClick={() => router.push(`/project/${projectId}/overview?tab=roadmap`)}
-                  style={{ flex: 1, padding: "14px", background: "#15803d22", border: "1px solid #22c55e44", borderRadius: 12, color: "#22c55e", cursor: "pointer", fontSize: 14 }}
+                  style={{ flex: 1, padding: "14px", background: "rgba(74,222,128,0.1)", border: "1px solid #22c55e44", borderRadius: 12, color: "var(--green)", cursor: "pointer", fontSize: 14 }}
                 >
                    Back to Roadmap
                 </button>
               )}
               <button
                 onClick={() => router.push(`/project/${projectId}${topic ? `?message=${encodeURIComponent(`Teach me more about ${topic}`)}` : ''}`)}
-                style={{ flex: 1, padding: "14px", background: "#2563eb", border: "none", borderRadius: 12, color: "white", cursor: "pointer", fontWeight: "bold", fontSize: 14 }}
+                style={{ flex: 1, padding: "14px", background: "var(--accent)", border: "none", borderRadius: 12, color: "white", cursor: "pointer", fontWeight: "bold", fontSize: 14 }}
               >
                 Study with Tutor
               </button>
               <button
                 onClick={() => router.push(`/project/${projectId}/overview`)}
-                style={{ flex: 1, padding: "14px", background: "#7c3aed", border: "none", borderRadius: 12, color: "white", cursor: "pointer", fontWeight: "bold", fontSize: 14 }}
+                style={{ flex: 1, padding: "14px", background: "var(--purple)", border: "none", borderRadius: 12, color: "white", cursor: "pointer", fontWeight: "bold", fontSize: 14 }}
               >
                 View Progress
               </button>

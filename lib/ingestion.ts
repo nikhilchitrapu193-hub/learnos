@@ -29,9 +29,18 @@ async function extractPdf(buffer: Buffer): Promise<string> {
 
 // -- DOCX extraction --------------------------------------------
 async function extractDocx(buffer: Buffer): Promise<string> {
-  const mammoth = await import('mammoth')
-  const result = await mammoth.extractRawText({ buffer })
-  return result.value
+  try {
+    const mammoth = await import('mammoth')
+    const result = await mammoth.extractRawText({ buffer })
+    if (!result.value || result.value.trim().length === 0) {
+      throw new Error('DOCX extracted empty text - file may be corrupted or image-only')
+    }
+    console.log('DOCX extracted: ' + result.value.length + ' chars')
+    return result.value
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : String(err)
+    throw new Error('DOCX extraction failed: ' + msg + '. Run: npm install mammoth')
+  }
 }
 
 // -- Image OCR --------------------------------------------------
