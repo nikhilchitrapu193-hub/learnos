@@ -7,24 +7,6 @@
 // SambaNova      | unlimited free tier | 500 tok/s  | cloud.sambanova.ai
 // Gemini         | 500 req/day         | 200 tok/s  | aistudio.google.com
 // OpenRouter     | 200 req/day free    | varies     | openrouter.ai
-// Mistral (free tier via La Plateforme - mistral.ai)
-  if (process.env.MISTRAL_API_KEY) {
-    try {
-      console.log('>> Trying Mistral...')
-      const res = await fetch('https://api.mistral.ai/v1/chat/completions', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + process.env.MISTRAL_API_KEY },
-        body: JSON.stringify({ model: 'mistral-small-latest', messages, max_tokens: 2048 }),
-      })
-      if (res.ok) {
-        const data = await res.json()
-        const answer = data.choices?.[0]?.message?.content?.trim()
-        if (answer) return { answer, provider: 'Mistral Small' }
-      }
-    } catch (err) { console.warn('WARN: Mistral failed:', err) }
-  }
-
-  // Ollama         | unlimited local     | depends    | ollama.ai (dev only)
 
 import Groq from 'groq-sdk'
 
@@ -176,6 +158,22 @@ async function chatWithOpenRouter(messages: ChatMessage[]): Promise<{ answer: st
   return { answer: text, provider: 'OpenRouter Llama3.3-70B' }
 }
 
+// -- Mistral (free tier - mistral.ai) ----------------------------------------
+async function chatWithMistral(messages: ChatMessage[]): Promise<{ answer: string; provider: string }> {
+  const apiKey = process.env.MISTRAL_API_KEY
+  if (!apiKey) throw new Error('MISTRAL_API_KEY not set')
+  const res = await fetch('https://api.mistral.ai/v1/chat/completions', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${apiKey}` },
+    body: JSON.stringify({ model: 'mistral-small-latest', messages, max_tokens: 2048 }),
+  })
+  if (!res.ok) throw new Error(`Mistral error: ${res.status}`)
+  const data = await res.json()
+  const answer = data.choices?.[0]?.message?.content?.trim()
+  if (!answer) throw new Error('Mistral returned empty response')
+  return { answer, provider: 'Mistral Small' }
+}
+
 // -- Ollama local fallback ------------------------------------------------------
 async function chatWithOllama(messages: ChatMessage[]): Promise<{ answer: string; provider: string }> {
   const baseUrl = process.env.OLLAMA_BASE_URL || 'http://127.0.0.1:11434'
@@ -235,7 +233,14 @@ export async function chat(messages: ChatMessage[]): Promise<{ answer: string; p
     catch (err) { console.warn('WARN: OpenRouter failed:', err instanceof Error ? err.message : err) }
   }
 
-  // 6. Ollama - local dev only
+
+  // 6. Mistral - free tier via La Plateforme
+  if (process.env.MISTRAL_API_KEY) {
+    try { console.log('>> Trying Mistral...'); return await chatWithMistral(messages) }
+    catch (err) { console.warn('WARN: Mistral failed:', err instanceof Error ? err.message : err) }
+  }
+
+  // 7. Ollama
   try { console.log('>> Trying Ollama (local)...'); return await chatWithOllama(messages) }
   catch (err) { console.warn('WARN: Ollama failed:', err instanceof Error ? err.message : err) }
 
