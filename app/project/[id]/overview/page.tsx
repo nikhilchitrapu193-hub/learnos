@@ -1,7 +1,7 @@
 // app/project/[id]/overview/page.tsx
 "use client"
 
-import { useCallback, useEffect, useState } from "react"
+import { useCallback, useEffect, useState, Suspense } from "react"
 import { useParams, useRouter, useSearchParams } from "next/navigation"
 import { getMasteryColor, getMasteryLabel } from "@/lib/spaced-repetition"
 import { normalizeTopicName } from "@/lib/topics"
@@ -81,7 +81,7 @@ function conceptName(concept: TopicPerformance): string {
   return normalizeTopicName(concept.topic_name || concept.concept_name)
 }
 
-export default function OverviewPage() {
+function OverviewPageInner() {
   const params = useParams()
   const router = useRouter()
   const searchParams = useSearchParams()
@@ -711,5 +711,13 @@ export default function OverviewPage() {
         )}
       </div>
     </div>
+  )
+}
+
+export default function OverviewPage() {
+  return (
+    <Suspense fallback={<div style={{ padding: 40, color: "var(--text-muted)" }}>Loading...</div>}>
+      <OverviewPageInner />
+    </Suspense>
   )
 }

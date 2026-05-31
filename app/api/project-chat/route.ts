@@ -7,6 +7,7 @@ import { logEvent } from '@/lib/logger'
 import { detectMemoryIntent, executeMemoryOperation } from '@/lib/memory-manager'
 import { normalizeTopicName } from '@/lib/topics'
 import { isValidTopicName } from '@/lib/guardrail-agent'
+import { logError } from '@/lib/error-logger'
 
 export const maxDuration = 60
 

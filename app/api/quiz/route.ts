@@ -6,6 +6,7 @@ import { chat } from '@/lib/ai'
 import { logEvent } from '@/lib/logger'
 import { calculateNextReview, quizAccuracyToRating } from '@/lib/spaced-repetition'
 import { normalizeTopicName } from '@/lib/topics'
+import { logError } from '@/lib/error-logger'
 
 export const maxDuration = 60
 
