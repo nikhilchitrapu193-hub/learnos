@@ -158,7 +158,10 @@ Rules:
 - Extract EVERY distinct topic, unit, and chapter - do not skip any
 - difficulty: exactly "beginner", "intermediate", or "advanced"
 - prerequisites: ids of topics that must come first (empty for first topics)
-- Aim for 15-25 topics`
+- description: max 8 words only
+- keywords: max 2 per topic
+- Aim for 15-25 topics
+- CRITICAL: Your entire response must be valid complete JSON. If you run out of space, close all arrays and objects properly with ] and } rather than truncating.`
 
   const syllabusResult = await chat([
     { role: 'system', content: 'Return only valid JSON. No markdown, no code blocks.' },
@@ -170,7 +173,32 @@ Rules:
   const s1 = syllabusJson.indexOf('{')
   const s2 = syllabusJson.lastIndexOf('}')
   if (s1 !== -1 && s2 !== -1) syllabusJson = syllabusJson.slice(s1, s2 + 1)
-  const syllabusData = JSON.parse(syllabusJson)
+  // Repair truncated JSON: if syllabus array was cut mid-object, close it safely
+  let syllabusData: any
+  try {
+    syllabusData = JSON.parse(syllabusJson)
+  } catch {
+    // Attempt repair: find last complete topic object and close the JSON properly
+    const lastComplete = syllabusJson.lastIndexOf('},')
+    if (lastComplete > 0) {
+      const repaired = syllabusJson.slice(0, lastComplete + 1) + ']}'
+      try {
+        syllabusData = JSON.parse(repaired)
+        console.log('Course brain: repaired truncated JSON, recovered', (syllabusData.syllabus || []).length, 'topics')
+      } catch {
+        // Last resort: extract just the syllabus array items we can find
+        syllabusData = { syllabus: [], subject: 'Unknown', totalEstimatedHours: 10, summary: '' }
+        const titleMatches = syllabusJson.matchAll(/"title"\s*:\s*"([^"]+)"/g)
+        let id = 1
+        for (const match of titleMatches) {
+          syllabusData.syllabus.push({ id: id++, title: match[1], difficulty: 'intermediate', estimatedMinutes: 20, keywords: [], prerequisites: [] })
+        }
+        console.log('Course brain: extracted', syllabusData.syllabus.length, 'topics from truncated JSON')
+      }
+    } else {
+      syllabusData = { syllabus: [], subject: 'Unknown', totalEstimatedHours: 10, summary: '' }
+    }
+  }
 
   // -- Call 2: Gap analysis and lesson plan ---------------------------------
   const topicTitles = (syllabusData.syllabus || []).map((t: any) => t.title).join(', ')

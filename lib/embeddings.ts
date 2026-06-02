@@ -72,12 +72,20 @@ export async function generateEmbeddingsBatch(texts: string[]): Promise<number[]
   if (process.env.COHERE_API_KEY) {
     // Cohere supports batching natively - much faster than sequential Ollama calls
     // Process in batches of 96 (Cohere's max per request)
-    const BATCH_SIZE = 96
+    // Cohere trial: 100K tokens/min limit
+    // A 469-chunk PDF ~= 470K tokens total, so we must batch slowly
+    // Each chunk ~250 tokens, batch of 20 = ~5K tokens, safe under limit
+    const BATCH_SIZE = 20
+    const DELAY_MS = 1500  // 1.5s between batches keeps us under rate limit
     const results: number[][] = []
     for (let i = 0; i < texts.length; i += BATCH_SIZE) {
       const batch = texts.slice(i, i + BATCH_SIZE)
       const embeddings = await embedWithCohere(batch)
       results.push(...embeddings)
+      // Rate limit: pause between batches except after the last one
+      if (i + BATCH_SIZE < texts.length) {
+        await new Promise(resolve => setTimeout(resolve, DELAY_MS))
+      }
     }
     return results
   }
