@@ -2,13 +2,39 @@
 // Uses Cohere Embed v4 (free, hosted, works on any cloud server)
 // Falls back to Ollama nomic-embed-text if COHERE_API_KEY is not set (dev only)
 //
-// IMPORTANT - dimension must match your Supabase vector column:
-//   Ollama nomic-embed-text = 768 dimensions
-//   Cohere embed-v4.0       = 1536 dimensions (default, explicitly set below)
-//
-// Your Supabase match_project_chunks function must use vector(1536)
+// Rate limiting: fully dynamic based on actual chunk count.
+// Math: each chunk = 800 chars / 4 = ~200 tokens
+// Cohere trial limit = 100K tokens/min
+// Target: stay under 60K tokens/min (40% safety margin)
+// Formula: delay = (batchSize * 200 / 60000) * 60 * 1000 ms
 
 export const EMBEDDING_DIMENSION = process.env.COHERE_API_KEY ? 1536 : 768
+
+// Exponential backoff retry on 429
+async function withRetry<T>(
+  fn: () => Promise<T>,
+  maxAttempts = 5,
+  baseDelayMs = 20000
+): Promise<T> {
+  let lastErr: Error = new Error('Unknown error')
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    try {
+      return await fn()
+    } catch (err: any) {
+      lastErr = err
+      const is429 = err.message && (
+        err.message.includes('429') ||
+        err.message.includes('rate limit') ||
+        err.message.includes('too many requests')
+      )
+      if (!is429 || attempt === maxAttempts) throw err
+      const delay = baseDelayMs * attempt  // 20s, 40s, 60s, 80s
+      console.log(`  Cohere 429 - waiting ${delay / 1000}s (attempt ${attempt}/${maxAttempts - 1})...`)
+      await new Promise(resolve => setTimeout(resolve, delay))
+    }
+  }
+  throw lastErr
+}
 
 // -- Cohere embedding ----------------------------------------------------------
 async function embedWithCohere(texts: string[]): Promise<number[][]> {
@@ -26,7 +52,7 @@ async function embedWithCohere(texts: string[]): Promise<number[][]> {
       model: 'embed-v4.0',
       input_type: 'search_document',
       embedding_types: ['float'],
-      output_dimension: 1536,  // explicit - Cohere default is 1536, don't leave it implicit
+      output_dimension: 1536,
     }),
   })
 
@@ -36,7 +62,6 @@ async function embedWithCohere(texts: string[]): Promise<number[][]> {
   }
 
   const data = await response.json()
-  // Cohere v2 returns embeddings.float as array of arrays
   const embeddings = data.embeddings?.float
   if (!embeddings || !Array.isArray(embeddings)) {
     throw new Error('Cohere returned unexpected embedding format')
@@ -57,44 +82,87 @@ async function embedWithOllama(text: string): Promise<number[]> {
   return data.embedding as number[]
 }
 
+// Compute the minimum delay (ms) needed between batches to stay
+// under the target token rate, regardless of PDF size.
+//
+// targetTokensPerMin = 60000 (60% of Cohere's 100K trial limit)
+// tokensPerChunk     = 200   (800 chars / 4 chars per token, conservative)
+// tokensPerBatch     = batchSize * tokensPerChunk
+// batchesPerMin      = targetTokensPerMin / tokensPerBatch
+// delayMs            = (60000 / batchesPerMin) = tokensPerBatch / targetTokensPerMin * 60000
+function computeDelay(batchSize: number): number {
+  const TOKENS_PER_CHUNK = 200
+  const TARGET_TOKENS_PER_MIN = 60000
+  const tokensPerBatch = batchSize * TOKENS_PER_CHUNK
+  const delayMs = Math.ceil((tokensPerBatch / TARGET_TOKENS_PER_MIN) * 60 * 1000)
+  return Math.max(delayMs, 500) // minimum 500ms between any batches
+}
+
+// Pick batch size based on total chunks:
+// - Always use Cohere's max of 96 per request
+// - The delay will be computed dynamically to match rate limit
+// - For very large PDFs the delay increases automatically
+function computeBatchSize(totalChunks: number): number {
+  // Cohere max = 96 per request
+  // For small PDFs, use larger batches (faster)
+  // For large PDFs, use smaller batches (more granular retry control)
+  if (totalChunks <= 50)  return 20
+  if (totalChunks <= 200) return 15
+  if (totalChunks <= 500) return 10
+  if (totalChunks <= 1000) return 7
+  return 5  // 500+ page textbooks
+}
+
 // -- Public API ----------------------------------------------------------------
 export async function generateEmbedding(text: string): Promise<number[]> {
   if (process.env.COHERE_API_KEY) {
-    const results = await embedWithCohere([text])
+    const results = await withRetry(() => embedWithCohere([text]))
     return results[0]
   }
-  // Fallback to Ollama for local dev
   console.warn('  COHERE_API_KEY not set - falling back to Ollama embeddings (local only)')
   return embedWithOllama(text)
 }
 
 export async function generateEmbeddingsBatch(texts: string[]): Promise<number[][]> {
-  if (process.env.COHERE_API_KEY) {
-    // Cohere supports batching natively - much faster than sequential Ollama calls
-    // Process in batches of 96 (Cohere's max per request)
-    // Cohere trial: 100K tokens/min limit
-    // A 469-chunk PDF ~= 470K tokens total, so we must batch slowly
-    // Each chunk ~250 tokens, batch of 20 = ~5K tokens, safe under limit
-    const BATCH_SIZE = 20
-    const DELAY_MS = 1500  // 1.5s between batches keeps us under rate limit
+  if (!process.env.COHERE_API_KEY) {
+    console.warn('  COHERE_API_KEY not set - using Ollama (slow, local only)')
     const results: number[][] = []
-    for (let i = 0; i < texts.length; i += BATCH_SIZE) {
-      const batch = texts.slice(i, i + BATCH_SIZE)
-      const embeddings = await embedWithCohere(batch)
-      results.push(...embeddings)
-      // Rate limit: pause between batches except after the last one
-      if (i + BATCH_SIZE < texts.length) {
-        await new Promise(resolve => setTimeout(resolve, DELAY_MS))
-      }
+    for (const text of texts) {
+      results.push(await embedWithOllama(text))
     }
     return results
   }
 
-  // Fallback: sequential Ollama calls
-  console.warn('  COHERE_API_KEY not set - using Ollama for batch embeddings (slow, local only)')
+  const total = texts.length
+  const BATCH_SIZE = computeBatchSize(total)
+  const DELAY_MS = computeDelay(BATCH_SIZE)
+  const numBatches = Math.ceil(total / BATCH_SIZE)
+  const estMins = ((numBatches * DELAY_MS) / 60000).toFixed(1)
+
+  console.log(
+    `  Embedding ${total} chunks | batch=${BATCH_SIZE} | delay=${DELAY_MS}ms | ` +
+    `~${numBatches} requests | est. ${estMins} min`
+  )
+
   const results: number[][] = []
-  for (const text of texts) {
-    results.push(await embedWithOllama(text))
+
+  for (let i = 0; i < texts.length; i += BATCH_SIZE) {
+    const batch = texts.slice(i, i + BATCH_SIZE)
+
+    const embeddings = await withRetry(() => embedWithCohere(batch))
+    results.push(...embeddings)
+
+    // Progress log every 20 batches
+    const batchNum = Math.floor(i / BATCH_SIZE) + 1
+    if (batchNum % 20 === 0) {
+      console.log(`  Progress: ${results.length}/${total} chunks embedded`)
+    }
+
+    if (i + BATCH_SIZE < texts.length) {
+      await new Promise(resolve => setTimeout(resolve, DELAY_MS))
+    }
   }
+
+  console.log(`  Done: ${results.length} chunks embedded`)
   return results
 }
