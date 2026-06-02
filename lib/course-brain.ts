@@ -37,20 +37,6 @@ export type CourseBrain = {
   generatedAt: string
 }
 
-type CourseBrainDraft = {
-  subject?: string
-  examName?: string
-  totalEstimatedHours?: number
-  summary?: string
-  syllabus?: CourseTopic[]
-}
-
-type GapAnalysisDraft = {
-  coverageGaps?: string[]
-  supplementTopics?: string[]
-  lessonPlan?: CourseBrain['lessonPlan']
-}
-
 // -- Known exam bodies of knowledge --------------------------------------------
 // Used for gap analysis - what does the official exam require that might not be in the PDF?
 // Known exam bodies of knowledge for gap analysis
@@ -184,14 +170,12 @@ Rules:
   const s1 = syllabusJson.indexOf('{')
   const s2 = syllabusJson.lastIndexOf('}')
   if (s1 !== -1 && s2 !== -1) syllabusJson = syllabusJson.slice(s1, s2 + 1)
-  const syllabusData = JSON.parse(syllabusJson) as CourseBrainDraft
+  const syllabusData = JSON.parse(syllabusJson)
 
   // -- Call 2: Gap analysis and lesson plan ---------------------------------
-  const topicTitles = (syllabusData.syllabus || []).map((t) => t.title).join(', ')
+  const topicTitles = (syllabusData.syllabus || []).map((t: any) => t.title).join(', ')
 
-  const gapPrompt = `You are a subject-neutral curriculum analyst. Analyze only the course/exam named below.
-
-COURSE / EXAM: ${examName || syllabusData.examName || syllabusData.subject || 'unknown'}
+  const gapPrompt = `You are a Six Sigma curriculum analyst.
 
 TOPICS COVERED IN THIS PDF: ${topicTitles}
 
@@ -223,9 +207,9 @@ Rules:
   const g2 = gapJson.lastIndexOf('}')
   if (g1 !== -1 && g2 !== -1) gapJson = gapJson.slice(g1, g2 + 1)
 
-  let gapData: GapAnalysisDraft = { coverageGaps: [], supplementTopics: [], lessonPlan: [] }
+  let gapData: any = { coverageGaps: [], supplementTopics: [], lessonPlan: [] }
   try {
-    gapData = JSON.parse(gapJson) as GapAnalysisDraft
+    gapData = JSON.parse(gapJson)
   } catch {
     console.warn('Gap analysis JSON parse failed - using empty gaps')
   }
@@ -349,9 +333,13 @@ export async function getCourseBrainContext(projectId: string): Promise<string> 
   const brain = await getCourseBrain(projectId)
   if (!brain) return ''
 
+  // Limit to 25 topics to keep prompt under Groq's 12K token limit
   const topicList = brain.syllabus
-    .map(t => `  ${t.id}. ${t.title} [${t.difficulty}] - ${t.description}`)
+    .slice(0, 25)
+    .map(t => `  ${t.id}. ${t.title} [${t.difficulty}]`)
     .join('\n')
+  const hiddenCount = Math.max(0, brain.syllabus.length - 25)
+  const topicSuffix = hiddenCount > 0 ? `\n  ... and ${hiddenCount} more topics` : ''
 
   const gaps = brain.coverageGaps.length > 0
     ? `\nKNOWLEDGE GAPS (in exam but not in PDF - teach from general knowledge):\n${brain.coverageGaps.map(g => `  - ${g}`).join('\n')}`

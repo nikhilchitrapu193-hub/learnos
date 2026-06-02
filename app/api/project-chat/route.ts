@@ -5,9 +5,6 @@ import { retrieveContext, retrieveStructuralContext, formatContextForPrompt } fr
 import { orchestrate, TeachingMode } from '@/lib/orchestrator'
 import { logEvent } from '@/lib/logger'
 import { detectMemoryIntent, executeMemoryOperation } from '@/lib/memory-manager'
-import { normalizeTopicName } from '@/lib/topics'
-import { isValidTopicName } from '@/lib/guardrail-agent'
-import { logError } from '@/lib/error-logger'
 
 export const maxDuration = 60
 
@@ -20,14 +17,6 @@ export async function POST(req: Request) {
         { error: 'projectId and question required' },
         { status: 400 }
       )
-    }
-
-        const uuidRegex = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
-    if (!uuidRegex.test(projectId)) {
-      return NextResponse.json({ error: 'Invalid project ID' }, { status: 400 })
-    }
-    if (question && question.length > 4000) {
-      return NextResponse.json({ error: 'Message too long (max 4000 chars)' }, { status: 400 })
     }
 
     const supabase = getSupabaseAdmin()
@@ -68,17 +57,12 @@ export async function POST(req: Request) {
       .select('role, content')
       .eq('project_id', projectId)
       .order('created_at', { ascending: true })
-      .limit(30)
+      .limit(20)
 
     const historyMessages = (history ?? []).map(m => ({
       role: m.role as 'user' | 'assistant',
       content: m.content,
     }))
-
-    const [{ data: projectInfo }, { data: projectFiles }] = await Promise.all([
-      supabase.from('projects').select('name, description').eq('id', projectId).maybeSingle(),
-      supabase.from('project_files').select('file_name').eq('project_id', projectId).limit(20),
-    ])
 
     // Get last taught topic from topic_performance (unified table)
     const { data: recentTopics } = await supabase
@@ -89,60 +73,32 @@ export async function POST(req: Request) {
       .limit(10)
 
     const TOPIC_NOISE = new Set(['from', 'the', 'a', 'an', 'general', 'memory', 'unknown', 'let', 'here', 'now', 'next'])
-    const courseContextText = [
-      projectInfo?.name || '',
-      projectInfo?.description || '',
-      ...(projectFiles || []).map(f => f.file_name || ''),
-      ...historyMessages.map(m => m.content),
-    ].join(' ').toLowerCase()
-
-    function isCrossCourseNoise(name: string): boolean {
-      const lower = name.toLowerCase()
-      const currentLooksPrince2 = courseContextText.includes('prince2') || courseContextText.includes('prince 2')
-      if (currentLooksPrince2 && /(six sigma|sigma|minitab|yellow belt|black belt|dmaic|dmadv)/i.test(lower)) return true
-      return false
-    }
-
     const lastTopic = recentTopics
       ?.map(c => c.topic_name)
       .find(name =>
         name &&
         name.split(' ').length >= 2 &&
         name.length >= 4 &&
-        !isCrossCourseNoise(name) &&
         !TOPIC_NOISE.has(name.toLowerCase().split(' ')[0]) &&
         !/^(from|let|here|the|what|how|why|teach|forget|start)/i.test(name)
       ) || null
 
     // Load per-topic quiz performance when student asks about a specific topic
     // This is targeted (< 300 tokens) not bulk-loaded (was causing 4000+ token waste)
-    // Load quiz performance for the current topic PROACTIVELY
-    // Not just when explicitly asked - injected into every teaching turn
-    // so AI can address misconceptions during teaching, not just on request
+    const isQuizQuery = /what.*(wrong|incorrect|missed|failed|got wrong)|which.*(question|answer).*wrong|quiz.*result|my.*mistake/i.test(question)
     let topicQuizContext = ''
-    const topicToLoad = lastTopic
-    if (topicToLoad) {
-      try {
-        const { data: topicPerf } = await supabase
-          .from('topic_performance')
-          .select('topic_name, times_correct, times_wrong, wrong_questions, confidence_score')
-          .eq('project_id', projectId)
-          .eq('topic_name', topicToLoad)
-          .maybeSingle()
+    if (isQuizQuery && lastTopic) {
+      const { data: topicPerf } = await supabase
+        .from('topic_performance')
+        .select('topic_name, times_correct, times_wrong, wrong_questions, confidence_score')
+        .eq('project_id', projectId)
+        .eq('topic_name', lastTopic)
+        .maybeSingle()
 
-        if (topicPerf) {
-          const wrongCount = Array.isArray(topicPerf.wrong_questions) ? topicPerf.wrong_questions.length : 0
-          if (wrongCount > 0) {
-            const { formatWrongQuestionsForContext } = await import('@/lib/spaced-repetition')
-            topicQuizContext = formatWrongQuestionsForContext(
-              topicPerf.wrong_questions, topicToLoad, 5
-            )
-          } else if (topicPerf.times_correct > 0 || topicPerf.times_wrong > 0) {
-            // Student has quiz history for this topic even if no wrong answers
-            topicQuizContext = `QUIZ PERFORMANCE for "${topicToLoad}": ${topicPerf.times_correct} correct, ${topicPerf.times_wrong} wrong out of ${(topicPerf.times_correct||0)+(topicPerf.times_wrong||0)} total attempts. Confidence score: ${topicPerf.confidence_score}/100.`
-          }
-        }
-      } catch {}
+      if (topicPerf && topicPerf.wrong_questions && topicPerf.wrong_questions.length > 0) {
+        const { formatWrongQuestionsForContext } = await import('@/lib/spaced-repetition')
+        topicQuizContext = formatWrongQuestionsForContext(topicPerf.wrong_questions, lastTopic, 5)
+      }
     }
 
     //  Build smart retrieval query 
@@ -213,7 +169,7 @@ export async function POST(req: Request) {
     }
 
     //  Track concept  only save clean short topic names 
-    const cleanTopic = normalizeTopicName(result.topic)
+    const cleanTopic = result.topic?.trim()
 
     // Known PDF structural headers that must never be saved as concepts
     const PDF_NOISE = new Set([
@@ -229,7 +185,21 @@ export async function POST(req: Request) {
       'let', 'here', 'now', 'next', 'back', 'yes', 'no', 'ok', 'okay',
     ])
 
-    const isCleanTopic = isValidTopicName(cleanTopic)
+    const isCleanTopic = cleanTopic &&
+      cleanTopic !== 'general' &&
+      cleanTopic !== 'memory' &&
+      cleanTopic.split(' ').length >= 2 &&
+      cleanTopic.split(' ').length <= 6 &&
+      cleanTopic.length >= 4 &&
+      cleanTopic.length <= 50 &&
+      !cleanTopic.includes('?') &&
+      !cleanTopic.includes('.') &&
+      // Block all-caps strings (PDF headers like "APPROACHING THE PROBLEM")
+      !/^[A-Z\s]{6,}$/.test(cleanTopic) &&
+      // Block known PDF structural noise
+      !PDF_NOISE.has(cleanTopic.toLowerCase()) &&
+      !NOISE_WORDS.has(cleanTopic.toLowerCase().split(' ')[0]) &&
+      !/^(from|let|here|the|a |an |this|that|these|those|what|how|why|when|where|who|which|teach|forget|start|begin|okay|sure|contents|unit\s|chapter|section)/i.test(cleanTopic)
 
     if (isCleanTopic) {
       const tomorrow = new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString()

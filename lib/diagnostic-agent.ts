@@ -13,7 +13,7 @@
 import { chat, ChatMessage } from './ai'
 import { LearnerProfile } from './learner-profile'
 
-//  Types 
+// -- Types ---------------------------------------------------------------------
 
 export type ConfusionLevel = 'none' | 'mild' | 'moderate' | 'severe'
 
@@ -34,7 +34,7 @@ export type DiagnosticInput = {
   lastTopic: string | null
 }
 
-//  Heuristic confusion detectors (no AI call needed) 
+// -- Heuristic confusion detectors (no AI call needed) ----------------------
 
 const CONFUSION_SIGNALS = [
   // Direct expressions
@@ -95,7 +95,7 @@ function countConsecutiveConfusedTurns(history: ChatMessage[]): number {
   return count
 }
 
-//  AI-powered deep diagnosis (called only when heuristics fire) 
+// -- AI-powered deep diagnosis (called only when heuristics fire) -------------
 
 async function deepDiagnose(
   question: string,
@@ -146,7 +146,7 @@ Diagnose confusion level and reframe the question if needed.`,
   }
 }
 
-//  Strategy selector 
+// -- Strategy selector ---------------------------------------------------------
 
 function selectStrategy(
   level: ConfusionLevel,
@@ -172,12 +172,12 @@ function buildInterventionPrompt(
 ): string {
   if (level === 'none') return ''
 
-  const base = ` DIAGNOSTIC ALERT: Student is ${level}ly confused about "${topic || 'current topic'}".`
+  const base = `WARN: DIAGNOSTIC ALERT: Student is ${level}ly confused about "${topic || 'current topic'}".`
 
   const strategies: Record<SwitchSignal['suggestedMode'], string> = {
     none: '',
     simplify: `${base}
-INTERVENTION  SIMPLIFY MODE:
+INTERVENTION - SIMPLIFY MODE:
 - Drop ALL jargon. Use only plain language a 12-year-old would understand.
 - Reduce this topic to ONE single core idea. Nothing else.
 - Use a concrete physical-world analogy (not abstract).
@@ -185,7 +185,7 @@ INTERVENTION  SIMPLIFY MODE:
 - Maximum 150 words.`,
 
     analogy: `${base}
-INTERVENTION  ANALOGY MODE:
+INTERVENTION - ANALOGY MODE:
 - Start with: "Let me try a completely different angle..."
 - Lead with a vivid real-world analogy BEFORE any definitions.
 - The analogy must relate to: ${profile.interest_anchors?.join(', ') || 'everyday life'}.
@@ -193,14 +193,14 @@ INTERVENTION  ANALOGY MODE:
 - End: "Does that framing make it clearer?"`,
 
     example_first: `${base}
-INTERVENTION  EXAMPLE FIRST MODE:
-- Start with a concrete worked example immediately  no preamble.
+INTERVENTION - EXAMPLE FIRST MODE:
+- Start with a concrete worked example immediately - no preamble.
 - Walk through it step by step, naming which part maps to which concept.
 - THEN state the general rule/definition.
-- Use numbers, names, or a mini scenario  make it vivid.`,
+- Use numbers, names, or a mini scenario - make it vivid.`,
 
     step_by_step: `${base}
-INTERVENTION  STEP-BY-STEP MODE:
+INTERVENTION - STEP-BY-STEP MODE:
 - Break this topic into numbered micro-steps (1, 2, 3...).
 - Cover only ONE step per paragraph.
 - After each step ask: "With me so far? (yes/no)"
@@ -211,7 +211,7 @@ INTERVENTION  STEP-BY-STEP MODE:
   return strategies[mode] || ''
 }
 
-//  Main export 
+// -- Main export ---------------------------------------------------------------
 
 export async function runDiagnosticAgent(input: DiagnosticInput): Promise<SwitchSignal> {
   const { history, question, profile, lastTopic } = input
@@ -220,7 +220,7 @@ export async function runDiagnosticAgent(input: DiagnosticInput): Promise<Switch
   const heuristic = detectHeuristicConfusion(question)
   const confusedTurns = countConsecutiveConfusedTurns(history)
 
-  // No confusion detected  return early, zero cost
+  // No confusion detected - return early, zero cost
   if (heuristic.level === 'none' && confusedTurns === 0) {
     return {
       confusionLevel: 'none',

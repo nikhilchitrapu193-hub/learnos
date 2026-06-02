@@ -7,6 +7,7 @@
 // SambaNova      | unlimited free tier | 500 tok/s  | cloud.sambanova.ai
 // Gemini         | 500 req/day         | 200 tok/s  | aistudio.google.com
 // OpenRouter     | 200 req/day free    | varies     | openrouter.ai
+// Ollama         | unlimited local     | depends    | ollama.ai (dev only)
 
 import Groq from 'groq-sdk'
 
@@ -158,22 +159,6 @@ async function chatWithOpenRouter(messages: ChatMessage[]): Promise<{ answer: st
   return { answer: text, provider: 'OpenRouter Llama3.3-70B' }
 }
 
-// -- Mistral (free tier - mistral.ai) ----------------------------------------
-async function chatWithMistral(messages: ChatMessage[]): Promise<{ answer: string; provider: string }> {
-  const apiKey = process.env.MISTRAL_API_KEY
-  if (!apiKey) throw new Error('MISTRAL_API_KEY not set')
-  const res = await fetch('https://api.mistral.ai/v1/chat/completions', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${apiKey}` },
-    body: JSON.stringify({ model: 'mistral-small-latest', messages, max_tokens: 2048 }),
-  })
-  if (!res.ok) throw new Error(`Mistral error: ${res.status}`)
-  const data = await res.json()
-  const answer = data.choices?.[0]?.message?.content?.trim()
-  if (!answer) throw new Error('Mistral returned empty response')
-  return { answer, provider: 'Mistral Small' }
-}
-
 // -- Ollama local fallback ------------------------------------------------------
 async function chatWithOllama(messages: ChatMessage[]): Promise<{ answer: string; provider: string }> {
   const baseUrl = process.env.OLLAMA_BASE_URL || 'http://127.0.0.1:11434'
@@ -197,10 +182,10 @@ async function chatWithOllama(messages: ChatMessage[]): Promise<{ answer: string
 // -- Main cascade --------------------------------------------------------------
 export async function chat(messages: ChatMessage[]): Promise<{ answer: string; provider: string }> {
 
-  // 1. Cerebras - fastest, 1M tokens/day free
-  if (Date.now() >= cerebrasRateLimitUntil && process.env.CEREBRAS_API_KEY) {
-    try { console.log('>> Trying Cerebras...'); return await chatWithCerebras(messages) }
-    catch (err) { console.warn('WARN: Cerebras failed:', err instanceof Error ? err.message : err) }
+  // 1. SambaNova - primary (Cerebras requires billing setup; swap back when billing added)
+  if (Date.now() >= sambanovaRateLimitUntil && process.env.SAMBANOVA_API_KEY) {
+    try { console.log('>> Trying SambaNova...'); return await chatWithSambaNova(messages) }
+    catch (err) { console.warn('WARN: SambaNova failed:', err instanceof Error ? err.message : err) }
   }
 
   // 2. Groq - fast, 100K tokens/day free
@@ -213,10 +198,10 @@ export async function chat(messages: ChatMessage[]): Promise<{ answer: string; p
     }
   }
 
-  // 3. SambaNova - generous free tier, no hard daily limit
-  if (Date.now() >= sambanovaRateLimitUntil && process.env.SAMBANOVA_API_KEY) {
-    try { console.log('>> Trying SambaNova...'); return await chatWithSambaNova(messages) }
-    catch (err) { console.warn('WARN: SambaNova failed:', err instanceof Error ? err.message : err) }
+  // 3. Cerebras (add billing at cloud.cerebras.ai to activate - fastest 2600 tok/s)
+  if (Date.now() >= cerebrasRateLimitUntil && process.env.CEREBRAS_API_KEY) {
+    try { console.log('>> Trying Cerebras...'); return await chatWithCerebras(messages) }
+    catch (err) { console.warn('WARN: Cerebras failed:', err instanceof Error ? err.message : err) }
   }
 
   // 4. Gemini - 500 req/day free
@@ -233,14 +218,7 @@ export async function chat(messages: ChatMessage[]): Promise<{ answer: string; p
     catch (err) { console.warn('WARN: OpenRouter failed:', err instanceof Error ? err.message : err) }
   }
 
-
-  // 6. Mistral - free tier via La Plateforme
-  if (process.env.MISTRAL_API_KEY) {
-    try { console.log('>> Trying Mistral...'); return await chatWithMistral(messages) }
-    catch (err) { console.warn('WARN: Mistral failed:', err instanceof Error ? err.message : err) }
-  }
-
-  // 7. Ollama
+  // 6. Ollama - local dev only
   try { console.log('>> Trying Ollama (local)...'); return await chatWithOllama(messages) }
   catch (err) { console.warn('WARN: Ollama failed:', err instanceof Error ? err.message : err) }
 
