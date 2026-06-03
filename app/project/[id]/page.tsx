@@ -2,6 +2,8 @@
 "use client";
 
 import ReactMarkdown from 'react-markdown'
+import remarkMath from 'remark-math'
+import rehypeKatex from 'rehype-katex'
 import { useEffect, useRef, useState, useCallback } from "react";
 import ThemeToggle from "@/app/components/ThemeToggle";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
@@ -12,6 +14,62 @@ type ExploreResource = {
   researchSuggestions: { label: string; url: string }[]
 }
 
+// -- MermaidDiagram component --------------------------------------------------
+// Renders ```mermaid code blocks as SVG diagrams client-side, free, no API
+function MermaidDiagram({ chart }: { chart: string }) {
+  const ref = useRef<HTMLDivElement>(null)
+  const [svg, setSvg] = useState<string>('')
+  const [error, setError] = useState<string>('')
+
+  useEffect(() => {
+    let cancelled = false
+    async function render() {
+      try {
+        const mermaid = (await import('mermaid')).default
+        mermaid.initialize({
+          startOnLoad: false,
+          theme: 'dark',
+          themeVariables: {
+            primaryColor: '#2f81f7',
+            primaryTextColor: '#e6edf3',
+            primaryBorderColor: '#30363d',
+            lineColor: '#8b949e',
+            secondaryColor: '#1e2430',
+            tertiaryColor: '#161b22',
+            background: '#0d1117',
+            mainBkg: '#161b22',
+            nodeBorder: '#30363d',
+          }
+        })
+        const id = 'mermaid-' + Math.random().toString(36).slice(2)
+        const { svg: rendered } = await mermaid.render(id, chart)
+        if (!cancelled) setSvg(rendered)
+      } catch (err: any) {
+        if (!cancelled) setError(err.message || 'Diagram render failed')
+      }
+    }
+    render()
+    return () => { cancelled = true }
+  }, [chart])
+
+  if (error) {
+    return (
+      <pre style={{ color: 'var(--text-muted)', fontSize: 12, padding: 8, background: 'var(--ai-bubble-bg)', borderRadius: 6 }}>
+        {chart}
+      </pre>
+    )
+  }
+  if (!svg) {
+    return <div style={{ color: 'var(--text-muted)', fontSize: 12, padding: 8 }}>Rendering diagram...</div>
+  }
+  return (
+    <div
+      style={{ overflowX: 'auto', margin: '12px 0', borderRadius: 8, padding: 12, background: 'var(--ai-bubble-bg)' }}
+      dangerouslySetInnerHTML={{ __html: svg }}
+    />
+  )
+}
+// KaTeX CSS is loaded via CDN in the ReactMarkdown render below
 export default function ProjectPage() {
   const params = useParams();
   const router = useRouter();
@@ -284,7 +342,7 @@ export default function ProjectPage() {
             <label style={V.uploadBtn}
               onMouseEnter={e => { (e.currentTarget as HTMLLabelElement).style.borderColor = "var(--accent)"; (e.currentTarget as HTMLLabelElement).style.color = "var(--accent)"; }}
               onMouseLeave={e => { (e.currentTarget as HTMLLabelElement).style.borderColor = "var(--border)"; (e.currentTarget as HTMLLabelElement).style.color = "var(--text-secondary)"; }}>
-              <input type="file" multiple accept=".pdf,.docx,.txt,.md" onChange={uploadFile} style={{ display: "none" }} />
+              <input type="file" multiple accept=".pdf,.docx,.pptx,.xlsx,.xls,.txt,.md,.csv,.json" onChange={uploadFile} style={{ display: "none" }} />
               {uploading ? "Uploading..." : "+ Upload material"}
             </label>
           </div>
@@ -356,7 +414,32 @@ export default function ProjectPage() {
                               <span style={V.providerChip}>{msg.provider}</span>
                             )}
                           </div>
-                          <ReactMarkdown components={markdownComponents}>
+                          <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" />
+                          <ReactMarkdown
+                            remarkPlugins={[remarkMath]}
+                            rehypePlugins={[rehypeKatex]}
+                            components={{
+                              ...markdownComponents,
+                              code({ node, className, children, ...props }: any) {
+                                const language = className?.replace('language-', '') || ''
+                                const codeStr = String(children).trim()
+                                if (language === 'mermaid') {
+                                  return <MermaidDiagram chart={codeStr} />
+                                }
+                                return (
+                                  <code className={className} {...props} style={{
+                                    background: 'var(--ai-bubble-bg)',
+                                    padding: '2px 6px',
+                                    borderRadius: 4,
+                                    fontSize: 13,
+                                    fontFamily: 'monospace',
+                                  }}>
+                                    {children}
+                                  </code>
+                                )
+                              }
+                            }}
+                          >
                             {getContent(msg)}
                           </ReactMarkdown>
 

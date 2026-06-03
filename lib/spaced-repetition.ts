@@ -20,21 +20,26 @@ export function calculateNextReview(
   let intervalDays = 1
   let newConfidence = currentConfidence
 
+  // Quiz-mode spaced repetition intervals (not flashcard mode)
+  // 'again' = wrong answer: review tomorrow
+  // 'hard'  = barely passed: review in 2 days
+  // 'good'  = passed well: review in 3-7 days (grows with streak)
+  // 'easy'  = perfect score: review in 7-14 days (grows with streak)
   switch (rating) {
     case 'again':
-      intervalDays = 0.007 // 10 minutes
+      intervalDays = 1  // review tomorrow - wrong answers need next-day revision
       newConfidence = Math.max(0, currentConfidence - 20)
       break
     case 'hard':
-      intervalDays = 1
+      intervalDays = 2
       newConfidence = Math.max(0, currentConfidence - 5)
       break
     case 'good':
-      intervalDays = Math.max(1, timesReviewed * 1.5)
+      intervalDays = Math.max(3, timesReviewed * 1.5)
       newConfidence = Math.min(100, currentConfidence + 10)
       break
     case 'easy':
-      intervalDays = Math.max(3, timesReviewed * 2.5)
+      intervalDays = Math.max(7, timesReviewed * 2.5)
       newConfidence = Math.min(100, currentConfidence + 20)
       break
   }

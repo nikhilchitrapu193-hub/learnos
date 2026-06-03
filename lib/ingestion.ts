@@ -59,6 +59,78 @@ function extractText(buffer: Buffer): string {
   return buffer.toString('utf-8')
 }
 
+// -- Excel (.xlsx, .xls) ----------------------------------------
+async function extractXlsx(buffer: Buffer): Promise<string> {
+  const XLSX = await import('xlsx')
+  const workbook = XLSX.read(buffer, { type: 'buffer' })
+  const lines: string[] = []
+  for (const sheetName of workbook.SheetNames) {
+    const sheet = workbook.Sheets[sheetName]
+    const csv = XLSX.utils.sheet_to_csv(sheet)
+    if (csv.trim().length > 0) {
+      lines.push(`Sheet: ${sheetName}`)
+      lines.push(csv)
+    }
+  }
+  const text = lines.join('\n')
+  if (!text.trim()) throw new Error('Excel file appears empty or has no readable data')
+  console.log('Excel extracted: ' + text.length + ' chars from ' + workbook.SheetNames.length + ' sheets')
+  return text
+}
+
+// -- JSON -------------------------------------------------------
+function extractJson(buffer: Buffer): string {
+  try {
+    const raw = buffer.toString('utf-8')
+    const parsed = JSON.parse(raw)
+    // Convert JSON to readable text so it chunks/embeds well
+    return JSON.stringify(parsed, null, 2)
+  } catch {
+    throw new Error('Invalid JSON file - could not parse')
+  }
+}
+
+// -- PPTX (PowerPoint) -----------------------------------------
+async function extractPptx(buffer: Buffer): Promise<string> {
+  // PPTX is a ZIP containing XML slides - extract text from each slide
+  try {
+    const JSZip = (await import('jszip')).default
+    const zip = await JSZip.loadAsync(buffer)
+    const slideFiles = Object.keys(zip.files)
+      .filter(name => name.match(/^ppt\/slides\/slide\d+\.xml$/))
+      .sort((a, b) => {
+        const na = parseInt(a.match(/\d+/)?.[0] || '0')
+        const nb = parseInt(b.match(/\d+/)?.[0] || '0')
+        return na - nb
+      })
+
+    if (slideFiles.length === 0) throw new Error('No slides found in PPTX file')
+
+    const slideTexts: string[] = []
+    for (const slideFile of slideFiles) {
+      const xml = await zip.files[slideFile].async('string')
+      // Extract text between <a:t> tags (PowerPoint text nodes)
+      const matches = xml.match(/<a:t[^>]*>([^<]+)<\/a:t>/g) || []
+      const text = matches
+        .map(m => m.replace(/<[^>]+>/g, '').trim())
+        .filter(t => t.length > 0)
+        .join(' ')
+      if (text.trim()) {
+        const slideNum = slideFile.match(/\d+/)?.[0] || '?'
+        slideTexts.push(`Slide ${slideNum}: ${text}`)
+      }
+    }
+
+    const result = slideTexts.join('\n\n')
+    if (!result.trim()) throw new Error('PPTX extracted no text - slides may be image-only')
+    console.log('PPTX extracted: ' + result.length + ' chars from ' + slideFiles.length + ' slides')
+    return result
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : String(err)
+    throw new Error('PPTX extraction failed: ' + msg + '. Run: npm install jszip')
+  }
+}
+
 // -- Main: extract text from any file type ---------------------
 export async function extractTextFromFile(
   buffer: Buffer,
@@ -91,7 +163,29 @@ export async function extractTextFromFile(
     return extractText(buffer)
   }
 
-  throw new Error(`Unsupported file type: ${fileName}`)
+  if (
+    lower.endsWith('.xlsx') ||
+    lower.endsWith('.xls') ||
+    mimeType === 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' ||
+    mimeType === 'application/vnd.ms-excel'
+  ) {
+    return extractXlsx(buffer)
+  }
+
+  if (lower.endsWith('.json') || mimeType === 'application/json') {
+    return extractJson(buffer)
+  }
+
+  if (
+    lower.endsWith('.pptx') ||
+    mimeType === 'application/vnd.openxmlformats-officedocument.presentationml.presentation'
+  ) {
+    return extractPptx(buffer)
+  }
+
+  throw new Error(
+    `Unsupported file type: ${fileName}. Supported: PDF, DOCX, PPTX, XLSX, TXT, MD, CSV, JSON, images (JPG/PNG)`
+  )
 }
 
 // -- Check if file already ingested ----------------------------
