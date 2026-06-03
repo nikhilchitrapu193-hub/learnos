@@ -135,17 +135,9 @@ export default function QuizPage() {
       }),
     })
 
-    if (question.concept) {
-      await fetch("/api/concepts", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          projectId,
-          conceptName: question.concept,
-          rating: isCorrect ? "good" : "again",
-        }),
-      })
-    }
+    // NOTE: /api/concepts is NOT called here - quiz answers are handled by the PUT above
+    // which correctly tracks cumulative accuracy and sets next_review based on overall performance
+    // /api/concepts is only for chat-session concept tracking (called by project-chat route)
 
     if (isCorrect) setScore((s) => s + 1)
     setAnswers((prev) => [...prev, { correct: isCorrect, concept: question.concept }])
@@ -295,9 +287,10 @@ export default function QuizPage() {
                   let borderColor = "var(--border)"
                   let bgColor = "var(--bg-elevated)"
                   let textColor = "white"
+                  let optionPrefix = ''
                   if (showResult) {
-                    if (option === question.correct_answer) { borderColor = "var(--green)"; bgColor = "rgba(74,222,128,0.1)"; textColor = "var(--green)" }
-                    else if (option === selectedAnswer) { borderColor = "var(--red)"; bgColor = "rgba(248,113,113,0.1)"; textColor = "var(--red)" }
+                    if (option === question.correct_answer) { borderColor = "var(--green)"; bgColor = "rgba(74,222,128,0.1)"; textColor = "var(--green)"; optionPrefix = '[CORRECT] ' }
+                    else if (option === selectedAnswer) { borderColor = "var(--red)"; bgColor = "rgba(248,113,113,0.1)"; textColor = "var(--red)"; optionPrefix = '[WRONG] ' }
                   } else if (selectedAnswer === option) { borderColor = "var(--purple)"; bgColor = "rgba(167,139,250,0.12)" }
                   return (
                     <button key={i} onClick={() => !showResult && setSelectedAnswer(option)}
@@ -322,7 +315,8 @@ export default function QuizPage() {
 
             {showResult && (
               <div style={{ marginTop: 20, padding: "16px 20px", background: answers[answers.length-1]?.correct ? "rgba(74,222,128,0.1)" : "rgba(248,113,113,0.1)", border: `1px solid ${answers[answers.length-1]?.correct ? "rgba(74,222,128,0.18)" : "rgba(248,113,113,0.18)"}`, borderRadius: 12 }}>
-                <div style={{ fontSize: 14, fontWeight: "bold", color: answers[answers.length-1]?.correct ? "var(--green)" : "var(--red)", marginBottom: 8 }}>
+                <div style={{ fontSize: 14, fontWeight: "bold", color: answers[answers.length-1]?.correct ? "var(--green)" : "var(--red)", marginBottom: 8, display: "flex", alignItems: "center", gap: 6 }}>
+                  <span style={{ fontFamily: "monospace", fontSize: 16 }}>{answers[answers.length-1]?.correct ? "[+]" : "[x]"}</span>
                   {answers[answers.length-1]?.correct ? "Correct" : "Not quite - but that's how we learn"}
                 </div>
                 {!answers[answers.length-1]?.correct && (

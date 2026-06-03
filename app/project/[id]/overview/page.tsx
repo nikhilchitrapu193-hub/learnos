@@ -364,7 +364,7 @@ function OverviewPageInner() {
                 <div style={{ color: 'var(--text-secondary)', fontSize: 13, marginTop: 4 }}>Quiz Accuracy</div>
                 <div style={{ fontSize: 11, color: 'var(--text-muted)', marginTop: 8 }}>
                   {(data?.quiz.totalAttempted || 0) < 10
-                    ? `${10 - (data?.quiz.totalAttempted || 0)} more to unlock`
+                    ? `Answer ${10 - (data?.quiz.totalAttempted || 0)} more questions to see accuracy`
                     : `${data?.quiz.totalAttempted} questions attempted`}
                 </div>
               </div>

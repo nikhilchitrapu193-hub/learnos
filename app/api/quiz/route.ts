@@ -223,5 +223,19 @@ export async function PUT(req: Request) {
     }, { onConflict: 'project_id,topic_name' })
 
   if (error) return NextResponse.json({ error: error.message }, { status: 500 })
+
+  // Also write to quiz_history so overview accuracy stats work correctly
+  // quiz_history is read by overview API to compute the quiz accuracy percentage
+  await supabase.from('quiz_history').insert({
+    project_id: projectId,
+    topic: cleanTopic,
+    question: question || '',
+    user_answer: userAnswer || '',
+    correct_answer: correctAnswer || '',
+    was_correct: wasCorrect,
+    explanation: explanation || '',
+    created_at: new Date().toISOString(),
+  }).then(() => {}) // fire and forget - don't block the response
+
   return NextResponse.json({ success: true, newConfidence, nextReview })
 }

@@ -331,14 +331,23 @@ export default function ProjectPage() {
             Practice Quiz
           </button>
 
-          <div style={{ borderTop: "1px solid var(--border)", paddingTop: 16 }}>
+          <div style={{ borderTop: "1px solid var(--border)", paddingTop: 16, flex: 1, display: "flex", flexDirection: "column" as const, minHeight: 0 }}>
             <div style={V.sidebarSection}>Study materials</div>
-            {files.map(f => (
-              <div key={f.id} style={V.fileChip}>
-                <span style={V.fileChipName} title={f.file_name}>{f.file_name}</span>
-                <button onClick={() => deleteFile(f.id, f.file_url)} aria-label={`Remove ${f.file_name}`} style={{ background: "none", border: "none", color: "var(--text-muted)", cursor: "pointer", fontSize: 12, padding: 2, flexShrink: 0 }}>Remove</button>
-              </div>
-            ))}
+            {/* Scrollable file list - grows to fill space, scrolls when files overflow */}
+            <div style={{ flex: 1, overflowY: "auto" as const, minHeight: 0, marginBottom: 8, paddingRight: 2 }}>
+              {files.length === 0 && (
+                <div style={{ fontSize: 12, color: "var(--text-muted)", padding: "8px 0", lineHeight: 1.5 }}>
+                  No materials yet. Upload a PDF, Word doc, slides, or notes to begin.
+                </div>
+              )}
+              {files.map(f => (
+                <div key={f.id} style={V.fileChip}>
+                  <span style={V.fileChipName} title={f.file_name}>{f.file_name}</span>
+                  <button onClick={() => deleteFile(f.id, f.file_url)} aria-label={`Remove ${f.file_name}`} style={{ background: "none", border: "none", color: "var(--text-muted)", cursor: "pointer", fontSize: 12, padding: 2, flexShrink: 0 }}>Remove</button>
+                </div>
+              ))}
+            </div>
+            {/* Upload button stays pinned below the scroll area - always reachable */}
             <label style={V.uploadBtn}
               onMouseEnter={e => { (e.currentTarget as HTMLLabelElement).style.borderColor = "var(--accent)"; (e.currentTarget as HTMLLabelElement).style.color = "var(--accent)"; }}
               onMouseLeave={e => { (e.currentTarget as HTMLLabelElement).style.borderColor = "var(--border)"; (e.currentTarget as HTMLLabelElement).style.color = "var(--text-secondary)"; }}>
@@ -348,7 +357,7 @@ export default function ProjectPage() {
           </div>
 
           {currentTopic && (
-            <div style={{ marginTop: "auto", paddingTop: 16, borderTop: "1px solid var(--border)" }}>
+            <div style={{ paddingTop: 16, borderTop: "1px solid var(--border)", flexShrink: 0 }}>
               <div style={V.sidebarSection}>Current topic</div>
               <div style={{ fontSize: 13, color: "var(--accent)", fontWeight: 500 }}>{currentTopic}</div>
             </div>
