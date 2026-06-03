@@ -39,7 +39,10 @@ export async function POST(req: Request) {
     const count = questionCount || 10
     const diff = difficulty || 'mixed'
 
-    const query = cleanTopic
+    const isMultiTopicQuery = cleanTopic.includes(', ') || cleanTopic.includes(',')
+    const query = isMultiTopicQuery
+      ? cleanTopic.split(/,\s*/).slice(0, 3).map((t: string) => t.trim()).join(' AND ') + ' concepts principles'
+      : cleanTopic
       ? `${cleanTopic} definition concepts principles examples`
       : 'main concepts and important topics'
 
@@ -64,8 +67,18 @@ export async function POST(req: Request) {
     const otherTopics = coveredTopics.filter(t => t !== cleanTopic).slice(0, 2)
     const hasInterleaving = otherTopics.length > 0 && cleanTopic && !calibration
 
+    // Detect spaced repetition review mode: topic contains comma-separated topics
+    const isMultiTopicReview = cleanTopic.includes(', ') || cleanTopic.includes(',')
+    const reviewTopics = isMultiTopicReview
+      ? cleanTopic.split(/,\s*/).map((t: string) => t.trim()).filter(Boolean)
+      : []
+
     const topicInstruction = calibration
       ? `Generate ${count} calibration questions to assess the student's existing knowledge level. Mix easy, medium, and hard questions. Include only multiple_choice and true_false types (no short_answer).`
+      : isMultiTopicReview && reviewTopics.length > 0
+      ? `SPACED REPETITION REVIEW: The student previously answered questions wrong on these topics: ${reviewTopics.map((t: string) => '"' + t + '"').join(', ')}.
+Generate questions that specifically target the concepts the student got wrong. Distribute questions across all listed topics. Each question must clearly test understanding of the specific topic it covers.
+Focus on: common misconceptions, precise definitions, application in real scenarios.`
       : cleanTopic
       ? hasInterleaving
         ? `This is an INTERLEAVED quiz. Mix questions:\n- Primary topic (60%): "${cleanTopic}"\n- Review topics (40%): ${otherTopics.map(t => '"' + t + '"').join(', ')}`

@@ -67,13 +67,20 @@ export default function QuizPage() {
     }
   }, [projectId])
 
+  // Derived from URL params - computed at component level so JSX can access them
+  const urlTopicRaw = searchParams.get('topic') || ''
+  const urlTopicsRaw = searchParams.get('topics') || ''
+  const reviewMode = searchParams.get('mode') === 'review'
+  const urlTopic = urlTopicsRaw
+    ? urlTopicsRaw.split(',').slice(0, 3).join(', ')
+    : urlTopicRaw
+
   useEffect(() => {
-    const urlTopic = searchParams.get('topic') || ''
     if (urlTopic && autoStartedTopic.current !== urlTopic) {
       autoStartedTopic.current = urlTopic
       startTopicQuiz(urlTopic)
     }
-  }, [searchParams, startTopicQuiz])
+  }, [searchParams, startTopicQuiz, urlTopic])
 
   async function generateQuiz() {
     setGenerating(true)
@@ -204,7 +211,7 @@ export default function QuizPage() {
         {!quiz && !generating && (
           <div style={{ background: "var(--bg-surface)", border: "1px solid #1e293b", borderRadius: 20, padding: 40 }}>
             <h2 style={{ margin: "0 0 8px", fontSize: 24 }}>
-              {topic ? `Quiz: ${topic}` : 'Start a Practice Session'}
+              {reviewMode ? 'Spaced Repetition Review' : topic ? `Quiz: ${topic}` : 'Start a Practice Session'}
             </h2>
             {topic && (
               <div style={{ marginBottom: 16, fontSize: 13, color: 'var(--purple)', background: 'rgba(167,139,250,0.12)', padding: '8px 14px', borderRadius: 8, display: 'inline-block', border: '1px solid #7c3aed33' }}>

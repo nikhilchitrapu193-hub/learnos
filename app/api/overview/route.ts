@@ -98,6 +98,7 @@ export async function GET(req: Request) {
       beginner: concepts.filter(c => c.confidence_score < 30).length,
       weak: weakConcepts.slice(0, 5),
       dueForReview: dueForReview.length,
+      dueTopics: dueForReview.map(c => c.topic_name).filter(Boolean),
       all: concepts,
     },
     quiz: {

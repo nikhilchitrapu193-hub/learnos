@@ -19,6 +19,7 @@ type OverviewData = {
     beginner: number
     weak: TopicPerformance[]
     dueForReview: number
+    dueTopics?: string[]
     all: TopicPerformance[]
   }
   quiz: {
@@ -497,7 +498,16 @@ function OverviewPageInner() {
                   </div>
                   {(data?.concepts.dueForReview || 0) > 0 ? (
                     <button
-                      onClick={() => router.push(`/project/${projectId}/quiz`)}
+                      onClick={() => {
+                        const topics = data?.concepts.dueTopics || []
+                        if (topics.length === 1) {
+                          router.push(`/project/${projectId}/quiz?topic=${encodeURIComponent(topics[0])}&mode=review`)
+                        } else if (topics.length > 1) {
+                          router.push(`/project/${projectId}/quiz?topics=${encodeURIComponent(topics.join(','))}&mode=review`)
+                        } else {
+                          router.push(`/project/${projectId}/quiz`)
+                        }
+                      }}
                       style={{ width: '100%', padding: '12px', background: 'var(--purple)', border: 'none', borderRadius: 10, color: 'var(--text-primary)', fontWeight: 'bold', cursor: 'pointer', fontSize: 14 }}
                     >
                       Review {data?.concepts.dueForReview} concepts now
