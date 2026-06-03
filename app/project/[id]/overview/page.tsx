@@ -91,6 +91,12 @@ function OverviewPageInner() {
   const [project, setProject] = useState<Project | null>(null)
   const [loading, setLoading] = useState(true)
   const [resetting, setResetting] = useState(false)
+  const [editingProfile, setEditingProfile] = useState(false)
+  const [profileForm, setProfileForm] = useState({
+    goal: '', examDate: '', background: '', selfLevel: '',
+    learningStyle: 'balanced', timePerDay: '30', dyslexia: false,
+  })
+  const [savingProfile, setSavingProfile] = useState(false)
   const [roadmap, setRoadmap] = useState<Roadmap | null>(null)
   const [roadmapLoading, setRoadmapLoading] = useState(false)
   const [roadmapError, setRoadmapError] = useState<string | null>(null)
@@ -148,6 +154,50 @@ function OverviewPageInner() {
       void Promise.resolve().then(() => loadRoadmap())
     }
   }, [activeTab, loadRoadmap, roadmap, roadmapLoading, roadmapError])
+
+  async function saveProfile() {
+    if (!projectId) return
+    setSavingProfile(true)
+    try {
+      await fetch('/api/learner-profile', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          projectId,
+          exam_goal: profileForm.goal || null,
+          exam_date: profileForm.examDate || null,
+          background: profileForm.background || null,
+          self_reported_level: profileForm.selfLevel || null,
+          learning_style: profileForm.learningStyle,
+          dyslexia_mode: profileForm.dyslexia,
+          // NOTE: detected_level is intentionally NOT updated here
+          // The system auto-detects level from quiz performance and keeps it
+        }),
+      })
+      setEditingProfile(false)
+      window.location.reload()
+    } catch {
+      alert('Failed to save profile. Please try again.')
+    } finally {
+      setSavingProfile(false)
+    }
+  }
+
+  function openEditProfile() {
+    // Pre-fill form with existing data if available
+    if (data) {
+      setProfileForm({
+        goal: '',
+        examDate: '',
+        background: '',
+        selfLevel: '',
+        learningStyle: 'balanced',
+        timePerDay: '30',
+        dyslexia: false,
+      })
+    }
+    setEditingProfile(true)
+  }
 
   async function handleReset(type: 'chat' | 'quiz' | 'concepts' | 'full') {
     const labels: Record<string, string> = {
@@ -511,6 +561,108 @@ function OverviewPageInner() {
                       </div>
                     ))}
                   </div>
+                </div>
+
+                {/* Edit Learning Profile */}
+                <div style={{ background: 'var(--bg-surface)', border: '1px solid var(--border)', borderRadius: 16, padding: 24, marginBottom: 16 }}>
+                  <h3 style={{ margin: '0 0 6px', fontSize: 16, color: 'var(--text-primary)' }}>Learning Profile</h3>
+                  <p style={{ fontSize: 12, color: 'var(--text-muted)', marginBottom: 16, lineHeight: 1.6 }}>
+                    Update your exam goal, study preferences, and learning style. Your AI-detected level is preserved automatically.
+                  </p>
+                  {!editingProfile ? (
+                    <button
+                      onClick={openEditProfile}
+                      style={{ padding: '10px 16px', background: 'var(--blue)', border: 'none', borderRadius: 10, color: 'white', cursor: 'pointer', fontSize: 13, fontWeight: 600 }}
+                    >
+                      Edit Learning Profile
+                    </button>
+                  ) : (
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+                      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
+                        <div>
+                          <label style={{ fontSize: 12, color: 'var(--text-muted)', display: 'block', marginBottom: 4 }}>Exam goal</label>
+                          <input
+                            value={profileForm.goal}
+                            onChange={e => setProfileForm(f => ({ ...f, goal: e.target.value }))}
+                            placeholder="e.g. Pass Six Sigma Yellow Belt"
+                            style={{ width: '100%', padding: '8px 12px', background: 'var(--bg-main)', border: '1px solid var(--border)', borderRadius: 8, color: 'var(--text-primary)', fontSize: 13, boxSizing: 'border-box' as const }}
+                          />
+                        </div>
+                        <div>
+                          <label style={{ fontSize: 12, color: 'var(--text-muted)', display: 'block', marginBottom: 4 }}>Exam date (optional)</label>
+                          <input
+                            type="date"
+                            value={profileForm.examDate}
+                            onChange={e => setProfileForm(f => ({ ...f, examDate: e.target.value }))}
+                            style={{ width: '100%', padding: '8px 12px', background: 'var(--bg-main)', border: '1px solid var(--border)', borderRadius: 8, color: 'var(--text-primary)', fontSize: 13, boxSizing: 'border-box' as const }}
+                          />
+                        </div>
+                        <div>
+                          <label style={{ fontSize: 12, color: 'var(--text-muted)', display: 'block', marginBottom: 4 }}>Your background / job role</label>
+                          <input
+                            value={profileForm.background}
+                            onChange={e => setProfileForm(f => ({ ...f, background: e.target.value }))}
+                            placeholder="e.g. Mechanical engineer"
+                            style={{ width: '100%', padding: '8px 12px', background: 'var(--bg-main)', border: '1px solid var(--border)', borderRadius: 8, color: 'var(--text-primary)', fontSize: 13, boxSizing: 'border-box' as const }}
+                          />
+                        </div>
+                        <div>
+                          <label style={{ fontSize: 12, color: 'var(--text-muted)', display: 'block', marginBottom: 4 }}>Daily study time (minutes)</label>
+                          <select
+                            value={profileForm.timePerDay}
+                            onChange={e => setProfileForm(f => ({ ...f, timePerDay: e.target.value }))}
+                            style={{ width: '100%', padding: '8px 12px', background: 'var(--bg-main)', border: '1px solid var(--border)', borderRadius: 8, color: 'var(--text-primary)', fontSize: 13 }}
+                          >
+                            {['15','20','30','45','60','90'].map(m => (
+                              <option key={m} value={m}>{m} min/day</option>
+                            ))}
+                          </select>
+                        </div>
+                      </div>
+                      <div>
+                        <label style={{ fontSize: 12, color: 'var(--text-muted)', display: 'block', marginBottom: 8 }}>Learning style</label>
+                        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' as const }}>
+                          {[
+                            { value: 'balanced', label: 'Balanced' },
+                            { value: 'example-first', label: 'Examples first' },
+                            { value: 'text-heavy', label: 'Detailed text' },
+                            { value: 'analogy-based', label: 'Analogies' },
+                          ].map(opt => (
+                            <button
+                              key={opt.value}
+                              onClick={() => setProfileForm(f => ({ ...f, learningStyle: opt.value }))}
+                              style={{ padding: '6px 14px', borderRadius: 20, border: '1px solid var(--border)', background: profileForm.learningStyle === opt.value ? 'var(--blue)' : 'var(--bg-main)', color: profileForm.learningStyle === opt.value ? 'white' : 'var(--text-secondary)', fontSize: 12, cursor: 'pointer' }}
+                            >
+                              {opt.label}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                      <label style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13, color: 'var(--text-secondary)', cursor: 'pointer' }}>
+                        <input
+                          type="checkbox"
+                          checked={profileForm.dyslexia}
+                          onChange={e => setProfileForm(f => ({ ...f, dyslexia: e.target.checked }))}
+                        />
+                        Dyslexia-friendly mode (shorter sentences, more bullet points)
+                      </label>
+                      <div style={{ display: 'flex', gap: 8 }}>
+                        <button
+                          onClick={saveProfile}
+                          disabled={savingProfile}
+                          style={{ padding: '10px 20px', background: 'var(--blue)', border: 'none', borderRadius: 10, color: 'white', cursor: 'pointer', fontSize: 13, fontWeight: 600 }}
+                        >
+                          {savingProfile ? 'Saving...' : 'Save changes'}
+                        </button>
+                        <button
+                          onClick={() => setEditingProfile(false)}
+                          style={{ padding: '10px 16px', background: 'transparent', border: '1px solid var(--border)', borderRadius: 10, color: 'var(--text-muted)', cursor: 'pointer', fontSize: 13 }}
+                        >
+                          Cancel
+                        </button>
+                      </div>
+                    </div>
+                  )}
                 </div>
 
                 {/* Reset Options */}
