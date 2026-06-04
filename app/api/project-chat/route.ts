@@ -148,6 +148,25 @@ export async function POST(req: Request) {
     const context = formatContextForPrompt(chunks)
     const pdfChunks = chunks.map(c => c.content)
 
+    // If zero chunks found, the PDFs may not have been ingested yet
+    // Return a helpful message instead of hallucinating general knowledge
+    if (chunks.length === 0) {
+      const noMaterialAnswer = `I don't have any indexed study materials for this course yet.
+
+**To fix this:**
+1. Go to the left sidebar and check if your files are listed under "Study materials"
+2. If files are listed but this message appears, click **Remove** on the file and **re-upload it** - the indexing may have failed silently
+3. If no files are listed, upload your study materials first
+
+Once your materials are indexed, I'll be able to teach from them directly.`
+      return NextResponse.json({
+        answer: noMaterialAnswer,
+        provider: 'system',
+        mode: teachingMode,
+        topic: 'Setup Required',
+      })
+    }
+
     //  Orchestrate 
     const result = await orchestrate({
       projectId,
