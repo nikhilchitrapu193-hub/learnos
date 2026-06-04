@@ -14,6 +14,7 @@ export default function Dashboard() {
   const [projectDescription, setProjectDescription] = useState("");
   const [creating, setCreating] = useState(false);
   const [showForm, setShowForm] = useState(false);
+  const [loaded, setLoaded] = useState(false);
 
   useEffect(() => { getUser(); fetchProjects(); }, []);
 
@@ -98,7 +99,7 @@ export default function Dashboard() {
         </div>
 
         <div style={C.grid}>
-          {projects.length === 0 && !loading && (
+          {projects.length === 0 && loaded && (
             <div style={{ gridColumn: "1 / -1", textAlign: "center", padding: "60px 24px", color: "var(--text-muted)" }}>
               <div style={{ fontSize: 48, marginBottom: 16 }}>[books]</div>
               <div style={{ fontSize: 18, fontWeight: 600, color: "var(--text-secondary)", marginBottom: 8 }}>No courses yet</div>
