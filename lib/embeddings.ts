@@ -1,91 +1,81 @@
 // lib/embeddings.ts
-// Uses Cohere Embed v4 (free, hosted, works on any cloud server)
-// Falls back to Ollama nomic-embed-text if COHERE_API_KEY is not set (dev only)
+// Primary:  Google Gemini text-embedding-004 (free, 1500 req/day, 768 dims, no monthly cap)
+// Fallback: Ollama nomic-embed-text (local dev only)
 //
-// Rate limiting: fully dynamic based on actual chunk count.
-// Math: each chunk = 800 chars / 4 = ~200 tokens
-// Cohere trial limit = 100K tokens/min
-// Target: stay under 60K tokens/min (40% safety margin)
-// Formula: delay = (batchSize * 200 / 60000) * 60 * 1000 ms
+// Why Gemini over Cohere:
+//   Cohere trial = 1000 calls/MONTH (burns out in 1-2 large PDF uploads)
+//   Gemini free  = 1500 calls/DAY  = 45000/month, no credit card, already in your stack
 
-export const EMBEDDING_DIMENSION = process.env.COHERE_API_KEY ? 1536 : 768
+export const EMBEDDING_DIMENSION = 768  // Gemini text-embedding-004 = 768 dims
 
-// Exponential backoff retry on transient provider failures
+// -- Retry with exponential backoff on transient errors -----------------------
 async function withRetry<T>(
   fn: () => Promise<T>,
-  maxAttempts = 5,
-  baseDelayMs = 20000
+  maxAttempts = 4,
+  baseDelayMs = 10000
 ): Promise<T> {
   let lastErr: Error = new Error('Unknown error')
   for (let attempt = 1; attempt <= maxAttempts; attempt++) {
     try {
       return await fn()
-    } catch (err: unknown) {
-      lastErr = err instanceof Error ? err : new Error(String(err))
-      const message = lastErr.message.toLowerCase()
-      const isQuotaExhausted =
-        message.includes('1000 api calls / month') ||
-        message.includes('monthly') ||
-        message.includes('trial key') ||
-        message.includes('quota')
-
-      if (isQuotaExhausted) throw lastErr
-
-      const isRetriable =
-        message.includes('429') ||
-        message.includes('500') ||
-        message.includes('502') ||
-        message.includes('503') ||
-        message.includes('504') ||
-        message.includes('rate limit') ||
-        message.includes('too many requests') ||
-        message.includes('internal server error') ||
-        message.includes('fetch failed') ||
-        message.includes('network')
-
-      if (!isRetriable || attempt === maxAttempts) throw err
-      const delay = baseDelayMs * attempt  // 20s, 40s, 60s, 80s
-      console.log(`  Embedding provider retry - waiting ${delay / 1000}s (attempt ${attempt}/${maxAttempts - 1})...`)
+    } catch (err: any) {
+      lastErr = err
+      const isTransient = err.message && (
+        err.message.includes('429') ||
+        err.message.includes('500') ||
+        err.message.includes('503') ||
+        err.message.includes('rate limit') ||
+        err.message.includes('quota') ||
+        err.message.includes('too many requests')
+      )
+      if (!isTransient || attempt === maxAttempts) throw err
+      const delay = baseDelayMs * attempt
+      console.log(`  Embedding retry ${attempt}/${maxAttempts - 1} - waiting ${delay / 1000}s...`)
       await new Promise(resolve => setTimeout(resolve, delay))
     }
   }
   throw lastErr
 }
 
-// -- Cohere embedding ----------------------------------------------------------
-async function embedWithCohere(texts: string[]): Promise<number[][]> {
-  const apiKey = process.env.COHERE_API_KEY
-  if (!apiKey) throw new Error('COHERE_API_KEY not set')
+// -- Google Gemini text-embedding-004 ----------------------------------------
+// Free: 1500 requests/day, 768 dimensions, no credit card required
+// Uses GEMINI_API_KEY which is already in your .env.local
+async function embedWithGemini(texts: string[]): Promise<number[][]> {
+  const apiKey = process.env.GEMINI_API_KEY
+  if (!apiKey) throw new Error('GEMINI_API_KEY not set')
 
-  const response = await fetch('https://api.cohere.com/v2/embed', {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${apiKey}`,
-    },
-    body: JSON.stringify({
-      texts,
-      model: 'embed-v4.0',
-      input_type: 'search_document',
-      embedding_types: ['float'],
-      output_dimension: 1536,
-    }),
-  })
+  const results: number[][] = []
 
-  if (!response.ok) {
-    const err = await response.text()
-    throw new Error(`Cohere embedding error ${response.status}: ${err}`)
+  for (const text of texts) {
+    const response = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/text-embedding-004:embedContent?key=${apiKey}`,
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          model: 'models/text-embedding-004',
+          content: { parts: [{ text }] },
+        }),
+      }
+    )
+
+    if (!response.ok) {
+      const err = await response.text()
+      throw new Error(`Gemini embedding error ${response.status}: ${err}`)
+    }
+
+    const data = await response.json()
+    const embedding = data.embedding?.values
+    if (!embedding || !Array.isArray(embedding)) {
+      throw new Error('Gemini returned unexpected embedding format')
+    }
+    results.push(embedding)
   }
 
-  const data = await response.json()
-  const embeddings = data.embeddings?.float
-  if (!embeddings || !Array.isArray(embeddings)) {
-    throw new Error('Cohere returned unexpected embedding format')
-  }
-  return embeddings
+  return results
 }
 
-// -- Ollama embedding (local fallback) -----------------------------------------
+// -- Ollama fallback (local dev only) ----------------------------------------
 async function embedWithOllama(text: string): Promise<number[]> {
   const baseUrl = process.env.OLLAMA_BASE_URL || 'http://127.0.0.1:11434'
   const response = await fetch(`${baseUrl}/api/embeddings`, {
@@ -98,57 +88,38 @@ async function embedWithOllama(text: string): Promise<number[]> {
   return data.embedding as number[]
 }
 
-// Compute the minimum delay (ms) needed between batches to stay
-// under the target token rate, regardless of PDF size.
-//
-// targetTokensPerMin = 60000 (60% of Cohere's 100K trial limit)
-// tokensPerChunk     = 200   (800 chars / 4 chars per token, conservative)
-// tokensPerBatch     = batchSize * tokensPerChunk
-// batchesPerMin      = targetTokensPerMin / tokensPerBatch
-// delayMs            = (60000 / batchesPerMin) = tokensPerBatch / targetTokensPerMin * 60000
-function computeDelay(batchSize: number): number {
-  const TOKENS_PER_CHUNK = 200
-  const TARGET_TOKENS_PER_MIN = 60000
-  const tokensPerBatch = batchSize * TOKENS_PER_CHUNK
-  const delayMs = Math.ceil((tokensPerBatch / TARGET_TOKENS_PER_MIN) * 60 * 1000)
-  return Math.max(delayMs, 500) // minimum 500ms between any batches
+// -- Compute safe delay between batches ---------------------------------------
+// Gemini free tier: 1500 req/day = ~1 req/58s sustained, but bursts are fine
+// Practical limit: ~5 req/sec before 429s
+// Strategy: 1 text per API call (Gemini embedContent takes 1 text at a time)
+// Batch "size" controls how many texts we send before pausing
+// Target: 3 req/sec = 333ms between calls (safe with margin)
+function computeDelay(): number {
+  return 350  // ms between each individual Gemini embedding call
 }
 
-// Pick batch size based on total chunks:
-// - Always use Cohere's max of 96 per request
-// - The delay will be computed dynamically to match rate limit
-// - For very large PDFs the delay increases automatically
+// Dynamic batch size based on total chunks (controls progress logging only)
 function computeBatchSize(totalChunks: number): number {
-  return Math.min(96, Math.max(1, totalChunks))
+  if (totalChunks <= 50)   return 20
+  if (totalChunks <= 200)  return 15
+  if (totalChunks <= 500)  return 10
+  if (totalChunks <= 1000) return 7
+  return 5
 }
 
-// -- Public API ----------------------------------------------------------------
+// -- Public API ---------------------------------------------------------------
 export async function generateEmbedding(text: string): Promise<number[]> {
-  if (process.env.COHERE_API_KEY) {
-    const results = await withRetry(() => embedWithCohere([text]))
+  if (process.env.GEMINI_API_KEY) {
+    const results = await withRetry(() => embedWithGemini([text]))
     return results[0]
   }
-  console.warn('  COHERE_API_KEY not set - falling back to Ollama embeddings (local only)')
+  console.warn('  GEMINI_API_KEY not set - falling back to Ollama (local only)')
   return embedWithOllama(text)
 }
 
-async function embedCohereBatchWithFallback(texts: string[]): Promise<number[][]> {
-  try {
-    return await withRetry(() => embedWithCohere(texts))
-  } catch (err) {
-    if (texts.length <= 1) throw err
-
-    const mid = Math.ceil(texts.length / 2)
-    console.warn(`  Embedding batch failed; retrying as ${mid} + ${texts.length - mid} smaller batches`)
-    const first = await embedCohereBatchWithFallback(texts.slice(0, mid))
-    const second = await embedCohereBatchWithFallback(texts.slice(mid))
-    return [...first, ...second]
-  }
-}
-
 export async function generateEmbeddingsBatch(texts: string[]): Promise<number[][]> {
-  if (!process.env.COHERE_API_KEY) {
-    console.warn('  COHERE_API_KEY not set - using Ollama (slow, local only)')
+  if (!process.env.GEMINI_API_KEY) {
+    console.warn('  GEMINI_API_KEY not set - using Ollama for batch embeddings (local only)')
     const results: number[][] = []
     for (const text of texts) {
       results.push(await embedWithOllama(text))
@@ -158,34 +129,34 @@ export async function generateEmbeddingsBatch(texts: string[]): Promise<number[]
 
   const total = texts.length
   const BATCH_SIZE = computeBatchSize(total)
-  const DELAY_MS = computeDelay(BATCH_SIZE)
-  const numBatches = Math.ceil(total / BATCH_SIZE)
-  const estMins = ((numBatches * DELAY_MS) / 60000).toFixed(1)
+  const DELAY_MS = computeDelay()
+  const numCalls = total  // 1 call per text for Gemini
+  const estMins = ((numCalls * DELAY_MS) / 60000).toFixed(1)
 
   console.log(
-    `  Embedding ${total} chunks | batch=${BATCH_SIZE} | delay=${DELAY_MS}ms | ` +
-    `~${numBatches} requests | est. ${estMins} min`
+    `  Embedding ${total} chunks via Gemini | ~${numCalls} API calls | est. ${estMins} min`
   )
 
   const results: number[][] = []
 
-  for (let i = 0; i < texts.length; i += BATCH_SIZE) {
-    const batch = texts.slice(i, i + BATCH_SIZE)
+  for (let i = 0; i < texts.length; i++) {
+    const embedding = await withRetry(async () => {
+      const res = await embedWithGemini([texts[i]])
+      return res[0]
+    })
+    results.push(embedding)
 
-    const embeddings = await embedCohereBatchWithFallback(batch)
-    results.push(...embeddings)
-
-    // Progress log every 20 batches
-    const batchNum = Math.floor(i / BATCH_SIZE) + 1
-    if (batchNum % 20 === 0) {
-      console.log(`  Progress: ${results.length}/${total} chunks embedded`)
+    // Progress log every BATCH_SIZE chunks
+    if ((i + 1) % BATCH_SIZE === 0) {
+      console.log(`  Progress: ${i + 1}/${total} chunks embedded`)
     }
 
-    if (i + BATCH_SIZE < texts.length) {
+    // Delay between calls to stay under rate limit
+    if (i < texts.length - 1) {
       await new Promise(resolve => setTimeout(resolve, DELAY_MS))
     }
   }
 
-  console.log(`  Done: ${results.length} chunks embedded`)
+  console.log(`  Done: ${results.length} chunks embedded via Gemini`)
   return results
 }
