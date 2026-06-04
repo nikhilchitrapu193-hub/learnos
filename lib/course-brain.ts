@@ -203,12 +203,12 @@ Rules:
   // -- Call 2: Gap analysis and lesson plan ---------------------------------
   const topicTitles = (syllabusData.syllabus || []).map((t: any) => t.title).join(', ')
 
-  const gapPrompt = `You are a Six Sigma curriculum analyst.
+  const gapPrompt = `You are a domain-neutral curriculum analyst. Analyze only the course represented by this project's uploaded study material.
 
 TOPICS COVERED IN THIS PDF: ${topicTitles}
 
 ${bokTopics.length > 0 ? `OFFICIAL EXAM BODY OF KNOWLEDGE (${examName}):
-${bokTopics.join(', ')}` : ''}
+${bokTopics.join(', ')}` : 'No official body of knowledge is configured for this course. Do not borrow topics from another course or certification.'}
 
 Return ONLY this JSON - no markdown, no explanation:
 {
@@ -220,8 +220,8 @@ Return ONLY this JSON - no markdown, no explanation:
 }
 
 Rules:
-- coverageGaps: topics in the official exam list that are NOT in the PDF topics above
-- supplementTopics: 3-5 additional useful topics
+- coverageGaps: if an official exam list is provided, include required topics that are NOT in the PDF topics above; otherwise return []
+- supplementTopics: 3-5 useful related topics only if they clearly belong to this same course
 - lessonPlan: optimal order accounting for prerequisites, one entry per topic`
 
   const gapResult = await chat([

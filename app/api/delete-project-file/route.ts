@@ -27,6 +27,11 @@ export async function POST(req: NextRequest) {
         .eq('project_id', fileRecord.project_id)
         .eq('file_name', fileRecord.file_name)
 
+      await Promise.all([
+        supabase.from('course_brain').delete().eq('project_id', fileRecord.project_id),
+        supabase.from('project_roadmaps').delete().eq('project_id', fileRecord.project_id),
+      ])
+
       // Delete from storage if path exists
       if (fileRecord.storage_path) {
         await supabase.storage
@@ -39,8 +44,9 @@ export async function POST(req: NextRequest) {
     await supabase.from('project_files').delete().eq('id', fileId)
 
     return NextResponse.json({ success: true })
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.log(error)
-    return NextResponse.json({ error: error.message }, { status: 500 })
+    const message = error instanceof Error ? error.message : 'Delete failed'
+    return NextResponse.json({ error: message }, { status: 500 })
   }
 }

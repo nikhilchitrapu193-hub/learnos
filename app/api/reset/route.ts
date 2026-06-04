@@ -11,7 +11,7 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: 'projectId and type required' }, { status: 400 })
     }
 
-    if (!['chat', 'quiz', 'concepts', 'full'].includes(type)) {
+    if (!['chat', 'quiz', 'concepts', 'full', 'hard'].includes(type)) {
       return NextResponse.json({ error: 'Invalid reset type' }, { status: 400 })
     }
 

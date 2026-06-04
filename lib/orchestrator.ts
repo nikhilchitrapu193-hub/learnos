@@ -313,19 +313,10 @@ export async function orchestrate(input: OrchestratorInput): Promise<Orchestrato
   const levelContext = buildLevelContext(profile)
 
   //  Load Course Brain 
-  let [courseBrainContext, courseBrainRaw] = await Promise.all([
+  const [courseBrainContext, courseBrainRaw] = await Promise.all([
     getCourseBrainContext(projectId).catch(() => ''),
     getCourseBrain(projectId).catch(() => null),
   ])
-
-  // Auto-rebuild brain in background if missing (stale brain was cleared, or first message)
-  // Does NOT block the response - next message will have the updated brain
-  if (!courseBrainRaw) {
-    const { buildCourseBrain } = await import('./course-brain')
-    buildCourseBrain(projectId, 'auto-rebuild', true)
-      .then(brain => { if (brain) console.log(`Brain auto-rebuilt for ${projectId}: ${brain.totalTopics} topics`) })
-      .catch(() => {})  // non-fatal
-  }
 
   //  Detect request intent 
   const q = question.toLowerCase().trim()
@@ -408,27 +399,10 @@ export async function orchestrate(input: OrchestratorInput): Promise<Orchestrato
   const taughtSummary = buildTaughtSummary(history)
   const lessonCount = history.filter(m => m.role === 'assistant').length
   const phaseInfo = (() => {
-    if (lastTopic) {
-      const lt = lastTopic.toLowerCase()
-      if (lt.includes('sipoc') || lt.includes('define') || lt.includes('scope') || lt.includes('charter')) {
-        return 'DMAIC Phase: DEFINE (Phase 1 of 5)  currently covering process definition tools'
-      }
-      if (lt.includes('measure') || lt.includes('gage') || lt.includes('capability') || lt.includes('baseline')) {
-        return 'DMAIC Phase: MEASURE (Phase 2 of 5)  currently covering data collection and measurement'
-      }
-      if (lt.includes('analyz') || lt.includes('fishbone') || lt.includes('pareto') || lt.includes('root cause') || lt.includes('five why')) {
-        return 'DMAIC Phase: ANALYZE (Phase 3 of 5)  currently covering root cause analysis'
-      }
-      if (lt.includes('improv') || lt.includes('kaizen') || lt.includes('solution') || lt.includes('poka')) {
-        return 'DMAIC Phase: IMPROVE (Phase 4 of 5)  currently covering solution implementation'
-      }
-      if (lt.includes('control') || lt.includes('spc') || lt.includes('control chart') || lt.includes('sustain')) {
-        return 'DMAIC Phase: CONTROL (Phase 5 of 5)  currently covering process control and sustainment'
-      }
-    }
     if (lessonCount === 0) return 'Phase: Not started yet  beginning of course'
-    if (lessonCount <= 3) return 'Early in the course  covering foundational Six Sigma concepts'
-    return `Lesson ${lessonCount}  progressing through the course material`
+    if (lastTopic) return `Current topic: ${lastTopic}. Lesson ${lessonCount} in this course.`
+    if (lessonCount <= 3) return 'Early in the course  covering foundational concepts from the uploaded materials'
+    return `Lesson ${lessonCount}  progressing through the uploaded course material`
   })()
 
   //  Conversational fast path 
@@ -499,7 +473,7 @@ Provide ONLY:
 - Each must mention the specific industry, what they did with ${lastTopic || 'this concept'}, and a measurable result
 - What went wrong or right in each case
 - One memorable statistic about ${lastTopic || 'this concept'}
-Every case study must directly relate to ${lastTopic || 'this topic'} - not Six Sigma in general.`
+Every case study must directly relate to ${lastTopic || 'this topic'} - not the overall course in general.`
     : ''
 
   const phaseInstruction = isPhaseQuestion

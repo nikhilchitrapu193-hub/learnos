@@ -160,7 +160,14 @@ export default function ProjectPage() {
       setSystemStatus(`Building course brain for ${file.name}...`);
       const rag = await fetch("/api/project-rag", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ pdfUrl: upData.fileUrl, projectId: id, fileName: upData.fileName || file.name }) });
       const ragData = await rag.json();
-      if (!rag.ok) alert(ragData.error || "Processing failed");
+      if (!rag.ok) {
+        await fetch("/api/delete-project-file", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ fileId: upData.fileId }),
+        }).catch(() => {});
+        alert(ragData.error || "Processing failed");
+      }
     }
     await loadFiles();
     setSystemStatus("Knowledge base ready");

@@ -48,9 +48,11 @@ export async function DELETE(
     supabase.from('project_chunks').delete().eq('project_id', id),
     supabase.from('project_files').delete().eq('project_id', id),
     supabase.from('concept_mastery').delete().eq('project_id', id),
+    supabase.from('topic_performance').delete().eq('project_id', id),
     supabase.from('quiz_history').delete().eq('project_id', id),
     supabase.from('learner_profiles').delete().eq('project_id', id),
     supabase.from('project_roadmaps').delete().eq('project_id', id),
+    supabase.from('course_brain').delete().eq('project_id', id),
     supabase.from('app_logs').delete().eq('project_id', id),
   ])
 

@@ -183,17 +183,17 @@ export async function executeMemoryOperation(
 // API-level reset options (called from Overview page buttons)
 export async function resetProjectData(
   projectId: string,
-  type: 'chat' | 'quiz' | 'concepts' | 'full'
+  type: 'chat' | 'quiz' | 'concepts' | 'full' | 'hard'
 ): Promise<void> {
   const supabase = getSupabaseAdmin()
 
-  if (type === 'chat' || type === 'full') {
+  if (type === 'chat' || type === 'full' || type === 'hard') {
     await supabase.from('project_messages').delete().eq('project_id', projectId)
   }
-  if (type === 'quiz' || type === 'concepts' || type === 'full') {
+  if (type === 'quiz' || type === 'concepts' || type === 'full' || type === 'hard') {
     await supabase.from('quiz_history').delete().eq('project_id', projectId)
   }
-  if (type === 'concepts' || type === 'full') {
+  if (type === 'concepts' || type === 'full' || type === 'hard') {
     await supabase.from('topic_performance').delete().eq('project_id', projectId)
   }
   if (type === 'quiz') {
@@ -210,13 +210,30 @@ export async function resetProjectData(
       })
       .eq('project_id', projectId)
   }
-  if (type === 'full') {
+  if (type === 'full' || type === 'hard') {
     await supabase.from('project_roadmaps').delete().eq('project_id', projectId)
     await supabase.from('course_brain').delete().eq('project_id', projectId)
     await supabase
       .from('learner_profiles')
       .update({ total_sessions: 0, weak_patterns: [], memory_hooks: [], interest_anchors: [] })
       .eq('project_id', projectId)
+  }
+  if (type === 'hard') {
+    const { data: files } = await supabase
+      .from('project_files')
+      .select('storage_path')
+      .eq('project_id', projectId)
+
+    const storagePaths = (files ?? [])
+      .map(file => file.storage_path)
+      .filter((path): path is string => Boolean(path))
+
+    if (storagePaths.length > 0) {
+      await supabase.storage.from('project-files').remove(storagePaths)
+    }
+
+    await supabase.from('project_chunks').delete().eq('project_id', projectId)
+    await supabase.from('project_files').delete().eq('project_id', projectId)
   }
 
   await logEvent('system', `RESET_${type.toUpperCase()}`, { projectId }, projectId)

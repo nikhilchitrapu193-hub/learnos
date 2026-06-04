@@ -3,7 +3,7 @@ import { NextResponse } from 'next/server'
 import { ingestFile } from '@/lib/ingestion'
 import { buildCourseBrain } from '@/lib/course-brain'
 
-export const maxDuration = 60
+export const maxDuration = 900
 
 export async function POST(req: Request) {
   try {
@@ -39,6 +39,11 @@ export async function POST(req: Request) {
     const lower = fileName.toLowerCase()
     let mimeType = 'application/pdf'
     if (lower.endsWith('.docx')) mimeType = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+    else if (lower.endsWith('.pptx')) mimeType = 'application/vnd.openxmlformats-officedocument.presentationml.presentation'
+    else if (lower.endsWith('.xlsx')) mimeType = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+    else if (lower.endsWith('.xls')) mimeType = 'application/vnd.ms-excel'
+    else if (lower.endsWith('.csv')) mimeType = 'text/csv'
+    else if (lower.endsWith('.json')) mimeType = 'application/json'
     else if (lower.endsWith('.txt') || lower.endsWith('.md')) mimeType = 'text/plain'
     else if (lower.match(/\.(jpg|jpeg)$/)) mimeType = 'image/jpeg'
     else if (lower.endsWith('.png')) mimeType = 'image/png'

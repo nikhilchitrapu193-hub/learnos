@@ -10,7 +10,7 @@
 
 export const EMBEDDING_DIMENSION = process.env.COHERE_API_KEY ? 1536 : 768
 
-// Exponential backoff retry on 429
+// Exponential backoff retry on transient provider failures
 async function withRetry<T>(
   fn: () => Promise<T>,
   maxAttempts = 5,
@@ -20,16 +20,32 @@ async function withRetry<T>(
   for (let attempt = 1; attempt <= maxAttempts; attempt++) {
     try {
       return await fn()
-    } catch (err: any) {
-      lastErr = err
-      const is429 = err.message && (
-        err.message.includes('429') ||
-        err.message.includes('rate limit') ||
-        err.message.includes('too many requests')
-      )
-      if (!is429 || attempt === maxAttempts) throw err
+    } catch (err: unknown) {
+      lastErr = err instanceof Error ? err : new Error(String(err))
+      const message = lastErr.message.toLowerCase()
+      const isQuotaExhausted =
+        message.includes('1000 api calls / month') ||
+        message.includes('monthly') ||
+        message.includes('trial key') ||
+        message.includes('quota')
+
+      if (isQuotaExhausted) throw lastErr
+
+      const isRetriable =
+        message.includes('429') ||
+        message.includes('500') ||
+        message.includes('502') ||
+        message.includes('503') ||
+        message.includes('504') ||
+        message.includes('rate limit') ||
+        message.includes('too many requests') ||
+        message.includes('internal server error') ||
+        message.includes('fetch failed') ||
+        message.includes('network')
+
+      if (!isRetriable || attempt === maxAttempts) throw err
       const delay = baseDelayMs * attempt  // 20s, 40s, 60s, 80s
-      console.log(`  Cohere 429 - waiting ${delay / 1000}s (attempt ${attempt}/${maxAttempts - 1})...`)
+      console.log(`  Embedding provider retry - waiting ${delay / 1000}s (attempt ${attempt}/${maxAttempts - 1})...`)
       await new Promise(resolve => setTimeout(resolve, delay))
     }
   }
@@ -103,14 +119,7 @@ function computeDelay(batchSize: number): number {
 // - The delay will be computed dynamically to match rate limit
 // - For very large PDFs the delay increases automatically
 function computeBatchSize(totalChunks: number): number {
-  // Cohere max = 96 per request
-  // For small PDFs, use larger batches (faster)
-  // For large PDFs, use smaller batches (more granular retry control)
-  if (totalChunks <= 50)  return 20
-  if (totalChunks <= 200) return 15
-  if (totalChunks <= 500) return 10
-  if (totalChunks <= 1000) return 7
-  return 5  // 500+ page textbooks
+  return Math.min(96, Math.max(1, totalChunks))
 }
 
 // -- Public API ----------------------------------------------------------------
@@ -121,6 +130,20 @@ export async function generateEmbedding(text: string): Promise<number[]> {
   }
   console.warn('  COHERE_API_KEY not set - falling back to Ollama embeddings (local only)')
   return embedWithOllama(text)
+}
+
+async function embedCohereBatchWithFallback(texts: string[]): Promise<number[][]> {
+  try {
+    return await withRetry(() => embedWithCohere(texts))
+  } catch (err) {
+    if (texts.length <= 1) throw err
+
+    const mid = Math.ceil(texts.length / 2)
+    console.warn(`  Embedding batch failed; retrying as ${mid} + ${texts.length - mid} smaller batches`)
+    const first = await embedCohereBatchWithFallback(texts.slice(0, mid))
+    const second = await embedCohereBatchWithFallback(texts.slice(mid))
+    return [...first, ...second]
+  }
 }
 
 export async function generateEmbeddingsBatch(texts: string[]): Promise<number[][]> {
@@ -149,7 +172,7 @@ export async function generateEmbeddingsBatch(texts: string[]): Promise<number[]
   for (let i = 0; i < texts.length; i += BATCH_SIZE) {
     const batch = texts.slice(i, i + BATCH_SIZE)
 
-    const embeddings = await withRetry(() => embedWithCohere(batch))
+    const embeddings = await embedCohereBatchWithFallback(batch)
     results.push(...embeddings)
 
     // Progress log every 20 batches

@@ -200,18 +200,22 @@ function OverviewPageInner() {
     setEditingProfile(true)
   }
 
-  async function handleReset(type: 'chat' | 'quiz' | 'concepts' | 'full') {
+  type ResetType = 'chat' | 'quiz' | 'concepts' | 'full' | 'hard'
+
+  async function handleReset(type: ResetType) {
     const labels: Record<string, string> = {
       chat: 'Clear chat history',
       quiz: 'Reset quiz scores',
       concepts: 'Reset concept map',
       full: 'Full reset (all progress)',
+      hard: 'Hard reset course',
     }
     const descriptions: Record<string, string> = {
       chat: 'This removes all conversation messages. Your uploaded files and concept map are kept.',
       quiz: 'This clears quiz history and accuracy stats. Your chat and concept map are kept.',
       concepts: 'This resets your concept mastery map and quiz history. Your chat history is kept.',
       full: 'This clears chat history, quiz scores, and concept map. Your uploaded PDFs and AI knowledge base are NOT deleted.',
+      hard: 'This deletes chat, quiz scores, concept map, generated AI brain, uploaded files, and indexed chunks for this course only.',
     }
 
     const confirmed = confirm(`${labels[type]}?\n\n${descriptions[type]}`)
@@ -679,14 +683,15 @@ function OverviewPageInner() {
                 <div style={{ background: 'var(--bg-surface)', border: '1px solid #ef444422', borderRadius: 16, padding: 24 }}>
                   <h3 style={{ margin: '0 0 6px', fontSize: 16, color: 'var(--red)' }}> Reset Options</h3>
                   <p style={{ fontSize: 12, color: 'var(--text-muted)', marginBottom: 16, lineHeight: 1.6 }}>
-                    Your uploaded PDFs and AI knowledge base are <strong style={{ color: 'var(--text-secondary)' }}>never deleted</strong> by these actions.
+                    Use hard reset when a course brain has been polluted by the wrong materials.
                   </p>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
                     {[
                       { label: 'Clear chat history', type: 'chat' as const, desc: 'Removes conversation messages' },
                       { label: 'Reset quiz scores', type: 'quiz' as const, desc: 'Clears quiz history' },
                       { label: 'Reset concept map', type: 'concepts' as const, desc: 'Clears mastery tracking' },
-                      { label: 'Full reset', type: 'full' as const, desc: 'Clears all progress data' },
+                      { label: 'Full reset', type: 'full' as const, desc: 'Clears progress, keeps files' },
+                      { label: 'Hard reset', type: 'hard' as const, desc: 'Deletes files and AI brain' },
                     ].map(item => (
                       <button
                         key={item.type}
