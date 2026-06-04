@@ -313,10 +313,19 @@ export async function orchestrate(input: OrchestratorInput): Promise<Orchestrato
   const levelContext = buildLevelContext(profile)
 
   //  Load Course Brain 
-  const [courseBrainContext, courseBrainRaw] = await Promise.all([
+  let [courseBrainContext, courseBrainRaw] = await Promise.all([
     getCourseBrainContext(projectId).catch(() => ''),
     getCourseBrain(projectId).catch(() => null),
   ])
+
+  // Auto-rebuild brain in background if missing (stale brain was cleared, or first message)
+  // Does NOT block the response - next message will have the updated brain
+  if (!courseBrainRaw) {
+    const { buildCourseBrain } = await import('./course-brain')
+    buildCourseBrain(projectId, 'auto-rebuild', true)
+      .then(brain => { if (brain) console.log(`Brain auto-rebuilt for ${projectId}: ${brain.totalTopics} topics`) })
+      .catch(() => {})  // non-fatal
+  }
 
   //  Detect request intent 
   const q = question.toLowerCase().trim()

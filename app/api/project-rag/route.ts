@@ -28,7 +28,7 @@ export async function POST(req: Request) {
     const contentType = fileResponse.headers.get('content-type') || ''
     if (contentType.includes('text/html')) {
       return NextResponse.json(
-        { error: 'Storage returned HTML instead of the file. Signed URL may have expired — try uploading again.' },
+        { error: 'Storage returned HTML instead of the file. Signed URL may have expired - try uploading again.' },
         { status: 500 }
       )
     }
@@ -46,12 +46,12 @@ export async function POST(req: Request) {
     // Step 1: Ingest into pgvector
     const result = await ingestFile(projectId, fileName, buffer, mimeType, false)
 
-    // Step 2: Build Course Brain automatically (non-blocking — runs after response if skipped)
+    // Step 2: Build Course Brain automatically (non-blocking - runs after response if skipped)
     // Only build if we actually ingested new chunks
     let brainStatus = 'skipped'
     if (!result.skipped) {
       try {
-        await buildCourseBrain(projectId, fileName)
+        await buildCourseBrain(projectId, fileName, true)  // force=true: rebuild whenever a new PDF is uploaded
         brainStatus = 'built'
       } catch (brainErr) {
         // Brain build failure should NOT fail the upload

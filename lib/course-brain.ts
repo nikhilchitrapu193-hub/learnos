@@ -293,7 +293,9 @@ export async function buildCourseBrain(
     throw new Error('No chunks found - ingest the file first')
   }
 
-  console.log(`Building course brain for ${fileName} (${chunks.length} chunks)...`)
+  // Brain reads ALL chunks from ALL uploaded files for this project
+  // fileName here is just the most recently uploaded file (for logging)
+  console.log(`Building course brain from ${chunks.length} total chunks across all uploaded files (latest: ${fileName})...`)
 
   const brain = await analyseWithAI(chunks, fileName)
 
@@ -304,7 +306,7 @@ export async function buildCourseBrain(
       {
         project_id: projectId,
         brain,
-        file_name: fileName,
+        file_name: fileName,  // most recently uploaded file
         total_topics: brain.totalTopics,
         subject: brain.subject,
         exam_name: brain.examName,
