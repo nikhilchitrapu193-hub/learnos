@@ -16,7 +16,7 @@ export async function GET(req: Request) {
 
   const supabase = getSupabaseAdmin()
 
-  // Check cache — use maybeSingle() not single() to avoid error when no row exists
+  // Check cache - use maybeSingle() not single() to avoid error when no row exists
   const { data: existing } = await supabase
     .from('project_roadmaps')
     .select('*')
@@ -58,7 +58,7 @@ ${sampleText}
 
 Extract all distinct topics from this material and order them from foundational to advanced.
 
-Return ONLY this JSON — no other text, no markdown, no code blocks:
+Return ONLY this JSON - no other text, no markdown, no code blocks:
 {"subject":"main subject name","description":"one sentence about what this covers","totalTopics":10,"topics":[{"id":1,"title":"short topic name","description":"one sentence","difficulty":"beginner","estimatedMinutes":15,"keywords":["key1","key2","key3"]},{"id":2,"title":"next topic","description":"one sentence","difficulty":"intermediate","estimatedMinutes":20,"keywords":["key1","key2"]}]}
 
 Rules:
@@ -77,7 +77,7 @@ Rules:
       { role: 'user', content: prompt },
     ])
 
-    // Clean response — strip any markdown fences the model might add
+    // Clean response - strip any markdown fences the model might add
     let cleaned = result.answer.trim()
     cleaned = cleaned.replace(/^```json\s*/i, '').replace(/^```\s*/i, '').replace(/```\s*$/i, '').trim()
 

@@ -1,4 +1,4 @@
-// app/api/delete/route.ts — BUG-001 fixed: use admin client not browser client
+// app/api/delete/route.ts - BUG-001 fixed: use admin client not browser client
 import { NextResponse } from 'next/server'
 import { getSupabaseAdmin } from '@/lib/supabase-admin'
 

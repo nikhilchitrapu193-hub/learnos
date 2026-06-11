@@ -41,9 +41,9 @@ export default function HealthPage() {
 
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 32 }}>
           <div>
-            <h1 style={{ margin: 0, fontSize: 24 }}>⚕️ LearnOS Health Check</h1>
+            <h1 style={{ margin: 0, fontSize: 24 }}>LearnOS Health Check</h1>
             <div style={{ color: '#64748b', fontSize: 13, marginTop: 4 }}>
-              Read-only system diagnostic — never modifies your data
+              Read-only system diagnostic - never modifies your data
             </div>
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
@@ -81,7 +81,7 @@ export default function HealthPage() {
             alignItems: 'center',
             gap: 12,
           }}>
-            <div style={{ fontSize: 32 }}>{allOk ? '✅' : '⚠️'}</div>
+            <div style={{ fontSize: 32 }}>{allOk ? 'OK' : 'WARN'}</div>
             <div>
               <div style={{ fontSize: 16, fontWeight: 'bold', color: allOk ? '#22c55e' : '#ef4444' }}>
                 {allOk ? 'All systems operational' : 'Some systems need attention'}
@@ -108,7 +108,7 @@ export default function HealthPage() {
                 gap: 12,
               }}
             >
-              <div style={{ fontSize: 18, flexShrink: 0 }}>{check.ok ? '✅' : '❌'}</div>
+              <div style={{ fontSize: 18, flexShrink: 0 }}>{check.ok ? 'OK' : 'X'}</div>
               <div style={{ flex: 1 }}>
                 <div style={{ fontSize: 13, fontWeight: 500, color: '#e2e8f0' }}>
                   {key.replace(/_/g, ' ').replace('table ', 'Table: ')}
@@ -142,11 +142,11 @@ export default function HealthPage() {
             border: '1px solid #334155',
             borderRadius: 16,
           }}>
-            <h3 style={{ margin: '0 0 16px', fontSize: 15 }}>🔧 How to fix common issues</h3>
+            <h3 style={{ margin: '0 0 16px', fontSize: 15 }}>How to fix common issues</h3>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 10, fontSize: 13, color: '#94a3b8', lineHeight: 1.7 }}>
               {!checks.ollama?.ok && (
                 <div>
-                  <strong style={{ color: '#f59e0b' }}>Ollama not running:</strong> Open a terminal and run <code style={{ background: '#1e293b', padding: '2px 6px', borderRadius: 4 }}>ollama serve</code> — keep that terminal open
+                  <strong style={{ color: '#f59e0b' }}>Ollama not running:</strong> Open a terminal and run <code style={{ background: '#1e293b', padding: '2px 6px', borderRadius: 4 }}>ollama serve</code> - keep that terminal open
                 </div>
               )}
               {!checks.embeddings?.ok && checks.ollama?.ok && (
@@ -174,7 +174,7 @@ export default function HealthPage() {
         )}
 
         <div style={{ marginTop: 24, fontSize: 12, color: '#334155', textAlign: 'center' }}>
-          This page only reads data — it never writes, fixes, or modifies anything automatically.
+          This page only reads data - it never writes, fixes, or modifies anything automatically.
           <br />Visit <strong style={{ color: '#475569' }}>localhost:3000/healthcheck</strong> any time to diagnose issues.
         </div>
       </div>

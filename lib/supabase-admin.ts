@@ -1,5 +1,5 @@
 // lib/supabase-admin.ts
-// SERVER ONLY — never import this in client components or pages
+// SERVER ONLY - never import this in client components or pages
 // The 'server-only' import will throw a build error if this is accidentally imported client-side
 import 'server-only'
 import { createClient } from '@supabase/supabase-js'

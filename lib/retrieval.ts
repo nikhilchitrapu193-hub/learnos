@@ -38,7 +38,7 @@ export async function retrieveStructuralContext(
 ): Promise<RetrievedChunk[]> {
   const supabase = getSupabaseAdmin()
 
-  // Fetch the first 60 chunks by index — these contain the TOC and chapter headers
+  // Fetch the first 60 chunks by index - these contain the TOC and chapter headers
   const { data, error } = await supabase
     .from('project_chunks')
     .select('id, content, file_name, chunk_index')

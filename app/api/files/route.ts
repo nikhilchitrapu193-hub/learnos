@@ -1,4 +1,4 @@
-// app/api/files/route.ts — BUG-002 fixed: use admin client not browser client
+// app/api/files/route.ts - BUG-002 fixed: use admin client not browser client
 import { NextResponse } from 'next/server'
 import { getSupabaseAdmin } from '@/lib/supabase-admin'
 

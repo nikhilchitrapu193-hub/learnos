@@ -31,13 +31,13 @@ export async function POST(req: Request) {
     // Use a signed URL (works whether bucket is public or private)
     const { data: signedData, error: signedError } = await supabase.storage
       .from('project-files')
-      .createSignedUrl(storagePath, 300) // 5 minute expiry — enough for ingestion
+      .createSignedUrl(storagePath, 300) // 5 minute expiry - enough for ingestion
 
     if (signedError || !signedData?.signedUrl) {
       return NextResponse.json({ error: 'Could not create signed URL' }, { status: 500 })
     }
 
-    // Store file record — keep original file name for display
+    // Store file record - keep original file name for display
     const { data: fileRecord, error: dbError } = await supabase
       .from('project_files')
       .insert({

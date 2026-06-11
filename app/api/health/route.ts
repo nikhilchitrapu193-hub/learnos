@@ -1,5 +1,5 @@
 // app/api/health/route.ts
-// Read-only health check — never modifies anything
+// Read-only health check - never modifies anything
 import { NextResponse } from 'next/server'
 import { getSupabaseAdmin } from '@/lib/supabase-admin'
 
@@ -33,7 +33,7 @@ export async function GET() {
       await supabase.from(table).select('id', { count: 'exact', head: true })
       checks[`table_${table}`] = { ok: true, detail: 'exists' }
     } catch (err) {
-      checks[`table_${table}`] = { ok: false, detail: `MISSING — run SQL migration` }
+      checks[`table_${table}`] = { ok: false, detail: `MISSING - run SQL migration` }
     }
   }
 
@@ -61,10 +61,10 @@ export async function GET() {
       detail: `Running. Models: ${models.join(', ') || 'none'}`,
     }
   } catch {
-    checks.ollama = { ok: false, detail: 'Not running — start with: ollama serve' }
+    checks.ollama = { ok: false, detail: 'Not running - start with: ollama serve' }
   }
 
-  // Check embeddings working — test whichever provider is configured
+  // Check embeddings working - test whichever provider is configured
   if (process.env.COHERE_API_KEY) {
     try {
       const res = await fetch('https://api.cohere.com/v2/embed', {
@@ -109,7 +109,7 @@ export async function GET() {
         checks.embeddings = { ok: false, detail: `Ollama HTTP ${res.status}` }
       }
     } catch (err) {
-      checks.embeddings = { ok: false, detail: 'Ollama not running — start with: ollama serve' }
+      checks.embeddings = { ok: false, detail: 'Ollama not running - start with: ollama serve' }
     }
   }
 
