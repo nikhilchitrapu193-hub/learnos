@@ -1,7 +1,7 @@
 // app/api/project-chat/route.ts
 import { NextResponse } from 'next/server'
 import { getSupabaseAdmin } from '@/lib/supabase-admin'
-import { retrieveContext, retrieveStructuralContext, formatContextForPrompt } from '@/lib/retrieval'
+import { retrieveContext, retrieveStructuralContext, retrieveFileContext, getProjectFileNames, formatContextForPrompt } from '@/lib/retrieval'
 import { orchestrate, TeachingMode } from '@/lib/orchestrator'
 import { logEvent } from '@/lib/logger'
 import { detectMemoryIntent, executeMemoryOperation } from '@/lib/memory-manager'
@@ -110,8 +110,28 @@ export async function POST(req: Request) {
     const lastAiMessage = historyMessages.filter(m => m.role === 'assistant').slice(-1)[0]
     const isStructuralQuery = /all topics|all units|full list|complete list|table of contents|entire course|all chapters|how many units|unit \d|chapter \d|next unit|syllabus|curriculum|what topics|list.*topics/i.test(question)
 
+    // Detect "what's in [filename]" type queries - check if question mentions
+    // an uploaded file name (or its name without extension), regardless of
+    // course subject. Generic across all courses.
+    let mentionedFile: string | null = null
+    const fileQueryPattern = /\.(pdf|docx?|pptx?|xlsx?|txt|csv|json)\b/i
+    if (fileQueryPattern.test(question) || /this (pdf|file|document|doc)|uploaded (this|the)|in (this|the) (file|document|pdf|doc)/i.test(question)) {
+      const fileNames = await getProjectFileNames(projectId)
+      const qLower = question.toLowerCase()
+      for (const fname of fileNames) {
+        const baseName = fname.replace(/\.[^.]+$/, '').toLowerCase()
+        const fnameLower = fname.toLowerCase()
+        if (qLower.includes(fnameLower) || (baseName.length > 4 && qLower.includes(baseName))) {
+          mentionedFile = fname
+          break
+        }
+      }
+    }
+
     let chunks
-    if (isStructuralQuery) {
+    if (mentionedFile) {
+      chunks = await retrieveFileContext(projectId, mentionedFile)
+    } else if (isStructuralQuery) {
       chunks = await retrieveStructuralContext(projectId)
     } else {
       let retrievalQuery = question

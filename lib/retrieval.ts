@@ -31,6 +31,42 @@ export async function retrieveContext(
   return (data ?? []) as RetrievedChunk[]
 }
 
+// For "what's in [filename]" type queries - retrieve chunks from a SPECIFIC file
+// by file_name, ordered by chunk_index, regardless of semantic similarity
+export async function retrieveFileContext(
+  projectId: string,
+  fileName: string,
+  limit = 30
+): Promise<RetrievedChunk[]> {
+  const supabase = getSupabaseAdmin()
+
+  const { data, error } = await supabase
+    .from('project_chunks')
+    .select('id, content, file_name, chunk_index')
+    .eq('project_id', projectId)
+    .eq('file_name', fileName)
+    .order('chunk_index', { ascending: true })
+    .limit(limit)
+
+  if (error) throw new Error(`File retrieval error: ${error.message}`)
+
+  return (data ?? []).map(c => ({ ...c, similarity: 1.0 })) as RetrievedChunk[]
+}
+
+// Get list of all distinct file names uploaded for this project
+export async function getProjectFileNames(projectId: string): Promise<string[]> {
+  const supabase = getSupabaseAdmin()
+
+  const { data, error } = await supabase
+    .from('project_chunks')
+    .select('file_name')
+    .eq('project_id', projectId)
+
+  if (error || !data) return []
+
+  return Array.from(new Set(data.map(d => d.file_name)))
+}
+
 // For broad structural queries (list all topics, table of contents, full overview)
 // fetch more chunks with a lower threshold so the full document structure is visible
 export async function retrieveStructuralContext(
