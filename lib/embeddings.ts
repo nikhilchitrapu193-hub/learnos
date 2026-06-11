@@ -31,6 +31,8 @@ async function withRetry<T>(
       // 429 = quota exhausted - do NOT retry, fall through to next provider
       const isQuota = err.message && (
         err.message.includes('429') ||
+        err.message.includes('403') ||
+        err.message.includes('401') ||
         err.message.includes('quota') ||
         err.message.includes('depleted') ||
         err.message.includes('RESOURCE_EXHAUSTED')
@@ -229,8 +231,13 @@ async function embedBatch(texts: string[]): Promise<number[][]> {
                       err.message?.includes('depleted') ||
                       err.message?.includes('RESOURCE_EXHAUSTED') ||
                       err.message?.includes('1000 API calls')
-      if (isSkip || isQuota) {
-        console.warn(`  ${provider.name} unavailable (${isQuota ? 'quota exhausted' : 'no key'}) - trying next...`)
+      const isAuthError = err.message?.includes('403') || err.message?.includes('401') ||
+                           err.message?.includes('cannot access this endpoint') ||
+                           err.message?.includes('Invalid API Key') ||
+                           err.message?.includes('invalid_api_key')
+      if (isSkip || isQuota || isAuthError) {
+        const reason = isQuota ? 'quota exhausted' : isAuthError ? 'invalid/wrong key' : 'no key'
+        console.warn(`  ${provider.name} unavailable (${reason}) - trying next...`)
         continue
       }
       throw err  // unexpected error - propagate
