@@ -1,11 +1,17 @@
 // lib/supabase.ts
-import { createClient } from '@supabase/supabase-js'
+// Browser client - now COOKIE-BASED via @supabase/ssr so the session is
+// readable by the server (middleware + route handlers). Previously this used
+// localStorage, which the server cannot see - that is why no API route could
+// authenticate the user.
+//
+// Same-origin fetch() calls send cookies automatically, so existing frontend
+// fetch calls need no changes - they will now carry the session.
+import { createBrowserClient } from '@supabase/ssr'
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!
 const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
 
-// Browser-safe client - used in client components
-export const supabase = createClient(supabaseUrl, supabaseAnonKey)
+export const supabase = createBrowserClient(supabaseUrl, supabaseAnonKey)
 
 export type Project = {
   id: string
