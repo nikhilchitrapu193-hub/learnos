@@ -105,6 +105,10 @@ export async function POST(req: Request) {
     const q = question.toLowerCase().trim()
     const isExplore = teachingMode === 'explore'
     const isDepthRequest = /in (more |greater |full )?depth|deeper|elaborate|expand|more detail|tell me more about|explain more|examples of/i.test(question)
+
+    // Detect "complete chapter / teach full chapter / all of chapter N" requests
+    // These need more chunks and a multi-part teaching instruction
+    const isChapterRequest = /complete (chapter|unit|topic|section)|full (chapter|unit|topic|section)|entire (chapter|unit|topic|section)|all of (chapter|unit|topic|section)|teach (me )?all|cover (all|everything|the whole|the entire)|page by page|section by section/i.test(question)
     const isContinuation = /^(next|yes|continue|go on|okay|ok|sure|and then|what('?s| is) next)$/i.test(q)
     const shortQuestion = question.trim().split(' ').length <= 5
     const lastAiMessage = historyMessages.filter(m => m.role === 'assistant').slice(-1)[0]
@@ -197,6 +201,7 @@ Once your materials are indexed, I'll be able to teach from them directly.`
       mode: teachingMode,
       lastTopic,
       quizContext: topicQuizContext,
+      isChapterRequest,
     })
 
     //  Save messages  BUG-010: only save if answer is non-empty 

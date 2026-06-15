@@ -20,6 +20,7 @@ export type OrchestratorInput = {
   lastTopic?: string | null
   quizContext?: string
   recentExamples?: string
+  isChapterRequest?: boolean
 }
 
 export type OrchestratorOutput = {
@@ -305,7 +306,7 @@ function formatStudyPlanAsMarkdown(plan: StudyPlan): string {
 }
 
 export async function orchestrate(input: OrchestratorInput): Promise<OrchestratorOutput> {
-  const { projectId, question, history, context, pdfChunks, mode = 'exam', lastTopic = null, quizContext = '', recentExamples = '' } = input
+  const { projectId, question, history, context, pdfChunks, mode = 'exam', lastTopic = null, quizContext = '', recentExamples = '', isChapterRequest = false } = input
   const startTime = Date.now()
 
   const profile = await getLearnerProfile(projectId)
@@ -465,6 +466,21 @@ Instead provide:
 - Anything NOT covered in the previous response`
     : ''
 
+  // Chapter mode: teach the FULL chapter section by section in one response
+  // Pulls more context and instructs the AI to go deep across all sub-topics
+  const chapterInstruction = isChapterRequest
+    ? `CHAPTER DEEP-DIVE MODE: The student wants to complete the ENTIRE chapter/topic comprehensively.
+Do NOT give a brief intro - cover EVERYTHING in the study materials for this topic.
+Structure your response as follows:
+1. Start with the chapter title and a 2-sentence overview
+2. For EACH sub-topic/section in the materials, teach it fully:
+   - Definition and explanation
+   - Key facts and exam points
+   - Example or application
+3. End with: "Chapter complete. Key concepts covered: [list them]. Ready to quiz? Type 'quiz me on [topic]'"
+IMPORTANT: Use ALL the context provided below. Do not skip any section. This is a complete chapter walkthrough, not a summary.`
+    : ''
+
   const exploreInstruction = includeExplore
     ? `EXPLORE MODE for topic: "${lastTopic || 'current topic'}"
 Do NOT repeat the definition or key points already taught about this topic.
@@ -488,6 +504,7 @@ ${levelContext}
 ${profileContext}
 ${firstLessonInstructions}
 ${depthInstruction}
+${chapterInstruction}
 ${exploreInstruction}
 ${phaseInstruction}
 ${diagnosticInjection}
