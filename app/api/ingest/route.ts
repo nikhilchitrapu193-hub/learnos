@@ -1,10 +1,13 @@
 // app/api/ingest/route.ts
 import { NextResponse } from 'next/server'
 import { ingestFile, getProjectFiles } from '@/lib/ingestion'
+import { requireUser } from '@/lib/auth'
 
 export const maxDuration = 60
 
 export async function POST(req: Request) {
+  const auth = await requireUser()
+  if (!auth.ok) return auth.response
   try {
     const formData = await req.formData()
     const projectId = formData.get('projectId') as string

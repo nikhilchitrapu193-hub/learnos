@@ -1,8 +1,11 @@
 // app/api/project-files/route.ts
 import { NextResponse } from 'next/server'
 import { getSupabaseAdmin } from '@/lib/supabase-admin'
+import { requireUser } from '@/lib/auth'
 
 export async function POST(req: Request) {
+  const auth = await requireUser()
+  if (!auth.ok) return auth.response
   try {
     const { projectId } = await req.json()
 

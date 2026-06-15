@@ -2,10 +2,13 @@
 import { NextResponse } from 'next/server'
 import { ingestFile } from '@/lib/ingestion'
 import { buildCourseBrain } from '@/lib/course-brain'
+import { requireUser } from '@/lib/auth'
 
 export const maxDuration = 900
 
 export async function POST(req: Request) {
+  const auth = await requireUser()
+  if (!auth.ok) return auth.response
   try {
     const { pdfUrl, projectId, fileName: passedFileName } = await req.json()
 

@@ -2,8 +2,11 @@
 // Read-only health check - never modifies anything
 import { NextResponse } from 'next/server'
 import { getSupabaseAdmin } from '@/lib/supabase-admin'
+import { requireUser } from '@/lib/auth'
 
 export async function GET() {
+  const auth = await requireUser()
+  if (!auth.ok) return auth.response
   const checks: Record<string, { ok: boolean; detail: string }> = {}
   const supabase = getSupabaseAdmin()
 

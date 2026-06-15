@@ -5,10 +5,13 @@ import { retrieveContext, retrieveStructuralContext, retrieveFileContext, getPro
 import { orchestrate, TeachingMode } from '@/lib/orchestrator'
 import { logEvent } from '@/lib/logger'
 import { detectMemoryIntent, executeMemoryOperation } from '@/lib/memory-manager'
+import { requireUser } from '@/lib/auth'
 
 export const maxDuration = 60
 
 export async function POST(req: Request) {
+  const auth = await requireUser()
+  if (!auth.ok) return auth.response
   try {
     const { projectId, question, mode } = await req.json()
 

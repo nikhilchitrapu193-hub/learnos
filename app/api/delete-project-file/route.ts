@@ -1,8 +1,11 @@
 // app/api/delete-project-file/route.ts
 import { NextRequest, NextResponse } from 'next/server'
 import { getSupabaseAdmin } from '@/lib/supabase-admin'
+import { requireUser } from '@/lib/auth'
 
 export async function POST(req: NextRequest) {
+  const auth = await requireUser()
+  if (!auth.ok) return auth.response
   try {
     const { fileId, fileUrl } = await req.json()
 

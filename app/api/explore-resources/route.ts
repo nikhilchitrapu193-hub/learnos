@@ -3,8 +3,11 @@
 // YouTube Data API v3 is FREE: 10,000 units/day, search = 100 units each = 100 free searches/day
 
 import { NextResponse } from 'next/server'
+import { requireUser } from '@/lib/auth'
 
 export async function GET(req: Request) {
+  const auth = await requireUser()
+  if (!auth.ok) return auth.response
   const { searchParams } = new URL(req.url)
   const topic = searchParams.get('topic')
   const subject = searchParams.get('subject') || ''

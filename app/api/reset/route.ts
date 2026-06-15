@@ -2,8 +2,11 @@
 import { NextResponse } from 'next/server'
 import { resetProjectData } from '@/lib/memory-manager'
 import { logEvent } from '@/lib/logger'
+import { requireUser } from '@/lib/auth'
 
 export async function POST(req: Request) {
+  const auth = await requireUser()
+  if (!auth.ok) return auth.response
   try {
     const { projectId, type } = await req.json()
 

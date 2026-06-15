@@ -1,8 +1,11 @@
 // app/api/learner-profile/route.ts
 import { NextResponse } from 'next/server'
 import { getLearnerProfile, updateLearnerProfile } from '@/lib/learner-profile'
+import { requireUser } from '@/lib/auth'
 
 export async function GET(req: Request) {
+  const auth = await requireUser()
+  if (!auth.ok) return auth.response
   const { searchParams } = new URL(req.url)
   const projectId = searchParams.get('projectId')
 
@@ -22,6 +25,8 @@ export async function GET(req: Request) {
 }
 
 export async function POST(req: Request) {
+  const auth = await requireUser()
+  if (!auth.ok) return auth.response
   try {
     const body = await req.json()
     const { projectId, ...updates } = body

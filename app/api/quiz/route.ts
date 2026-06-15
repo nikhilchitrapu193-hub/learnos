@@ -7,6 +7,7 @@ import { logEvent } from '@/lib/logger'
 import { calculateNextReview, quizAccuracyToRating } from '@/lib/spaced-repetition'
 import { normalizeTopicName } from '@/lib/topics'
 import { logError } from '@/lib/error-logger'
+import { requireUser } from '@/lib/auth'
 
 export const maxDuration = 60
 
@@ -26,6 +27,8 @@ type GeneratedQuiz = {
 
 // POST: generate quiz questions
 export async function POST(req: Request) {
+  const auth = await requireUser()
+  if (!auth.ok) return auth.response
   const { projectId, topic, difficulty, questionCount, calibration } = await req.json()
   const cleanTopic = normalizeTopicName(topic)
 

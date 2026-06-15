@@ -1,8 +1,11 @@
 // app/api/overview/route.ts
 import { NextResponse } from 'next/server'
 import { getSupabaseAdmin } from '@/lib/supabase-admin'
+import { requireUser } from '@/lib/auth'
 
 export async function GET(req: Request) {
+  const auth = await requireUser()
+  if (!auth.ok) return auth.response
   const { searchParams } = new URL(req.url)
   const projectId = searchParams.get('projectId')
 

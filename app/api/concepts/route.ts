@@ -5,9 +5,12 @@ import { getSupabaseAdmin } from '@/lib/supabase-admin'
 import { logEvent } from '@/lib/logger'
 import { calculateNextReview } from '@/lib/spaced-repetition'
 import { normalizeTopicName } from '@/lib/topics'
+import { requireUser } from '@/lib/auth'
 
 // GET: fetch all topics for a project (for spaced repetition queue and mastery map)
 export async function GET(req: Request) {
+  const auth = await requireUser()
+  if (!auth.ok) return auth.response
   const { searchParams } = new URL(req.url)
   const projectId = searchParams.get('projectId')
   const topic = normalizeTopicName(searchParams.get('topic')) // optional: get single topic
@@ -51,6 +54,8 @@ export async function GET(req: Request) {
 
 // POST: update topic after a review session (spaced repetition rating)
 export async function POST(req: Request) {
+  const authPost = await requireUser()
+  if (!authPost.ok) return authPost.response
   const { projectId, conceptName, rating, difficulty } = await req.json()
   const cleanConceptName = normalizeTopicName(conceptName)
 

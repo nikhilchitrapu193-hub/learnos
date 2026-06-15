@@ -2,8 +2,11 @@ import { NextResponse } from "next/server";
 import axios from "axios";
 
 import { selectModel } from "@/lib/modelRouter";
+import { requireUser } from "@/lib/auth";
 
 export async function POST(req: Request) {
+  const auth = await requireUser()
+  if (!auth.ok) return auth.response
   try {
     const body = await req.json();
 

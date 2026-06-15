@@ -4,8 +4,11 @@
 // This stub keeps the route alive without crashing the build
 
 import { NextResponse } from 'next/server'
+import { requireUser } from '@/lib/auth'
 
 export async function POST() {
+  const auth = await requireUser()
+  if (!auth.ok) return auth.response
   return NextResponse.json(
     { error: 'This endpoint is deprecated. Use /api/project-rag instead.' },
     { status: 410 }

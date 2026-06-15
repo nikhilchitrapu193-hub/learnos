@@ -3,10 +3,13 @@ import { NextResponse } from 'next/server'
 import { getSupabaseAdmin } from '@/lib/supabase-admin'
 import { chat } from '@/lib/ai'
 import { logEvent } from '@/lib/logger'
+import { requireUser } from '@/lib/auth'
 
 export const maxDuration = 60
 
 export async function GET(req: Request) {
+  const auth = await requireUser()
+  if (!auth.ok) return auth.response
   const { searchParams } = new URL(req.url)
   const projectId = searchParams.get('projectId')
 
