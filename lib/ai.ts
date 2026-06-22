@@ -24,9 +24,17 @@ export type ChatMessage = {
   content: string
 }
 
+// BYOK: optional per-user keys. When present, used INSTEAD of the shared env
+// key for that provider. Absent -> falls back to env (shared pool). This keeps
+// every existing caller working unchanged (the param is optional).
+export type UserKeys = {
+  groq?: string; sambanova?: string; cerebras?: string
+  gemini?: string; openrouter?: string
+}
+
 // -- Cerebras ------------------------------------------------------------------
-async function chatWithCerebras(messages: ChatMessage[]): Promise<{ answer: string; provider: string }> {
-  const apiKey = process.env.CEREBRAS_API_KEY
+async function chatWithCerebras(messages: ChatMessage[], userKeys: UserKeys = {}): Promise<{ answer: string; provider: string }> {
+  const apiKey = userKeys.cerebras || process.env.CEREBRAS_API_KEY
   if (!apiKey) throw new Error('CEREBRAS_API_KEY not set')
 
   const controller = new AbortController()
@@ -55,8 +63,10 @@ async function chatWithCerebras(messages: ChatMessage[]): Promise<{ answer: stri
 }
 
 // -- Groq ----------------------------------------------------------------------
-async function chatWithGroq(messages: ChatMessage[]): Promise<{ answer: string; provider: string }> {
-  const completion = await groq.chat.completions.create({
+async function chatWithGroq(messages: ChatMessage[], userKeys: UserKeys = {}): Promise<{ answer: string; provider: string }> {
+  // Use the user's key if provided, else the shared client.
+  const client = userKeys.groq ? new Groq({ apiKey: userKeys.groq }) : groq
+  const completion = await client.chat.completions.create({
     model: 'llama-3.3-70b-versatile',
     messages,
     temperature: 0.7,
@@ -67,8 +77,8 @@ async function chatWithGroq(messages: ChatMessage[]): Promise<{ answer: string; 
 
 // -- SambaNova - unlimited free tier, no daily limit ---------------------------
 // Sign up: cloud.sambanova.ai - free, no credit card, generous limits
-async function chatWithSambaNova(messages: ChatMessage[]): Promise<{ answer: string; provider: string }> {
-  const apiKey = process.env.SAMBANOVA_API_KEY
+async function chatWithSambaNova(messages: ChatMessage[], userKeys: UserKeys = {}): Promise<{ answer: string; provider: string }> {
+  const apiKey = userKeys.sambanova || process.env.SAMBANOVA_API_KEY
   if (!apiKey) throw new Error('SAMBANOVA_API_KEY not set')
 
   const controller = new AbortController()
@@ -97,8 +107,8 @@ async function chatWithSambaNova(messages: ChatMessage[]): Promise<{ answer: str
 }
 
 // -- Gemini --------------------------------------------------------------------
-async function chatWithGemini(messages: ChatMessage[]): Promise<{ answer: string; provider: string }> {
-  const GEMINI_API_KEY = process.env.GEMINI_API_KEY
+async function chatWithGemini(messages: ChatMessage[], userKeys: UserKeys = {}): Promise<{ answer: string; provider: string }> {
+  const GEMINI_API_KEY = userKeys.gemini || process.env.GEMINI_API_KEY
   if (!GEMINI_API_KEY) throw new Error('GEMINI_API_KEY not set')
 
   const systemMsg = messages.find(m => m.role === 'system')
@@ -134,8 +144,8 @@ async function chatWithGemini(messages: ChatMessage[]): Promise<{ answer: string
 }
 
 // -- OpenRouter free models -----------------------------------------------------
-async function chatWithOpenRouter(messages: ChatMessage[]): Promise<{ answer: string; provider: string }> {
-  const apiKey = process.env.OPENROUTER_API_KEY
+async function chatWithOpenRouter(messages: ChatMessage[], userKeys: UserKeys = {}): Promise<{ answer: string; provider: string }> {
+  const apiKey = userKeys.openrouter || process.env.OPENROUTER_API_KEY
   if (!apiKey) throw new Error('OPENROUTER_API_KEY not set')
 
   const response = await fetch('https://openrouter.ai/api/v1/chat/completions', {
@@ -180,17 +190,24 @@ async function chatWithOllama(messages: ChatMessage[]): Promise<{ answer: string
 }
 
 // -- Main cascade --------------------------------------------------------------
-export async function chat(messages: ChatMessage[]): Promise<{ answer: string; provider: string }> {
+export async function chat(messages: ChatMessage[], userKeys: UserKeys = {}): Promise<{ answer: string; provider: string }> {
 
-  // 1. SambaNova - primary (Cerebras requires billing setup; swap back when billing added)
-  if (Date.now() >= sambanovaRateLimitUntil && process.env.SAMBANOVA_API_KEY) {
-    try { console.log('>> Trying SambaNova...'); return await chatWithSambaNova(messages) }
+  // Per-provider availability = user's own key OR the shared env key.
+  const hasSamba  = !!(userKeys.sambanova  || process.env.SAMBANOVA_API_KEY)
+  const hasGroq   = !!(userKeys.groq       || process.env.GROQ_API_KEY)
+  const hasCereb  = !!(userKeys.cerebras   || process.env.CEREBRAS_API_KEY)
+  const hasGemini = !!(userKeys.gemini     || process.env.GEMINI_API_KEY)
+  const hasOpenR  = !!(userKeys.openrouter || process.env.OPENROUTER_API_KEY)
+
+  // 1. SambaNova - primary
+  if (Date.now() >= sambanovaRateLimitUntil && hasSamba) {
+    try { console.log('>> Trying SambaNova...'); return await chatWithSambaNova(messages, userKeys) }
     catch (err) { console.warn('WARN: SambaNova failed:', err instanceof Error ? err.message : err) }
   }
 
   // 2. Groq - fast, 100K tokens/day free
-  if (Date.now() >= groqRateLimitUntil && process.env.GROQ_API_KEY) {
-    try { console.log('>> Trying Groq...'); return await chatWithGroq(messages) }
+  if (Date.now() >= groqRateLimitUntil && hasGroq) {
+    try { console.log('>> Trying Groq...'); return await chatWithGroq(messages, userKeys) }
     catch (err) {
       const msg = err instanceof Error ? err.message : String(err)
       if (msg.includes('429') || msg.includes('rate')) groqRateLimitUntil = Date.now() + 30 * 60 * 1000 // 30 min backoff
@@ -198,23 +215,23 @@ export async function chat(messages: ChatMessage[]): Promise<{ answer: string; p
     }
   }
 
-  // 3. Cerebras (add billing at cloud.cerebras.ai to activate - fastest 2600 tok/s)
-  if (Date.now() >= cerebrasRateLimitUntil && process.env.CEREBRAS_API_KEY) {
-    try { console.log('>> Trying Cerebras...'); return await chatWithCerebras(messages) }
+  // 3. Cerebras
+  if (Date.now() >= cerebrasRateLimitUntil && hasCereb) {
+    try { console.log('>> Trying Cerebras...'); return await chatWithCerebras(messages, userKeys) }
     catch (err) { console.warn('WARN: Cerebras failed:', err instanceof Error ? err.message : err) }
   }
 
   // 4. Gemini - 500 req/day free
-  if (Date.now() >= geminiRateLimitUntil && process.env.GEMINI_API_KEY) {
-    try { console.log('>> Trying Gemini...'); return await chatWithGemini(messages) }
+  if (Date.now() >= geminiRateLimitUntil && hasGemini) {
+    try { console.log('>> Trying Gemini...'); return await chatWithGemini(messages, userKeys) }
     catch (err) { console.warn('WARN: Gemini failed:', err instanceof Error ? err.message : err) }
   } else if (Date.now() < geminiRateLimitUntil) {
     console.log('-- Skipping Gemini (rate limited)...')
   }
 
   // 5. OpenRouter free tier - 200 req/day
-  if (process.env.OPENROUTER_API_KEY) {
-    try { console.log('>> Trying OpenRouter (free)...'); return await chatWithOpenRouter(messages) }
+  if (hasOpenR) {
+    try { console.log('>> Trying OpenRouter (free)...'); return await chatWithOpenRouter(messages, userKeys) }
     catch (err) { console.warn('WARN: OpenRouter failed:', err instanceof Error ? err.message : err) }
   }
 
@@ -222,5 +239,5 @@ export async function chat(messages: ChatMessage[]): Promise<{ answer: string; p
   try { console.log('>> Trying Ollama (local)...'); return await chatWithOllama(messages) }
   catch (err) { console.warn('WARN: Ollama failed:', err instanceof Error ? err.message : err) }
 
-  throw new Error('All AI providers failed. Check your API keys in .env.local')
+  throw new Error('All AI providers failed. Add your own API key in Settings, or check shared keys.')
 }
