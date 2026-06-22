@@ -183,29 +183,95 @@ export default function ProjectPage() {
     setLoading(true);
     setSystemStatus("Thinking...");
 
+    // Add a placeholder assistant message that we stream into
+    const placeholderMsg = { role: "assistant", content: "", provider: "", topic: null, mode: "exam", streaming: true };
+    setMessages(prev => [...prev, placeholderMsg]);
+
     try {
       const res = await fetch("/api/project-chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ projectId: id, question: q }),
       });
-      const data = await res.json();
-      if (!res.ok) { alert(data.error || "AI request failed"); setLoading(false); return; }
 
-      const newMsg = { role: "assistant", content: data.answer, provider: data.provider, topic: data.topic, mode: data.mode };
-      setMessages(prev => [...prev, newMsg]);
-
-      if (data.topic && data.topic !== 'general') setCurrentTopic(data.topic);
-      setSystemStatus(data.topic && data.topic !== 'general' ? `Topic: ${data.topic}` : `${data.provider}`);
-
-      // Generate follow-up prompts after AI responds
-      generateFollowUpPrompts(data.answer, data.topic);
-
-      // Auto-load explore resources if this is an explore response
-      if (data.mode === 'explore' && data.topic) {
-        loadExploreResources(data.topic);
+      if (!res.ok) {
+        const errData = await res.json().catch(() => ({}));
+        alert(errData.error || "AI request failed");
+        setMessages(prev => prev.slice(0, -1)); // remove placeholder
+        return;
       }
-    } catch { alert("AI request failed"); }
+
+      // Stream the response token by token
+      const reader = res.body!.getReader();
+      const decoder = new TextDecoder();
+      let accumulated = "";
+      let metaData: any = null;
+      let buf = "";
+
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        buf += decoder.decode(value, { stream: true });
+
+        // Check for the __META__ line at the end
+        const metaIdx = buf.indexOf("
+__META__");
+        if (metaIdx !== -1) {
+          // Everything before __META__ is content, after is the JSON meta
+          const textPart = buf.slice(0, metaIdx);
+          const jsonPart = buf.slice(metaIdx + 9); // skip "
+__META__"
+          try { metaData = JSON.parse(jsonPart); } catch {}
+          accumulated += textPart;
+          setMessages(prev => {
+            const msgs = [...prev];
+            msgs[msgs.length - 1] = { ...msgs[msgs.length - 1], content: accumulated, streaming: false };
+            return msgs;
+          });
+          break;
+        }
+
+        // Normal streaming chunk - append to last message
+        accumulated += buf;
+        buf = "";
+        setMessages(prev => {
+          const msgs = [...prev];
+          msgs[msgs.length - 1] = { ...msgs[msgs.length - 1], content: accumulated };
+          return msgs;
+        });
+      }
+
+      // Apply metadata from __META__ line
+      if (metaData) {
+        const { topic, provider, mode: resolvedMode } = metaData;
+        setMessages(prev => {
+          const msgs = [...prev];
+          msgs[msgs.length - 1] = {
+            ...msgs[msgs.length - 1],
+            provider: provider || "",
+            topic: topic || null,
+            mode: resolvedMode || "exam",
+            streaming: false,
+          };
+          return msgs;
+        });
+        if (topic && topic !== "general") setCurrentTopic(topic);
+        setSystemStatus(topic && topic !== "general" ? `Topic: ${topic}` : `${provider}`);
+        generateFollowUpPrompts(accumulated, topic);
+        if (resolvedMode === "explore" && topic) loadExploreResources(topic);
+      } else {
+        // No meta received - still show whatever accumulated
+        setMessages(prev => {
+          const msgs = [...prev];
+          msgs[msgs.length - 1] = { ...msgs[msgs.length - 1], streaming: false };
+          return msgs;
+        });
+      }
+
+    } catch { 
+      alert("AI request failed");
+      setMessages(prev => prev.slice(0, -1)); // remove placeholder on error
+    }
     finally { setLoading(false); inputRef.current?.focus(); }
   }
 
@@ -312,6 +378,7 @@ export default function ProjectPage() {
 
   return (
     <div style={V.page}>
+      <style>{`@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }`}</style>
       {/* Sidebar - hidden on mobile, shown on desktop */}
       <aside style={V.sidebar} className="sidebar-desktop">
         <div style={V.sidebarInner}>
@@ -464,6 +531,9 @@ export default function ProjectPage() {
                           >
                             {getContent(msg)}
                           </ReactMarkdown>
+                          {(msg as any).streaming && (
+                            <span style={{ display: "inline-block", width: 8, height: 16, background: "var(--accent)", borderRadius: 2, marginLeft: 2, verticalAlign: "middle", animation: "blink 0.8s step-end infinite" }} />
+                          )}
 
                           {/* Explore resources (shown for explore mode) */}
                           {msg.mode === 'explore' && msg.topic && (

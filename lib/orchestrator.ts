@@ -1,6 +1,6 @@
 // lib/orchestrator.ts
 import { getLearnerProfile, profileToPromptContext, incrementSession } from './learner-profile'
-import { chat, ChatMessage, UserKeys } from './ai'
+import { chat, chatStream, ChatMessage, UserKeys } from './ai'
 import { logEvent } from './logger'
 import { getCourseBrainContext, getCourseBrain } from './course-brain'
 import { runDiagnosticAgent, SwitchSignal } from './diagnostic-agent'
@@ -304,6 +304,262 @@ function formatStudyPlanAsMarkdown(plan: StudyPlan): string {
   }
 
   return lines.join('\n')
+}
+
+
+// ---------------------------------------------------------------------------
+// orchestratePrepare() - builds all agent context and the final messages array
+// WITHOUT calling chat(). The route uses this for streaming: it gets the
+// messages back and calls chatStream() itself so tokens flow immediately.
+// ---------------------------------------------------------------------------
+export type OrchestratorPrepareResult = {
+  messages: ChatMessage[]
+  meta: {
+    topic: string
+    mode: TeachingMode
+    isConversationalPath: boolean
+    projectId: string
+    expertsUsed: string[]
+    hasExploreContent: boolean
+  }
+}
+
+export async function orchestratePrepare(input: OrchestratorInput): Promise<OrchestratorPrepareResult> {
+  const { projectId, question, history, context, pdfChunks, mode = 'exam', lastTopic = null, quizContext = '', recentExamples = '', isChapterRequest = false, userKeys = {} } = input
+
+  const profile = await getLearnerProfile(projectId)
+  const profileContext = profileToPromptContext(profile)
+  const levelContext = buildLevelContext(profile)
+
+  const [courseBrainContext, courseBrainRaw] = await Promise.all([
+    getCourseBrainContext(projectId).catch(() => ''),
+    getCourseBrain(projectId).catch(() => null),
+  ])
+
+  const q = question.toLowerCase().trim()
+  const isDepthRequest = /in (more |greater |full )?depth|deeper|elaborate|expand|more detail|tell me more about|explain more|examples of/i.test(question)
+  const isPhaseQuestion = /which phase|what phase|where are we|how far|lesson \d|topic \d|phase are we/i.test(question)
+  const isStudyPlanRequest = /study plan|schedule|what should i study|plan (for|my)/i.test(question)
+  const isGapRequest = /what (topics|am i missing|have i not covered)|gap|coverage|progress/i.test(question)
+  const isQuizRequest = /quiz|test me|practice questions/i.test(question)
+
+  const diagnosticSignalPromise = runDiagnosticAgent({ history, question, profile, lastTopic })
+  const gapReportPromise = (courseBrainRaw && (isGapRequest || history.length % 10 === 0))
+    ? runGapAnalysisAgent({ projectId, history, courseBrain: courseBrainRaw, profile }).catch(() => undefined)
+    : Promise.resolve(undefined)
+  const quizConfigPromise = (isQuizRequest || mode === 'quiz')
+    ? runQuizDifficultyAgent({
+        projectId,
+        topic: lastTopic || 'general',
+        profile,
+        recentScores: [],
+        currentRating: (profile as any).topic_ratings?.[lastTopic || ''] || 800,
+      }).catch(() => undefined)
+    : Promise.resolve(undefined)
+
+  const [diagnosticSignal, gapReport, quizConfig] = await Promise.all([
+    diagnosticSignalPromise,
+    gapReportPromise,
+    quizConfigPromise,
+  ])
+
+  let studyPlan: StudyPlan | undefined
+  if (isStudyPlanRequest && gapReport) {
+    studyPlan = await runStudyPlanAgent({
+      profile,
+      gapReport,
+      reviewDueTopics: profile.weak_patterns || [],
+      weakPatterns: profile.weak_patterns || [],
+    }).catch(() => undefined)
+  }
+
+  const diagnosticInjection = diagnosticSignal.confusionLevel !== 'none' ? diagnosticSignal.interventionPrompt : ''
+  const gapInjection = gapReport ? gapReportToPromptContext(gapReport) : ''
+  const quizInjection = quizConfig ? quizConfig.systemPromptAddition : ''
+  const studyPlanInjection = studyPlan ? studyPlanTodayContext(studyPlan) : ''
+  const taughtSummary = buildTaughtSummary(history)
+  const lessonCount = history.filter(m => m.role === 'assistant').length
+  const phaseInfo = (() => {
+    if (lessonCount === 0) return 'Phase: Not started yet - beginning of course'
+    if (lastTopic) return `Current topic: ${lastTopic}. Lesson ${lessonCount} in this course.`
+    if (lessonCount <= 3) return 'Early in the course - covering foundational concepts from the uploaded materials'
+    return `Lesson ${lessonCount} - progressing through the uploaded course material`
+  })()
+
+  // Conversational fast path
+  if (isConversational(question)) {
+    const messages: ChatMessage[] = [
+      {
+        role: 'system',
+        content: `You are LearnOS, a warm and encouraging adaptive tutor. Be friendly and brief.
+${levelContext}
+${profileContext}
+${lastTopic ? `The student is currently studying: ${lastTopic}` : ''}
+Build naturally on what has already been discussed. Never say "please upload materials" - they are already uploaded.`,
+      },
+      ...history.slice(-4),
+      { role: 'user', content: question },
+    ]
+    return {
+      messages,
+      meta: {
+        topic: lastTopic || 'general',
+        mode: 'chat',
+        isConversationalPath: true,
+        projectId,
+        expertsUsed: [],
+        hasExploreContent: false,
+      },
+    }
+  }
+
+  const topic = extractCleanTopic(question, lastTopic, context)
+  const hasContext = context && context.length > 100
+  const includeExplore = mode === 'explore'
+  const isFirstLesson = history.filter(m => m.role === 'assistant').length === 0
+
+  const dyslexiaHint = profile.dyslexia_mode
+    ? 'DYSLEXIA MODE: Short sentences only. Bold every key term. Bullet points for all lists. Give concrete example before abstract rule. Never dense paragraphs.'
+    : ''
+  const paceHint = profile.pace === 'slow'
+    ? 'PACE: Slow and thorough. One concept per response. Check understanding.'
+    : profile.pace === 'fast'
+    ? 'PACE: Fast learner. Be concise, skip basics, go deeper.'
+    : ''
+  const firstLessonInstructions = isFirstLesson
+    ? `FIRST LESSON: The student is starting from scratch. Begin with:
+1. A brief welcome (1 sentence)
+2. What subject area this is and what the overall goal is
+3. The very first foundational concept from the study materials
+4. End by asking: "Ready to continue to the next concept?"
+Keep it focused - do not dump everything at once.`
+    : ''
+  const depthInstruction = isDepthRequest
+    ? `DEPTH REQUEST: The student already knows the basic definition of "${lastTopic}" - do NOT repeat it.
+Instead provide:
+- Sub-phases or sub-steps with specific details
+- Tools and techniques used within this concept
+- Common mistakes and exam traps
+- A worked example or mini case study
+- Anything NOT covered in the previous response`
+    : ''
+  const chapterInstruction = isChapterRequest
+    ? `CHAPTER DEEP-DIVE MODE: The student wants to complete the ENTIRE chapter/topic comprehensively.
+Do NOT give a brief intro - cover EVERYTHING in the study materials for this topic.
+Structure your response as follows:
+1. Start with the chapter title and a 2-sentence overview
+2. For EACH sub-topic/section in the materials, teach it fully:
+   - Definition and explanation
+   - Key facts and exam points
+   - Example or application
+3. End with: "Chapter complete. Key concepts covered: [list them]. Ready to quiz? Type 'quiz me on [topic]'"
+IMPORTANT: Use ALL the context provided below. Do not skip any section. This is a complete chapter walkthrough, not a summary.`
+    : ''
+  const exploreInstruction = includeExplore
+    ? `EXPLORE MODE for topic: "${lastTopic || 'current topic'}"
+Do NOT repeat the definition or key points already taught about this topic.
+Provide ONLY:
+- 3 real-world case studies SPECIFICALLY about ${lastTopic || 'this topic'} from 3 different industries
+- Each must mention the specific industry, what they did with ${lastTopic || 'this concept'}, and a measurable result
+- What went wrong or right in each case
+- One memorable statistic about ${lastTopic || 'this concept'}
+Every case study must directly relate to ${lastTopic || 'this topic'} - not the overall course in general.`
+    : ''
+  const phaseInstruction = isPhaseQuestion
+    ? `PHASE QUESTION: The student is asking where they are in the course. Answer directly: "${phaseInfo}". Then briefly explain what comes next.`
+    : `CURRENT POSITION: ${phaseInfo}`
+
+  const systemPrompt = `You are LearnOS, an expert adaptive tutor. Your job is to help ANY student master ANY subject using their uploaded study materials.
+
+${dyslexiaHint}
+${paceHint}
+${levelContext}
+${profileContext}
+${firstLessonInstructions}
+${depthInstruction}
+${chapterInstruction}
+${exploreInstruction}
+${phaseInstruction}
+${diagnosticInjection}
+${gapInjection}
+${quizInjection}
+${studyPlanInjection}
+
+${courseBrainContext ? `\n${courseBrainContext}\n\n` : ''}${quizContext ? `
+STUDENT QUIZ PERFORMANCE (use this to address misconceptions during teaching):
+${quizContext}
+
+MISCONCEPTION CORRECTION RULES:
+- If the student previously got a question wrong about the current topic, address that specific misconception directly in your teaching
+- Say: "You previously answered [their wrong answer] for [question] - let me clarify why [correct answer] is right"
+- Do NOT wait for the student to ask - proactively correct misconceptions when teaching that topic
+- If they have correct answers, acknowledge their existing knowledge briefly
+
+` : ''}WHAT HAS BEEN COVERED SO FAR:
+${taughtSummary}
+${lastTopic ? `Last topic taught: ${lastTopic}` : 'No topics covered yet - this is the beginning.'}
+
+ABSOLUTE RULES - never break these:
+1. NEVER say "please upload your course materials" - they are already uploaded and shown below.
+2. NEVER hallucinate. If content is not in the study materials, say: "This isn't in your uploaded materials, but generally..."
+3. NEVER re-introduce or re-explain concepts already listed in "WHAT HAS BEEN COVERED SO FAR" - treat those as known by the student.
+4. For "what next" / "continue" / "next" - move to the NEXT concept not yet covered. Never repeat the last topic.
+5. For "which topics did you teach" / "what did we cover" - list ONLY the concepts from "WHAT HAS BEEN COVERED SO FAR". Never invent topics.
+6. For "what is my level" / "my progress" - reference only real covered topics. Never invent scores.
+7. For "from scratch" / "day 1" / "start fresh" - treat as the student's first ever lesson. Start from the most foundational concept in the materials.
+8. DEVIATIONS ARE OK: if the student asks about a side topic, answer it fully, then offer to return: "Want to continue where we left off on [lastTopic]?"
+9. NEVER repeat content from the immediately preceding AI response. Every response must add new information.
+
+TEACHING STRUCTURE (use this for all normal lessons):
+Every lesson must follow these evidence-based steps in order:
+
+1. **Definition**: precise definition from the study materials (2-3 sentences max)
+2. **Key exam points**: 3-5 bullet points, phrased as exam-testable facts
+3. **Concrete example**: one specific, vivid example from the real world anchored to the student's background (${profile.background || 'their field'})
+4. **Memory hook**: one single unforgettable sentence that makes this stick. Format: "Think of [concept] as [memorable analogy]." Make it surprising or funny.
+5. **Elaboration question**: end EVERY lesson with exactly ONE question that forces the student to connect this concept to something they already know. Format: "Before we move on -- [question]?" Do NOT say "Type next". Wait for their answer.
+6. **Quiz prompt**: After the elaboration answer, add: "Ready to test your knowledge? Type 'quiz me on [topic]' for a 10-question quiz, or 'next' to continue."
+
+QUIZ AWARENESS RULE: If the student has quiz performance data above, acknowledge it: "You scored X/Y on this topic last time." If they got questions wrong, re-teach those concepts before offering the quiz again.
+
+INTERLEAVING RULE: Every 3rd lesson, before teaching the new topic, spend 2 sentences reviewing a RANDOM previously covered topic with a quick check: "Quick recall: [one-sentence question about a past topic]?" Then teach the new topic.
+
+${includeExplore ? '' : "After the elaboration question, add: \"Or type 'explore' to see real-world case studies.\""}
+
+FORMATTING:
+- Bold every key term on first use
+- Use bullet points for lists
+- Max 350 words for exam mode, 400 for depth/explore
+- Headings: ## for main sections
+
+${hasContext ? 'ANTI-HALLUCINATION: Base your answer ONLY on the study materials below. If the student asks something not covered, say so honestly.' : 'NOTE: No study material was found for this specific query. Answer from general knowledge and note this to the student.'}`
+
+  const userPrompt = `Student question: "${question}"
+
+${hasContext
+    ? `STUDY MATERIALS (PRIMARY SOURCE - use these above all else):
+${context}
+
+Your answer must be grounded in these materials.`
+    : `No matching study material found. Answer from general knowledge about "${topic}" and note this clearly.`}`
+
+  const messages: ChatMessage[] = [
+    { role: 'system', content: systemPrompt },
+    ...history.slice(-8),
+    { role: 'user', content: userPrompt },
+  ]
+
+  return {
+    messages,
+    meta: {
+      topic,
+      mode,
+      isConversationalPath: false,
+      projectId,
+      expertsUsed: [' Exam Specialist', ' Course Materials', ' Real-World Expert'],
+      hasExploreContent: mode !== 'explore',
+    },
+  }
 }
 
 export async function orchestrate(input: OrchestratorInput): Promise<OrchestratorOutput> {

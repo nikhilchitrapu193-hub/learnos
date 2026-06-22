@@ -32,6 +32,32 @@ export type UserKeys = {
   gemini?: string; openrouter?: string
 }
 
+// SSE data-line parser for OpenAI-compatible streaming responses.
+// Yields text delta strings. Stops on [DONE].
+async function* parseSSE(response: Response): AsyncGenerator<string> {
+  const reader = response.body!.getReader()
+  const decoder = new TextDecoder()
+  let buf = ''
+  while (true) {
+    const { done, value } = await reader.read()
+    if (done) break
+    buf += decoder.decode(value, { stream: true })
+    const lines = buf.split('\n')
+    buf = lines.pop()!
+    for (const line of lines) {
+      const trimmed = line.trim()
+      if (!trimmed.startsWith('data:')) continue
+      const raw = trimmed.slice(5).trim()
+      if (raw === '[DONE]') return
+      try {
+        const parsed = JSON.parse(raw)
+        const delta = parsed.choices?.[0]?.delta?.content
+        if (delta) yield delta
+      } catch {}
+    }
+  }
+}
+
 // -- Cerebras ------------------------------------------------------------------
 async function chatWithCerebras(messages: ChatMessage[], userKeys: UserKeys = {}): Promise<{ answer: string; provider: string }> {
   const apiKey = userKeys.cerebras || process.env.CEREBRAS_API_KEY
@@ -44,7 +70,7 @@ async function chatWithCerebras(messages: ChatMessage[], userKeys: UserKeys = {}
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${apiKey}` },
       body: JSON.stringify({
-        model: 'gpt-oss-120b', // 120B model available on this Cerebras account
+        model: 'gpt-oss-120b',
         messages,
         temperature: 0.7,
         max_tokens: 2048,
@@ -62,9 +88,21 @@ async function chatWithCerebras(messages: ChatMessage[], userKeys: UserKeys = {}
   }
 }
 
+async function* streamWithCerebras(messages: ChatMessage[], userKeys: UserKeys = {}): AsyncGenerator<string> {
+  const apiKey = userKeys.cerebras || process.env.CEREBRAS_API_KEY
+  if (!apiKey) throw new Error('CEREBRAS_API_KEY not set')
+  const response = await fetch('https://api.cerebras.ai/v1/chat/completions', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${apiKey}` },
+    body: JSON.stringify({ model: 'gpt-oss-120b', messages, temperature: 0.7, max_tokens: 2048, stream: true }),
+  })
+  if (response.status === 429) { cerebrasRateLimitUntil = Date.now() + 60000; throw new Error('Cerebras rate limited') }
+  if (!response.ok) throw new Error(`Cerebras error: ${response.status}`)
+  yield* parseSSE(response)
+}
+
 // -- Groq ----------------------------------------------------------------------
 async function chatWithGroq(messages: ChatMessage[], userKeys: UserKeys = {}): Promise<{ answer: string; provider: string }> {
-  // Use the user's key if provided, else the shared client.
   const client = userKeys.groq ? new Groq({ apiKey: userKeys.groq }) : groq
   const completion = await client.chat.completions.create({
     model: 'llama-3.3-70b-versatile',
@@ -75,8 +113,22 @@ async function chatWithGroq(messages: ChatMessage[], userKeys: UserKeys = {}): P
   return { answer: completion.choices[0]?.message?.content || '', provider: 'Groq Llama3.3-70B' }
 }
 
+async function* streamWithGroq(messages: ChatMessage[], userKeys: UserKeys = {}): AsyncGenerator<string> {
+  const client = userKeys.groq ? new Groq({ apiKey: userKeys.groq }) : groq
+  const stream = await client.chat.completions.create({
+    model: 'llama-3.3-70b-versatile',
+    messages,
+    temperature: 0.7,
+    max_tokens: 2048,
+    stream: true,
+  })
+  for await (const chunk of stream) {
+    const delta = chunk.choices[0]?.delta?.content
+    if (delta) yield delta
+  }
+}
+
 // -- SambaNova - unlimited free tier, no daily limit ---------------------------
-// Sign up: cloud.sambanova.ai - free, no credit card, generous limits
 async function chatWithSambaNova(messages: ChatMessage[], userKeys: UserKeys = {}): Promise<{ answer: string; provider: string }> {
   const apiKey = userKeys.sambanova || process.env.SAMBANOVA_API_KEY
   if (!apiKey) throw new Error('SAMBANOVA_API_KEY not set')
@@ -104,6 +156,25 @@ async function chatWithSambaNova(messages: ChatMessage[], userKeys: UserKeys = {
   } finally {
     clearTimeout(timeout)
   }
+}
+
+async function* streamWithSambaNova(messages: ChatMessage[], userKeys: UserKeys = {}): AsyncGenerator<string> {
+  const apiKey = userKeys.sambanova || process.env.SAMBANOVA_API_KEY
+  if (!apiKey) throw new Error('SAMBANOVA_API_KEY not set')
+  const response = await fetch('https://api.sambanova.ai/v1/chat/completions', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${apiKey}` },
+    body: JSON.stringify({
+      model: 'Meta-Llama-3.3-70B-Instruct',
+      messages,
+      temperature: 0.7,
+      max_tokens: 2048,
+      stream: true,
+    }),
+  })
+  if (response.status === 429) { sambanovaRateLimitUntil = Date.now() + 60000; throw new Error('SambaNova rate limited') }
+  if (!response.ok) throw new Error(`SambaNova error: ${response.status}`)
+  yield* parseSSE(response)
 }
 
 // -- Gemini --------------------------------------------------------------------
@@ -143,6 +214,54 @@ async function chatWithGemini(messages: ChatMessage[], userKeys: UserKeys = {}):
   }
 }
 
+async function* streamWithGemini(messages: ChatMessage[], userKeys: UserKeys = {}): AsyncGenerator<string> {
+  const GEMINI_API_KEY = userKeys.gemini || process.env.GEMINI_API_KEY
+  if (!GEMINI_API_KEY) throw new Error('GEMINI_API_KEY not set')
+
+  const systemMsg = messages.find(m => m.role === 'system')
+  const chatMessages = messages.filter(m => m.role !== 'system')
+  const history = chatMessages.slice(0, -1).map(m => ({
+    role: m.role === 'assistant' ? 'model' : 'user',
+    parts: [{ text: m.content }],
+  }))
+  const lastMessage = chatMessages[chatMessages.length - 1]
+  const body: any = {
+    contents: [...history, { role: 'user', parts: [{ text: lastMessage.content }] }],
+    generationConfig: { maxOutputTokens: 2048, temperature: 0.7 },
+  }
+  if (systemMsg) body.systemInstruction = { parts: [{ text: systemMsg.content }] }
+
+  const response = await fetch(
+    `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:streamGenerateContent?alt=sse&key=${GEMINI_API_KEY}`,
+    { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }
+  )
+  if (response.status === 429) { geminiRateLimitUntil = Date.now() + 60000; throw new Error('Gemini rate limited') }
+  if (!response.ok) throw new Error(`Gemini error: ${response.status}`)
+
+  // Gemini SSE: each data line is a JSON object with candidates[0].content.parts[0].text
+  const reader = response.body!.getReader()
+  const decoder = new TextDecoder()
+  let buf = ''
+  while (true) {
+    const { done, value } = await reader.read()
+    if (done) break
+    buf += decoder.decode(value, { stream: true })
+    const lines = buf.split('\n')
+    buf = lines.pop()!
+    for (const line of lines) {
+      const trimmed = line.trim()
+      if (!trimmed.startsWith('data:')) continue
+      const raw = trimmed.slice(5).trim()
+      if (!raw || raw === '[DONE]') continue
+      try {
+        const parsed = JSON.parse(raw)
+        const text = parsed.candidates?.[0]?.content?.parts?.[0]?.text
+        if (text) yield text
+      } catch {}
+    }
+  }
+}
+
 // -- OpenRouter free models -----------------------------------------------------
 async function chatWithOpenRouter(messages: ChatMessage[], userKeys: UserKeys = {}): Promise<{ answer: string; provider: string }> {
   const apiKey = userKeys.openrouter || process.env.OPENROUTER_API_KEY
@@ -169,6 +288,28 @@ async function chatWithOpenRouter(messages: ChatMessage[], userKeys: UserKeys = 
   return { answer: text, provider: 'OpenRouter Llama3.3-70B' }
 }
 
+async function* streamWithOpenRouter(messages: ChatMessage[], userKeys: UserKeys = {}): AsyncGenerator<string> {
+  const apiKey = userKeys.openrouter || process.env.OPENROUTER_API_KEY
+  if (!apiKey) throw new Error('OPENROUTER_API_KEY not set')
+  const response = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${apiKey}`,
+      'HTTP-Referer': 'https://learnos.app',
+    },
+    body: JSON.stringify({
+      model: 'meta-llama/llama-3.3-70b-instruct:free',
+      messages,
+      temperature: 0.7,
+      max_tokens: 2048,
+      stream: true,
+    }),
+  })
+  if (!response.ok) throw new Error(`OpenRouter error: ${response.status}`)
+  yield* parseSSE(response)
+}
+
 // -- Ollama local fallback ------------------------------------------------------
 async function chatWithOllama(messages: ChatMessage[]): Promise<{ answer: string; provider: string }> {
   const baseUrl = process.env.OLLAMA_BASE_URL || 'http://127.0.0.1:11434'
@@ -189,39 +330,34 @@ async function chatWithOllama(messages: ChatMessage[]): Promise<{ answer: string
   }
 }
 
-// -- Main cascade --------------------------------------------------------------
+// -- Main cascade (non-streaming - used by quiz, topics, course-brain) ----------
 export async function chat(messages: ChatMessage[], userKeys: UserKeys = {}): Promise<{ answer: string; provider: string }> {
 
-  // Per-provider availability = user's own key OR the shared env key.
   const hasSamba  = !!(userKeys.sambanova  || process.env.SAMBANOVA_API_KEY)
   const hasGroq   = !!(userKeys.groq       || process.env.GROQ_API_KEY)
   const hasCereb  = !!(userKeys.cerebras   || process.env.CEREBRAS_API_KEY)
   const hasGemini = !!(userKeys.gemini     || process.env.GEMINI_API_KEY)
   const hasOpenR  = !!(userKeys.openrouter || process.env.OPENROUTER_API_KEY)
 
-  // 1. SambaNova - primary
   if (Date.now() >= sambanovaRateLimitUntil && hasSamba) {
     try { console.log('>> Trying SambaNova...'); return await chatWithSambaNova(messages, userKeys) }
     catch (err) { console.warn('WARN: SambaNova failed:', err instanceof Error ? err.message : err) }
   }
 
-  // 2. Groq - fast, 100K tokens/day free
   if (Date.now() >= groqRateLimitUntil && hasGroq) {
     try { console.log('>> Trying Groq...'); return await chatWithGroq(messages, userKeys) }
     catch (err) {
       const msg = err instanceof Error ? err.message : String(err)
-      if (msg.includes('429') || msg.includes('rate')) groqRateLimitUntil = Date.now() + 30 * 60 * 1000 // 30 min backoff
+      if (msg.includes('429') || msg.includes('rate')) groqRateLimitUntil = Date.now() + 30 * 60 * 1000
       console.warn('WARN: Groq failed:', msg)
     }
   }
 
-  // 3. Cerebras
   if (Date.now() >= cerebrasRateLimitUntil && hasCereb) {
     try { console.log('>> Trying Cerebras...'); return await chatWithCerebras(messages, userKeys) }
     catch (err) { console.warn('WARN: Cerebras failed:', err instanceof Error ? err.message : err) }
   }
 
-  // 4. Gemini - 500 req/day free
   if (Date.now() >= geminiRateLimitUntil && hasGemini) {
     try { console.log('>> Trying Gemini...'); return await chatWithGemini(messages, userKeys) }
     catch (err) { console.warn('WARN: Gemini failed:', err instanceof Error ? err.message : err) }
@@ -229,15 +365,79 @@ export async function chat(messages: ChatMessage[], userKeys: UserKeys = {}): Pr
     console.log('-- Skipping Gemini (rate limited)...')
   }
 
-  // 5. OpenRouter free tier - 200 req/day
   if (hasOpenR) {
     try { console.log('>> Trying OpenRouter (free)...'); return await chatWithOpenRouter(messages, userKeys) }
     catch (err) { console.warn('WARN: OpenRouter failed:', err instanceof Error ? err.message : err) }
   }
 
-  // 6. Ollama - local dev only
   try { console.log('>> Trying Ollama (local)...'); return await chatWithOllama(messages) }
   catch (err) { console.warn('WARN: Ollama failed:', err instanceof Error ? err.message : err) }
 
   throw new Error('All AI providers failed. Add your own API key in Settings, or check shared keys.')
+}
+
+// -- Streaming cascade (used by project-chat for real-time token delivery) -----
+// Returns { stream: AsyncGenerator<string>, provider: string }
+// The generator yields raw text deltas as they arrive from the API.
+// Falls back through the same provider order as chat().
+export async function chatStream(
+  messages: ChatMessage[],
+  userKeys: UserKeys = {}
+): Promise<{ stream: AsyncGenerator<string>; provider: string }> {
+
+  const hasSamba  = !!(userKeys.sambanova  || process.env.SAMBANOVA_API_KEY)
+  const hasGroq   = !!(userKeys.groq       || process.env.GROQ_API_KEY)
+  const hasCereb  = !!(userKeys.cerebras   || process.env.CEREBRAS_API_KEY)
+  const hasGemini = !!(userKeys.gemini     || process.env.GEMINI_API_KEY)
+  const hasOpenR  = !!(userKeys.openrouter || process.env.OPENROUTER_API_KEY)
+
+  if (Date.now() >= sambanovaRateLimitUntil && hasSamba) {
+    try {
+      console.log('>> Trying SambaNova (stream)...')
+      const stream = streamWithSambaNova(messages, userKeys)
+      return { stream, provider: 'SambaNova Llama3.3-70B' }
+    } catch (err) { console.warn('WARN: SambaNova stream failed:', err instanceof Error ? err.message : err) }
+  }
+
+  if (Date.now() >= groqRateLimitUntil && hasGroq) {
+    try {
+      console.log('>> Trying Groq (stream)...')
+      const stream = streamWithGroq(messages, userKeys)
+      return { stream, provider: 'Groq Llama3.3-70B' }
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err)
+      if (msg.includes('429') || msg.includes('rate')) groqRateLimitUntil = Date.now() + 30 * 60 * 1000
+      console.warn('WARN: Groq stream failed:', msg)
+    }
+  }
+
+  if (Date.now() >= cerebrasRateLimitUntil && hasCereb) {
+    try {
+      console.log('>> Trying Cerebras (stream)...')
+      const stream = streamWithCerebras(messages, userKeys)
+      return { stream, provider: 'Cerebras Llama3.3-70B' }
+    } catch (err) { console.warn('WARN: Cerebras stream failed:', err instanceof Error ? err.message : err) }
+  }
+
+  if (Date.now() >= geminiRateLimitUntil && hasGemini) {
+    try {
+      console.log('>> Trying Gemini (stream)...')
+      const stream = streamWithGemini(messages, userKeys)
+      return { stream, provider: 'Gemini 2.0 Flash' }
+    } catch (err) { console.warn('WARN: Gemini stream failed:', err instanceof Error ? err.message : err) }
+  }
+
+  if (hasOpenR) {
+    try {
+      console.log('>> Trying OpenRouter (stream)...')
+      const stream = streamWithOpenRouter(messages, userKeys)
+      return { stream, provider: 'OpenRouter Llama3.3-70B' }
+    } catch (err) { console.warn('WARN: OpenRouter stream failed:', err instanceof Error ? err.message : err) }
+  }
+
+  // Last resort: fall back to non-streaming chat() and wrap in a generator
+  console.log('>> All stream providers failed, falling back to buffered chat...')
+  const result = await chat(messages, userKeys)
+  async function* wrap() { yield result.answer }
+  return { stream: wrap(), provider: result.provider }
 }

@@ -2,7 +2,8 @@
 import { NextResponse } from 'next/server'
 import { getSupabaseAdmin } from '@/lib/supabase-admin'
 import { retrieveContext, retrieveStructuralContext, retrieveFileContext, getProjectFileNames, formatContextForPrompt } from '@/lib/retrieval'
-import { orchestrate, TeachingMode } from '@/lib/orchestrator'
+import { orchestrate, orchestratePrepare, TeachingMode } from '@/lib/orchestrator'
+import { chatStream } from '@/lib/ai'
 import { logEvent } from '@/lib/logger'
 import { detectMemoryIntent, executeMemoryOperation } from '@/lib/memory-manager'
 import { requireUser } from '@/lib/auth'
@@ -26,7 +27,7 @@ export async function POST(req: Request) {
 
     const supabase = getSupabaseAdmin()
 
-    //  Memory operations 
+    // Memory operations (no streaming needed - fast path)
     const memoryIntent = detectMemoryIntent(question)
     if (memoryIntent.operation !== 'none') {
       const memoryResponse = await executeMemoryOperation(
@@ -48,7 +49,7 @@ export async function POST(req: Request) {
       })
     }
 
-    //  Teaching mode 
+    // Teaching mode detection
     const teachingMode: TeachingMode =
       question.toLowerCase().trim() === 'explore' ||
       question.toLowerCase().includes('explore this') ||
@@ -56,7 +57,7 @@ export async function POST(req: Request) {
         ? 'explore'
         : 'exam'
 
-    //  Load full chat history 
+    // Load full chat history
     const { data: history } = await supabase
       .from('project_messages')
       .select('role, content')
@@ -69,7 +70,7 @@ export async function POST(req: Request) {
       content: m.content,
     }))
 
-    // Get last taught topic from topic_performance (unified table)
+    // Get last taught topic
     const { data: recentTopics } = await supabase
       .from('topic_performance')
       .select('topic_name')
@@ -88,8 +89,7 @@ export async function POST(req: Request) {
         !/^(from|let|here|the|what|how|why|teach|forget|start)/i.test(name)
       ) || null
 
-    // Load per-topic quiz performance when student asks about a specific topic
-    // This is targeted (< 300 tokens) not bulk-loaded (was causing 4000+ token waste)
+    // Load quiz context if needed
     const isQuizQuery = /what.*(wrong|incorrect|missed|failed|got wrong)|which.*(question|answer).*wrong|quiz.*result|my.*mistake/i.test(question)
     let topicQuizContext = ''
     if (isQuizQuery && lastTopic) {
@@ -106,22 +106,16 @@ export async function POST(req: Request) {
       }
     }
 
-    //  Build smart retrieval query 
+    // Build retrieval query
     const q = question.toLowerCase().trim()
     const isExplore = teachingMode === 'explore'
     const isDepthRequest = /in (more |greater |full )?depth|deeper|elaborate|expand|more detail|tell me more about|explain more|examples of/i.test(question)
-
-    // Detect "complete chapter / teach full chapter / all of chapter N" requests
-    // These need more chunks and a multi-part teaching instruction
     const isChapterRequest = /complete (chapter|unit|topic|section)|full (chapter|unit|topic|section)|entire (chapter|unit|topic|section)|all of (chapter|unit|topic|section)|teach (me )?all|cover (all|everything|the whole|the entire)|page by page|section by section/i.test(question)
     const isContinuation = /^(next|yes|continue|go on|okay|ok|sure|and then|what('?s| is) next)$/i.test(q)
     const shortQuestion = question.trim().split(' ').length <= 5
     const lastAiMessage = historyMessages.filter(m => m.role === 'assistant').slice(-1)[0]
     const isStructuralQuery = /all topics|all units|full list|complete list|table of contents|entire course|all chapters|how many units|unit \d|chapter \d|next unit|syllabus|curriculum|what topics|list.*topics/i.test(question)
 
-    // Detect "what's in [filename]" type queries - check if question mentions
-    // an uploaded file name (or its name without extension), regardless of
-    // course subject. Generic across all courses.
     let mentionedFile: string | null = null
     const fileQueryPattern = /\.(pdf|docx?|pptx?|xlsx?|txt|csv|json)\b/i
     if (fileQueryPattern.test(question) || /this (pdf|file|document|doc)|uploaded (this|the)|in (this|the) (file|document|pdf|doc)/i.test(question)) {
@@ -144,20 +138,14 @@ export async function POST(req: Request) {
       chunks = await retrieveStructuralContext(projectId)
     } else {
       let retrievalQuery = question
-
       if (isExplore) {
-        // Extract the exact topic being taught from the last AI response
-        // This is more reliable than lastTopic from DB which can lag
         let exploreTopic = lastTopic || ''
         if (lastAiMessage) {
-          // Look for bold topic title in last response e.g. **Data Driven Processes**
           const boldMatch = lastAiMessage.content.match(/\*\*([^*]{3,50})\*\*/)
           if (boldMatch) exploreTopic = boldMatch[1].trim()
-          // Or look for ## heading
           const headingMatch = lastAiMessage.content.match(/^#{1,3}\s+(.+)$/m)
           if (headingMatch && !boldMatch) exploreTopic = headingMatch[1].replace(/[*`]/g, '').trim()
         }
-        // Use specific topic in query so RAG fetches the right content
         retrievalQuery = exploreTopic
           ? `${exploreTopic} example application real world`
           : 'real world application example'
@@ -173,21 +161,11 @@ export async function POST(req: Request) {
       chunks = await retrieveContext(projectId, retrievalQuery)
     }
 
-    //  Retrieve PDF context 
     const context = formatContextForPrompt(chunks)
     const pdfChunks = chunks.map(c => c.content)
 
-    // If zero chunks found, the PDFs may not have been ingested yet
-    // Return a helpful message instead of hallucinating general knowledge
     if (chunks.length === 0) {
-      const noMaterialAnswer = `I don't have any indexed study materials for this course yet.
-
-**To fix this:**
-1. Go to the left sidebar and check if your files are listed under "Study materials"
-2. If files are listed but this message appears, click **Remove** on the file and **re-upload it** - the indexing may have failed silently
-3. If no files are listed, upload your study materials first
-
-Once your materials are indexed, I'll be able to teach from them directly.`
+      const noMaterialAnswer = `I don't have any indexed study materials for this course yet.\n\n**To fix this:**\n1. Go to the left sidebar and check if your files are listed under "Study materials"\n2. If files are listed but this message appears, click **Remove** on the file and **re-upload it** - the indexing may have failed silently\n3. If no files are listed, upload your study materials first\n\nOnce your materials are indexed, I'll be able to teach from them directly.`
       return NextResponse.json({
         answer: noMaterialAnswer,
         provider: 'system',
@@ -196,8 +174,8 @@ Once your materials are indexed, I'll be able to teach from them directly.`
       })
     }
 
-    //  Orchestrate 
-    const result = await orchestrate({
+    // -- Build prompt messages (fast - no AI call yet) --
+    const prepared = await orchestratePrepare({
       projectId,
       question,
       history: historyMessages,
@@ -210,88 +188,87 @@ Once your materials are indexed, I'll be able to teach from them directly.`
       userKeys,
     })
 
-    //  Save messages  BUG-010: only save if answer is non-empty 
-    if (result.answer && result.answer.trim().length > 0) {
-      await supabase.from('project_messages').insert([
-        { project_id: projectId, role: 'user', content: question },
-        { project_id: projectId, role: 'assistant', content: result.answer },
-      ])
-    }
+    // -- Stream response --
+    const { stream, provider } = await chatStream(prepared.messages, userKeys)
+    const { topic, mode: resolvedMode, expertsUsed, hasExploreContent } = prepared.meta
+    const encoder = new TextEncoder()
+    let fullAnswer = ''
 
-    //  Track concept  only save clean short topic names 
-    const cleanTopic = result.topic?.trim()
+    const readable = new ReadableStream({
+      async start(controller) {
+        try {
+          for await (const chunk of stream) {
+            fullAnswer += chunk
+            controller.enqueue(encoder.encode(chunk))
+          }
+        } catch (err) {
+          // If streaming fails mid-way, signal error via meta line
+          const errMsg = err instanceof Error ? err.message : 'Stream error'
+          console.error('Stream error mid-response:', errMsg)
+        }
 
-    // Known PDF structural headers that must never be saved as concepts
-    const PDF_NOISE = new Set([
-      'contents unit', 'contents', 'unit', 'table of contents',
-      'approaching the problem', 'next steps', 'introduction',
-      'summary', 'overview', 'review', 'chapter', 'section',
-      'page', 'appendix', 'glossary', 'index', 'references',
-    ])
+        // Send metadata as final line so the client knows topic/provider/mode
+        const meta = JSON.stringify({ topic, provider, mode: resolvedMode, expertsUsed, hasExploreContent })
+        controller.enqueue(encoder.encode('\n__META__' + meta))
+        controller.close()
 
-    const NOISE_WORDS = new Set([
-      'from', 'the', 'a', 'an', 'this', 'that', 'these', 'those',
-      'general', 'memory', 'unknown', 'none', 'null', 'undefined',
-      'let', 'here', 'now', 'next', 'back', 'yes', 'no', 'ok', 'okay',
-    ])
+        // Save to DB and run post-processing after stream closes (non-blocking)
+        void (async () => {
+          if (!fullAnswer.trim()) return
 
-    const isCleanTopic = cleanTopic &&
-      cleanTopic !== 'general' &&
-      cleanTopic !== 'memory' &&
-      cleanTopic.split(' ').length >= 2 &&
-      cleanTopic.split(' ').length <= 6 &&
-      cleanTopic.length >= 4 &&
-      cleanTopic.length <= 50 &&
-      !cleanTopic.includes('?') &&
-      !cleanTopic.includes('.') &&
-      // Block all-caps strings (PDF headers like "APPROACHING THE PROBLEM")
-      !/^[A-Z\s]{6,}$/.test(cleanTopic) &&
-      // Block known PDF structural noise
-      !PDF_NOISE.has(cleanTopic.toLowerCase()) &&
-      !NOISE_WORDS.has(cleanTopic.toLowerCase().split(' ')[0]) &&
-      !/^(from|let|here|the|a |an |this|that|these|those|what|how|why|when|where|who|which|teach|forget|start|begin|okay|sure|contents|unit\s|chapter|section)/i.test(cleanTopic)
+          await supabase.from('project_messages').insert([
+            { project_id: projectId, role: 'user', content: question },
+            { project_id: projectId, role: 'assistant', content: fullAnswer },
+          ])
 
-    if (isCleanTopic) {
-      const tomorrow = new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString()
-      await supabase
-        .from('topic_performance')
-        .upsert(
-          {
-            project_id: projectId,
-            topic_name: cleanTopic,
-            difficulty: 'medium',
-            confidence_score: 10,
-            next_review: tomorrow,
-          },
-          { onConflict: 'project_id,topic_name', ignoreDuplicates: true }
-        )
+          // Track topic
+          const cleanTopic = topic?.trim()
+          const PDF_NOISE = new Set(['contents unit', 'contents', 'unit', 'table of contents', 'approaching the problem', 'next steps', 'introduction', 'summary', 'overview', 'review', 'chapter', 'section', 'page', 'appendix', 'glossary', 'index', 'references'])
+          const NOISE_WORDS = new Set(['from', 'the', 'a', 'an', 'this', 'that', 'these', 'those', 'general', 'memory', 'unknown', 'none', 'null', 'undefined', 'let', 'here', 'now', 'next', 'back', 'yes', 'no', 'ok', 'okay'])
+          const isCleanTopic = cleanTopic &&
+            cleanTopic !== 'general' && cleanTopic !== 'memory' &&
+            cleanTopic.split(' ').length >= 2 && cleanTopic.split(' ').length <= 6 &&
+            cleanTopic.length >= 4 && cleanTopic.length <= 50 &&
+            !cleanTopic.includes('?') && !cleanTopic.includes('.') &&
+            !/^[A-Z\s]{6,}$/.test(cleanTopic) &&
+            !PDF_NOISE.has(cleanTopic.toLowerCase()) &&
+            !NOISE_WORDS.has(cleanTopic.toLowerCase().split(' ')[0]) &&
+            !/^(from|let|here|the|a |an |this|that|these|those|what|how|why|when|where|who|which|teach|forget|start|begin|okay|sure|contents|unit\s|chapter|section)/i.test(cleanTopic)
 
-      // Extract and save memory hook from the AI response
-      // Looks for "Think of X as Y" pattern the teaching prompt generates
-      const hookMatch = result.answer.match(/Think of .{10,120}/i)
-      if (hookMatch) {
-        const { addMemoryHook } = await import('@/lib/learner-profile')
-        await addMemoryHook(projectId, cleanTopic, hookMatch[0]).catch(() => {})
-      }
-    }
+          if (isCleanTopic) {
+            const tomorrow = new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString()
+            await supabase.from('topic_performance').upsert(
+              { project_id: projectId, topic_name: cleanTopic, difficulty: 'medium', confidence_score: 10, next_review: tomorrow },
+              { onConflict: 'project_id,topic_name', ignoreDuplicates: true }
+            )
+            const hookMatch = fullAnswer.match(/Think of .{10,120}/i)
+            if (hookMatch) {
+              const { addMemoryHook } = await import('@/lib/learner-profile')
+              await addMemoryHook(projectId, cleanTopic, hookMatch[0]).catch(() => {})
+            }
+          }
 
-    await logEvent('chat', 'CHAT_COMPLETE', {
-      topic: result.topic,
-      mode: result.mode,
-      provider: result.provider,
-      contextChunks: chunks.length,
-      questionLength: question.length,
-      byok: Object.keys(userKeys).length > 0,
-    }, projectId)
-
-    return NextResponse.json({
-      answer: result.answer,
-      provider: result.provider,
-      mode: result.mode,
-      topic: result.topic,
-      expertsUsed: result.expertsUsed,
-      hasExploreContent: result.hasExploreContent,
+          await logEvent('chat', 'CHAT_COMPLETE', {
+            topic,
+            mode: resolvedMode,
+            provider,
+            contextChunks: chunks.length,
+            questionLength: question.length,
+            byok: Object.keys(userKeys).length > 0,
+          }, projectId)
+        })()
+      },
     })
+
+    return new Response(readable, {
+      headers: {
+        'Content-Type': 'text/plain; charset=utf-8',
+        'Transfer-Encoding': 'chunked',
+        'X-Accel-Buffering': 'no',
+        'Cache-Control': 'no-cache',
+      },
+    })
+
   } catch (err) {
     const message = err instanceof Error ? err.message : 'Chat failed'
     console.error('Chat error:', message)
