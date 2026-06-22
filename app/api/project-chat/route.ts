@@ -281,6 +281,7 @@ Once your materials are indexed, I'll be able to teach from them directly.`
       provider: result.provider,
       contextChunks: chunks.length,
       questionLength: question.length,
+      byok: Object.keys(userKeys).length > 0,
     }, projectId)
 
     return NextResponse.json({
