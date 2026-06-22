@@ -6,6 +6,7 @@ import { orchestrate, TeachingMode } from '@/lib/orchestrator'
 import { logEvent } from '@/lib/logger'
 import { detectMemoryIntent, executeMemoryOperation } from '@/lib/memory-manager'
 import { requireUser } from '@/lib/auth'
+import { getUserKeys } from '@/lib/user-keys'
 
 export const maxDuration = 60
 
@@ -13,6 +14,7 @@ export async function POST(req: Request) {
   const auth = await requireUser()
   if (!auth.ok) return auth.response
   try {
+    const userKeys = await getUserKeys(auth.userId)
     const { projectId, question, mode } = await req.json()
 
     if (!projectId || !question) {
@@ -205,6 +207,7 @@ Once your materials are indexed, I'll be able to teach from them directly.`
       lastTopic,
       quizContext: topicQuizContext,
       isChapterRequest,
+      userKeys,
     })
 
     //  Save messages  BUG-010: only save if answer is non-empty 

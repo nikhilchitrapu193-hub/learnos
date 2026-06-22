@@ -338,6 +338,12 @@ export default function ProjectPage() {
             Practice Quiz
           </button>
 
+          <button style={V.navBtn} onClick={() => router.push("/settings")}
+            onMouseEnter={e => { (e.currentTarget as HTMLButtonElement).style.background = "var(--bg-elevated)"; (e.currentTarget as HTMLButtonElement).style.color = "var(--text-primary)"; }}
+            onMouseLeave={e => { (e.currentTarget as HTMLButtonElement).style.background = "transparent"; (e.currentTarget as HTMLButtonElement).style.color = "var(--text-secondary)"; }}>
+            Settings
+          </button>
+
           <div style={{ borderTop: "1px solid var(--border)", paddingTop: 16, flex: 1, display: "flex", flexDirection: "column" as const, minHeight: 0 }}>
             <div style={V.sidebarSection}>Study materials</div>
             {/* Scrollable file list - grows to fill space, scrolls when files overflow */}

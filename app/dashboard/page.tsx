@@ -86,6 +86,9 @@ export default function Dashboard() {
         <span style={C.logo}>LearnOS</span>
         <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
           <span style={{ fontSize: 13, color: "var(--text-secondary)" }}>{email}</span>
+          <button onClick={() => router.push("/settings")} style={{ background: "transparent", border: "1px solid var(--border)", color: "var(--text-secondary)", padding: "6px 14px", borderRadius: "var(--radius-md)", cursor: "pointer", fontSize: 13 }}>
+            Settings
+          </button>
           <button onClick={logout} style={{ background: "transparent", border: "1px solid var(--border)", color: "var(--text-secondary)", padding: "6px 14px", borderRadius: "var(--radius-md)", cursor: "pointer", fontSize: 13 }}>
             Sign out
           </button>

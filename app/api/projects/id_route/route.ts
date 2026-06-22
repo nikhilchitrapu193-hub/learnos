@@ -1,17 +1,22 @@
 // app/api/projects/[id]/route.ts
 import { NextResponse } from 'next/server'
 import { getSupabaseAdmin } from '@/lib/supabase-admin'
+import { requireUser } from '@/lib/auth'
 
 export async function GET(
   _req: Request,
   { params }: { params: Promise<{ id: string }> }
 ) {
+  const auth = await requireUser()
+  if (!auth.ok) return auth.response
+
   const { id } = await params
   const supabase = getSupabaseAdmin()
   const { data, error } = await supabase
     .from('projects')
     .select('*')
     .eq('id', id)
+    .eq('user_id', auth.userId)
     .single()
 
   if (error) return NextResponse.json({ error: error.message }, { status: 404 })
@@ -22,19 +27,28 @@ export async function DELETE(
   _req: Request,
   { params }: { params: Promise<{ id: string }> }
 ) {
+  const auth = await requireUser()
+  if (!auth.ok) return auth.response
+
   const { id } = await params
   const supabase = getSupabaseAdmin()
 
-  // BUG-007 fix: cascade delete all related data before deleting the project
-  // Order matters — delete dependents before the parent row
+  // Verify ownership before deleting
+  const { data: project } = await supabase
+    .from('projects')
+    .select('id')
+    .eq('id', id)
+    .eq('user_id', auth.userId)
+    .single()
 
-  // 1. Get all file storage paths before deleting records
+  if (!project) return NextResponse.json({ error: 'Not found' }, { status: 404 })
+
+  // Get storage paths before deleting records
   const { data: files } = await supabase
     .from('project_files')
     .select('storage_path')
     .eq('project_id', id)
 
-  // 2. Delete files from storage
   if (files && files.length > 0) {
     const storagePaths = files.map(f => f.storage_path).filter(Boolean)
     if (storagePaths.length > 0) {
@@ -42,7 +56,6 @@ export async function DELETE(
     }
   }
 
-  // 3. Delete all related DB rows
   await Promise.all([
     supabase.from('project_messages').delete().eq('project_id', id),
     supabase.from('project_chunks').delete().eq('project_id', id),
@@ -56,8 +69,7 @@ export async function DELETE(
     supabase.from('app_logs').delete().eq('project_id', id),
   ])
 
-  // 4. Finally delete the project itself
-  const { error } = await supabase.from('projects').delete().eq('id', id)
+  const { error } = await supabase.from('projects').delete().eq('id', id).eq('user_id', auth.userId)
   if (error) return NextResponse.json({ error: error.message }, { status: 500 })
 
   return NextResponse.json({ success: true })

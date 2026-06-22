@@ -4,6 +4,7 @@ import { getSupabaseAdmin } from '@/lib/supabase-admin'
 import { chat } from '@/lib/ai'
 import { logEvent } from '@/lib/logger'
 import { requireUser } from '@/lib/auth'
+import { getUserKeys } from '@/lib/user-keys'
 
 export const maxDuration = 60
 
@@ -17,6 +18,7 @@ export async function GET(req: Request) {
     return NextResponse.json({ error: 'projectId required' }, { status: 400 })
   }
 
+  const userKeys = await getUserKeys(auth.userId)
   const supabase = getSupabaseAdmin()
 
   // Check cache - use maybeSingle() not single() to avoid error when no row exists
@@ -78,7 +80,7 @@ Rules:
         content: 'You are a curriculum designer. Always respond with valid JSON only. No markdown, no code blocks, no explanation outside the JSON object.',
       },
       { role: 'user', content: prompt },
-    ])
+    ], userKeys)
 
     // Clean response - strip any markdown fences the model might add
     let cleaned = result.answer.trim()

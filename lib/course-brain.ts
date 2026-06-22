@@ -5,7 +5,7 @@
 // Read by: orchestrator on every chat turn so AI always knows full course structure
 
 import { getSupabaseAdmin } from './supabase-admin'
-import { chat } from './ai'
+import { chat, UserKeys } from './ai'
 
 export type CourseTopic = {
   id: number
@@ -111,7 +111,8 @@ function detectExam(text: string): string | null {
 // -- Main analysis function ----------------------------------------------------
 async function analyseWithAI(
   chunks: { content: string; chunk_index: number }[],
-  fileName: string
+  fileName: string,
+  userKeys: UserKeys = {}
 ): Promise<CourseBrain> {
 
   // Sample the document: first 15 chunks (TOC/intro), middle 15, last 10
@@ -166,7 +167,7 @@ Rules:
   const syllabusResult = await chat([
     { role: 'system', content: 'Return only valid JSON. No markdown, no code blocks.' },
     { role: 'user', content: syllabusPrompt },
-  ])
+  ], userKeys)
 
   let syllabusJson = syllabusResult.answer.trim()
     .replace(/^```json\s*/i, '').replace(/^```\s*/i, '').replace(/```\s*$/i, '').trim()
@@ -227,7 +228,7 @@ Rules:
   const gapResult = await chat([
     { role: 'system', content: 'Return only valid JSON. No markdown, no code blocks.' },
     { role: 'user', content: gapPrompt },
-  ])
+  ], userKeys)
 
   let gapJson = gapResult.answer.trim()
     .replace(/^```json\s*/i, '').replace(/^```\s*/i, '').replace(/```\s*$/i, '').trim()
@@ -263,7 +264,8 @@ Rules:
 export async function buildCourseBrain(
   projectId: string,
   fileName: string,
-  force = false
+  force = false,
+  userKeys: UserKeys = {}
 ): Promise<CourseBrain | null> {
   const supabase = getSupabaseAdmin()
 
@@ -297,7 +299,7 @@ export async function buildCourseBrain(
   // fileName here is just the most recently uploaded file (for logging)
   console.log(`Building course brain from ${chunks.length} total chunks across all uploaded files (latest: ${fileName})...`)
 
-  const brain = await analyseWithAI(chunks, fileName)
+  const brain = await analyseWithAI(chunks, fileName, userKeys)
 
   // Store brain
   const { error: upsertError } = await supabase

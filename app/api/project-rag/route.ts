@@ -3,6 +3,7 @@ import { NextResponse } from 'next/server'
 import { ingestFile } from '@/lib/ingestion'
 import { buildCourseBrain } from '@/lib/course-brain'
 import { requireUser } from '@/lib/auth'
+import { getUserKeys } from '@/lib/user-keys'
 
 export const maxDuration = 900
 
@@ -10,6 +11,7 @@ export async function POST(req: Request) {
   const auth = await requireUser()
   if (!auth.ok) return auth.response
   try {
+    const userKeys = await getUserKeys(auth.userId)
     const { pdfUrl, projectId, fileName: passedFileName } = await req.json()
 
     if (!pdfUrl || !projectId) {
@@ -59,7 +61,7 @@ export async function POST(req: Request) {
     let brainStatus = 'skipped'
     if (!result.skipped) {
       try {
-        await buildCourseBrain(projectId, fileName, true)  // force=true: rebuild whenever a new PDF is uploaded
+        await buildCourseBrain(projectId, fileName, true, userKeys)  // force=true: rebuild whenever a new PDF is uploaded
         brainStatus = 'built'
       } catch (brainErr) {
         // Brain build failure should NOT fail the upload

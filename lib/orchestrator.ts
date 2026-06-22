@@ -1,6 +1,6 @@
 // lib/orchestrator.ts
 import { getLearnerProfile, profileToPromptContext, incrementSession } from './learner-profile'
-import { chat, ChatMessage } from './ai'
+import { chat, ChatMessage, UserKeys } from './ai'
 import { logEvent } from './logger'
 import { getCourseBrainContext, getCourseBrain } from './course-brain'
 import { runDiagnosticAgent, SwitchSignal } from './diagnostic-agent'
@@ -21,6 +21,7 @@ export type OrchestratorInput = {
   quizContext?: string
   recentExamples?: string
   isChapterRequest?: boolean
+  userKeys?: UserKeys
 }
 
 export type OrchestratorOutput = {
@@ -306,7 +307,7 @@ function formatStudyPlanAsMarkdown(plan: StudyPlan): string {
 }
 
 export async function orchestrate(input: OrchestratorInput): Promise<OrchestratorOutput> {
-  const { projectId, question, history, context, pdfChunks, mode = 'exam', lastTopic = null, quizContext = '', recentExamples = '', isChapterRequest = false } = input
+  const { projectId, question, history, context, pdfChunks, mode = 'exam', lastTopic = null, quizContext = '', recentExamples = '', isChapterRequest = false, userKeys = {} } = input
   const startTime = Date.now()
 
   const profile = await getLearnerProfile(projectId)
@@ -574,7 +575,7 @@ Your answer must be grounded in these materials.`
     { role: 'system', content: systemPrompt },
     ...history.slice(-8),
     { role: 'user', content: userPrompt },
-  ])
+  ], userKeys)
 
   const duration = Date.now() - startTime
 

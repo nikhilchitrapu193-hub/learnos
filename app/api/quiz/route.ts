@@ -8,6 +8,7 @@ import { calculateNextReview, quizAccuracyToRating } from '@/lib/spaced-repetiti
 import { normalizeTopicName } from '@/lib/topics'
 import { logError } from '@/lib/error-logger'
 import { requireUser } from '@/lib/auth'
+import { getUserKeys } from '@/lib/user-keys'
 
 export const maxDuration = 60
 
@@ -29,6 +30,7 @@ type GeneratedQuiz = {
 export async function POST(req: Request) {
   const auth = await requireUser()
   if (!auth.ok) return auth.response
+  const userKeys = await getUserKeys(auth.userId)
   const { projectId, topic, difficulty, questionCount, calibration } = await req.json()
   const cleanTopic = normalizeTopicName(topic)
 
@@ -118,7 +120,7 @@ Rules:
     const result = await chat([
       { role: 'system', content: 'You are a quiz generator. Return only valid JSON. No markdown fences.' },
       { role: 'user', content: prompt }
-    ])
+    ], userKeys)
 
     let quiz: GeneratedQuiz
     try {
