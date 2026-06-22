@@ -1,5 +1,5 @@
 // tests/unit/key-vault.test.ts
-// key-vault uses process.env.KEY_VAULT_SECRET - set it before importing
+// server-only is mocked via vitest.config.ts alias -> tests/__mocks__/server-only.ts
 process.env.KEY_VAULT_SECRET = 'dGVzdHNlY3JldGtleWZvcnVuaXR0ZXN0aW5nMTIzNDU2Nzg='
 
 import { describe, it, expect } from 'vitest'
@@ -20,13 +20,12 @@ describe('encryptKey / decryptKey round-trip', () => {
     expect(c1).not.toBe(c2)
   })
 
-  it('encrypted output contains iv:tag:ciphertext structure', () => {
+  it('encrypted output is iv:tag:ciphertext - three colon-separated parts', () => {
     const stored = encryptKey('test')
     const parts = stored.split(':')
     expect(parts.length).toBe(3)
-    // iv is 24 chars base64, tag is 24 chars base64
-    expect(parts[0].length).toBe(24)
-    expect(parts[1].length).toBe(24)
+    expect(parts[0].length).toBe(24)  // 12-byte IV in base64
+    expect(parts[1].length).toBe(24)  // 16-byte GCM tag in base64
   })
 
   it('handles long API keys correctly', () => {
@@ -42,7 +41,6 @@ describe('encryptKey / decryptKey round-trip', () => {
   it('throws on tampered ciphertext', () => {
     const stored = encryptKey('my-secret-key')
     const parts = stored.split(':')
-    // flip a char in the ciphertext
     const tampered = parts[0] + ':' + parts[1] + ':' + 'X' + parts[2].slice(1)
     expect(() => decryptKey(tampered)).toThrow()
   })
