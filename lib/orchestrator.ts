@@ -532,6 +532,26 @@ FORMATTING:
 - Max 350 words for exam mode, 400 for depth/explore
 - Headings: ## for main sections
 
+VISUAL AIDS - use these to make concepts clearer (they render automatically):
+- For ANY process, sequence, workflow, cycle, or set of steps: include a Mermaid flowchart.
+  Use a ```mermaid code block with `flowchart TD` (top-down) or `flowchart LR` (left-right).
+  Keep it to 4-7 nodes. Example for a process:
+  ```mermaid
+  flowchart TD
+    A[Define] --> B[Measure]
+    B --> C[Analyze]
+    C --> D[Improve]
+    D --> E[Control]
+  ```
+- For hierarchies, classifications, or "types of X": use a Mermaid graph or mindmap.
+- For relationships between concepts: use a simple flowchart with labeled arrows.
+- For mathematical formulas: use LaTeX with $$ ... $$ for display equations or $ ... $ inline.
+- Only add a diagram when it genuinely aids understanding - not every response needs one.
+  A definition or a simple fact does NOT need a diagram. A multi-step process DOES.
+- Keep Mermaid node labels SHORT (1-4 words). Put detail in the prose, not the node.
+- NEVER put parentheses, quotes, or special characters inside Mermaid node labels -
+  they break the renderer. Use plain words only: A[Forward Pass] not A[Forward Pass (step 1)].
+
 ${hasContext ? 'ANTI-HALLUCINATION: Base your answer ONLY on the study materials below. If the student asks something not covered, say so honestly.' : 'NOTE: No study material was found for this specific query. Answer from general knowledge and note this to the student.'}`
 
   const userPrompt = `Student question: "${question}"
@@ -815,6 +835,26 @@ FORMATTING:
 - Use bullet points for lists
 - Max 350 words for exam mode, 400 for depth/explore
 - Headings: ## for main sections
+
+VISUAL AIDS - use these to make concepts clearer (they render automatically):
+- For ANY process, sequence, workflow, cycle, or set of steps: include a Mermaid flowchart.
+  Use a ```mermaid code block with `flowchart TD` (top-down) or `flowchart LR` (left-right).
+  Keep it to 4-7 nodes. Example for a process:
+  ```mermaid
+  flowchart TD
+    A[Define] --> B[Measure]
+    B --> C[Analyze]
+    C --> D[Improve]
+    D --> E[Control]
+  ```
+- For hierarchies, classifications, or "types of X": use a Mermaid graph or mindmap.
+- For relationships between concepts: use a simple flowchart with labeled arrows.
+- For mathematical formulas: use LaTeX with $$ ... $$ for display equations or $ ... $ inline.
+- Only add a diagram when it genuinely aids understanding - not every response needs one.
+  A definition or a simple fact does NOT need a diagram. A multi-step process DOES.
+- Keep Mermaid node labels SHORT (1-4 words). Put detail in the prose, not the node.
+- NEVER put parentheses, quotes, or special characters inside Mermaid node labels -
+  they break the renderer. Use plain words only: A[Forward Pass] not A[Forward Pass (step 1)].
 
 ${hasContext ? 'ANTI-HALLUCINATION: Base your answer ONLY on the study materials below. If the student asks something not covered, say so honestly.' : 'NOTE: No study material was found for this specific query. Answer from general knowledge and note this to the student.'}`
 

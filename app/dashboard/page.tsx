@@ -6,6 +6,16 @@ import { useRouter } from "next/navigation";
 
 type Project = { id: string; name: string; description: string; created_at?: string };
 
+type ReviewSession = { projectId: string; projectName: string; topics: string[]; count: number };
+type TodayData = {
+  dueCount: number;
+  reviewSessions: ReviewSession[];
+  nextConcept: { projectId: string; projectName: string; topic: string } | null;
+  studyStreak: number;
+  estimatedMinutes: number;
+  totalProjects: number;
+};
+
 export default function Dashboard() {
   const router = useRouter();
   const [email, setEmail] = useState("");
@@ -15,8 +25,21 @@ export default function Dashboard() {
   const [creating, setCreating] = useState(false);
   const [showForm, setShowForm] = useState(false);
   const [loaded, setLoaded] = useState(false);
+  const [today, setToday] = useState<TodayData | null>(null);
 
-  useEffect(() => { getUser(); fetchProjects(); }, []);
+  useEffect(() => { getUser(); fetchProjects(); fetchToday(); }, []);
+
+  async function fetchToday() {
+    try {
+      const res = await fetch("/api/dashboard-today");
+      if (res.ok) setToday(await res.json());
+    } catch {}
+  }
+
+  function startReview(session: ReviewSession) {
+    const topicsParam = encodeURIComponent(session.topics.slice(0, 10).join(","));
+    router.push(`/project/${session.projectId}/quiz?mode=review&topics=${topicsParam}`);
+  }
 
   async function getUser() {
     const { data: { user } } = await supabase.auth.getUser();
@@ -100,6 +123,57 @@ export default function Dashboard() {
           <h1 style={C.headerTitle}>Your courses</h1>
           <p style={C.headerSub}>Upload any study material and LearnOS builds an AI tutor for it</p>
         </div>
+
+        {today && (today.dueCount > 0 || today.nextConcept || today.studyStreak > 0) && (
+          <div style={{
+            background: "var(--bg-surface)", border: "1px solid var(--border)",
+            borderRadius: "var(--radius-lg)", padding: "20px 24px", marginBottom: 32,
+            display: "flex", flexWrap: "wrap", alignItems: "center", gap: 24,
+          }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+              <div style={{ fontSize: 13, fontWeight: 600, color: "var(--text-primary)", textTransform: "uppercase", letterSpacing: "0.05em" }}>Today</div>
+            </div>
+
+            {today.studyStreak > 0 && (
+              <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
+                <span style={{ fontSize: 22, fontWeight: 700, color: "var(--amber)" }}>{today.studyStreak}</span>
+                <span style={{ fontSize: 11, color: "var(--text-muted)" }}>day streak</span>
+              </div>
+            )}
+
+            {today.dueCount > 0 ? (
+              <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
+                <span style={{ fontSize: 22, fontWeight: 700, color: "var(--accent)" }}>{today.dueCount}</span>
+                <span style={{ fontSize: 11, color: "var(--text-muted)" }}>{today.dueCount === 1 ? "concept" : "concepts"} due ~{today.estimatedMinutes} min</span>
+              </div>
+            ) : (
+              <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
+                <span style={{ fontSize: 14, fontWeight: 600, color: "var(--green)" }}>All caught up</span>
+                <span style={{ fontSize: 11, color: "var(--text-muted)" }}>nothing due - keep learning</span>
+              </div>
+            )}
+
+            <div style={{ flex: 1 }} />
+
+            {today.reviewSessions && today.reviewSessions.length > 0 && (
+              <button
+                onClick={() => startReview(today.reviewSessions[0])}
+                style={{ background: "var(--accent)", color: "white", border: "none", borderRadius: "var(--radius-md)", padding: "10px 20px", fontSize: 14, fontWeight: 600, cursor: "pointer" }}
+              >
+                Review {today.reviewSessions[0].count} due in {today.reviewSessions[0].projectName}
+              </button>
+            )}
+
+            {(!today.reviewSessions || today.reviewSessions.length === 0) && today.nextConcept && (
+              <button
+                onClick={() => router.push(`/project/${today.nextConcept!.projectId}`)}
+                style={{ background: "var(--accent)", color: "white", border: "none", borderRadius: "var(--radius-md)", padding: "10px 20px", fontSize: 14, fontWeight: 600, cursor: "pointer" }}
+              >
+                Continue {today.nextConcept.topic}
+              </button>
+            )}
+          </div>
+        )}
 
         <div style={C.grid}>
           {projects.length === 0 && loaded && (

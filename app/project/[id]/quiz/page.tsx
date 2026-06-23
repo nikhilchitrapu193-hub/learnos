@@ -325,6 +325,17 @@ export default function QuizPage() {
                   </div>
                 )}
                 <div style={{ fontSize: 13, color: "var(--text-secondary)", lineHeight: 1.6 }}>{question.explanation}</div>
+                {!answers[answers.length-1]?.correct && (
+                  <button
+                    onClick={() => {
+                      const concept = question.concept || topic || "this concept";
+                      router.push(`/project/${projectId}?remediate=${encodeURIComponent(concept)}`);
+                    }}
+                    style={{ marginTop: 12, background: "transparent", border: "1px solid var(--red)", color: "var(--red)", borderRadius: 8, padding: "8px 14px", fontSize: 13, fontWeight: 600, cursor: "pointer" }}
+                  >
+                    Review this in the tutor
+                  </button>
+                )}
               </div>
             )}
 

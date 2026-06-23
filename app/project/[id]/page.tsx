@@ -42,7 +42,12 @@ function MermaidDiagram({ chart }: { chart: string }) {
           }
         })
         const id = 'mermaid-' + Math.random().toString(36).slice(2)
-        const { svg: rendered } = await mermaid.render(id, chart)
+        // Sanitize common AI mistakes: strip parens/quotes inside node labels
+        // which break the mermaid parser. Only touches text inside [] () {}.
+        const cleaned = chart.replace(/\[([^\]]*)\]/g, (_m, inner) =>
+          '[' + inner.replace(/[()'"]/g, '').replace(/\s+/g, ' ').trim() + ']'
+        )
+        const { svg: rendered } = await mermaid.render(id, cleaned)
         if (!cancelled) setSvg(rendered)
       } catch (err: any) {
         if (!cancelled) setError(err.message || 'Diagram render failed')
@@ -74,6 +79,7 @@ export default function ProjectPage() {
   const params = useParams();
   const router = useRouter();
   const searchParams = useSearchParams();
+  const pendingRemediation = useRef<string | null>(null);
   const id = params.id as string;
 
   const [files, setFiles] = useState<any[]>([]);
@@ -120,11 +126,24 @@ export default function ProjectPage() {
 
     const prefill = searchParams.get('message');
     if (prefill) setQuestion(decodeURIComponent(prefill));
+
+    const remediate = searchParams.get('remediate');
+    if (remediate) pendingRemediation.current = decodeURIComponent(remediate);
   }, []);
 
   useEffect(() => {
     chatEndRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages, loading]);
+
+  // Fire a one-time remediation prompt when arriving from a wrong quiz answer.
+  useEffect(() => {
+    if (pendingRemediation.current && !loading) {
+      const concept = pendingRemediation.current;
+      pendingRemediation.current = null;
+      askAI(`I just got a quiz question wrong about ${concept}. Re-teach me this concept clearly, focusing on what I likely misunderstood.`);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [messages]);
 
   async function loadProjectName() {
     try {
