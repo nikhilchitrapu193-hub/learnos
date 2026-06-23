@@ -233,13 +233,11 @@ export default function ProjectPage() {
         buf += decoder.decode(value, { stream: true });
 
         // Check for the __META__ line at the end
-        const metaIdx = buf.indexOf("
-__META__");
+        const metaIdx = buf.indexOf("\n__META__");
         if (metaIdx !== -1) {
           // Everything before __META__ is content, after is the JSON meta
           const textPart = buf.slice(0, metaIdx);
-          const jsonPart = buf.slice(metaIdx + 9); // skip "
-__META__"
+          const jsonPart = buf.slice(metaIdx + 9); // skip "\n__META__"
           try { metaData = JSON.parse(jsonPart); } catch {}
           accumulated += textPart;
           setMessages(prev => {
