@@ -6,8 +6,10 @@ import { chat } from '@/lib/ai'
 import { logEvent } from '@/lib/logger'
 import { calculateNextReview, quizAccuracyToRating } from '@/lib/spaced-repetition'
 import { normalizeTopicName } from '@/lib/topics'
-import { logError } from '@/lib/error-logger'
+import { logError, safeMessage } from '@/lib/error-logger'
 import { requireUser } from '@/lib/auth'
+import { validateBody } from '@/lib/validate'
+import { rateLimit, maybeSweep } from '@/lib/rate-limit'
 import { getUserKeys } from '@/lib/user-keys'
 
 export const maxDuration = 60
@@ -30,8 +32,20 @@ type GeneratedQuiz = {
 export async function POST(req: Request) {
   const auth = await requireUser()
   if (!auth.ok) return auth.response
+
+  maybeSweep()
+  const rl = rateLimit(`${auth.userId}:quiz`, 20, 60)
+  if (!rl.allowed) {
+    return NextResponse.json(
+      { error: 'Too many requests. Please slow down.' },
+      { status: 429, headers: { 'Retry-After': String(rl.retryAfterSec) } }
+    )
+  }
   const userKeys = await getUserKeys(auth.userId)
-  const { projectId, topic, difficulty, questionCount, calibration } = await req.json()
+  const qBody = await req.json()
+  const qParsed = validateBody<{ projectId: string }>(qBody, { projectId: 'uuid' })
+  if (!qParsed.ok) return NextResponse.json({ error: qParsed.error }, { status: 400 })
+  const { projectId, topic, difficulty, questionCount, calibration } = qBody
   const cleanTopic = normalizeTopicName(topic)
 
   if (!projectId) {
@@ -144,7 +158,8 @@ Rules:
 
   } catch (err) {
     const message = err instanceof Error ? err.message : 'Quiz generation failed'
-    return NextResponse.json({ error: message }, { status: 500 })
+    await logError(err, { route: '/api/quiz', action: 'QUIZ_FAILED' })
+    return NextResponse.json({ error: safeMessage(err) }, { status: 500 })
   }
 }
 
@@ -227,7 +242,7 @@ export async function PUT(req: Request) {
       updated_at: new Date().toISOString(),
     }, { onConflict: 'project_id,topic_name' })
 
-  if (error) return NextResponse.json({ error: error.message }, { status: 500 })
+  if (error) return NextResponse.json({ error: safeMessage(error) }, { status: 500 })
 
   // Also write to quiz_history so overview accuracy stats work correctly
   // quiz_history is read by overview API to compute the quiz accuracy percentage

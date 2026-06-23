@@ -2,6 +2,7 @@
 import { NextResponse } from 'next/server'
 import { getLearnerProfile, updateLearnerProfile } from '@/lib/learner-profile'
 import { requireUser } from '@/lib/auth'
+import { logError, safeMessage } from '@/lib/error-logger'
 
 export async function GET(req: Request) {
   const auth = await requireUser()

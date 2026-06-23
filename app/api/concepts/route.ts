@@ -6,6 +6,7 @@ import { logEvent } from '@/lib/logger'
 import { calculateNextReview } from '@/lib/spaced-repetition'
 import { normalizeTopicName } from '@/lib/topics'
 import { requireUser } from '@/lib/auth'
+import { logError, safeMessage } from '@/lib/error-logger'
 
 // GET: fetch all topics for a project (for spaced repetition queue and mastery map)
 export async function GET(req: Request) {
@@ -30,7 +31,7 @@ export async function GET(req: Request) {
       .eq('topic_name', topic)
       .maybeSingle()
 
-    if (error) return NextResponse.json({ error: error.message }, { status: 500 })
+    if (error) return NextResponse.json({ error: safeMessage(error) }, { status: 500 })
     return NextResponse.json(data || null)
   }
 
@@ -41,7 +42,7 @@ export async function GET(req: Request) {
     .eq('project_id', projectId)
     .order('confidence_score', { ascending: true })
 
-  if (error) return NextResponse.json({ error: error.message }, { status: 500 })
+  if (error) return NextResponse.json({ error: safeMessage(error) }, { status: 500 })
 
   // Map to concept_mastery shape for backward compatibility with UI
   const mapped = (data || []).map(t => ({
@@ -99,7 +100,7 @@ export async function POST(req: Request) {
       .select()
       .single()
 
-    if (error) return NextResponse.json({ error: error.message }, { status: 500 })
+    if (error) return NextResponse.json({ error: safeMessage(error) }, { status: 500 })
     await logEvent('quiz', 'CONCEPT_REVIEWED', { conceptName: cleanConceptName, rating, newConfidence }, projectId)
     return NextResponse.json({ ...data, concept_name: data.topic_name })
   } else {
@@ -114,7 +115,7 @@ export async function POST(req: Request) {
       .select()
       .single()
 
-    if (error) return NextResponse.json({ error: error.message }, { status: 500 })
+    if (error) return NextResponse.json({ error: safeMessage(error) }, { status: 500 })
     return NextResponse.json({ ...data, concept_name: data?.topic_name })
   }
 }

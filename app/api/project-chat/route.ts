@@ -7,23 +7,33 @@ import { chatStream } from '@/lib/ai'
 import { logEvent } from '@/lib/logger'
 import { detectMemoryIntent, executeMemoryOperation } from '@/lib/memory-manager'
 import { requireUser } from '@/lib/auth'
+import { rateLimit, maybeSweep } from '@/lib/rate-limit'
 import { getUserKeys } from '@/lib/user-keys'
+import { validateBody } from '@/lib/validate'
+import { logError, safeMessage } from '@/lib/error-logger'
 
 export const maxDuration = 60
 
 export async function POST(req: Request) {
   const auth = await requireUser()
   if (!auth.ok) return auth.response
+
+  maybeSweep()
+  const rl = rateLimit(`${auth.userId}:chat`, 30, 60)
+  if (!rl.allowed) {
+    return NextResponse.json(
+      { error: 'Too many requests. Please slow down.' },
+      { status: 429, headers: { 'Retry-After': String(rl.retryAfterSec) } }
+    )
+  }
   try {
     const userKeys = await getUserKeys(auth.userId)
-    const { projectId, question, mode } = await req.json()
-
-    if (!projectId || !question) {
-      return NextResponse.json(
-        { error: 'projectId and question required' },
-        { status: 400 }
-      )
-    }
+    const body = await req.json()
+    const parsed = validateBody<{ projectId: string; question: string; mode?: string }>(body, {
+      projectId: 'uuid', question: 'string', mode: 'string?',
+    })
+    if (!parsed.ok) return NextResponse.json({ error: parsed.error }, { status: 400 })
+    const { projectId, question, mode } = parsed.value
 
     const supabase = getSupabaseAdmin()
 
@@ -272,8 +282,8 @@ export async function POST(req: Request) {
   } catch (err) {
     const message = err instanceof Error ? err.message : 'Chat failed'
     console.error('Chat error:', message)
-    await logEvent('error', 'CHAT_FAILED', { error: message })
-    return NextResponse.json({ error: message }, { status: 500 })
+    await logError(err, { route: '/api/project-chat', projectId, action: 'CHAT_FAILED' })
+    return NextResponse.json({ error: safeMessage(err) }, { status: 500 })
   }
 }
 
@@ -289,6 +299,6 @@ export async function GET(req: Request) {
     .eq('project_id', projectId)
     .order('created_at', { ascending: true })
 
-  if (error) return NextResponse.json({ error: error.message }, { status: 500 })
+  if (error) return NextResponse.json({ error: safeMessage(error) }, { status: 500 })
   return NextResponse.json(data)
 }

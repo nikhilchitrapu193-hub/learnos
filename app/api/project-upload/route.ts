@@ -2,6 +2,7 @@
 import { NextResponse } from 'next/server'
 import { getSupabaseAdmin } from '@/lib/supabase-admin'
 import { requireUser } from '@/lib/auth'
+import { logError, safeMessage } from '@/lib/error-logger'
 
 export async function POST(req: Request) {
   const auth = await requireUser()
@@ -28,7 +29,7 @@ export async function POST(req: Request) {
       .upload(storagePath, file)
 
     if (error) {
-      return NextResponse.json({ error: error.message }, { status: 500 })
+      return NextResponse.json({ error: safeMessage(error) }, { status: 500 })
     }
 
     // Use a signed URL (works whether bucket is public or private)

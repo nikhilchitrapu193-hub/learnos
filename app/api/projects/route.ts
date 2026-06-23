@@ -4,6 +4,7 @@
 import { NextResponse } from 'next/server'
 import { getSupabaseAdmin } from '@/lib/supabase-admin'
 import { requireUser } from '@/lib/auth'
+import { logError, safeMessage } from '@/lib/error-logger'
 
 export async function GET() {
   const auth = await requireUser()
@@ -16,7 +17,7 @@ export async function GET() {
     .eq('user_id', auth.userId)
     .order('created_at', { ascending: false })
 
-  if (error) return NextResponse.json({ error: error.message }, { status: 500 })
+  if (error) return NextResponse.json({ error: safeMessage(error) }, { status: 500 })
   return NextResponse.json(data || [])
 }
 
@@ -42,7 +43,7 @@ export async function POST(req: Request) {
       .select()
       .single()
 
-    if (error) return NextResponse.json({ error: error.message }, { status: 500 })
+    if (error) return NextResponse.json({ error: safeMessage(error) }, { status: 500 })
     return NextResponse.json(data)
   } catch (err) {
     const msg = err instanceof Error ? err.message : String(err)

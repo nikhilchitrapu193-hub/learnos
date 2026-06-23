@@ -3,6 +3,7 @@ import { NextResponse } from 'next/server'
 import { resetProjectData } from '@/lib/memory-manager'
 import { logEvent } from '@/lib/logger'
 import { requireUser } from '@/lib/auth'
+import { logError, safeMessage } from '@/lib/error-logger'
 
 export async function POST(req: Request) {
   const auth = await requireUser()
@@ -23,7 +24,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ success: true, type })
   } catch (err) {
     const message = err instanceof Error ? err.message : 'Reset failed'
-    await logEvent('error', 'RESET_FAILED', { error: message })
-    return NextResponse.json({ error: message }, { status: 500 })
+    await logError(err, { route: '/api/reset', action: 'RESET_FAILED' })
+    return NextResponse.json({ error: safeMessage(err) }, { status: 500 })
   }
 }

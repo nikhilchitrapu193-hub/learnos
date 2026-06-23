@@ -2,6 +2,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { getSupabaseAdmin } from '@/lib/supabase-admin'
 import { requireUser } from '@/lib/auth'
+import { logError, safeMessage } from '@/lib/error-logger'
 
 export async function POST(req: NextRequest) {
   const auth = await requireUser()
@@ -50,6 +51,7 @@ export async function POST(req: NextRequest) {
   } catch (error: unknown) {
     console.log(error)
     const message = error instanceof Error ? error.message : 'Delete failed'
-    return NextResponse.json({ error: message }, { status: 500 })
+    await logError(err, { route: '/api/delete-project-file', action: 'DELETE_FILE_FAILED' })
+    return NextResponse.json({ error: safeMessage(err) }, { status: 500 })
   }
 }

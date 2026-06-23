@@ -12,6 +12,7 @@ import {
   validateRawKey,
 } from '@/lib/user-keys'
 import { logEvent } from '@/lib/logger'
+import { logError, safeMessage } from '@/lib/error-logger'
 
 export async function GET() {
   const auth = await requireUser()

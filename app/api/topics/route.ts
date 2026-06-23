@@ -4,13 +4,24 @@ import { getSupabaseAdmin } from '@/lib/supabase-admin'
 import { chat } from '@/lib/ai'
 import { logEvent } from '@/lib/logger'
 import { requireUser } from '@/lib/auth'
+import { rateLimit, maybeSweep } from '@/lib/rate-limit'
 import { getUserKeys } from '@/lib/user-keys'
+import { logError, safeMessage } from '@/lib/error-logger'
 
 export const maxDuration = 60
 
 export async function GET(req: Request) {
   const auth = await requireUser()
   if (!auth.ok) return auth.response
+
+  maybeSweep()
+  const rl = rateLimit(`${auth.userId}:topics`, 20, 60)
+  if (!rl.allowed) {
+    return NextResponse.json(
+      { error: 'Too many requests. Please slow down.' },
+      { status: 429, headers: { 'Retry-After': String(rl.retryAfterSec) } }
+    )
+  }
   const { searchParams } = new URL(req.url)
   const projectId = searchParams.get('projectId')
 
@@ -129,7 +140,8 @@ Rules:
   } catch (err) {
     const message = err instanceof Error ? err.message : 'Failed to generate roadmap'
     console.error('Roadmap error:', message)
-    return NextResponse.json({ error: message }, { status: 500 })
+    await logError(err, { route: '/api/topics', action: 'TOPICS_FAILED' })
+    return NextResponse.json({ error: safeMessage(err) }, { status: 500 })
   }
 }
 
