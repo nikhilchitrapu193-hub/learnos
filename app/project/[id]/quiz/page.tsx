@@ -32,7 +32,8 @@ export default function QuizPage() {
   const [shortAnswer, setShortAnswer] = useState("")
   const [showResult, setShowResult] = useState(false)
   const [score, setScore] = useState(0)
-  const [answers, setAnswers] = useState<{ correct: boolean; concept: string }[]>([])
+  const [answers, setAnswers] = useState<{ correct: boolean; concept: string; confidence?: number }[]>([])
+  const [confidence, setConfidence] = useState<number | null>(null)  // 3=Sure 2=Think so 1=Guessing
   const [generating, setGenerating] = useState(false)
   const [difficulty, setDifficulty] = useState("mixed")
   const [quizDone, setQuizDone] = useState(false)
@@ -71,6 +72,19 @@ export default function QuizPage() {
   const urlTopicRaw = searchParams.get('topic') || ''
   const urlTopicsRaw = searchParams.get('topics') || ''
   const reviewMode = searchParams.get('mode') === 'review'
+
+  async function startMixedReview() {
+    setGenerating(true)
+    try {
+      const res = await fetch('/api/quiz', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ projectId, topic: 'mixed', mixed: true, difficulty: 'mixed', questionCount: 10 }),
+      })
+      const d = await res.json()
+      if (d.quiz) { setQuiz(d.quiz); setCurrentQ(0); setAnswers([]); setQuizDone(false) }
+    } catch {}
+    setGenerating(false)
+  }
   const urlTopic = urlTopicsRaw
     ? urlTopicsRaw.split(',').slice(0, 3).join(', ')
     : urlTopicRaw
@@ -140,7 +154,8 @@ export default function QuizPage() {
     // /api/concepts is only for chat-session concept tracking (called by project-chat route)
 
     if (isCorrect) setScore((s) => s + 1)
-    setAnswers((prev) => [...prev, { correct: isCorrect, concept: question.concept }])
+    setAnswers((prev) => [...prev, { correct: isCorrect, concept: question.concept, confidence: confidence ?? 2 }])
+    setConfidence(null)
     setShowResult(true)
     setStartTime(Date.now())
   }
@@ -340,6 +355,23 @@ export default function QuizPage() {
             )}
 
             <div style={{ marginTop: 24 }}>
+              {!showResult && (selectedAnswer || shortAnswer.trim()) && (
+                <div style={{ marginBottom: 12 }}>
+                  <div style={{ fontSize: 12, color: "var(--text-muted)", marginBottom: 8, textAlign: "center" }}>How confident are you?</div>
+                  <div style={{ display: "flex", gap: 8 }}>
+                    {([3, 2, 1] as const).map(lvl => {
+                      const labels = { 3: "Sure", 2: "Think so", 1: "Guessing" }
+                      const colors = { 3: "var(--green)", 2: "var(--accent)", 1: "var(--amber)" }
+                      return (
+                        <button key={lvl} onClick={() => setConfidence(lvl === confidence ? null : lvl)}
+                          style={{ flex: 1, padding: "8px 4px", borderRadius: 8, border: `1px solid ${confidence === lvl ? colors[lvl] : "var(--border)"}`, background: confidence === lvl ? `color-mix(in srgb, ${colors[lvl]} 15%, transparent)` : "transparent", color: confidence === lvl ? colors[lvl] : "var(--text-muted)", fontSize: 12, fontWeight: 600, cursor: "pointer" }}>
+                          {labels[lvl]}
+                        </button>
+                      )
+                    })}
+                  </div>
+                </div>
+              )}
               {!showResult ? (
                 <button
                   onClick={submitAnswer}
@@ -388,7 +420,13 @@ export default function QuizPage() {
               ))}
             </div>
 
-            <div style={{ display: "flex", gap: 12 }}>
+            <div style={{ display: "flex", gap: 12, flexWrap: "wrap", justifyContent: "center" }}>
+              <button
+                onClick={startMixedReview}
+                style={{ padding: "12px 20px", background: "var(--purple)", border: "none", borderRadius: 12, color: "white", fontWeight: 600, fontSize: 14, cursor: "pointer" }}
+              >
+                Mixed review
+              </button>
               <button
                 onClick={() => { setQuiz(null); setQuizDone(false); setAnswers([]); setScore(0) }}
                 style={{ flex: 1, padding: "14px", background: "var(--bg-elevated)", border: "1px solid #334155", borderRadius: 12, color: "white", cursor: "pointer", fontSize: 14 }}

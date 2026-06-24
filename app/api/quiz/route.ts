@@ -47,6 +47,7 @@ export async function POST(req: Request) {
   if (!qParsed.ok) return NextResponse.json({ error: qParsed.error }, { status: 400 })
   const { projectId, topic, difficulty, questionCount, calibration } = qBody
   const cleanTopic = normalizeTopicName(topic)
+  const isMixed = topic === 'mixed' || qBody.mixed === true
 
   if (!projectId) {
     return NextResponse.json({ error: 'projectId required' }, { status: 400 })

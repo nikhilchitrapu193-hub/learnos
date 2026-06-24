@@ -212,10 +212,21 @@ export async function POST(req: Request) {
             fullAnswer += chunk
             controller.enqueue(encoder.encode(chunk))
           }
-        } catch (err) {
-          // If streaming fails mid-way, signal error via meta line
-          const errMsg = err instanceof Error ? err.message : 'Stream error'
+        } catch (streamErr) {
+          // Stream failed mid-way (e.g. SambaNova rate-limit or network drop).
+          // If we already sent content, keep it. If nothing was sent yet, fall
+          // back to the non-streaming chat() cascade which tries the next provider.
+          const errMsg = streamErr instanceof Error ? streamErr.message : 'Stream error'
           console.error('Stream error mid-response:', errMsg)
+          if (!fullAnswer.trim()) {
+            try {
+              const fallback = await chat(prepared.messages, userKeys)
+              fullAnswer = fallback.answer
+              controller.enqueue(encoder.encode(fullAnswer))
+            } catch (fbErr) {
+              controller.enqueue(encoder.encode('\n\n*Connection interrupted. Please try again.*'))
+            }
+          }
         }
 
         // Send metadata as final line so the client knows topic/provider/mode

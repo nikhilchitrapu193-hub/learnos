@@ -423,6 +423,12 @@ export default function ProjectPage() {
             Practice Quiz
           </button>
 
+          <button style={V.navBtn} onClick={() => router.push(`/project/${id}/flashcards${currentTopic && currentTopic !== 'general' ? '?topic=' + encodeURIComponent(currentTopic) : ''}`)}
+            onMouseEnter={e => { (e.currentTarget as HTMLButtonElement).style.background = "var(--bg-elevated)"; (e.currentTarget as HTMLButtonElement).style.color = "var(--text-primary)"; }}
+            onMouseLeave={e => { (e.currentTarget as HTMLButtonElement).style.background = "transparent"; (e.currentTarget as HTMLButtonElement).style.color = "var(--text-secondary)"; }}>
+            Flashcards
+          </button>
+
           <button style={V.navBtn} onClick={() => router.push("/settings")}
             onMouseEnter={e => { (e.currentTarget as HTMLButtonElement).style.background = "var(--bg-elevated)"; (e.currentTarget as HTMLButtonElement).style.color = "var(--text-primary)"; }}
             onMouseLeave={e => { (e.currentTarget as HTMLButtonElement).style.background = "transparent"; (e.currentTarget as HTMLButtonElement).style.color = "var(--text-secondary)"; }}>

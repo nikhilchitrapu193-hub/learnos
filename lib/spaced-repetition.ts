@@ -106,3 +106,68 @@ export function getWeakPatterns(concepts: any[]): string[] {
     .sort((a, b) => b.times_wrong - a.times_wrong)
     .map(c => c.topic_name || c.concept_name)
 }
+
+// ---------------------------------------------------------------------------
+// SM-2 Flashcard Scheduler
+// Each card tracks its own ease_factor, interval_days, and repetitions.
+// Rating: 0=Again 1=Hard 3=Good 4=Easy  (Anki-style 0-4 scale)
+// ---------------------------------------------------------------------------
+export type CardRating = 0 | 1 | 3 | 4
+
+export type CardSchedule = {
+  easeFactor: number   // starts at 2.5, floor 1.3
+  intervalDays: number // days until next review
+  repetitions: number  // times rated Good or Easy in a row
+  nextReview: Date
+}
+
+export function scheduleCard(
+  rating: CardRating,
+  current: { easeFactor: number; intervalDays: number; repetitions: number }
+): CardSchedule {
+  let { easeFactor, intervalDays, repetitions } = current
+
+  if (rating < 3) {
+    // Again or Hard: reset interval, adjust ease
+    repetitions = 0
+    intervalDays = rating === 0 ? 1 : 2
+    easeFactor = Math.max(1.3, easeFactor - 0.2)
+  } else {
+    // Good or Easy: advance interval using SM-2
+    if (repetitions === 0) {
+      intervalDays = 1
+    } else if (repetitions === 1) {
+      intervalDays = 6
+    } else {
+      intervalDays = Math.round(intervalDays * easeFactor)
+    }
+    repetitions += 1
+    // Easy bonus
+    if (rating === 4) {
+      easeFactor = Math.min(3.0, easeFactor + 0.1)
+      intervalDays = Math.round(intervalDays * 1.3)
+    }
+  }
+
+  const nextReview = new Date(Date.now() + intervalDays * 24 * 60 * 60 * 1000)
+  return { easeFactor, intervalDays, repetitions, nextReview }
+}
+
+export function cardRatingLabel(r: CardRating): string {
+  return { 0: 'Again', 1: 'Hard', 3: 'Good', 4: 'Easy' }[r]
+}
+
+export function cardRatingColor(r: CardRating): string {
+  return { 0: 'var(--red)', 1: 'var(--amber)', 3: 'var(--accent)', 4: 'var(--green)' }[r]
+}
+
+// Next interval preview shown on rating buttons before the user taps
+export function previewInterval(rating: CardRating, current: { easeFactor: number; intervalDays: number; repetitions: number }): string {
+  const s = scheduleCard(rating, current)
+  const d = s.intervalDays
+  if (d < 1) return '<1d'
+  if (d === 1) return '1d'
+  if (d < 7) return `${d}d`
+  if (d < 30) return `${Math.round(d/7)}w`
+  return `${Math.round(d/30)}mo`
+}
