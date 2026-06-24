@@ -547,7 +547,12 @@ VISUAL AIDS - use these to make concepts clearer (they render automatically):
 - NEVER put parentheses, quotes, or special characters inside Mermaid node labels -
   they break the renderer. Use plain words only: A[Forward Pass] not A[Forward Pass step 1].
 
-${hasContext ? 'ANTI-HALLUCINATION: Base your answer ONLY on the study materials below. If the student asks something not covered, say so honestly.' : 'NOTE: No study material was found for this specific query. Answer from general knowledge and note this to the student.'}`
+${hasContext ? `GROUNDING RULES (critical - follow exactly):
+- Build the Definition, Key exam points, and Example PRIMARILY from the STUDY MATERIALS below. Paraphrase what the materials actually say; do not substitute generic textbook knowledge when the materials cover the topic.
+- If you state a fact, example, or figure that is NOT in the study materials, you MUST flag it inline with: (not in your materials). Use this sparingly and only when the materials genuinely lack the detail.
+- The memory hook and analogy may be your own creation - those do not need flagging.
+- If the study materials below are thin or off-topic for this question, say so honestly in one short sentence, then teach what you can from them before adding clearly-flagged general knowledge.
+- NEVER invent specific statistics, company names, or figures and present them as if they came from the materials.` : 'NOTE: No study material was found for this specific query. Tell the student briefly that this topic was not found in their uploaded materials, then answer from general knowledge clearly labelled as such.'}`
 
   const userPrompt = `Student question: "${question}"
 
@@ -846,7 +851,12 @@ VISUAL AIDS - use these to make concepts clearer (they render automatically):
 - NEVER put parentheses, quotes, or special characters inside Mermaid node labels -
   they break the renderer. Use plain words only: A[Forward Pass] not A[Forward Pass step 1].
 
-${hasContext ? 'ANTI-HALLUCINATION: Base your answer ONLY on the study materials below. If the student asks something not covered, say so honestly.' : 'NOTE: No study material was found for this specific query. Answer from general knowledge and note this to the student.'}`
+${hasContext ? `GROUNDING RULES (critical - follow exactly):
+- Build the Definition, Key exam points, and Example PRIMARILY from the STUDY MATERIALS below. Paraphrase what the materials actually say; do not substitute generic textbook knowledge when the materials cover the topic.
+- If you state a fact, example, or figure that is NOT in the study materials, you MUST flag it inline with: (not in your materials). Use this sparingly and only when the materials genuinely lack the detail.
+- The memory hook and analogy may be your own creation - those do not need flagging.
+- If the study materials below are thin or off-topic for this question, say so honestly in one short sentence, then teach what you can from them before adding clearly-flagged general knowledge.
+- NEVER invent specific statistics, company names, or figures and present them as if they came from the materials.` : 'NOTE: No study material was found for this specific query. Tell the student briefly that this topic was not found in their uploaded materials, then answer from general knowledge clearly labelled as such.'}`
 
   const userPrompt = `Student question: "${question}"
 

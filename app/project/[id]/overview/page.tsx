@@ -101,6 +101,8 @@ function OverviewPageInner() {
   const [roadmap, setRoadmap] = useState<Roadmap | null>(null)
   const [roadmapLoading, setRoadmapLoading] = useState(false)
   const [roadmapError, setRoadmapError] = useState<string | null>(null)
+  const [gapFilling, setGapFilling] = useState(false)
+  const [gapResult, setGapResult] = useState<string | null>(null)
 
   const tabParam = searchParams.get('tab')
   const activeTab: 'overview' | 'roadmap' = tabParam === 'roadmap' ? 'roadmap' : 'overview'
@@ -238,6 +240,28 @@ function OverviewPageInner() {
       alert('Reset failed.')
     } finally {
       setResetting(false)
+    }
+  }
+
+  async function fillGaps() {
+    setGapFilling(true)
+    setGapResult(null)
+    try {
+      const res = await fetch('/api/fill-gaps', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ projectId }),
+      })
+      const data = await res.json()
+      if (res.ok) {
+        setGapResult(data.message || 'Gap filling complete.')
+      } else {
+        setGapResult(data.error || 'Gap filling failed.')
+      }
+    } catch {
+      setGapResult('Gap filling failed. Please try again.')
+    } finally {
+      setGapFilling(false)
     }
   }
 
@@ -382,6 +406,26 @@ function OverviewPageInner() {
                 <div style={{ color: 'var(--text-secondary)', fontSize: 13, marginTop: 4 }}>Day Study Streak</div>
                 <div style={{ fontSize: 11, color: 'var(--text-muted)', marginTop: 8 }}>{data?.activity?.activeDays || 0} active study days</div>
               </div>
+            </div>
+
+            {/* GAP FILL CARD */}
+            <div style={{ background: 'var(--bg-surface)', border: '1px solid var(--border)', borderRadius: 16, padding: 20, marginBottom: 32, display: 'flex', alignItems: 'center', gap: 16, flexWrap: 'wrap' }}>
+              <div style={{ flex: 1, minWidth: 240 }}>
+                <div style={{ fontSize: 15, fontWeight: 600, color: 'var(--text-primary)' }}>Fill exam coverage gaps</div>
+                <div style={{ fontSize: 13, color: 'var(--text-secondary)', marginTop: 4, lineHeight: 1.5 }}>
+                  Generate supplemental notes for exam topics not covered by your uploaded materials. These are clearly labelled as supplemental and shown with a badge in the tutor - never mixed silently with your own materials.
+                </div>
+                {gapResult && (
+                  <div style={{ fontSize: 12, color: 'var(--accent)', marginTop: 8 }}>{gapResult}</div>
+                )}
+              </div>
+              <button
+                onClick={fillGaps}
+                disabled={gapFilling}
+                style={{ background: gapFilling ? 'var(--bg-elevated)' : 'var(--accent)', color: gapFilling ? 'var(--text-muted)' : 'white', border: 'none', borderRadius: 10, padding: '10px 20px', fontSize: 14, fontWeight: 600, cursor: gapFilling ? 'default' : 'pointer', whiteSpace: 'nowrap' }}
+              >
+                {gapFilling ? 'Filling gaps...' : 'Fill gaps'}
+              </button>
             </div>
 
             {/* MAIN GRID */}

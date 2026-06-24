@@ -1,7 +1,7 @@
 // app/api/project-chat/route.ts
 import { NextResponse } from 'next/server'
 import { getSupabaseAdmin } from '@/lib/supabase-admin'
-import { retrieveContext, retrieveStructuralContext, retrieveFileContext, getProjectFileNames, formatContextForPrompt } from '@/lib/retrieval'
+import { retrieveContext, retrieveStructuralContext, retrieveFileContext, getProjectFileNames, formatContextForPrompt, hasSupplementChunks } from '@/lib/retrieval'
 import { orchestrate, orchestratePrepare, TeachingMode } from '@/lib/orchestrator'
 import { chatStream } from '@/lib/ai'
 import { logEvent } from '@/lib/logger'
@@ -172,6 +172,7 @@ export async function POST(req: Request) {
     }
 
     const context = formatContextForPrompt(chunks)
+    const usedSupplement = hasSupplementChunks(chunks)
     const pdfChunks = chunks.map(c => c.content)
 
     if (chunks.length === 0) {
@@ -218,7 +219,7 @@ export async function POST(req: Request) {
         }
 
         // Send metadata as final line so the client knows topic/provider/mode
-        const meta = JSON.stringify({ topic, provider, mode: resolvedMode, expertsUsed, hasExploreContent })
+        const meta = JSON.stringify({ topic, provider, mode: resolvedMode, expertsUsed, hasExploreContent, supplemented: usedSupplement })
         controller.enqueue(encoder.encode('\n__META__' + meta))
         controller.close()
 

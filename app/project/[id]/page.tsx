@@ -260,7 +260,7 @@ export default function ProjectPage() {
 
       // Apply metadata from __META__ line
       if (metaData) {
-        const { topic, provider, mode: resolvedMode } = metaData;
+        const { topic, provider, mode: resolvedMode, supplemented } = metaData;
         setMessages(prev => {
           const msgs = [...prev];
           msgs[msgs.length - 1] = {
@@ -268,6 +268,7 @@ export default function ProjectPage() {
             provider: provider || "",
             topic: topic || null,
             mode: resolvedMode || "exam",
+            supplemented: !!supplemented,
             streaming: false,
           };
           return msgs;
@@ -518,6 +519,11 @@ export default function ProjectPage() {
                             )}
                             {msg.provider && (
                               <span style={V.providerChip}>{msg.provider}</span>
+                            )}
+                            {(msg as any).supplemented && (
+                              <span style={{ fontSize: 11, color: "var(--amber)", fontWeight: 600, background: "rgba(251,191,36,0.12)", border: "1px solid rgba(251,191,36,0.3)", padding: "2px 8px", borderRadius: 10 }} title="Includes content generated to fill an exam gap - not from your uploaded materials">
+                                Supplemented
+                              </span>
                             )}
                           </div>
                           <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" />
