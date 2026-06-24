@@ -10,8 +10,12 @@
 // Ollama         | unlimited local     | depends    | ollama.ai (dev only)
 
 import Groq from 'groq-sdk'
+import { logProviderBootStatus } from './providers'
 
 const groq = new Groq({ apiKey: process.env.GROQ_API_KEY })
+
+// Boot-time provider status log (Option B: auto-detect env keys)
+try { logProviderBootStatus() } catch {}
 
 // Rate limit state (resets on server restart - single instance only)
 let geminiRateLimitUntil = 0
@@ -30,6 +34,8 @@ export type ChatMessage = {
 export type UserKeys = {
   groq?: string; sambanova?: string; cerebras?: string
   gemini?: string; openrouter?: string
+  // Embedding providers (used by gap-filler and ingestion via getUserKeys)
+  jina?: string; voyage?: string; nvidia?: string; cohere?: string
 }
 
 // SSE data-line parser for OpenAI-compatible streaming responses.

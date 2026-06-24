@@ -12,17 +12,17 @@ import 'server-only'
 import { getSupabaseAdmin } from './supabase-admin'
 import { encryptKey, decryptKey, keyLast4 } from './key-vault'
 
-export const SUPPORTED_PROVIDERS = [
-  'jina', 'gemini', 'voyage', 'nvidia',
-  'groq', 'sambanova', 'cerebras', 'openrouter',
-] as const
+// Provider list is the single registry - adding a provider there automatically
+// makes it valid here for user BYOK storage.
+import { ALL_PROVIDER_IDS } from './providers'
 
-export type Provider = typeof SUPPORTED_PROVIDERS[number]
+const SUPPORTED_PROVIDERS = ALL_PROVIDER_IDS as readonly string[]
+export type Provider = string
 
 const MAX_KEY_LENGTH = 500
 
 export function isSupportedProvider(p: string): p is Provider {
-  return (SUPPORTED_PROVIDERS as readonly string[]).includes(p)
+  return SUPPORTED_PROVIDERS.includes(p)
 }
 
 export function validateRawKey(provider: string, rawKey: string): string | null {

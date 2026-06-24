@@ -103,6 +103,7 @@ function OverviewPageInner() {
   const [roadmapError, setRoadmapError] = useState<string | null>(null)
   const [gapFilling, setGapFilling] = useState(false)
   const [gapResult, setGapResult] = useState<string | null>(null)
+  const [gapStillRemaining, setGapStillRemaining] = useState(0)
 
   const tabParam = searchParams.get('tab')
   const activeTab: 'overview' | 'roadmap' = tabParam === 'roadmap' ? 'roadmap' : 'overview'
@@ -255,11 +256,14 @@ function OverviewPageInner() {
       const data = await res.json()
       if (res.ok) {
         setGapResult(data.message || 'Gap filling complete.')
+        setGapStillRemaining(data.stillRemaining || 0)
       } else {
         setGapResult(data.error || 'Gap filling failed.')
+        setGapStillRemaining(0)
       }
     } catch {
       setGapResult('Gap filling failed. Please try again.')
+      setGapStillRemaining(0)
     } finally {
       setGapFilling(false)
     }
@@ -419,13 +423,23 @@ function OverviewPageInner() {
                   <div style={{ fontSize: 12, color: 'var(--accent)', marginTop: 8 }}>{gapResult}</div>
                 )}
               </div>
-              <button
-                onClick={fillGaps}
-                disabled={gapFilling}
-                style={{ background: gapFilling ? 'var(--bg-elevated)' : 'var(--accent)', color: gapFilling ? 'var(--text-muted)' : 'white', border: 'none', borderRadius: 10, padding: '10px 20px', fontSize: 14, fontWeight: 600, cursor: gapFilling ? 'default' : 'pointer', whiteSpace: 'nowrap' }}
-              >
-                {gapFilling ? 'Filling gaps...' : 'Fill gaps'}
-              </button>
+              <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+                <button
+                  onClick={fillGaps}
+                  disabled={gapFilling}
+                  style={{ background: gapFilling ? 'var(--bg-elevated)' : 'var(--accent)', color: gapFilling ? 'var(--text-muted)' : 'white', border: 'none', borderRadius: 10, padding: '10px 20px', fontSize: 14, fontWeight: 600, cursor: gapFilling ? 'default' : 'pointer', whiteSpace: 'nowrap' }}
+                >
+                  {gapFilling ? 'Filling gaps...' : gapResult ? 'Fill gaps' : 'Fill gaps'}
+                </button>
+                {gapStillRemaining > 0 && !gapFilling && (
+                  <button
+                    onClick={fillGaps}
+                    style={{ background: 'transparent', color: 'var(--accent)', border: '1px solid var(--accent)', borderRadius: 10, padding: '10px 20px', fontSize: 14, fontWeight: 600, cursor: 'pointer', whiteSpace: 'nowrap' }}
+                  >
+                    Fill next {Math.min(5, gapStillRemaining)} of {gapStillRemaining} remaining
+                  </button>
+                )}
+              </div>
             </div>
 
             {/* MAIN GRID */}

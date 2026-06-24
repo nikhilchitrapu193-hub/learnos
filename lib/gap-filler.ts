@@ -138,17 +138,24 @@ export async function fillGapTopic(
 }
 
 // Fill several gap topics (capped to avoid burning quota / long runtimes).
+// offset: skip the first N gaps (so subsequent "Fill next" runs continue where left off).
 export async function fillGaps(
   projectId: string,
   subject: string,
   gapTopics: string[],
   userKeys: UserKeys = {},
-  maxTopics = 5
-): Promise<GapFillResult[]> {
-  const targets = gapTopics.filter(Boolean).slice(0, maxTopics)
+  maxTopics = 5,
+  offset = 0
+): Promise<{ results: GapFillResult[]; totalGaps: number; filled: number; remaining: number }> {
+  const all = gapTopics.filter(Boolean)
+  const totalGaps = all.length
+  const targets = all.slice(offset, offset + maxTopics)
   const results: GapFillResult[] = []
   for (const topic of targets) {
     results.push(await fillGapTopic(projectId, subject, topic, userKeys))
   }
-  return results
+  // Count all supplement topics ever created for this project (across all runs)
+  const filled = results.filter(r => r.filled || r.note === 'already supplemented').length
+  const remaining = Math.max(0, totalGaps - offset - targets.length)
+  return { results, totalGaps, filled, remaining }
 }

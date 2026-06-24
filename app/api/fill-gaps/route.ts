@@ -61,13 +61,33 @@ export async function POST(req: Request) {
       })
     }
 
-    const userKeys = await getUserKeys(auth.userId)
-    const results = await fillGaps(projectId, subject, gaps, userKeys, 5)
+    // Count how many gap topics already have supplement chunks (from prior runs)
+    const { data: existing } = await supabase
+      .from('project_chunks')
+      .select('file_name')
+      .eq('project_id', projectId)
+      .eq('source_type', 'supplement')
+    const alreadyDone = new Set((existing || []).map((r: any) => r.file_name.replace(/^supplement:/, '')))
+    const remaining = gaps.filter(g => !alreadyDone.has(g))
+    const offset = gaps.length - remaining.length
 
-    const filledCount = results.filter(r => r.filled).length
+    const userKeys = await getUserKeys(auth.userId)
+    const { results, totalGaps, remaining: stillLeft } = await fillGaps(
+      projectId, subject, gaps, userKeys, 5, offset
+    )
+
+    const newlyFilled = results.filter(r => r.filled).length
+    const totalDone = alreadyDone.size + newlyFilled
+    const message = stillLeft > 0
+      ? `Supplemented ${newlyFilled} new topics (${totalDone} of ${totalGaps} total). ${stillLeft} gap topics still remain - click "Fill next" to continue.`
+      : `All ${totalGaps} gap topics supplemented. Your course brain now covers every exam topic.`
+
     return NextResponse.json({
       filled: results,
-      message: `Supplemented ${filledCount} of ${results.length} gap topics. These are clearly labelled as supplemental, not from your uploaded materials.`,
+      totalGaps,
+      totalDone,
+      stillRemaining: stillLeft,
+      message,
     })
   } catch (err) {
     await logError(err, { route: '/api/fill-gaps', action: 'FILL_GAPS_FAILED' })
