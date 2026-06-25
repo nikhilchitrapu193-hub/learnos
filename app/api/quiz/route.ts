@@ -99,6 +99,10 @@ export async function POST(req: Request) {
       ? `SPACED REPETITION REVIEW: The student previously answered questions wrong on these topics: ${reviewTopics.map((t: string) => '"' + t + '"').join(', ')}.
 Generate questions that specifically target the concepts the student got wrong. Distribute questions across all listed topics. Each question must clearly test understanding of the specific topic it covers.
 Focus on: common misconceptions, precise definitions, application in real scenarios.`
+      : isMixed && mixedTopics.length > 0
+      ? `INTERLEAVED MIXED REVIEW: The student has ${mixedTopics.length} due topics. Spread ${count} questions evenly across: ${mixedTopics.map(t => '"' + t + '"').join(', ')}. This interleaved approach is proven to improve long-term retention. Assign concept field to the specific topic each question covers.`
+      : isMixed
+      ? `Generate ${count} questions covering the most important topics from the study materials. Mix foundational and application questions.`
       : cleanTopic
       ? hasInterleaving
         ? `This is an INTERLEAVED quiz. Mix questions:\n- Primary topic (60%): "${cleanTopic}"\n- Review topics (40%): ${otherTopics.map(t => '"' + t + '"').join(', ')}`
