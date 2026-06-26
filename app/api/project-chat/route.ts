@@ -20,7 +20,7 @@ export const maxDuration = 60
 
 export async function POST(req: Request) {
   const auth = await requireUser()
-  if (!auth.ok) return auth.response
+  if (!auth.ok) return (auth as { ok: false; response: import('next/server').NextResponse }).response
 
   maybeSweep()
   const rl = await rateLimit(`${auth.userId}:chat`, 30, 60)
@@ -36,7 +36,7 @@ export async function POST(req: Request) {
     const parsed = validateBody<{ projectId: string; question: string; mode?: string }>(body, {
       projectId: 'uuid', question: 'string', mode: 'string?',
     })
-    if (!parsed.ok) return NextResponse.json({ error: parsed.error }, { status: 400 })
+    if (!parsed.ok) return NextResponse.json({ error: (parsed as { ok: false; error: string }).error }, { status: 400 })
     const { projectId, question, mode } = parsed.value
 
     const supabase = getSupabaseAdmin()
@@ -228,10 +228,6 @@ export async function POST(req: Request) {
               const fallback = await chat(prepared.messages, userKeys)
               fullAnswer = fallback.answer
               controller.enqueue(encoder.encode(fullAnswer))
-              // Sprint 2: log token usage from fallback
-              if (fallback.usage) {
-                await logTokenUsage('/api/project-chat', fallback.provider ?? provider, fallback.usage, projectId)
-              }
             } catch {
               controller.enqueue(encoder.encode('\n\n*Connection interrupted. Please try again.*'))
             }

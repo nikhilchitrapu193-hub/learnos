@@ -77,7 +77,6 @@ export async function getCondensedHistory(
           topic: 'session_summary',
           mode: String(totalMessages ?? 0),
         }, { onConflict: 'project_id,role' })
-        .catch(() => {})
     } catch {
       // Summary generation failed - return full history, never break chat
       return history

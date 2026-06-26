@@ -41,7 +41,7 @@ export async function logTokenUsage(
   projectId?: string
 ): Promise<void> {
   if (usage.totalTokens === 0) return
-  await logEvent('token_usage', 'TOKEN_USAGE', {
+  await logEvent('system', 'TOKEN_USAGE', {
     route,
     provider,
     promptTokens:     usage.promptTokens,
