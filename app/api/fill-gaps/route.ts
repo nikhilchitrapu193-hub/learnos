@@ -5,7 +5,7 @@
 import { NextResponse } from 'next/server'
 import { getSupabaseAdmin } from '@/lib/supabase-admin'
 import { requireUser } from '@/lib/auth'
-import { rateLimit, maybeSweep } from '@/lib/rate-limit'
+import { rateLimit, maybeSweep } from '@/lib/rate-limit-redis'
 import { getUserKeys } from '@/lib/user-keys'
 import { fillGaps } from '@/lib/gap-filler'
 import { validateBody } from '@/lib/validate'
@@ -18,7 +18,7 @@ export async function POST(req: Request) {
   if (!auth.ok) return auth.response
 
   maybeSweep()
-  const rl = rateLimit(`${auth.userId}:fillgaps`, 5, 300)
+  const rl = await rateLimit(`${auth.userId}:fillgaps`, 5, 300)
   if (!rl.allowed) {
     return NextResponse.json(
       { error: 'Gap filling is rate limited. Please wait a few minutes.' },

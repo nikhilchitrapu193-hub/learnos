@@ -9,7 +9,7 @@ import { normalizeTopicName } from '@/lib/topics'
 import { logError, safeMessage } from '@/lib/error-logger'
 import { requireUser } from '@/lib/auth'
 import { validateBody } from '@/lib/validate'
-import { rateLimit, maybeSweep } from '@/lib/rate-limit'
+import { rateLimit, maybeSweep } from '@/lib/rate-limit-redis'
 import { getUserKeys } from '@/lib/user-keys'
 
 export const maxDuration = 60
@@ -34,7 +34,7 @@ export async function POST(req: Request) {
   if (!auth.ok) return auth.response
 
   maybeSweep()
-  const rl = rateLimit(`${auth.userId}:quiz`, 20, 60)
+  const rl = await rateLimit(`${auth.userId}:quiz`, 20, 60)
   if (!rl.allowed) {
     return NextResponse.json(
       { error: 'Too many requests. Please slow down.' },

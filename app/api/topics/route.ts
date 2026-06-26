@@ -4,7 +4,7 @@ import { getSupabaseAdmin } from '@/lib/supabase-admin'
 import { chat } from '@/lib/ai'
 import { logEvent } from '@/lib/logger'
 import { requireUser } from '@/lib/auth'
-import { rateLimit, maybeSweep } from '@/lib/rate-limit'
+import { rateLimit, maybeSweep } from '@/lib/rate-limit-redis'
 import { getUserKeys } from '@/lib/user-keys'
 import { logError, safeMessage } from '@/lib/error-logger'
 
@@ -15,7 +15,7 @@ export async function GET(req: Request) {
   if (!auth.ok) return auth.response
 
   maybeSweep()
-  const rl = rateLimit(`${auth.userId}:topics`, 20, 60)
+  const rl = await rateLimit(`${auth.userId}:topics`, 20, 60)
   if (!rl.allowed) {
     return NextResponse.json(
       { error: 'Too many requests. Please slow down.' },

@@ -5,7 +5,7 @@
 import { NextResponse } from 'next/server'
 import { getSupabaseAdmin } from '@/lib/supabase-admin'
 import { requireUser } from '@/lib/auth'
-import { rateLimit, maybeSweep } from '@/lib/rate-limit'
+import { rateLimit, maybeSweep } from '@/lib/rate-limit-redis'
 import { getUserKeys } from '@/lib/user-keys'
 import { chat } from '@/lib/ai'
 import { scheduleCard, CardRating } from '@/lib/spaced-repetition'
@@ -65,7 +65,7 @@ export async function POST(req: Request) {
   if (!auth.ok) return auth.response
 
   maybeSweep()
-  const rl = rateLimit(`${auth.userId}:flashgen`, 10, 300)
+  const rl = await rateLimit(`${auth.userId}:flashgen`, 10, 300)
   if (!rl.allowed) return NextResponse.json({ error: 'Too many requests' }, { status: 429 })
 
   try {

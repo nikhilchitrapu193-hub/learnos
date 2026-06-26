@@ -7,7 +7,7 @@ import { chatStream } from '@/lib/ai'
 import { logEvent } from '@/lib/logger'
 import { detectMemoryIntent, executeMemoryOperation } from '@/lib/memory-manager'
 import { requireUser } from '@/lib/auth'
-import { rateLimit, maybeSweep } from '@/lib/rate-limit'
+import { rateLimit, maybeSweep } from '@/lib/rate-limit-redis'
 import { getUserKeys } from '@/lib/user-keys'
 import { validateBody } from '@/lib/validate'
 import { logError, safeMessage } from '@/lib/error-logger'
@@ -19,7 +19,7 @@ export async function POST(req: Request) {
   if (!auth.ok) return auth.response
 
   maybeSweep()
-  const rl = rateLimit(`${auth.userId}:chat`, 30, 60)
+  const rl = await rateLimit(`${auth.userId}:chat`, 30, 60)
   if (!rl.allowed) {
     return NextResponse.json(
       { error: 'Too many requests. Please slow down.' },

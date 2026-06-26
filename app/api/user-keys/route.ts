@@ -6,7 +6,7 @@
 // DELETE -> remove one key      { provider }   OR  { all: true } to purge
 import { NextResponse } from 'next/server'
 import { requireUser } from '@/lib/auth'
-import { rateLimit, maybeSweep } from '@/lib/rate-limit'
+import { rateLimit, maybeSweep } from '@/lib/rate-limit-redis'
 import {
   listUserKeyMeta, saveUserKey, deleteUserKey, deleteAllUserKeys,
   validateRawKey,
@@ -27,7 +27,7 @@ export async function POST(req: Request) {
   if (!auth.ok) return auth.response
 
   maybeSweep()
-  const rl = rateLimit(`${auth.userId}:save-key`, 20, 60) // 20/min
+  const rl = await rateLimit(`${auth.userId}:save-key`, 20, 60) // 20/min
   if (!rl.allowed) {
     return NextResponse.json(
       { error: 'Too many requests. Please wait.' },

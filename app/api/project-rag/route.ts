@@ -4,7 +4,7 @@ import { ingestFile } from '@/lib/ingestion'
 import { buildCourseBrain } from '@/lib/course-brain'
 import { requireUser } from '@/lib/auth'
 import { validateBody } from '@/lib/validate'
-import { rateLimit, maybeSweep } from '@/lib/rate-limit'
+import { rateLimit, maybeSweep } from '@/lib/rate-limit-redis'
 import { getUserKeys } from '@/lib/user-keys'
 import { logError, safeMessage } from '@/lib/error-logger'
 
@@ -15,7 +15,7 @@ export async function POST(req: Request) {
   if (!auth.ok) return auth.response
 
   maybeSweep()
-  const rl = rateLimit(`${auth.userId}:rag`, 10, 60)
+  const rl = await rateLimit(`${auth.userId}:rag`, 10, 60)
   if (!rl.allowed) {
     return NextResponse.json(
       { error: 'Too many requests. Please slow down.' },
