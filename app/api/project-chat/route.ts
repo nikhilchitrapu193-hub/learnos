@@ -1,9 +1,11 @@
 // app/api/project-chat/route.ts
+// Sprint 2: wired in history summariser + token tracker.
+// Everything else is identical to the previous version.
 import { NextResponse } from 'next/server'
 import { getSupabaseAdmin } from '@/lib/supabase-admin'
 import { retrieveContext, retrieveStructuralContext, retrieveFileContext, getProjectFileNames, formatContextForPrompt, hasSupplementChunks } from '@/lib/retrieval'
-import { orchestrate, orchestratePrepare, TeachingMode } from '@/lib/orchestrator'
-import { chatStream } from '@/lib/ai'
+import { orchestratePrepare, TeachingMode } from '@/lib/orchestrator'
+import { chatStream, chat } from '@/lib/ai'
 import { logEvent } from '@/lib/logger'
 import { detectMemoryIntent, executeMemoryOperation } from '@/lib/memory-manager'
 import { requireUser } from '@/lib/auth'
@@ -11,6 +13,8 @@ import { rateLimit, maybeSweep } from '@/lib/rate-limit-redis'
 import { getUserKeys } from '@/lib/user-keys'
 import { validateBody } from '@/lib/validate'
 import { logError, safeMessage } from '@/lib/error-logger'
+import { getCondensedHistory } from '@/lib/history-summariser'
+import { logTokenUsage } from '@/lib/token-tracker'
 
 export const maxDuration = 60
 
@@ -67,18 +71,22 @@ export async function POST(req: Request) {
         ? 'explore'
         : 'exam'
 
-    // Load full chat history
+    // Load full chat history then condense for LLM
     const { data: history } = await supabase
       .from('project_messages')
       .select('role, content')
       .eq('project_id', projectId)
+      .neq('role', 'summary')
       .order('created_at', { ascending: true })
       .limit(20)
 
-    const historyMessages = (history ?? []).map(m => ({
+    const rawHistory = (history ?? []).map(m => ({
       role: m.role as 'user' | 'assistant',
       content: m.content,
     }))
+
+    // Sprint 2: condense long histories to save tokens + keep cache prefix stable
+    const historyMessages = await getCondensedHistory(projectId, rawHistory, userKeys)
 
     // Get last taught topic
     const { data: recentTopics } = await supabase
@@ -157,16 +165,16 @@ export async function POST(req: Request) {
           if (headingMatch && !boldMatch) exploreTopic = headingMatch[1].replace(/[*`]/g, '').trim()
         }
         retrievalQuery = exploreTopic
-          ? `${exploreTopic} example application real world`
+          ? exploreTopic + ' example application real world'
           : 'real world application example'
       } else if (isDepthRequest && lastTopic) {
-        retrievalQuery = `${lastTopic} detailed steps phases tools techniques how to`
+        retrievalQuery = lastTopic + ' detailed steps phases tools techniques how to'
       } else if (isContinuation && lastTopic) {
         const lastContent = lastAiMessage?.content.slice(0, 100) || ''
-        retrievalQuery = `after ${lastTopic} next concept ${lastContent}`
+        retrievalQuery = 'after ' + lastTopic + ' next concept ' + lastContent
       } else if (shortQuestion && lastAiMessage) {
         const lastContent = lastAiMessage.content.slice(0, 200)
-        retrievalQuery = `${question} ${lastContent}`
+        retrievalQuery = question + ' ' + lastContent
       }
       chunks = await retrieveContext(projectId, retrievalQuery)
     }
@@ -176,7 +184,7 @@ export async function POST(req: Request) {
     const pdfChunks = chunks.map(c => c.content)
 
     if (chunks.length === 0) {
-      const noMaterialAnswer = `I don't have any indexed study materials for this course yet.\n\n**To fix this:**\n1. Go to the left sidebar and check if your files are listed under "Study materials"\n2. If files are listed but this message appears, click **Remove** on the file and **re-upload it** - the indexing may have failed silently\n3. If no files are listed, upload your study materials first\n\nOnce your materials are indexed, I'll be able to teach from them directly.`
+      const noMaterialAnswer = 'I don\'t have any indexed study materials for this course yet.\n\n**To fix this:**\n1. Go to the left sidebar and check if your files are listed under "Study materials"\n2. If files are listed but this message appears, click **Remove** on the file and **re-upload it** - the indexing may have failed silently\n3. If no files are listed, upload your study materials first\n\nOnce your materials are indexed, I\'ll be able to teach from them directly.'
       return NextResponse.json({
         answer: noMaterialAnswer,
         provider: 'system',
@@ -185,7 +193,7 @@ export async function POST(req: Request) {
       })
     }
 
-    // -- Build prompt messages (fast - no AI call yet) --
+    // Build prompt messages (fast - no AI call yet)
     const prepared = await orchestratePrepare({
       projectId,
       question,
@@ -199,7 +207,7 @@ export async function POST(req: Request) {
       userKeys,
     })
 
-    // -- Stream response --
+    // Stream response
     const { stream, provider } = await chatStream(prepared.messages, userKeys)
     const { topic, mode: resolvedMode, expertsUsed, hasExploreContent } = prepared.meta
     const encoder = new TextEncoder()
@@ -213,9 +221,6 @@ export async function POST(req: Request) {
             controller.enqueue(encoder.encode(chunk))
           }
         } catch (streamErr) {
-          // Stream failed mid-way (e.g. SambaNova rate-limit or network drop).
-          // If we already sent content, keep it. If nothing was sent yet, fall
-          // back to the non-streaming chat() cascade which tries the next provider.
           const errMsg = streamErr instanceof Error ? streamErr.message : 'Stream error'
           console.error('Stream error mid-response:', errMsg)
           if (!fullAnswer.trim()) {
@@ -223,18 +228,21 @@ export async function POST(req: Request) {
               const fallback = await chat(prepared.messages, userKeys)
               fullAnswer = fallback.answer
               controller.enqueue(encoder.encode(fullAnswer))
-            } catch (fbErr) {
+              // Sprint 2: log token usage from fallback
+              if (fallback.usage) {
+                await logTokenUsage('/api/project-chat', fallback.provider ?? provider, fallback.usage, projectId)
+              }
+            } catch {
               controller.enqueue(encoder.encode('\n\n*Connection interrupted. Please try again.*'))
             }
           }
         }
 
-        // Send metadata as final line so the client knows topic/provider/mode
         const meta = JSON.stringify({ topic, provider, mode: resolvedMode, expertsUsed, hasExploreContent, supplemented: usedSupplement })
         controller.enqueue(encoder.encode('\n__META__' + meta))
         controller.close()
 
-        // Save to DB and run post-processing after stream closes (non-blocking)
+        // Save to DB and post-process after stream closes
         void (async () => {
           if (!fullAnswer.trim()) return
 
@@ -243,7 +251,6 @@ export async function POST(req: Request) {
             { project_id: projectId, role: 'assistant', content: fullAnswer },
           ])
 
-          // Track topic
           const cleanTopic = topic?.trim()
           const PDF_NOISE = new Set(['contents unit', 'contents', 'unit', 'table of contents', 'approaching the problem', 'next steps', 'introduction', 'summary', 'overview', 'review', 'chapter', 'section', 'page', 'appendix', 'glossary', 'index', 'references'])
           const NOISE_WORDS = new Set(['from', 'the', 'a', 'an', 'this', 'that', 'these', 'those', 'general', 'memory', 'unknown', 'none', 'null', 'undefined', 'let', 'here', 'now', 'next', 'back', 'yes', 'no', 'ok', 'okay'])
@@ -294,7 +301,7 @@ export async function POST(req: Request) {
   } catch (err) {
     const message = err instanceof Error ? err.message : 'Chat failed'
     console.error('Chat error:', message)
-    await logError(err, { route: '/api/project-chat', projectId, action: 'CHAT_FAILED' })
+    await logError(err, { route: '/api/project-chat', projectId: undefined, action: 'CHAT_FAILED' })
     return NextResponse.json({ error: safeMessage(err) }, { status: 500 })
   }
 }

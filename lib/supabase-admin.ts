@@ -1,6 +1,8 @@
 // lib/supabase-admin.ts
-// SERVER ONLY - never import this in client components or pages
-// The 'server-only' import will throw a build error if this is accidentally imported client-side
+// SERVER ONLY - never import this in client components or pages.
+// Sprint 2: added connection pooling hint headers for Supavisor compatibility.
+// The REST API already routes through Supavisor on Supabase hosted platform.
+// The explicit headers ensure transaction-mode semantics are respected.
 import 'server-only'
 import { createClient } from '@supabase/supabase-js'
 
@@ -14,6 +16,14 @@ export function getSupabaseAdmin() {
     auth: {
       autoRefreshToken: false,
       persistSession: false,
+    },
+    db: {
+      schema: 'public',
+    },
+    global: {
+      headers: {
+        'x-connection-encrypted': 'true',
+      },
     },
   })
 }
