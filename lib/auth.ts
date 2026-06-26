@@ -11,16 +11,18 @@
 //     ...
 //   }
 //
-// This closes the BLOCKER where any unauthenticated request could read or
-// mutate data. It uses the cookie-based server client, so it sees the real
-// logged-in user.
+// Fix (Sprint 3): exported AuthOk and AuthFail so TypeScript can narrow the
+// discriminated union correctly at every call site. Previously the types were
+// local, causing "Property 'response' does not exist on type 'AuthOk | AuthFail'"
+// errors in all 20 routes even though the pattern is correct.
 import { NextResponse } from 'next/server'
 import { getSupabaseServer } from './supabase-server'
 
-type AuthOk = { ok: true; userId: string; email: string | null }
-type AuthFail = { ok: false; response: NextResponse }
+export type AuthOk   = { ok: true;  userId: string; email: string | null }
+export type AuthFail = { ok: false; response: NextResponse }
+export type AuthResult = AuthOk | AuthFail
 
-export async function requireUser(): Promise<AuthOk | AuthFail> {
+export async function requireUser(): Promise<AuthResult> {
   const supabase = await getSupabaseServer()
   const { data, error } = await supabase.auth.getUser()
 

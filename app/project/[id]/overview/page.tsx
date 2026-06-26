@@ -448,28 +448,37 @@ function OverviewPageInner() {
               {/* LEFT */}
               <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
 
-                {/* Concept Mastery Map */}
+                {/* Concept Mastery Map - Sprint 3: sorted grid with confidence % */}
                 <div style={{ background: 'var(--bg-surface)', border: '1px solid var(--border)', borderRadius: 16, padding: 24 }}>
-                  <h3 style={{ margin: '0 0 16px', fontSize: 16 }}> Concept Mastery Map</h3>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
+                    <h3 style={{ margin: 0, fontSize: 16 }}>Concept Mastery Map</h3>
+                    {(data?.concepts.all.length || 0) > 0 && (
+                      <span style={{ fontSize: 11, color: 'var(--text-muted)' }}>
+                        {data?.concepts.mastered}/{data?.concepts.total} mastered
+                      </span>
+                    )}
+                  </div>
                   {(data?.concepts.all.length || 0) === 0 ? (
                     <div style={{ color: 'var(--text-muted)', fontSize: 13, textAlign: 'center', padding: '20px 0' }}>
                       Start chatting with your tutor to build your concept map
                     </div>
                   ) : (
-                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-                      {data?.concepts.all.map((concept) => (
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+                      {[...(data?.concepts.all || [])].sort((a, b) => b.confidence_score - a.confidence_score).map((concept) => (
                         <button
                           key={concept.id}
-                          onClick={() => router.push(`/project/${projectId}/quiz?topic=${encodeURIComponent(conceptName(concept))}`)}
-                          title={`${getMasteryLabel(concept.confidence_score)} - click to quiz on this topic`}
-                          style={{
-                            padding: '6px 12px', borderRadius: 99, fontSize: 12, cursor: 'pointer',
-                            background: `${getMasteryColor(concept.confidence_score)}22`,
-                            border: `1px solid ${getMasteryColor(concept.confidence_score)}44`,
-                            color: getMasteryColor(concept.confidence_score),
-                          }}
+                          onClick={() => router.push('/project/' + projectId + '/quiz?topic=' + encodeURIComponent(conceptName(concept)))}
+                          title={getMasteryLabel(concept.confidence_score) + ' - click to quiz on this topic'}
+                          style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '8px 12px', borderRadius: 10, cursor: 'pointer', background: 'var(--bg-elevated)', border: '1px solid var(--border)', textAlign: 'left' }}
                         >
-                          {conceptName(concept)}
+                          <div style={{ width: 8, height: 8, borderRadius: '50%', flexShrink: 0, background: getMasteryColor(concept.confidence_score) }} />
+                          <div style={{ flex: 1, fontSize: 13, color: 'var(--text-primary)' }}>{conceptName(concept)}</div>
+                          <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexShrink: 0 }}>
+                            <div style={{ width: 80, height: 4, borderRadius: 2, background: 'var(--border)', overflow: 'hidden' }}>
+                              <div style={{ width: concept.confidence_score + '%', height: '100%', background: getMasteryColor(concept.confidence_score), borderRadius: 2 }} />
+                            </div>
+                            <span style={{ fontSize: 11, color: getMasteryColor(concept.confidence_score), width: 32, textAlign: 'right' }}>{concept.confidence_score}%</span>
+                          </div>
                         </button>
                       ))}
                     </div>
@@ -489,7 +498,7 @@ function OverviewPageInner() {
                   </div>
                   {(data?.concepts.all.length || 0) > 0 && (
                     <div style={{ marginTop: 10, fontSize: 11, color: 'var(--text-muted)' }}>
-                       Click any concept to start a quiz on that topic
+                      Click any concept to quiz on it. Sorted highest mastery first.
                     </div>
                   )}
                 </div>

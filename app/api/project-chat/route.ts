@@ -13,6 +13,7 @@ import { rateLimit, maybeSweep } from '@/lib/rate-limit-redis'
 import { getUserKeys } from '@/lib/user-keys'
 import { validateBody } from '@/lib/validate'
 import { logError, safeMessage } from '@/lib/error-logger'
+import { maybeStoreMisconception } from '@/lib/misconception-store'
 import { getCondensedHistory } from '@/lib/history-summariser'
 import { logTokenUsage } from '@/lib/token-tracker'
 
@@ -271,6 +272,8 @@ export async function POST(req: Request) {
               const { addMemoryHook } = await import('@/lib/learner-profile')
               await addMemoryHook(projectId, cleanTopic, hookMatch[0]).catch(() => {})
             }
+            // Sprint 3: store any named misconception in wrong_questions JSONB
+            await maybeStoreMisconception(projectId, cleanTopic, fullAnswer)
           }
 
           await logEvent('chat', 'CHAT_COMPLETE', {
