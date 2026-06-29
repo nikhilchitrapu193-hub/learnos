@@ -5,6 +5,7 @@
 // Read by: orchestrator on every chat turn so AI always knows full course structure
 
 import { getSupabaseAdmin } from './supabase-admin'
+import { buildConceptGraph } from './knowledge-graph'
 import { chat, UserKeys } from './ai'
 
 export type CourseTopic = {
@@ -110,17 +111,34 @@ function detectExam(text: string): string | null {
 
 // -- Main analysis function ----------------------------------------------------
 async function analyseWithAI(
-  chunks: { content: string; chunk_index: number }[],
+  chunks: { content: string; chunk_index: number; file_name?: string }[],
   fileName: string,
   userKeys: UserKeys = {}
 ): Promise<CourseBrain> {
 
-  // Sample the document: first 15 chunks (TOC/intro), middle 15, last 10
-  const total = chunks.length
-  const first = chunks.slice(0, 15)
-  const middle = chunks.slice(Math.floor(total * 0.3), Math.floor(total * 0.3) + 15)
-  const last = chunks.slice(Math.max(0, total - 10))
-  const sampled = [...first, ...middle, ...last]
+  // Sprint 5: multi-file balanced sampling.
+  // Group chunks by file so one large PDF cannot crowd out the others.
+  // Take first/middle/last from EACH file, then combine.
+  const byFile = new Map<string, { content: string; chunk_index: number }[]>()
+  for (const c of chunks) {
+    const key = c.file_name || '_single'
+    if (!byFile.has(key)) byFile.set(key, [])
+    byFile.get(key)!.push(c)
+  }
+
+  const fileCount = byFile.size
+  // Per-file quota: more files = fewer chunks each, to stay within token budget
+  const perFileFirst = fileCount > 1 ? 8 : 15
+  const perFileMid = fileCount > 1 ? 6 : 15
+  const perFileLast = fileCount > 1 ? 4 : 10
+
+  const sampled: { content: string; chunk_index: number }[] = []
+  for (const fileChunks of byFile.values()) {
+    const t = fileChunks.length
+    sampled.push(...fileChunks.slice(0, perFileFirst))
+    sampled.push(...fileChunks.slice(Math.floor(t * 0.3), Math.floor(t * 0.3) + perFileMid))
+    sampled.push(...fileChunks.slice(Math.max(0, t - perFileLast)))
+  }
   const sampleText = sampled.map(c => c.content).join('\n\n---\n\n')
 
   const examName = detectExam(sampleText)
@@ -286,7 +304,7 @@ export async function buildCourseBrain(
   // Fetch all chunks in order
   const { data: chunks, error } = await supabase
     .from('project_chunks')
-    .select('content, chunk_index')
+    .select('content, chunk_index, file_name')
     .eq('project_id', projectId)
     .order('chunk_index', { ascending: true })
 
@@ -319,6 +337,13 @@ export async function buildCourseBrain(
     )
 
   if (upsertError) throw new Error(`Failed to store course brain: ${upsertError.message}`)
+
+  // Sprint 6: activate the knowledge graph from the syllabus (non-fatal).
+  try {
+    await buildConceptGraph(projectId, brain.subject, brain.syllabus)
+  } catch (graphErr) {
+    console.error('Concept graph build failed (non-fatal):', graphErr instanceof Error ? graphErr.message : graphErr)
+  }
 
   // Also update the project_roadmaps table so the existing roadmap UI works
   await supabase

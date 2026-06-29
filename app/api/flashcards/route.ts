@@ -9,6 +9,7 @@ import { rateLimit, maybeSweep } from '@/lib/rate-limit-redis'
 import { getUserKeys } from '@/lib/user-keys'
 import { chat } from '@/lib/ai'
 import { scheduleCard, CardRating } from '@/lib/spaced-repetition'
+import { scheduleWithFsrs, type AppCardRating } from '@/lib/fsrs-scheduler'
 import { validateBody } from '@/lib/validate'
 import { logError, safeMessage } from '@/lib/error-logger'
 
@@ -148,22 +149,42 @@ export async function PUT(req: Request) {
     const { data: card } = await supabase.from('flashcards').select('*').eq('id', cardId).eq('user_id', auth.userId).single()
     if (!card) return NextResponse.json({ error: 'Card not found' }, { status: 404 })
 
-    const schedule = scheduleCard(rating as CardRating, {
+    // Sprint 5: FSRS-6 scheduling (lazy migration from SM-2)
+    const fsrs = scheduleWithFsrs({
+      stability: card.stability ?? null,
+      difficulty: card.difficulty ?? null,
+      fsrs_state: card.fsrs_state ?? null,
+      lapses: card.lapses ?? null,
+      last_review: card.last_review ?? null,
+      scheduled_days: card.scheduled_days ?? null,
+      next_review: card.next_review ?? null,
+    }, rating as AppCardRating)
+
+    // Keep SM-2 columns updated too (backward compat) + write FSRS state
+    const sm2 = scheduleCard(rating as CardRating, {
       easeFactor: card.ease_factor,
       intervalDays: card.interval_days,
       repetitions: card.repetitions,
     })
 
     const { error } = await supabase.from('flashcards').update({
-      ease_factor: schedule.easeFactor,
-      interval_days: schedule.intervalDays,
-      repetitions: schedule.repetitions,
-      next_review: schedule.nextReview.toISOString(),
+      // FSRS-6 state (primary)
+      stability: fsrs.state.stability,
+      difficulty: fsrs.state.difficulty,
+      fsrs_state: fsrs.state.state,
+      lapses: fsrs.state.lapses,
+      scheduled_days: fsrs.state.scheduledDays,
+      last_review: fsrs.state.lastReview.toISOString(),
+      next_review: fsrs.state.due.toISOString(),
+      // SM-2 columns (kept in sync for backward compatibility)
+      ease_factor: sm2.easeFactor,
+      interval_days: fsrs.intervalDays,
+      repetitions: sm2.repetitions,
       last_reviewed: new Date().toISOString(),
     }).eq('id', cardId).eq('user_id', auth.userId)
 
     if (error) return NextResponse.json({ error: safeMessage(error) }, { status: 500 })
-    return NextResponse.json({ ok: true, nextReview: schedule.nextReview, intervalDays: schedule.intervalDays })
+    return NextResponse.json({ ok: true, nextReview: fsrs.state.due, intervalDays: fsrs.intervalDays })
   } catch (err) {
     await logError(err, { route: '/api/flashcards PUT', action: 'RATE_CARD_FAILED' })
     return NextResponse.json({ error: safeMessage(err) }, { status: 500 })

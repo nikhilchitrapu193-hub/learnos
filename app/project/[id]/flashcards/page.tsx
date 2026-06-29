@@ -289,7 +289,7 @@ export default function FlashcardsPage() {
             <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
               {topics.map(t => {
                 const hasMastery = t.confidence !== undefined
-                const masteryColor = !hasMastery ? "var(--text-muted)" : t.confidence >= 80 ? "var(--green)" : t.confidence >= 40 ? "var(--amber)" : "var(--red)"
+                const masteryColor = !hasMastery ? "var(--text-muted)" : (t.confidence ?? 0) >= 80 ? "var(--green)" : (t.confidence ?? 0) >= 40 ? "var(--amber)" : "var(--red)"
                 return (
                   <button key={t.id} onClick={() => selectTopic(t.title)}
                     style={{ display: "flex", alignItems: "center", gap: 14, padding: "16px 20px", background: "var(--bg-surface)", border: `1px solid ${t.dueForReview ? "var(--accent)33" : "var(--border)"}`, borderRadius: 14, textAlign: "left" as const, cursor: "pointer", width: "100%" }}>

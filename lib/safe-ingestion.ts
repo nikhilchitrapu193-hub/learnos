@@ -153,11 +153,12 @@ export function validateFileBuffer(buf: Buffer, fileName: string): void {
 async function extractPdfSafe(buf: Buffer, fileName: string): Promise<string> {
   // Primary: pdfjs-dist ≥4.2.67 with eval disabled
   try {
-    const pdfjsLib = await import('pdfjs-dist/legacy/build/pdf.js')
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const pdfjsLib: any = await import('pdfjs-dist/legacy/build/pdf.mjs')
     // CVE-2024-4367: isEvalSupported MUST be false
     const loadingTask = pdfjsLib.getDocument({
       data: new Uint8Array(buf),
-      isEvalSupported: false,       // ← the patch
+      isEvalSupported: false,
       disableFontFace: true,
     })
     const pdf = await loadingTask.promise
@@ -172,8 +173,10 @@ async function extractPdfSafe(buf: Buffer, fileName: string): Promise<string> {
       const page = await pdf.getPage(i)
       const content = await page.getTextContent()
       const text = content.items
-        .filter((item): item is { str: string } => 'str' in item)
-        .map(item => item.str)
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        .filter((item: any) => 'str' in item)
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        .map((item: any) => item.str)
         .join(' ')
       pages.push(text)
     }

@@ -14,6 +14,7 @@ import { getUserKeys } from '@/lib/user-keys'
 import { validateBody } from '@/lib/validate'
 import { logError, safeMessage } from '@/lib/error-logger'
 import { maybeStoreMisconception } from '@/lib/misconception-store'
+import { logTeachingEvent } from '@/lib/teaching-graph'
 import { getCondensedHistory } from '@/lib/history-summariser'
 import { logTokenUsage } from '@/lib/token-tracker'
 
@@ -274,6 +275,8 @@ export async function POST(req: Request) {
             }
             // Sprint 3: store any named misconception in wrong_questions JSONB
             await maybeStoreMisconception(projectId, cleanTopic, fullAnswer)
+            // Sprint 6: record teaching event for the Teaching Graph
+            await logTeachingEvent({ userId: auth.userId, projectId, topic: cleanTopic, response: fullAnswer })
           }
 
           await logEvent('chat', 'CHAT_COMPLETE', {

@@ -51,7 +51,7 @@ export async function POST(req: NextRequest) {
   } catch (error: unknown) {
     console.log(error)
     const message = error instanceof Error ? error.message : 'Delete failed'
-    await logError(err, { route: '/api/delete-project-file', action: 'DELETE_FILE_FAILED' })
-    return NextResponse.json({ error: safeMessage(err) }, { status: 500 })
+    await logError(error, { route: '/api/delete-project-file', action: 'DELETE_FILE_FAILED' })
+    return NextResponse.json({ error: safeMessage(error) }, { status: 500 })
   }
 }

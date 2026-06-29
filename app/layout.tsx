@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import CommandPalette from "@/app/components/CommandPalette";
 
 export const metadata: Metadata = {
   title: "LearnOS - AI Learning Platform",
@@ -51,6 +52,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body style={{ minHeight: "100vh", display: "flex", flexDirection: "column" }}>
         {children}
+        <CommandPalette />
       </body>
     </html>
   );

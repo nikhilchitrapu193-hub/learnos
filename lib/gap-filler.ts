@@ -16,6 +16,7 @@
 import { chat, UserKeys } from './ai'
 import { generateEmbedding } from './embeddings'
 import { getSupabaseAdmin } from './supabase-admin'
+import { fetchGroundingSource } from './external-sources'
 
 export type GapFillResult = {
   topic: string
@@ -31,8 +32,13 @@ async function generateSupplement(
   topic: string,
   userKeys: UserKeys
 ): Promise<string | null> {
-  const prompt = `You are a subject-matter expert writing a SUPPLEMENTAL study note for a student preparing for the ${subject} exam. The topic is: "${topic}".
+  // Sprint 5: try to ground the supplement in a real external source first.
+  const source = await fetchGroundingSource(topic)
+  const groundingBlock = source
+    ? `\n\nUse the following verified reference from ${source.provider === 'wikipedia' ? 'Wikipedia' : 'arXiv'} as your factual basis (paraphrase, do not copy verbatim):\n"${source.extract.slice(0, 800)}"\n`
+    : ''
 
+  const prompt = `You are a subject-matter expert writing a SUPPLEMENTAL study note for a student preparing for the ${subject} exam. The topic is: "${topic}".${groundingBlock}
 This topic is required for the exam but is NOT in the student's uploaded materials, so you are filling the gap from established, widely-accepted domain knowledge.
 
 Write a concise, accurate, exam-focused explainer (250-400 words) that covers:
