@@ -64,6 +64,11 @@ export async function rateLimit(
   requests?: number,
   windowSec?: number
 ): Promise<RateLimitResult> {
+  // Global on/off switch — set RATE_LIMITING_ENABLED=false in .env.local to disable
+  // Useful during development/testing. Always true in production (default).
+  if (process.env.RATE_LIMITING_ENABLED === 'false') {
+    return { allowed: true, remaining: 999, retryAfterSec: 0 }
+  }
   try {
     const routePart = key.split(':')[1] ?? 'default'
     const config    = ROUTE_LIMITS[routePart] ?? ROUTE_LIMITS.default

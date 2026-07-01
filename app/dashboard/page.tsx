@@ -6,6 +6,17 @@ import { useRouter } from "next/navigation";
 
 type Project = { id: string; name: string; description: string; created_at?: string };
 
+type GoalSummary = {
+  id: string
+  goal_name: string
+  exam_date: string | null
+  exam_readiness: number
+  knowledge_velocity: number | null
+  status: string
+  goal_type: string
+  goal_projects: Array<{ subject: string | null }>
+};
+
 type ReviewSession = { projectId: string; projectName: string; topics: string[]; count: number };
 type TodayData = {
   dueCount: number;
@@ -25,9 +36,10 @@ export default function Dashboard() {
   const [creating, setCreating] = useState(false);
   const [showForm, setShowForm] = useState(false);
   const [loaded, setLoaded] = useState(false);
+  const [goals, setGoals] = useState<GoalSummary[]>([]);
   const [today, setToday] = useState<TodayData | null>(null);
 
-  useEffect(() => { getUser(); fetchProjects(); fetchToday(); }, []);
+  useEffect(() => { getUser(); fetchProjects(); fetchToday(); fetchGoals(); }, []);
 
   async function fetchToday() {
     try {
@@ -39,6 +51,13 @@ export default function Dashboard() {
   function startReview(session: ReviewSession) {
     const topicsParam = encodeURIComponent(session.topics.slice(0, 10).join(","));
     router.push(`/project/${session.projectId}/quiz?mode=review&topics=${topicsParam}`);
+  }
+
+  async function fetchGoals() {
+    try {
+      const res = await fetch('/api/study-plan');
+      if (res.ok) setGoals(await res.json());
+    } catch {}
   }
 
   async function getUser() {
@@ -172,6 +191,67 @@ export default function Dashboard() {
                 Continue {today.nextConcept.topic}
               </button>
             )}
+          </div>
+        )}
+
+        {/* Goals / Study Plans */}
+        {goals.length > 0 && (
+          <div style={{ marginBottom: 28 }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
+              <h2 style={{ margin: 0, fontSize: 17, fontWeight: 700 }}>Active study plans</h2>
+              <button
+                onClick={() => router.push('/goal/new')}
+                style={{ fontSize: 12, padding: '6px 14px', borderRadius: 8, background: 'var(--accent)', color: '#0d1117', border: 'none', cursor: 'pointer', fontWeight: 600 }}
+              >
+                + New goal
+              </button>
+            </div>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+              {goals.map(g => {
+                const daysLeft = g.exam_date
+                  ? Math.max(0, Math.ceil((new Date(g.exam_date).getTime() - Date.now()) / 86400000))
+                  : null
+                const subjects = g.goal_projects.map(gp => gp.subject).filter(Boolean).join(' · ')
+                return (
+                  <div
+                    key={g.id}
+                    onClick={() => router.push('/goal/' + g.id)}
+                    style={{ background: 'var(--bg-surface)', border: '1px solid var(--border)', borderRadius: 12, padding: '14px 16px', cursor: 'pointer', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}
+                  >
+                    <div>
+                      <div style={{ fontWeight: 700, fontSize: 15 }}>{g.goal_name}</div>
+                      {subjects && <div style={{ fontSize: 12, color: 'var(--text-muted)', marginTop: 2 }}>{subjects}</div>}
+                    </div>
+                    <div style={{ display: 'flex', gap: 16, alignItems: 'center' }}>
+                      <div style={{ textAlign: 'center' }}>
+                        <div style={{ fontSize: 18, fontWeight: 700, color: 'var(--green)' }}>{g.exam_readiness ?? 0}%</div>
+                        <div style={{ fontSize: 10, color: 'var(--text-muted)' }}>ready</div>
+                      </div>
+                      {daysLeft !== null && (
+                        <div style={{ textAlign: 'center' }}>
+                          <div style={{ fontSize: 18, fontWeight: 700, color: daysLeft < 30 ? 'var(--amber)' : 'var(--accent)' }}>{daysLeft}</div>
+                          <div style={{ fontSize: 10, color: 'var(--text-muted)' }}>days</div>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                )
+              })}
+            </div>
+          </div>
+        )}
+        {goals.length === 0 && loaded && (
+          <div style={{ marginBottom: 20, padding: '16px 18px', background: 'var(--bg-surface)', border: '1px solid var(--border)', borderRadius: 12, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <div>
+              <div style={{ fontSize: 14, fontWeight: 600 }}>Set a study goal</div>
+              <div style={{ fontSize: 12, color: 'var(--text-muted)', marginTop: 2 }}>Get a daily AI-powered plan toward your exam or certification.</div>
+            </div>
+            <button
+              onClick={() => router.push('/goal/new')}
+              style={{ fontSize: 13, padding: '8px 16px', borderRadius: 8, background: 'var(--accent)', color: '#0d1117', border: 'none', cursor: 'pointer', fontWeight: 600, flexShrink: 0 }}
+            >
+              Get started
+            </button>
           </div>
         )}
 

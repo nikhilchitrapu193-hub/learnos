@@ -1,0 +1,244 @@
+// app/api/study-plan/route.ts
+// Handles:
+//   GET  /api/study-plan?goalId=xxx        - today's plan for a goal
+//   POST /api/study-plan                   - create a new goal (with project links)
+//   PUT  /api/study-plan?goalId=xxx        - recalculate today's plan manually
+//
+// Public share endpoint (no auth):
+//   GET  /api/study-plan?token=xxx         - parent progress view
+import { NextResponse } from 'next/server'
+import { requireUser } from '@/lib/auth'
+import { getSupabaseAdmin } from '@/lib/supabase-admin'
+import {
+  generateDailyPlan,
+  upsertDailyPlan,
+  getKnowledgeVelocity,
+} from '@/lib/study-planner'
+import { safeMessage } from '@/lib/error-logger'
+
+export const maxDuration = 30
+
+// ─── GET ─────────────────────────────────────────────────────────────────────
+export async function GET(req: Request) {
+  const { searchParams } = new URL(req.url)
+  const goalId = searchParams.get('goalId')
+  const token  = searchParams.get('token')
+
+  const supabase = getSupabaseAdmin()
+
+  // ── Public share-token path (parent view, no auth needed) ──
+  if (token) {
+    const { data: goal, error } = await supabase
+      .from('study_goals')
+      .select('id, goal_name, exam_date, exam_readiness, knowledge_velocity, status, goal_type')
+      .eq('share_token', token)
+      .eq('share_enabled', true)
+      .maybeSingle()
+
+    if (error || !goal) {
+      return NextResponse.json({ error: 'Invalid or expired share link' }, { status: 404 })
+    }
+
+    // Get today's plan
+    const today = new Date().toISOString().slice(0, 10)
+    const { data: plan } = await supabase
+      .from('daily_plans')
+      .select('plan_date, blocks, total_minutes, status, actual_minutes')
+      .eq('goal_id', goal.id)
+      .eq('plan_date', today)
+      .maybeSingle()
+
+    // Get last 7 days completion
+    const since = new Date(Date.now() - 7 * 86400000).toISOString().slice(0, 10)
+    const { data: weekPlans } = await supabase
+      .from('daily_plans')
+      .select('plan_date, status, total_minutes, actual_minutes')
+      .eq('goal_id', goal.id)
+      .gte('plan_date', since)
+      .order('plan_date', { ascending: false })
+
+    // Get linked project subjects + mastery
+    const { data: goalProjects } = await supabase
+      .from('goal_projects')
+      .select('subject, project_id')
+      .eq('goal_id', goal.id)
+
+    const subjectMastery: Record<string, number> = {}
+    for (const gp of goalProjects ?? []) {
+      const { data: topics } = await supabase
+        .from('topic_performance')
+        .select('confidence_score')
+        .eq('project_id', gp.project_id)
+      if (topics && topics.length > 0) {
+        const avg = topics.reduce((s, t) => s + (t.confidence_score ?? 0), 0) / topics.length
+        subjectMastery[gp.subject ?? 'General'] = Math.round(avg)
+      }
+    }
+
+    return NextResponse.json({
+      goal,
+      todaysPlan: plan,
+      weekSummary: weekPlans ?? [],
+      subjectMastery,
+    })
+  }
+
+  // ── Authenticated path ──
+  const auth = await requireUser()
+  if (!auth.ok) return auth.response
+
+  if (!goalId) {
+    // List all goals for this user
+    const { data: goals } = await supabase
+      .from('study_goals')
+      .select(`
+        id, goal_name, goal_type, exam_date, board_or_body,
+        exam_readiness, knowledge_velocity, status, share_token, share_enabled,
+        goal_projects ( project_id, subject, weight )
+      `)
+      .eq('user_id', auth.userId)
+      .order('created_at', { ascending: false })
+
+    return NextResponse.json(goals ?? [])
+  }
+
+  // Single goal + today's plan
+  const { data: goal, error: goalErr } = await supabase
+    .from('study_goals')
+    .select('*, goal_projects ( project_id, subject, weight )')
+    .eq('id', goalId)
+    .eq('user_id', auth.userId)
+    .single()
+
+  if (goalErr || !goal) {
+    return NextResponse.json({ error: 'Goal not found' }, { status: 404 })
+  }
+
+  const today = new Date().toISOString().slice(0, 10)
+  let { data: plan } = await supabase
+    .from('daily_plans')
+    .select('*')
+    .eq('goal_id', goalId)
+    .eq('plan_date', today)
+    .maybeSingle()
+
+  // Auto-generate if today's plan doesn't exist yet
+  if (!plan) {
+    try {
+      const generated = await generateDailyPlan(goalId)
+      await upsertDailyPlan(generated)
+      const { data: fresh } = await supabase
+        .from('daily_plans')
+        .select('*')
+        .eq('goal_id', goalId)
+        .eq('plan_date', today)
+        .maybeSingle()
+      plan = fresh
+    } catch (err) {
+      console.error('Plan generation failed:', safeMessage(err))
+    }
+  }
+
+  // Knowledge velocity
+  const projectIds = (goal.goal_projects ?? []).map(
+    (gp: { project_id: string }) => gp.project_id
+  )
+  const velocity = await getKnowledgeVelocity(goalId, projectIds)
+
+  // Days remaining
+  const daysRemaining = goal.exam_date
+    ? Math.max(0, Math.ceil((new Date(goal.exam_date).getTime() - Date.now()) / 86400000))
+    : null
+
+  return NextResponse.json({ goal, todaysPlan: plan, velocity, daysRemaining })
+}
+
+// ─── POST — create goal ───────────────────────────────────────────────────────
+export async function POST(req: Request) {
+  const auth = await requireUser()
+  if (!auth.ok) return auth.response
+
+  try {
+    const body = await req.json()
+    const {
+      goal_name, goal_type = 'exam', exam_date, board_or_body,
+      weekly_minutes, projects: projectLinks,
+    } = body as {
+      goal_name: string
+      goal_type?: string
+      exam_date?: string
+      board_or_body?: string
+      weekly_minutes?: Record<string, number>
+      projects?: Array<{ project_id: string; subject?: string; weight?: number }>
+    }
+
+    if (!goal_name?.trim()) {
+      return NextResponse.json({ error: 'goal_name is required' }, { status: 400 })
+    }
+    if (!projectLinks || projectLinks.length === 0) {
+      return NextResponse.json({ error: 'At least one project is required' }, { status: 400 })
+    }
+
+    const supabase = getSupabaseAdmin()
+
+    // Create the goal
+    const { data: goal, error: goalErr } = await supabase
+      .from('study_goals')
+      .insert({
+        user_id: auth.userId,
+        goal_name: goal_name.trim(),
+        goal_type,
+        exam_date: exam_date || null,
+        board_or_body: board_or_body || null,
+        weekly_minutes: weekly_minutes ?? {
+          mon:60, tue:60, wed:60, thu:60, fri:60, sat:120, sun:120
+        },
+      })
+      .select('*')
+      .single()
+
+    if (goalErr || !goal) {
+      return NextResponse.json({ error: safeMessage(goalErr) }, { status: 500 })
+    }
+
+    // Link projects
+    const links = projectLinks.map(p => ({
+      goal_id: goal.id,
+      project_id: p.project_id,
+      subject: p.subject ?? null,
+      weight: p.weight ?? 1.0,
+    }))
+
+    await supabase.from('goal_projects').insert(links)
+
+    // Generate today's plan immediately
+    try {
+      const plan = await generateDailyPlan(goal.id)
+      await upsertDailyPlan(plan)
+    } catch {
+      // Non-fatal — plan generates on next GET
+    }
+
+    return NextResponse.json({ goal }, { status: 201 })
+  } catch (err) {
+    return NextResponse.json({ error: safeMessage(err) }, { status: 500 })
+  }
+}
+
+// ─── PUT — recalculate plan ───────────────────────────────────────────────────
+export async function PUT(req: Request) {
+  const auth = await requireUser()
+  if (!auth.ok) return auth.response
+
+  const { searchParams } = new URL(req.url)
+  const goalId = searchParams.get('goalId')
+  if (!goalId) return NextResponse.json({ error: 'goalId required' }, { status: 400 })
+
+  try {
+    const plan = await generateDailyPlan(goalId)
+    await upsertDailyPlan(plan)
+    return NextResponse.json({ ok: true, blocks: plan.blocks, total_minutes: plan.total_minutes })
+  } catch (err) {
+    return NextResponse.json({ error: safeMessage(err) }, { status: 500 })
+  }
+}
