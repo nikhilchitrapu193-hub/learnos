@@ -263,5 +263,11 @@ export async function PUT(req: Request) {
     created_at: new Date().toISOString(),
   }).then(() => {}) // fire and forget - don't block the response
 
+  // Close the Goal Engine loop: if this project belongs to any study goal,
+  // recalculate its readiness + plan in the background (never blocks response).
+  import('@/lib/study-planner')
+    .then(m => m.recalcGoalsForProject(projectId))
+    .catch(() => {})
+
   return NextResponse.json({ success: true, newConfidence, nextReview })
 }

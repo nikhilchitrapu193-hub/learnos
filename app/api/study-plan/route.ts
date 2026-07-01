@@ -13,6 +13,8 @@ import {
   generateDailyPlan,
   upsertDailyPlan,
   getKnowledgeVelocity,
+  computeExamReadiness,
+  completeStudyBlock,
 } from '@/lib/study-planner'
 import { safeMessage } from '@/lib/error-logger'
 
@@ -238,6 +240,67 @@ export async function PUT(req: Request) {
     const plan = await generateDailyPlan(goalId)
     await upsertDailyPlan(plan)
     return NextResponse.json({ ok: true, blocks: plan.blocks, total_minutes: plan.total_minutes })
+  } catch (err) {
+    return NextResponse.json({ error: safeMessage(err) }, { status: 500 })
+  }
+}
+
+// ─── PATCH — complete a study block / mark plan progress ──────────────────────
+// Body: { goalId, projectId, topic, subject?, durationSec?, questionsSeen?,
+//         questionsCorrect?, confidenceBefore?, confidenceAfter?, planStatus? }
+// Closes the learning loop: logs the session, updates readiness + velocity,
+// and recalculates today's plan.
+export async function PATCH(req: Request) {
+  const auth = await requireUser()
+  if (!auth.ok) return auth.response
+
+  try {
+    const body = await req.json()
+    const { goalId, planStatus } = body as { goalId?: string; planStatus?: string }
+    if (!goalId) return NextResponse.json({ error: 'goalId required' }, { status: 400 })
+
+    const supabase = getSupabaseAdmin()
+
+    // Verify ownership
+    const { data: goal } = await supabase
+      .from('study_goals')
+      .select('id')
+      .eq('id', goalId)
+      .eq('user_id', auth.userId)
+      .maybeSingle()
+    if (!goal) return NextResponse.json({ error: 'Goal not found' }, { status: 404 })
+
+    // If a specific block was completed, log the session
+    if (body.topic && body.projectId) {
+      await completeStudyBlock({
+        goalId,
+        userId: auth.userId,
+        projectId: body.projectId,
+        topic: body.topic,
+        subject: body.subject ?? null,
+        durationSec: body.durationSec,
+        questionsSeen: body.questionsSeen,
+        questionsCorrect: body.questionsCorrect,
+        confidenceBefore: body.confidenceBefore,
+        confidenceAfter: body.confidenceAfter,
+      })
+    }
+
+    // Optionally update the whole plan's status (e.g. mark day complete)
+    if (planStatus) {
+      const today = new Date().toISOString().slice(0, 10)
+      await supabase
+        .from('daily_plans')
+        .update({
+          status: planStatus,
+          completed_at: planStatus === 'completed' ? new Date().toISOString() : null,
+        })
+        .eq('goal_id', goalId)
+        .eq('plan_date', today)
+    }
+
+    const readiness = await computeExamReadiness(goalId)
+    return NextResponse.json({ ok: true, exam_readiness: readiness })
   } catch (err) {
     return NextResponse.json({ error: safeMessage(err) }, { status: 500 })
   }

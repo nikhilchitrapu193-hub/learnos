@@ -40,7 +40,7 @@ export type DailyPlan = {
   total_minutes: number
 }
 
-type TopicRow = {
+export type TopicRow = {
   topic_name: string
   confidence_score: number
   stability: number | null
@@ -73,12 +73,12 @@ function todayWeekday(): keyof WeeklyMinutes {
   return days[new Date().getDay()]
 }
 
-function minutesAvailableToday(weekly: WeeklyMinutes): number {
+export function minutesAvailableToday(weekly: WeeklyMinutes): number {
   return weekly[todayWeekday()] ?? 0
 }
 
 // Score a topic for today's plan. Higher = more urgent.
-function scoreTopic(t: TopicRow, daysRemaining: number): number {
+export function scoreTopic(t: TopicRow, daysRemaining: number): number {
   const weakness = 100 - (t.confidence_score ?? 50)   // 0-100, higher = weaker
   const overdue = t.next_review
     ? Math.max(0, (Date.now() - new Date(t.next_review).getTime()) / (86400000))
@@ -90,7 +90,7 @@ function scoreTopic(t: TopicRow, daysRemaining: number): number {
   return (weakness * 0.4) + (overdue * 8 * 0.3) + (wrongRatio * 100 * 0.2) + (urgency * 0.1)
 }
 
-function estimateMinutes(topic: TopicRow): number {
+export function estimateMinutes(topic: TopicRow): number {
   // Weak topics need more time. Scale 15-40 min based on confidence.
   const conf = topic.confidence_score ?? 50
   if (conf < 30) return 40
@@ -99,7 +99,7 @@ function estimateMinutes(topic: TopicRow): number {
   return 15
 }
 
-function buildReasons(topic: TopicRow, daysRemaining: number): string[] {
+export function buildReasons(topic: TopicRow, daysRemaining: number): string[] {
   const reasons: string[] = []
   if ((topic.confidence_score ?? 50) < 40) reasons.push('Low mastery — needs practice')
   if (topic.times_wrong > topic.times_correct) reasons.push('More wrong than right historically')
@@ -284,6 +284,151 @@ export async function getKnowledgeVelocity(
   return Math.round((mastered / 7) * 10) / 10  // per day, 1dp
 }
 
+// ─── Exam readiness ───────────────────────────────────────────────────────────
+// Honest readiness score: average topic mastery across all linked projects,
+// scaled by how much of the syllabus has been touched at all.
+// Returns 0-100. Never a fake projection — just current measured mastery.
+export async function computeExamReadiness(goalId: string): Promise<number> {
+  const supabase = getSupabaseAdmin()
+
+  const { data: goalProjects } = await supabase
+    .from('goal_projects')
+    .select('project_id')
+    .eq('goal_id', goalId)
+  if (!goalProjects || goalProjects.length === 0) return 0
+
+  const projectIds = goalProjects.map((gp: { project_id: string }) => gp.project_id)
+
+  // Average confidence across all topics that have been studied
+  const { data: topics } = await supabase
+    .from('topic_performance')
+    .select('confidence_score')
+    .in('project_id', projectIds)
+
+  if (!topics || topics.length === 0) return 0
+
+  const avgMastery =
+    topics.reduce((s, t) => s + (t.confidence_score ?? 0), 0) / topics.length
+
+  // Scale by syllabus coverage: how many of the known topics have any data.
+  // Pull total known topics from course_brain to avoid over-reporting when
+  // only a few topics have been practised.
+  const { data: brains } = await supabase
+    .from('course_brain')
+    .select('total_topics')
+    .in('project_id', projectIds)
+
+  const totalKnownTopics = (brains ?? []).reduce(
+    (s, b) => s + (b.total_topics ?? 0), 0
+  )
+
+  let readiness = avgMastery
+  if (totalKnownTopics > 0) {
+    const coverage = Math.min(1, topics.length / totalKnownTopics)
+    // Weight: mastery matters most, but untouched syllabus drags readiness down
+    readiness = avgMastery * (0.6 + 0.4 * coverage)
+  }
+
+  return Math.max(0, Math.min(100, Math.round(readiness)))
+}
+
+// ─── Complete a study block ───────────────────────────────────────────────────
+// Called when a student finishes a block: logs the session, marks the plan
+// block done, updates readiness + velocity, and recalculates.
+export async function completeStudyBlock(params: {
+  goalId: string
+  userId: string
+  projectId: string
+  topic: string
+  subject?: string | null
+  durationSec?: number
+  questionsSeen?: number
+  questionsCorrect?: number
+  confidenceBefore?: number | null
+  confidenceAfter?: number | null
+}): Promise<void> {
+  const supabase = getSupabaseAdmin()
+  const today = new Date().toISOString().slice(0, 10)
+
+  // Anti-gaming: all correct but under 30s total → flag as too fast
+  const tooFast =
+    (params.durationSec ?? 999) < 30 &&
+    (params.questionsSeen ?? 0) > 0 &&
+    (params.questionsCorrect ?? 0) === (params.questionsSeen ?? 0)
+
+  // 1. Log the session
+  await supabase.from('study_sessions').insert({
+    goal_id: params.goalId,
+    project_id: params.projectId,
+    user_id: params.userId,
+    plan_date: today,
+    topic: params.topic,
+    subject: params.subject ?? null,
+    ended_at: new Date().toISOString(),
+    duration_sec: params.durationSec ?? null,
+    questions_seen: params.questionsSeen ?? 0,
+    questions_correct: params.questionsCorrect ?? 0,
+    confidence_before: params.confidenceBefore ?? null,
+    confidence_after: params.confidenceAfter ?? null,
+    too_fast_flag: tooFast,
+  })
+
+  // 2. Update readiness + velocity on the goal
+  const readiness = await computeExamReadiness(params.goalId)
+  const { data: goalProjects } = await supabase
+    .from('goal_projects')
+    .select('project_id')
+    .eq('goal_id', params.goalId)
+  const projectIds = (goalProjects ?? []).map((gp: { project_id: string }) => gp.project_id)
+  const velocity = await getKnowledgeVelocity(params.goalId, projectIds)
+
+  await supabase
+    .from('study_goals')
+    .update({
+      exam_readiness: readiness,
+      knowledge_velocity: velocity,
+      updated_at: new Date().toISOString(),
+    })
+    .eq('id', params.goalId)
+
+  // 3. Recalculate today's plan from new state
+  try {
+    const plan = await generateDailyPlan(params.goalId)
+    await upsertDailyPlan(plan)
+  } catch {
+    // non-fatal
+  }
+}
+
+// ─── Recalculate goals linked to a project ────────────────────────────────────
+// Called (fire-and-forget) from the quiz route after a topic's mastery changes,
+// so any goal that includes this project gets fresh readiness + plan.
+export async function recalcGoalsForProject(projectId: string): Promise<void> {
+  const supabase = getSupabaseAdmin()
+  const { data: links } = await supabase
+    .from('goal_projects')
+    .select('goal_id')
+    .eq('project_id', projectId)
+
+  const goalIds = [...new Set((links ?? []).map((l: { goal_id: string }) => l.goal_id))]
+  for (const goalId of goalIds) {
+    try {
+      const readiness = await computeExamReadiness(goalId)
+      const { data: gp } = await supabase
+        .from('goal_projects').select('project_id').eq('goal_id', goalId)
+      const projectIds = (gp ?? []).map((g: { project_id: string }) => g.project_id)
+      const velocity = await getKnowledgeVelocity(goalId, projectIds)
+      await supabase.from('study_goals')
+        .update({ exam_readiness: readiness, knowledge_velocity: velocity, updated_at: new Date().toISOString() })
+        .eq('id', goalId)
+      const plan = await generateDailyPlan(goalId)
+      await upsertDailyPlan(plan)
+    } catch {
+      // non-fatal
+    }
+  }
+}
+
 // ─── Recalculate after session ends ───────────────────────────────────────────
 // Called from the project-chat route after each completed session.
 // Re-generates today's plan so missed topics are rescheduled.
@@ -297,6 +442,10 @@ export async function recalculatePlanForUser(userId: string): Promise<void> {
 
   for (const goal of goals ?? []) {
     try {
+      const readiness = await computeExamReadiness(goal.id)
+      await supabase.from('study_goals')
+        .update({ exam_readiness: readiness, updated_at: new Date().toISOString() })
+        .eq('id', goal.id)
       const plan = await generateDailyPlan(goal.id)
       await upsertDailyPlan(plan)
     } catch {

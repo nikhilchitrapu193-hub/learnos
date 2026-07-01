@@ -67,8 +67,12 @@ export default function Dashboard() {
   }
 
   async function fetchProjects() {
-    const res = await fetch("/api/projects");
-    if (res.ok) setProjects(await res.json());
+    try {
+      const res = await fetch("/api/projects");
+      if (res.ok) setProjects(await res.json());
+    } finally {
+      setLoaded(true);
+    }
   }
 
   async function createProject() {

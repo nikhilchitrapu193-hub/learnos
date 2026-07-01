@@ -60,6 +60,7 @@ export default function GoalPage() {
   const [loading, setLoading] = useState(true)
   const [recalculating, setRecalculating] = useState(false)
   const [shareMsg, setShareMsg] = useState('')
+  const [completing, setCompleting] = useState<string | null>(null)
 
   useEffect(() => { load() }, [goalId])
 
@@ -71,6 +72,25 @@ export default function GoalPage() {
       setData(await res.json())
     } finally {
       setLoading(false)
+    }
+  }
+
+  async function markBlockDone(block: Block) {
+    setCompleting(block.topic)
+    try {
+      await fetch('/api/study-plan', {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          goalId,
+          projectId: block.project_id,
+          topic: block.topic,
+          subject: block.subject,
+        }),
+      })
+      await load()
+    } finally {
+      setCompleting(null)
     }
   }
 
@@ -221,12 +241,21 @@ export default function GoalPage() {
                     <span key={ri} style={s.reason}>{r}</span>
                   ))}
                 </div>
-                <button
-                  style={s.startBtn}
-                  onClick={() => router.push('/project/' + block.project_id + '?topic=' + encodeURIComponent(block.topic))}
-                >
-                  Start studying
-                </button>
+                <div style={{ display: 'flex', gap: 8, marginTop: 10 }}>
+                  <button
+                    style={s.startBtn}
+                    onClick={() => router.push('/project/' + block.project_id + '?topic=' + encodeURIComponent(block.topic))}
+                  >
+                    Start studying
+                  </button>
+                  <button
+                    style={{ ...s.startBtn, background: 'var(--bg-elevated)', color: 'var(--text-primary)', border: '1px solid var(--border)' }}
+                    onClick={() => markBlockDone(block)}
+                    disabled={completing === block.topic}
+                  >
+                    {completing === block.topic ? 'Saving...' : 'Mark done'}
+                  </button>
+                </div>
               </div>
             ))
           )}
