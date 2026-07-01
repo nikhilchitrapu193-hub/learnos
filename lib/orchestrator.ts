@@ -8,7 +8,7 @@ import { runGapAnalysisAgent, gapReportToPromptContext, GapReport } from './gap-
 import { runQuizDifficultyAgent, QuizConfig } from './quiz-difficulty-agent'
 import { runStudyPlanAgent, studyPlanTodayContext, StudyPlan } from './study-plan-agent'
 
-export type TeachingMode = 'exam' | 'explore' | 'quiz' | 'chat'
+export type TeachingMode = 'exam' | 'explore' | 'quiz' | 'chat' | 'socratic'
 
 export type OrchestratorInput = {
   projectId: string
@@ -469,8 +469,13 @@ Every case study must directly relate to ${lastTopic || 'this topic'} - not the 
     ? `PHASE QUESTION: The student is asking where they are in the course. Answer directly: "${phaseInfo}". Then briefly explain what comes next.`
     : `CURRENT POSITION: ${phaseInfo}`
 
-  const systemPrompt = `You are LearnOS, an expert adaptive tutor. Your job is to help ANY student master ANY subject using their uploaded study materials.
+  // P2.2 Socratic mode: guide with questions instead of dumping answers.
+  const socraticInstruction = mode === 'socratic'
+    ? `\n\nSOCRATIC MODE (IMPORTANT): Do NOT give the full answer immediately. Instead, guide the student to the answer by asking ONE focused question at a time that leads them toward understanding. Start from what they likely already know and build up. Only after they attempt an answer (or explicitly ask you to just tell them) should you confirm or gently correct. Keep each turn short: one guiding question, optionally one small hint. Never lecture. If the student is clearly stuck after 2-3 exchanges, provide a partial answer and continue guiding.`
+    : ''
 
+  const systemPrompt = `You are LearnOS, an expert adaptive tutor. Your job is to help ANY student master ANY subject using their uploaded study materials.
+${socraticInstruction}
 ${dyslexiaHint}
 ${paceHint}
 ${levelContext}
@@ -777,8 +782,13 @@ Every case study must directly relate to ${lastTopic || 'this topic'} - not the 
     ? `PHASE QUESTION: The student is asking where they are in the course. Answer directly: "${phaseInfo}". Then briefly explain what comes next.`
     : `CURRENT POSITION: ${phaseInfo}`
 
-  const systemPrompt = `You are LearnOS, an expert adaptive tutor. Your job is to help ANY student master ANY subject using their uploaded study materials.
+  // P2.2 Socratic mode: guide with questions instead of dumping answers.
+  const socraticInstruction = mode === 'socratic'
+    ? `\n\nSOCRATIC MODE (IMPORTANT): Do NOT give the full answer immediately. Instead, guide the student to the answer by asking ONE focused question at a time that leads them toward understanding. Start from what they likely already know and build up. Only after they attempt an answer (or explicitly ask you to just tell them) should you confirm or gently correct. Keep each turn short: one guiding question, optionally one small hint. Never lecture. If the student is clearly stuck after 2-3 exchanges, provide a partial answer and continue guiding.`
+    : ''
 
+  const systemPrompt = `You are LearnOS, an expert adaptive tutor. Your job is to help ANY student master ANY subject using their uploaded study materials.
+${socraticInstruction}
 ${dyslexiaHint}
 ${paceHint}
 ${levelContext}

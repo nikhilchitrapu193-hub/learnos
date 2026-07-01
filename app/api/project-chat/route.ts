@@ -67,9 +67,11 @@ export async function POST(req: Request) {
 
     // Teaching mode detection
     const teachingMode: TeachingMode =
-      question.toLowerCase().trim() === 'explore' ||
-      question.toLowerCase().includes('explore this') ||
-      mode === 'explore'
+      mode === 'socratic'
+        ? 'socratic'
+        : question.toLowerCase().trim() === 'explore' ||
+          question.toLowerCase().includes('explore this') ||
+          mode === 'explore'
         ? 'explore'
         : 'exam'
 

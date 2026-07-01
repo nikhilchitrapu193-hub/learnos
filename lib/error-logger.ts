@@ -134,6 +134,14 @@ export async function logError(
     ...(root.message !== topMessage ? { rootCause: root.message } : {}),
   })
 
+  // Forward to Sentry when configured (dormant no-op otherwise).
+  try {
+    const { captureError } = await import('./observability')
+    await captureError(error, { failureClass, route: context.route, action: context.action })
+  } catch {
+    // never let telemetry crash the request
+  }
+
   // Persist to app_logs using the REAL schema: (category, event, project_id, data)
   try {
     const supabase = getSupabaseAdmin()
