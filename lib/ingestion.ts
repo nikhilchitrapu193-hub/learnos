@@ -20,11 +20,34 @@ function chunkText(text: string): string[] {
   return chunks
 }
 
-// -- PDF extraction ---------------------------------------------
+// -- PDF extraction (CVE-2024-4367 patched) ---------------------
+// Uses pdfjs-dist with isEvalSupported:false (mandatory CVE-2024-4367 fix).
+// Falls back to pdf-parse if pdfjs fails (e.g. scanned/corrupt PDF).
 async function extractPdf(buffer: Buffer): Promise<string> {
-  const pdfParse = (await import('pdf-parse')).default
-  const data = await pdfParse(buffer)
-  return data.text
+  try {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const pdfjsLib: any = await import('pdfjs-dist/legacy/build/pdf.mjs')
+    const loadingTask = pdfjsLib.getDocument({
+      data: new Uint8Array(buffer),
+      isEvalSupported: false,   // CVE-2024-4367: MUST be false
+      disableFontFace: true,
+    })
+    const pdf = await loadingTask.promise
+    const pages: string[] = []
+    for (let i = 1; i <= pdf.numPages; i++) {
+      const page = await pdf.getPage(i)
+      const content = await page.getTextContent()
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      const text = content.items.filter((item: any) => 'str' in item).map((item: any) => item.str).join(' ')
+      pages.push(text)
+    }
+    return pages.join('\n\n')
+  } catch {
+    // Fallback: pdf-parse (no eval risk for already-validated files)
+    const pdfParse = (await import('pdf-parse')).default
+    const data = await pdfParse(buffer)
+    return data.text
+  }
 }
 
 // -- DOCX extraction --------------------------------------------

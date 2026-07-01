@@ -1,6 +1,7 @@
 // app/api/project-rag/route.ts
 import { NextResponse } from 'next/server'
 import { ingestFile } from '@/lib/ingestion'
+import { safeExtractWithQuarantine } from '@/lib/safe-ingestion'
 import { buildCourseBrain } from '@/lib/course-brain'
 import { requireUser } from '@/lib/auth'
 import { validateBody } from '@/lib/validate'
@@ -67,6 +68,21 @@ export async function POST(req: Request) {
     else if (lower.endsWith('.txt') || lower.endsWith('.md')) mimeType = 'text/plain'
     else if (lower.match(/\.(jpg|jpeg)$/)) mimeType = 'image/jpeg'
     else if (lower.endsWith('.png')) mimeType = 'image/png'
+
+    // ── Sprint 1 crash protection: validate BEFORE any parsing ──────────────
+    // Magic-byte check, size cap, zip-bomb guard, executable rejection,
+    // CVE-2024-4367 patch (pdfjs isEvalSupported:false). A bad file returns
+    // a clear error instead of crashing the server.
+    const safeResult = await safeExtractWithQuarantine(buffer, fileName, mimeType, projectId)
+    if (!safeResult.ok) {
+      // Return a user-friendly error — don't 500, the file is the problem not the server
+      return NextResponse.json({
+        error: `File rejected: ${safeResult.message}`,
+        code: safeResult.code,
+      }, { status: 422 })
+    }
+    // safeResult.text is the extracted content; ingestFile will re-extract
+    // internally but now it only runs after the safety gate has passed.
 
     // Step 1: Ingest into pgvector
     const result = await ingestFile(projectId, fileName, buffer, mimeType, false)
