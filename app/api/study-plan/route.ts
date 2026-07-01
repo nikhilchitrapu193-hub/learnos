@@ -96,6 +96,7 @@ export async function GET(req: Request) {
       .select(`
         id, goal_name, goal_type, exam_date, board_or_body,
         exam_readiness, knowledge_velocity, status, share_token, share_enabled,
+        current_streak, longest_streak, last_active_date,
         goal_projects ( project_id, subject, weight )
       `)
       .eq('user_id', auth.userId)
@@ -236,13 +237,60 @@ export async function PUT(req: Request) {
   const goalId = searchParams.get('goalId')
   if (!goalId) return NextResponse.json({ error: 'goalId required' }, { status: 400 })
 
+  const supabase = getSupabaseAdmin()
+  const { data: owned } = await supabase.from('study_goals').select('id').eq('id', goalId).eq('user_id', auth.userId).maybeSingle()
+  if (!owned) return NextResponse.json({ error: 'Goal not found' }, { status: 404 })
+
+  let body: Record<string, unknown> = {}
+  try { body = await req.json() } catch { /* no body — recalc only */ }
+
   try {
+    // Apply any field edits
+    const updates: Record<string, unknown> = {}
+    if (typeof body.goal_name === 'string') updates.goal_name = body.goal_name.trim()
+    if (typeof body.goal_type === 'string') updates.goal_type = body.goal_type
+    if ('exam_date' in body) updates.exam_date = body.exam_date || null
+    if ('board_or_body' in body) updates.board_or_body = body.board_or_body || null
+    if (body.weekly_minutes && typeof body.weekly_minutes === 'object') updates.weekly_minutes = body.weekly_minutes
+    if (typeof body.share_enabled === 'boolean') updates.share_enabled = body.share_enabled
+    if (typeof body.status === 'string') updates.status = body.status
+
+    if (Object.keys(updates).length > 0) {
+      updates.updated_at = new Date().toISOString()
+      const { error: updErr } = await supabase.from('study_goals').update(updates).eq('id', goalId)
+      if (updErr) return NextResponse.json({ error: safeMessage(updErr) }, { status: 500 })
+    }
+
+    // Re-link projects if provided
+    if (Array.isArray(body.projects)) {
+      await supabase.from('goal_projects').delete().eq('goal_id', goalId)
+      const links = (body.projects as Array<{ project_id: string; subject?: string; weight?: number }>)
+        .map(p => ({ goal_id: goalId, project_id: p.project_id, subject: p.subject ?? null, weight: p.weight ?? 1.0 }))
+      if (links.length > 0) await supabase.from('goal_projects').insert(links)
+    }
+
+    // Always recalculate
     const plan = await generateDailyPlan(goalId)
     await upsertDailyPlan(plan)
     return NextResponse.json({ ok: true, blocks: plan.blocks, total_minutes: plan.total_minutes })
   } catch (err) {
     return NextResponse.json({ error: safeMessage(err) }, { status: 500 })
   }
+}
+
+// ─── DELETE — remove a goal ──────────────────────────────────────────────────
+export async function DELETE(req: Request) {
+  const auth = await requireUser()
+  if (!auth.ok) return auth.response
+
+  const { searchParams } = new URL(req.url)
+  const goalId = searchParams.get('goalId')
+  if (!goalId) return NextResponse.json({ error: 'goalId required' }, { status: 400 })
+
+  const supabase = getSupabaseAdmin()
+  const { error } = await supabase.from('study_goals').delete().eq('id', goalId).eq('user_id', auth.userId)
+  if (error) return NextResponse.json({ error: safeMessage(error) }, { status: 500 })
+  return NextResponse.json({ ok: true })
 }
 
 // ─── PATCH — complete a study block / mark plan progress ──────────────────────

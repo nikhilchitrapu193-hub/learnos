@@ -14,6 +14,8 @@ type GoalSummary = {
   knowledge_velocity: number | null
   status: string
   goal_type: string
+  current_streak: number
+  longest_streak: number
   goal_projects: Array<{ subject: string | null }>
 };
 
@@ -226,11 +228,17 @@ export default function Dashboard() {
                       <div style={{ fontWeight: 700, fontSize: 15 }}>{g.goal_name}</div>
                       {subjects && <div style={{ fontSize: 12, color: 'var(--text-muted)', marginTop: 2 }}>{subjects}</div>}
                     </div>
-                    <div style={{ display: 'flex', gap: 16, alignItems: 'center' }}>
+                    <div style={{ display: 'flex', gap: 14, alignItems: 'center' }}>
                       <div style={{ textAlign: 'center' }}>
                         <div style={{ fontSize: 18, fontWeight: 700, color: 'var(--green)' }}>{g.exam_readiness ?? 0}%</div>
                         <div style={{ fontSize: 10, color: 'var(--text-muted)' }}>ready</div>
                       </div>
+                      {(g.current_streak ?? 0) > 0 && (
+                        <div style={{ textAlign: 'center' }}>
+                          <div style={{ fontSize: 18, fontWeight: 700, color: 'var(--amber)' }}>{g.current_streak}🔥</div>
+                          <div style={{ fontSize: 10, color: 'var(--text-muted)' }}>streak</div>
+                        </div>
+                      )}
                       {daysLeft !== null && (
                         <div style={{ textAlign: 'center' }}>
                           <div style={{ fontSize: 18, fontWeight: 700, color: daysLeft < 30 ? 'var(--amber)' : 'var(--accent)' }}>{daysLeft}</div>

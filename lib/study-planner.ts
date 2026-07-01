@@ -15,6 +15,8 @@
 // or a bad quiz automatically adjusts tomorrow without manual intervention.
 import 'server-only'
 import { getSupabaseAdmin } from './supabase-admin'
+import { updateStreakForGoal } from './streak-tracker'
+import { logLearningEvent } from './learning-events'
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -398,6 +400,24 @@ export async function completeStudyBlock(params: {
   } catch {
     // non-fatal
   }
+
+  // 4. Update streak (non-fatal, fire-and-forget)
+  updateStreakForGoal(params.goalId).catch(() => {})
+
+  // 5. Log learning event (non-fatal)
+  logLearningEvent({
+    userId: params.userId,
+    projectId: params.projectId,
+    goalId: params.goalId,
+    eventType: tooFast ? 'session_too_fast' : 'plan_block_completed',
+    topic: params.topic,
+    subject: params.subject ?? null,
+    metadata: {
+      questions_seen: params.questionsSeen ?? 0,
+      questions_correct: params.questionsCorrect ?? 0,
+      duration_sec: params.durationSec ?? null,
+    },
+  }).catch(() => {})
 }
 
 // ─── Recalculate goals linked to a project ────────────────────────────────────

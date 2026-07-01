@@ -648,7 +648,7 @@ function OverviewPageInner() {
                 <div style={{ background: 'var(--bg-surface)', border: '1px solid var(--border)', borderRadius: 16, padding: 24, marginBottom: 16 }}>
                   <h3 style={{ margin: '0 0 6px', fontSize: 16, color: 'var(--text-primary)' }}>Learning Profile</h3>
                   <p style={{ fontSize: 12, color: 'var(--text-muted)', marginBottom: 16, lineHeight: 1.6 }}>
-                    Update your exam goal, study preferences, and learning style. Your AI-detected level is preserved automatically.
+                    Update your learning style, pace, and study preferences. Your AI-detected level is preserved automatically. To set an exam deadline and daily plan, <a href="/goal/new" style={{ color: 'var(--accent)' }}>create a study goal</a>.
                   </p>
                   {!editingProfile ? (
                     <button
