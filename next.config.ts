@@ -33,6 +33,11 @@ const nextConfig: NextConfig = {
   experimental: {
     taint: true,
   },
+  // Tell Next.js not to bundle these optional observability packages.
+  // They're loaded at runtime only when keys are present (see lib/observability.ts).
+  // Without this, Turbopack throws "module not found" even when the imports
+  // are guarded by env-var checks.
+  serverExternalPackages: ['@sentry/nextjs', 'posthog-node'],
   turbopack: {
     root: __dirname,
   },
