@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { supabase } from "@/lib/supabase";
+import { supabase, getAuth } from "@/lib/supabase";
 import { useRouter } from "next/navigation";
 
 type Project = { id: string; name: string; description: string; created_at?: string };
@@ -63,7 +63,7 @@ export default function Dashboard() {
   }
 
   async function getUser() {
-    const { data: { user } } = await supabase.auth.getUser();
+    const { data: { user } } = await getAuth().getUser();
     if (!user) { router.push("/login"); return; }
     setEmail(user.email || "");
   }
@@ -99,7 +99,7 @@ export default function Dashboard() {
   }
 
   async function logout() {
-    await supabase.auth.signOut();
+    await getAuth().signOut();
     router.push("/login");
   }
 

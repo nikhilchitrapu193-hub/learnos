@@ -26,7 +26,8 @@ function chunkText(text: string): string[] {
 async function extractPdf(buffer: Buffer): Promise<string> {
   try {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const pdfjsLib: any = await import('pdfjs-dist/legacy/build/pdf.mjs')
+    // @ts-ignore - pdfjs-dist v5 ships no .d.ts; works fine at runtime
+    const pdfjsLib: any = await import('pdfjs-dist/build/pdf.mjs')
     const loadingTask = pdfjsLib.getDocument({
       data: new Uint8Array(buffer),
       isEvalSupported: false,   // CVE-2024-4367: MUST be false

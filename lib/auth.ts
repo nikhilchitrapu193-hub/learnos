@@ -24,7 +24,8 @@ export type AuthResult = AuthOk | AuthFail
 
 export async function requireUser(): Promise<AuthResult> {
   const supabase = await getSupabaseServer()
-  const { data, error } = await supabase.auth.getUser()
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const { data, error } = await (supabase as any).auth.getUser()
 
   if (error || !data?.user) {
     return {

@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { supabase } from "@/lib/supabase";
+import { supabase, getAuth } from "@/lib/supabase";
 import ThemeToggle from "@/app/components/ThemeToggle";
 
 export default function LoginPage() {
@@ -14,7 +14,7 @@ export default function LoginPage() {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    supabase.auth.getSession().then(({ data: { session } }) => {
+    getAuth().getSession().then(({ data: { session } }) => {
       if (session) router.push("/dashboard");
     });
   }, [router]);
@@ -28,7 +28,7 @@ export default function LoginPage() {
     resetFeedback();
     setLoading(true);
     try {
-      const { error } = await supabase.auth.signUp({ email, password });
+      const { error } = await getAuth().signUp({ email, password });
       if (error) {
         setError(error.message);
         return;
@@ -45,7 +45,7 @@ export default function LoginPage() {
     resetFeedback();
     setLoading(true);
     try {
-      const { error } = await supabase.auth.signInWithPassword({ email, password });
+      const { error } = await getAuth().signInWithPassword({ email, password });
       if (error) {
         setError(error.message);
         return;
@@ -65,7 +65,7 @@ export default function LoginPage() {
         ? `${window.location.origin}/dashboard`
         : "http://localhost:3000/dashboard";
 
-    const { error } = await supabase.auth.signInWithOAuth({
+    const { error } = await getAuth().signInWithOAuth({
       provider: "google",
       options: { redirectTo },
     });

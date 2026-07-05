@@ -36,7 +36,8 @@ export async function proxy(request: NextRequest) {
   )
 
   // IMPORTANT: getUser() revalidates the token; do not remove.
-  const { data: { user } } = await supabase.auth.getUser()
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const { data: { user } } = await (supabase as any).auth.getUser()
 
   const path = request.nextUrl.pathname
   const isProtectedPage = PROTECTED_PAGE_PREFIXES.some(p => path.startsWith(p))

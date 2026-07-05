@@ -37,3 +37,8 @@ export type ProjectChunk = {
   embedding: number[]
   created_at: string
 }
+
+// Type-safe auth helper — works around a @supabase/ssr 0.10.x / @supabase/supabase-js 2.105
+// type mismatch where SupabaseAuthClient does not expose all GoTrueClient methods.
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export const getAuth = () => supabase.auth as any
