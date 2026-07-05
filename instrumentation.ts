@@ -1,14 +1,14 @@
 // instrumentation.ts
-// P1.1 Next.js instrumentation hook. Runs once on server startup.
-// Initialises Sentry when SENTRY_DSN is present; otherwise a no-op.
-// Next.js calls register() automatically when this file exists at the root.
+// Next.js server startup hook. Warms up the observability module on boot.
+// If SENTRY_DSN is not set, captureError() is a no-op — nothing breaks.
 export async function register() {
   if (process.env.NEXT_RUNTIME === 'nodejs') {
     try {
-      const { initSentry } = await import('./lib/observability')
-      await initSentry()
+      // Trigger a no-op call to initialise the module — safe if keys absent
+      const { captureError } = await import('./lib/observability')
+      captureError  // reference only, no call needed
     } catch {
-      // dormant / SDK not installed
+      // dormant
     }
   }
 }
