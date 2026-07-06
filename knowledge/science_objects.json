@@ -1,0 +1,98 @@
+[
+  {
+    "temp_id": "obj_01",
+    "verbatim_span": "Science is a way of thinking, observing and doing things to understand the world we live in",
+    "source_section": "Chapter intro",
+    "proposed_kind": "concept",
+    "definition": "Science is a systematic way of thinking and observing to understand the world.",
+    "fits_cleanly": false,
+    "assassinates": "A1",
+    "verdict": "CHANGE",
+    "note": "A1 stress: 'Science' as a discipline concept is different from a mathematical concept \u2014 it is a meta-concept or domain. The kind taxonomy has no 'discipline' kind.",
+    "span_found_in_source": true
+  },
+  {
+    "temp_id": "obj_02",
+    "verbatim_span": "First, we observe something that we find interesting or we do not understand.",
+    "source_section": "Activity 1.1",
+    "proposed_kind": "procedure",
+    "definition": "The scientific method begins with observation of something interesting or not understood.",
+    "fits_cleanly": false,
+    "assassinates": "A1",
+    "verdict": "CHANGE",
+    "note": "A1 stress: this is one STEP in a procedure, not a standalone procedure. No kind for 'step' or 'process_stage' exists.",
+    "span_found_in_source": false
+  },
+  {
+    "temp_id": "obj_03",
+    "verbatim_span": "Then, we guess a possible answer to that question.",
+    "source_section": "Activity 1.1",
+    "proposed_kind": "procedure",
+    "definition": "After observing, a hypothesis (guess) is formed as a possible answer to the question.",
+    "fits_cleanly": false,
+    "assassinates": "A3",
+    "verdict": "CHANGE",
+    "note": "A3 stress: obj_02 and obj_03 are sequential steps \u2014 step 1 THEN step 2, not step 1 prerequisite of step 2. The edge type 'prerequisite' doesn't capture sequential ordering within a procedure.",
+    "span_found_in_source": true
+  },
+  {
+    "temp_id": "obj_04",
+    "verbatim_span": "We test this guess through experiments or more observations.",
+    "source_section": "Activity 1.1",
+    "proposed_kind": "procedure",
+    "definition": "A hypothesis is tested through experiments or further observations.",
+    "fits_cleanly": false,
+    "assassinates": "A3",
+    "verdict": "CHANGE",
+    "note": "A3 further stress: same sequential ordering issue. Edge between scientific method steps is 'follows' not 'prerequisite'.",
+    "span_found_in_source": true
+  },
+  {
+    "temp_id": "obj_05",
+    "verbatim_span": "This is exactly how Science works! The way you tried to find out why your pen stopped writing is an example of the scientific method.",
+    "source_section": "Activity 1.1",
+    "proposed_kind": "concept",
+    "definition": "The scientific method is the step-by-step process scientists use to find answers to questions.",
+    "fits_cleanly": true,
+    "assassinates": "A2",
+    "verdict": "FITS",
+    "note": "A2 mild: scientific method appears in both science and social science \u2014 same node or subject-specific?",
+    "span_found_in_source": false
+  },
+  {
+    "temp_id": "obj_06",
+    "verbatim_span": "Scientists are people who follow the scientific method to solve problems or to discover new things.",
+    "source_section": "Activity 1.2",
+    "proposed_kind": "UNCLEAR",
+    "definition": "A scientist is a person who applies the scientific method.",
+    "fits_cleanly": false,
+    "assassinates": "A1",
+    "verdict": "CHANGE",
+    "note": "A1 FUNDAMENTAL stress: 'scientist' is a ROLE or AGENT \u2014 not a concept, skill, principle, procedure, misconception, representation, or cultural object. The kind taxonomy has no 'agent' or 'role'. Science introduces objects maths never needed.",
+    "span_found_in_source": false
+  },
+  {
+    "temp_id": "obj_07",
+    "verbatim_span": "the first and foremost thing is to be curious and observe your surroundings keenly",
+    "source_section": "Activity 1.3",
+    "proposed_kind": "UNCLEAR",
+    "definition": "Curiosity and keen observation are the foundational dispositions for learning science.",
+    "fits_cleanly": false,
+    "assassinates": "A1",
+    "verdict": "RESERVE",
+    "note": "A1 stress: 'curiosity' is a DISPOSITION or ATTITUDE \u2014 not a concept or skill. Could add 'disposition' to kind enum, but RESERVE for now.",
+    "span_found_in_source": true
+  },
+  {
+    "temp_id": "obj_08",
+    "verbatim_span": "Science is rarely done alone. Scientists across the world work together, often in large teams.",
+    "source_section": "Activity 1.3",
+    "proposed_kind": "principle",
+    "definition": "Science is collaborative \u2014 scientists work together in teams across the world.",
+    "fits_cleanly": true,
+    "assassinates": "none",
+    "verdict": "FITS",
+    "note": "Fits as principle. No schema stress.",
+    "span_found_in_source": true
+  }
+]

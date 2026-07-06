@@ -1,0 +1,122 @@
+[
+  {
+    "temp_id": "obj_01",
+    "verbatim_span": "a map is a representation, or a drawing, of some area",
+    "source_section": "A Map and Its Components",
+    "proposed_kind": "concept",
+    "definition": "A map is a representation of an area viewed from above.",
+    "fits_cleanly": true,
+    "assassinates": "none",
+    "verdict": "FITS",
+    "note": "Clean concept. No schema stress.",
+    "span_found_in_source": true
+  },
+  {
+    "temp_id": "obj_02",
+    "verbatim_span": "physical maps, which mainly show some natural features such as mountains, oceans and rivers",
+    "source_section": "A Map and Its Components",
+    "proposed_kind": "concept",
+    "definition": "A physical map shows natural geographical features like mountains, oceans and rivers.",
+    "fits_cleanly": false,
+    "assassinates": "A2",
+    "verdict": "CHANGE",
+    "note": "A2 stress: 'physical map', 'political map', 'thematic map' are TYPES of a concept. The schema has no 'is_type_of' edge \u2014 only prerequisite/leads_to. Need a 'taxonomy' edge type.",
+    "span_found_in_source": true
+  },
+  {
+    "temp_id": "obj_03",
+    "verbatim_span": "distance, direction and symbols",
+    "source_section": "A Map and Its Components",
+    "proposed_kind": "concept",
+    "definition": "The three important components of maps are distance, direction and symbols.",
+    "fits_cleanly": false,
+    "assassinates": "A3",
+    "verdict": "CHANGE",
+    "note": "A3 stress: distance, direction and symbols are COMPONENTS of a map, not prerequisites. A 'has_component' edge type is needed \u2014 different from prerequisite.",
+    "span_found_in_source": true
+  },
+  {
+    "temp_id": "obj_04",
+    "verbatim_span": "Each centimetre on the map, as printed here, represents a certain distance on the ground",
+    "source_section": "Mapping the Earth",
+    "proposed_kind": "concept",
+    "definition": "Map scale is the ratio between a distance on the map and the corresponding real-world distance.",
+    "fits_cleanly": true,
+    "assassinates": "none",
+    "verdict": "FITS",
+    "note": "Clean concept.",
+    "span_found_in_source": true
+  },
+  {
+    "temp_id": "obj_05",
+    "verbatim_span": "They point to four directions, which are north, at the top, and, moving clockwise, east, south and west. These are called the cardinal directions",
+    "source_section": "Mapping the Earth",
+    "proposed_kind": "concept",
+    "definition": "Cardinal directions are the four main compass directions: north, east, south, west.",
+    "fits_cleanly": true,
+    "assassinates": "none",
+    "verdict": "FITS",
+    "note": "Clean concept.",
+    "span_found_in_source": false
+  },
+  {
+    "temp_id": "obj_06",
+    "verbatim_span": "Representing a sphere accurately on a flat sheet of paper is not possible.",
+    "source_section": "Mapping the Earth",
+    "proposed_kind": "principle",
+    "definition": "A sphere cannot be accurately represented on a flat surface without distortion.",
+    "fits_cleanly": true,
+    "assassinates": "none",
+    "verdict": "FITS",
+    "note": "Principle fits cleanly.",
+    "span_found_in_source": true
+  },
+  {
+    "temp_id": "obj_07",
+    "verbatim_span": "The globe of the Earth stands in space, made up of water, earth, fire and air and is spherical",
+    "source_section": "Locating Places on the Earth",
+    "proposed_kind": "cultural",
+    "definition": "Quote from Aryabhata (500 CE) describing Earth as spherical \u2014 historical scientific observation.",
+    "fits_cleanly": false,
+    "assassinates": "A1",
+    "verdict": "CHANGE",
+    "note": "A1 stress: this is a HISTORICAL QUOTE attributed to a specific person (Aryabhata). The schema needs 'person' or 'historical_source' \u2014 'cultural' is too broad. Social science is full of these.",
+    "span_found_in_source": true
+  },
+  {
+    "temp_id": "obj_08",
+    "verbatim_span": "coordinates? How can latitude and longitude be used to mark any location on the Earth",
+    "source_section": "Locating Places on the Earth",
+    "proposed_kind": "concept",
+    "definition": "Coordinates are pairs of latitude and longitude values that uniquely identify any location on Earth.",
+    "fits_cleanly": true,
+    "assassinates": "none",
+    "verdict": "FITS",
+    "note": "Clean concept.",
+    "span_found_in_source": true
+  },
+  {
+    "temp_id": "obj_09",
+    "verbatim_span": "Social Science has many subdisciplines: geography, history, political science, economics, sociology",
+    "source_section": "Introduction Why Social Science?",
+    "proposed_kind": "UNCLEAR",
+    "definition": "Social Science is a meta-discipline comprising geography, history, political science, economics, sociology and others.",
+    "fits_cleanly": false,
+    "assassinates": "A1",
+    "verdict": "CHANGE",
+    "note": "A1 FUNDAMENTAL: 'subdiscipline' relationship between Social Science and Geography/History has no edge type in the schema. Same 'is_type_of'/'has_subdiscipline' gap as obj_02.",
+    "span_found_in_source": true
+  },
+  {
+    "temp_id": "obj_10",
+    "verbatim_span": "How are local time and standard time related to longitude",
+    "source_section": "Locating Places on the Earth",
+    "proposed_kind": "principle",
+    "definition": "Local time and standard time are determined by longitude \u2014 the Earth rotates 15 degrees per hour.",
+    "fits_cleanly": true,
+    "assassinates": "none",
+    "verdict": "FITS",
+    "note": "Principle fits cleanly. Cross-domain: connects geography with physics (rotation, time).",
+    "span_found_in_source": true
+  }
+]
