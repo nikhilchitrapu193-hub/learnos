@@ -1,229 +1,175 @@
 #!/usr/bin/env node
-// knowledge/scripts/extract.mjs  ← REPLACE existing file
-// Reads ONE chapter markdown → extracts knowledge objects via your AI cascade
-// → verifies every span exists in source → writes knowledge/objects.json
-//
-// HOW TO RUN (from repo root, no dev server needed):
-//   cp knowledge/source_markdown/fegp107.md knowledge/chapter.md
-//   node knowledge/scripts/extract.mjs
-//
-// Reads keys from .env.local automatically.
+// knowledge/scripts/extract.mjs  ← REPLACE (v3)
+// Extracts knowledge OBJECTS + EDGES from one chapter in a single pass.
+// Usage:
+//   node knowledge/scripts/extract.mjs <chapter.md> <SUBJECT> <GRADE> <CHAPTER_CODE>
+// Example:
+//   node knowledge/scripts/extract.mjs knowledge/source_markdown/fegp108.md mathematics 6 MATH-C6CH8
+// Output: knowledge/extracted/<CHAPTER_CODE>.json  (objects + edges + metadata)
 
-import { readFileSync, writeFileSync, existsSync } from 'node:fs'
+import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 
+// ── Args ──────────────────────────────────────────────────────────────────
+const [,, chapterPath, subject, gradeStr, chapterCode] = process.argv
+if (!chapterPath || !subject || !gradeStr || !chapterCode) {
+  console.error('\nUsage: node knowledge/scripts/extract.mjs <chapter.md> <subject> <grade> <CHAPTER_CODE>')
+  console.error('Example: node knowledge/scripts/extract.mjs knowledge/source_markdown/fegp108.md mathematics 6 MATH-C6CH8\n')
+  process.exit(1)
+}
+const grade = parseInt(gradeStr, 10)
+
 // ── Load .env.local ───────────────────────────────────────────────────────
-const envPath = '.env.local'
-if (existsSync(envPath)) {
-  for (const line of readFileSync(envPath, 'utf8').split('\n')) {
+if (existsSync('.env.local')) {
+  for (const line of readFileSync('.env.local', 'utf8').split('\n')) {
     const m = line.match(/^([A-Z_][A-Z0-9_]*)=(.*)$/)
     if (m && !process.env[m[1]]) process.env[m[1]] = m[2].replace(/^["']|["']$/g, '')
   }
 }
 
-const CHAPTER_PATH = 'knowledge/chapter.md'
-const OUT_PATH     = 'knowledge/objects.json'
+if (!existsSync(chapterPath)) { console.error(`\n❌ ${chapterPath} not found\n`); process.exit(1) }
+const raw = readFileSync(chapterPath, 'utf8')
+const chapter = raw.replace(/!\[Image\]\(data:image\/[^)]{0,500000}\)/g, '[IMAGE]').replace(/\r\n/g, '\n').trim()
+if (chapter.length < 200) { console.error(`\n❌ Chapter too short (${chapter.length} chars)\n`); process.exit(1) }
+console.log(`\n📖 ${chapterPath} — ${chapter.length.toLocaleString()} chars — ${subject} grade ${grade} [${chapterCode}]`)
 
-// ── Sanity checks ─────────────────────────────────────────────────────────
-if (!existsSync(CHAPTER_PATH)) {
-  console.error(`\n❌ ${CHAPTER_PATH} not found.`)
-  console.error(`   Run: cp knowledge/source_markdown/fegp107.md knowledge/chapter.md\n`)
-  process.exit(1)
-}
-
-const raw = readFileSync(CHAPTER_PATH, 'utf8')
-// Parser provenance: hash the EXACT parse artifact this run extracted from.
-// A future Docling version can parse the same PDF differently — the hash
-// pins which parse these claims are anchored to.
-const SOURCE_SHA256 = createHash('sha256').update(raw).digest('hex')
-const PARSER = { parser_name: 'docling', parser_version: process.env.DOCLING_VERSION || '2.110.0' }
-// Strip base64 image blobs — they bloat the prompt with no value
-const chapter = raw
-  .replace(/!\[Image\]\(data:image\/[^)]{0,500000}\)/g, '[IMAGE]')
-  .replace(/\r\n/g, '\n').trim()
-
-if (chapter.length < 200) {
-  console.error(`\n❌ Chapter too short after stripping images (${chapter.length} chars). Check Docling output.\n`)
-  process.exit(1)
-}
-
-console.log(`\n📖 Chapter: ${chapter.length.toLocaleString()} chars after stripping images`)
-
-// ── Extraction prompt ─────────────────────────────────────────────────────
-const SYSTEM = `You are a curriculum extraction engine, NOT a teacher and NOT a generator.
-You will be given the raw text of ONE NCERT textbook chapter.
-Extract knowledge objects that are EXPLICITLY present in the text.
+// ── Prompt: objects AND edges in one pass ─────────────────────────────────
+const SYSTEM = `You are a curriculum extraction engine, NOT a teacher, NOT a generator.
+Extract knowledge objects AND relationships EXPLICITLY present in the given textbook chapter.
 
 HARD RULES:
-- Use ONLY the provided chapter text. Do NOT add facts from your own knowledge.
-- Every object MUST include "verbatim_span": an EXACT quote (≤ 200 chars) copied verbatim.
-- If a field is not stated in the text, set it to null. Never guess.
-- Extract AT MOST 12 objects. Choose the most pedagogically important ones.
+- Use ONLY the chapter text. Never add outside knowledge.
+- Every object MUST include "verbatim_span": an EXACT quote (≤200 chars) copied verbatim from the chapter.
+- Null for anything not stated. Never guess.
+- AT MOST 15 objects, the most pedagogically important.
 
-For "proposed_kind" choose the most honest label:
-  concept | skill | principle | procedure | misconception | representation | cultural | UNCLEAR
-- misconception = the chapter explicitly identifies a wrong mental model
-- principle = a reasoning rule, neither a definition nor a procedure
-- representation = number line, fraction wall, diagram etc.
-- cultural = historical or cultural context
-- UNCLEAR = genuinely doesn't fit any single label
-Set "fits_cleanly": false whenever you used UNCLEAR or hesitated.
+"kind" — the most honest label:
+  concept | skill | principle | procedure | misconception | representation | cultural | agent | taxonomy | UNCLEAR
+- misconception = chapter explicitly identifies a wrong mental model
+- principle = a reasoning rule (not a definition, not a procedure)
+- representation = number line, map, diagram, model
+- cultural = historical/cultural context
+- agent = a role or person-type (e.g. scientist)
+Set "fits_cleanly": false if you hesitated.
 
-For "assassinates", the ONE assumption this object best stress-tests:
-  A1 = concept/skill two-way split covers all objects
-  A2 = one identity per concept regardless of grade
-  A3 = pairwise edges fully capture prerequisites (no AND-groups needed)
-  A4 = a question maps cleanly to one or two concepts
-  A5 = misconceptions are attributes, not standalone objects
-  A6 = curriculum placement is metadata, not identity
-  none = no assumption stressed
+"edges" — relationships between YOUR extracted objects only (use temp_ids):
+  relationship: prerequisite | sequential | has_component | is_type_of | leads_to
+  tier: EXPLICIT (text states it) | CURRICULUM_INFERRED (order implies it)
+  and_group: string key if MULTIPLE prerequisites are required TOGETHER for the same target, else null
 
-Return ONLY a valid JSON array. No prose, no markdown fences.
-Each object must have exactly:
+Return ONLY valid JSON (no fences, no prose) with this exact shape:
 {
-  "temp_id": "obj_01",
-  "verbatim_span": "exact quote ≤ 200 chars",
-  "source_section": "section heading or null",
-  "proposed_kind": "...",
-  "definition": "one sentence or null",
-  "fits_cleanly": true,
-  "assassinates": "A1|A2|A3|A4|A5|A6|none",
-  "verdict": "",
-  "note": "one sentence"
+  "objects": [
+    { "temp_id": "obj_01", "canonical_name": "...", "aliases": ["..."],
+      "kind": "...", "verbatim_span": "...", "source_section": "...",
+      "definition": "one sentence or null", "difficulty": "easy|medium|hard",
+      "bloom_level": "remember|understand|apply|analyse|evaluate|create",
+      "fits_cleanly": true }
+  ],
+  "edges": [
+    { "from": "obj_01", "to": "obj_02", "relationship": "prerequisite",
+      "tier": "EXPLICIT", "and_group": null }
+  ]
 }`
 
-const USER = `CHAPTER TEXT:\n"""\n${chapter}\n"""\n\nReturn the JSON array now.`
+const USER = `CHAPTER TEXT:\n"""\n${chapter}\n"""\n\nReturn the JSON now.`
+const messages = [{ role: 'system', content: SYSTEM }, { role: 'user', content: USER }]
 
-// ── Provider cascade ──────────────────────────────────────────────────────
-async function tryProvider(name, url, apiKey, makeBody) {
-  if (!apiKey) { console.log(`  ○ ${name} — no key`); return null }
+// ── Cascade ───────────────────────────────────────────────────────────────
+async function tryOpenAIStyle(name, url, key, model) {
+  if (!key) { console.log(`  ○ ${name} — no key`); return null }
   try {
     const res = await fetch(url, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${apiKey}` },
-      body: JSON.stringify(makeBody()),
-      signal: AbortSignal.timeout(45000),
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${key}` },
+      body: JSON.stringify({ model, messages, temperature: 0, max_tokens: 6000 }),
+      signal: AbortSignal.timeout(60000),
     })
-    if (res.status === 429) { console.warn(`  ⚠ ${name} rate limited`); return null }
     if (!res.ok) { console.warn(`  ⚠ ${name} ${res.status}`); return null }
     const data = await res.json()
     const text = data.choices?.[0]?.message?.content?.trim() || ''
-    if (!text) { console.warn(`  ⚠ ${name} empty`); return null }
-    console.log(`  ✓ ${name}`)
-    return text
-  } catch (e) {
-    console.warn(`  ⚠ ${name}: ${e.message}`)
+    if (text) { console.log(`  ✓ ${name}`); return text }
     return null
-  }
+  } catch (e) { console.warn(`  ⚠ ${name}: ${e.message}`); return null }
 }
-
-const messages = [{ role: 'system', content: SYSTEM }, { role: 'user', content: USER }]
 
 async function callCascade() {
-  const providers = [
-    { name: 'SambaNova',   url: 'https://api.sambanova.ai/v1/chat/completions',         key: process.env.SAMBANOVA_API_KEY,  body: () => ({ model: 'Meta-Llama-3.3-70B-Instruct', messages, temperature: 0, max_tokens: 4000 }) },
-    { name: 'Groq',        url: 'https://api.groq.com/openai/v1/chat/completions',       key: process.env.GROQ_API_KEY,       body: () => ({ model: 'llama-3.3-70b-versatile', messages, temperature: 0, max_tokens: 4000 }) },
-    { name: 'Cerebras',    url: 'https://api.cerebras.ai/v1/chat/completions',           key: process.env.CEREBRAS_API_KEY,   body: () => ({ model: 'gpt-oss-120b', messages, temperature: 0, max_tokens: 4000 }) },
-    { name: 'Gemini',      url: null,                                                    key: process.env.GEMINI_API_KEY,     body: null },
-    { name: 'OpenRouter',  url: 'https://openrouter.ai/api/v1/chat/completions',         key: process.env.OPENROUTER_API_KEY, body: () => ({ model: 'meta-llama/llama-3.3-70b-instruct:free', messages, temperature: 0, max_tokens: 4000 }) },
-  ]
-
-  for (const p of providers) {
-    console.log(`→ Trying ${p.name}…`)
-
-    // Gemini has a different API shape
-    if (p.name === 'Gemini') {
-      if (!p.key) { console.log(`  ○ Gemini — no key`); continue }
-      try {
-        const body = {
-          contents: [{ role: 'user', parts: [{ text: USER }] }],
-          systemInstruction: { parts: [{ text: SYSTEM }] },
-          generationConfig: { temperature: 0, maxOutputTokens: 4000 },
-        }
-        const res = await fetch(
-          `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${p.key}`,
-          { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: AbortSignal.timeout(30000) }
-        )
-        if (!res.ok) { console.warn(`  ⚠ Gemini ${res.status}`); continue }
+  const r1 = await tryOpenAIStyle('SambaNova','https://api.sambanova.ai/v1/chat/completions',process.env.SAMBANOVA_API_KEY,'Meta-Llama-3.3-70B-Instruct'); if (r1) return r1
+  const r2 = await tryOpenAIStyle('Groq','https://api.groq.com/openai/v1/chat/completions',process.env.GROQ_API_KEY,'llama-3.3-70b-versatile'); if (r2) return r2
+  const r3 = await tryOpenAIStyle('Cerebras','https://api.cerebras.ai/v1/chat/completions',process.env.CEREBRAS_API_KEY,'gpt-oss-120b'); if (r3) return r3
+  if (process.env.GEMINI_API_KEY) {
+    try {
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${process.env.GEMINI_API_KEY}`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: USER }] }], systemInstruction: { parts: [{ text: SYSTEM }] }, generationConfig: { temperature: 0, maxOutputTokens: 6000 } }),
+        signal: AbortSignal.timeout(45000),
+      })
+      if (res.ok) {
         const data = await res.json()
-        const text = data.candidates?.[0]?.content?.parts?.[0]?.text?.trim() || ''
-        if (text) { console.log(`  ✓ Gemini`); return text }
-      } catch (e) { console.warn(`  ⚠ Gemini: ${e.message}`) }
-      continue
-    }
-
-    const result = await tryProvider(p.name, p.url, p.key, p.body)
-    if (result) return result
+        const t = data.candidates?.[0]?.content?.parts?.[0]?.text?.trim() || ''
+        if (t) { console.log('  ✓ Gemini'); return t }
+      } else console.warn(`  ⚠ Gemini ${res.status}`)
+    } catch (e) { console.warn(`  ⚠ Gemini: ${e.message}`) }
   }
-  throw new Error('All providers failed. Check .env.local')
+  const r5 = await tryOpenAIStyle('OpenRouter','https://openrouter.ai/api/v1/chat/completions',process.env.OPENROUTER_API_KEY,'meta-llama/llama-3.3-70b-instruct:free'); if (r5) return r5
+  throw new Error('All providers failed')
 }
 
-// ── Run ────────────────────────────────────────────────────────────────────
-console.log('\n🔍 Extracting…\n')
-let rawResponse
-try { rawResponse = await callCascade() }
-catch (e) { console.error(`\n❌ ${e.message}\n`); process.exit(1) }
+// ── Run ───────────────────────────────────────────────────────────────────
+console.log('\n🔍 Extracting objects + edges…')
+let rawResp
+try { rawResp = await callCascade() } catch (e) { console.error(`\n❌ ${e.message}\n`); process.exit(1) }
 
-let objects
+let out
 try {
-  const clean = rawResponse.replace(/```json|```/g, '').trim()
-  objects = JSON.parse(clean)
-  if (!Array.isArray(objects)) throw new Error('Not an array')
+  out = JSON.parse(rawResp.replace(/```json|```/g, '').trim())
+  if (!Array.isArray(out.objects)) throw new Error('missing objects[]')
+  if (!Array.isArray(out.edges)) out.edges = []
 } catch (e) {
-  console.error('\n❌ Model did not return clean JSON.')
-  writeFileSync('knowledge/_raw.txt', rawResponse)
-  console.error('   Saved to knowledge/_raw.txt\n')
+  mkdirSync('knowledge/extracted', { recursive: true })
+  writeFileSync('knowledge/_raw.txt', rawResp)
+  console.error('\n❌ Bad JSON — saved to knowledge/_raw.txt\n')
   process.exit(1)
 }
 
-// ── Three-stage validity ──────────────────────────────────────────────────
-// SPAN       (automated here): does the quoted evidence exist in the parse?
-// ENTAILMENT (human/AI review): does the evidence support the assertion?
-// MAPPING    (human/AI review): was the assertion classified correctly?
-// A found span is NOT a hallucination guarantee — it only proves the text
-// exists. A missing span is NOT proof of hallucination — the parse may have
-// mangled the source. Both need review, which is why the statuses are fields.
+// ── Span verification + concept_id assignment ─────────────────────────────
 const norm = s => (s || '').replace(/\s+/g, ' ').trim().toLowerCase()
-const chapterNorm = norm(chapter)
-let flagged = 0
+const hay = norm(chapter)
+let flagged = 0, idx = 0
 
-for (const o of objects) {
-  o.verdict = o.verdict || ''
-  o.note    = o.note    || ''
+for (const o of out.objects) {
+  idx++
+  o.concept_id = `${chapterCode}-${String(idx).padStart(3, '0')}`
+  o.verdict = ''
   const span = norm(o.verbatim_span)
-  const found = span.length > 10 && chapterNorm.includes(span)
-  o.span_found_in_source = found                          // kept for compatibility
-  o.span_status       = found ? 'verified' : 'not_found'  // stage 1 (automated)
-  o.entailment_status = 'unverified'                      // stage 2 (review)
-  o.mapping_status    = 'unverified'                      // stage 3 (review)
+  o.span_found_in_source = span.length > 10 && hay.includes(span)
   o.span_hash = createHash('sha256').update(o.verbatim_span || '').digest('hex').slice(0, 16)
-  // Parser provenance travels with every object into the seed step
-  o.parser_name = PARSER.parser_name
-  o.parser_version = PARSER.parser_version
-  o.source_file = CHAPTER_PATH
-  o.source_markdown_sha256 = SOURCE_SHA256
-  if (!found) flagged++
+  if (!o.span_found_in_source) flagged++
 }
 
-writeFileSync(OUT_PATH, JSON.stringify(objects, null, 2))
+// Validate edges reference real temp_ids
+const validIds = new Set(out.objects.map(o => o.temp_id))
+out.edges = out.edges.filter(e => validIds.has(e.from) && validIds.has(e.to))
 
-// ── Report ─────────────────────────────────────────────────────────────────
-console.log(`\n✅ ${objects.length} objects → ${OUT_PATH}\n`)
-console.log('SUMMARY')
-console.log('─'.repeat(60))
-for (const o of objects) {
-  const ok    = o.span_status === 'verified' ? '✓ span' : '✗ SPAN NOT FOUND'
-  const warn  = o.fits_cleanly === false ? '  ⚠ review kind' : ''
-  const ass   = (o.assassinates || 'none').padEnd(4)
-  const kind  = (o.proposed_kind || '').padEnd(14)
-  console.log(`  [${ass}] ${kind} ${ok}${warn}  ${o.temp_id}`)
+const result = {
+  meta: { chapterCode, subject, grade, curriculum: 'NCERT',
+          source_document: chapterPath.split('/').pop().replace('.md',''),
+          extracted_at: new Date().toISOString(), extractor_version: 'extract.mjs@v3' },
+  objects: out.objects,
+  edges: out.edges,
 }
-console.log('─'.repeat(60))
-console.log(`\n${flagged} object(s) failed span verification.`)
-console.log('A missing span means the quote was not found in THIS parse — it may be')
-console.log('a fabricated quote OR a parse artifact (tables/equations often mangle).')
-console.log('Check each against the source PDF before deleting.')
-console.log('Entailment and mapping are separate review passes — a found span does')
-console.log('NOT prove the definition is faithful or the kind label is right.')
-console.log('\nNEXT: Open knowledge/objects.json, fill "verdict" for each object:')
-console.log('  FITS | CHANGE | RESERVE | FUNDAMENTAL\n')
+
+mkdirSync('knowledge/extracted', { recursive: true })
+const outPath = `knowledge/extracted/${chapterCode}.json`
+writeFileSync(outPath, JSON.stringify(result, null, 2))
+
+// ── Report ────────────────────────────────────────────────────────────────
+console.log(`\n✅ ${out.objects.length} objects, ${out.edges.length} edges → ${outPath}\n`)
+for (const o of out.objects) {
+  const ok = o.span_found_in_source ? '✓' : '✗ HALLUCINATION'
+  const w = o.fits_cleanly === false ? ' ⚠' : ''
+  console.log(`  ${(o.kind||'').padEnd(14)} ${ok}${w}  ${o.canonical_name}`)
+}
+console.log(`\n${flagged} hallucination(s) — delete those objects from the JSON.`)
+console.log(`REVIEW the file (spans + edges), then seed with:`)
+console.log(`  node knowledge/scripts/seed-generic.mjs ${outPath}\n`)
