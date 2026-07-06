@@ -13,6 +13,18 @@ export type LearningEventType =
   | 'plan_block_completed' | 'session_too_fast'
   | 'daily_plan_generated' | 'goal_created' | 'goal_edited'
 
+// Reserved slot for the future teaching-policy engine. When LearnOS starts
+// generating candidate teaching actions, the caller records them here so the
+// decision context is never lost (it cannot be reconstructed after the fact).
+// Until that engine exists, this stays null — no speculative event ontology.
+export type DecisionContext = {
+  candidate_actions?: string[]        // options the system considered
+  chosen_action?: string              // what it picked
+  selection_reason?: string           // why (one line)
+  policy_version?: string             // which policy/prompt produced it
+  state_snapshot?: Record<string, unknown>  // minimal learner-state summary
+}
+
 export async function logLearningEvent(params: {
   userId: string
   projectId: string
@@ -21,6 +33,7 @@ export async function logLearningEvent(params: {
   topic?: string | null
   subject?: string | null
   metadata?: Record<string, unknown>
+  decisionContext?: DecisionContext | null
 }): Promise<void> {
   try {
     const supabase = getSupabaseAdmin()
@@ -32,6 +45,7 @@ export async function logLearningEvent(params: {
       topic: params.topic ?? null,
       subject: params.subject ?? null,
       metadata: params.metadata ?? {},
+      decision_context: params.decisionContext ?? null,
     })
   } catch {
     // Never break the caller over event logging

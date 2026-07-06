@@ -9,12 +9,17 @@ import { getSupabaseAdmin } from './supabase-admin'
 
 export type ConceptKind =
   | 'concept' | 'skill' | 'principle' | 'procedure'
-  | 'misconception' | 'representation' | 'cultural' | 'UNCLEAR'
+  | 'misconception' | 'representation' | 'cultural'
+  | 'agent' | 'taxonomy' | 'UNCLEAR'
 
 export type EdgeTier =
   | 'EXPLICIT'
   | 'CURRICULUM_INFERRED'
   | 'PEDAGOGICAL_HYPOTHESIS'
+
+export type RelationshipType =
+  | 'prerequisite' | 'leads_to' | 'sequential'
+  | 'has_component' | 'is_type_of'
 
 export type Concept = {
   id: string
@@ -46,8 +51,9 @@ export type ConceptEdge = {
   id: string
   from_concept_id: string
   to_concept_id: string
-  edge_type: string       // original column
-  edge_tier: EdgeTier | null
+  edge_type: string                        // original column (legacy)
+  relationship_type: RelationshipType | null  // semantic relation
+  edge_tier: EdgeTier | null                  // evidence tier
   context: string | null
   and_group_id: string | null
   confidence: number | null
@@ -138,8 +144,12 @@ export async function getPrerequisites(
 
     let q = supabase
       .from('concept_edges')
-      .select('from_concept_id, and_group_id, edge_tier, confidence')
+      .select('from_concept_id, and_group_id, relationship_type, edge_tier, confidence')
       .eq('to_concept_id', conceptId)
+      // CRITICAL: only prerequisite relations. Without this filter,
+      // sequential / has_component / is_type_of edges are wrongly
+      // treated as prerequisites by gap detection and the planner.
+      .eq('relationship_type', 'prerequisite')
 
     // Only use approved edges if review_status column exists (it does now)
     q = q.in('review_status', ['approved', 'unreviewed'])

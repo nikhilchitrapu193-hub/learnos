@@ -32,6 +32,11 @@ if (!existsSync(CHAPTER_PATH)) {
 }
 
 const raw = readFileSync(CHAPTER_PATH, 'utf8')
+// Parser provenance: hash the EXACT parse artifact this run extracted from.
+// A future Docling version can parse the same PDF differently — the hash
+// pins which parse these claims are anchored to.
+const SOURCE_SHA256 = createHash('sha256').update(raw).digest('hex')
+const PARSER = { parser_name: 'docling', parser_version: process.env.DOCLING_VERSION || '2.110.0' }
 // Strip base64 image blobs — they bloat the prompt with no value
 const chapter = raw
   .replace(/!\[Image\]\(data:image\/[^)]{0,500000}\)/g, '[IMAGE]')
@@ -171,7 +176,13 @@ try {
   process.exit(1)
 }
 
-// ── Span verification ─────────────────────────────────────────────────────
+// ── Three-stage validity ──────────────────────────────────────────────────
+// SPAN       (automated here): does the quoted evidence exist in the parse?
+// ENTAILMENT (human/AI review): does the evidence support the assertion?
+// MAPPING    (human/AI review): was the assertion classified correctly?
+// A found span is NOT a hallucination guarantee — it only proves the text
+// exists. A missing span is NOT proof of hallucination — the parse may have
+// mangled the source. Both need review, which is why the statuses are fields.
 const norm = s => (s || '').replace(/\s+/g, ' ').trim().toLowerCase()
 const chapterNorm = norm(chapter)
 let flagged = 0
@@ -180,9 +191,18 @@ for (const o of objects) {
   o.verdict = o.verdict || ''
   o.note    = o.note    || ''
   const span = norm(o.verbatim_span)
-  o.span_found_in_source = span.length > 10 && chapterNorm.includes(span)
+  const found = span.length > 10 && chapterNorm.includes(span)
+  o.span_found_in_source = found                          // kept for compatibility
+  o.span_status       = found ? 'verified' : 'not_found'  // stage 1 (automated)
+  o.entailment_status = 'unverified'                      // stage 2 (review)
+  o.mapping_status    = 'unverified'                      // stage 3 (review)
   o.span_hash = createHash('sha256').update(o.verbatim_span || '').digest('hex').slice(0, 16)
-  if (!o.span_found_in_source) flagged++
+  // Parser provenance travels with every object into the seed step
+  o.parser_name = PARSER.parser_name
+  o.parser_version = PARSER.parser_version
+  o.source_file = CHAPTER_PATH
+  o.source_markdown_sha256 = SOURCE_SHA256
+  if (!found) flagged++
 }
 
 writeFileSync(OUT_PATH, JSON.stringify(objects, null, 2))
@@ -192,13 +212,18 @@ console.log(`\n✅ ${objects.length} objects → ${OUT_PATH}\n`)
 console.log('SUMMARY')
 console.log('─'.repeat(60))
 for (const o of objects) {
-  const ok    = o.span_found_in_source ? '✓' : '✗ HALLUCINATION'
+  const ok    = o.span_status === 'verified' ? '✓ span' : '✗ SPAN NOT FOUND'
   const warn  = o.fits_cleanly === false ? '  ⚠ review kind' : ''
   const ass   = (o.assassinates || 'none').padEnd(4)
   const kind  = (o.proposed_kind || '').padEnd(14)
   console.log(`  [${ass}] ${kind} ${ok}${warn}  ${o.temp_id}`)
 }
 console.log('─'.repeat(60))
-console.log(`\n${flagged} hallucination(s) flagged — delete those objects.`)
+console.log(`\n${flagged} object(s) failed span verification.`)
+console.log('A missing span means the quote was not found in THIS parse — it may be')
+console.log('a fabricated quote OR a parse artifact (tables/equations often mangle).')
+console.log('Check each against the source PDF before deleting.')
+console.log('Entailment and mapping are separate review passes — a found span does')
+console.log('NOT prove the definition is faithful or the kind label is right.')
 console.log('\nNEXT: Open knowledge/objects.json, fill "verdict" for each object:')
 console.log('  FITS | CHANGE | RESERVE | FUNDAMENTAL\n')

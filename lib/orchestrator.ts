@@ -275,7 +275,7 @@ function formatStudyPlanAsMarkdown(plan: StudyPlan): string {
     ``,
     `**${plan.weeklyGoal}**`,
     ``,
-    ` Exam readiness: ${plan.days[0] ? '' : ''} |  Total study time: ${plan.totalStudyHours}h |  ${plan.examDate ? `Exam in ${plan.daysToExam} days` : 'No exam date set'}`,
+    `Exam readiness: ${plan.examReadinessScore}/100 | Total study time: ${plan.totalStudyHours}h | ${plan.examDate ? `Exam in ${plan.daysToExam} days` : 'No exam date set'}`,
     ``,
   ]
 

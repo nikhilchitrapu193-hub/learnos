@@ -6,7 +6,7 @@
 //   node knowledge/scripts/seed-fractions.mjs
 
 import { readFileSync, existsSync } from 'node:fs'
-import { createHash } from 'node:crypto'
+import crypto, { createHash } from 'node:crypto'
 
 // ── Load .env.local ───────────────────────────────────────────────────────
 const envPath = '.env.local'
@@ -304,6 +304,15 @@ console.log(`  → treatments + claims done\n`)
 
 // 3. Edges
 console.log('Step 3/3 — Prerequisite edges')
+// and_group_id is a UUID column in the DB. Group labels in EDGES (e.g.
+// 'EQ-FRAC-AND') are mapped to one generated UUID per label per run.
+// Edges in the same group share the UUID = AND-hyperedge semantics.
+const andGroupUuids = {}
+function andGroupUuid(label) {
+  if (!label) return null
+  if (!andGroupUuids[label]) andGroupUuids[label] = crypto.randomUUID()
+  return andGroupUuids[label]
+}
 let edgeCount = 0
 for (const [fromKey, toKey, edge_tier, relationship_type, andGroup] of EDGES) {
   const fromId = idMap[fromKey]
@@ -321,7 +330,7 @@ for (const [fromKey, toKey, edge_tier, relationship_type, andGroup] of EDGES) {
     edge_type: 'prerequisite',         // original column kept for backwards compat
     edge_tier,
     relationship_type,
-    and_group_id: andGroup,            // null for independent, string key for AND-group
+    and_group_id: andGroupUuid(andGroup),  // UUID per group label, null if independent
     confidence: edge_tier === 'EXPLICIT' ? 0.9 : 0.7,
     review_status: 'unreviewed',
     source: 'genome_seed_v1',
