@@ -1,0 +1,82 @@
+[
+  {
+    "kind": "concept",
+    "formulas": [],
+    "concept_id": "MATH-C12CH09-001",
+    "definition": "A differential equation relates a function to its derivatives; order is the highest derivative order, degree the power of that highest-order derivative.",
+    "difficulty": "medium",
+    "bloom_level": "remember",
+    "chapter_ref": "MATH-C12CH09",
+    "description": "An equation involving derivatives of a dependent variable with respect to an independent variable; order is the highest derivative present, degree its power.",
+    "section_ref": "9.2",
+    "canonical_name": "Differential Equation: Order and Degree",
+    "expected_depth": "developing",
+    "subject_domain": "mathematics",
+    "estimated_study_minutes": 25
+  },
+  {
+    "kind": "concept",
+    "formulas": [],
+    "concept_id": "MATH-C12CH09-002",
+    "definition": "The general solution has as many arbitrary constants as the order; a particular solution fixes those constants via initial conditions.",
+    "difficulty": "medium",
+    "bloom_level": "understand",
+    "chapter_ref": "MATH-C12CH09",
+    "description": "The general solution contains arbitrary constants; a particular solution is obtained by assigning specific values to them.",
+    "section_ref": "9.3",
+    "canonical_name": "General and Particular Solutions of a Differential Equation",
+    "expected_depth": "developing",
+    "subject_domain": "mathematics",
+    "estimated_study_minutes": 25
+  },
+  {
+    "kind": "procedure",
+    "formulas": [],
+    "concept_id": "MATH-C12CH09-003",
+    "definition": "If F(x,y) = g(x)h(y), the equation can be rearranged so each variable and its differential are separated, then integrated.",
+    "difficulty": "medium",
+    "bloom_level": "apply",
+    "chapter_ref": "MATH-C12CH09",
+    "description": "A method for solving differential equations that can be rearranged so each variable and its differential appear on opposite sides.",
+    "section_ref": "9.4",
+    "canonical_name": "Variable Separable Method",
+    "expected_depth": "mastery",
+    "subject_domain": "mathematics",
+    "estimated_study_minutes": 35
+  },
+  {
+    "kind": "procedure",
+    "formulas": [
+      "y = vx"
+    ],
+    "concept_id": "MATH-C12CH09-004",
+    "definition": "A homogeneous differential equation dy/dx = F(x,y), with F homogeneous of degree 0, is solved by substituting y = vx.",
+    "difficulty": "hard",
+    "bloom_level": "apply",
+    "chapter_ref": "MATH-C12CH09",
+    "description": "Differential equations of the form dy/dx = F(x,y) where F is a homogeneous function of degree zero, solved via substitution y = vx.",
+    "section_ref": "9.4",
+    "canonical_name": "Homogeneous Differential Equations",
+    "expected_depth": "mastery",
+    "subject_domain": "mathematics",
+    "estimated_study_minutes": 40
+  },
+  {
+    "kind": "procedure",
+    "formulas": [
+      "dy/dx + Py = Q",
+      "I.F. = e^∫P dx"
+    ],
+    "concept_id": "MATH-C12CH09-005",
+    "definition": "A linear differential equation dy/dx + Py = Q is solved by multiplying through by the integrating factor e^∫P dx.",
+    "difficulty": "hard",
+    "bloom_level": "apply",
+    "chapter_ref": "MATH-C12CH09",
+    "description": "First-order differential equations of the form dy/dx + Py = Q, solved using an integrating factor.",
+    "section_ref": "9.5",
+    "canonical_name": "Linear Differential Equations",
+    "expected_depth": "mastery",
+    "subject_domain": "mathematics",
+    "estimated_study_minutes": 40
+  }
+]

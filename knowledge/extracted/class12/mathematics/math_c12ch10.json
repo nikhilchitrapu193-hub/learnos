@@ -1,0 +1,81 @@
+[
+  {
+    "kind": "concept",
+    "formulas": [],
+    "concept_id": "MATH-C12CH10-001",
+    "definition": "A vector is a quantity having both magnitude and direction, represented as a directed line segment.",
+    "difficulty": "easy",
+    "bloom_level": "remember",
+    "chapter_ref": "MATH-C12CH10",
+    "description": "A quantity that has both magnitude and direction, represented as a directed line segment.",
+    "section_ref": "10.2",
+    "canonical_name": "Vector: Basic Concepts",
+    "expected_depth": "introductory",
+    "subject_domain": "mathematics",
+    "estimated_study_minutes": 20
+  },
+  {
+    "kind": "concept",
+    "formulas": [],
+    "concept_id": "MATH-C12CH10-002",
+    "definition": "Vectors are classified as zero, unit, coinitial, collinear, equal, or negative based on their magnitude, direction, and initial point.",
+    "difficulty": "medium",
+    "bloom_level": "understand",
+    "chapter_ref": "MATH-C12CH10",
+    "description": "Classification of vectors as zero, unit, coinitial, collinear, equal, or negative vectors.",
+    "section_ref": "10.3",
+    "canonical_name": "Types of Vectors",
+    "expected_depth": "developing",
+    "subject_domain": "mathematics",
+    "estimated_study_minutes": 25
+  },
+  {
+    "kind": "procedure",
+    "formulas": [],
+    "concept_id": "MATH-C12CH10-003",
+    "definition": "Vectors are added using the triangle or parallelogram law; scalar multiplication scales a vector's magnitude, reversing direction if the scalar is negative.",
+    "difficulty": "medium",
+    "bloom_level": "apply",
+    "chapter_ref": "MATH-C12CH10",
+    "description": "Combining vectors using the triangle/parallelogram law, and scaling a vector by a real number.",
+    "section_ref": "10.4",
+    "canonical_name": "Addition and Scalar Multiplication of Vectors",
+    "expected_depth": "developing",
+    "subject_domain": "mathematics",
+    "estimated_study_minutes": 30
+  },
+  {
+    "kind": "concept",
+    "formulas": [
+      "a·b = |a||b| cos θ"
+    ],
+    "concept_id": "MATH-C12CH10-004",
+    "definition": "The scalar product of nonzero vectors a and b is a·b = |a||b|cosθ, where θ is the angle between them.",
+    "difficulty": "medium",
+    "bloom_level": "understand",
+    "chapter_ref": "MATH-C12CH10",
+    "description": "A binary operation on two vectors yielding a scalar, equal to the product of their magnitudes and the cosine of the angle between them.",
+    "section_ref": "10.6",
+    "canonical_name": "Scalar (Dot) Product of Two Vectors",
+    "expected_depth": "mastery",
+    "subject_domain": "mathematics",
+    "estimated_study_minutes": 35
+  },
+  {
+    "kind": "concept",
+    "formulas": [
+      "|a×b| = |a||b| sin θ"
+    ],
+    "concept_id": "MATH-C12CH10-005",
+    "definition": "The vector product a×b is a vector of magnitude |a||b|sinθ, perpendicular to both a and b, with direction given by the right-hand rule.",
+    "difficulty": "hard",
+    "bloom_level": "understand",
+    "chapter_ref": "MATH-C12CH10",
+    "description": "A binary operation on two vectors yielding a vector perpendicular to both, with magnitude equal to the area of the parallelogram they span.",
+    "section_ref": "10.6",
+    "canonical_name": "Vector (Cross) Product of Two Vectors",
+    "expected_depth": "mastery",
+    "subject_domain": "mathematics",
+    "estimated_study_minutes": 35
+  }
+]

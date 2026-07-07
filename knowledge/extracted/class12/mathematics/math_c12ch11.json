@@ -1,0 +1,66 @@
+[
+  {
+    "kind": "concept",
+    "formulas": [
+      "l²+m²+n² = 1"
+    ],
+    "concept_id": "MATH-C12CH11-001",
+    "definition": "Direction cosines l, m, n of a line are the cosines of the angles it makes with the x, y, z axes; direction ratios are proportional to them.",
+    "difficulty": "medium",
+    "bloom_level": "understand",
+    "chapter_ref": "MATH-C12CH11",
+    "description": "The cosines of the angles a line makes with the coordinate axes, and any numbers proportional to them.",
+    "section_ref": "11.2",
+    "canonical_name": "Direction Cosines and Direction Ratios of a Line",
+    "expected_depth": "developing",
+    "subject_domain": "mathematics",
+    "estimated_study_minutes": 30
+  },
+  {
+    "kind": "procedure",
+    "formulas": [
+      "r = a + λb"
+    ],
+    "concept_id": "MATH-C12CH11-002",
+    "definition": "A line through point A parallel to vector b has vector equation r = a + λb; cartesian form follows from direction ratios.",
+    "difficulty": "medium",
+    "bloom_level": "apply",
+    "chapter_ref": "MATH-C12CH11",
+    "description": "Vector and cartesian forms for the equation of a line through a point, or through two given points, in three dimensions.",
+    "section_ref": "11.3",
+    "canonical_name": "Equation of a Line in Space",
+    "expected_depth": "mastery",
+    "subject_domain": "mathematics",
+    "estimated_study_minutes": 35
+  },
+  {
+    "kind": "procedure",
+    "formulas": [],
+    "concept_id": "MATH-C12CH11-003",
+    "definition": "The angle between two lines with direction ratios (a1,b1,c1) and (a2,b2,c2) is found via cosθ formula from their dot product.",
+    "difficulty": "medium",
+    "bloom_level": "apply",
+    "chapter_ref": "MATH-C12CH11",
+    "description": "Computing the angle between two lines in space from their direction cosines or direction ratios.",
+    "section_ref": "11.4",
+    "canonical_name": "Angle Between Two Lines",
+    "expected_depth": "developing",
+    "subject_domain": "mathematics",
+    "estimated_study_minutes": 30
+  },
+  {
+    "kind": "procedure",
+    "formulas": [],
+    "concept_id": "MATH-C12CH11-004",
+    "definition": "The shortest distance between two skew lines is computed as the projection of the vector joining a point on each line onto their common perpendicular.",
+    "difficulty": "hard",
+    "bloom_level": "apply",
+    "chapter_ref": "MATH-C12CH11",
+    "description": "The minimum distance between two skew lines in space, found using vector methods.",
+    "section_ref": "11.5",
+    "canonical_name": "Shortest Distance Between Two Lines",
+    "expected_depth": "mastery",
+    "subject_domain": "mathematics",
+    "estimated_study_minutes": 35
+  }
+]

@@ -1,0 +1,51 @@
+[
+  {
+    "kind": "concept",
+    "formulas": [],
+    "concept_id": "MATH-C12CH02-001",
+    "definition": "Inverse trigonometric functions (sin⁻¹, cos⁻¹, etc.) invert the corresponding trig function on a restricted domain.",
+    "difficulty": "medium",
+    "bloom_level": "understand",
+    "chapter_ref": "MATH-C12CH02",
+    "description": "The inverse of a trigonometric function, restricted to a domain where the original function is bijective.",
+    "section_ref": "2.2",
+    "canonical_name": "Inverse Trigonometric Function",
+    "expected_depth": "developing",
+    "subject_domain": "mathematics",
+    "estimated_study_minutes": 25
+  },
+  {
+    "kind": "concept",
+    "formulas": [
+      "sin⁻¹x ∈ [−π/2, π/2]"
+    ],
+    "concept_id": "MATH-C12CH02-002",
+    "definition": "Each inverse trig function has a principal value branch, e.g. sin⁻¹x has range [−π/2, π/2].",
+    "difficulty": "medium",
+    "bloom_level": "remember",
+    "chapter_ref": "MATH-C12CH02",
+    "description": "The principal value branches assigned to each inverse trigonometric function to make it single-valued.",
+    "section_ref": "2.2",
+    "canonical_name": "Domain and Range Restrictions for Inverse Trig Functions",
+    "expected_depth": "developing",
+    "subject_domain": "mathematics",
+    "estimated_study_minutes": 25
+  },
+  {
+    "kind": "principle",
+    "formulas": [
+      "sin⁻¹x + cos⁻¹x = π/2"
+    ],
+    "concept_id": "MATH-C12CH02-003",
+    "definition": "Identities such as sin⁻¹x + cos⁻¹x = π/2 relate inverse trig functions to one another.",
+    "difficulty": "hard",
+    "bloom_level": "apply",
+    "chapter_ref": "MATH-C12CH02",
+    "description": "Identities relating inverse trigonometric functions to each other, useful for simplification.",
+    "section_ref": "2.3",
+    "canonical_name": "Properties of Inverse Trigonometric Functions",
+    "expected_depth": "mastery",
+    "subject_domain": "mathematics",
+    "estimated_study_minutes": 35
+  }
+]

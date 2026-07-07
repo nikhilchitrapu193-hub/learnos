@@ -1,0 +1,47 @@
+[
+  {
+    "kind": "concept",
+    "formulas": [],
+    "concept_id": "MATH-C12CH12-001",
+    "definition": "A linear programming problem optimizes (maximizes or minimizes) a linear objective function subject to linear constraints.",
+    "difficulty": "medium",
+    "bloom_level": "understand",
+    "chapter_ref": "MATH-C12CH12",
+    "description": "A problem seeking to optimize a linear objective function subject to linear constraints.",
+    "section_ref": "12.2",
+    "canonical_name": "Linear Programming Problem",
+    "expected_depth": "developing",
+    "subject_domain": "mathematics",
+    "estimated_study_minutes": 25
+  },
+  {
+    "kind": "procedure",
+    "formulas": [],
+    "concept_id": "MATH-C12CH12-002",
+    "definition": "Formulating an LPP involves identifying decision variables, writing the objective function, and expressing constraints as linear inequalities.",
+    "difficulty": "medium",
+    "bloom_level": "apply",
+    "chapter_ref": "MATH-C12CH12",
+    "description": "Translating a real-world optimization scenario into decision variables, an objective function, and constraint inequalities.",
+    "section_ref": "12.2",
+    "canonical_name": "Mathematical Formulation of an LPP",
+    "expected_depth": "mastery",
+    "subject_domain": "mathematics",
+    "estimated_study_minutes": 35
+  },
+  {
+    "kind": "procedure",
+    "formulas": [],
+    "concept_id": "MATH-C12CH12-003",
+    "definition": "The feasible region is the set of points satisfying all constraints; the optimal value of the objective function occurs at a corner point of this region.",
+    "difficulty": "hard",
+    "bloom_level": "apply",
+    "chapter_ref": "MATH-C12CH12",
+    "description": "Plotting the feasible region formed by constraints and evaluating the objective function at its corner points.",
+    "section_ref": "12.2",
+    "canonical_name": "Graphical Method of Solving an LPP",
+    "expected_depth": "mastery",
+    "subject_domain": "mathematics",
+    "estimated_study_minutes": 35
+  }
+]

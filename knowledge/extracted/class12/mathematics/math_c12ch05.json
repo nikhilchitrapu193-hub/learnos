@@ -1,0 +1,83 @@
+[
+  {
+    "kind": "concept",
+    "formulas": [
+      "lim(x→c) f(x) = f(c)"
+    ],
+    "concept_id": "MATH-C12CH05-001",
+    "definition": "f is continuous at c if lim(x→c) f(x) = f(c); f is continuous if continuous at every point of its domain.",
+    "difficulty": "medium",
+    "bloom_level": "understand",
+    "chapter_ref": "MATH-C12CH05",
+    "description": "A function f is continuous at c if the limit of f at c equals f(c).",
+    "section_ref": "5.2",
+    "canonical_name": "Continuity of a Function",
+    "expected_depth": "mastery",
+    "subject_domain": "mathematics",
+    "estimated_study_minutes": 35
+  },
+  {
+    "kind": "concept",
+    "formulas": [],
+    "concept_id": "MATH-C12CH05-002",
+    "definition": "A function is differentiable at a point if its derivative exists there; differentiability implies continuity but not conversely.",
+    "difficulty": "hard",
+    "bloom_level": "understand",
+    "chapter_ref": "MATH-C12CH05",
+    "description": "A function is differentiable at a point if its derivative exists there; every differentiable function is continuous.",
+    "section_ref": "5.3",
+    "canonical_name": "Differentiability",
+    "expected_depth": "mastery",
+    "subject_domain": "mathematics",
+    "estimated_study_minutes": 35
+  },
+  {
+    "kind": "procedure",
+    "formulas": [],
+    "concept_id": "MATH-C12CH05-003",
+    "definition": "To differentiate [f(x)]^g(x), take log of both sides, then differentiate implicitly.",
+    "difficulty": "hard",
+    "bloom_level": "apply",
+    "chapter_ref": "MATH-C12CH05",
+    "description": "A technique for differentiating functions of the form [f(x)]^g(x) by taking logarithms of both sides first.",
+    "section_ref": "5.5",
+    "canonical_name": "Logarithmic Differentiation",
+    "expected_depth": "mastery",
+    "subject_domain": "mathematics",
+    "estimated_study_minutes": 35
+  },
+  {
+    "kind": "procedure",
+    "formulas": [
+      "dy/dx = (dy/dt) / (dx/dt)"
+    ],
+    "concept_id": "MATH-C12CH05-004",
+    "definition": "If x = f(t) and y = g(t), then dy/dx = (dy/dt) / (dx/dt), provided dx/dt ≠ 0.",
+    "difficulty": "medium",
+    "bloom_level": "apply",
+    "chapter_ref": "MATH-C12CH05",
+    "description": "Finding dy/dx when both x and y are given as functions of a third variable (parameter).",
+    "section_ref": "5.6",
+    "canonical_name": "Derivatives of Functions in Parametric Form",
+    "expected_depth": "mastery",
+    "subject_domain": "mathematics",
+    "estimated_study_minutes": 30
+  },
+  {
+    "kind": "concept",
+    "formulas": [
+      "d²y/dx² = d/dx(dy/dx)"
+    ],
+    "concept_id": "MATH-C12CH05-005",
+    "definition": "The second order derivative is the derivative of the first derivative, written f″(x) or d²y/dx².",
+    "difficulty": "medium",
+    "bloom_level": "understand",
+    "chapter_ref": "MATH-C12CH05",
+    "description": "The derivative of the first derivative of a function, denoted f″(x) or d²y/dx².",
+    "section_ref": "5.7",
+    "canonical_name": "Second Order Derivative",
+    "expected_depth": "developing",
+    "subject_domain": "mathematics",
+    "estimated_study_minutes": 25
+  }
+]

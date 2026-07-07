@@ -1,0 +1,64 @@
+[
+  {
+    "kind": "concept",
+    "formulas": [
+      "dy/dx"
+    ],
+    "concept_id": "MATH-C12CH06-001",
+    "definition": "If two quantities x and y vary with respect to another variable t, dy/dx represents the rate of change of y relative to x.",
+    "difficulty": "medium",
+    "bloom_level": "understand",
+    "chapter_ref": "MATH-C12CH06",
+    "description": "The derivative dy/dx represents the rate of change of y with respect to x.",
+    "section_ref": "6.2",
+    "canonical_name": "Rate of Change of Quantities",
+    "expected_depth": "developing",
+    "subject_domain": "mathematics",
+    "estimated_study_minutes": 25
+  },
+  {
+    "kind": "concept",
+    "formulas": [],
+    "concept_id": "MATH-C12CH06-002",
+    "definition": "f is increasing on I if x1<x2 ⇒ f(x1)≤f(x2) for all x1,x2 in I; decreasing if the inequality reverses.",
+    "difficulty": "medium",
+    "bloom_level": "understand",
+    "chapter_ref": "MATH-C12CH06",
+    "description": "A function is increasing (decreasing) on an interval if its value rises (falls) as x increases, characterized by the sign of its derivative.",
+    "section_ref": "6.3",
+    "canonical_name": "Increasing and Decreasing Functions",
+    "expected_depth": "mastery",
+    "subject_domain": "mathematics",
+    "estimated_study_minutes": 35
+  },
+  {
+    "kind": "concept",
+    "formulas": [],
+    "concept_id": "MATH-C12CH06-003",
+    "definition": "A point c is a point of local maximum (minimum) if f(c) is greater (less) than f(x) for all x near c.",
+    "difficulty": "hard",
+    "bloom_level": "understand",
+    "chapter_ref": "MATH-C12CH06",
+    "description": "Points where a function attains a locally or globally largest or smallest value.",
+    "section_ref": "6.4",
+    "canonical_name": "Maxima and Minima",
+    "expected_depth": "mastery",
+    "subject_domain": "mathematics",
+    "estimated_study_minutes": 35
+  },
+  {
+    "kind": "procedure",
+    "formulas": [],
+    "concept_id": "MATH-C12CH06-004",
+    "definition": "The first derivative test checks the sign change of f′ around a critical point; the second derivative test uses the sign of f″ at that point.",
+    "difficulty": "hard",
+    "bloom_level": "apply",
+    "chapter_ref": "MATH-C12CH06",
+    "description": "Methods using the sign of the first derivative, or the sign of the second derivative, to classify critical points as maxima or minima.",
+    "section_ref": "6.4",
+    "canonical_name": "First and Second Derivative Tests for Extrema",
+    "expected_depth": "mastery",
+    "subject_domain": "mathematics",
+    "estimated_study_minutes": 35
+  }
+]
