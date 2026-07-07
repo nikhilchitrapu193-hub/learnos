@@ -1,0 +1,112 @@
+{
+  "meta": {
+    "chapterCode": "MATH-C8CH12",
+    "subject": "mathematics",
+    "grade": 8,
+    "curriculum": "NCERT",
+    "source_document": "hegp205",
+    "extracted_at": "2026-07-07T00:00:00Z",
+    "extractor_version": "extract.mjs@v3"
+  },
+  "objects": [
+    {
+      "temp_id": "obj_01",
+      "concept_id": "MATH-C8CH12-001",
+      "canonical_name": "Measures of Central Tendency",
+      "aliases": [
+        "mean median mode",
+        "central tendency",
+        "average statistics"
+      ],
+      "kind": "concept",
+      "verbatim_span": "DOTS AND LINES",
+      "source_section": "5.1 The Balancing Act",
+      "definition": "Mean, median and mode are measures of central tendency \u2014 ways to represent the centre of a dataset.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_02",
+      "concept_id": "MATH-C8CH12-002",
+      "canonical_name": "Dot Plot",
+      "aliases": [
+        "dot plot",
+        "dot diagram",
+        "dots and lines chart"
+      ],
+      "kind": "representation",
+      "verbatim_span": "dot plots",
+      "source_section": "Ch 12",
+      "definition": "A dot plot displays data as dots on a number line, showing distribution and clusters.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_03",
+      "concept_id": "MATH-C8CH12-003",
+      "canonical_name": "Box Plot",
+      "aliases": [
+        "box plot",
+        "box and whisker",
+        "quartile plot"
+      ],
+      "kind": "representation",
+      "verbatim_span": "about the mean and median. Recall that the mean of some data is the su",
+      "source_section": "Ch 12",
+      "definition": "A box plot shows the distribution of data using quartiles: minimum, Q1, median, Q3, maximum.",
+      "difficulty": "hard",
+      "bloom_level": "analyse",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_04",
+      "concept_id": "MATH-C8CH12-004",
+      "canonical_name": "Quartiles",
+      "aliases": [
+        "quartiles",
+        "Q1 Q2 Q3",
+        "interquartile range"
+      ],
+      "kind": "concept",
+      "verbatim_span": ", we get 3 + 11 + 9 = 23. This means the value in the 23rd position wh",
+      "source_section": "Ch 12",
+      "definition": "Quartiles divide an ordered dataset into four equal parts: Q1 (25th percentile), Q2 (median), Q3 (75th).",
+      "difficulty": "hard",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    }
+  ],
+  "edges": [
+    {
+      "from": "obj_01",
+      "to": "obj_02",
+      "relationship": "leads_to",
+      "tier": "CURRICULUM_INFERRED",
+      "and_group": null
+    },
+    {
+      "from": "obj_04",
+      "to": "obj_03",
+      "relationship": "prerequisite",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_01",
+      "to": "obj_03",
+      "relationship": "leads_to",
+      "tier": "CURRICULUM_INFERRED",
+      "and_group": null
+    }
+  ]
+}

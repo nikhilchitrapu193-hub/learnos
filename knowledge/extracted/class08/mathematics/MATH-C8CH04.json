@@ -1,0 +1,137 @@
+{
+  "meta": {
+    "chapterCode": "MATH-C8CH04",
+    "subject": "mathematics",
+    "grade": 8,
+    "curriculum": "NCERT",
+    "source_document": "hegp104",
+    "extracted_at": "2026-07-07T00:00:00Z",
+    "extractor_version": "extract.mjs@v3"
+  },
+  "objects": [
+    {
+      "temp_id": "obj_01",
+      "concept_id": "MATH-C8CH04-001",
+      "canonical_name": "Quadrilateral",
+      "aliases": [
+        "quadrilaterals",
+        "four-sided polygon"
+      ],
+      "kind": "concept",
+      "verbatim_span": "QUADRILATERALS",
+      "source_section": "Ch 4",
+      "definition": "A quadrilateral is a polygon with four sides, four angles, and four vertices.",
+      "difficulty": "easy",
+      "bloom_level": "remember",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_02",
+      "concept_id": "MATH-C8CH04-002",
+      "canonical_name": "Types of Quadrilaterals",
+      "aliases": [
+        "parallelogram",
+        "rhombus",
+        "trapezium",
+        "rectangle",
+        "square",
+        "kite"
+      ],
+      "kind": "taxonomy",
+      "verbatim_span": "parallelogram",
+      "source_section": "Ch 4",
+      "definition": "Quadrilaterals are classified as parallelograms, rhombuses, rectangles, squares, trapeziums and kites.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": false,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_03",
+      "concept_id": "MATH-C8CH04-003",
+      "canonical_name": "Properties of Parallelogram",
+      "aliases": [
+        "parallelogram properties",
+        "opposite sides parallel"
+      ],
+      "kind": "principle",
+      "verbatim_span": "parallelogram",
+      "source_section": "Ch 4",
+      "definition": "In a parallelogram, opposite sides are equal and parallel, opposite angles are equal, diagonals bisect each other.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": false,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_04",
+      "concept_id": "MATH-C8CH04-004",
+      "canonical_name": "Angle Sum Property of Quadrilateral",
+      "aliases": [
+        "quadrilateral angle sum",
+        "360 degrees"
+      ],
+      "kind": "principle",
+      "verbatim_span": "d of picture text -->\n\n_Quadrilaterals_ \n\n\n\n<!-- Start of picture text",
+      "source_section": "Ch 4",
+      "definition": "The sum of interior angles of any quadrilateral is 360 degrees.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": false,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_05",
+      "concept_id": "MATH-C8CH04-005",
+      "canonical_name": "Diagonal of Quadrilateral",
+      "aliases": [
+        "diagonals",
+        "diagonal properties"
+      ],
+      "kind": "concept",
+      "verbatim_span": "diagonal",
+      "source_section": "Ch 4",
+      "definition": "A diagonal of a quadrilateral is a line segment joining two non-adjacent vertices.",
+      "difficulty": "easy",
+      "bloom_level": "remember",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    }
+  ],
+  "edges": [
+    {
+      "from": "obj_01",
+      "to": "obj_02",
+      "relationship": "is_type_of",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_01",
+      "to": "obj_04",
+      "relationship": "leads_to",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_02",
+      "to": "obj_03",
+      "relationship": "leads_to",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_05",
+      "to": "obj_03",
+      "relationship": "prerequisite",
+      "tier": "CURRICULUM_INFERRED",
+      "and_group": null
+    }
+  ]
+}

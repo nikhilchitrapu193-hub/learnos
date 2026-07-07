@@ -1,0 +1,129 @@
+{
+  "meta": {
+    "chapterCode": "MATH-C8CH14",
+    "subject": "mathematics",
+    "grade": 8,
+    "curriculum": "NCERT",
+    "source_document": "hegp207",
+    "extracted_at": "2026-07-07T00:00:00Z",
+    "extractor_version": "extract.mjs@v3"
+  },
+  "objects": [
+    {
+      "temp_id": "obj_01",
+      "concept_id": "MATH-C8CH14-001",
+      "canonical_name": "Area of Trapezium",
+      "aliases": [
+        "trapezium area",
+        "area of trapezoid"
+      ],
+      "kind": "procedure",
+      "verbatim_span": "AREA</mark> \n\n\n\n## **7.1 Rectangle and Squares** \n\nHow many different",
+      "source_section": "Ch 14",
+      "definition": "Area of trapezium = \u00bd \u00d7 (sum of parallel sides) \u00d7 height.",
+      "difficulty": "medium",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_02",
+      "concept_id": "MATH-C8CH14-002",
+      "canonical_name": "Area of Quadrilateral using Diagonal",
+      "aliases": [
+        "area using diagonal",
+        "quadrilateral area"
+      ],
+      "kind": "procedure",
+      "verbatim_span": "goli art form, in which regions of different shapes are beautifully co",
+      "source_section": "Ch 14",
+      "definition": "Area of a quadrilateral = \u00bd \u00d7 diagonal \u00d7 (sum of perpendicular heights from opposite vertices).",
+      "difficulty": "hard",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_03",
+      "concept_id": "MATH-C8CH14-003",
+      "canonical_name": "Area of General Polygon",
+      "aliases": [
+        "polygon area",
+        "irregular polygon",
+        "area of polygon"
+      ],
+      "kind": "procedure",
+      "verbatim_span": "owder to be coloured. \n\nRecall that we measure the area of a region by",
+      "source_section": "Ch 14",
+      "definition": "Area of irregular polygons is found by dividing them into triangles or trapeziums and summing.",
+      "difficulty": "hard",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_04",
+      "concept_id": "MATH-C8CH14-004",
+      "canonical_name": "Surface Area of Cuboid",
+      "aliases": [
+        "surface area",
+        "cuboid",
+        "rectangular box area"
+      ],
+      "kind": "procedure",
+      "verbatim_span": "ing unit squares (squares of sidelength 1 cm in this case) that can be",
+      "source_section": "Ch 14",
+      "definition": "Surface area of a cuboid = 2(lb + bh + lh), where l=length, b=breadth, h=height.",
+      "difficulty": "medium",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_05",
+      "concept_id": "MATH-C8CH14-005",
+      "canonical_name": "Volume of Cuboid",
+      "aliases": [
+        "volume cuboid",
+        "volume rectangular box",
+        "l\u00d7b\u00d7h"
+      ],
+      "kind": "procedure",
+      "verbatim_span": "AREA</mark> \n\n\n\n## **7.1 Rectangle and Squares** \n\nHow many different",
+      "source_section": "Ch 14",
+      "definition": "Volume of a cuboid = length \u00d7 breadth \u00d7 height.",
+      "difficulty": "medium",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    }
+  ],
+  "edges": [
+    {
+      "from": "obj_01",
+      "to": "obj_02",
+      "relationship": "sequential",
+      "tier": "CURRICULUM_INFERRED",
+      "and_group": null
+    },
+    {
+      "from": "obj_02",
+      "to": "obj_03",
+      "relationship": "sequential",
+      "tier": "CURRICULUM_INFERRED",
+      "and_group": null
+    },
+    {
+      "from": "obj_04",
+      "to": "obj_05",
+      "relationship": "sequential",
+      "tier": "CURRICULUM_INFERRED",
+      "and_group": null
+    }
+  ]
+}

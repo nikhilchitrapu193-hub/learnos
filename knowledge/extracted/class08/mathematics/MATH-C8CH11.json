@@ -1,0 +1,113 @@
+{
+  "meta": {
+    "chapterCode": "MATH-C8CH11",
+    "subject": "mathematics",
+    "grade": 8,
+    "curriculum": "NCERT",
+    "source_document": "hegp204",
+    "extracted_at": "2026-07-07T00:00:00Z",
+    "extractor_version": "extract.mjs@v3"
+  },
+  "objects": [
+    {
+      "temp_id": "obj_01",
+      "concept_id": "MATH-C8CH11-001",
+      "canonical_name": "Tessellation",
+      "aliases": [
+        "tessellation",
+        "tiling",
+        "covering a plane"
+      ],
+      "kind": "concept",
+      "verbatim_span": "GEOMETRIC THEMES",
+      "source_section": "Ch 11",
+      "definition": "A tessellation is a pattern of shapes that tiles a plane without gaps or overlaps.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_02",
+      "concept_id": "MATH-C8CH11-002",
+      "canonical_name": "Polygon Angle Sum",
+      "aliases": [
+        "polygon interior angles",
+        "sum of interior angles",
+        "n-gon angle sum"
+      ],
+      "kind": "principle",
+      "verbatim_span": "polygon",
+      "source_section": "Ch 11",
+      "definition": "The sum of interior angles of an n-sided polygon is (n-2) \u00d7 180 degrees.",
+      "difficulty": "medium",
+      "bloom_level": "apply",
+      "fits_cleanly": false,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_03",
+      "concept_id": "MATH-C8CH11-003",
+      "canonical_name": "Euler's Formula for Polyhedra",
+      "aliases": [
+        "euler formula",
+        "V-E+F=2",
+        "vertices edges faces"
+      ],
+      "kind": "principle",
+      "verbatim_span": "e text -->\nCuboid Parallelopiped Cylinder<br>Cone Triangular prism Tri",
+      "source_section": "Ch 11",
+      "definition": "Euler's formula for polyhedra: Vertices - Edges + Faces = 2.",
+      "difficulty": "hard",
+      "bloom_level": "analyse",
+      "fits_cleanly": false,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_04",
+      "concept_id": "MATH-C8CH11-004",
+      "canonical_name": "Regular Tessellation",
+      "aliases": [
+        "regular tessellation",
+        "equilateral triangles",
+        "squares",
+        "regular hexagons tiling"
+      ],
+      "kind": "concept",
+      "verbatim_span": "a solid to a plane. But depending on the orientation of the solid, we",
+      "source_section": "Ch 11",
+      "definition": "Only three regular polygons tessellate: equilateral triangles, squares, and regular hexagons.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    }
+  ],
+  "edges": [
+    {
+      "from": "obj_01",
+      "to": "obj_04",
+      "relationship": "prerequisite",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_02",
+      "to": "obj_01",
+      "relationship": "prerequisite",
+      "tier": "CURRICULUM_INFERRED",
+      "and_group": null
+    },
+    {
+      "from": "obj_03",
+      "to": "obj_01",
+      "relationship": "leads_to",
+      "tier": "CURRICULUM_INFERRED",
+      "and_group": null
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "meta": {
+    "chapterCode": "MATH-C8CH08",
+    "subject": "mathematics",
+    "grade": 8,
+    "curriculum": "NCERT",
+    "source_document": "hegp201",
+    "extracted_at": "2026-07-07T00:00:00Z",
+    "extractor_version": "extract.mjs@v3"
+  },
+  "objects": [
+    {
+      "temp_id": "obj_01",
+      "concept_id": "MATH-C8CH08-001",
+      "canonical_name": "Linear Equation",
+      "aliases": "['linear equations','solving equations','one variable']",
+      "kind": "concept",
+      "verbatim_span": "FRACTIONS IN DISGUISE",
+      "source_section": "Ch 8",
+      "definition": "A linear equation is an equation where the variable has power 1; it forms a straight line when graphed.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_02",
+      "concept_id": "MATH-C8CH08-002",
+      "canonical_name": "Solving Linear Equations",
+      "aliases": [
+        "solving for x",
+        "transposing",
+        "balancing equations"
+      ],
+      "kind": "procedure",
+      "verbatim_span": "Fractions in Disguise",
+      "source_section": "Ch 8",
+      "definition": "Solving a linear equation means finding the value of the variable that makes both sides equal.",
+      "difficulty": "medium",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_03",
+      "concept_id": "MATH-C8CH08-003",
+      "canonical_name": "Equations with Fractions",
+      "aliases": [
+        "fractional equations",
+        "equations with fractions"
+      ],
+      "kind": "procedure",
+      "verbatim_span": "Fractions in Disguise",
+      "source_section": "Ch 8",
+      "definition": "Linear equations with fractions are solved by multiplying through by the LCD to clear denominators.",
+      "difficulty": "hard",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_04",
+      "concept_id": "MATH-C8CH08-004",
+      "canonical_name": "Word Problems as Equations",
+      "aliases": [
+        "problem to equation",
+        "translating word problems"
+      ],
+      "kind": "skill",
+      "verbatim_span": "e same<br>as finding<br>2<br>th of 100?<br>5<br><!-- End of picture te",
+      "source_section": "Ch 8",
+      "definition": "Translating word problems into equations involves identifying the unknown and expressing relationships algebraically.",
+      "difficulty": "hard",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    }
+  ],
+  "edges": [
+    {
+      "from": "obj_01",
+      "to": "obj_02",
+      "relationship": "prerequisite",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_02",
+      "to": "obj_03",
+      "relationship": "sequential",
+      "tier": "CURRICULUM_INFERRED",
+      "and_group": null
+    },
+    {
+      "from": "obj_01",
+      "to": "obj_04",
+      "relationship": "leads_to",
+      "tier": "CURRICULUM_INFERRED",
+      "and_group": null
+    }
+  ]
+}

@@ -1,0 +1,155 @@
+{
+  "meta": {
+    "chapterCode": "MATH-C8CH01",
+    "subject": "mathematics",
+    "grade": 8,
+    "curriculum": "NCERT",
+    "source_document": "hegp101",
+    "extracted_at": "2026-07-07T00:00:00Z",
+    "extractor_version": "extract.mjs@v3"
+  },
+  "objects": [
+    {
+      "temp_id": "obj_01",
+      "concept_id": "MATH-C8CH01-001",
+      "canonical_name": "Square of a Number",
+      "aliases": [
+        "squaring a number",
+        "number squared",
+        "n squared"
+      ],
+      "kind": "concept",
+      "verbatim_span": "A SQUARE AND A CUBE",
+      "source_section": "Ch 1",
+      "definition": "The square of a number is the result of multiplying it by itself (n\u00b2).",
+      "difficulty": "easy",
+      "bloom_level": "remember",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_02",
+      "concept_id": "MATH-C8CH01-002",
+      "canonical_name": "Cube of a Number",
+      "aliases": [
+        "cubing a number",
+        "number cubed",
+        "n cubed"
+      ],
+      "kind": "concept",
+      "verbatim_span": "A SQUARE AND A CUBE",
+      "source_section": "Ch 1",
+      "definition": "The cube of a number is the result of multiplying it by itself three times (n\u00b3).",
+      "difficulty": "easy",
+      "bloom_level": "remember",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_03",
+      "concept_id": "MATH-C8CH01-003",
+      "canonical_name": "Square Root",
+      "aliases": [
+        "square root",
+        "\u221an",
+        "finding square root"
+      ],
+      "kind": "concept",
+      "verbatim_span": "square root",
+      "source_section": "Ch 1",
+      "definition": "The square root of a number n is the value that when multiplied by itself gives n.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_04",
+      "concept_id": "MATH-C8CH01-004",
+      "canonical_name": "Cube Root",
+      "aliases": [
+        "cube root",
+        "\u221bn",
+        "finding cube root"
+      ],
+      "kind": "concept",
+      "verbatim_span": "cube root",
+      "source_section": "Ch 1",
+      "definition": "The cube root of a number n is the value that when multiplied by itself three times gives n.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_05",
+      "concept_id": "MATH-C8CH01-005",
+      "canonical_name": "Perfect Square",
+      "aliases": [
+        "perfect square",
+        "complete square"
+      ],
+      "kind": "concept",
+      "verbatim_span": "perfect square",
+      "source_section": "Ch 1",
+      "definition": "A perfect square is a number that is the square of a whole number, e.g. 1, 4, 9, 16, 25.",
+      "difficulty": "easy",
+      "bloom_level": "remember",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_06",
+      "concept_id": "MATH-C8CH01-006",
+      "canonical_name": "Perfect Cube",
+      "aliases": [
+        "perfect cube",
+        "complete cube"
+      ],
+      "kind": "concept",
+      "verbatim_span": "perfect cube",
+      "source_section": "Ch 1",
+      "definition": "A perfect cube is a number that is the cube of a whole number, e.g. 1, 8, 27, 64, 125.",
+      "difficulty": "easy",
+      "bloom_level": "remember",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    }
+  ],
+  "edges": [
+    {
+      "from": "obj_01",
+      "to": "obj_03",
+      "relationship": "leads_to",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_02",
+      "to": "obj_04",
+      "relationship": "leads_to",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_01",
+      "to": "obj_05",
+      "relationship": "leads_to",
+      "tier": "CURRICULUM_INFERRED",
+      "and_group": null
+    },
+    {
+      "from": "obj_02",
+      "to": "obj_06",
+      "relationship": "leads_to",
+      "tier": "CURRICULUM_INFERRED",
+      "and_group": null
+    }
+  ]
+}

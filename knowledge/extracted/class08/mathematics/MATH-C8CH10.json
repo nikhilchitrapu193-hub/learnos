@@ -1,0 +1,113 @@
+{
+  "meta": {
+    "chapterCode": "MATH-C8CH10",
+    "subject": "mathematics",
+    "grade": 8,
+    "curriculum": "NCERT",
+    "source_document": "hegp203",
+    "extracted_at": "2026-07-07T00:00:00Z",
+    "extractor_version": "extract.mjs@v3"
+  },
+  "objects": [
+    {
+      "temp_id": "obj_01",
+      "concept_id": "MATH-C8CH10-001",
+      "canonical_name": "Percentage",
+      "aliases": [
+        "percentage",
+        "percent",
+        "rate per hundred"
+      ],
+      "kind": "concept",
+      "verbatim_span": "PROPORTIONAL REASONING\u20132 \n\n\n\n### **3.1 Proportionality \u2014 A Quick Recap",
+      "source_section": "Ch 10",
+      "definition": "Percentage expresses a ratio out of 100; used for comparisons and real-life calculations.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_02",
+      "concept_id": "MATH-C8CH10-002",
+      "canonical_name": "Profit and Loss",
+      "aliases": [
+        "profit",
+        "loss",
+        "cost price",
+        "selling price"
+      ],
+      "kind": "concept",
+      "verbatim_span": "PROPORTIONAL REASONING\u20132 \n\n\n\n### **3.1 Proportionality \u2014 A Quick Recap",
+      "source_section": "Ch 10",
+      "definition": "Profit/loss is the difference between selling price and cost price; expressed as a percentage of cost price.",
+      "difficulty": "medium",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_03",
+      "concept_id": "MATH-C8CH10-003",
+      "canonical_name": "Simple Interest",
+      "aliases": [
+        "simple interest",
+        "SI",
+        "principal rate time"
+      ],
+      "kind": "procedure",
+      "verbatim_span": "3.1 Proportionality \u2014 A Quick Recap** \n\nIn an earlier chapter, we expl",
+      "source_section": "Ch 10",
+      "definition": "Simple Interest = (Principal \u00d7 Rate \u00d7 Time) / 100.",
+      "difficulty": "medium",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_04",
+      "concept_id": "MATH-C8CH10-004",
+      "canonical_name": "Compound Interest",
+      "aliases": [
+        "compound interest",
+        "CI",
+        "interest on interest"
+      ],
+      "kind": "procedure",
+      "verbatim_span": "3.1 Proportionality \u2014 A Quick Recap** \n\nIn an earlier chapter, we expl",
+      "source_section": "Ch 10",
+      "definition": "Compound interest is calculated on the principal plus previously accumulated interest.",
+      "difficulty": "hard",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    }
+  ],
+  "edges": [
+    {
+      "from": "obj_01",
+      "to": "obj_02",
+      "relationship": "prerequisite",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_01",
+      "to": "obj_03",
+      "relationship": "prerequisite",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_03",
+      "to": "obj_04",
+      "relationship": "sequential",
+      "tier": "CURRICULUM_INFERRED",
+      "and_group": null
+    }
+  ]
+}

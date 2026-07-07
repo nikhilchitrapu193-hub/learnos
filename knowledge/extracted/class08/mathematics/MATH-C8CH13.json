@@ -1,0 +1,86 @@
+{
+  "meta": {
+    "chapterCode": "MATH-C8CH13",
+    "subject": "mathematics",
+    "grade": 8,
+    "curriculum": "NCERT",
+    "source_document": "hegp206",
+    "extracted_at": "2026-07-07T00:00:00Z",
+    "extractor_version": "extract.mjs@v3"
+  },
+  "objects": [
+    {
+      "temp_id": "obj_01",
+      "concept_id": "MATH-C8CH13-001",
+      "canonical_name": "Linear Inequalities",
+      "aliases": [
+        "inequalities",
+        "linear inequality",
+        "solving inequalities"
+      ],
+      "kind": "concept",
+      "verbatim_span": "ALGEBRA PLAY",
+      "source_section": "Ch 13",
+      "definition": "A linear inequality is like an equation but uses <, >, \u2264, \u2265 instead of = .",
+      "difficulty": "hard",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_02",
+      "concept_id": "MATH-C8CH13-002",
+      "canonical_name": "Simultaneous Equations",
+      "aliases": [
+        "simultaneous equations",
+        "system of equations",
+        "two equations"
+      ],
+      "kind": "concept",
+      "verbatim_span": "es of unknown letter-numbers. Let\u2019s now have some fun with algebra. We",
+      "source_section": "Ch 13",
+      "definition": "Simultaneous equations are two equations with two unknowns solved together to find a common solution.",
+      "difficulty": "hard",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_03",
+      "concept_id": "MATH-C8CH13-003",
+      "canonical_name": "Graphical Solution of Equations",
+      "aliases": [
+        "graphical method",
+        "graph equations",
+        "intersection point"
+      ],
+      "kind": "representation",
+      "verbatim_span": "ALGEBRA PLAY</mark> \n\n\n\n### **6.1 Algebra Play** \n\nOver the last two y",
+      "source_section": "Ch 13",
+      "definition": "Linear equations can be solved graphically by plotting lines and finding their intersection point.",
+      "difficulty": "hard",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    }
+  ],
+  "edges": [
+    {
+      "from": "obj_01",
+      "to": "obj_02",
+      "relationship": "leads_to",
+      "tier": "CURRICULUM_INFERRED",
+      "and_group": null
+    },
+    {
+      "from": "obj_02",
+      "to": "obj_03",
+      "relationship": "leads_to",
+      "tier": "EXPLICIT",
+      "and_group": null
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "meta": {
+    "chapterCode": "MATH-C8CH09",
+    "subject": "mathematics",
+    "grade": 8,
+    "curriculum": "NCERT",
+    "source_document": "hegp202",
+    "extracted_at": "2026-07-07T00:00:00Z",
+    "extractor_version": "extract.mjs@v3"
+  },
+  "objects": [
+    {
+      "temp_id": "obj_01",
+      "concept_id": "MATH-C8CH09-001",
+      "canonical_name": "Pythagoras Theorem",
+      "aliases": [
+        "pythagorean theorem",
+        "baudhayana theorem",
+        "a\u00b2+b\u00b2=c\u00b2",
+        "right triangle"
+      ],
+      "kind": "principle",
+      "verbatim_span": "BAUDH\u0100YANAPYTHAGORAS THEOREM",
+      "source_section": "Ch 9",
+      "definition": "In a right triangle, the square of the hypotenuse equals the sum of squares of the other two sides: a\u00b2+b\u00b2=c\u00b2.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": false,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_02",
+      "concept_id": "MATH-C8CH09-002",
+      "canonical_name": "Hypotenuse",
+      "aliases": [
+        "hypotenuse",
+        "longest side of right triangle"
+      ],
+      "kind": "concept",
+      "verbatim_span": "hypotenuse",
+      "source_section": "Ch 9",
+      "definition": "The hypotenuse is the longest side of a right triangle, opposite the right angle.",
+      "difficulty": "easy",
+      "bloom_level": "remember",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_03",
+      "concept_id": "MATH-C8CH09-003",
+      "canonical_name": "Pythagorean Triples",
+      "aliases": [
+        "pythagorean triples",
+        "3-4-5",
+        "5-12-13",
+        "right triangle numbers"
+      ],
+      "kind": "concept",
+      "verbatim_span": "Pythagorean triple",
+      "source_section": "Ch 9",
+      "definition": "Pythagorean triples are sets of three whole numbers that satisfy a\u00b2+b\u00b2=c\u00b2, e.g. (3,4,5), (5,12,13).",
+      "difficulty": "medium",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_04",
+      "concept_id": "MATH-C8CH09-004",
+      "canonical_name": "Converse of Pythagoras Theorem",
+      "aliases": [
+        "converse pythagoras",
+        "test for right triangle"
+      ],
+      "kind": "principle",
+      "verbatim_span": "THEOREM \n\n\n\n### **2.1 Doubling a Square** \n\nIn Baudh\u0101yana\u2019s _\u015aulba-S\u016bt",
+      "source_section": "Ch 9",
+      "definition": "If a\u00b2+b\u00b2=c\u00b2 holds for three sides of a triangle, then the triangle is right-angled.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": false,
+      "verdict": "",
+      "span_found_in_source": true
+    }
+  ],
+  "edges": [
+    {
+      "from": "obj_02",
+      "to": "obj_01",
+      "relationship": "prerequisite",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_01",
+      "to": "obj_03",
+      "relationship": "leads_to",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_01",
+      "to": "obj_04",
+      "relationship": "leads_to",
+      "tier": "EXPLICIT",
+      "and_group": null
+    }
+  ]
+}

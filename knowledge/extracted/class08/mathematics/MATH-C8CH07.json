@@ -1,0 +1,136 @@
+{
+  "meta": {
+    "chapterCode": "MATH-C8CH07",
+    "subject": "mathematics",
+    "grade": 8,
+    "curriculum": "NCERT",
+    "source_document": "hegp107",
+    "extracted_at": "2026-07-07T00:00:00Z",
+    "extractor_version": "extract.mjs@v3"
+  },
+  "objects": [
+    {
+      "temp_id": "obj_01",
+      "concept_id": "MATH-C8CH07-001",
+      "canonical_name": "Ratio",
+      "aliases": [
+        "ratio",
+        "comparing quantities",
+        "a:b"
+      ],
+      "kind": "concept",
+      "verbatim_span": "PROPORTIONAL REASONING",
+      "source_section": "Ch 7",
+      "definition": "A ratio compares two quantities of the same kind, written as a:b.",
+      "difficulty": "easy",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_02",
+      "concept_id": "MATH-C8CH07-002",
+      "canonical_name": "Proportion",
+      "aliases": [
+        "proportion",
+        "equal ratios",
+        "a:b = c:d"
+      ],
+      "kind": "concept",
+      "verbatim_span": "proportion",
+      "source_section": "Ch 7",
+      "definition": "A proportion states that two ratios are equal: a:b = c:d.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_03",
+      "concept_id": "MATH-C8CH07-003",
+      "canonical_name": "Direct Proportion",
+      "aliases": [
+        "direct proportion",
+        "directly proportional"
+      ],
+      "kind": "concept",
+      "verbatim_span": "PROPORTIONAL REASONING-1 \n\n\n\n#### **7.1 Observing Similarity in Change",
+      "source_section": "Ch 7",
+      "definition": "Two quantities are in direct proportion when one increases, the other increases by the same factor.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_04",
+      "concept_id": "MATH-C8CH07-004",
+      "canonical_name": "Inverse Proportion",
+      "aliases": [
+        "inverse proportion",
+        "inversely proportional"
+      ],
+      "kind": "concept",
+      "verbatim_span": "tio of width to height of image C is 30 : 20, and that of image D is 9",
+      "source_section": "Ch 7",
+      "definition": "Two quantities are in inverse proportion when one increases, the other decreases proportionally.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_05",
+      "concept_id": "MATH-C8CH07-005",
+      "canonical_name": "Unitary Method",
+      "aliases": [
+        "unitary method",
+        "per unit",
+        "find one then many"
+      ],
+      "kind": "procedure",
+      "verbatim_span": "PROPORTIONAL REASONING-1 \n\n\n\n#### **7.1 Observing Similarity in Change",
+      "source_section": "Ch 7",
+      "definition": "The unitary method finds the value of one unit first, then scales to find any quantity.",
+      "difficulty": "medium",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    }
+  ],
+  "edges": [
+    {
+      "from": "obj_01",
+      "to": "obj_02",
+      "relationship": "prerequisite",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_02",
+      "to": "obj_03",
+      "relationship": "is_type_of",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_02",
+      "to": "obj_04",
+      "relationship": "is_type_of",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_02",
+      "to": "obj_05",
+      "relationship": "leads_to",
+      "tier": "CURRICULUM_INFERRED",
+      "and_group": null
+    }
+  ]
+}

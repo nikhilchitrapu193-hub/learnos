@@ -1,0 +1,86 @@
+{
+  "meta": {
+    "chapterCode": "MATH-C8CH05",
+    "subject": "mathematics",
+    "grade": 8,
+    "curriculum": "NCERT",
+    "source_document": "hegp105",
+    "extracted_at": "2026-07-07T00:00:00Z",
+    "extractor_version": "extract.mjs@v3"
+  },
+  "objects": [
+    {
+      "temp_id": "obj_01",
+      "concept_id": "MATH-C8CH05-001",
+      "canonical_name": "Divisibility Advanced",
+      "aliases": [
+        "divisibility",
+        "divisibility of large numbers",
+        "divisibility tricks"
+      ],
+      "kind": "principle",
+      "verbatim_span": "NUMBER PLAY",
+      "source_section": "Ch 5",
+      "definition": "Advanced divisibility patterns and proofs \u2014 understanding WHY divisibility rules work, not just applying them.",
+      "difficulty": "hard",
+      "bloom_level": "analyse",
+      "fits_cleanly": false,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_02",
+      "concept_id": "MATH-C8CH05-002",
+      "canonical_name": "Algebraic Proof",
+      "aliases": [
+        "proof using algebra",
+        "algebraic reasoning",
+        "why rules work"
+      ],
+      "kind": "skill",
+      "verbatim_span": "5.1 Is This a Multiple Of?** \n\n#### **Sum of Consecutive Numbers** \n\nA",
+      "source_section": "Ch 5",
+      "definition": "Using algebraic expressions to prove number properties and divisibility rules hold in general.",
+      "difficulty": "hard",
+      "bloom_level": "evaluate",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_03",
+      "concept_id": "MATH-C8CH05-003",
+      "canonical_name": "Remainder Patterns",
+      "aliases": [
+        "remainders",
+        "cyclic remainders",
+        "modular arithmetic"
+      ],
+      "kind": "concept",
+      "verbatim_span": "remainder",
+      "source_section": "Ch 5",
+      "definition": "Remainder patterns arise when dividing by a fixed number \u2014 numbers cycle through the same remainders.",
+      "difficulty": "hard",
+      "bloom_level": "analyse",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    }
+  ],
+  "edges": [
+    {
+      "from": "obj_01",
+      "to": "obj_02",
+      "relationship": "leads_to",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_03",
+      "to": "obj_01",
+      "relationship": "prerequisite",
+      "tier": "CURRICULUM_INFERRED",
+      "and_group": null
+    }
+  ]
+}

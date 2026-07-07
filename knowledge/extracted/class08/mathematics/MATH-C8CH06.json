@@ -1,0 +1,119 @@
+{
+  "meta": {
+    "chapterCode": "MATH-C8CH06",
+    "subject": "mathematics",
+    "grade": 8,
+    "curriculum": "NCERT",
+    "source_document": "hegp106",
+    "extracted_at": "2026-07-07T00:00:00Z",
+    "extractor_version": "extract.mjs@v3"
+  },
+  "objects": [
+    {
+      "temp_id": "obj_01",
+      "concept_id": "MATH-C8CH06-001",
+      "canonical_name": "Distributive Property",
+      "aliases": [
+        "distributive law",
+        "distribute multiply",
+        "a(b+c)=ab+ac"
+      ],
+      "kind": "principle",
+      "verbatim_span": "distributive property of multiplica",
+      "source_section": "Ch 6",
+      "definition": "The distributive property states a(b+c) = ab + ac \u2014 multiplication distributes over addition.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": false,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_02",
+      "concept_id": "MATH-C8CH06-002",
+      "canonical_name": "Expanding Brackets",
+      "aliases": [
+        "expanding algebraic expressions",
+        "multiplying out brackets"
+      ],
+      "kind": "skill",
+      "verbatim_span": "algebra makes use of letter symbols",
+      "source_section": "Ch 6",
+      "definition": "Expanding brackets means applying the distributive property to remove brackets in algebraic expressions.",
+      "difficulty": "medium",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_03",
+      "concept_id": "MATH-C8CH06-003",
+      "canonical_name": "Factorisation",
+      "aliases": [
+        "factorising algebraic expressions",
+        "common factor",
+        "factoring"
+      ],
+      "kind": "skill",
+      "verbatim_span": ". ac<br>.   .   .            .    .     .   .",
+      "source_section": "Ch 6",
+      "definition": "Factorisation is the reverse of expansion \u2014 writing an expression as a product of its factors.",
+      "difficulty": "hard",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_04",
+      "concept_id": "MATH-C8CH06-004",
+      "canonical_name": "Algebraic Identity",
+      "aliases": [
+        "algebraic identities",
+        "(a+b)^2",
+        "(a-b)^2",
+        "(a+b)(a-b)"
+      ],
+      "kind": "principle",
+      "verbatim_span": "identity",
+      "source_section": "Ch 6",
+      "definition": "Algebraic identities are equations true for all values: (a+b)\u00b2 = a\u00b2+2ab+b\u00b2, (a-b)\u00b2 = a\u00b2-2ab+b\u00b2.",
+      "difficulty": "hard",
+      "bloom_level": "apply",
+      "fits_cleanly": false,
+      "verdict": "",
+      "span_found_in_source": true
+    }
+  ],
+  "edges": [
+    {
+      "from": "obj_01",
+      "to": "obj_02",
+      "relationship": "prerequisite",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_02",
+      "to": "obj_03",
+      "relationship": "leads_to",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_01",
+      "to": "obj_04",
+      "relationship": "leads_to",
+      "tier": "CURRICULUM_INFERRED",
+      "and_group": null
+    },
+    {
+      "from": "obj_03",
+      "to": "obj_04",
+      "relationship": "leads_to",
+      "tier": "CURRICULUM_INFERRED",
+      "and_group": null
+    }
+  ]
+}

@@ -1,0 +1,138 @@
+{
+  "meta": {
+    "chapterCode": "MATH-C8CH02",
+    "subject": "mathematics",
+    "grade": 8,
+    "curriculum": "NCERT",
+    "source_document": "hegp102",
+    "extracted_at": "2026-07-07T00:00:00Z",
+    "extractor_version": "extract.mjs@v3"
+  },
+  "objects": [
+    {
+      "temp_id": "obj_01",
+      "concept_id": "MATH-C8CH02-001",
+      "canonical_name": "Exponent",
+      "aliases": [
+        "exponents",
+        "powers",
+        "base and exponent",
+        "index"
+      ],
+      "kind": "concept",
+      "verbatim_span": "POWER PLAY",
+      "source_section": "2.1",
+      "definition": "An exponent shows how many times a base is multiplied by itself; written as base^exponent.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_02",
+      "concept_id": "MATH-C8CH02-002",
+      "canonical_name": "Laws of Exponents",
+      "aliases": [
+        "exponent rules",
+        "laws of indices",
+        "power rules"
+      ],
+      "kind": "principle",
+      "verbatim_span": "POWER PLAY</mark> \n\n\n\n#### **2.1 Experiencing the Power Play ...** \n\n#",
+      "source_section": "Ch 2",
+      "definition": "Laws of exponents: a^m \u00d7 a^n = a^(m+n), a^m \u00f7 a^n = a^(m-n), (a^m)^n = a^(mn).",
+      "difficulty": "medium",
+      "bloom_level": "apply",
+      "fits_cleanly": false,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_03",
+      "concept_id": "MATH-C8CH02-003",
+      "canonical_name": "Zero Exponent",
+      "aliases": [
+        "zero power",
+        "a to the power 0",
+        "x^0=1"
+      ],
+      "kind": "principle",
+      "verbatim_span": "er just 46 folds, the thickness is more than 7,00,000 km. This is the",
+      "source_section": "Ch 2",
+      "definition": "Any non-zero number raised to the power 0 equals 1.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": false,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_04",
+      "concept_id": "MATH-C8CH02-004",
+      "canonical_name": "Negative Exponent",
+      "aliases": [
+        "negative powers",
+        "negative index"
+      ],
+      "kind": "concept",
+      "verbatim_span": "100) + (6 \u00d7 10) + 1. \n\nThis can be written using powers of 10 as \n\n(4",
+      "source_section": "Ch 2",
+      "definition": "A negative exponent means the reciprocal: a^(-n) = 1/a^n.",
+      "difficulty": "hard",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_05",
+      "concept_id": "MATH-C8CH02-005",
+      "canonical_name": "Scientific Notation",
+      "aliases": [
+        "standard form",
+        "scientific notation",
+        "powers of 10"
+      ],
+      "kind": "concept",
+      "verbatim_span": "100) + (6 \u00d7 10) + 1. \n\nThis can be written using powers of 10 as \n\n(4",
+      "source_section": "Ch 2",
+      "definition": "Scientific notation expresses numbers as a decimal between 1 and 10 multiplied by a power of 10.",
+      "difficulty": "medium",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    }
+  ],
+  "edges": [
+    {
+      "from": "obj_01",
+      "to": "obj_02",
+      "relationship": "leads_to",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_02",
+      "to": "obj_03",
+      "relationship": "has_component",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_02",
+      "to": "obj_04",
+      "relationship": "has_component",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_01",
+      "to": "obj_05",
+      "relationship": "leads_to",
+      "tier": "CURRICULUM_INFERRED",
+      "and_group": null
+    }
+  ]
+}

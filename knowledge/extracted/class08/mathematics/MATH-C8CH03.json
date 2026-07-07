@@ -1,0 +1,87 @@
+{
+  "meta": {
+    "chapterCode": "MATH-C8CH03",
+    "subject": "mathematics",
+    "grade": 8,
+    "curriculum": "NCERT",
+    "source_document": "hegp103",
+    "extracted_at": "2026-07-07T00:00:00Z",
+    "extractor_version": "extract.mjs@v3"
+  },
+  "objects": [
+    {
+      "temp_id": "obj_01",
+      "concept_id": "MATH-C8CH03-001",
+      "canonical_name": "Number Systems",
+      "aliases": [
+        "different number systems",
+        "base 10",
+        "base 5",
+        "place value systems"
+      ],
+      "kind": "concept",
+      "verbatim_span": "STORY OF NUMBERS",
+      "source_section": "3.1 Reema's Curiosity",
+      "definition": "Different number systems use different bases to represent quantities; our standard system uses base 10.",
+      "difficulty": "hard",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_02",
+      "concept_id": "MATH-C8CH03-002",
+      "canonical_name": "Base-10 Number System",
+      "aliases": [
+        "decimal system",
+        "base ten",
+        "denary system"
+      ],
+      "kind": "concept",
+      "verbatim_span": "base-5 system",
+      "source_section": "3.4 Place Value",
+      "definition": "The base-10 number system uses ten digits (0\u20139) and place values as powers of 10.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_03",
+      "concept_id": "MATH-C8CH03-003",
+      "canonical_name": "Historical Number Systems",
+      "aliases": [
+        "ancient number systems",
+        "history of numbers",
+        "different bases"
+      ],
+      "kind": "cultural",
+      "verbatim_span": "STORY OF NUMBERS",
+      "source_section": "Ch 3",
+      "definition": "Different civilisations developed different number systems \u2014 binary, octal, hexadecimal, and ancient Indian systems.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": false,
+      "verdict": "",
+      "span_found_in_source": true
+    }
+  ],
+  "edges": [
+    {
+      "from": "obj_02",
+      "to": "obj_01",
+      "relationship": "is_type_of",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_03",
+      "to": "obj_01",
+      "relationship": "leads_to",
+      "tier": "PEDAGOGICAL_HYPOTHESIS",
+      "and_group": null
+    }
+  ]
+}
