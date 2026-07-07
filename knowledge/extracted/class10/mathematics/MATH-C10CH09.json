@@ -1,0 +1,85 @@
+{
+  "meta": {
+    "chapterCode": "MATH-C10CH09",
+    "subject": "mathematics",
+    "grade": 10,
+    "curriculum": "NCERT",
+    "source_document": "jemh109",
+    "extracted_at": "2026-07-07T00:00:00Z",
+    "extractor_version": "extract.mjs@v3"
+  },
+  "objects": [
+    {
+      "temp_id": "obj_01",
+      "concept_id": "MATH-C10CH09-001",
+      "canonical_name": "Angle of Elevation",
+      "aliases": [
+        "angle of elevation",
+        "looking up angle",
+        "height and distance"
+      ],
+      "kind": "concept",
+      "verbatim_span": "Heights and Distances",
+      "source_section": "9.1",
+      "definition": "The angle of elevation is the angle formed between the horizontal and the line of sight when looking upward at an object.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_02",
+      "concept_id": "MATH-C10CH09-002",
+      "canonical_name": "Angle of Depression",
+      "aliases": [
+        "angle of depression",
+        "looking down angle"
+      ],
+      "kind": "concept",
+      "verbatim_span": "angle of depression",
+      "source_section": "9.1",
+      "definition": "The angle of depression is the angle formed between the horizontal and the line of sight when looking downward.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_03",
+      "concept_id": "MATH-C10CH09-003",
+      "canonical_name": "Heights and Distances Problems",
+      "aliases": [
+        "height and distance",
+        "trigonometry applications",
+        "real life trigonometry"
+      ],
+      "kind": "skill",
+      "verbatim_span": "Heights and Distances",
+      "source_section": "9.1",
+      "definition": "Using trigonometric ratios to calculate heights of buildings, trees, towers, and distances between objects.",
+      "difficulty": "hard",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    }
+  ],
+  "edges": [
+    {
+      "from": "obj_01",
+      "to": "obj_03",
+      "relationship": "prerequisite",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_02",
+      "to": "obj_03",
+      "relationship": "prerequisite",
+      "tier": "EXPLICIT",
+      "and_group": null
+    }
+  ]
+}

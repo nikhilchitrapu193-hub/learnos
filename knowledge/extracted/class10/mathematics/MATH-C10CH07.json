@@ -1,0 +1,92 @@
+{
+  "meta": {
+    "chapterCode": "MATH-C10CH07",
+    "subject": "mathematics",
+    "grade": 10,
+    "curriculum": "NCERT",
+    "source_document": "jemh107",
+    "extracted_at": "2026-07-07T00:00:00Z",
+    "extractor_version": "extract.mjs@v3"
+  },
+  "objects": [
+    {
+      "temp_id": "obj_01",
+      "concept_id": "MATH-C10CH07-001",
+      "canonical_name": "Distance Formula",
+      "aliases": [
+        "distance formula",
+        "distance between two points",
+        "\u221a((x2-x1)^2+(y2-y1)^2)"
+      ],
+      "kind": "procedure",
+      "verbatim_span": "Distance Formula",
+      "source_section": "Ch 7",
+      "definition": "Distance between two points (x\u2081,y\u2081) and (x\u2082,y\u2082) = \u221a[(x\u2082-x\u2081)\u00b2+(y\u2082-y\u2081)\u00b2].",
+      "difficulty": "medium",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_02",
+      "concept_id": "MATH-C10CH07-002",
+      "canonical_name": "Section Formula",
+      "aliases": [
+        "section formula",
+        "midpoint formula",
+        "dividing line segment"
+      ],
+      "kind": "procedure",
+      "verbatim_span": "Section Formula",
+      "source_section": "Ch 7",
+      "definition": "Section formula: point dividing line segment joining (x\u2081,y\u2081) and (x\u2082,y\u2082) in ratio m:n is ((mx\u2082+nx\u2081)/(m+n), (my\u2082+ny\u2081)/(m+n)).",
+      "difficulty": "hard",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_03",
+      "concept_id": "MATH-C10CH07-003",
+      "canonical_name": "Area of Triangle using Coordinates",
+      "aliases": [
+        "area of triangle coordinates",
+        "shoelace formula"
+      ],
+      "kind": "procedure",
+      "verbatim_span": "ate** . The coordinates of a point on the _x_ -axis are of the form (",
+      "source_section": "Ch 7",
+      "definition": "Area of triangle with vertices (x\u2081,y\u2081), (x\u2082,y\u2082), (x\u2083,y\u2083) = \u00bd|x\u2081(y\u2082-y\u2083)+x\u2082(y\u2083-y\u2081)+x\u2083(y\u2081-y\u2082)|.",
+      "difficulty": "hard",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    }
+  ],
+  "edges": [
+    {
+      "from": "obj_01",
+      "to": "obj_02",
+      "relationship": "leads_to",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_01",
+      "to": "obj_03",
+      "relationship": "prerequisite",
+      "tier": "CURRICULUM_INFERRED",
+      "and_group": null
+    },
+    {
+      "from": "obj_02",
+      "to": "obj_03",
+      "relationship": "prerequisite",
+      "tier": "CURRICULUM_INFERRED",
+      "and_group": null
+    }
+  ]
+}

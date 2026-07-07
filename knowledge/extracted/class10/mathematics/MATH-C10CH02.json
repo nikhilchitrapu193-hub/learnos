@@ -1,0 +1,87 @@
+{
+  "meta": {
+    "chapterCode": "MATH-C10CH02",
+    "subject": "mathematics",
+    "grade": 10,
+    "curriculum": "NCERT",
+    "source_document": "jemh102",
+    "extracted_at": "2026-07-07T00:00:00Z",
+    "extractor_version": "extract.mjs@v3"
+  },
+  "objects": [
+    {
+      "temp_id": "obj_01",
+      "concept_id": "MATH-C10CH02-001",
+      "canonical_name": "Geometrical Meaning of Zeroes",
+      "aliases": [
+        "zeroes of polynomial graph",
+        "x-intercepts polynomial",
+        "parabola"
+      ],
+      "kind": "representation",
+      "verbatim_span": "zeroes",
+      "source_section": "2.1",
+      "definition": "The zeroes of a polynomial p(x) correspond to the x-coordinates where the graph of y=p(x) crosses the x-axis.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_02",
+      "concept_id": "MATH-C10CH02-002",
+      "canonical_name": "Relationship Between Zeroes and Coefficients",
+      "aliases": [
+        "sum of zeroes",
+        "product of zeroes",
+        "alpha plus beta",
+        "vieta formulas"
+      ],
+      "kind": "principle",
+      "verbatim_span": "relationship",
+      "source_section": "2.2",
+      "definition": "For quadratic ax\u00b2+bx+c: sum of zeroes = -b/a, product of zeroes = c/a.",
+      "difficulty": "hard",
+      "bloom_level": "apply",
+      "fits_cleanly": false,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_03",
+      "concept_id": "MATH-C10CH02-003",
+      "canonical_name": "Division Algorithm for Polynomials",
+      "aliases": [
+        "polynomial division",
+        "dividing polynomials",
+        "p(x)=g(x)q(x)+r(x)"
+      ],
+      "kind": "procedure",
+      "verbatim_span": "Division Algorithm",
+      "source_section": "2.3",
+      "definition": "A polynomial p(x) can be divided: p(x) = g(x)\u00b7q(x) + r(x), where degree of r < degree of g.",
+      "difficulty": "hard",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    }
+  ],
+  "edges": [
+    {
+      "from": "obj_01",
+      "to": "obj_02",
+      "relationship": "leads_to",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_02",
+      "to": "obj_03",
+      "relationship": "leads_to",
+      "tier": "CURRICULUM_INFERRED",
+      "and_group": null
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "meta": {
+    "chapterCode": "MATH-C10CH13",
+    "subject": "mathematics",
+    "grade": 10,
+    "curriculum": "NCERT",
+    "source_document": "jemh113",
+    "extracted_at": "2026-07-07T00:00:00Z",
+    "extractor_version": "extract.mjs@v3"
+  },
+  "objects": [
+    {
+      "temp_id": "obj_01",
+      "concept_id": "MATH-C10CH13-001",
+      "canonical_name": "Mean of Grouped Data",
+      "aliases": [
+        "mean grouped data",
+        "class midpoint",
+        "assumed mean method"
+      ],
+      "kind": "procedure",
+      "verbatim_span": "STATISTICS",
+      "source_section": "Ch 13",
+      "definition": "Mean of grouped data: using direct method (\u03a3fx/\u03a3f), assumed mean method, or step deviation method.",
+      "difficulty": "hard",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_02",
+      "concept_id": "MATH-C10CH13-002",
+      "canonical_name": "Median of Grouped Data",
+      "aliases": [
+        "median grouped data",
+        "cumulative frequency",
+        "median class"
+      ],
+      "kind": "procedure",
+      "verbatim_span": "Median",
+      "source_section": "Ch 13",
+      "definition": "Median of grouped data is found using cumulative frequency to identify the median class, then applying the median formula.",
+      "difficulty": "hard",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_03",
+      "concept_id": "MATH-C10CH13-003",
+      "canonical_name": "Mode of Grouped Data",
+      "aliases": [
+        "mode grouped data",
+        "modal class",
+        "most frequent class"
+      ],
+      "kind": "procedure",
+      "verbatim_span": "an_ and _mode_ . In this chapter, we shall extend the study",
+      "source_section": "Ch 13",
+      "definition": "Mode of grouped data: mode = l + [(f\u2081-f\u2080)/(2f\u2081-f\u2080-f\u2082)] \u00d7 h, where l is the modal class lower boundary.",
+      "difficulty": "hard",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_04",
+      "concept_id": "MATH-C10CH13-004",
+      "canonical_name": "Cumulative Frequency Curve",
+      "aliases": [
+        "ogive",
+        "cumulative frequency graph",
+        "less than ogive",
+        "more than ogive"
+      ],
+      "kind": "representation",
+      "verbatim_span": "cumulative frequency",
+      "source_section": "Ch 13",
+      "definition": "An ogive (cumulative frequency curve) is a graphical representation used to find median and percentiles.",
+      "difficulty": "hard",
+      "bloom_level": "analyse",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    }
+  ],
+  "edges": [
+    {
+      "from": "obj_01",
+      "to": "obj_02",
+      "relationship": "sequential",
+      "tier": "CURRICULUM_INFERRED",
+      "and_group": null
+    },
+    {
+      "from": "obj_02",
+      "to": "obj_03",
+      "relationship": "sequential",
+      "tier": "CURRICULUM_INFERRED",
+      "and_group": null
+    },
+    {
+      "from": "obj_02",
+      "to": "obj_04",
+      "relationship": "leads_to",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_01",
+      "to": "obj_04",
+      "relationship": "leads_to",
+      "tier": "CURRICULUM_INFERRED",
+      "and_group": null
+    }
+  ]
+}

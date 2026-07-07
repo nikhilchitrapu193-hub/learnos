@@ -1,0 +1,137 @@
+{
+  "meta": {
+    "chapterCode": "MATH-C10CH03",
+    "subject": "mathematics",
+    "grade": 10,
+    "curriculum": "NCERT",
+    "source_document": "jemh103",
+    "extracted_at": "2026-07-07T00:00:00Z",
+    "extractor_version": "extract.mjs@v3"
+  },
+  "objects": [
+    {
+      "temp_id": "obj_01",
+      "concept_id": "MATH-C10CH03-001",
+      "canonical_name": "System of Linear Equations",
+      "aliases": [
+        "pair of linear equations",
+        "simultaneous equations",
+        "two variable system"
+      ],
+      "kind": "concept",
+      "verbatim_span": "PAIR OF LINEAR EQUATIONS",
+      "source_section": "Ch 3",
+      "definition": "A pair of linear equations in two variables represents two straight lines; their solution is the intersection point.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_02",
+      "concept_id": "MATH-C10CH03-002",
+      "canonical_name": "Graphical Method",
+      "aliases": [
+        "graphical solution",
+        "graph equations",
+        "intersection point"
+      ],
+      "kind": "procedure",
+      "verbatim_span": "graphical method",
+      "source_section": "Ch 3",
+      "definition": "The graphical method plots both equations as lines; the intersection point gives the solution.",
+      "difficulty": "medium",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_03",
+      "concept_id": "MATH-C10CH03-003",
+      "canonical_name": "Substitution Method",
+      "aliases": [
+        "substitution",
+        "solving by substitution"
+      ],
+      "kind": "procedure",
+      "verbatim_span": "Substitution Method",
+      "source_section": "Ch 3",
+      "definition": "Substitution: express one variable in terms of the other, substitute into the second equation, solve.",
+      "difficulty": "medium",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_04",
+      "concept_id": "MATH-C10CH03-004",
+      "canonical_name": "Elimination Method",
+      "aliases": [
+        "elimination",
+        "adding equations",
+        "solving by elimination"
+      ],
+      "kind": "procedure",
+      "verbatim_span": "Elimination Method",
+      "source_section": "Ch 3",
+      "definition": "Elimination: multiply equations to make coefficients equal, then add or subtract to eliminate one variable.",
+      "difficulty": "medium",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_05",
+      "concept_id": "MATH-C10CH03-005",
+      "canonical_name": "Consistency of Linear Equations",
+      "aliases": [
+        "consistent inconsistent",
+        "unique solution no solution infinite",
+        "dependent equations"
+      ],
+      "kind": "principle",
+      "verbatim_span": "consistent",
+      "source_section": "Ch 3",
+      "definition": "A system is consistent (unique solution), inconsistent (no solution), or dependent (infinite solutions) based on the ratio of coefficients.",
+      "difficulty": "hard",
+      "bloom_level": "analyse",
+      "fits_cleanly": false,
+      "verdict": "",
+      "span_found_in_source": true
+    }
+  ],
+  "edges": [
+    {
+      "from": "obj_01",
+      "to": "obj_02",
+      "relationship": "leads_to",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_01",
+      "to": "obj_03",
+      "relationship": "leads_to",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_01",
+      "to": "obj_04",
+      "relationship": "leads_to",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_05",
+      "to": "obj_01",
+      "relationship": "prerequisite",
+      "tier": "CURRICULUM_INFERRED",
+      "and_group": null
+    }
+  ]
+}

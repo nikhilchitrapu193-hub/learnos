@@ -1,0 +1,113 @@
+{
+  "meta": {
+    "chapterCode": "MATH-C10CH01",
+    "subject": "mathematics",
+    "grade": 10,
+    "curriculum": "NCERT",
+    "source_document": "jemh101",
+    "extracted_at": "2026-07-07T00:00:00Z",
+    "extractor_version": "extract.mjs@v3"
+  },
+  "objects": [
+    {
+      "temp_id": "obj_01",
+      "concept_id": "MATH-C10CH01-001",
+      "canonical_name": "Euclid's Division Lemma",
+      "aliases": [
+        "euclid division lemma",
+        "a=bq+r",
+        "division algorithm"
+      ],
+      "kind": "principle",
+      "verbatim_span": "Euclid",
+      "source_section": "1.1",
+      "definition": "For any positive integers a and b, there exist unique integers q and r such that a = bq + r, where 0 \u2264 r < b.",
+      "difficulty": "hard",
+      "bloom_level": "understand",
+      "fits_cleanly": false,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_02",
+      "concept_id": "MATH-C10CH01-002",
+      "canonical_name": "Fundamental Theorem of Arithmetic",
+      "aliases": [
+        "fundamental theorem of arithmetic",
+        "unique prime factorisation",
+        "prime factorisation theorem"
+      ],
+      "kind": "principle",
+      "verbatim_span": "Fundamental Theorem of Arithmetic",
+      "source_section": "1.2",
+      "definition": "Every composite number can be expressed as a product of primes in exactly one way (ignoring order).",
+      "difficulty": "hard",
+      "bloom_level": "understand",
+      "fits_cleanly": false,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_03",
+      "concept_id": "MATH-C10CH01-003",
+      "canonical_name": "Irrational Numbers Proof",
+      "aliases": [
+        "proving irrationality",
+        "\u221a2 is irrational",
+        "proof by contradiction"
+      ],
+      "kind": "skill",
+      "verbatim_span": "irrational",
+      "source_section": "1.3",
+      "definition": "Proving a number is irrational using proof by contradiction and the Fundamental Theorem of Arithmetic.",
+      "difficulty": "hard",
+      "bloom_level": "evaluate",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_04",
+      "concept_id": "MATH-C10CH01-004",
+      "canonical_name": "HCF and LCM using Prime Factorisation",
+      "aliases": [
+        "HCF LCM",
+        "highest common factor",
+        "least common multiple",
+        "prime factorisation method"
+      ],
+      "kind": "procedure",
+      "verbatim_span": "it mainly to compute the HCF of two positive integers. \n\nThe Fundamen",
+      "source_section": "1.2",
+      "definition": "HCF = product of smallest powers of common prime factors; LCM = product of greatest powers of all prime factors.",
+      "difficulty": "medium",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    }
+  ],
+  "edges": [
+    {
+      "from": "obj_02",
+      "to": "obj_01",
+      "relationship": "leads_to",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_02",
+      "to": "obj_03",
+      "relationship": "prerequisite",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_02",
+      "to": "obj_04",
+      "relationship": "prerequisite",
+      "tier": "EXPLICIT",
+      "and_group": null
+    }
+  ]
+}

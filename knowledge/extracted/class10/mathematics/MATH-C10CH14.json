@@ -1,0 +1,112 @@
+{
+  "meta": {
+    "chapterCode": "MATH-C10CH14",
+    "subject": "mathematics",
+    "grade": 10,
+    "curriculum": "NCERT",
+    "source_document": "jemh114",
+    "extracted_at": "2026-07-07T00:00:00Z",
+    "extractor_version": "extract.mjs@v3"
+  },
+  "objects": [
+    {
+      "temp_id": "obj_01",
+      "concept_id": "MATH-C10CH14-001",
+      "canonical_name": "Classical Probability",
+      "aliases": [
+        "theoretical probability",
+        "classical probability",
+        "favourable outcomes"
+      ],
+      "kind": "concept",
+      "verbatim_span": "PROBABILITY",
+      "source_section": "Ch 14",
+      "definition": "Classical probability = number of favourable outcomes / total number of equally likely outcomes.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_02",
+      "concept_id": "MATH-C10CH14-002",
+      "canonical_name": "Complementary Events",
+      "aliases": [
+        "complementary events",
+        "P(not A)",
+        "P(A)+P(not A)=1"
+      ],
+      "kind": "principle",
+      "verbatim_span": "complementary",
+      "source_section": "Ch 14",
+      "definition": "P(A) + P(not A) = 1; the probability of event A and its complement always sum to 1.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": false,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_03",
+      "concept_id": "MATH-C10CH14-003",
+      "canonical_name": "Impossible and Certain Events",
+      "aliases": [
+        "impossible event",
+        "certain event",
+        "probability 0 and 1"
+      ],
+      "kind": "concept",
+      "verbatim_span": "impossible",
+      "source_section": "Ch 14",
+      "definition": "An impossible event has probability 0; a certain event has probability 1; all others lie between 0 and 1.",
+      "difficulty": "easy",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_04",
+      "concept_id": "MATH-C10CH14-004",
+      "canonical_name": "Probability using Sample Space",
+      "aliases": [
+        "sample space",
+        "listing outcomes",
+        "probability calculation"
+      ],
+      "kind": "skill",
+      "verbatim_span": "**<u>PROBABILITY</u>** \n\n# **<u><mark>14</mark></u>** \n\n_Th",
+      "source_section": "Ch 14",
+      "definition": "Listing the sample space systematically ensures all equally likely outcomes are counted for probability calculations.",
+      "difficulty": "medium",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    }
+  ],
+  "edges": [
+    {
+      "from": "obj_01",
+      "to": "obj_02",
+      "relationship": "leads_to",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_01",
+      "to": "obj_03",
+      "relationship": "leads_to",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_01",
+      "to": "obj_04",
+      "relationship": "prerequisite",
+      "tier": "EXPLICIT",
+      "and_group": null
+    }
+  ]
+}

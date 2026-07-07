@@ -1,0 +1,85 @@
+{
+  "meta": {
+    "chapterCode": "MATH-C10CH10",
+    "subject": "mathematics",
+    "grade": 10,
+    "curriculum": "NCERT",
+    "source_document": "jemh110",
+    "extracted_at": "2026-07-07T00:00:00Z",
+    "extractor_version": "extract.mjs@v3"
+  },
+  "objects": [
+    {
+      "temp_id": "obj_01",
+      "concept_id": "MATH-C10CH10-001",
+      "canonical_name": "Tangent to a Circle",
+      "aliases": [
+        "tangent",
+        "tangent line",
+        "touching circle"
+      ],
+      "kind": "concept",
+      "verbatim_span": "tangent",
+      "source_section": "Ch 10",
+      "definition": "A tangent to a circle is a line that touches the circle at exactly one point, called the point of tangency.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_02",
+      "concept_id": "MATH-C10CH10-002",
+      "canonical_name": "Tangent is Perpendicular to Radius",
+      "aliases": [
+        "tangent perpendicular radius",
+        "90 degrees tangent"
+      ],
+      "kind": "principle",
+      "verbatim_span": "tangent at any point",
+      "source_section": "Ch 10",
+      "definition": "The tangent at any point of a circle is perpendicular to the radius through the point of tangency.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": false,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_03",
+      "concept_id": "MATH-C10CH10-003",
+      "canonical_name": "Two Tangents from External Point",
+      "aliases": [
+        "external point tangents",
+        "equal tangents",
+        "tangent length"
+      ],
+      "kind": "principle",
+      "verbatim_span": "two tangents",
+      "source_section": "Ch 10",
+      "definition": "The two tangents drawn from an external point to a circle are equal in length.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": false,
+      "verdict": "",
+      "span_found_in_source": true
+    }
+  ],
+  "edges": [
+    {
+      "from": "obj_01",
+      "to": "obj_02",
+      "relationship": "leads_to",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_01",
+      "to": "obj_03",
+      "relationship": "leads_to",
+      "tier": "EXPLICIT",
+      "and_group": null
+    }
+  ]
+}

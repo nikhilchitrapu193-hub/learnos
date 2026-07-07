@@ -1,0 +1,119 @@
+{
+  "meta": {
+    "chapterCode": "MATH-C10CH08",
+    "subject": "mathematics",
+    "grade": 10,
+    "curriculum": "NCERT",
+    "source_document": "jemh108",
+    "extracted_at": "2026-07-07T00:00:00Z",
+    "extractor_version": "extract.mjs@v3"
+  },
+  "objects": [
+    {
+      "temp_id": "obj_01",
+      "concept_id": "MATH-C10CH08-001",
+      "canonical_name": "Trigonometric Ratios",
+      "aliases": [
+        "sin cos tan",
+        "trigonometric ratios",
+        "sine cosine tangent"
+      ],
+      "kind": "concept",
+      "verbatim_span": "Trigonometric Ratios",
+      "source_section": "8.1",
+      "definition": "The six trigonometric ratios (sin, cos, tan, cosec, sec, cot) relate angles to side ratios in a right triangle.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_02",
+      "concept_id": "MATH-C10CH08-002",
+      "canonical_name": "Trigonometric Ratios of Standard Angles",
+      "aliases": [
+        "sin 30 45 60",
+        "standard angles trigonometry",
+        "trigonometry table"
+      ],
+      "kind": "principle",
+      "verbatim_span": "Trigonometric Ratios of Some Specific Angles",
+      "source_section": "8.2",
+      "definition": "Values of sin, cos, tan for 0\u00b0, 30\u00b0, 45\u00b0, 60\u00b0, 90\u00b0 are derived from equilateral and isosceles right triangles.",
+      "difficulty": "medium",
+      "bloom_level": "remember",
+      "fits_cleanly": false,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_03",
+      "concept_id": "MATH-C10CH08-003",
+      "canonical_name": "Trigonometric Identities",
+      "aliases": [
+        "trig identities",
+        "sin^2+cos^2=1",
+        "pythagorean identity"
+      ],
+      "kind": "principle",
+      "verbatim_span": "Trigonometric Identities",
+      "source_section": "8.3",
+      "definition": "Fundamental identity: sin\u00b2\u03b8+cos\u00b2\u03b8=1; from this: 1+tan\u00b2\u03b8=sec\u00b2\u03b8 and 1+cot\u00b2\u03b8=cosec\u00b2\u03b8.",
+      "difficulty": "hard",
+      "bloom_level": "apply",
+      "fits_cleanly": false,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_04",
+      "concept_id": "MATH-C10CH08-004",
+      "canonical_name": "Complementary Angles in Trigonometry",
+      "aliases": [
+        "complementary angles",
+        "sin(90-A)=cosA",
+        "trigonometry complementary"
+      ],
+      "kind": "principle",
+      "verbatim_span": "Trigonometric Ratios of Complementary Angles",
+      "source_section": "8.4",
+      "definition": "sin(90\u00b0-A)=cosA, cos(90\u00b0-A)=sinA, tan(90\u00b0-A)=cotA \u2014 complementary angle relationships.",
+      "difficulty": "medium",
+      "bloom_level": "apply",
+      "fits_cleanly": false,
+      "verdict": "",
+      "span_found_in_source": true
+    }
+  ],
+  "edges": [
+    {
+      "from": "obj_01",
+      "to": "obj_02",
+      "relationship": "leads_to",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_01",
+      "to": "obj_03",
+      "relationship": "leads_to",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_02",
+      "to": "obj_04",
+      "relationship": "leads_to",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_03",
+      "to": "obj_04",
+      "relationship": "leads_to",
+      "tier": "CURRICULUM_INFERRED",
+      "and_group": null
+    }
+  ]
+}

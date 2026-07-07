@@ -1,0 +1,137 @@
+{
+  "meta": {
+    "chapterCode": "MATH-C10CH06",
+    "subject": "mathematics",
+    "grade": 10,
+    "curriculum": "NCERT",
+    "source_document": "jemh106",
+    "extracted_at": "2026-07-07T00:00:00Z",
+    "extractor_version": "extract.mjs@v3"
+  },
+  "objects": [
+    {
+      "temp_id": "obj_01",
+      "concept_id": "MATH-C10CH06-001",
+      "canonical_name": "Similar Triangles",
+      "aliases": [
+        "similar triangles",
+        "similarity",
+        "AA SAS SSS similarity"
+      ],
+      "kind": "concept",
+      "verbatim_span": "TRIANGLES",
+      "source_section": "Ch 6",
+      "definition": "Two triangles are similar if corresponding angles are equal and corresponding sides are proportional.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_02",
+      "concept_id": "MATH-C10CH06-002",
+      "canonical_name": "Criteria for Similarity",
+      "aliases": [
+        "AA similarity",
+        "SAS similarity",
+        "SSS similarity"
+      ],
+      "kind": "principle",
+      "verbatim_span": "criteria",
+      "source_section": "Ch 6",
+      "definition": "Similarity criteria: AA (two angles equal), SAS (two sides proportional, included angle equal), SSS (all sides proportional).",
+      "difficulty": "hard",
+      "bloom_level": "apply",
+      "fits_cleanly": false,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_03",
+      "concept_id": "MATH-C10CH06-003",
+      "canonical_name": "Basic Proportionality Theorem",
+      "aliases": [
+        "BPT",
+        "Thales theorem",
+        "basic proportionality"
+      ],
+      "kind": "principle",
+      "verbatim_span": "Basic Proportionality Theorem",
+      "source_section": "Ch 6",
+      "definition": "BPT (Thales): A line parallel to one side of a triangle divides the other two sides in the same ratio.",
+      "difficulty": "hard",
+      "bloom_level": "understand",
+      "fits_cleanly": false,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_04",
+      "concept_id": "MATH-C10CH06-004",
+      "canonical_name": "Pythagoras Theorem Proof",
+      "aliases": [
+        "pythagoras theorem",
+        "a^2+b^2=c^2",
+        "right triangle proof"
+      ],
+      "kind": "principle",
+      "verbatim_span": "Pythagoras Theorem",
+      "source_section": "Ch 6",
+      "definition": "Pythagoras theorem: In a right triangle, the square of the hypotenuse equals the sum of squares of the other two sides.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": false,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_05",
+      "concept_id": "MATH-C10CH06-005",
+      "canonical_name": "Areas of Similar Triangles",
+      "aliases": [
+        "area ratio similar triangles",
+        "ratio of areas"
+      ],
+      "kind": "principle",
+      "verbatim_span": ">\nTRIANGLES 73<br><!-- End of picture text -->\n\n## **<u>TRIANGLES</u>*",
+      "source_section": "Ch 6",
+      "definition": "The ratio of areas of two similar triangles equals the square of the ratio of their corresponding sides.",
+      "difficulty": "hard",
+      "bloom_level": "analyse",
+      "fits_cleanly": false,
+      "verdict": "",
+      "span_found_in_source": true
+    }
+  ],
+  "edges": [
+    {
+      "from": "obj_03",
+      "to": "obj_01",
+      "relationship": "prerequisite",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_01",
+      "to": "obj_02",
+      "relationship": "leads_to",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_01",
+      "to": "obj_05",
+      "relationship": "leads_to",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_03",
+      "to": "obj_04",
+      "relationship": "leads_to",
+      "tier": "CURRICULUM_INFERRED",
+      "and_group": null
+    }
+  ]
+}

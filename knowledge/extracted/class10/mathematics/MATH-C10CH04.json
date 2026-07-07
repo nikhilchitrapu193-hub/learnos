@@ -1,0 +1,119 @@
+{
+  "meta": {
+    "chapterCode": "MATH-C10CH04",
+    "subject": "mathematics",
+    "grade": 10,
+    "curriculum": "NCERT",
+    "source_document": "jemh104",
+    "extracted_at": "2026-07-07T00:00:00Z",
+    "extractor_version": "extract.mjs@v3"
+  },
+  "objects": [
+    {
+      "temp_id": "obj_01",
+      "concept_id": "MATH-C10CH04-001",
+      "canonical_name": "Quadratic Equation",
+      "aliases": [
+        "quadratic equations",
+        "ax^2+bx+c=0",
+        "second degree equation"
+      ],
+      "kind": "concept",
+      "verbatim_span": "QUADRATIC EQUATIONS",
+      "source_section": "Ch 4",
+      "definition": "A quadratic equation is of the form ax\u00b2+bx+c=0 where a\u22600; it has at most two solutions.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_02",
+      "concept_id": "MATH-C10CH04-002",
+      "canonical_name": "Solving by Factorisation",
+      "aliases": [
+        "factorisation method quadratic",
+        "splitting middle term"
+      ],
+      "kind": "procedure",
+      "verbatim_span": "factorisation",
+      "source_section": "Ch 4",
+      "definition": "Factorisation method: split the middle term so the quadratic factors into two linear factors.",
+      "difficulty": "hard",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_03",
+      "concept_id": "MATH-C10CH04-003",
+      "canonical_name": "Quadratic Formula",
+      "aliases": [
+        "quadratic formula",
+        "discriminant",
+        "b^2-4ac",
+        "completing the square"
+      ],
+      "kind": "procedure",
+      "verbatim_span": "quadratic formula",
+      "source_section": "Ch 4",
+      "definition": "Quadratic formula: x = (-b \u00b1 \u221a(b\u00b2-4ac)) / 2a gives the roots of any quadratic equation.",
+      "difficulty": "hard",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_04",
+      "concept_id": "MATH-C10CH04-004",
+      "canonical_name": "Discriminant",
+      "aliases": [
+        "discriminant",
+        "b^2-4ac",
+        "nature of roots"
+      ],
+      "kind": "concept",
+      "verbatim_span": "discriminant",
+      "source_section": "Ch 4",
+      "definition": "Discriminant D=b\u00b2-4ac: D>0 means two distinct real roots, D=0 means equal roots, D<0 means no real roots.",
+      "difficulty": "hard",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    }
+  ],
+  "edges": [
+    {
+      "from": "obj_01",
+      "to": "obj_02",
+      "relationship": "leads_to",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_01",
+      "to": "obj_03",
+      "relationship": "leads_to",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_04",
+      "to": "obj_03",
+      "relationship": "has_component",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_02",
+      "to": "obj_03",
+      "relationship": "sequential",
+      "tier": "CURRICULUM_INFERRED",
+      "and_group": null
+    }
+  ]
+}

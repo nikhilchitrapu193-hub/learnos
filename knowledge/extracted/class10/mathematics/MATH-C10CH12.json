@@ -1,0 +1,112 @@
+{
+  "meta": {
+    "chapterCode": "MATH-C10CH12",
+    "subject": "mathematics",
+    "grade": 10,
+    "curriculum": "NCERT",
+    "source_document": "jemh112",
+    "extracted_at": "2026-07-07T00:00:00Z",
+    "extractor_version": "extract.mjs@v3"
+  },
+  "objects": [
+    {
+      "temp_id": "obj_01",
+      "concept_id": "MATH-C10CH12-001",
+      "canonical_name": "Surface Area of Combination of Solids",
+      "aliases": [
+        "surface area combination",
+        "combined solids",
+        "joining 3D shapes"
+      ],
+      "kind": "procedure",
+      "verbatim_span": "SURFACE AREAS AND VOLUMES",
+      "source_section": "Ch 12",
+      "definition": "Surface area of combined solids is found by adding the visible areas of each component, subtracting hidden parts.",
+      "difficulty": "hard",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_02",
+      "concept_id": "MATH-C10CH12-002",
+      "canonical_name": "Volume of Combination of Solids",
+      "aliases": [
+        "volume combination",
+        "combined volume",
+        "total volume"
+      ],
+      "kind": "procedure",
+      "verbatim_span": "Volume of a Combination",
+      "source_section": "Ch 12",
+      "definition": "Volume of combined solids = sum of volumes of individual components.",
+      "difficulty": "medium",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_03",
+      "concept_id": "MATH-C10CH12-003",
+      "canonical_name": "Conversion of Solids",
+      "aliases": [
+        "melting reshaping",
+        "conversion of solids",
+        "volume conserved"
+      ],
+      "kind": "principle",
+      "verbatim_span": "e by scooping out a hemisphere from each end of a  solid cyl",
+      "source_section": "Ch 12",
+      "definition": "When a solid is melted and recast into another shape, the volume remains the same.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": false,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_04",
+      "concept_id": "MATH-C10CH12-004",
+      "canonical_name": "Frustum of a Cone",
+      "aliases": [
+        "frustum",
+        "cone cut",
+        "truncated cone"
+      ],
+      "kind": "concept",
+      "verbatim_span": "combinations of two or more of the basic so",
+      "source_section": "Ch 12",
+      "definition": "A frustum is the portion of a cone between two parallel planes cutting it, with two circular faces of different radii.",
+      "difficulty": "hard",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    }
+  ],
+  "edges": [
+    {
+      "from": "obj_01",
+      "to": "obj_02",
+      "relationship": "sequential",
+      "tier": "CURRICULUM_INFERRED",
+      "and_group": null
+    },
+    {
+      "from": "obj_03",
+      "to": "obj_02",
+      "relationship": "prerequisite",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_04",
+      "to": "obj_01",
+      "relationship": "leads_to",
+      "tier": "CURRICULUM_INFERRED",
+      "and_group": null
+    }
+  ]
+}

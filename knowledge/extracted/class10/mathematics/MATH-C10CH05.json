@@ -1,0 +1,93 @@
+{
+  "meta": {
+    "chapterCode": "MATH-C10CH05",
+    "subject": "mathematics",
+    "grade": 10,
+    "curriculum": "NCERT",
+    "source_document": "jemh105",
+    "extracted_at": "2026-07-07T00:00:00Z",
+    "extractor_version": "extract.mjs@v3"
+  },
+  "objects": [
+    {
+      "temp_id": "obj_01",
+      "concept_id": "MATH-C10CH05-001",
+      "canonical_name": "Arithmetic Progression",
+      "aliases": [
+        "AP",
+        "arithmetic progression",
+        "common difference"
+      ],
+      "kind": "concept",
+      "verbatim_span": "ARITHMETIC PROGRESSIONS",
+      "source_section": "Ch 5",
+      "definition": "An AP is a sequence where each term after the first differs from the previous by a constant common difference d.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_02",
+      "concept_id": "MATH-C10CH05-002",
+      "canonical_name": "nth Term of AP",
+      "aliases": [
+        "nth term AP",
+        "Tn=a+(n-1)d",
+        "general term"
+      ],
+      "kind": "procedure",
+      "verbatim_span": "nth term",
+      "source_section": "Ch 5",
+      "definition": "nth term of AP: a\u2099 = a + (n-1)d, where a is the first term and d is the common difference.",
+      "difficulty": "medium",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_03",
+      "concept_id": "MATH-C10CH05-003",
+      "canonical_name": "Sum of n Terms of AP",
+      "aliases": [
+        "sum of AP",
+        "Sn",
+        "sum of arithmetic progression"
+      ],
+      "kind": "procedure",
+      "verbatim_span": "nique to find the sum of the first _n_ terms of an AP : \n\n_a_ , _a_ +",
+      "source_section": "Ch 5",
+      "definition": "Sum of n terms: S\u2099 = n/2[2a + (n-1)d] = n/2(first term + last term).",
+      "difficulty": "hard",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    }
+  ],
+  "edges": [
+    {
+      "from": "obj_01",
+      "to": "obj_02",
+      "relationship": "leads_to",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_02",
+      "to": "obj_03",
+      "relationship": "leads_to",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_01",
+      "to": "obj_03",
+      "relationship": "prerequisite",
+      "tier": "EXPLICIT",
+      "and_group": null
+    }
+  ]
+}

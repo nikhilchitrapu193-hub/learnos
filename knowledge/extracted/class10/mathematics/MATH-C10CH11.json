@@ -1,0 +1,86 @@
+{
+  "meta": {
+    "chapterCode": "MATH-C10CH11",
+    "subject": "mathematics",
+    "grade": 10,
+    "curriculum": "NCERT",
+    "source_document": "jemh111",
+    "extracted_at": "2026-07-07T00:00:00Z",
+    "extractor_version": "extract.mjs@v3"
+  },
+  "objects": [
+    {
+      "temp_id": "obj_01",
+      "concept_id": "MATH-C10CH11-001",
+      "canonical_name": "Area of Circle",
+      "aliases": [
+        "area of circle",
+        "\u03c0r\u00b2",
+        "circle area formula"
+      ],
+      "kind": "procedure",
+      "verbatim_span": "AREAS RELATED",
+      "source_section": "Ch 11",
+      "definition": "Area of a circle = \u03c0r\u00b2, where r is the radius.",
+      "difficulty": "easy",
+      "bloom_level": "remember",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_02",
+      "concept_id": "MATH-C10CH11-002",
+      "canonical_name": "Area of Sector",
+      "aliases": [
+        "sector area",
+        "angle/360 \u00d7 \u03c0r\u00b2",
+        "sector of circle"
+      ],
+      "kind": "procedure",
+      "verbatim_span": "sector",
+      "source_section": "Ch 11",
+      "definition": "Area of sector = (\u03b8/360\u00b0) \u00d7 \u03c0r\u00b2, where \u03b8 is the angle of the sector.",
+      "difficulty": "medium",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_03",
+      "concept_id": "MATH-C10CH11-003",
+      "canonical_name": "Area of Segment",
+      "aliases": [
+        "segment area",
+        "area of segment",
+        "circle segment"
+      ],
+      "kind": "procedure",
+      "verbatim_span": "segment",
+      "source_section": "Ch 11",
+      "definition": "Area of segment = Area of sector \u2212 Area of triangle formed by the two radii and the chord.",
+      "difficulty": "hard",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    }
+  ],
+  "edges": [
+    {
+      "from": "obj_01",
+      "to": "obj_02",
+      "relationship": "prerequisite",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_02",
+      "to": "obj_03",
+      "relationship": "prerequisite",
+      "tier": "EXPLICIT",
+      "and_group": null
+    }
+  ]
+}
