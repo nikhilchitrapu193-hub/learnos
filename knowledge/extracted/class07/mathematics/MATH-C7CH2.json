@@ -1,0 +1,114 @@
+{
+  "meta": {
+    "chapterCode": "MATH-C7CH2",
+    "subject": "mathematics",
+    "grade": 7,
+    "curriculum": "NCERT",
+    "source_document": "gegp102",
+    "extracted_at": "2026-07-07T00:00:00Z",
+    "extractor_version": "extract.mjs@v3"
+  },
+  "objects": [
+    {
+      "temp_id": "obj_01",
+      "concept_id": "MATH-C7CH2-001",
+      "canonical_name": "Arithmetic Expression",
+      "aliases": [
+        "arithmetic expressions",
+        "numerical expressions",
+        "math expressions"
+      ],
+      "kind": "concept",
+      "verbatim_span": "Simple Expressions",
+      "source_section": "2.1 Simple Expressions",
+      "definition": "An arithmetic expression is a combination of numbers and operations that represents a value.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_02",
+      "concept_id": "MATH-C7CH2-002",
+      "canonical_name": "Order of Operations",
+      "aliases": [
+        "BODMAS",
+        "PEMDAS",
+        "order of operations",
+        "brackets division multiplication"
+      ],
+      "kind": "principle",
+      "verbatim_span": "nd the value of this expression to be 50. He multiplied 5 and",
+      "source_section": "2.1 Simple Expressions",
+      "definition": "Order of operations (BODMAS) defines the sequence: Brackets, Orders, Division, Multiplication, Addition, Subtraction.",
+      "difficulty": "medium",
+      "bloom_level": "apply",
+      "fits_cleanly": false,
+      "verdict": "",
+      "note": "principle \u2014 a rule governing expression evaluation",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_03",
+      "concept_id": "MATH-C7CH2-003",
+      "canonical_name": "Evaluating Expressions",
+      "aliases": [
+        "evaluate expression",
+        "simplify expression",
+        "calculate expression"
+      ],
+      "kind": "skill",
+      "verbatim_span": "number it evaluates to. For example, the value of",
+      "source_section": "2.1 Simple Expressions",
+      "definition": "Evaluating an expression means computing its numerical value by applying operations in the correct order.",
+      "difficulty": "medium",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_04",
+      "concept_id": "MATH-C7CH2-004",
+      "canonical_name": "Brackets in Expressions",
+      "aliases": [
+        "parentheses",
+        "brackets",
+        "grouping in expressions"
+      ],
+      "kind": "concept",
+      "verbatim_span": "Just as punctuation marks are used to resolve confusi",
+      "source_section": "2.1 Simple Expressions",
+      "definition": "Brackets group parts of an expression to be evaluated first, overriding default order of operations.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    }
+  ],
+  "edges": [
+    {
+      "from": "obj_02",
+      "to": "obj_03",
+      "relationship": "prerequisite",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_04",
+      "to": "obj_02",
+      "relationship": "has_component",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_01",
+      "to": "obj_03",
+      "relationship": "prerequisite",
+      "tier": "EXPLICIT",
+      "and_group": null
+    }
+  ]
+}

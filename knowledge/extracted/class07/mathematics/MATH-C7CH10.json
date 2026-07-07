@@ -1,0 +1,110 @@
+{
+  "meta": {
+    "chapterCode": "MATH-C7CH10",
+    "subject": "mathematics",
+    "grade": 7,
+    "curriculum": "NCERT",
+    "source_document": "gegp202",
+    "extracted_at": "2026-07-07T00:00:00Z",
+    "extractor_version": "extract.mjs@v3"
+  },
+  "objects": [
+    {
+      "temp_id": "obj_01",
+      "concept_id": "MATH-C7CH10-001",
+      "canonical_name": "Addition of Integers",
+      "aliases": [
+        "adding integers",
+        "integer addition rules"
+      ],
+      "kind": "procedure",
+      "verbatim_span": "A Quick Recap of Integers",
+      "source_section": "2.1 A Quick Recap",
+      "definition": "When adding integers: same signs add and keep; different signs subtract and take the sign of the larger.",
+      "difficulty": "medium",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_02",
+      "concept_id": "MATH-C7CH10-002",
+      "canonical_name": "Subtraction of Integers",
+      "aliases": [
+        "subtracting integers",
+        "integer subtraction"
+      ],
+      "kind": "procedure",
+      "verbatim_span": "subtraction of integers",
+      "source_section": "Ch 10",
+      "definition": "Subtracting an integer is the same as adding its additive inverse.",
+      "difficulty": "medium",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_03",
+      "concept_id": "MATH-C7CH10-003",
+      "canonical_name": "Multiplication of Integers",
+      "aliases": [
+        "multiplying integers",
+        "integer multiplication rules",
+        "negative times negative"
+      ],
+      "kind": "procedure",
+      "verbatim_span": "Multiplication of Integers",
+      "source_section": "Ch 10",
+      "definition": "Multiplying integers: same signs give positive; different signs give negative.",
+      "difficulty": "medium",
+      "bloom_level": "apply",
+      "fits_cleanly": false,
+      "verdict": "",
+      "note": "principle embedded in procedure",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_04",
+      "concept_id": "MATH-C7CH10-004",
+      "canonical_name": "Division of Integers",
+      "aliases": [
+        "dividing integers",
+        "integer division"
+      ],
+      "kind": "procedure",
+      "verbatim_span": "Division of Integers",
+      "source_section": "Ch 10",
+      "definition": "Dividing integers: same signs give positive quotient; different signs give negative quotient.",
+      "difficulty": "medium",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    }
+  ],
+  "edges": [
+    {
+      "from": "obj_01",
+      "to": "obj_02",
+      "relationship": "sequential",
+      "tier": "CURRICULUM_INFERRED",
+      "and_group": null
+    },
+    {
+      "from": "obj_02",
+      "to": "obj_03",
+      "relationship": "sequential",
+      "tier": "CURRICULUM_INFERRED",
+      "and_group": null
+    },
+    {
+      "from": "obj_03",
+      "to": "obj_04",
+      "relationship": "sequential",
+      "tier": "CURRICULUM_INFERRED",
+      "and_group": null
+    }
+  ]
+}

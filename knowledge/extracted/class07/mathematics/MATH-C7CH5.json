@@ -1,0 +1,143 @@
+{
+  "meta": {
+    "chapterCode": "MATH-C7CH5",
+    "subject": "mathematics",
+    "grade": 7,
+    "curriculum": "NCERT",
+    "source_document": "gegp105",
+    "extracted_at": "2026-07-07T00:00:00Z",
+    "extractor_version": "extract.mjs@v3"
+  },
+  "objects": [
+    {
+      "temp_id": "obj_01",
+      "concept_id": "MATH-C7CH5-001",
+      "canonical_name": "Parallel Lines",
+      "aliases": [
+        "parallel lines",
+        "lines that never meet"
+      ],
+      "kind": "concept",
+      "verbatim_span": "Parallel and Intersecting Lines",
+      "source_section": "Ch 5",
+      "definition": "Parallel lines lie in the same plane and never intersect, always the same distance apart.",
+      "difficulty": "easy",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_02",
+      "concept_id": "MATH-C7CH5-002",
+      "canonical_name": "Intersecting Lines",
+      "aliases": [
+        "intersecting lines",
+        "lines that cross",
+        "transversal"
+      ],
+      "kind": "concept",
+      "verbatim_span": "Intersecting Lines",
+      "source_section": "Ch 5",
+      "definition": "Intersecting lines cross at exactly one point.",
+      "difficulty": "easy",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_03",
+      "concept_id": "MATH-C7CH5-003",
+      "canonical_name": "Transversal",
+      "aliases": [
+        "transversal line",
+        "line crossing parallels"
+      ],
+      "kind": "concept",
+      "verbatim_span": "transversal",
+      "source_section": "Ch 5",
+      "definition": "A transversal is a line that crosses two or more other lines at distinct points.",
+      "difficulty": "medium",
+      "bloom_level": "remember",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_04",
+      "concept_id": "MATH-C7CH5-004",
+      "canonical_name": "Corresponding Angles",
+      "aliases": [
+        "corresponding angles",
+        "angles in same position",
+        "F angles"
+      ],
+      "kind": "concept",
+      "verbatim_span": "corresponding angles",
+      "source_section": "Ch 5",
+      "definition": "Corresponding angles are formed when a transversal crosses parallel lines; they are equal.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_05",
+      "concept_id": "MATH-C7CH5-005",
+      "canonical_name": "Alternate Angles",
+      "aliases": [
+        "alternate interior angles",
+        "Z angles",
+        "alternate angles"
+      ],
+      "kind": "concept",
+      "verbatim_span": "alternate angles",
+      "source_section": "Ch 5",
+      "definition": "Alternate angles are formed on opposite sides of a transversal crossing parallel lines; they are equal.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    }
+  ],
+  "edges": [
+    {
+      "from": "obj_01",
+      "to": "obj_03",
+      "relationship": "prerequisite",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_02",
+      "to": "obj_03",
+      "relationship": "prerequisite",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_03",
+      "to": "obj_04",
+      "relationship": "leads_to",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_03",
+      "to": "obj_05",
+      "relationship": "leads_to",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_01",
+      "to": "obj_04",
+      "relationship": "prerequisite",
+      "tier": "EXPLICIT",
+      "and_group": null
+    }
+  ]
+}

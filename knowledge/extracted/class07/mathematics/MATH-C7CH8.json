@@ -1,0 +1,110 @@
+{
+  "meta": {
+    "chapterCode": "MATH-C7CH8",
+    "subject": "mathematics",
+    "grade": 7,
+    "curriculum": "NCERT",
+    "source_document": "gegp108",
+    "extracted_at": "2026-07-07T00:00:00Z",
+    "extractor_version": "extract.mjs@v3"
+  },
+  "objects": [
+    {
+      "temp_id": "obj_01",
+      "concept_id": "MATH-C7CH8-001",
+      "canonical_name": "Multiplication of Fractions",
+      "aliases": [
+        "multiplying fractions",
+        "fraction multiplication"
+      ],
+      "kind": "procedure",
+      "verbatim_span": "Multiplication of Fractions",
+      "source_section": "8.1 Multiplication of Fractions",
+      "definition": "To multiply fractions, multiply numerators together and denominators together.",
+      "difficulty": "medium",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_02",
+      "concept_id": "MATH-C7CH8-002",
+      "canonical_name": "Division of Fractions",
+      "aliases": [
+        "dividing fractions",
+        "fraction division",
+        "reciprocal"
+      ],
+      "kind": "procedure",
+      "verbatim_span": "Division of Fractions",
+      "source_section": "8.2 Division of Fractions",
+      "definition": "To divide by a fraction, multiply by its reciprocal (flip the second fraction).",
+      "difficulty": "medium",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_03",
+      "concept_id": "MATH-C7CH8-003",
+      "canonical_name": "Reciprocal",
+      "aliases": [
+        "reciprocal of a fraction",
+        "multiplicative inverse",
+        "flip fraction"
+      ],
+      "kind": "concept",
+      "verbatim_span": "reciprocal",
+      "source_section": "8.2 Division of Fractions",
+      "definition": "The reciprocal of a fraction a/b is b/a; multiplying a fraction by its reciprocal gives 1.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_04",
+      "concept_id": "MATH-C7CH8-004",
+      "canonical_name": "Fraction of a Fraction",
+      "aliases": [
+        "fraction of fraction",
+        "part of a part"
+      ],
+      "kind": "concept",
+      "verbatim_span": "gets filled. How much of the tank is filled if the tap is open for \n\n   - <u>1</",
+      "source_section": "8.1 Multiplication of Fractions",
+      "definition": "Finding a fraction of a fraction means multiplying the two fractions together.",
+      "difficulty": "medium",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    }
+  ],
+  "edges": [
+    {
+      "from": "obj_03",
+      "to": "obj_02",
+      "relationship": "prerequisite",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_04",
+      "to": "obj_01",
+      "relationship": "leads_to",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_01",
+      "to": "obj_02",
+      "relationship": "sequential",
+      "tier": "CURRICULUM_INFERRED",
+      "and_group": null
+    }
+  ]
+}

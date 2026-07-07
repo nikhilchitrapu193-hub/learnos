@@ -1,0 +1,110 @@
+{
+  "meta": {
+    "chapterCode": "MATH-C7CH3",
+    "subject": "mathematics",
+    "grade": 7,
+    "curriculum": "NCERT",
+    "source_document": "gegp103",
+    "extracted_at": "2026-07-07T00:00:00Z",
+    "extractor_version": "extract.mjs@v3"
+  },
+  "objects": [
+    {
+      "temp_id": "obj_01",
+      "concept_id": "MATH-C7CH3-001",
+      "canonical_name": "Decimal Number",
+      "aliases": [
+        "decimals",
+        "decimal notation",
+        "numbers with decimal point"
+      ],
+      "kind": "concept",
+      "verbatim_span": "PEEK BEYOND THE POINT \n\n\n\n### **3.1 The Need for Smaller Uni",
+      "source_section": "3.1 The Need for Small Numbers",
+      "definition": "A decimal number uses a decimal point to represent values smaller than one.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_02",
+      "concept_id": "MATH-C7CH3-002",
+      "canonical_name": "Tenths and Hundredths",
+      "aliases": [
+        "tenths",
+        "hundredths",
+        "decimal place value"
+      ],
+      "kind": "concept",
+      "verbatim_span": "We read 2 10<sup>cm as</sup><sup>**two and seven-tenth centim",
+      "source_section": "3.1 The Need for Small Numbers",
+      "definition": "Tenths (0.1) and hundredths (0.01) are the first two decimal places to the right of the decimal point.",
+      "difficulty": "medium",
+      "bloom_level": "remember",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_03",
+      "concept_id": "MATH-C7CH3-003",
+      "canonical_name": "Comparing Decimals",
+      "aliases": [
+        "compare decimals",
+        "ordering decimals"
+      ],
+      "kind": "skill",
+      "verbatim_span": "r><!-- End of picture text -->\n\nObser",
+      "source_section": "Ch 3",
+      "definition": "Decimals are compared digit by digit from left to right after the decimal point.",
+      "difficulty": "medium",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_04",
+      "concept_id": "MATH-C7CH3-004",
+      "canonical_name": "Decimals on Number Line",
+      "aliases": [
+        "decimal number line",
+        "locating decimals"
+      ],
+      "kind": "representation",
+      "verbatim_span": "paise) \n\n|10 p = ___________<br>_________ = \u20b9 0.50",
+      "source_section": "Ch 3",
+      "definition": "Decimal numbers can be located on a number line by subdividing unit intervals into tenths.",
+      "difficulty": "medium",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    }
+  ],
+  "edges": [
+    {
+      "from": "obj_02",
+      "to": "obj_01",
+      "relationship": "has_component",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_01",
+      "to": "obj_03",
+      "relationship": "leads_to",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_01",
+      "to": "obj_04",
+      "relationship": "leads_to",
+      "tier": "EXPLICIT",
+      "and_group": null
+    }
+  ]
+}

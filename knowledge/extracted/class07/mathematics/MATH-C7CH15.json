@@ -1,0 +1,87 @@
+{
+  "meta": {
+    "chapterCode": "MATH-C7CH15",
+    "subject": "mathematics",
+    "grade": 7,
+    "curriculum": "NCERT",
+    "source_document": "gegp207",
+    "extracted_at": "2026-07-07T00:00:00Z",
+    "extractor_version": "extract.mjs@v3"
+  },
+  "objects": [
+    {
+      "temp_id": "obj_01",
+      "concept_id": "MATH-C7CH15-001",
+      "canonical_name": "Pattern to Formula",
+      "aliases": [
+        "pattern generalisation",
+        "nth term",
+        "formula from pattern"
+      ],
+      "kind": "skill",
+      "verbatim_span": "Matchstick Pattern",
+      "source_section": "Ch 15",
+      "definition": "Generalising a visual pattern into an algebraic formula \u2014 the core of early algebra.",
+      "difficulty": "hard",
+      "bloom_level": "create",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_02",
+      "concept_id": "MATH-C7CH15-002",
+      "canonical_name": "Linear Pattern",
+      "aliases": [
+        "linear sequence",
+        "arithmetic pattern",
+        "constant difference"
+      ],
+      "kind": "concept",
+      "verbatim_span": "Matchstick Pattern",
+      "source_section": "Ch 15",
+      "definition": "A linear pattern increases by a constant amount each step, expressible as an + b.",
+      "difficulty": "medium",
+      "bloom_level": "analyse",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_03",
+      "concept_id": "MATH-C7CH15-003",
+      "canonical_name": "Generalisation",
+      "aliases": [
+        "generalising patterns",
+        "algebra from patterns",
+        "generalisation in mathematics"
+      ],
+      "kind": "principle",
+      "verbatim_span": ". \n\n183 \n\n_Ganita Prakash_ <u>|</u> _Grade 7_ <u>|</u> _Part",
+      "source_section": "Ch 15",
+      "definition": "Generalisation is the process of finding a rule that works for all cases of a pattern.",
+      "difficulty": "hard",
+      "bloom_level": "evaluate",
+      "fits_cleanly": false,
+      "verdict": "",
+      "note": "principle \u2014 the meta-skill of algebra",
+      "span_found_in_source": true
+    }
+  ],
+  "edges": [
+    {
+      "from": "obj_02",
+      "to": "obj_01",
+      "relationship": "prerequisite",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_01",
+      "to": "obj_03",
+      "relationship": "leads_to",
+      "tier": "EXPLICIT",
+      "and_group": null
+    }
+  ]
+}

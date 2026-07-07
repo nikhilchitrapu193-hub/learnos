@@ -1,0 +1,114 @@
+{
+  "meta": {
+    "chapterCode": "MATH-C7CH6",
+    "subject": "mathematics",
+    "grade": 7,
+    "curriculum": "NCERT",
+    "source_document": "gegp106",
+    "extracted_at": "2026-07-07T00:00:00Z",
+    "extractor_version": "extract.mjs@v3"
+  },
+  "objects": [
+    {
+      "temp_id": "obj_01",
+      "concept_id": "MATH-C7CH6-001",
+      "canonical_name": "Divisibility",
+      "aliases": [
+        "divisibility rules",
+        "divisible by",
+        "divisibility tests"
+      ],
+      "kind": "concept",
+      "verbatim_span": "**6.1 Numbers Tell us Things** \n\nWhat do the numbers in the figure below tell us",
+      "source_section": "6.1 Numbers Tell us Things",
+      "definition": "Divisibility determines whether one number divides another exactly with no remainder.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_02",
+      "concept_id": "MATH-C7CH6-002",
+      "canonical_name": "Greatest Common Divisor",
+      "aliases": [
+        "GCD",
+        "HCF",
+        "highest common factor",
+        "greatest common factor"
+      ],
+      "kind": "concept",
+      "verbatim_span": "_n_ + 4, which could have either odd or even parity. \n\nThe",
+      "source_section": "Ch 6",
+      "definition": "The GCD (or HCF) of two numbers is the largest number that divides both exactly.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_03",
+      "concept_id": "MATH-C7CH6-003",
+      "canonical_name": "Lowest Common Multiple",
+      "aliases": [
+        "LCM",
+        "least common multiple",
+        "lowest common multiple"
+      ],
+      "kind": "concept",
+      "verbatim_span": "ers are missing. \n\nAre there expressions using which we can",
+      "source_section": "Ch 6",
+      "definition": "The LCM of two numbers is the smallest number divisible by both.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_04",
+      "concept_id": "MATH-C7CH6-004",
+      "canonical_name": "Cryptarithmetic",
+      "aliases": [
+        "cryptarithmetic",
+        "number puzzles",
+        "digits in puzzles"
+      ],
+      "kind": "UNCLEAR",
+      "verbatim_span": "2 \n\nLet us look at one more example shown on the right. HMM Here K2 means that t",
+      "source_section": "Ch 6",
+      "definition": "Cryptarithmetic puzzles replace digits with letters to create arithmetic problems to solve.",
+      "difficulty": "hard",
+      "bloom_level": "analyse",
+      "fits_cleanly": false,
+      "verdict": "",
+      "note": "puzzle/enrichment content \u2014 no clean kind",
+      "span_found_in_source": true
+    }
+  ],
+  "edges": [
+    {
+      "from": "obj_01",
+      "to": "obj_02",
+      "relationship": "leads_to",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_01",
+      "to": "obj_03",
+      "relationship": "leads_to",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_02",
+      "to": "obj_04",
+      "relationship": "prerequisite",
+      "tier": "CURRICULUM_INFERRED",
+      "and_group": null
+    }
+  ]
+}

@@ -1,0 +1,118 @@
+{
+  "meta": {
+    "chapterCode": "MATH-C7CH4",
+    "subject": "mathematics",
+    "grade": 7,
+    "curriculum": "NCERT",
+    "source_document": "gegp104",
+    "extracted_at": "2026-07-07T00:00:00Z",
+    "extractor_version": "extract.mjs@v3"
+  },
+  "objects": [
+    {
+      "temp_id": "obj_01",
+      "concept_id": "MATH-C7CH4-001",
+      "canonical_name": "Variable",
+      "aliases": [
+        "letter number",
+        "variable in algebra",
+        "unknown",
+        "letternumber"
+      ],
+      "kind": "concept",
+      "verbatim_span": "ion of Letter-Numbers** \n\nIn this chapter we sh",
+      "source_section": "4.1 The Notion of Letter-Number",
+      "definition": "A variable (letter-number) is a symbol representing an unknown or changing quantity.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_02",
+      "concept_id": "MATH-C7CH4-002",
+      "canonical_name": "Algebraic Expression",
+      "aliases": [
+        "algebraic expressions",
+        "expression with variables"
+      ],
+      "kind": "concept",
+      "verbatim_span": "Expressions Using Letter-Numbers",
+      "source_section": "Ch 4",
+      "definition": "An algebraic expression combines variables and numbers using arithmetic operations.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_03",
+      "concept_id": "MATH-C7CH4-003",
+      "canonical_name": "Equation",
+      "aliases": [
+        "equations",
+        "algebraic equation",
+        "solving equations"
+      ],
+      "kind": "concept",
+      "verbatim_span": "of Letter-Numbers** \n\nIn this chapter we sh",
+      "source_section": "Ch 4",
+      "definition": "An equation states that two expressions are equal, often used to find the value of a variable.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_04",
+      "concept_id": "MATH-C7CH4-004",
+      "canonical_name": "Substitution",
+      "aliases": [
+        "substitution in algebra",
+        "evaluating algebraic expressions"
+      ],
+      "kind": "skill",
+      "verbatim_span": "(or formula) to find the total amount to be paid for 7 cocon",
+      "source_section": "Ch 4",
+      "definition": "Substitution replaces a variable with a number to evaluate an algebraic expression.",
+      "difficulty": "medium",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    }
+  ],
+  "edges": [
+    {
+      "from": "obj_01",
+      "to": "obj_02",
+      "relationship": "has_component",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_02",
+      "to": "obj_03",
+      "relationship": "leads_to",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_01",
+      "to": "obj_04",
+      "relationship": "leads_to",
+      "tier": "CURRICULUM_INFERRED",
+      "and_group": null
+    },
+    {
+      "from": "obj_02",
+      "to": "obj_04",
+      "relationship": "prerequisite",
+      "tier": "EXPLICIT",
+      "and_group": null
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "meta": {
+    "chapterCode": "MATH-C7CH9",
+    "subject": "mathematics",
+    "grade": 7,
+    "curriculum": "NCERT",
+    "source_document": "gegp201",
+    "extracted_at": "2026-07-07T00:00:00Z",
+    "extractor_version": "extract.mjs@v3"
+  },
+  "objects": [
+    {
+      "temp_id": "obj_01",
+      "concept_id": "MATH-C7CH9-001",
+      "canonical_name": "Congruence",
+      "aliases": [
+        "congruent shapes",
+        "geometric twins",
+        "congruent figures"
+      ],
+      "kind": "concept",
+      "verbatim_span": "Geometric Twins",
+      "source_section": "1.1 Geometric Twins",
+      "definition": "Two figures are congruent if they have exactly the same shape and size.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_02",
+      "concept_id": "MATH-C7CH9-002",
+      "canonical_name": "Congruence of Triangles",
+      "aliases": [
+        "triangle congruence",
+        "SSS SAS ASA",
+        "congruent triangles"
+      ],
+      "kind": "principle",
+      "verbatim_span": "congruent triangles",
+      "source_section": "Ch 9",
+      "definition": "Two triangles are congruent if corresponding sides and angles are equal; tested by SSS, SAS, ASA.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": false,
+      "verdict": "",
+      "note": "principle \u2014 congruence conditions",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_03",
+      "concept_id": "MATH-C7CH9-003",
+      "canonical_name": "SSS Congruence Rule",
+      "aliases": [
+        "side side side",
+        "SSS rule",
+        "three sides congruence"
+      ],
+      "kind": "principle",
+      "verbatim_span": "hus, we have the following result: \n\n**If two triangles have the same sidelength",
+      "source_section": "Ch 9",
+      "definition": "Two triangles are congruent if all three pairs of corresponding sides are equal (SSS).",
+      "difficulty": "medium",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    }
+  ],
+  "edges": [
+    {
+      "from": "obj_01",
+      "to": "obj_02",
+      "relationship": "leads_to",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_02",
+      "to": "obj_03",
+      "relationship": "has_component",
+      "tier": "EXPLICIT",
+      "and_group": null
+    }
+  ]
+}

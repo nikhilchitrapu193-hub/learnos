@@ -1,0 +1,110 @@
+{
+  "meta": {
+    "chapterCode": "MATH-C7CH11",
+    "subject": "mathematics",
+    "grade": 7,
+    "curriculum": "NCERT",
+    "source_document": "gegp203",
+    "extracted_at": "2026-07-07T00:00:00Z",
+    "extractor_version": "extract.mjs@v3"
+  },
+  "objects": [
+    {
+      "temp_id": "obj_01",
+      "concept_id": "MATH-C7CH11-001",
+      "canonical_name": "Prime Numbers Advanced",
+      "aliases": [
+        "prime number properties",
+        "infinite primes",
+        "prime number theory"
+      ],
+      "kind": "concept",
+      "verbatim_span": "Primes",
+      "source_section": "Ch 11 Primes",
+      "definition": "An exploration of prime number properties, infinitude of primes, and patterns in prime distribution.",
+      "difficulty": "hard",
+      "bloom_level": "analyse",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_02",
+      "concept_id": "MATH-C7CH11-002",
+      "canonical_name": "Twin Primes",
+      "aliases": [
+        "twin primes",
+        "prime pairs differing by 2"
+      ],
+      "kind": "concept",
+      "verbatim_span": "s of 96 and 121. \n\n96 = 2 \u00d7 2 \u00d7 2 \u00d7 2 \u00d7 2 \u00d7 3 \n\n121 = 11 \u00d7 1",
+      "source_section": "Ch 11 Primes",
+      "definition": "Twin primes are pairs of primes differing by 2, e.g. (3,5), (5,7), (11,13).",
+      "difficulty": "hard",
+      "bloom_level": "analyse",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_03",
+      "concept_id": "MATH-C7CH11-003",
+      "canonical_name": "Goldbach Conjecture",
+      "aliases": [
+        "goldbach",
+        "every even number is sum of two primes"
+      ],
+      "kind": "concept",
+      "verbatim_span": "s of 96 and 121. \n\n96 = 2 \u00d7 2 \u00d7 2 \u00d7 2 \u00d7 2 \u00d7 3 \n\n121 = 11 \u00d7 1",
+      "source_section": "Ch 11 Primes",
+      "definition": "Goldbach's conjecture states every even number greater than 2 is the sum of two primes.",
+      "difficulty": "hard",
+      "bloom_level": "analyse",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_04",
+      "concept_id": "MATH-C7CH11-004",
+      "canonical_name": "Sieve of Eratosthenes",
+      "aliases": [
+        "sieve of eratosthenes",
+        "finding primes",
+        "sieve method"
+      ],
+      "kind": "procedure",
+      "verbatim_span": "Sieve of Eratosthenes",
+      "source_section": "Ch 11 Primes",
+      "definition": "The Sieve of Eratosthenes is a procedure for finding all primes up to a given number by eliminating multiples.",
+      "difficulty": "medium",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    }
+  ],
+  "edges": [
+    {
+      "from": "obj_01",
+      "to": "obj_02",
+      "relationship": "leads_to",
+      "tier": "CURRICULUM_INFERRED",
+      "and_group": null
+    },
+    {
+      "from": "obj_01",
+      "to": "obj_03",
+      "relationship": "leads_to",
+      "tier": "CURRICULUM_INFERRED",
+      "and_group": null
+    },
+    {
+      "from": "obj_04",
+      "to": "obj_01",
+      "relationship": "leads_to",
+      "tier": "EXPLICIT",
+      "and_group": null
+    }
+  ]
+}

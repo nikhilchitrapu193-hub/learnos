@@ -1,0 +1,104 @@
+{
+  "meta": {
+    "chapterCode": "MATH-C7CH1",
+    "subject": "mathematics",
+    "grade": 7,
+    "curriculum": "NCERT",
+    "source_document": "gegp101",
+    "extracted_at": "2026-07-07T00:00:00Z",
+    "extractor_version": "extract.mjs@v3"
+  },
+  "objects": [
+    {
+      "temp_id": "obj_01",
+      "concept_id": "MATH-C7CH1-001",
+      "canonical_name": "Large Numbers",
+      "aliases": [
+        "large numbers",
+        "lakh crore",
+        "numbers in lakhs crores"
+      ],
+      "kind": "concept",
+      "verbatim_span": "Large Numbers Around Us",
+      "source_section": "Ch 1",
+      "definition": "Large numbers (lakhs, crores) are used to represent populations, distances and quantities in everyday life.",
+      "difficulty": "easy",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_02",
+      "concept_id": "MATH-C7CH1-002",
+      "canonical_name": "Place Value System",
+      "aliases": [
+        "place value",
+        "Indian place value",
+        "ones tens hundreds"
+      ],
+      "kind": "concept",
+      "verbatim_span": "The largest 3-digit number is 999",
+      "source_section": "Ch 1",
+      "definition": "The place value system assigns value to digits based on their position \u2014 ones, tens, hundreds, thousands, lakhs, crores.",
+      "difficulty": "easy",
+      "bloom_level": "remember",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_03",
+      "concept_id": "MATH-C7CH1-003",
+      "canonical_name": "Estimation",
+      "aliases": [
+        "estimation",
+        "rounding",
+        "approximate values"
+      ],
+      "kind": "skill",
+      "verbatim_span": "get a better sense of their size when we compare them with something familiar",
+      "source_section": "Getting a Feel of Large Numbers",
+      "definition": "Estimation is the skill of finding approximate values by comparing with known quantities.",
+      "difficulty": "medium",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_04",
+      "concept_id": "MATH-C7CH1-004",
+      "canonical_name": "Roman Numerals",
+      "aliases": [
+        "roman numerals",
+        "roman number system"
+      ],
+      "kind": "concept",
+      "verbatim_span": "10,00,000 button ten times? What numb",
+      "source_section": "Ch 1",
+      "definition": "Roman numerals are an ancient number system using letters I, V, X, L, C, D, M.",
+      "difficulty": "easy",
+      "bloom_level": "remember",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    }
+  ],
+  "edges": [
+    {
+      "from": "obj_02",
+      "to": "obj_01",
+      "relationship": "prerequisite",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_02",
+      "to": "obj_03",
+      "relationship": "leads_to",
+      "tier": "CURRICULUM_INFERRED",
+      "and_group": null
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "meta": {
+    "chapterCode": "MATH-C7CH7",
+    "subject": "mathematics",
+    "grade": 7,
+    "curriculum": "NCERT",
+    "source_document": "gegp107",
+    "extracted_at": "2026-07-07T00:00:00Z",
+    "extractor_version": "extract.mjs@v3"
+  },
+  "objects": [
+    {
+      "temp_id": "obj_01",
+      "concept_id": "MATH-C7CH7-001",
+      "canonical_name": "Triangle",
+      "aliases": [
+        "triangles",
+        "three-sided polygon"
+      ],
+      "kind": "concept",
+      "verbatim_span": "A triangle is the most basic closed shape. As we know, it consists of: \n\n- thr",
+      "source_section": "Ch 7",
+      "definition": "A triangle is the simplest polygon, formed by three line segments connecting three non-collinear points.",
+      "difficulty": "easy",
+      "bloom_level": "remember",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_02",
+      "concept_id": "MATH-C7CH7-002",
+      "canonical_name": "Angle Sum Property of Triangle",
+      "aliases": [
+        "angles of a triangle sum to 180",
+        "triangle angle sum"
+      ],
+      "kind": "principle",
+      "verbatim_span": "YAC and \u2220 BAC together form 180\u00b0. So \n\n\n\n\n\n\n\nThus, \u2220 BAC = 60\u00b0 \n\nNow construct a",
+      "source_section": "Ch 7",
+      "definition": "The three angles of any triangle always sum to 180 degrees.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": false,
+      "verdict": "",
+      "note": "principle confirmed",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_03",
+      "concept_id": "MATH-C7CH7-003",
+      "canonical_name": "Types of Triangles",
+      "aliases": [
+        "equilateral triangle",
+        "isosceles triangle",
+        "scalene triangle",
+        "acute triangle",
+        "obtuse triangle"
+      ],
+      "kind": "taxonomy",
+      "verbatim_span": "types of triangles",
+      "source_section": "Ch 7",
+      "definition": "Triangles are classified by sides (equilateral, isosceles, scalene) and by angles (acute, right, obtuse).",
+      "difficulty": "easy",
+      "bloom_level": "remember",
+      "fits_cleanly": false,
+      "verdict": "",
+      "note": "taxonomy kind \u2014 classification system",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_04",
+      "concept_id": "MATH-C7CH7-004",
+      "canonical_name": "Exterior Angle of Triangle",
+      "aliases": [
+        "exterior angle",
+        "exterior angle theorem"
+      ],
+      "kind": "principle",
+      "verbatim_span": "cture text -->\n\n**_Fig. 7.7_** \n\nTake some time to reflect upon how we figured o",
+      "source_section": "Ch 7",
+      "definition": "The exterior angle of a triangle equals the sum of the two non-adjacent interior angles.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": false,
+      "verdict": "",
+      "span_found_in_source": true
+    }
+  ],
+  "edges": [
+    {
+      "from": "obj_01",
+      "to": "obj_02",
+      "relationship": "leads_to",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_01",
+      "to": "obj_03",
+      "relationship": "is_type_of",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_02",
+      "to": "obj_04",
+      "relationship": "leads_to",
+      "tier": "EXPLICIT",
+      "and_group": null
+    }
+  ]
+}

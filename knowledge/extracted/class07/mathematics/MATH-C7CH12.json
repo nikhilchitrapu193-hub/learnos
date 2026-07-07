@@ -1,0 +1,84 @@
+{
+  "meta": {
+    "chapterCode": "MATH-C7CH12",
+    "subject": "mathematics",
+    "grade": 7,
+    "curriculum": "NCERT",
+    "source_document": "gegp204",
+    "extracted_at": "2026-07-07T00:00:00Z",
+    "extractor_version": "extract.mjs@v3"
+  },
+  "objects": [
+    {
+      "temp_id": "obj_01",
+      "concept_id": "MATH-C7CH12-001",
+      "canonical_name": "Multiplication of Decimals",
+      "aliases": [
+        "multiplying decimals",
+        "decimal multiplication"
+      ],
+      "kind": "procedure",
+      "verbatim_span": "A Quick Recap",
+      "source_section": "4.1 A Quick Recap",
+      "definition": "To multiply decimals, multiply as whole numbers then place the decimal point based on total decimal places.",
+      "difficulty": "medium",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_02",
+      "concept_id": "MATH-C7CH12-002",
+      "canonical_name": "Division of Decimals",
+      "aliases": [
+        "dividing decimals",
+        "decimal division"
+      ],
+      "kind": "procedure",
+      "verbatim_span": "= ________ m|14.5 cm = _______ mm|\n|68 g = ________ kg|9.02 m = ________ mm|125.",
+      "source_section": "Ch 12",
+      "definition": "To divide decimals, convert to equivalent fractions or shift the decimal point.",
+      "difficulty": "medium",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_03",
+      "concept_id": "MATH-C7CH12-003",
+      "canonical_name": "Percentage",
+      "aliases": [
+        "percent",
+        "percentage",
+        "out of hundred"
+      ],
+      "kind": "concept",
+      "verbatim_span": "erform these operations with decimals. You will see that the",
+      "source_section": "Ch 12",
+      "definition": "Percentage is a fraction with denominator 100, expressing a ratio out of 100.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    }
+  ],
+  "edges": [
+    {
+      "from": "obj_01",
+      "to": "obj_02",
+      "relationship": "sequential",
+      "tier": "CURRICULUM_INFERRED",
+      "and_group": null
+    },
+    {
+      "from": "obj_01",
+      "to": "obj_03",
+      "relationship": "leads_to",
+      "tier": "CURRICULUM_INFERRED",
+      "and_group": null
+    }
+  ]
+}

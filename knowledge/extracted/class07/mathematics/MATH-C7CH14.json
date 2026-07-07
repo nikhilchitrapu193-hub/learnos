@@ -1,0 +1,83 @@
+{
+  "meta": {
+    "chapterCode": "MATH-C7CH14",
+    "subject": "mathematics",
+    "grade": 7,
+    "curriculum": "NCERT",
+    "source_document": "gegp206",
+    "extracted_at": "2026-07-07T00:00:00Z",
+    "extractor_version": "extract.mjs@v3"
+  },
+  "objects": [
+    {
+      "temp_id": "obj_01",
+      "concept_id": "MATH-C7CH14-001",
+      "canonical_name": "Perpendicular Bisector",
+      "aliases": [
+        "perpendicular bisector construction",
+        "bisecting a line segment"
+      ],
+      "kind": "concept",
+      "verbatim_span": "Construction of Perpendicular Bisector",
+      "source_section": "Ch 14",
+      "definition": "A perpendicular bisector is a line that cuts a segment into two equal halves at right angles.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_02",
+      "concept_id": "MATH-C7CH14-002",
+      "canonical_name": "Constructing Perpendicular Bisector",
+      "aliases": [
+        "perpendicular bisector procedure",
+        "compass construction bisector"
+      ],
+      "kind": "procedure",
+      "verbatim_span": "also perpendicular to it",
+      "source_section": "Ch 14",
+      "definition": "Perpendicular bisector is constructed by drawing arcs from both endpoints with compass and joining intersection points.",
+      "difficulty": "medium",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_03",
+      "concept_id": "MATH-C7CH14-003",
+      "canonical_name": "Angle Bisector",
+      "aliases": [
+        "angle bisector",
+        "bisecting an angle"
+      ],
+      "kind": "concept",
+      "verbatim_span": "angle bisector",
+      "source_section": "Ch 14",
+      "definition": "An angle bisector is a ray that divides an angle into two equal halves.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    }
+  ],
+  "edges": [
+    {
+      "from": "obj_01",
+      "to": "obj_02",
+      "relationship": "prerequisite",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_01",
+      "to": "obj_03",
+      "relationship": "leads_to",
+      "tier": "CURRICULUM_INFERRED",
+      "and_group": null
+    }
+  ]
+}

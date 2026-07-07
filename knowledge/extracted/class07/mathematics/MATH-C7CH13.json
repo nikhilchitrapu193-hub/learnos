@@ -1,0 +1,136 @@
+{
+  "meta": {
+    "chapterCode": "MATH-C7CH13",
+    "subject": "mathematics",
+    "grade": 7,
+    "curriculum": "NCERT",
+    "source_document": "gegp205",
+    "extracted_at": "2026-07-07T00:00:00Z",
+    "extractor_version": "extract.mjs@v3"
+  },
+  "objects": [
+    {
+      "temp_id": "obj_01",
+      "concept_id": "MATH-C7CH13-001",
+      "canonical_name": "Statistical Question",
+      "aliases": [
+        "statistical questions",
+        "data questions",
+        "questions and statistics"
+      ],
+      "kind": "concept",
+      "verbatim_span": "xample of statistical thinking. We regularly come across sta",
+      "source_section": "5.1 Of Questions and Statistics",
+      "definition": "A statistical question is one that anticipates variability in the answers and requires data collection.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_02",
+      "concept_id": "MATH-C7CH13-002",
+      "canonical_name": "Mean",
+      "aliases": [
+        "average",
+        "arithmetic mean",
+        "mean of data"
+      ],
+      "kind": "concept",
+      "verbatim_span": "the number of matches played. We call this value the \u2018 **average** \u2019 or \u2018 **arit",
+      "source_section": "Ch 13",
+      "definition": "The mean is the sum of all values divided by the number of values \u2014 the average.",
+      "difficulty": "medium",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_03",
+      "concept_id": "MATH-C7CH13-003",
+      "canonical_name": "Median",
+      "aliases": [
+        "median of data",
+        "middle value"
+      ],
+      "kind": "concept",
+      "verbatim_span": "b vs. 2.9 tonnes per hectare in Bihar. \n\nSmartphone users check their phone 58 t",
+      "source_section": "Ch 13",
+      "definition": "The median is the middle value when data is arranged in order.",
+      "difficulty": "medium",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_04",
+      "concept_id": "MATH-C7CH13-004",
+      "canonical_name": "Mode",
+      "aliases": [
+        "mode of data",
+        "most frequent value"
+      ],
+      "kind": "concept",
+      "verbatim_span": "David spends<br>frequently, I am<br>decade. about 7 hours<br",
+      "source_section": "Ch 13",
+      "definition": "The mode is the value that appears most frequently in a dataset.",
+      "difficulty": "easy",
+      "bloom_level": "remember",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_05",
+      "concept_id": "MATH-C7CH13-005",
+      "canonical_name": "Scatter Plot",
+      "aliases": [
+        "scatter plot",
+        "dot plot",
+        "scatter graph"
+      ],
+      "kind": "representation",
+      "verbatim_span": "Connecting the Dots",
+      "source_section": "Ch 13",
+      "definition": "A scatter plot shows the relationship between two variables by plotting data points on a coordinate plane.",
+      "difficulty": "hard",
+      "bloom_level": "analyse",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    }
+  ],
+  "edges": [
+    {
+      "from": "obj_01",
+      "to": "obj_02",
+      "relationship": "leads_to",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_01",
+      "to": "obj_03",
+      "relationship": "leads_to",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_01",
+      "to": "obj_04",
+      "relationship": "leads_to",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_02",
+      "to": "obj_05",
+      "relationship": "leads_to",
+      "tier": "CURRICULUM_INFERRED",
+      "and_group": null
+    }
+  ]
+}
