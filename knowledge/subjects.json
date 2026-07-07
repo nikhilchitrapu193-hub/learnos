@@ -1,0 +1,49 @@
+{
+  "$comment": "knowledge/subjects.json -- single registry driving the Knowledge Genome pipeline and app across ALL subjects and exams. Adding a subject or book = adding an entry here; no code changes. Chapter code convention everywhere: <PREFIX>-C<grade>CH<n>. NCERT PDF code = <bookCode><part?><2-digit chapter> at ncert.nic.in/textbook.php. Verify bookCodes against ncert.nic.in before bulk download (they change with NEP rollout; last verified 2026-07-07).",
+  "version": 2,
+  "curricula": ["NCERT"],
+  "subjects": {
+    "mathematics":    { "prefix": "MATH", "name": "Mathematics",    "domain": "quantitative" },
+    "science":        { "prefix": "SCI",  "name": "Science",        "domain": "science", "grades": [6, 7, 8, 9, 10], "note": "splits into PHY/CHE/BIO at grade 11" },
+    "physics":        { "prefix": "PHY",  "name": "Physics",        "domain": "science", "grades": [11, 12] },
+    "chemistry":      { "prefix": "CHE",  "name": "Chemistry",      "domain": "science", "grades": [11, 12] },
+    "biology":        { "prefix": "BIO",  "name": "Biology",        "domain": "science", "grades": [11, 12] },
+    "social_science": { "prefix": "SS",   "name": "Social Science", "domain": "humanities", "grades": [6, 7, 8, 9, 10] },
+    "english":        { "prefix": "ENG",  "name": "English",        "domain": "language", "status": "planned" },
+    "hindi":          { "prefix": "HIN",  "name": "Hindi",          "domain": "language", "status": "planned" }
+  },
+  "books": [
+    { "grade": 6,  "subject": "mathematics",    "title": "Ganita Prakash",                     "bookCode": "femh1", "era": "NEP", "extraction": "complete" },
+    { "grade": 6,  "subject": "science",        "title": "Curiosity",                          "bookCode": "fecu1", "era": "NEP", "extraction": "ch1_only" },
+    { "grade": 6,  "subject": "social_science", "title": "Exploring Society: India and Beyond","bookCode": "fees1", "era": "NEP", "extraction": "ch1_only" },
+    { "grade": 7,  "subject": "mathematics",    "title": "Ganita Prakash (2 parts)",           "bookCode": "gemh",  "era": "NEP", "extraction": "complete" },
+    { "grade": 7,  "subject": "science",        "title": "Curiosity",                          "bookCode": "gecu1", "era": "NEP", "extraction": "none" },
+    { "grade": 8,  "subject": "mathematics",    "title": "Ganita Prakash (2 parts)",           "bookCode": "hegp",  "era": "NEP", "extraction": "complete_thin" },
+    { "grade": 8,  "subject": "science",        "title": "Curiosity",                          "bookCode": "hecu1", "era": "NEP", "extraction": "none" },
+    { "grade": 8,  "subject": "social_science", "title": "Exploring Society Part I",           "bookCode": "hees1", "era": "NEP", "extraction": "none" },
+    { "grade": 9,  "subject": "mathematics",    "title": "Mathematics (rationalized)",         "bookCode": "iemh1", "era": "rationalized", "extraction": "partial_8_of_12" },
+    { "grade": 9,  "subject": "science",        "title": "Science (rationalized)",             "bookCode": "iesc1", "era": "rationalized", "extraction": "none" },
+    { "grade": 10, "subject": "mathematics",    "title": "Mathematics (rationalized)",         "bookCode": "jemh1", "era": "rationalized", "extraction": "complete_thin" },
+    { "grade": 10, "subject": "science",        "title": "Science (rationalized)",             "bookCode": "jesc1", "era": "rationalized", "extraction": "none" },
+    { "grade": 11, "subject": "mathematics",    "title": "Mathematics",                        "bookCode": "kemh1", "era": "rationalized", "extraction": "seeded_no_provenance" },
+    { "grade": 11, "subject": "physics",        "title": "Physics Part I-II",                  "bookCode": "keph",  "era": "rationalized", "extraction": "none" },
+    { "grade": 11, "subject": "chemistry",      "title": "Chemistry Part I-II",                "bookCode": "kech",  "era": "rationalized", "extraction": "none" },
+    { "grade": 11, "subject": "biology",        "title": "Biology",                            "bookCode": "kebo1", "era": "rationalized", "extraction": "none" },
+    { "grade": 12, "subject": "mathematics",    "title": "Mathematics Part I-II",              "bookCode": "lemh",  "era": "rationalized", "extraction": "seeded_no_provenance" },
+    { "grade": 12, "subject": "physics",        "title": "Physics Part I-II",                  "bookCode": "leph",  "era": "rationalized", "extraction": "none" },
+    { "grade": 12, "subject": "chemistry",      "title": "Chemistry Part I-II",                "bookCode": "lech",  "era": "rationalized", "extraction": "none" },
+    { "grade": 12, "subject": "biology",        "title": "Biology",                            "bookCode": "lebo1", "era": "rationalized", "extraction": "none" }
+  ],
+  "exams": {
+    "$comment": "Mirrors the exam_registry DB table (migration exam_registry_and_relevance). Adding an exam = one row in exam_registry + optionally here. Concept relevance lives in concept_exam_relevance(concept_id, exam_code, weight 0..1) -- works for ANY subject.",
+    "registered": ["CBSE_X", "CBSE_XII", "JEE_MAIN", "JEE_ADVANCED", "NEET_UG", "CUET_UG", "NTSE", "IOQM", "NSE"],
+    "subjectMap": {
+      "JEE_MAIN": ["mathematics", "physics", "chemistry"],
+      "JEE_ADVANCED": ["mathematics", "physics", "chemistry"],
+      "NEET_UG": ["physics", "chemistry", "biology"],
+      "CUET_UG": ["mathematics", "physics", "chemistry", "biology", "english"],
+      "NTSE": ["mathematics", "science", "social_science"]
+    }
+  },
+  "govtSources": ["NCERT", "NIOS", "NPTEL", "SWAYAM", "DIKSHA", "NROER", "NTA", "CBSE", "IGNOU", "eGyanKosh", "Shodhganga", "NDLI", "e-PG Pathshala"]
+}

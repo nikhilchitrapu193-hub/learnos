@@ -207,3 +207,108 @@ EXCEPTION WHEN duplicate_object THEN NULL; END $$;
 DO $$ BEGIN
   CREATE POLICY "genome_public_read_claims"     ON concept_source_claims FOR SELECT USING (true);
 EXCEPTION WHEN duplicate_object THEN NULL; END $$;
+
+-- ---------------------------------------------------------------
+-- SECTION 5: genome_mastery — hybrid BKT learner state per project.
+-- ADDED 2026-07-07: this table was applied live on 2026-07-06 as
+-- migration `genome_mastery_hybrid_bkt` but was missing from this
+-- file — a rebuild-from-git violation. Regenerated from the LIVE
+-- schema (information_schema + pg_constraint + pg_policy).
+--
+-- Locked semantics (implemented in lib/mastery-engine.ts):
+--   • soft-AND prerequisites via geometric mean
+--   • priors clamped to the 0.1–0.9 band
+--   • edge_tier weights prior contribution
+--   • has_direct_evidence=true LOCKS the posterior against
+--     upstream propagation (never relax)
+--   • misconception nodes use inverted update semantics
+-- ---------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS genome_mastery (
+  id                  UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  project_id          UUID NOT NULL,
+  concept_id          UUID NOT NULL REFERENCES concepts(id) ON DELETE CASCADE,
+  mastery_prob        NUMERIC NOT NULL DEFAULT 0.300,
+  prior_prob          NUMERIC,
+  p_learn             NUMERIC NOT NULL DEFAULT 0.300,
+  p_guess             NUMERIC NOT NULL DEFAULT 0.250,
+  p_slip              NUMERIC NOT NULL DEFAULT 0.100,
+  observation_count   INT     NOT NULL DEFAULT 0,
+  has_direct_evidence BOOLEAN NOT NULL DEFAULT false,
+  params_version      TEXT    NOT NULL DEFAULT 'bkt_v1',
+  updated_at          TIMESTAMPTZ DEFAULT NOW(),
+  created_at          TIMESTAMPTZ DEFAULT NOW()
+);
+
+DO $$ BEGIN
+  ALTER TABLE genome_mastery
+    ADD CONSTRAINT genome_mastery_project_id_concept_id_key UNIQUE (project_id, concept_id);
+EXCEPTION WHEN duplicate_table OR duplicate_object THEN NULL;
+END $$;
+
+CREATE INDEX IF NOT EXISTS idx_genome_mastery_project ON genome_mastery(project_id);
+CREATE INDEX IF NOT EXISTS idx_genome_mastery_concept ON genome_mastery(concept_id);
+
+ALTER TABLE genome_mastery ENABLE ROW LEVEL SECURITY;
+DO $$ BEGIN
+  CREATE POLICY "genome_mastery_service_role_all" ON genome_mastery
+    FOR ALL USING (true);
+EXCEPTION WHEN duplicate_object THEN NULL; END $$;
+
+-- ---------------------------------------------------------------
+-- SECTION 6: exam registry + concept-exam relevance (2026-07-07).
+-- Applied live as migration `exam_registry_and_relevance`. Replaces the
+-- hardcoded exam_weight_cbse/jee/neet columns pattern: any Indian exam
+-- (JEE, NEET, CUET, NTSE, Olympiads, state exams) is a ROW in
+-- exam_registry; per-concept importance is a row in
+-- concept_exam_relevance(concept_id, exam_code, weight). The legacy
+-- exam_weight_* columns on concept_treatments remain for backward compat.
+-- Registry config mirror: knowledge/subjects.json
+-- ---------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS exam_registry (
+  code            TEXT PRIMARY KEY,
+  name            TEXT NOT NULL,
+  conducting_body TEXT,
+  kind            TEXT NOT NULL DEFAULT 'competitive',
+  grades          INT[] DEFAULT '{}',
+  active          BOOLEAN NOT NULL DEFAULT true,
+  created_at      TIMESTAMPTZ DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS concept_exam_relevance (
+  id          UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  concept_id  UUID NOT NULL REFERENCES concepts(id) ON DELETE CASCADE,
+  exam_code   TEXT NOT NULL REFERENCES exam_registry(code) ON DELETE CASCADE,
+  weight      NUMERIC(3,2) NOT NULL DEFAULT 0.50,
+  notes       TEXT,
+  source      TEXT,
+  review_status TEXT NOT NULL DEFAULT 'unreviewed',
+  created_at  TIMESTAMPTZ DEFAULT NOW()
+);
+DO $$ BEGIN
+  ALTER TABLE concept_exam_relevance
+    ADD CONSTRAINT concept_exam_relevance_uniq UNIQUE (concept_id, exam_code);
+EXCEPTION WHEN duplicate_table OR duplicate_object THEN NULL; END $$;
+
+CREATE INDEX IF NOT EXISTS idx_exam_relevance_exam ON concept_exam_relevance(exam_code);
+CREATE INDEX IF NOT EXISTS idx_exam_relevance_concept ON concept_exam_relevance(concept_id);
+
+ALTER TABLE exam_registry ENABLE ROW LEVEL SECURITY;
+ALTER TABLE concept_exam_relevance ENABLE ROW LEVEL SECURITY;
+DO $$ BEGIN
+  CREATE POLICY "exam_registry_public_read" ON exam_registry FOR SELECT USING (true);
+EXCEPTION WHEN duplicate_object THEN NULL; END $$;
+DO $$ BEGIN
+  CREATE POLICY "concept_exam_relevance_public_read" ON concept_exam_relevance FOR SELECT USING (true);
+EXCEPTION WHEN duplicate_object THEN NULL; END $$;
+
+INSERT INTO exam_registry (code, name, conducting_body, kind, grades) VALUES
+  ('CBSE_X',       'CBSE Board Examination Class X',   'CBSE', 'board',       '{10}'),
+  ('CBSE_XII',     'CBSE Board Examination Class XII',  'CBSE', 'board',       '{12}'),
+  ('JEE_MAIN',     'JEE Main',                          'NTA',  'competitive', '{11,12}'),
+  ('JEE_ADVANCED', 'JEE Advanced',                      'IIT',  'competitive', '{11,12}'),
+  ('NEET_UG',      'NEET UG',                           'NTA',  'competitive', '{11,12}'),
+  ('CUET_UG',      'CUET UG',                           'NTA',  'competitive', '{12}'),
+  ('NTSE',         'National Talent Search Examination','NCERT','scholarship', '{10}'),
+  ('IOQM',         'Indian Olympiad Qualifier in Mathematics','MTA/HBCSE','olympiad','{8,9,10,11,12}'),
+  ('NSE',          'National Standard Examinations (Sci Olympiads)','IAPT/HBCSE','olympiad','{11,12}')
+ON CONFLICT (code) DO NOTHING;

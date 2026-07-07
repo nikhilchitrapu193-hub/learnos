@@ -250,6 +250,14 @@ export async function PUT(req: Request) {
 
   if (error) return NextResponse.json({ error: safeMessage(error) }, { status: 500 })
 
+  // Knowledge Genome mastery update (hybrid KST+BKT engine). Fire-and-forget:
+  // resolves the topic to a genome concept if one exists and applies a BKT
+  // evidence update (inverted for misconception-kind nodes). Never blocks or
+  // fails the response; topics without a genome concept are silently skipped.
+  import('@/lib/mastery-engine')
+    .then(m => m.recordQuizAnswerForTopic(projectId, cleanTopic, !!wasCorrect))
+    .catch(() => {})
+
   // Also write to quiz_history so overview accuracy stats work correctly
   // quiz_history is read by overview API to compute the quiz accuracy percentage
   await supabase.from('quiz_history').insert({
