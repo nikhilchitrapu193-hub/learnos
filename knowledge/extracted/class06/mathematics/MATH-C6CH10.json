@@ -1,0 +1,254 @@
+{
+  "meta": {
+    "chapterCode": "MATH-C6CH10",
+    "subject": "mathematics",
+    "grade": 6,
+    "curriculum": "NCERT",
+    "source_document": "fegp110",
+    "extracted_at": "2026-07-07T00:00:00Z",
+    "extractor_version": "extract.mjs@v3"
+  },
+  "objects": [
+    {
+      "temp_id": "obj_01",
+      "concept_id": "MATH-C6CH10-001",
+      "canonical_name": "Integers",
+      "aliases": [
+        "integers",
+        "positive and negative numbers",
+        "whole numbers with negatives"
+      ],
+      "kind": "concept",
+      "verbatim_span": "### integers",
+      "source_section": "10.1 Bela's Building of Fun",
+      "definition": "Integers include positive numbers, negative numbers, and zero \u2014 extending the number line in both directions.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_02",
+      "concept_id": "MATH-C6CH10-002",
+      "canonical_name": "Negative Number",
+      "aliases": [
+        "negative numbers",
+        "numbers less than zero"
+      ],
+      "kind": "concept",
+      "verbatim_span": "**negative number**",
+      "source_section": "10.1 Bela's Building of Fun",
+      "definition": "A negative number is less than zero, written with a minus sign (e.g. \u20133).",
+      "difficulty": "medium",
+      "bloom_level": "remember",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_03",
+      "concept_id": "MATH-C6CH10-003",
+      "canonical_name": "Positive Number",
+      "aliases": [
+        "positive numbers",
+        "numbers greater than zero"
+      ],
+      "kind": "concept",
+      "verbatim_span": "a **positive number**",
+      "source_section": "10.1 Bela's Building of Fun",
+      "definition": "A positive number is greater than zero, written with a plus sign or no sign (e.g. +3 or 3).",
+      "difficulty": "easy",
+      "bloom_level": "remember",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_04",
+      "concept_id": "MATH-C6CH10-004",
+      "canonical_name": "Zero as Neither Positive Nor Negative",
+      "aliases": [
+        "zero is neither positive nor negative",
+        "zero on number line"
+      ],
+      "kind": "principle",
+      "verbatim_span": "zero is neither a positive nor a negative number. we do not",
+      "source_section": "10.1 Bela's Building of Fun",
+      "definition": "Zero is neither positive nor negative \u2014 it is the reference point separating positive and negative numbers.",
+      "difficulty": "easy",
+      "bloom_level": "understand",
+      "fits_cleanly": false,
+      "verdict": "",
+      "note": "principle kind confirmed \u2014 a classification rule, not a definition or procedure",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_05",
+      "concept_id": "MATH-C6CH10-005",
+      "canonical_name": "Additive Inverse",
+      "aliases": [
+        "inverse",
+        "negative of a number",
+        "opposite number"
+      ],
+      "kind": "concept",
+      "verbatim_span": "We call \u2013 3 the inverse of +3. Similarly, the inverse of \u2013 3 is +3.",
+      "source_section": "Back to zero!",
+      "definition": "The additive inverse of a number is the number that when added gives zero (e.g. inverse of +3 is \u20133).",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_06",
+      "concept_id": "MATH-C6CH10-006",
+      "canonical_name": "Integers on Number Line",
+      "aliases": [
+        "number line with integers",
+        "integer number line"
+      ],
+      "kind": "representation",
+      "verbatim_span": "this number ray can be completed to a true number line",
+      "source_section": "Ch 10 intro",
+      "definition": "The integer number line extends infinitely in both directions from zero, with positive numbers to the right and negative to the left.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_07",
+      "concept_id": "MATH-C6CH10-007",
+      "canonical_name": "Comparing Integers",
+      "aliases": [
+        "ordering integers",
+        "integer comparison",
+        "less than greater than integers"
+      ],
+      "kind": "skill",
+      "verbatim_span": "Floor +3 is lower than Floor +4. So, we write +3 < +4.",
+      "source_section": "Comparing numbers using floors",
+      "definition": "Integers are compared by position on the number line \u2014 further right is greater, further left is smaller.",
+      "difficulty": "medium",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_08",
+      "concept_id": "MATH-C6CH10-008",
+      "canonical_name": "Adding Integers",
+      "aliases": [
+        "addition of integers",
+        "integer addition",
+        "adding positive and negative numbers"
+      ],
+      "kind": "procedure",
+      "verbatim_span": "Starting Floor + Movement = Target Floor.",
+      "source_section": "Addition to keep track of movement",
+      "definition": "Adding integers is modelled as movement on a number line \u2014 adding a positive moves right, adding a negative moves left.",
+      "difficulty": "medium",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_09",
+      "concept_id": "MATH-C6CH10-009",
+      "canonical_name": "Negative Numbers in Real Life",
+      "aliases": [
+        "negative numbers context",
+        "below zero",
+        "temperature debt"
+      ],
+      "kind": "principle",
+      "verbatim_span": "Can there be a number less than 0? Can you think of any ways to have less than 0 of something?",
+      "source_section": "Ch 10 intro",
+      "definition": "Negative numbers arise naturally in real contexts such as floors below ground, temperatures below zero, and debts.",
+      "difficulty": "easy",
+      "bloom_level": "understand",
+      "fits_cleanly": false,
+      "verdict": "",
+      "note": "principle \u2014 a motivational/contextual principle, not strictly concept or skill",
+      "span_found_in_source": true
+    }
+  ],
+  "edges": [
+    {
+      "from": "obj_03",
+      "to": "obj_01",
+      "relationship": "has_component",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_02",
+      "to": "obj_01",
+      "relationship": "has_component",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_01",
+      "to": "obj_06",
+      "relationship": "leads_to",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_06",
+      "to": "obj_07",
+      "relationship": "prerequisite",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_01",
+      "to": "obj_08",
+      "relationship": "leads_to",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_05",
+      "to": "obj_08",
+      "relationship": "prerequisite",
+      "tier": "CURRICULUM_INFERRED",
+      "and_group": null
+    },
+    {
+      "from": "obj_02",
+      "to": "obj_05",
+      "relationship": "prerequisite",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_03",
+      "to": "obj_05",
+      "relationship": "prerequisite",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_04",
+      "to": "obj_06",
+      "relationship": "prerequisite",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_09",
+      "to": "obj_01",
+      "relationship": "leads_to",
+      "tier": "PEDAGOGICAL_HYPOTHESIS",
+      "and_group": null
+    }
+  ]
+}

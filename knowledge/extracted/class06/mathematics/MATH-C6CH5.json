@@ -1,0 +1,216 @@
+{
+  "meta": {
+    "chapterCode": "MATH-C6CH5",
+    "subject": "mathematics",
+    "grade": 6,
+    "curriculum": "NCERT",
+    "source_document": "fegp105",
+    "extracted_at": "2026-07-07T00:00:00Z",
+    "extractor_version": "extract.mjs@v3"
+  },
+  "objects": [
+    {
+      "temp_id": "obj_01",
+      "concept_id": "MATH-C6CH5-001",
+      "canonical_name": "Prime Number",
+      "aliases": [
+        "prime numbers",
+        "primes"
+      ],
+      "kind": "concept",
+      "verbatim_span": "prime numbers",
+      "source_section": "5.2 Prime Numbers",
+      "definition": "A prime number is greater than 1 and has exactly two factors: 1 and itself.",
+      "difficulty": "easy",
+      "bloom_level": "remember",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_02",
+      "concept_id": "MATH-C6CH5-002",
+      "canonical_name": "Composite Number",
+      "aliases": [
+        "composite numbers",
+        "non-prime numbers"
+      ],
+      "kind": "concept",
+      "verbatim_span": "called **composite numbers**",
+      "source_section": "5.2 Prime Numbers",
+      "definition": "A composite number has more than two factors \u2014 it can be divided by numbers other than 1 and itself.",
+      "difficulty": "easy",
+      "bloom_level": "remember",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_03",
+      "concept_id": "MATH-C6CH5-003",
+      "canonical_name": "Factor",
+      "aliases": [
+        "factors",
+        "divisor"
+      ],
+      "kind": "concept",
+      "verbatim_span": "common factors",
+      "source_section": "5.1 Common Multiples and Common Factors",
+      "definition": "A factor of a number divides it exactly with no remainder.",
+      "difficulty": "easy",
+      "bloom_level": "remember",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_04",
+      "concept_id": "MATH-C6CH5-004",
+      "canonical_name": "Multiple",
+      "aliases": [
+        "multiples",
+        "common multiples"
+      ],
+      "kind": "concept",
+      "verbatim_span": "common multiples and common factors",
+      "source_section": "5.1 Common Multiples and Common Factors",
+      "definition": "A multiple of a number is the result of multiplying it by any natural number.",
+      "difficulty": "easy",
+      "bloom_level": "remember",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_05",
+      "concept_id": "MATH-C6CH5-005",
+      "canonical_name": "Prime Factorisation",
+      "aliases": [
+        "prime factorization",
+        "factor tree"
+      ],
+      "kind": "procedure",
+      "verbatim_span": "Prime Factorisation",
+      "source_section": "5.4 Prime Factorisation",
+      "definition": "Prime factorisation expresses a number as a product of its prime factors.",
+      "difficulty": "medium",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_06",
+      "concept_id": "MATH-C6CH5-006",
+      "canonical_name": "Co-prime Numbers",
+      "aliases": [
+        "coprime numbers",
+        "relatively prime"
+      ],
+      "kind": "concept",
+      "verbatim_span": "Co-prime numbers for safekeeping treasures",
+      "source_section": "5.3 Co-prime numbers",
+      "definition": "Two numbers are co-prime if their only common factor is 1.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_07",
+      "concept_id": "MATH-C6CH5-007",
+      "canonical_name": "Divisibility Rules",
+      "aliases": [
+        "divisibility tests",
+        "divisibility rules"
+      ],
+      "kind": "principle",
+      "verbatim_span": "Divisibility Tests",
+      "source_section": "5.5 Divisibility Tests",
+      "definition": "Divisibility rules allow quick checking whether a number divides another without full division.",
+      "difficulty": "medium",
+      "bloom_level": "apply",
+      "fits_cleanly": false,
+      "verdict": "",
+      "note": "principle/procedure hybrid \u2014 rules applied as a skill",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_08",
+      "concept_id": "MATH-C6CH5-008",
+      "canonical_name": "Common Factor",
+      "aliases": [
+        "common factors",
+        "shared factors"
+      ],
+      "kind": "concept",
+      "verbatim_span": "Common Multiples and Common Factors",
+      "source_section": "5.1 Common Multiples and Common Factors",
+      "definition": "A common factor of two numbers divides both exactly.",
+      "difficulty": "easy",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    }
+  ],
+  "edges": [
+    {
+      "from": "obj_03",
+      "to": "obj_01",
+      "relationship": "prerequisite",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_03",
+      "to": "obj_02",
+      "relationship": "prerequisite",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_04",
+      "to": "obj_08",
+      "relationship": "leads_to",
+      "tier": "CURRICULUM_INFERRED",
+      "and_group": null
+    },
+    {
+      "from": "obj_03",
+      "to": "obj_08",
+      "relationship": "leads_to",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_01",
+      "to": "obj_05",
+      "relationship": "prerequisite",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_03",
+      "to": "obj_05",
+      "relationship": "prerequisite",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_08",
+      "to": "obj_06",
+      "relationship": "prerequisite",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_03",
+      "to": "obj_07",
+      "relationship": "leads_to",
+      "tier": "EXPLICIT",
+      "and_group": null
+    }
+  ]
+}

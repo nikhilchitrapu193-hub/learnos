@@ -1,0 +1,166 @@
+{
+  "meta": {
+    "chapterCode": "MATH-C6CH4",
+    "subject": "mathematics",
+    "grade": 6,
+    "curriculum": "NCERT",
+    "source_document": "fegp104",
+    "extracted_at": "2026-07-07T00:00:00Z",
+    "extractor_version": "extract.mjs@v3"
+  },
+  "objects": [
+    {
+      "temp_id": "obj_01",
+      "concept_id": "MATH-C6CH4-001",
+      "canonical_name": "Data",
+      "aliases": [
+        "raw data",
+        "information collection"
+      ],
+      "kind": "concept",
+      "verbatim_span": "any collection of facts, numbers, measures, observations",
+      "source_section": "4.1 Collecting and Organising Data",
+      "definition": "Data is any collection of facts, numbers, measures or observations that convey information.",
+      "difficulty": "easy",
+      "bloom_level": "remember",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_02",
+      "concept_id": "MATH-C6CH4-002",
+      "canonical_name": "Tally Marks",
+      "aliases": [
+        "tally chart",
+        "tally counting"
+      ],
+      "kind": "representation",
+      "verbatim_span": "he put a tally mark",
+      "source_section": "4.1 Collecting and Organising Data",
+      "definition": "Tally marks are a counting representation using groups of five to track frequency.",
+      "difficulty": "easy",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_03",
+      "concept_id": "MATH-C6CH4-003",
+      "canonical_name": "Pictograph",
+      "aliases": [
+        "pictogram",
+        "picture graph"
+      ],
+      "kind": "representation",
+      "verbatim_span": "pictographs are one visual",
+      "source_section": "Ch 4 Data Handling",
+      "definition": "A pictograph represents data using pictures where each symbol represents a fixed quantity.",
+      "difficulty": "easy",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_04",
+      "concept_id": "MATH-C6CH4-004",
+      "canonical_name": "Bar Graph",
+      "aliases": [
+        "bar chart",
+        "bar diagram"
+      ],
+      "kind": "representation",
+      "verbatim_span": "bar graphs",
+      "source_section": "Ch 4 Data Handling",
+      "definition": "A bar graph displays data using rectangular bars whose lengths represent quantities.",
+      "difficulty": "easy",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_05",
+      "concept_id": "MATH-C6CH4-005",
+      "canonical_name": "Interpreting Data",
+      "aliases": [
+        "reading data",
+        "data interpretation",
+        "reading graphs"
+      ],
+      "kind": "skill",
+      "verbatim_span": "we will explore some of the ways that data is presented, and how we can use some of those ways to correctly display, interpret and make inferences from such data",
+      "source_section": "Ch 4 Data Handling",
+      "definition": "Interpreting data involves extracting meaning and making inferences from tables, charts and graphs.",
+      "difficulty": "medium",
+      "bloom_level": "analyse",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_06",
+      "concept_id": "MATH-C6CH4-006",
+      "canonical_name": "Frequency",
+      "aliases": [
+        "frequency count",
+        "occurrence count"
+      ],
+      "kind": "concept",
+      "verbatim_span": "order of frequency",
+      "source_section": "4.1 Collecting and Organising Data",
+      "definition": "Frequency is the count of how many times a particular value appears in a dataset.",
+      "difficulty": "easy",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    }
+  ],
+  "edges": [
+    {
+      "from": "obj_01",
+      "to": "obj_02",
+      "relationship": "leads_to",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_01",
+      "to": "obj_03",
+      "relationship": "leads_to",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_01",
+      "to": "obj_04",
+      "relationship": "leads_to",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_06",
+      "to": "obj_04",
+      "relationship": "prerequisite",
+      "tier": "CURRICULUM_INFERRED",
+      "and_group": null
+    },
+    {
+      "from": "obj_04",
+      "to": "obj_05",
+      "relationship": "leads_to",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_03",
+      "to": "obj_05",
+      "relationship": "leads_to",
+      "tier": "EXPLICIT",
+      "and_group": null
+    }
+  ]
+}

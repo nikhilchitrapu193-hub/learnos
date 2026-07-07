@@ -1,0 +1,250 @@
+{
+  "meta": {
+    "chapterCode": "MATH-C6CH2",
+    "subject": "mathematics",
+    "grade": 6,
+    "curriculum": "NCERT",
+    "source_document": "fegp102",
+    "extracted_at": "2026-07-07T00:00:00Z",
+    "extractor_version": "extract.mjs@v3"
+  },
+  "objects": [
+    {
+      "temp_id": "obj_01",
+      "concept_id": "MATH-C6CH2-001",
+      "canonical_name": "Point",
+      "aliases": [
+        "geometric point"
+      ],
+      "kind": "concept",
+      "verbatim_span": "A point determines a precise location, but it has no length, breadth or height.",
+      "source_section": "2.1 Point",
+      "definition": "A point determines a precise location with no length, breadth or height.",
+      "difficulty": "easy",
+      "bloom_level": "remember",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_02",
+      "concept_id": "MATH-C6CH2-002",
+      "canonical_name": "Line Segment",
+      "aliases": [
+        "line segment geometry"
+      ],
+      "kind": "concept",
+      "verbatim_span": "line segments and angles. These ideas form the building blocks",
+      "source_section": "2.2 Line Segment",
+      "definition": "A line segment is the shortest path between two endpoints A and B.",
+      "difficulty": "easy",
+      "bloom_level": "remember",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_03",
+      "concept_id": "MATH-C6CH2-003",
+      "canonical_name": "Line",
+      "aliases": [
+        "infinite straight line"
+      ],
+      "kind": "concept",
+      "verbatim_span": "the line segment from A to B (i.e., AB) is extended beyond A in one direction and beyond B in the other direction without any end",
+      "source_section": "2.3 Line",
+      "definition": "A line extends infinitely in both directions without endpoints.",
+      "difficulty": "easy",
+      "bloom_level": "remember",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_04",
+      "concept_id": "MATH-C6CH2-004",
+      "canonical_name": "Ray",
+      "aliases": [
+        "ray geometry"
+      ],
+      "kind": "concept",
+      "verbatim_span": "lines, rays, line segments and angles",
+      "source_section": "2.4 Ray",
+      "definition": "A ray starts at one endpoint and extends infinitely in one direction.",
+      "difficulty": "easy",
+      "bloom_level": "remember",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_05",
+      "concept_id": "MATH-C6CH2-005",
+      "canonical_name": "Angle",
+      "aliases": [
+        "angles",
+        "angle between two rays"
+      ],
+      "kind": "concept",
+      "verbatim_span": "segments and angles. These ideas form the building blocks",
+      "source_section": "2.5 Angle",
+      "definition": "An angle is formed by two rays sharing a common endpoint called the vertex.",
+      "difficulty": "easy",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_06",
+      "concept_id": "MATH-C6CH2-006",
+      "canonical_name": "Right Angle",
+      "aliases": [
+        "90 degree angle"
+      ],
+      "kind": "concept",
+      "verbatim_span": "called right angles",
+      "source_section": "2.8 Special Types of Angles",
+      "definition": "A right angle measures exactly 90 degrees.",
+      "difficulty": "easy",
+      "bloom_level": "remember",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_07",
+      "concept_id": "MATH-C6CH2-007",
+      "canonical_name": "Acute Angle",
+      "aliases": [
+        "acute angles"
+      ],
+      "kind": "concept",
+      "verbatim_span": "called **acute angles**",
+      "source_section": "2.8 Special Types of Angles",
+      "definition": "An acute angle measures less than 90 degrees.",
+      "difficulty": "easy",
+      "bloom_level": "remember",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_08",
+      "concept_id": "MATH-C6CH2-008",
+      "canonical_name": "Obtuse Angle",
+      "aliases": [
+        "obtuse angles"
+      ],
+      "kind": "concept",
+      "verbatim_span": "called **obtuse angles**",
+      "source_section": "2.8 Special Types of Angles",
+      "definition": "An obtuse angle measures between 90 and 180 degrees.",
+      "difficulty": "easy",
+      "bloom_level": "remember",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_09",
+      "concept_id": "MATH-C6CH2-009",
+      "canonical_name": "Measuring Angles with Protractor",
+      "aliases": [
+        "protractor",
+        "measuring angles"
+      ],
+      "kind": "skill",
+      "verbatim_span": "called a **protractor**",
+      "source_section": "2.9 Measuring Angles",
+      "definition": "Angles are measured in degrees using a protractor aligned at the vertex.",
+      "difficulty": "medium",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_10",
+      "concept_id": "MATH-C6CH2-010",
+      "canonical_name": "Straight Angle",
+      "aliases": [
+        "180 degree angle"
+      ],
+      "kind": "concept",
+      "verbatim_span": "called a **straight angle**",
+      "source_section": "2.8 Special Types of Angles",
+      "definition": "A straight angle measures exactly 180 degrees, forming a straight line.",
+      "difficulty": "easy",
+      "bloom_level": "remember",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    }
+  ],
+  "edges": [
+    {
+      "from": "obj_01",
+      "to": "obj_02",
+      "relationship": "prerequisite",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_01",
+      "to": "obj_03",
+      "relationship": "prerequisite",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_01",
+      "to": "obj_04",
+      "relationship": "prerequisite",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_04",
+      "to": "obj_05",
+      "relationship": "prerequisite",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_05",
+      "to": "obj_06",
+      "relationship": "is_type_of",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_05",
+      "to": "obj_07",
+      "relationship": "is_type_of",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_05",
+      "to": "obj_08",
+      "relationship": "is_type_of",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_05",
+      "to": "obj_10",
+      "relationship": "is_type_of",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_05",
+      "to": "obj_09",
+      "relationship": "leads_to",
+      "tier": "CURRICULUM_INFERRED",
+      "and_group": null
+    }
+  ]
+}

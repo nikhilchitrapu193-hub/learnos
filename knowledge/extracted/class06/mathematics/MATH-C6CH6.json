@@ -1,0 +1,159 @@
+{
+  "meta": {
+    "chapterCode": "MATH-C6CH6",
+    "subject": "mathematics",
+    "grade": 6,
+    "curriculum": "NCERT",
+    "source_document": "fegp106",
+    "extracted_at": "2026-07-07T00:00:00Z",
+    "extractor_version": "extract.mjs@v3"
+  },
+  "objects": [
+    {
+      "temp_id": "obj_01",
+      "concept_id": "MATH-C6CH6-001",
+      "canonical_name": "Perimeter",
+      "aliases": [
+        "perimeter of shapes",
+        "boundary length"
+      ],
+      "kind": "concept",
+      "verbatim_span": "perimeter and area",
+      "source_section": "6.1 Perimeter",
+      "definition": "Perimeter is the total length of the boundary of a closed figure.",
+      "difficulty": "easy",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_02",
+      "concept_id": "MATH-C6CH6-002",
+      "canonical_name": "Area",
+      "aliases": [
+        "area of shapes",
+        "surface area 2d"
+      ],
+      "kind": "concept",
+      "verbatim_span": "perimeter and area",
+      "source_section": "6.2 Area",
+      "definition": "Area is the total surface enclosed within the boundary of a closed figure.",
+      "difficulty": "easy",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_03",
+      "concept_id": "MATH-C6CH6-003",
+      "canonical_name": "Perimeter of Rectangle",
+      "aliases": [
+        "rectangle perimeter formula",
+        "2l+2b"
+      ],
+      "kind": "procedure",
+      "verbatim_span": "Perimeter of a rectangle = 2 \u00d7 (length + breadth)",
+      "source_section": "6.1 Perimeter",
+      "definition": "Perimeter of a rectangle = 2 \u00d7 (length + breadth).",
+      "difficulty": "easy",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_04",
+      "concept_id": "MATH-C6CH6-004",
+      "canonical_name": "Area of Rectangle",
+      "aliases": [
+        "rectangle area formula",
+        "length times breadth"
+      ],
+      "kind": "procedure",
+      "verbatim_span": "unit or 1 square unit",
+      "source_section": "6.2 Area",
+      "definition": "Area of a rectangle = length \u00d7 breadth.",
+      "difficulty": "easy",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_05",
+      "concept_id": "MATH-C6CH6-005",
+      "canonical_name": "Area of Square",
+      "aliases": [
+        "square area formula",
+        "side squared"
+      ],
+      "kind": "procedure",
+      "verbatim_span": "unit or 1 square unit",
+      "source_section": "6.2 Area",
+      "definition": "Area of a square = side \u00d7 side (side\u00b2).",
+      "difficulty": "easy",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_06",
+      "concept_id": "MATH-C6CH6-006",
+      "canonical_name": "Unit of Measurement for Area",
+      "aliases": [
+        "square units",
+        "cm squared",
+        "metre squared"
+      ],
+      "kind": "concept",
+      "verbatim_span": "unit or 1 square unit",
+      "source_section": "6.2 Area",
+      "definition": "Area is measured in square units such as cm\u00b2 or m\u00b2.",
+      "difficulty": "easy",
+      "bloom_level": "remember",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    }
+  ],
+  "edges": [
+    {
+      "from": "obj_01",
+      "to": "obj_03",
+      "relationship": "prerequisite",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_02",
+      "to": "obj_04",
+      "relationship": "prerequisite",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_02",
+      "to": "obj_05",
+      "relationship": "prerequisite",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_06",
+      "to": "obj_02",
+      "relationship": "prerequisite",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_01",
+      "to": "obj_02",
+      "relationship": "leads_to",
+      "tier": "CURRICULUM_INFERRED",
+      "and_group": null
+    }
+  ]
+}

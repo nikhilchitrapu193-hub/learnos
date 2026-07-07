@@ -1,0 +1,142 @@
+{
+  "meta": {
+    "chapterCode": "MATH-C6CH8",
+    "subject": "mathematics",
+    "grade": 6,
+    "curriculum": "NCERT",
+    "source_document": "fegp108",
+    "extracted_at": "2026-07-07T00:00:00Z",
+    "extractor_version": "extract.mjs@v3"
+  },
+  "objects": [
+    {
+      "temp_id": "obj_01",
+      "concept_id": "MATH-C6CH8-001",
+      "canonical_name": "Geometric Construction",
+      "aliases": [
+        "constructions",
+        "drawing shapes",
+        "constructing figures"
+      ],
+      "kind": "skill",
+      "verbatim_span": "Playing with Constructions",
+      "source_section": "Ch 8 Playing with Constructions",
+      "definition": "Geometric construction is the drawing of accurate shapes using ruler and compass.",
+      "difficulty": "medium",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_02",
+      "concept_id": "MATH-C6CH8-002",
+      "canonical_name": "Square",
+      "aliases": [
+        "square shape",
+        "square geometry"
+      ],
+      "kind": "concept",
+      "verbatim_span": "Squares and Rectangles",
+      "source_section": "8.2 Squares and Rectangles",
+      "definition": "A square is a regular quadrilateral with all four sides equal and all angles 90\u00b0.",
+      "difficulty": "easy",
+      "bloom_level": "remember",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_03",
+      "concept_id": "MATH-C6CH8-003",
+      "canonical_name": "Rectangle",
+      "aliases": [
+        "rectangle shape",
+        "rectangle geometry"
+      ],
+      "kind": "concept",
+      "verbatim_span": "Squares and Rectangles",
+      "source_section": "8.2 Squares and Rectangles",
+      "definition": "A rectangle is a quadrilateral with opposite sides equal and all angles 90\u00b0.",
+      "difficulty": "easy",
+      "bloom_level": "remember",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_04",
+      "concept_id": "MATH-C6CH8-004",
+      "canonical_name": "Perpendicular Lines",
+      "aliases": [
+        "perpendicular",
+        "right angle lines",
+        "lines at 90 degrees"
+      ],
+      "kind": "concept",
+      "verbatim_span": "draw a perpendicular to line",
+      "source_section": "8.2 Squares and Rectangles",
+      "definition": "Two lines are perpendicular when they meet at exactly 90 degrees.",
+      "difficulty": "easy",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_05",
+      "concept_id": "MATH-C6CH8-005",
+      "canonical_name": "Constructing Squares and Rectangles",
+      "aliases": [
+        "drawing squares",
+        "constructing rectangles"
+      ],
+      "kind": "procedure",
+      "verbatim_span": "would you construct a square with a side of 6 cm",
+      "source_section": "8.2 Squares and Rectangles",
+      "definition": "Procedure for constructing accurate squares and rectangles using ruler and set square.",
+      "difficulty": "medium",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    }
+  ],
+  "edges": [
+    {
+      "from": "obj_04",
+      "to": "obj_02",
+      "relationship": "prerequisite",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_04",
+      "to": "obj_03",
+      "relationship": "prerequisite",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_02",
+      "to": "obj_05",
+      "relationship": "prerequisite",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_03",
+      "to": "obj_05",
+      "relationship": "prerequisite",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_01",
+      "to": "obj_05",
+      "relationship": "prerequisite",
+      "tier": "CURRICULUM_INFERRED",
+      "and_group": null
+    }
+  ]
+}

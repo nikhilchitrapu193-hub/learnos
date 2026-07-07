@@ -1,0 +1,170 @@
+{
+  "meta": {
+    "chapterCode": "MATH-C6CH3",
+    "subject": "mathematics",
+    "grade": 6,
+    "curriculum": "NCERT",
+    "source_document": "fegp103",
+    "extracted_at": "2026-07-07T00:00:00Z",
+    "extractor_version": "extract.mjs@v3"
+  },
+  "objects": [
+    {
+      "temp_id": "obj_01",
+      "concept_id": "MATH-C6CH3-001",
+      "canonical_name": "Supercell",
+      "aliases": [
+        "supercells",
+        "number greater than neighbours"
+      ],
+      "kind": "concept",
+      "verbatim_span": "Colour or mark the supercells in the table below.",
+      "source_section": "3.2 Supercells",
+      "definition": "A supercell is a number in a grid that is greater than all its neighbouring numbers.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_02",
+      "concept_id": "MATH-C6CH3-002",
+      "canonical_name": "Palindrome",
+      "aliases": [
+        "palindromic numbers"
+      ],
+      "kind": "concept",
+      "verbatim_span": "Pretty Palindromic Patterns",
+      "source_section": "3.5 Pretty Palindromic Patterns",
+      "definition": "A palindromic number reads the same forwards and backwards.",
+      "difficulty": "easy",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_03",
+      "concept_id": "MATH-C6CH3-003",
+      "canonical_name": "Kaprekar Constant",
+      "aliases": [
+        "kaprekar number",
+        "6174",
+        "magic number"
+      ],
+      "kind": "concept",
+      "verbatim_span": "The Magic Number of Kaprekar",
+      "source_section": "3.6 The Magic Number of Kaprekar",
+      "definition": "Kaprekar's constant 6174 is reached from any 4-digit number by repeatedly subtracting digit-rearrangements.",
+      "difficulty": "hard",
+      "bloom_level": "analyse",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_04",
+      "concept_id": "MATH-C6CH3-004",
+      "canonical_name": "Number Line",
+      "aliases": [
+        "number line representation"
+      ],
+      "kind": "representation",
+      "verbatim_span": "Patterns of Numbers on the Number Line",
+      "source_section": "3.3 Patterns of Numbers on the Number Line",
+      "definition": "A number line is a visual representation of numbers arranged in order along a line.",
+      "difficulty": "easy",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_05",
+      "concept_id": "MATH-C6CH3-005",
+      "canonical_name": "Digit Manipulation",
+      "aliases": [
+        "playing with digits",
+        "digit patterns"
+      ],
+      "kind": "skill",
+      "verbatim_span": "Playing with Digits",
+      "source_section": "3.4 Playing with Digits",
+      "definition": "Digit manipulation involves rearranging digits of a number to discover patterns.",
+      "difficulty": "medium",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_06",
+      "concept_id": "MATH-C6CH3-006",
+      "canonical_name": "Mental Math Strategies",
+      "aliases": [
+        "mental math",
+        "mental arithmetic"
+      ],
+      "kind": "skill",
+      "verbatim_span": "Mental Math",
+      "source_section": "3.8 Mental Math",
+      "definition": "Mental math strategies allow arithmetic to be done quickly without written working.",
+      "difficulty": "medium",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_07",
+      "concept_id": "MATH-C6CH3-007",
+      "canonical_name": "Calendar and Clock Patterns",
+      "aliases": [
+        "clock numbers",
+        "calendar numbers",
+        "cyclic numbers"
+      ],
+      "kind": "concept",
+      "verbatim_span": "Clock and Calendar Numbers",
+      "source_section": "3.7 Clock and Calendar Numbers",
+      "definition": "Clock and calendar systems use cyclic number patterns based on 12, 24 and 7.",
+      "difficulty": "easy",
+      "bloom_level": "understand",
+      "fits_cleanly": false,
+      "verdict": "",
+      "note": "cyclic/representational hybrid",
+      "span_found_in_source": true
+    }
+  ],
+  "edges": [
+    {
+      "from": "obj_04",
+      "to": "obj_01",
+      "relationship": "prerequisite",
+      "tier": "CURRICULUM_INFERRED",
+      "and_group": null
+    },
+    {
+      "from": "obj_05",
+      "to": "obj_02",
+      "relationship": "prerequisite",
+      "tier": "CURRICULUM_INFERRED",
+      "and_group": null
+    },
+    {
+      "from": "obj_05",
+      "to": "obj_03",
+      "relationship": "prerequisite",
+      "tier": "CURRICULUM_INFERRED",
+      "and_group": null
+    },
+    {
+      "from": "obj_04",
+      "to": "obj_05",
+      "relationship": "prerequisite",
+      "tier": "CURRICULUM_INFERRED",
+      "and_group": null
+    }
+  ]
+}

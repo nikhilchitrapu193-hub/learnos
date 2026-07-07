@@ -1,0 +1,373 @@
+{
+  "meta": {
+    "chapterCode": "MATH-C6CH1",
+    "subject": "mathematics",
+    "grade": 6,
+    "curriculum": "NCERT",
+    "source_document": "fegp101",
+    "extracted_at": "2026-07-07T00:00:00Z",
+    "extractor_version": "extract.mjs@v3"
+  },
+  "objects": [
+    {
+      "temp_id": "obj_01",
+      "concept_id": "MATH-C6CH1-001",
+      "canonical_name": "Mathematics as Pattern Search",
+      "aliases": [
+        "what is mathematics",
+        "patterns in mathematics"
+      ],
+      "kind": "concept",
+      "verbatim_span": "Mathematics is, in large part, the search for patterns, and for the explanations as to why those patterns exist.",
+      "source_section": "1.1 What is Mathematics?",
+      "definition": "Mathematics is fundamentally the search for patterns and explanations for why they exist.",
+      "difficulty": "easy",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "span_found_in_source": true,
+      "verdict": ""
+    },
+    {
+      "temp_id": "obj_02",
+      "concept_id": "MATH-C6CH1-002",
+      "canonical_name": "Number Sequence",
+      "aliases": [
+        "number sequences",
+        "pattern of numbers"
+      ],
+      "kind": "concept",
+      "verbatim_span": "Number sequences are the most basic and among the most fascinating types of patterns that mathematicians study.",
+      "source_section": "1.2 Patterns in Numbers",
+      "definition": "A number sequence is an ordered list of numbers following a rule or pattern.",
+      "difficulty": "easy",
+      "bloom_level": "remember",
+      "fits_cleanly": true,
+      "span_found_in_source": true,
+      "verdict": ""
+    },
+    {
+      "temp_id": "obj_03",
+      "concept_id": "MATH-C6CH1-003",
+      "canonical_name": "Counting Numbers",
+      "aliases": [
+        "natural numbers"
+      ],
+      "kind": "concept",
+      "verbatim_span": "1, 2, 3, 4, 5, 6, 7, ...",
+      "source_section": "Table 1",
+      "definition": "The counting numbers are 1, 2, 3, 4, 5, \u2026 used to count objects.",
+      "difficulty": "easy",
+      "bloom_level": "remember",
+      "fits_cleanly": true,
+      "span_found_in_source": true,
+      "verdict": ""
+    },
+    {
+      "temp_id": "obj_04",
+      "concept_id": "MATH-C6CH1-004",
+      "canonical_name": "Triangular Numbers",
+      "aliases": [
+        "triangular number sequence"
+      ],
+      "kind": "concept",
+      "verbatim_span": "1, 3, 6, 10, 15, 21, 28, ...",
+      "source_section": "Table 1",
+      "definition": "Triangular numbers are counts of dots arranged in a triangle: 1, 3, 6, 10, 15, ...",
+      "difficulty": "easy",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "span_found_in_source": true,
+      "verdict": ""
+    },
+    {
+      "temp_id": "obj_05",
+      "concept_id": "MATH-C6CH1-005",
+      "canonical_name": "Square Numbers",
+      "aliases": [
+        "perfect squares",
+        "square number sequence"
+      ],
+      "kind": "concept",
+      "verbatim_span": "1, 4, 9, 16, 25, 36, 49, ...",
+      "source_section": "Table 1",
+      "definition": "Square numbers are counts of dots arranged in a square grid: 1, 4, 9, 16, 25, ...",
+      "difficulty": "easy",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "span_found_in_source": true,
+      "verdict": ""
+    },
+    {
+      "temp_id": "obj_06",
+      "concept_id": "MATH-C6CH1-006",
+      "canonical_name": "Virahanka Numbers",
+      "aliases": [
+        "fibonacci sequence",
+        "virahanka fibonacci"
+      ],
+      "kind": "concept",
+      "verbatim_span": "1, 2, 3, 5, 8, 13, 21, ...",
+      "source_section": "Table 1",
+      "definition": "Virahanka numbers are formed by adding the two preceding numbers: 1, 2, 3, 5, 8, 13, ...",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "span_found_in_source": true,
+      "verdict": ""
+    },
+    {
+      "temp_id": "obj_07",
+      "concept_id": "MATH-C6CH1-007",
+      "canonical_name": "Powers of 2",
+      "aliases": [
+        "powers of two",
+        "doubling sequence"
+      ],
+      "kind": "concept",
+      "verbatim_span": "1, 2, 4, 8, 16, 32, 64, ...",
+      "source_section": "Table 1",
+      "definition": "Powers of 2 are formed by repeatedly multiplying by 2: 1, 2, 4, 8, 16, 32, ...",
+      "difficulty": "easy",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "span_found_in_source": true,
+      "verdict": ""
+    },
+    {
+      "temp_id": "obj_08",
+      "concept_id": "MATH-C6CH1-008",
+      "canonical_name": "Pictorial Representation of Number Sequences",
+      "aliases": [
+        "visualising number sequences",
+        "dot diagrams"
+      ],
+      "kind": "representation",
+      "verbatim_span": "Visualising mathematical objects through pictures or diagrams can be a very fruitful way to understand mathematical patterns and concepts.",
+      "source_section": "1.3 Visualising Number Sequences",
+      "definition": "Number sequences can be visualised using dot arrangements that reveal structure.",
+      "difficulty": "easy",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "span_found_in_source": true,
+      "verdict": ""
+    },
+    {
+      "temp_id": "obj_09",
+      "concept_id": "MATH-C6CH1-009",
+      "canonical_name": "Sum of Odd Numbers Equals Square Numbers",
+      "aliases": [
+        "adding odd numbers gives squares"
+      ],
+      "kind": "principle",
+      "verbatim_span": "This picture now makes it evident that",
+      "source_section": "1.4 Relations among Number Sequences",
+      "definition": "The sum of the first n odd numbers equals n squared.",
+      "difficulty": "medium",
+      "bloom_level": "analyse",
+      "fits_cleanly": false,
+      "span_found_in_source": true,
+      "verdict": ""
+    },
+    {
+      "temp_id": "obj_10",
+      "concept_id": "MATH-C6CH1-010",
+      "canonical_name": "Number Theory",
+      "aliases": [
+        "branch of mathematics number theory"
+      ],
+      "kind": "taxonomy",
+      "verbatim_span": "The branch of Mathematics that studies patterns in whole numbers is called number theory",
+      "source_section": "1.2 Patterns in Numbers",
+      "definition": "Number theory is the branch of mathematics that studies patterns in whole numbers.",
+      "difficulty": "easy",
+      "bloom_level": "remember",
+      "fits_cleanly": false,
+      "span_found_in_source": true,
+      "verdict": ""
+    },
+    {
+      "temp_id": "obj_11",
+      "concept_id": "MATH-C6CH1-011",
+      "canonical_name": "Geometry",
+      "aliases": [
+        "branch of mathematics geometry"
+      ],
+      "kind": "taxonomy",
+      "verbatim_span": "The branch of Mathematics that studies patterns in shapes is called geometry.",
+      "source_section": "1.5 Patterns in Shapes",
+      "definition": "Geometry is the branch of mathematics that studies patterns in shapes.",
+      "difficulty": "easy",
+      "bloom_level": "remember",
+      "fits_cleanly": false,
+      "span_found_in_source": true,
+      "verdict": ""
+    },
+    {
+      "temp_id": "obj_12",
+      "concept_id": "MATH-C6CH1-012",
+      "canonical_name": "Shape Sequence",
+      "aliases": [
+        "shape sequences",
+        "pattern of shapes"
+      ],
+      "kind": "concept",
+      "verbatim_span": "Shape sequences are one important type of shape pattern that mathematicians study.",
+      "source_section": "1.5 Patterns in Shapes",
+      "definition": "A shape sequence is an ordered series of shapes following a rule.",
+      "difficulty": "easy",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "span_found_in_source": true,
+      "verdict": ""
+    },
+    {
+      "temp_id": "obj_13",
+      "concept_id": "MATH-C6CH1-013",
+      "canonical_name": "Regular Polygon",
+      "aliases": [
+        "regular polygons",
+        "equilateral polygon"
+      ],
+      "kind": "concept",
+      "verbatim_span": "The word 'regular' refers to the fact that these shapes have equal-length sides and also equal 'angles'",
+      "source_section": "1.6 Relation to Number Sequences",
+      "definition": "A regular polygon has all sides equal and all angles equal.",
+      "difficulty": "easy",
+      "bloom_level": "remember",
+      "fits_cleanly": true,
+      "span_found_in_source": true,
+      "verdict": ""
+    },
+    {
+      "temp_id": "obj_14",
+      "concept_id": "MATH-C6CH1-014",
+      "canonical_name": "Relation Between Shape and Number Sequences",
+      "aliases": [
+        "shape sequence number sequence relationship"
+      ],
+      "kind": "principle",
+      "verbatim_span": "Often, shape sequences are related to number sequences in surprising ways.",
+      "source_section": "1.6 Relation to Number Sequences",
+      "definition": "Shape sequences and number sequences are often related \u2014 e.g. sides of regular polygons give counting numbers from 3.",
+      "difficulty": "medium",
+      "bloom_level": "analyse",
+      "fits_cleanly": false,
+      "span_found_in_source": true,
+      "verdict": ""
+    }
+  ],
+  "edges": [
+    {
+      "from": "obj_02",
+      "to": "obj_03",
+      "relationship": "has_component",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_02",
+      "to": "obj_04",
+      "relationship": "has_component",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_02",
+      "to": "obj_05",
+      "relationship": "has_component",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_02",
+      "to": "obj_06",
+      "relationship": "has_component",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_02",
+      "to": "obj_07",
+      "relationship": "has_component",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_01",
+      "to": "obj_02",
+      "relationship": "prerequisite",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_01",
+      "to": "obj_12",
+      "relationship": "prerequisite",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_02",
+      "to": "obj_08",
+      "relationship": "leads_to",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_05",
+      "to": "obj_09",
+      "relationship": "prerequisite",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_03",
+      "to": "obj_09",
+      "relationship": "prerequisite",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_01",
+      "to": "obj_10",
+      "relationship": "is_type_of",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_01",
+      "to": "obj_11",
+      "relationship": "is_type_of",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_11",
+      "to": "obj_12",
+      "relationship": "prerequisite",
+      "tier": "CURRICULUM_INFERRED",
+      "and_group": null
+    },
+    {
+      "from": "obj_12",
+      "to": "obj_13",
+      "relationship": "has_component",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_02",
+      "to": "obj_14",
+      "relationship": "prerequisite",
+      "tier": "CURRICULUM_INFERRED",
+      "and_group": null
+    },
+    {
+      "from": "obj_12",
+      "to": "obj_14",
+      "relationship": "prerequisite",
+      "tier": "CURRICULUM_INFERRED",
+      "and_group": null
+    }
+  ]
+}

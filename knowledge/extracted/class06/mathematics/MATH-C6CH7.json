@@ -1,0 +1,303 @@
+{
+  "meta": {
+    "chapterCode": "MATH-C6CH7",
+    "subject": "mathematics",
+    "grade": 6,
+    "curriculum": "NCERT",
+    "source_document": "fegp107",
+    "extracted_at": "2026-07-07T00:00:00Z",
+    "extractor_version": "extract.mjs@v3",
+    "note": "Concepts seeded under MATH-FRAC-* prefix. This JSON is the audit record."
+  },
+  "objects": [
+    {
+      "temp_id": "obj_01",
+      "concept_id": "MATH-FRAC-001",
+      "canonical_name": "Fraction",
+      "aliases": [
+        "fractions",
+        "fractional number"
+      ],
+      "kind": "concept",
+      "verbatim_span": "fractions tell us how much each share is",
+      "source_section": "Chapter intro",
+      "definition": "A fraction represents a share when a whole is divided equally.",
+      "difficulty": "easy",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "span_found_in_source": true,
+      "verdict": "FITS"
+    },
+    {
+      "temp_id": "obj_02",
+      "concept_id": "MATH-FRAC-002",
+      "canonical_name": "Fractional Unit",
+      "aliases": [
+        "unit fraction"
+      ],
+      "kind": "concept",
+      "verbatim_span": "When one unit is divided into several equal parts, each part is called a fractional unit",
+      "source_section": "7.1 Fractional Units",
+      "definition": "A fractional unit is one equal part of a whole, written 1/n.",
+      "difficulty": "easy",
+      "bloom_level": "remember",
+      "fits_cleanly": true,
+      "span_found_in_source": true,
+      "verdict": "FITS"
+    },
+    {
+      "temp_id": "obj_03",
+      "concept_id": "MATH-FRAC-003",
+      "canonical_name": "Larger Denominator Means Smaller Unit Fraction",
+      "aliases": [
+        "unit fraction comparison"
+      ],
+      "kind": "principle",
+      "verbatim_span": "If I share with more people, I will get less. So, 1 9 < 1 5",
+      "source_section": "7.1 Fractional Units",
+      "definition": "For unit fractions, a larger denominator means a smaller fraction.",
+      "difficulty": "easy",
+      "bloom_level": "understand",
+      "fits_cleanly": false,
+      "span_found_in_source": true,
+      "verdict": "CHANGE"
+    },
+    {
+      "temp_id": "obj_04",
+      "concept_id": "MATH-FRAC-004",
+      "canonical_name": "Denominator Size Bias Misconception",
+      "aliases": [
+        "bigger denominator means bigger fraction"
+      ],
+      "kind": "misconception",
+      "verbatim_span": "No! That is a common mistake.",
+      "source_section": "7.1 Fractional Units",
+      "definition": "Students wrongly believe larger denominator means larger fraction.",
+      "difficulty": "easy",
+      "bloom_level": "understand",
+      "fits_cleanly": false,
+      "span_found_in_source": true,
+      "verdict": "CHANGE"
+    },
+    {
+      "temp_id": "obj_05",
+      "concept_id": "MATH-FRAC-005",
+      "canonical_name": "Numerator and Denominator",
+      "aliases": [
+        "numerator",
+        "denominator"
+      ],
+      "kind": "concept",
+      "verbatim_span": "5 is the numerator and 6 is the denominator",
+      "source_section": "Reading Fractions",
+      "definition": "Numerator (top) counts the units; denominator (bottom) names the unit size.",
+      "difficulty": "easy",
+      "bloom_level": "remember",
+      "fits_cleanly": true,
+      "span_found_in_source": true,
+      "verdict": "FITS"
+    },
+    {
+      "temp_id": "obj_06",
+      "concept_id": "MATH-FRAC-006",
+      "canonical_name": "Fraction on Number Line",
+      "aliases": [
+        "number line representation of fractions"
+      ],
+      "kind": "representation",
+      "verbatim_span": "The distance between 0 and 1 is one unit long. It is divided into two equal parts.",
+      "source_section": "7.4 Number Line",
+      "definition": "Fractions shown as lengths on a number line by dividing the unit interval.",
+      "difficulty": "medium",
+      "bloom_level": "apply",
+      "fits_cleanly": false,
+      "span_found_in_source": true,
+      "verdict": "CHANGE"
+    },
+    {
+      "temp_id": "obj_07",
+      "concept_id": "MATH-FRAC-007",
+      "canonical_name": "Mixed Number",
+      "aliases": [
+        "mixed fraction"
+      ],
+      "kind": "concept",
+      "verbatim_span": "A mixed number or mixed fraction contains a whole number (called the whole part) and a fraction that is less than 1",
+      "source_section": "7.5 Mixed Fractions",
+      "definition": "A mixed number combines a whole-number part and a proper fraction part.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "span_found_in_source": true,
+      "verdict": "FITS"
+    },
+    {
+      "temp_id": "obj_08",
+      "concept_id": "MATH-FRAC-008",
+      "canonical_name": "Equivalent Fractions",
+      "aliases": [
+        "equivalent fraction"
+      ],
+      "kind": "concept",
+      "verbatim_span": "equivalent fractions that denote the same length, but they are expressed in terms of different fractional units",
+      "source_section": "7.6 Equivalent Fractions",
+      "definition": "Equivalent fractions represent the same quantity using different denominators.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "span_found_in_source": true,
+      "verdict": "FITS"
+    },
+    {
+      "temp_id": "obj_09",
+      "concept_id": "MATH-FRAC-009",
+      "canonical_name": "Reduce Fraction to Lowest Terms",
+      "aliases": [
+        "simplify fraction",
+        "lowest terms"
+      ],
+      "kind": "skill",
+      "verbatim_span": "Express the following fractions in lowest terms",
+      "source_section": "7.6 Exercises",
+      "definition": "Reduce a fraction by dividing numerator and denominator by their greatest common factor.",
+      "difficulty": "medium",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "span_found_in_source": true,
+      "verdict": "FITS"
+    },
+    {
+      "temp_id": "obj_10",
+      "concept_id": "MATH-FRAC-010",
+      "canonical_name": "Proper and Improper Fractions",
+      "aliases": [
+        "proper fraction",
+        "improper fraction"
+      ],
+      "kind": "principle",
+      "verbatim_span": "the numerator is smaller than the denominator",
+      "source_section": "7.5 Mixed Fractions",
+      "definition": "Proper: numerator < denominator. Improper: numerator > denominator.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": false,
+      "span_found_in_source": true,
+      "verdict": "CHANGE"
+    },
+    {
+      "temp_id": "obj_11",
+      "concept_id": "MATH-FRAC-011",
+      "canonical_name": "Fractions in Ancient India",
+      "aliases": [
+        "tri-pada",
+        "brahmagupta fractions history"
+      ],
+      "kind": "cultural",
+      "verbatim_span": "the fraction 3 4 is referred to as tri-pada",
+      "source_section": "Knowledge from the past!",
+      "definition": "Fractions were named in ancient India \u2014 3/4 is tri-pada in the Rig Veda.",
+      "difficulty": "easy",
+      "bloom_level": "remember",
+      "fits_cleanly": false,
+      "span_found_in_source": true,
+      "verdict": "RESERVE"
+    },
+    {
+      "temp_id": "obj_12",
+      "concept_id": "MATH-FRAC-012",
+      "canonical_name": "Brahmagupta's Method for Adding Fractions",
+      "aliases": [
+        "brahmagupta method",
+        "fraction addition"
+      ],
+      "kind": "procedure",
+      "verbatim_span": "Add the following fractions using Brahmagupta's method",
+      "source_section": "7.8 Addition",
+      "definition": "Brahmagupta's method adds unlike fractions via equivalent fractions with common denominator.",
+      "difficulty": "hard",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "span_found_in_source": true,
+      "verdict": "FITS"
+    }
+  ],
+  "edges": [
+    {
+      "from": "obj_01",
+      "to": "obj_02",
+      "relationship": "prerequisite",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_01",
+      "to": "obj_03",
+      "relationship": "prerequisite",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_01",
+      "to": "obj_04",
+      "relationship": "curriculum_inferred",
+      "tier": "CURRICULUM_INFERRED",
+      "and_group": null
+    },
+    {
+      "from": "obj_01",
+      "to": "obj_05",
+      "relationship": "prerequisite",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_01",
+      "to": "obj_06",
+      "relationship": "prerequisite",
+      "tier": "CURRICULUM_INFERRED",
+      "and_group": null
+    },
+    {
+      "from": "obj_01",
+      "to": "obj_07",
+      "relationship": "prerequisite",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_02",
+      "to": "obj_08",
+      "relationship": "prerequisite",
+      "tier": "EXPLICIT",
+      "and_group": "EQ-FRAC-AND"
+    },
+    {
+      "from": "obj_06",
+      "to": "obj_08",
+      "relationship": "prerequisite",
+      "tier": "EXPLICIT",
+      "and_group": "EQ-FRAC-AND"
+    },
+    {
+      "from": "obj_05",
+      "to": "obj_10",
+      "relationship": "prerequisite",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_08",
+      "to": "obj_09",
+      "relationship": "prerequisite",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_08",
+      "to": "obj_12",
+      "relationship": "prerequisite",
+      "tier": "EXPLICIT",
+      "and_group": null
+    }
+  ]
+}
