@@ -44,3 +44,6 @@ next-env.d.ts
 .claude
 project-data
 knowledge/source_pdfs/
+
+learnos-session.log
+*.log
