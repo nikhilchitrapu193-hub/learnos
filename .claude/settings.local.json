@@ -1,8 +1,0 @@
-{
-  "permissions": {
-    "allow": [
-      "Bash(New-Item -ItemType Directory -Force \"c:\\\\Users\\\\chitr\\\\learnos\\\\lib\")",
-      "Bash(Out-Null)"
-    ]
-  }
-}
