@@ -1,0 +1,136 @@
+{
+  "meta": {
+    "chapterCode": "MATH-C12CH05",
+    "subject": "mathematics",
+    "grade": 12,
+    "curriculum": "NCERT",
+    "source_document": "lemh105",
+    "extracted_at": "2026-07-07T23:42:15Z",
+    "extractor_version": "extract.mjs@v3"
+  },
+  "objects": [
+    {
+      "temp_id": "obj_01",
+      "canonical_name": "Continuity of a Function",
+      "aliases": [
+        "continuity",
+        "continuous"
+      ],
+      "kind": "concept",
+      "verbatim_span": "A real function _f_ is said to be continuous if it is continuous at every point in the domain of _f_",
+      "source_section": "5.2",
+      "definition": "A function continuous at every point in its domain.",
+      "difficulty": "hard",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C12CH05-001",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "0a36ca7abc8ea9b8"
+    },
+    {
+      "temp_id": "obj_02",
+      "canonical_name": "Differentiability",
+      "aliases": [
+        "differentiability",
+        "differentiable"
+      ],
+      "kind": "concept",
+      "verbatim_span": "Suppose _f_ is a real function on a subset of the real numbers and let _c_ be a point in the domain of _f_ . Then _f_ is continuous at _c_ if",
+      "source_section": "5.3",
+      "definition": "The property of a function having a derivative at each point of its domain.",
+      "difficulty": "hard",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C12CH05-002",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "3f37b0d21dbda396"
+    },
+    {
+      "temp_id": "obj_03",
+      "canonical_name": "Logarithmic Differentiation",
+      "aliases": [
+        "logarithmic differentiation"
+      ],
+      "kind": "procedure",
+      "verbatim_span": "by logarithmic differentiation",
+      "source_section": "5.4",
+      "definition": "A technique using logarithms to differentiate products, quotients, and powers.",
+      "difficulty": "hard",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C12CH05-003",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "18e3014a726219da"
+    },
+    {
+      "temp_id": "obj_04",
+      "canonical_name": "Derivatives of Functions in Parametric Form",
+      "aliases": [
+        "parametric differentiation",
+        "parameter"
+      ],
+      "kind": "procedure",
+      "verbatim_span": "a relation expressed between two variables _x_ and _y_ in the form _x_ = _f_ ( _t_ ), _y_ = _g_ ( _t_ ) is said to be parametric form with _t_ as a parameter",
+      "source_section": "5.6",
+      "definition": "Differentiating functions where x and y are expressed via a parameter t.",
+      "difficulty": "hard",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C12CH05-004",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "f8772de82db1210c"
+    },
+    {
+      "temp_id": "obj_05",
+      "canonical_name": "Second Order Derivative",
+      "aliases": [
+        "second order derivative"
+      ],
+      "kind": "concept",
+      "verbatim_span": "The second order derivative of _f_ ( _x_ ) is denoted by _f_ ″( _x_ )",
+      "source_section": "5.7",
+      "definition": "The derivative of the first derivative.",
+      "difficulty": "medium",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C12CH05-005",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "89e3c157f6d013a1"
+    }
+  ],
+  "edges": [
+    {
+      "from": "obj_01",
+      "to": "obj_02",
+      "relationship": "prerequisite",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_02",
+      "to": "obj_03",
+      "relationship": "leads_to",
+      "tier": "CURRICULUM_INFERRED",
+      "and_group": null
+    },
+    {
+      "from": "obj_02",
+      "to": "obj_04",
+      "relationship": "leads_to",
+      "tier": "CURRICULUM_INFERRED",
+      "and_group": null
+    },
+    {
+      "from": "obj_02",
+      "to": "obj_05",
+      "relationship": "leads_to",
+      "tier": "EXPLICIT",
+      "and_group": null
+    }
+  ]
+}

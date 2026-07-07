@@ -1,0 +1,193 @@
+{
+  "meta": {
+    "chapterCode": "MATH-C11CH14",
+    "subject": "mathematics",
+    "grade": 11,
+    "curriculum": "NCERT",
+    "source_document": "kemh114",
+    "extracted_at": "2026-07-07T22:53:41Z",
+    "extractor_version": "extract.mjs@v3"
+  },
+  "objects": [
+    {
+      "temp_id": "obj_01",
+      "canonical_name": "Random Experiment and Sample Space",
+      "aliases": [
+        "random experiment",
+        "sample space"
+      ],
+      "kind": "concept",
+      "verbatim_span": "We have studied about random experiment and sample space associated with an experiment. The sample space serves as an universal set for all questions concerned with the experiment",
+      "source_section": "14.1",
+      "definition": "The set of all possible outcomes of a random experiment, serving as the universal set.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C11CH14-001",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "00eee898706ee855"
+    },
+    {
+      "temp_id": "obj_02",
+      "canonical_name": "Event",
+      "aliases": [
+        "event"
+      ],
+      "kind": "concept",
+      "verbatim_span": "Any subset E of a sample space S is called _an event_",
+      "source_section": "14.1",
+      "definition": "Any subset of a sample space.",
+      "difficulty": "easy",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C11CH14-002",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "72f808dea56b6746"
+    },
+    {
+      "temp_id": "obj_03",
+      "canonical_name": "Impossible and Sure Events",
+      "aliases": [
+        "impossible event",
+        "sure event"
+      ],
+      "kind": "taxonomy",
+      "verbatim_span": "φ is called an _impossible event_ and S, i.e., the whole sample space is called the _sure event_",
+      "source_section": "14.1",
+      "definition": "The empty set is the impossible event; the whole sample space is the sure event.",
+      "difficulty": "easy",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C11CH14-003",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "4976437ff6c546cd"
+    },
+    {
+      "temp_id": "obj_04",
+      "canonical_name": "Simple and Compound Events",
+      "aliases": [
+        "simple event",
+        "compound event"
+      ],
+      "kind": "taxonomy",
+      "verbatim_span": "If an event E has only one sample point of a sample space, it is called a _simple_ (or _elementary_ ) _event_",
+      "source_section": "14.1",
+      "definition": "A simple event has one sample point; a compound event has more than one.",
+      "difficulty": "easy",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C11CH14-004",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "47657ea529531ea4"
+    },
+    {
+      "temp_id": "obj_05",
+      "canonical_name": "Mutually Exclusive Events",
+      "aliases": [
+        "mutually exclusive events"
+      ],
+      "kind": "concept",
+      "verbatim_span": "two events A and B are called _mutually exclusive_ events if the occurrence of any one of them excludes the occurrence of the other event",
+      "source_section": "14.1",
+      "definition": "Events that cannot occur simultaneously (disjoint sets).",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C11CH14-005",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "cb8044b382910701"
+    },
+    {
+      "temp_id": "obj_06",
+      "canonical_name": "Exhaustive Events",
+      "aliases": [
+        "exhaustive events"
+      ],
+      "kind": "concept",
+      "verbatim_span": "events E1, E2, ..., E _n_ are said to be exhaustive if atleast one of them necessarily occurs whenever the experiment is performed",
+      "source_section": "14.1",
+      "definition": "Events at least one of which necessarily occurs when the experiment is performed.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C11CH14-006",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "d2224869c582e7c7"
+    },
+    {
+      "temp_id": "obj_07",
+      "canonical_name": "Axiomatic Approach to Probability",
+      "aliases": [
+        "axiomatic probability"
+      ],
+      "kind": "principle",
+      "verbatim_span": "The probability P is a real valued function whose domain is the power set of S and range is the interval [0,1] satisfying the following axioms",
+      "source_section": "14.2",
+      "definition": "Probability defined as a function from the power set of S to [0,1] satisfying certain axioms.",
+      "difficulty": "hard",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C11CH14-007",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "2d7a92e1b1ade6de"
+    }
+  ],
+  "edges": [
+    {
+      "from": "obj_01",
+      "to": "obj_02",
+      "relationship": "prerequisite",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_02",
+      "to": "obj_03",
+      "relationship": "is_type_of",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_02",
+      "to": "obj_04",
+      "relationship": "is_type_of",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_02",
+      "to": "obj_05",
+      "relationship": "leads_to",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_02",
+      "to": "obj_06",
+      "relationship": "leads_to",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_01",
+      "to": "obj_07",
+      "relationship": "prerequisite",
+      "tier": "EXPLICIT",
+      "and_group": "ax_reqs"
+    },
+    {
+      "from": "obj_02",
+      "to": "obj_07",
+      "relationship": "prerequisite",
+      "tier": "EXPLICIT",
+      "and_group": "ax_reqs"
+    }
+  ]
+}

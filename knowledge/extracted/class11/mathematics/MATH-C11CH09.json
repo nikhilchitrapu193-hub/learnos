@@ -1,0 +1,192 @@
+{
+  "meta": {
+    "chapterCode": "MATH-C11CH09",
+    "subject": "mathematics",
+    "grade": 11,
+    "curriculum": "NCERT",
+    "source_document": "kemh109",
+    "extracted_at": "2026-07-07T22:53:40Z",
+    "extractor_version": "extract.mjs@v3"
+  },
+  "objects": [
+    {
+      "temp_id": "obj_01",
+      "canonical_name": "Slope (Gradient) of a Line",
+      "aliases": [
+        "slope",
+        "gradient"
+      ],
+      "kind": "concept",
+      "verbatim_span": "If θ is the inclination of a line _l_ , then tan θ is called the _slope_ or _gradient_ of the line _l_",
+      "source_section": "9.2",
+      "definition": "The tangent of the inclination angle of a line, denoted m.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C11CH09-001",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "8de285678e0bd4da"
+    },
+    {
+      "temp_id": "obj_02",
+      "canonical_name": "Slope from Two Points",
+      "aliases": [
+        "slope from coordinates"
+      ],
+      "kind": "principle",
+      "verbatim_span": "Slope of a line when coordinates of any two points on the line are given",
+      "source_section": "9.2",
+      "definition": "The slope of a line in terms of the coordinates of two points on it.",
+      "difficulty": "medium",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C11CH09-002",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "5791424d3826af3c"
+    },
+    {
+      "temp_id": "obj_03",
+      "canonical_name": "Parallelism and Perpendicularity Conditions",
+      "aliases": [
+        "parallel lines slopes",
+        "perpendicular lines slopes"
+      ],
+      "kind": "principle",
+      "verbatim_span": "two non vertical lines l_ 1 _and l_ 2 _are parallel if and only if their slopes are equal",
+      "source_section": "9.2",
+      "definition": "Two non-vertical lines are parallel iff slopes are equal, perpendicular iff slopes are negative reciprocals.",
+      "difficulty": "medium",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C11CH09-003",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "ccc4aacd795192ab"
+    },
+    {
+      "temp_id": "obj_04",
+      "canonical_name": "Various Forms of the Equation of a Line",
+      "aliases": [
+        "equation of a line forms"
+      ],
+      "kind": "taxonomy",
+      "verbatim_span": "Various Forms of the Equation of a Line",
+      "source_section": "9.3",
+      "definition": "The different algebraic forms representing a straight line.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C11CH09-004",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "efe4e69d98e12c90"
+    },
+    {
+      "temp_id": "obj_05",
+      "canonical_name": "Point-slope Form",
+      "aliases": [
+        "point-slope form"
+      ],
+      "kind": "principle",
+      "verbatim_span": "Suppose that P0 ( _x_ 0 _, y_ 0) is a fixed point on a non-vertical line L, whose slope is _m_",
+      "source_section": "9.3",
+      "definition": "The equation of a line through a fixed point with given slope.",
+      "difficulty": "medium",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C11CH09-005",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "7ddbeb228e23b828"
+    },
+    {
+      "temp_id": "obj_06",
+      "canonical_name": "Two-point Form",
+      "aliases": [
+        "two-point form"
+      ],
+      "kind": "principle",
+      "verbatim_span": "Let the line L passes through two given points P1 ( _x_ 1 _, y_ 1) and P2 ( _x_ 2 _, y_ 2)",
+      "source_section": "9.3",
+      "definition": "The equation of a line passing through two given points.",
+      "difficulty": "medium",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C11CH09-006",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "fe53088b4e9ca1e8"
+    },
+    {
+      "temp_id": "obj_07",
+      "canonical_name": "Distance of a Point From a Line",
+      "aliases": [
+        "distance point to line"
+      ],
+      "kind": "principle",
+      "verbatim_span": "The distance of a point from a line is the length of the perpendicular drawn from the point to the line",
+      "source_section": "9.4",
+      "definition": "The length of the perpendicular from the point to the line.",
+      "difficulty": "hard",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C11CH09-007",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "4fe0022df127bef1"
+    }
+  ],
+  "edges": [
+    {
+      "from": "obj_01",
+      "to": "obj_02",
+      "relationship": "leads_to",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_01",
+      "to": "obj_03",
+      "relationship": "prerequisite",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_01",
+      "to": "obj_04",
+      "relationship": "prerequisite",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_04",
+      "to": "obj_05",
+      "relationship": "has_component",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_04",
+      "to": "obj_06",
+      "relationship": "has_component",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_05",
+      "to": "obj_06",
+      "relationship": "sequential",
+      "tier": "CURRICULUM_INFERRED",
+      "and_group": null
+    },
+    {
+      "from": "obj_04",
+      "to": "obj_07",
+      "relationship": "leads_to",
+      "tier": "CURRICULUM_INFERRED",
+      "and_group": null
+    }
+  ]
+}

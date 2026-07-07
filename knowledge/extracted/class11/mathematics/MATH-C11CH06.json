@@ -1,0 +1,218 @@
+{
+  "meta": {
+    "chapterCode": "MATH-C11CH06",
+    "subject": "mathematics",
+    "grade": 11,
+    "curriculum": "NCERT",
+    "source_document": "kemh106",
+    "extracted_at": "2026-07-07T22:53:40Z",
+    "extractor_version": "extract.mjs@v3"
+  },
+  "objects": [
+    {
+      "temp_id": "obj_01",
+      "canonical_name": "Fundamental Principle of Counting",
+      "aliases": [
+        "multiplication principle",
+        "fundamental principle of counting"
+      ],
+      "kind": "principle",
+      "verbatim_span": "the following principle known as the _fundamental principle of counting_ , or, simply, the _multiplication principle_",
+      "source_section": "6.2",
+      "definition": "If an event can occur in m ways and another in n ways, both can occur in m × n ways.",
+      "difficulty": "medium",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C11CH06-001",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "95c2452afde99b51"
+    },
+    {
+      "temp_id": "obj_02",
+      "canonical_name": "Permutation",
+      "aliases": [
+        "permutation"
+      ],
+      "kind": "concept",
+      "verbatim_span": "A permutation is an arrangement in a definite order of a number of objects taken some or all at a time",
+      "source_section": "6.3",
+      "definition": "An arrangement in a definite order of objects taken some or all at a time.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C11CH06-002",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "e1d76d43c355e93c"
+    },
+    {
+      "temp_id": "obj_03",
+      "canonical_name": "Factorial Notation",
+      "aliases": [
+        "factorial",
+        "n factorial"
+      ],
+      "kind": "representation",
+      "verbatim_span": "The notation _n_ ! represents the product of first _n_ natural numbers",
+      "source_section": "6.3",
+      "definition": "n! is the product of the first n natural numbers.",
+      "difficulty": "easy",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C11CH06-003",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "301225513e7595da"
+    },
+    {
+      "temp_id": "obj_04",
+      "canonical_name": "Number of Permutations of n Distinct Objects",
+      "aliases": [
+        "nPr",
+        "permutations formula"
+      ],
+      "kind": "principle",
+      "verbatim_span": "The number of permutations of _n_ different objects taken _r_ at a time, where 0 < _r_ ≤ _n_ and the objects do not repeat",
+      "source_section": "6.3",
+      "definition": "The count of permutations of n distinct objects taken r at a time, denoted nPr.",
+      "difficulty": "medium",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C11CH06-004",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "c0c90ddfaac45a6f"
+    },
+    {
+      "temp_id": "obj_05",
+      "canonical_name": "Permutations with Repetition Allowed",
+      "aliases": [
+        "permutations with repetition"
+      ],
+      "kind": "principle",
+      "verbatim_span": "The number of permutations of _n_ different objects taken _r_ at a time, where repetition is allowed, is _n_<sup>_r_</sup>",
+      "source_section": "6.3",
+      "definition": "When repetition is allowed, the number of permutations is n^r.",
+      "difficulty": "medium",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C11CH06-005",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "0896c701f03e20a3"
+    },
+    {
+      "temp_id": "obj_06",
+      "canonical_name": "Permutations When Objects Are Not Distinct",
+      "aliases": [
+        "permutations with identical objects"
+      ],
+      "kind": "principle",
+      "verbatim_span": "Permutations when all the objects are not distinct objects",
+      "source_section": "6.3",
+      "definition": "Counting permutations when some objects are identical.",
+      "difficulty": "hard",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C11CH06-006",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "aaaf5e9a901e10c0"
+    },
+    {
+      "temp_id": "obj_07",
+      "canonical_name": "Combination",
+      "aliases": [
+        "combination"
+      ],
+      "kind": "concept",
+      "verbatim_span": "each selection is called a _combination of 3 different objects taken 2 at a time_ . In a combination, the order is not important",
+      "source_section": "6.4",
+      "definition": "A selection of objects where order is not important.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C11CH06-007",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "81968a4b69545124"
+    },
+    {
+      "temp_id": "obj_08",
+      "canonical_name": "Relationship Between Permutations and Combinations",
+      "aliases": [
+        "nPr nCr relationship"
+      ],
+      "kind": "principle",
+      "verbatim_span": "Corresponding to each combination of<sup>_n_</sup> C _r_ , we  have _r_ ! permutations",
+      "source_section": "6.4",
+      "definition": "nPr = nCr × r!, relating combinations to permutations.",
+      "difficulty": "hard",
+      "bloom_level": "analyse",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C11CH06-008",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "cb63d3ddc96cf084"
+    }
+  ],
+  "edges": [
+    {
+      "from": "obj_01",
+      "to": "obj_02",
+      "relationship": "prerequisite",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_03",
+      "to": "obj_04",
+      "relationship": "prerequisite",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_02",
+      "to": "obj_04",
+      "relationship": "leads_to",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_04",
+      "to": "obj_05",
+      "relationship": "sequential",
+      "tier": "CURRICULUM_INFERRED",
+      "and_group": null
+    },
+    {
+      "from": "obj_04",
+      "to": "obj_06",
+      "relationship": "sequential",
+      "tier": "CURRICULUM_INFERRED",
+      "and_group": null
+    },
+    {
+      "from": "obj_02",
+      "to": "obj_07",
+      "relationship": "leads_to",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_04",
+      "to": "obj_08",
+      "relationship": "prerequisite",
+      "tier": "EXPLICIT",
+      "and_group": "pc_rel"
+    },
+    {
+      "from": "obj_07",
+      "to": "obj_08",
+      "relationship": "prerequisite",
+      "tier": "EXPLICIT",
+      "and_group": "pc_rel"
+    }
+  ]
+}

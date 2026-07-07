@@ -1,0 +1,162 @@
+{
+  "meta": {
+    "chapterCode": "MATH-C12CH09",
+    "subject": "mathematics",
+    "grade": 12,
+    "curriculum": "NCERT",
+    "source_document": "lemh203",
+    "extracted_at": "2026-07-07T23:46:48Z",
+    "extractor_version": "extract.mjs@v3"
+  },
+  "objects": [
+    {
+      "temp_id": "obj_01",
+      "canonical_name": "Differential Equation: Order and Degree",
+      "aliases": [
+        "differential equation",
+        "order",
+        "degree"
+      ],
+      "kind": "concept",
+      "verbatim_span": "An equation involving derivatives of the dependent variable with respect to",
+      "source_section": "9.2",
+      "definition": "An equation involving derivatives; order is the highest derivative, degree its highest power.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C12CH09-001",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "baf4ddd92ba35801"
+    },
+    {
+      "temp_id": "obj_02",
+      "canonical_name": "Order of a Differential Equation",
+      "aliases": [
+        "order"
+      ],
+      "kind": "concept",
+      "verbatim_span": "Order of a differential equation is defined as the order of the highest order derivative",
+      "source_section": "9.2",
+      "definition": "The order of the highest order derivative in the equation.",
+      "difficulty": "easy",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C12CH09-002",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "ab0e43e0435fadf6"
+    },
+    {
+      "temp_id": "obj_03",
+      "canonical_name": "General and Particular Solutions of a Differential Equation",
+      "aliases": [
+        "general solution",
+        "particular solution"
+      ],
+      "kind": "concept",
+      "verbatim_span": "General and Particular Solutions of a Differential Equation",
+      "source_section": "9.3",
+      "definition": "The general solution contains arbitrary constants; a particular solution fixes them.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C12CH09-003",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "7169fc9a84fc1b17"
+    },
+    {
+      "temp_id": "obj_04",
+      "canonical_name": "Variable Separable Method",
+      "aliases": [
+        "variable separable"
+      ],
+      "kind": "procedure",
+      "verbatim_span": "the differential equation (1) is said to be of variable separable type",
+      "source_section": "9.4",
+      "definition": "A method for equations where variables can be separated on each side.",
+      "difficulty": "medium",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C12CH09-004",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "500350446a149587"
+    },
+    {
+      "temp_id": "obj_05",
+      "canonical_name": "Homogeneous Differential Equations",
+      "aliases": [
+        "homogeneous differential equation"
+      ],
+      "kind": "procedure",
+      "verbatim_span": "To solve a homogeneous differential equation of the type",
+      "source_section": "9.4",
+      "definition": "Equations solved by substituting y=vx due to homogeneity.",
+      "difficulty": "hard",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C12CH09-005",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "33854c8f6ebebb6b"
+    },
+    {
+      "temp_id": "obj_06",
+      "canonical_name": "Linear Differential Equations",
+      "aliases": [
+        "linear differential equation",
+        "integrating factor"
+      ],
+      "kind": "procedure",
+      "verbatim_span": "is known as a first order linear differential equation",
+      "source_section": "9.4",
+      "definition": "First order equations of the form dy/dx + Py = Q, solved using an integrating factor.",
+      "difficulty": "hard",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C12CH09-006",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "bb800b31326e0d50"
+    }
+  ],
+  "edges": [
+    {
+      "from": "obj_01",
+      "to": "obj_02",
+      "relationship": "has_component",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_01",
+      "to": "obj_03",
+      "relationship": "leads_to",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_03",
+      "to": "obj_04",
+      "relationship": "prerequisite",
+      "tier": "CURRICULUM_INFERRED",
+      "and_group": null
+    },
+    {
+      "from": "obj_04",
+      "to": "obj_05",
+      "relationship": "sequential",
+      "tier": "CURRICULUM_INFERRED",
+      "and_group": null
+    },
+    {
+      "from": "obj_05",
+      "to": "obj_06",
+      "relationship": "sequential",
+      "tier": "CURRICULUM_INFERRED",
+      "and_group": null
+    }
+  ]
+}

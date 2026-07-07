@@ -1,0 +1,120 @@
+{
+  "meta": {
+    "chapterCode": "MATH-C12CH13",
+    "subject": "mathematics",
+    "grade": 12,
+    "curriculum": "NCERT",
+    "source_document": "lemh207",
+    "extracted_at": "2026-07-07T23:47:58Z",
+    "extractor_version": "extract.mjs@v3"
+  },
+  "objects": [
+    {
+      "temp_id": "obj_01",
+      "canonical_name": "Conditional Probability",
+      "aliases": [
+        "conditional probability",
+        "P(E|F)"
+      ],
+      "kind": "concept",
+      "verbatim_span": "the conditional probability of the event E given that F has occurred, i.e. P (E|F) is given by",
+      "source_section": "13.2",
+      "definition": "The probability of an event E given that another event F has occurred.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C12CH13-001",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "ec2824ad8d42a699"
+    },
+    {
+      "temp_id": "obj_02",
+      "canonical_name": "Multiplication Theorem on Probability",
+      "aliases": [
+        "multiplication theorem",
+        "multiplication rule"
+      ],
+      "kind": "principle",
+      "verbatim_span": "Multiplication Theorem on Probability",
+      "source_section": "13.3",
+      "definition": "A rule for the probability of the simultaneous occurrence of two events.",
+      "difficulty": "medium",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C12CH13-002",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "9cd68b8ad47a777a"
+    },
+    {
+      "temp_id": "obj_03",
+      "canonical_name": "Independent Events",
+      "aliases": [
+        "independent events",
+        "independence"
+      ],
+      "kind": "concept",
+      "verbatim_span": "Two events E and F are said to be independent, if",
+      "source_section": "13.4",
+      "definition": "Events where the occurrence of one does not affect the probability of the other.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C12CH13-003",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "d3b93f737dc094b3"
+    },
+    {
+      "temp_id": "obj_04",
+      "canonical_name": "Bayes' Theorem",
+      "aliases": [
+        "bayes theorem",
+        "partition of sample space",
+        "total probability"
+      ],
+      "kind": "principle",
+      "verbatim_span": "A set of events E1, E2, ..., En is said to represent a partition of the sample space S",
+      "source_section": "13.5",
+      "definition": "A theorem for finding reverse conditional probabilities using a partition of the sample space.",
+      "difficulty": "hard",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C12CH13-004",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "e1893af37622edc9"
+    }
+  ],
+  "edges": [
+    {
+      "from": "obj_01",
+      "to": "obj_02",
+      "relationship": "leads_to",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_01",
+      "to": "obj_03",
+      "relationship": "leads_to",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_02",
+      "to": "obj_04",
+      "relationship": "prerequisite",
+      "tier": "EXPLICIT",
+      "and_group": "bayes_reqs"
+    },
+    {
+      "from": "obj_01",
+      "to": "obj_04",
+      "relationship": "prerequisite",
+      "tier": "EXPLICIT",
+      "and_group": "bayes_reqs"
+    }
+  ]
+}

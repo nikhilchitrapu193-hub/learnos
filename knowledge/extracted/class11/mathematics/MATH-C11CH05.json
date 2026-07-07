@@ -1,0 +1,136 @@
+{
+  "meta": {
+    "chapterCode": "MATH-C11CH05",
+    "subject": "mathematics",
+    "grade": 11,
+    "curriculum": "NCERT",
+    "source_document": "kemh105",
+    "extracted_at": "2026-07-07T22:53:40Z",
+    "extractor_version": "extract.mjs@v3"
+  },
+  "objects": [
+    {
+      "temp_id": "obj_01",
+      "canonical_name": "Inequality",
+      "aliases": [
+        "inequality",
+        "inequalities"
+      ],
+      "kind": "concept",
+      "verbatim_span": "Two real numbers or two algebraic expressions related by the symbol ‘<’, ‘>’, ‘≤’ or ‘≥’ form an _inequality_",
+      "source_section": "5.2",
+      "definition": "Two real numbers or algebraic expressions related by <, >, ≤ or ≥.",
+      "difficulty": "easy",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C11CH05-001",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "30049edc868de95a"
+    },
+    {
+      "temp_id": "obj_02",
+      "canonical_name": "Strict and Slack Inequalities",
+      "aliases": [
+        "strict inequality",
+        "slack inequality"
+      ],
+      "kind": "taxonomy",
+      "verbatim_span": "are _strict inequalities_ while inequalities (7), (8), (11), (12), and (13) are _slack inequalities_",
+      "source_section": "5.2",
+      "definition": "Inequalities using < or > are strict; those using ≤ or ≥ are slack.",
+      "difficulty": "easy",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C11CH05-002",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "9177c18bee431ac0"
+    },
+    {
+      "temp_id": "obj_03",
+      "canonical_name": "Linear Inequality in One and Two Variables",
+      "aliases": [
+        "linear inequality"
+      ],
+      "kind": "concept",
+      "verbatim_span": "_are linear inequalities in two variables x and y_ when _a_ ≠ 0, _b_ ≠ 0",
+      "source_section": "5.2",
+      "definition": "Inequalities linear in one or two variables.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C11CH05-003",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "cae423b8c05f3efc"
+    },
+    {
+      "temp_id": "obj_04",
+      "canonical_name": "Solution of an Inequality",
+      "aliases": [
+        "solution of inequality"
+      ],
+      "kind": "concept",
+      "verbatim_span": "any solution of an inequality in one variable is a value of the variable which makes it a true statement",
+      "source_section": "5.3",
+      "definition": "A value of the variable that makes the inequality a true statement.",
+      "difficulty": "easy",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C11CH05-004",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "7a3297b166823fa3"
+    },
+    {
+      "temp_id": "obj_05",
+      "canonical_name": "Algebraic Solution and Graphical Representation",
+      "aliases": [
+        "algebraic solution",
+        "graphical representation"
+      ],
+      "kind": "procedure",
+      "verbatim_span": "Algebraic Solutions of Linear Inequalities in One Variable and their Graphical Representation",
+      "source_section": "5.3",
+      "definition": "Solving linear inequalities algebraically and representing the solution on a number line.",
+      "difficulty": "medium",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C11CH05-005",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "d2a5c17e4a8a4bda"
+    }
+  ],
+  "edges": [
+    {
+      "from": "obj_01",
+      "to": "obj_02",
+      "relationship": "has_component",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_01",
+      "to": "obj_03",
+      "relationship": "leads_to",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_03",
+      "to": "obj_04",
+      "relationship": "prerequisite",
+      "tier": "CURRICULUM_INFERRED",
+      "and_group": null
+    },
+    {
+      "from": "obj_04",
+      "to": "obj_05",
+      "relationship": "leads_to",
+      "tier": "EXPLICIT",
+      "and_group": null
+    }
+  ]
+}

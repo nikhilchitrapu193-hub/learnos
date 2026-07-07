@@ -1,0 +1,59 @@
+{
+  "meta": {
+    "chapterCode": "MATH-C12CH08",
+    "subject": "mathematics",
+    "grade": 12,
+    "curriculum": "NCERT",
+    "source_document": "lemh202",
+    "extracted_at": "2026-07-07T23:46:12Z",
+    "extractor_version": "extract.mjs@v3"
+  },
+  "objects": [
+    {
+      "temp_id": "obj_01",
+      "canonical_name": "Area Under Simple Curves",
+      "aliases": [
+        "area under curve"
+      ],
+      "kind": "procedure",
+      "verbatim_span": "we consider the easy and intuitive way of finding the area bounded by the curve _y_ = _f_ ( _x_ ), _x_ -axis and the ordinates _x_ = _a_ and _x_ = _b_",
+      "source_section": "8.2",
+      "definition": "Finding the area between a curve, the x-axis, and two ordinates using definite integrals.",
+      "difficulty": "medium",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C12CH08-001",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "e1dfb7c0119cd89f"
+    },
+    {
+      "temp_id": "obj_02",
+      "canonical_name": "Area Bounded by a Curve and a Line",
+      "aliases": [
+        "area between curves",
+        "area between lines and arcs"
+      ],
+      "kind": "procedure",
+      "verbatim_span": "we shall study a specific application of integrals to find the area under simple curves, area between lines and arcs of circles, parabolas and ellipses",
+      "source_section": "8.2",
+      "definition": "Finding areas of regions bounded by curves and lines using integration.",
+      "difficulty": "hard",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C12CH08-002",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "9c4b3bab60efe581"
+    }
+  ],
+  "edges": [
+    {
+      "from": "obj_01",
+      "to": "obj_02",
+      "relationship": "leads_to",
+      "tier": "EXPLICIT",
+      "and_group": null
+    }
+  ]
+}

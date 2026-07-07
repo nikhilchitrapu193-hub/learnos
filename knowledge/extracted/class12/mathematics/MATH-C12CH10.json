@@ -1,0 +1,140 @@
+{
+  "meta": {
+    "chapterCode": "MATH-C12CH10",
+    "subject": "mathematics",
+    "grade": 12,
+    "curriculum": "NCERT",
+    "source_document": "lemh204",
+    "extracted_at": "2026-07-07T23:47:06Z",
+    "extractor_version": "extract.mjs@v3"
+  },
+  "objects": [
+    {
+      "temp_id": "obj_01",
+      "canonical_name": "Vector: Basic Concepts",
+      "aliases": [
+        "vector",
+        "magnitude and direction"
+      ],
+      "kind": "concept",
+      "verbatim_span": "A quantity that has magnitude as well as direction is called a vector",
+      "source_section": "10.2",
+      "definition": "A quantity with both magnitude and direction.",
+      "difficulty": "easy",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C12CH10-001",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "3de44fb294020e82"
+    },
+    {
+      "temp_id": "obj_02",
+      "canonical_name": "Types of Vectors",
+      "aliases": [
+        "zero vector",
+        "unit vector",
+        "equal vectors"
+      ],
+      "kind": "taxonomy",
+      "verbatim_span": "Types of Vectors",
+      "source_section": "10.3",
+      "definition": "Classification of vectors: zero, unit, coinitial, collinear, equal, negative.",
+      "difficulty": "easy",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C12CH10-002",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "da536ed10d1f1f77"
+    },
+    {
+      "temp_id": "obj_03",
+      "canonical_name": "Addition of Vectors",
+      "aliases": [
+        "triangle law",
+        "parallelogram law",
+        "vector addition"
+      ],
+      "kind": "procedure",
+      "verbatim_span": "This is known as the _triangle law of vector addition._",
+      "source_section": "10.4",
+      "definition": "Combining vectors using the triangle or parallelogram law.",
+      "difficulty": "medium",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C12CH10-003",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "8e5339cfe3272e1a"
+    },
+    {
+      "temp_id": "obj_04",
+      "canonical_name": "Scalar (Dot) Product of Two Vectors",
+      "aliases": [
+        "dot product",
+        "scalar product"
+      ],
+      "kind": "concept",
+      "verbatim_span": "The scalar product of two nonzero vectors , denoted by , is",
+      "source_section": "10.6",
+      "definition": "A product of two vectors yielding a scalar, defined via magnitudes and the cosine of the angle.",
+      "difficulty": "medium",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C12CH10-004",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "790d7d837ad84bd0"
+    },
+    {
+      "temp_id": "obj_05",
+      "canonical_name": "Vector (Cross) Product of Two Vectors",
+      "aliases": [
+        "cross product",
+        "vector product"
+      ],
+      "kind": "concept",
+      "verbatim_span": "The vector product of two nonzero vectors , is denoted by and defined as",
+      "source_section": "10.6",
+      "definition": "A product of two vectors yielding a vector perpendicular to both.",
+      "difficulty": "hard",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C12CH10-005",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "d0cbbc32ff79a3ff"
+    }
+  ],
+  "edges": [
+    {
+      "from": "obj_01",
+      "to": "obj_02",
+      "relationship": "has_component",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_01",
+      "to": "obj_03",
+      "relationship": "leads_to",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_03",
+      "to": "obj_04",
+      "relationship": "prerequisite",
+      "tier": "CURRICULUM_INFERRED",
+      "and_group": null
+    },
+    {
+      "from": "obj_03",
+      "to": "obj_05",
+      "relationship": "prerequisite",
+      "tier": "CURRICULUM_INFERRED",
+      "and_group": null
+    }
+  ]
+}

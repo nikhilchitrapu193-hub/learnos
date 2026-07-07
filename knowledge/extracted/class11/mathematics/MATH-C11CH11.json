@@ -1,0 +1,142 @@
+{
+  "meta": {
+    "chapterCode": "MATH-C11CH11",
+    "subject": "mathematics",
+    "grade": 11,
+    "curriculum": "NCERT",
+    "source_document": "kemh111",
+    "extracted_at": "2026-07-07T22:53:40Z",
+    "extractor_version": "extract.mjs@v3"
+  },
+  "objects": [
+    {
+      "temp_id": "obj_01",
+      "canonical_name": "Coordinate Axes and Planes in Space",
+      "aliases": [
+        "coordinate axes",
+        "coordinate planes"
+      ],
+      "kind": "concept",
+      "verbatim_span": "These lines constitute the _rectangular coordinate system_",
+      "source_section": "11.2",
+      "definition": "Three mutually perpendicular axes (x, y, z) and the three coordinate planes they form.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C11CH11-001",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "a2b7e935d2c30a40"
+    },
+    {
+      "temp_id": "obj_02",
+      "canonical_name": "Octants",
+      "aliases": [
+        "octant",
+        "octants"
+      ],
+      "kind": "concept",
+      "verbatim_span": "The three coordinate planes divide the space into eight parts known as _octants_",
+      "source_section": "11.2",
+      "definition": "The eight regions into which the three coordinate planes divide space.",
+      "difficulty": "easy",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C11CH11-002",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "b3ceb91c29cfe143"
+    },
+    {
+      "temp_id": "obj_03",
+      "canonical_name": "Coordinates of a Point in Space",
+      "aliases": [
+        "coordinates in space"
+      ],
+      "kind": "concept",
+      "verbatim_span": "Then _x,y_ and _z_ are called the _x_ , _y_ and _z coordinates_ , respectively, of the point P in the space",
+      "source_section": "11.3",
+      "definition": "The three numbers (x, y, z) locating a point in three-dimensional space.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C11CH11-003",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "bbb450a2f8732000"
+    },
+    {
+      "temp_id": "obj_04",
+      "canonical_name": "Sign of Coordinates Determines Octant",
+      "aliases": [
+        "octant sign rule"
+      ],
+      "kind": "principle",
+      "verbatim_span": "The sign of the coordinates of a point determine the octant in which the point lies",
+      "source_section": "11.3",
+      "definition": "The signs of x, y, z determine which octant a point lies in.",
+      "difficulty": "medium",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C11CH11-004",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "65a578b25752773b"
+    },
+    {
+      "temp_id": "obj_05",
+      "canonical_name": "Distance Between Two Points in Space",
+      "aliases": [
+        "distance formula 3D"
+      ],
+      "kind": "principle",
+      "verbatim_span": "We have studied about the distance between two points in two-dimensional coordinate system. Let us now extend this study to three-dimensional system",
+      "source_section": "11.4",
+      "definition": "The formula for the distance between two points in 3D space.",
+      "difficulty": "medium",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C11CH11-005",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "82591be9c313a8b3"
+    }
+  ],
+  "edges": [
+    {
+      "from": "obj_01",
+      "to": "obj_02",
+      "relationship": "leads_to",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_01",
+      "to": "obj_03",
+      "relationship": "prerequisite",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_02",
+      "to": "obj_04",
+      "relationship": "prerequisite",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_03",
+      "to": "obj_04",
+      "relationship": "prerequisite",
+      "tier": "CURRICULUM_INFERRED",
+      "and_group": null
+    },
+    {
+      "from": "obj_03",
+      "to": "obj_05",
+      "relationship": "prerequisite",
+      "tier": "EXPLICIT",
+      "and_group": null
+    }
+  ]
+}

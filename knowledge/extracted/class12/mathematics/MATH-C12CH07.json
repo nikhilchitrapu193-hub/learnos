@@ -1,0 +1,140 @@
+{
+  "meta": {
+    "chapterCode": "MATH-C12CH07",
+    "subject": "mathematics",
+    "grade": 12,
+    "curriculum": "NCERT",
+    "source_document": "lemh201",
+    "extracted_at": "2026-07-07T23:46:01Z",
+    "extractor_version": "extract.mjs@v3"
+  },
+  "objects": [
+    {
+      "temp_id": "obj_01",
+      "canonical_name": "Integration as an Inverse Process of Differentiation",
+      "aliases": [
+        "integration",
+        "antiderivative",
+        "anti differentiation"
+      ],
+      "kind": "concept",
+      "verbatim_span": "Integration is the inverse process of differentiation. Instead of differentiating a function, we are given the derivative of a function and asked to find its primitive",
+      "source_section": "7.2",
+      "definition": "Integration as the reverse of differentiation, finding a function from its derivative.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C12CH07-001",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "455d3ca984e58037"
+    },
+    {
+      "temp_id": "obj_02",
+      "canonical_name": "Integration by Substitution",
+      "aliases": [
+        "substitution method",
+        "change of variable"
+      ],
+      "kind": "procedure",
+      "verbatim_span": "This change of variable formula is one of the important tools available to us in the name of integration by substitution",
+      "source_section": "7.3",
+      "definition": "A method of integration by substituting a new variable.",
+      "difficulty": "hard",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C12CH07-002",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "59e0081360215843"
+    },
+    {
+      "temp_id": "obj_03",
+      "canonical_name": "Integration by Partial Fractions",
+      "aliases": [
+        "partial fractions",
+        "partial fraction decomposition"
+      ],
+      "kind": "procedure",
+      "verbatim_span": "It is always possible to write the integrand as a sum of simpler rational functions by a method called partial fraction decomposition",
+      "source_section": "7.5",
+      "definition": "Decomposing a rational function into simpler fractions to integrate.",
+      "difficulty": "hard",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C12CH07-003",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "3138fb48b1805c14"
+    },
+    {
+      "temp_id": "obj_04",
+      "canonical_name": "Integration by Parts",
+      "aliases": [
+        "by parts",
+        "integration by parts"
+      ],
+      "kind": "procedure",
+      "verbatim_span": "integration by parts is not applicable to product of functions in all cases",
+      "source_section": "7.6",
+      "definition": "A method to integrate the product of two functions.",
+      "difficulty": "hard",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C12CH07-004",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "afe76b992de4beb8"
+    },
+    {
+      "temp_id": "obj_05",
+      "canonical_name": "Definite Integral and Fundamental Theorem of Calculus",
+      "aliases": [
+        "definite integral",
+        "fundamental theorem of calculus",
+        "FTC"
+      ],
+      "kind": "principle",
+      "verbatim_span": "There is a connection, known as the **_Fundamental Theorem of Calculus_** , between indefinite integral and definite integral",
+      "source_section": "7.8",
+      "definition": "The theorem connecting definite and indefinite integrals.",
+      "difficulty": "hard",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C12CH07-005",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "72480d3569b5614b"
+    }
+  ],
+  "edges": [
+    {
+      "from": "obj_01",
+      "to": "obj_02",
+      "relationship": "leads_to",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_01",
+      "to": "obj_03",
+      "relationship": "leads_to",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_01",
+      "to": "obj_04",
+      "relationship": "leads_to",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_01",
+      "to": "obj_05",
+      "relationship": "prerequisite",
+      "tier": "EXPLICIT",
+      "and_group": null
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "meta": {
+    "chapterCode": "MATH-C12CH02",
+    "subject": "mathematics",
+    "grade": 12,
+    "curriculum": "NCERT",
+    "source_document": "lemh102",
+    "extracted_at": "2026-07-07T23:41:16Z",
+    "extractor_version": "extract.mjs@v3"
+  },
+  "objects": [
+    {
+      "temp_id": "obj_01",
+      "canonical_name": "Inverse Trigonometric Function",
+      "aliases": [
+        "inverse trigonometric function",
+        "arc sine"
+      ],
+      "kind": "concept",
+      "verbatim_span": "we shall study about the restrictions on domains and ranges of trigonometric functions which ensure the existence of their inverses",
+      "source_section": "2.1",
+      "definition": "Functions defined as inverses of trigonometric functions on restricted domains.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C12CH02-001",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "d64dfb2edc8f664b"
+    },
+    {
+      "temp_id": "obj_02",
+      "canonical_name": "Domain and Range Restrictions for Inverse Trig Functions",
+      "aliases": [
+        "principal value branch",
+        "domain restriction"
+      ],
+      "kind": "principle",
+      "verbatim_span": "If we restrict the domain of cosine function to [0, π], then it becomes one-one and onto",
+      "source_section": "2.2",
+      "definition": "Restricting domains of trig functions to make them bijective, defining principal value branches.",
+      "difficulty": "hard",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C12CH02-002",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "e9d65e54e2c95d74"
+    },
+    {
+      "temp_id": "obj_03",
+      "canonical_name": "Properties of Inverse Trigonometric Functions",
+      "aliases": [
+        "properties inverse trig"
+      ],
+      "kind": "principle",
+      "verbatim_span": "Properties of Inverse Trigonometric Functions",
+      "source_section": "2.3",
+      "definition": "Identities and relationships among inverse trigonometric functions.",
+      "difficulty": "hard",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C12CH02-003",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "f236b8138fd54501"
+    }
+  ],
+  "edges": [
+    {
+      "from": "obj_01",
+      "to": "obj_02",
+      "relationship": "has_component",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_02",
+      "to": "obj_03",
+      "relationship": "prerequisite",
+      "tier": "CURRICULUM_INFERRED",
+      "and_group": null
+    }
+  ]
+}

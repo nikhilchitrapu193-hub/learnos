@@ -1,0 +1,241 @@
+{
+  "meta": {
+    "chapterCode": "MATH-C11CH03",
+    "subject": "mathematics",
+    "grade": 11,
+    "curriculum": "NCERT",
+    "source_document": "kemh103",
+    "extracted_at": "2026-07-07T22:53:40Z",
+    "extractor_version": "extract.mjs@v3"
+  },
+  "objects": [
+    {
+      "temp_id": "obj_01",
+      "canonical_name": "Angle (Positive and Negative)",
+      "aliases": [
+        "angle"
+      ],
+      "kind": "concept",
+      "verbatim_span": "we will generalise the concept of trigonometric ratios to trigonometric functions and study their properties",
+      "source_section": "3.1",
+      "definition": "A measure of rotation of a ray about its vertex, positive if anticlockwise and negative if clockwise.",
+      "difficulty": "easy",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C11CH03-001",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "87084bf998fefccb"
+    },
+    {
+      "temp_id": "obj_02",
+      "canonical_name": "Radian Measure",
+      "aliases": [
+        "radian",
+        "radian measure"
+      ],
+      "kind": "concept",
+      "verbatim_span": "Angle subtended at the centre by an arc of length 1 unit in a unit circle (circle of radius 1 unit) is said to have a measure of 1 radian",
+      "source_section": "3.2",
+      "definition": "The angle subtended at the centre by an arc of length 1 unit in a unit circle.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C11CH03-002",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "c8922cb75c2cbba5"
+    },
+    {
+      "temp_id": "obj_03",
+      "canonical_name": "Relation Between Degree and Radian",
+      "aliases": [
+        "degree radian relation"
+      ],
+      "kind": "principle",
+      "verbatim_span": "it follows that 2π radian = 360° or π radian = 180°",
+      "source_section": "3.2",
+      "definition": "2π radian = 360°, or π radian = 180°.",
+      "difficulty": "easy",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C11CH03-003",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "565a4044209b192e"
+    },
+    {
+      "temp_id": "obj_04",
+      "canonical_name": "Arc Length Formula",
+      "aliases": [
+        "l = r theta"
+      ],
+      "kind": "principle",
+      "verbatim_span": "a circle of radius _r_ , an arc of length _l_ subtends an angle θ radian at the centre",
+      "source_section": "3.2",
+      "definition": "In a circle of radius r, an arc of length l subtends angle θ where l = rθ.",
+      "difficulty": "medium",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C11CH03-004",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "be9c53560a249e53"
+    },
+    {
+      "temp_id": "obj_05",
+      "canonical_name": "Trigonometric Functions",
+      "aliases": [
+        "trigonometric functions"
+      ],
+      "kind": "concept",
+      "verbatim_span": "We will now extend the definition of trigonometric ratios to any angle in terms of radian measure and study them as trigonometric functions",
+      "source_section": "3.3",
+      "definition": "The extension of trigonometric ratios to any angle in terms of radian measure.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C11CH03-005",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "39bb1c961bafbb04"
+    },
+    {
+      "temp_id": "obj_06",
+      "canonical_name": "Fundamental Trigonometric Identity",
+      "aliases": [
+        "sin squared plus cos squared"
+      ],
+      "kind": "principle",
+      "verbatim_span": "or cos<sup>2</sup> _x_ + sin<sup>2</sup> _x_ = 1",
+      "source_section": "3.3",
+      "definition": "For every point on the unit circle, cos²x + sin²x = 1.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C11CH03-006",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "2fad6b2a25678f13"
+    },
+    {
+      "temp_id": "obj_07",
+      "canonical_name": "Sign of Trigonometric Functions",
+      "aliases": [
+        "sign of trigonometric functions"
+      ],
+      "kind": "concept",
+      "verbatim_span": "Sign of trigonometric functions",
+      "source_section": "3.3",
+      "definition": "The sign of each trigonometric function in each of the four quadrants.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C11CH03-007",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "fcf0eb74d92db6d9"
+    },
+    {
+      "temp_id": "obj_08",
+      "canonical_name": "Domain and Range of Trigonometric Functions",
+      "aliases": [
+        "domain range trigonometric"
+      ],
+      "kind": "concept",
+      "verbatim_span": "From the definition of sine and cosine functions, we observe that they are defined for all real numbers",
+      "source_section": "3.3",
+      "definition": "The domain and range of each trigonometric function.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C11CH03-008",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "180d92e77e5e4815"
+    },
+    {
+      "temp_id": "obj_09",
+      "canonical_name": "Trigonometric Functions of Sum and Difference",
+      "aliases": [
+        "sum and difference formulae"
+      ],
+      "kind": "principle",
+      "verbatim_span": "we shall derive expressions for trigonometric functions of the sum and difference of two numbers (angles) and related expressions",
+      "source_section": "3.4",
+      "definition": "Expressions for trigonometric functions of the sum and difference of two angles.",
+      "difficulty": "hard",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C11CH03-009",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "3cc83fad46bfd4c5"
+    }
+  ],
+  "edges": [
+    {
+      "from": "obj_02",
+      "to": "obj_03",
+      "relationship": "prerequisite",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_02",
+      "to": "obj_04",
+      "relationship": "prerequisite",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_01",
+      "to": "obj_02",
+      "relationship": "prerequisite",
+      "tier": "CURRICULUM_INFERRED",
+      "and_group": null
+    },
+    {
+      "from": "obj_02",
+      "to": "obj_05",
+      "relationship": "prerequisite",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_05",
+      "to": "obj_06",
+      "relationship": "leads_to",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_05",
+      "to": "obj_07",
+      "relationship": "has_component",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_05",
+      "to": "obj_08",
+      "relationship": "has_component",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_05",
+      "to": "obj_09",
+      "relationship": "leads_to",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_06",
+      "to": "obj_09",
+      "relationship": "prerequisite",
+      "tier": "CURRICULUM_INFERRED",
+      "and_group": null
+    }
+  ]
+}

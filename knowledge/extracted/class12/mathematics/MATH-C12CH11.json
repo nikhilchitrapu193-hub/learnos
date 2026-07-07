@@ -1,0 +1,111 @@
+{
+  "meta": {
+    "chapterCode": "MATH-C12CH11",
+    "subject": "mathematics",
+    "grade": 12,
+    "curriculum": "NCERT",
+    "source_document": "lemh205",
+    "extracted_at": "2026-07-07T23:47:24Z",
+    "extractor_version": "extract.mjs@v3"
+  },
+  "objects": [
+    {
+      "temp_id": "obj_01",
+      "canonical_name": "Direction Cosines and Direction Ratios of a Line",
+      "aliases": [
+        "direction cosines",
+        "direction ratios"
+      ],
+      "kind": "concept",
+      "verbatim_span": "cosine of these angles, namely, cos α, cos β and cos γ are called direction cosines of the directed line L",
+      "source_section": "11.2",
+      "definition": "Cosines of angles a line makes with the axes, and numbers proportional to them.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C12CH11-001",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "876a9262b90483cc"
+    },
+    {
+      "temp_id": "obj_02",
+      "canonical_name": "Equation of a Line in Space",
+      "aliases": [
+        "equation of a line",
+        "vector equation of the line"
+      ],
+      "kind": "principle",
+      "verbatim_span": "vector equation of the line",
+      "source_section": "11.3",
+      "definition": "Vector and Cartesian equations of a line in three dimensions.",
+      "difficulty": "hard",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C12CH11-002",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "c2fbe59a9880ec66"
+    },
+    {
+      "temp_id": "obj_03",
+      "canonical_name": "Angle Between Two Lines",
+      "aliases": [
+        "angle between lines"
+      ],
+      "kind": "principle",
+      "verbatim_span": "angle between them",
+      "source_section": "11.4",
+      "definition": "The angle between two lines using their direction ratios.",
+      "difficulty": "medium",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C12CH11-003",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "d65e2d5618e7eb33"
+    },
+    {
+      "temp_id": "obj_04",
+      "canonical_name": "Shortest Distance Between Two Lines",
+      "aliases": [
+        "shortest distance",
+        "skew lines"
+      ],
+      "kind": "principle",
+      "verbatim_span": "shortest distance between two skew lines",
+      "source_section": "11.5",
+      "definition": "The shortest distance between two skew lines in space.",
+      "difficulty": "hard",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C12CH11-004",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "0d119a4c549f09a4"
+    }
+  ],
+  "edges": [
+    {
+      "from": "obj_01",
+      "to": "obj_02",
+      "relationship": "prerequisite",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_02",
+      "to": "obj_03",
+      "relationship": "leads_to",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_02",
+      "to": "obj_04",
+      "relationship": "leads_to",
+      "tier": "EXPLICIT",
+      "and_group": null
+    }
+  ]
+}

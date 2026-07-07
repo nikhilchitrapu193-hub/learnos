@@ -1,0 +1,87 @@
+{
+  "meta": {
+    "chapterCode": "MATH-C12CH12",
+    "subject": "mathematics",
+    "grade": 12,
+    "curriculum": "NCERT",
+    "source_document": "lemh206",
+    "extracted_at": "2026-07-07T23:47:39Z",
+    "extractor_version": "extract.mjs@v3"
+  },
+  "objects": [
+    {
+      "temp_id": "obj_01",
+      "canonical_name": "Linear Programming Problem",
+      "aliases": [
+        "linear programming problem",
+        "LPP",
+        "objective function"
+      ],
+      "kind": "concept",
+      "verbatim_span": "a Linear Programming Problem is one that is concerned with finding the **optimal value** (maximum or minimum value) of  a linear function (called **objective function** )",
+      "source_section": "12.2",
+      "definition": "An optimisation problem finding the optimal value of a linear objective function subject to linear constraints.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C12CH12-001",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "99fd276de9199781"
+    },
+    {
+      "temp_id": "obj_02",
+      "canonical_name": "Mathematical Formulation of an LPP",
+      "aliases": [
+        "mathematical formulation",
+        "constraints"
+      ],
+      "kind": "procedure",
+      "verbatim_span": "Mathematical formulation of the problem",
+      "source_section": "12.2",
+      "definition": "Translating a real-world optimisation problem into objective function and constraints.",
+      "difficulty": "medium",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C12CH12-002",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "9c70dcbb52d41c11"
+    },
+    {
+      "temp_id": "obj_03",
+      "canonical_name": "Graphical Method of Solving an LPP",
+      "aliases": [
+        "graphical method",
+        "feasible region"
+      ],
+      "kind": "procedure",
+      "verbatim_span": "Graphical method of solving linear programming problems",
+      "source_section": "12.2",
+      "definition": "Solving an LPP by graphing constraints and evaluating the objective at corner points.",
+      "difficulty": "hard",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C12CH12-003",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "65e1d563c71f89e5"
+    }
+  ],
+  "edges": [
+    {
+      "from": "obj_01",
+      "to": "obj_02",
+      "relationship": "leads_to",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_02",
+      "to": "obj_03",
+      "relationship": "prerequisite",
+      "tier": "EXPLICIT",
+      "and_group": null
+    }
+  ]
+}

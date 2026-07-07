@@ -1,0 +1,144 @@
+{
+  "meta": {
+    "chapterCode": "MATH-C12CH04",
+    "subject": "mathematics",
+    "grade": 12,
+    "curriculum": "NCERT",
+    "source_document": "lemh104",
+    "extracted_at": "2026-07-07T23:41:49Z",
+    "extractor_version": "extract.mjs@v3"
+  },
+  "objects": [
+    {
+      "temp_id": "obj_01",
+      "canonical_name": "Determinant of a Matrix",
+      "aliases": [
+        "determinant"
+      ],
+      "kind": "concept",
+      "verbatim_span": "To every square matrix A = [ _aij_ ] of order _n_ , we can associate a number (real or complex) called determinant of the square matrix A",
+      "source_section": "4.2",
+      "definition": "A number associated with every square matrix.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C12CH04-001",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "fe207b859cdb65ba"
+    },
+    {
+      "temp_id": "obj_02",
+      "canonical_name": "Minors and Cofactors",
+      "aliases": [
+        "minor",
+        "cofactor"
+      ],
+      "kind": "concept",
+      "verbatim_span": "Minor of an element _aij_ of a determinant is the determinant obtained by deleting its _i_ th row and _j_ th column",
+      "source_section": "4.4",
+      "definition": "The minor is the sub-determinant deleting a row and column; the cofactor adds a sign.",
+      "difficulty": "medium",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C12CH04-002",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "bcf9dbec4e08e4f4"
+    },
+    {
+      "temp_id": "obj_03",
+      "canonical_name": "Adjoint of a Matrix",
+      "aliases": [
+        "adjoint",
+        "adj A"
+      ],
+      "kind": "concept",
+      "verbatim_span": "The adjoint of a square matrix A = [ _aij_ ] _n_ × _n_ is defined as the transpose of the matrix [A _ij_ ] _n_ × _n_ , where A _ij_ is the cofactor",
+      "source_section": "4.5",
+      "definition": "The transpose of the cofactor matrix.",
+      "difficulty": "medium",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C12CH04-003",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "e380619142b59e3e"
+    },
+    {
+      "temp_id": "obj_04",
+      "canonical_name": "Singular and Non-Singular Matrix",
+      "aliases": [
+        "singular matrix",
+        "non-singular matrix"
+      ],
+      "kind": "concept",
+      "verbatim_span": "A square matrix A is said to be singular if A = 0",
+      "source_section": "4.5",
+      "definition": "A matrix is singular if its determinant is zero, non-singular otherwise.",
+      "difficulty": "easy",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C12CH04-004",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "e01596d590fc6ada"
+    },
+    {
+      "temp_id": "obj_05",
+      "canonical_name": "Solving a System of Linear Equations Using Matrices",
+      "aliases": [
+        "system of equations",
+        "consistent system"
+      ],
+      "kind": "procedure",
+      "verbatim_span": "A system of equations is said to be _consistent_ if its solution (one or more) exists",
+      "source_section": "4.6",
+      "definition": "Using the matrix inverse to solve systems of linear equations, classified as consistent or inconsistent.",
+      "difficulty": "hard",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C12CH04-005",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "f67832e56f59c005"
+    }
+  ],
+  "edges": [
+    {
+      "from": "obj_01",
+      "to": "obj_02",
+      "relationship": "leads_to",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_02",
+      "to": "obj_03",
+      "relationship": "prerequisite",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_01",
+      "to": "obj_04",
+      "relationship": "prerequisite",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_03",
+      "to": "obj_05",
+      "relationship": "prerequisite",
+      "tier": "EXPLICIT",
+      "and_group": "sys_reqs"
+    },
+    {
+      "from": "obj_04",
+      "to": "obj_05",
+      "relationship": "prerequisite",
+      "tier": "EXPLICIT",
+      "and_group": "sys_reqs"
+    }
+  ]
+}

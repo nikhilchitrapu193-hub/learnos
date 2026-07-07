@@ -1,0 +1,268 @@
+{
+  "meta": {
+    "chapterCode": "MATH-C11CH04",
+    "subject": "mathematics",
+    "grade": 11,
+    "curriculum": "NCERT",
+    "source_document": "kemh104",
+    "extracted_at": "2026-07-07T22:53:40Z",
+    "extractor_version": "extract.mjs@v3"
+  },
+  "objects": [
+    {
+      "temp_id": "obj_01",
+      "canonical_name": "Imaginary Unit i",
+      "aliases": [
+        "iota",
+        "imaginary unit"
+      ],
+      "kind": "concept",
+      "verbatim_span": "This means that _i_ is a solution of the equation _x_<sup>2</sup> + 1 = 0",
+      "source_section": "4.2",
+      "definition": "The symbol i denoting a square root of -1, so that i² = -1.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C11CH04-001",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "30a65ea67ef854b8"
+    },
+    {
+      "temp_id": "obj_02",
+      "canonical_name": "Complex Number",
+      "aliases": [
+        "complex number"
+      ],
+      "kind": "concept",
+      "verbatim_span": "For the complex number _z_ = _a_ + _ib_ , _a_ is called the _real part_ , denoted by Re _z_ and _b_ is called the _imaginary part_",
+      "source_section": "4.2",
+      "definition": "A number of the form a + ib where a and b are real numbers.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C11CH04-002",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "9264ffab26d990d7"
+    },
+    {
+      "temp_id": "obj_03",
+      "canonical_name": "Equality of Complex Numbers",
+      "aliases": [
+        "equal complex numbers"
+      ],
+      "kind": "principle",
+      "verbatim_span": "Two complex numbers _z_ 1 = _a_ + _ib_ and _z_ 2 = _c_ + _id_ are equal if _a_ = _c_ and _b_ = _d_",
+      "source_section": "4.2",
+      "definition": "Two complex numbers are equal iff their real parts and imaginary parts are respectively equal.",
+      "difficulty": "easy",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C11CH04-003",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "befea37cf6aaf94f"
+    },
+    {
+      "temp_id": "obj_04",
+      "canonical_name": "Addition of Complex Numbers",
+      "aliases": [
+        "addition of complex numbers"
+      ],
+      "kind": "procedure",
+      "verbatim_span": "_z_ 1 + _z_ 2 = ( _a_ + _c_ ) + _i_ ( _b_ + _d_ ), which is again a complex number",
+      "source_section": "4.3",
+      "definition": "The sum of two complex numbers, adding real and imaginary parts separately.",
+      "difficulty": "easy",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C11CH04-004",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "239c73a350565843"
+    },
+    {
+      "temp_id": "obj_05",
+      "canonical_name": "Multiplication of Complex Numbers",
+      "aliases": [
+        "multiplication of complex numbers"
+      ],
+      "kind": "procedure",
+      "verbatim_span": "_z_ 1 _z_ 2 = ( _ac_ – _bd_ ) + _i_ ( _ad_ + _bc_ )",
+      "source_section": "4.3",
+      "definition": "The product of two complex numbers defined as (ac−bd) + i(ad+bc).",
+      "difficulty": "medium",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C11CH04-005",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "4558934e6398e6f2"
+    },
+    {
+      "temp_id": "obj_06",
+      "canonical_name": "Powers of i",
+      "aliases": [
+        "power of i"
+      ],
+      "kind": "principle",
+      "verbatim_span": "In general, for any integer _k_ , _i_<sup>4</sup><sup>_k_</sup> = 1, _i_<sup>4</sup><sup>_k_+ 1</sup> = _i, i_<sup>4</sup><sup>_k_+ 2</sup> = –1, _i_<sup>4</sup><sup>_k_+ 3</sup> = – _i_",
+      "source_section": "4.3",
+      "definition": "The cyclic pattern of integer powers of i with period 4.",
+      "difficulty": "medium",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C11CH04-006",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "ff2d7755fc9c9b23"
+    },
+    {
+      "temp_id": "obj_07",
+      "canonical_name": "Square Root of a Negative Real Number",
+      "aliases": [
+        "square root of negative number"
+      ],
+      "kind": "concept",
+      "verbatim_span": "Generally, if _a_ is a positive real number, − _a_ = _a_ −1 = _a i_",
+      "source_section": "4.3",
+      "definition": "For positive real a, the square root of -a is √a · i.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C11CH04-007",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "57d5d45b4c690b0f"
+    },
+    {
+      "temp_id": "obj_08",
+      "canonical_name": "Modulus and Conjugate of a Complex Number",
+      "aliases": [
+        "modulus",
+        "conjugate"
+      ],
+      "kind": "concept",
+      "verbatim_span": "the modulus of _z_ , denoted by | _z_ |, is defined to be the  non-negative real number",
+      "source_section": "4.4",
+      "definition": "The modulus |z| is √(a²+b²); the conjugate is a − ib.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C11CH04-008",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "36cf3c737f314725"
+    },
+    {
+      "temp_id": "obj_09",
+      "canonical_name": "Multiplicative Inverse of a Complex Number",
+      "aliases": [
+        "multiplicative inverse of complex number"
+      ],
+      "kind": "procedure",
+      "verbatim_span": "Observe that the multiplicative inverse of the non-zero complex number _z_ is given by",
+      "source_section": "4.4",
+      "definition": "For non-zero z, the multiplicative inverse expressed using the conjugate and modulus.",
+      "difficulty": "medium",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C11CH04-009",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "85e6816648d8a9b1"
+    },
+    {
+      "temp_id": "obj_10",
+      "canonical_name": "Argand Plane",
+      "aliases": [
+        "argand plane",
+        "complex plane"
+      ],
+      "kind": "representation",
+      "verbatim_span": "The plane having a complex number assigned to each of its point is called the _complex plane_ or the _Argand plane_",
+      "source_section": "4.5",
+      "definition": "The plane in which each point represents a complex number.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C11CH04-010",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "5e1ba3d14bcde6f1"
+    }
+  ],
+  "edges": [
+    {
+      "from": "obj_01",
+      "to": "obj_02",
+      "relationship": "prerequisite",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_02",
+      "to": "obj_03",
+      "relationship": "has_component",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_02",
+      "to": "obj_04",
+      "relationship": "leads_to",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_02",
+      "to": "obj_05",
+      "relationship": "leads_to",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_01",
+      "to": "obj_06",
+      "relationship": "prerequisite",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_01",
+      "to": "obj_07",
+      "relationship": "prerequisite",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_05",
+      "to": "obj_09",
+      "relationship": "prerequisite",
+      "tier": "CURRICULUM_INFERRED",
+      "and_group": null
+    },
+    {
+      "from": "obj_08",
+      "to": "obj_09",
+      "relationship": "prerequisite",
+      "tier": "EXPLICIT",
+      "and_group": "inv_reqs"
+    },
+    {
+      "from": "obj_05",
+      "to": "obj_09",
+      "relationship": "prerequisite",
+      "tier": "EXPLICIT",
+      "and_group": "inv_reqs"
+    },
+    {
+      "from": "obj_02",
+      "to": "obj_10",
+      "relationship": "leads_to",
+      "tier": "EXPLICIT",
+      "and_group": null
+    }
+  ]
+}

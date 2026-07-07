@@ -1,0 +1,162 @@
+{
+  "meta": {
+    "chapterCode": "MATH-C12CH03",
+    "subject": "mathematics",
+    "grade": 12,
+    "curriculum": "NCERT",
+    "source_document": "lemh103",
+    "extracted_at": "2026-07-07T23:41:30Z",
+    "extractor_version": "extract.mjs@v3"
+  },
+  "objects": [
+    {
+      "temp_id": "obj_01",
+      "canonical_name": "Matrix",
+      "aliases": [
+        "matrix"
+      ],
+      "kind": "concept",
+      "verbatim_span": "A _matrix_ is an ordered rectangular array of numbers or functions",
+      "source_section": "3.2",
+      "definition": "An ordered rectangular array of numbers or functions.",
+      "difficulty": "easy",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C12CH03-001",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "f32adba6764efea0"
+    },
+    {
+      "temp_id": "obj_02",
+      "canonical_name": "Equality of Matrices",
+      "aliases": [
+        "equal matrices"
+      ],
+      "kind": "principle",
+      "verbatim_span": "Two matrices A = [ _aij_ ] and B = [ _bij_ ] are said to be equal if",
+      "source_section": "3.3",
+      "definition": "Two matrices are equal if they have the same order and corresponding elements are equal.",
+      "difficulty": "easy",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C12CH03-002",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "2f71a31fd77ed166"
+    },
+    {
+      "temp_id": "obj_03",
+      "canonical_name": "Operations on Matrices",
+      "aliases": [
+        "matrix addition",
+        "scalar multiplication",
+        "matrix multiplication"
+      ],
+      "kind": "procedure",
+      "verbatim_span": "Operations on Matrices",
+      "source_section": "3.4",
+      "definition": "Addition, scalar multiplication, and multiplication of matrices.",
+      "difficulty": "medium",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C12CH03-003",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "bb3c7ca8114dd283"
+    },
+    {
+      "temp_id": "obj_04",
+      "canonical_name": "Transpose of a Matrix",
+      "aliases": [
+        "transpose"
+      ],
+      "kind": "concept",
+      "verbatim_span": "the matrix obtained by interchanging the rows and columns of A is called the _transpose_ of A",
+      "source_section": "3.5",
+      "definition": "The matrix obtained by interchanging rows and columns.",
+      "difficulty": "easy",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C12CH03-004",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "89e4ff231f837c85"
+    },
+    {
+      "temp_id": "obj_05",
+      "canonical_name": "Symmetric and Skew Symmetric Matrices",
+      "aliases": [
+        "symmetric matrix",
+        "skew symmetric matrix"
+      ],
+      "kind": "concept",
+      "verbatim_span": "A square matrix A = [ _aij_ ] is said to be _symmetric_ if A′ = A",
+      "source_section": "3.6",
+      "definition": "A matrix is symmetric if A'=A and skew symmetric if A'=-A.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C12CH03-005",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "a82d372e8d98a436"
+    },
+    {
+      "temp_id": "obj_06",
+      "canonical_name": "Invertible Matrix",
+      "aliases": [
+        "invertible matrix",
+        "inverse matrix"
+      ],
+      "kind": "concept",
+      "verbatim_span": "there exists another square matrix B of the same order _m_ , such that AB = BA = I, then B is called the _inverse_ matrix of A",
+      "source_section": "3.7",
+      "definition": "A square matrix A is invertible if there exists B with AB=BA=I.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C12CH03-006",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "9e9b51123d2eaee6"
+    }
+  ],
+  "edges": [
+    {
+      "from": "obj_01",
+      "to": "obj_02",
+      "relationship": "leads_to",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_01",
+      "to": "obj_03",
+      "relationship": "leads_to",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_01",
+      "to": "obj_04",
+      "relationship": "leads_to",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_04",
+      "to": "obj_05",
+      "relationship": "prerequisite",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_03",
+      "to": "obj_06",
+      "relationship": "prerequisite",
+      "tier": "CURRICULUM_INFERRED",
+      "and_group": null
+    }
+  ]
+}

@@ -1,0 +1,185 @@
+{
+  "meta": {
+    "chapterCode": "MATH-C11CH10",
+    "subject": "mathematics",
+    "grade": 11,
+    "curriculum": "NCERT",
+    "source_document": "kemh110",
+    "extracted_at": "2026-07-07T22:53:40Z",
+    "extractor_version": "extract.mjs@v3"
+  },
+  "objects": [
+    {
+      "temp_id": "obj_01",
+      "canonical_name": "Conic Section",
+      "aliases": [
+        "conic section",
+        "conics"
+      ],
+      "kind": "concept",
+      "verbatim_span": "If we take the intersection of a plane with a cone, the section so obtained is called a _conic section_",
+      "source_section": "10.2",
+      "definition": "A curve obtained by intersecting a right circular cone with a plane.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C11CH10-001",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "9c2b581d2062000a"
+    },
+    {
+      "temp_id": "obj_02",
+      "canonical_name": "Circle",
+      "aliases": [
+        "circle"
+      ],
+      "kind": "concept",
+      "verbatim_span": "A circle is the set of all points in a plane that are equidistant from a fixed point in the plane",
+      "source_section": "10.3",
+      "definition": "The set of all points in a plane equidistant from a fixed point.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C11CH10-002",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "b1340791fed3ec7c"
+    },
+    {
+      "temp_id": "obj_03",
+      "canonical_name": "Parabola",
+      "aliases": [
+        "parabola"
+      ],
+      "kind": "concept",
+      "verbatim_span": "A parabola is the set of all points in a plane that are equidistant from a fixed line and a fixed point (not on the line) in the plane",
+      "source_section": "10.4",
+      "definition": "The set of all points equidistant from a fixed line (directrix) and a fixed point (focus).",
+      "difficulty": "hard",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C11CH10-003",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "33ddac46b467679d"
+    },
+    {
+      "temp_id": "obj_04",
+      "canonical_name": "Focus and Directrix",
+      "aliases": [
+        "focus",
+        "directrix"
+      ],
+      "kind": "concept",
+      "verbatim_span": "The fixed line is called the _directrix_ of the parabola and the fixed point F is called the _focus_",
+      "source_section": "10.4",
+      "definition": "The fixed line (directrix) and fixed point (focus) defining a conic.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C11CH10-004",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "5472b28965f9b7b2"
+    },
+    {
+      "temp_id": "obj_05",
+      "canonical_name": "Ellipse",
+      "aliases": [
+        "ellipse"
+      ],
+      "kind": "concept",
+      "verbatim_span": "An _ellipse_ is the set of all points in a plane, the sum of whose distances from two fixed points in the plane is a constant",
+      "source_section": "10.5",
+      "definition": "The set of all points the sum of whose distances from two foci is constant.",
+      "difficulty": "hard",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C11CH10-005",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "24d216834ac78442"
+    },
+    {
+      "temp_id": "obj_06",
+      "canonical_name": "Eccentricity",
+      "aliases": [
+        "eccentricity"
+      ],
+      "kind": "concept",
+      "verbatim_span": "The eccentricity of an ellipse is the ratio of the distances from the centre of the ellipse to one of the foci and to one of the vertices of the ellipse",
+      "source_section": "10.5",
+      "definition": "The ratio of distances from the centre to a focus and to a vertex.",
+      "difficulty": "hard",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C11CH10-006",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "a64f23ebc5bfec48"
+    },
+    {
+      "temp_id": "obj_07",
+      "canonical_name": "Hyperbola",
+      "aliases": [
+        "hyperbola"
+      ],
+      "kind": "concept",
+      "verbatim_span": "A hyperbola is the set of all points in a plane, the difference of whose distances from two fixed points in the plane is a constant",
+      "source_section": "10.6",
+      "definition": "The set of all points the difference of whose distances from two foci is constant.",
+      "difficulty": "hard",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C11CH10-007",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "5223d9fd4603f46b"
+    }
+  ],
+  "edges": [
+    {
+      "from": "obj_01",
+      "to": "obj_02",
+      "relationship": "is_type_of",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_01",
+      "to": "obj_03",
+      "relationship": "is_type_of",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_01",
+      "to": "obj_05",
+      "relationship": "is_type_of",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_01",
+      "to": "obj_07",
+      "relationship": "is_type_of",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_04",
+      "to": "obj_03",
+      "relationship": "prerequisite",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_05",
+      "to": "obj_06",
+      "relationship": "has_component",
+      "tier": "EXPLICIT",
+      "and_group": null
+    }
+  ]
+}

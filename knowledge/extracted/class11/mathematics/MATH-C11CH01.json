@@ -1,0 +1,367 @@
+{
+  "meta": {
+    "chapterCode": "MATH-C11CH01",
+    "subject": "mathematics",
+    "grade": 11,
+    "curriculum": "NCERT",
+    "source_document": "kemh101",
+    "extracted_at": "2026-07-07T22:53:40Z",
+    "extractor_version": "extract.mjs@v3"
+  },
+  "objects": [
+    {
+      "temp_id": "obj_01",
+      "canonical_name": "Set",
+      "aliases": [
+        "set"
+      ],
+      "kind": "concept",
+      "verbatim_span": "a set is a well-defined collection of objects",
+      "source_section": "1.2",
+      "definition": "A set is a well-defined collection of objects.",
+      "difficulty": "easy",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C11CH01-001",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "e436df1b34d173f7"
+    },
+    {
+      "temp_id": "obj_02",
+      "canonical_name": "Roster Form",
+      "aliases": [
+        "roster form",
+        "tabular form"
+      ],
+      "kind": "representation",
+      "verbatim_span": "In roster form, all the elements of a set are listed, the elements are being separated by commas and are enclosed within braces",
+      "source_section": "1.2",
+      "definition": "A way of representing a set by listing all its elements, separated by commas, enclosed within braces.",
+      "difficulty": "easy",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C11CH01-002",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "a6043464de5f9f51"
+    },
+    {
+      "temp_id": "obj_03",
+      "canonical_name": "Set-builder Form",
+      "aliases": [
+        "set-builder form"
+      ],
+      "kind": "representation",
+      "verbatim_span": "In set-builder form, all the elements of a set possess a single common property which is not possessed by any element outside the set",
+      "source_section": "1.2",
+      "definition": "A way of representing a set by stating a common property that all its elements possess and no element outside it possesses.",
+      "difficulty": "medium",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C11CH01-003",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "bf03af6f4fab2e71"
+    },
+    {
+      "temp_id": "obj_04",
+      "canonical_name": "Empty Set",
+      "aliases": [
+        "empty set",
+        "null set",
+        "void set"
+      ],
+      "kind": "concept",
+      "verbatim_span": "A set which does not contain any element is called the _empty set_ or the _null set_ or the _void set_",
+      "source_section": "1.3",
+      "definition": "A set which does not contain any element.",
+      "difficulty": "easy",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C11CH01-004",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "758b8e94bad15236"
+    },
+    {
+      "temp_id": "obj_05",
+      "canonical_name": "Finite and Infinite Sets",
+      "aliases": [
+        "finite set",
+        "infinite set"
+      ],
+      "kind": "concept",
+      "verbatim_span": "A set which is empty or consists of a definite number of elements is called _finite_ otherwise, the set is called _infinite_",
+      "source_section": "1.4",
+      "definition": "A set that is empty or has a definite number of elements is finite; otherwise it is infinite.",
+      "difficulty": "easy",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C11CH01-005",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "3861a2b6d404b0c7"
+    },
+    {
+      "temp_id": "obj_06",
+      "canonical_name": "Equal Sets",
+      "aliases": [
+        "equal sets"
+      ],
+      "kind": "concept",
+      "verbatim_span": "Two sets A and B are said to be _equal_ if they have exactly the same elements and we write A = B",
+      "source_section": "1.5",
+      "definition": "Two sets are equal if they have exactly the same elements.",
+      "difficulty": "easy",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C11CH01-006",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "76dd1cda30877f39"
+    },
+    {
+      "temp_id": "obj_07",
+      "canonical_name": "Subset",
+      "aliases": [
+        "subset"
+      ],
+      "kind": "concept",
+      "verbatim_span": "A set A is said to be a subset of a set B if every element of A is also an element of B",
+      "source_section": "1.6",
+      "definition": "A set A is a subset of B if every element of A is also an element of B.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C11CH01-007",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "31f64b08ffc8eefe"
+    },
+    {
+      "temp_id": "obj_08",
+      "canonical_name": "Interval",
+      "aliases": [
+        "open interval",
+        "closed interval",
+        "intervals as subsets of R"
+      ],
+      "kind": "representation",
+      "verbatim_span": "the set of real numbers { _y : a < y < b_ } is called an _open interval_ and is denoted by ( _a_ , _b_ )",
+      "source_section": "1.6",
+      "definition": "A subset of the real numbers between two endpoints, which may be open or closed depending on whether the endpoints are included.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C11CH01-008",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "c66d24e563c7b70c"
+    },
+    {
+      "temp_id": "obj_09",
+      "canonical_name": "Universal Set",
+      "aliases": [
+        "universal set"
+      ],
+      "kind": "concept",
+      "verbatim_span": "This basic set is called the **“** _Universal Set_ **”.** The universal set is usually denoted by U",
+      "source_section": "1.7",
+      "definition": "The basic set relevant to a particular context, of which all sets under consideration are subsets, usually denoted by U.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C11CH01-009",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "5171ea0694b75f1c"
+    },
+    {
+      "temp_id": "obj_10",
+      "canonical_name": "Venn Diagram",
+      "aliases": [
+        "venn diagram",
+        "venn diagrams"
+      ],
+      "kind": "representation",
+      "verbatim_span": "Most of the relationships between sets can be represented by means of diagrams which are known as _Venn diagrams_",
+      "source_section": "1.8",
+      "definition": "Diagrams consisting of a rectangle for the universal set and closed curves for its subsets, used to represent relationships between sets.",
+      "difficulty": "easy",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C11CH01-010",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "36af8f974f3638fd"
+    },
+    {
+      "temp_id": "obj_11",
+      "canonical_name": "Union of Sets",
+      "aliases": [
+        "union",
+        "union of sets"
+      ],
+      "kind": "procedure",
+      "verbatim_span": "The union of  A and B is the set which consists of all the elements of A and all the elements of B, the common elements being taken only once",
+      "source_section": "1.9",
+      "definition": "The set consisting of all elements of A and all elements of B, common elements taken once.",
+      "difficulty": "medium",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C11CH01-011",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "d09ff0112d5d23d1"
+    },
+    {
+      "temp_id": "obj_12",
+      "canonical_name": "Intersection of Sets",
+      "aliases": [
+        "intersection",
+        "intersection of sets"
+      ],
+      "kind": "procedure",
+      "verbatim_span": "The intersection of sets A and B is the set of all elements which are common to both A and B",
+      "source_section": "1.9",
+      "definition": "The set of all elements common to both A and B.",
+      "difficulty": "medium",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C11CH01-012",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "84c4cf22be488909"
+    },
+    {
+      "temp_id": "obj_13",
+      "canonical_name": "Difference of Sets",
+      "aliases": [
+        "difference of sets"
+      ],
+      "kind": "procedure",
+      "verbatim_span": "The difference of the sets A and B in this order is the set of elements which belong to A but  not to B",
+      "source_section": "1.9",
+      "definition": "The set of elements which belong to A but not to B.",
+      "difficulty": "medium",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C11CH01-013",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "d5dbc7e3ba3cb612"
+    },
+    {
+      "temp_id": "obj_14",
+      "canonical_name": "Complement of a Set",
+      "aliases": [
+        "complement"
+      ],
+      "kind": "concept",
+      "verbatim_span": "the set {2, 3, 7} is called the _Complement_ of A with respect to U, and is denoted by A′",
+      "source_section": "1.10",
+      "definition": "The set of all elements of the universal set U which are not in A, denoted A′.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C11CH01-014",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "a8dff7b374664a0e"
+    }
+  ],
+  "edges": [
+    {
+      "from": "obj_01",
+      "to": "obj_02",
+      "relationship": "leads_to",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_01",
+      "to": "obj_03",
+      "relationship": "leads_to",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_01",
+      "to": "obj_04",
+      "relationship": "prerequisite",
+      "tier": "CURRICULUM_INFERRED",
+      "and_group": null
+    },
+    {
+      "from": "obj_01",
+      "to": "obj_05",
+      "relationship": "prerequisite",
+      "tier": "CURRICULUM_INFERRED",
+      "and_group": null
+    },
+    {
+      "from": "obj_01",
+      "to": "obj_06",
+      "relationship": "prerequisite",
+      "tier": "CURRICULUM_INFERRED",
+      "and_group": null
+    },
+    {
+      "from": "obj_01",
+      "to": "obj_07",
+      "relationship": "prerequisite",
+      "tier": "CURRICULUM_INFERRED",
+      "and_group": null
+    },
+    {
+      "from": "obj_07",
+      "to": "obj_08",
+      "relationship": "leads_to",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_07",
+      "to": "obj_09",
+      "relationship": "prerequisite",
+      "tier": "CURRICULUM_INFERRED",
+      "and_group": null
+    },
+    {
+      "from": "obj_09",
+      "to": "obj_14",
+      "relationship": "prerequisite",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_10",
+      "to": "obj_11",
+      "relationship": "leads_to",
+      "tier": "CURRICULUM_INFERRED",
+      "and_group": null
+    },
+    {
+      "from": "obj_10",
+      "to": "obj_12",
+      "relationship": "leads_to",
+      "tier": "CURRICULUM_INFERRED",
+      "and_group": null
+    },
+    {
+      "from": "obj_11",
+      "to": "obj_12",
+      "relationship": "sequential",
+      "tier": "CURRICULUM_INFERRED",
+      "and_group": null
+    },
+    {
+      "from": "obj_12",
+      "to": "obj_13",
+      "relationship": "sequential",
+      "tier": "CURRICULUM_INFERRED",
+      "and_group": null
+    }
+  ]
+}

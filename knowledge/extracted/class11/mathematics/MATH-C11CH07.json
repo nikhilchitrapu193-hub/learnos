@@ -1,0 +1,159 @@
+{
+  "meta": {
+    "chapterCode": "MATH-C11CH07",
+    "subject": "mathematics",
+    "grade": 11,
+    "curriculum": "NCERT",
+    "source_document": "kemh107",
+    "extracted_at": "2026-07-07T22:53:40Z",
+    "extractor_version": "extract.mjs@v3"
+  },
+  "objects": [
+    {
+      "temp_id": "obj_01",
+      "canonical_name": "Binomial Theorem for Positive Integral Indices",
+      "aliases": [
+        "binomial theorem"
+      ],
+      "kind": "principle",
+      "verbatim_span": "This difficulty was overcome by a theorem known as binomial theorem. It gives an easier way to expand ( _a_ + _b_ )<sup>_n_</sup>",
+      "source_section": "7.2",
+      "definition": "A theorem giving the expansion of (a+b)^n for positive integer n.",
+      "difficulty": "hard",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C11CH07-001",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "274423cdfc40833f"
+    },
+    {
+      "temp_id": "obj_02",
+      "canonical_name": "Pascal's Triangle",
+      "aliases": [
+        "pascals triangle",
+        "meru prastara"
+      ],
+      "kind": "representation",
+      "verbatim_span": "This array of numbers is known as _Pascal’s triangle_ , after the name of French mathematician Blaise Pascal",
+      "source_section": "7.2",
+      "definition": "A triangular array of binomial coefficients.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C11CH07-002",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "9c153b15f1578a2d"
+    },
+    {
+      "temp_id": "obj_03",
+      "canonical_name": "General Binomial Expansion",
+      "aliases": [
+        "binomial expansion for n"
+      ],
+      "kind": "principle",
+      "verbatim_span": "Binomial theorem for any positive integer n",
+      "source_section": "7.2",
+      "definition": "The expansion of (a+b)^n using binomial coefficients nC0 to nCn.",
+      "difficulty": "hard",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C11CH07-003",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "8947486757020a14"
+    },
+    {
+      "temp_id": "obj_04",
+      "canonical_name": "Binomial Coefficients",
+      "aliases": [
+        "binomial coefficients"
+      ],
+      "kind": "concept",
+      "verbatim_span": "The coefficients<sup>_n_</sup> C _r_ occuring in the binomial theorem are known as binomial coefficients",
+      "source_section": "7.2",
+      "definition": "The coefficients nCr occurring in the binomial theorem.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C11CH07-004",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "bd3126e8011a63b2"
+    },
+    {
+      "temp_id": "obj_05",
+      "canonical_name": "Number of Terms in the Expansion",
+      "aliases": [
+        "n plus 1 terms"
+      ],
+      "kind": "principle",
+      "verbatim_span": "There are ( _n_ +1) terms in the expansion of ( _a_ + _b_ )<sup>_n_</sup> , i.e., one more than the index",
+      "source_section": "7.2",
+      "definition": "The expansion of (a+b)^n has n+1 terms.",
+      "difficulty": "easy",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C11CH07-005",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "7d90858ab3593e2e"
+    },
+    {
+      "temp_id": "obj_06",
+      "canonical_name": "Special Cases of the Binomial Theorem",
+      "aliases": [
+        "special cases binomial"
+      ],
+      "kind": "principle",
+      "verbatim_span": "Some special cases",
+      "source_section": "7.2",
+      "definition": "Special cases obtained by substituting particular values into the binomial expansion.",
+      "difficulty": "medium",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C11CH07-006",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "4e003081ef764316"
+    }
+  ],
+  "edges": [
+    {
+      "from": "obj_02",
+      "to": "obj_01",
+      "relationship": "prerequisite",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_01",
+      "to": "obj_03",
+      "relationship": "leads_to",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_03",
+      "to": "obj_04",
+      "relationship": "has_component",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_03",
+      "to": "obj_05",
+      "relationship": "has_component",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_03",
+      "to": "obj_06",
+      "relationship": "leads_to",
+      "tier": "EXPLICIT",
+      "and_group": null
+    }
+  ]
+}

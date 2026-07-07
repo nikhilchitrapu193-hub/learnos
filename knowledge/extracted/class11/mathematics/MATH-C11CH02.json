@@ -1,0 +1,335 @@
+{
+  "meta": {
+    "chapterCode": "MATH-C11CH02",
+    "subject": "mathematics",
+    "grade": 11,
+    "curriculum": "NCERT",
+    "source_document": "kemh102",
+    "extracted_at": "2026-07-07T22:53:40Z",
+    "extractor_version": "extract.mjs@v3"
+  },
+  "objects": [
+    {
+      "temp_id": "obj_01",
+      "canonical_name": "Cartesian Product of Sets",
+      "aliases": [
+        "cartesian product"
+      ],
+      "kind": "concept",
+      "verbatim_span": "The cartesian product P × Q is the set of all ordered pairs of elements from P and Q",
+      "source_section": "2.2",
+      "definition": "The set of all ordered pairs of elements from two non-empty sets P and Q.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C11CH02-001",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "1cf1915f313aca29"
+    },
+    {
+      "temp_id": "obj_02",
+      "canonical_name": "Ordered Pair",
+      "aliases": [
+        "ordered pair"
+      ],
+      "kind": "concept",
+      "verbatim_span": "an ordered pair of elements taken from any two sets P and Q is a pair of elements written in small",
+      "source_section": "2.2",
+      "definition": "A pair of elements from two sets written in a specific order.",
+      "difficulty": "easy",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C11CH02-002",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "5b6cc97ef8c7b56f"
+    },
+    {
+      "temp_id": "obj_03",
+      "canonical_name": "Equality of Ordered Pairs",
+      "aliases": [
+        "equal ordered pairs"
+      ],
+      "kind": "principle",
+      "verbatim_span": "Two ordered pairs are equal, if and only if  the corresponding first elements are equal and the second  elements are also equal",
+      "source_section": "2.2",
+      "definition": "Two ordered pairs are equal iff their corresponding first and second elements are equal.",
+      "difficulty": "easy",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C11CH02-003",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "58e8648a1567700b"
+    },
+    {
+      "temp_id": "obj_04",
+      "canonical_name": "Relation",
+      "aliases": [
+        "relation"
+      ],
+      "kind": "concept",
+      "verbatim_span": "A relation R from a non-empty set A to a non-empty set B is a subset of the cartesian product  A × B",
+      "source_section": "2.3",
+      "definition": "A subset of the cartesian product A × B, relating first elements to second elements.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C11CH02-004",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "22c4077b138d9f7b"
+    },
+    {
+      "temp_id": "obj_05",
+      "canonical_name": "Domain of a Relation",
+      "aliases": [
+        "domain"
+      ],
+      "kind": "concept",
+      "verbatim_span": "The set of all first elements of the ordered pairs in a relation R from a set A to a set B is called the _domain_ of the relation R",
+      "source_section": "2.3",
+      "definition": "The set of all first elements of the ordered pairs in a relation.",
+      "difficulty": "easy",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C11CH02-005",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "0797ff46976c38b4"
+    },
+    {
+      "temp_id": "obj_06",
+      "canonical_name": "Range and Codomain of a Relation",
+      "aliases": [
+        "range",
+        "codomain"
+      ],
+      "kind": "concept",
+      "verbatim_span": "The set of all second elements in a relation R from a set A to a set B is called the _range_ of the relation R. The whole set B is called the _codomain_",
+      "source_section": "2.3",
+      "definition": "The range is the set of all second elements; the codomain is the whole set B.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C11CH02-006",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "939ed8c0714b604f"
+    },
+    {
+      "temp_id": "obj_07",
+      "canonical_name": "Function",
+      "aliases": [
+        "function"
+      ],
+      "kind": "concept",
+      "verbatim_span": "A relation _f_ from a set A to a set B is said to be a _function_ if every element of set A has one and only one image in set B",
+      "source_section": "2.4",
+      "definition": "A relation in which every element of A has one and only one image in B.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C11CH02-007",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "a76140a147cecb9a"
+    },
+    {
+      "temp_id": "obj_08",
+      "canonical_name": "Real Valued and Real Function",
+      "aliases": [
+        "real valued function",
+        "real function"
+      ],
+      "kind": "concept",
+      "verbatim_span": "A function which has either R or one of its subsets as its range is called a _real valued function_",
+      "source_section": "2.4",
+      "definition": "A function whose range is R or a subset of R; a real function additionally has domain in R.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C11CH02-008",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "edbfe1660222d74b"
+    },
+    {
+      "temp_id": "obj_09",
+      "canonical_name": "Identity Function",
+      "aliases": [
+        "identity function"
+      ],
+      "kind": "concept",
+      "verbatim_span": "the real valued function _f_ : **R** → **R** by _y_ = _f_ ( _x_ ) = _x_ for each _x_ ∈ **R** . Such a function is called the _identity function_",
+      "source_section": "2.4",
+      "definition": "The function f(x) = x for each real x.",
+      "difficulty": "easy",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C11CH02-009",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "636d1cd6f60bff76"
+    },
+    {
+      "temp_id": "obj_10",
+      "canonical_name": "Modulus Function",
+      "aliases": [
+        "modulus function"
+      ],
+      "kind": "concept",
+      "verbatim_span": "The function _f_ : **R** → **R** defined by _f_ ( _x_ ) = | _x_ | for each _x_ ∈ **R** is called _modulus function_",
+      "source_section": "2.4",
+      "definition": "The function f(x) = |x| for each real x.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C11CH02-010",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "0b9b6125b91b7f57"
+    },
+    {
+      "temp_id": "obj_11",
+      "canonical_name": "Signum Function",
+      "aliases": [
+        "signum function"
+      ],
+      "kind": "concept",
+      "verbatim_span": "is called the _signum function_ . The domain of the signum function is **R** and the range is the set {–1, 0, 1}",
+      "source_section": "2.4",
+      "definition": "The function whose range is {-1, 0, 1}, indicating the sign of x.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C11CH02-011",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "cc5459790f63a385"
+    },
+    {
+      "temp_id": "obj_12",
+      "canonical_name": "Greatest Integer Function",
+      "aliases": [
+        "greatest integer function"
+      ],
+      "kind": "concept",
+      "verbatim_span": "assumes the value of the greatest integer, less than or equal to _x_ . Such a function is called the _greatest integer function._",
+      "source_section": "2.4",
+      "definition": "The function f(x) = [x], the greatest integer less than or equal to x.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C11CH02-012",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "8510291ed490e8cf"
+    },
+    {
+      "temp_id": "obj_13",
+      "canonical_name": "Algebra of Real Functions",
+      "aliases": [
+        "algebra of real functions"
+      ],
+      "kind": "procedure",
+      "verbatim_span": "we shall learn how to add two real functions, subtract a real function from another, multiply a real function by a scalar",
+      "source_section": "2.4",
+      "definition": "Operations of addition, subtraction, scalar multiplication, multiplication, and division on real functions.",
+      "difficulty": "medium",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C11CH02-013",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "707a3d82716f195c"
+    }
+  ],
+  "edges": [
+    {
+      "from": "obj_02",
+      "to": "obj_01",
+      "relationship": "prerequisite",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_03",
+      "to": "obj_01",
+      "relationship": "prerequisite",
+      "tier": "CURRICULUM_INFERRED",
+      "and_group": null
+    },
+    {
+      "from": "obj_01",
+      "to": "obj_04",
+      "relationship": "prerequisite",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_04",
+      "to": "obj_05",
+      "relationship": "has_component",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_04",
+      "to": "obj_06",
+      "relationship": "has_component",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_04",
+      "to": "obj_07",
+      "relationship": "leads_to",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_07",
+      "to": "obj_08",
+      "relationship": "is_type_of",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_08",
+      "to": "obj_09",
+      "relationship": "is_type_of",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_08",
+      "to": "obj_10",
+      "relationship": "is_type_of",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_08",
+      "to": "obj_11",
+      "relationship": "is_type_of",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_08",
+      "to": "obj_12",
+      "relationship": "is_type_of",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_07",
+      "to": "obj_13",
+      "relationship": "leads_to",
+      "tier": "CURRICULUM_INFERRED",
+      "and_group": null
+    }
+  ]
+}

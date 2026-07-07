@@ -1,0 +1,169 @@
+{
+  "meta": {
+    "chapterCode": "MATH-C12CH01",
+    "subject": "mathematics",
+    "grade": 12,
+    "curriculum": "NCERT",
+    "source_document": "lemh101",
+    "extracted_at": "2026-07-07T23:40:49Z",
+    "extractor_version": "extract.mjs@v3"
+  },
+  "objects": [
+    {
+      "temp_id": "obj_01",
+      "canonical_name": "Types of Relations",
+      "aliases": [
+        "empty relation",
+        "universal relation",
+        "reflexive",
+        "symmetric",
+        "transitive"
+      ],
+      "kind": "taxonomy",
+      "verbatim_span": "A relation R in a set A is called _empty relation_ , if no element of A is related to any element of A",
+      "source_section": "1.2",
+      "definition": "Classification of relations in a set, including empty, universal, reflexive, symmetric, and transitive relations.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C12CH01-001",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "079aef70221230ae"
+    },
+    {
+      "temp_id": "obj_02",
+      "canonical_name": "Equivalence Relation",
+      "aliases": [
+        "equivalence relation"
+      ],
+      "kind": "concept",
+      "verbatim_span": "A relation R in a set A is said to be an _equivalence relation_ if R is reflexive, symmetric and transitive",
+      "source_section": "1.2",
+      "definition": "A relation that is reflexive, symmetric, and transitive.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C12CH01-002",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "79ee134510eb39ff"
+    },
+    {
+      "temp_id": "obj_03",
+      "canonical_name": "One-One and Onto Functions",
+      "aliases": [
+        "injective",
+        "surjective",
+        "bijective",
+        "one-one",
+        "onto"
+      ],
+      "kind": "taxonomy",
+      "verbatim_span": "A function _f_ : X → Y is defined to be _one-one_ (or _injective_ ), if the images of distinct elements of X under _f_ are distinct",
+      "source_section": "1.3",
+      "definition": "Types of functions: one-one (injective), onto (surjective), and bijective.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C12CH01-003",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "a6d550e1c8895357"
+    },
+    {
+      "temp_id": "obj_04",
+      "canonical_name": "Onto (Surjective) Function",
+      "aliases": [
+        "onto",
+        "surjective"
+      ],
+      "kind": "concept",
+      "verbatim_span": "A function _f_ : X → Y is said to be _onto_ (or _surjective_ ), if every element of Y is the image of some element of X under _f_",
+      "source_section": "1.3",
+      "definition": "A function where every element of the codomain is an image of some element of the domain.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C12CH01-004",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "8b765a9eb909d64d"
+    },
+    {
+      "temp_id": "obj_05",
+      "canonical_name": "Composition of Functions",
+      "aliases": [
+        "composition",
+        "gof"
+      ],
+      "kind": "procedure",
+      "verbatim_span": "Let _f_ : A → B and _g_ : B → C be two functions. Then the composition of _f_ and _g_ , denoted by _gof_",
+      "source_section": "1.4",
+      "definition": "The function gof formed by applying f then g.",
+      "difficulty": "medium",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C12CH01-005",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "0e29301a4c6d6a0c"
+    },
+    {
+      "temp_id": "obj_06",
+      "canonical_name": "Invertible Function",
+      "aliases": [
+        "invertible function",
+        "inverse of f"
+      ],
+      "kind": "concept",
+      "verbatim_span": "A function _f_ : X → Y is defined to be _invertible_ , if there exists a function _g_ : Y → X such that _gof_ = IX and _fog_ = IY",
+      "source_section": "1.4",
+      "definition": "A function that has an inverse g such that gof and fog are identity functions.",
+      "difficulty": "hard",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C12CH01-006",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "e506288489333ef3"
+    }
+  ],
+  "edges": [
+    {
+      "from": "obj_01",
+      "to": "obj_02",
+      "relationship": "leads_to",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_03",
+      "to": "obj_04",
+      "relationship": "has_component",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_03",
+      "to": "obj_05",
+      "relationship": "prerequisite",
+      "tier": "CURRICULUM_INFERRED",
+      "and_group": null
+    },
+    {
+      "from": "obj_04",
+      "to": "obj_06",
+      "relationship": "prerequisite",
+      "tier": "EXPLICIT",
+      "and_group": "inv_reqs"
+    },
+    {
+      "from": "obj_05",
+      "to": "obj_06",
+      "relationship": "prerequisite",
+      "tier": "EXPLICIT",
+      "and_group": "inv_reqs"
+    }
+  ]
+}

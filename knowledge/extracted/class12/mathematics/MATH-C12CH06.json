@@ -1,0 +1,112 @@
+{
+  "meta": {
+    "chapterCode": "MATH-C12CH06",
+    "subject": "mathematics",
+    "grade": 12,
+    "curriculum": "NCERT",
+    "source_document": "lemh106",
+    "extracted_at": "2026-07-07T23:42:36Z",
+    "extractor_version": "extract.mjs@v3"
+  },
+  "objects": [
+    {
+      "temp_id": "obj_01",
+      "canonical_name": "Rate of Change of Quantities",
+      "aliases": [
+        "rate of change"
+      ],
+      "kind": "concept",
+      "verbatim_span": "we will learn how the derivative can be used (i) to determine rate of change of quantities",
+      "source_section": "6.2",
+      "definition": "Using the derivative to measure how one quantity changes with respect to another.",
+      "difficulty": "medium",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C12CH06-001",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "0d7d1b9207cc3d5f"
+    },
+    {
+      "temp_id": "obj_02",
+      "canonical_name": "Increasing and Decreasing Functions",
+      "aliases": [
+        "increasing function",
+        "decreasing function"
+      ],
+      "kind": "concept",
+      "verbatim_span": "Let I be an interval contained in the domain of a real valued function _f_ . Then _f_ is said to be",
+      "source_section": "6.3",
+      "definition": "Functions classified by whether values rise or fall over an interval, determined by derivative sign.",
+      "difficulty": "medium",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C12CH06-002",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "2a6bc83bf344c21d"
+    },
+    {
+      "temp_id": "obj_03",
+      "canonical_name": "Maxima and Minima",
+      "aliases": [
+        "maxima",
+        "minima",
+        "local maximum"
+      ],
+      "kind": "concept",
+      "verbatim_span": "if _x_ = _c_ is a point of local maxima of _f_ , then the graph of _f_ around _c_ will be as shown",
+      "source_section": "6.4",
+      "definition": "Points where a function attains locally largest or smallest values.",
+      "difficulty": "hard",
+      "bloom_level": "analyse",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C12CH06-003",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "936804272a709b55"
+    },
+    {
+      "temp_id": "obj_04",
+      "canonical_name": "First and Second Derivative Tests for Extrema",
+      "aliases": [
+        "first derivative test",
+        "second derivative test"
+      ],
+      "kind": "procedure",
+      "verbatim_span": "Let _f_ be a function defined on an open interval I. Let _f_ be continuous at a critical point _c_ in I",
+      "source_section": "6.4",
+      "definition": "Tests using first and second derivatives to identify local maxima and minima.",
+      "difficulty": "hard",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C12CH06-004",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "1cc3216e86710b53"
+    }
+  ],
+  "edges": [
+    {
+      "from": "obj_01",
+      "to": "obj_02",
+      "relationship": "sequential",
+      "tier": "CURRICULUM_INFERRED",
+      "and_group": null
+    },
+    {
+      "from": "obj_02",
+      "to": "obj_03",
+      "relationship": "prerequisite",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_03",
+      "to": "obj_04",
+      "relationship": "leads_to",
+      "tier": "EXPLICIT",
+      "and_group": null
+    }
+  ]
+}

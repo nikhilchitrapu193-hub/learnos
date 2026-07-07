@@ -1,0 +1,161 @@
+{
+  "meta": {
+    "chapterCode": "MATH-C11CH12",
+    "subject": "mathematics",
+    "grade": 11,
+    "curriculum": "NCERT",
+    "source_document": "kemh112",
+    "extracted_at": "2026-07-07T22:53:41Z",
+    "extractor_version": "extract.mjs@v3"
+  },
+  "objects": [
+    {
+      "temp_id": "obj_01",
+      "canonical_name": "Intuitive Idea of Derivative",
+      "aliases": [
+        "intuitive derivative",
+        "rate of change"
+      ],
+      "kind": "concept",
+      "verbatim_span": "_velocity is the rate of change of displacement_",
+      "source_section": "12.2",
+      "definition": "The derivative introduced intuitively as a rate of change, e.g., velocity as rate of change of displacement.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C11CH12-001",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "174721d6395e8c78"
+    },
+    {
+      "temp_id": "obj_02",
+      "canonical_name": "Limit of a Function",
+      "aliases": [
+        "limit"
+      ],
+      "kind": "concept",
+      "verbatim_span": "If the right and left hand limits coincide, we call that common value as the limit of _f_ ( _x_ ) at _x_ = _a_",
+      "source_section": "12.3",
+      "definition": "The common value of the left and right hand limits of a function at a point.",
+      "difficulty": "hard",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C11CH12-002",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "2275400bb91d5653"
+    },
+    {
+      "temp_id": "obj_03",
+      "canonical_name": "Left Hand and Right Hand Limits",
+      "aliases": [
+        "left hand limit",
+        "right hand limit"
+      ],
+      "kind": "concept",
+      "verbatim_span": "This naturally leads to two limits – the _right hand limit_ and the _left hand limit_",
+      "source_section": "12.3",
+      "definition": "The limits of a function as x approaches a point from the left and from the right.",
+      "difficulty": "hard",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C11CH12-003",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "3a734724337cb767"
+    },
+    {
+      "temp_id": "obj_04",
+      "canonical_name": "Non-existence of a Limit",
+      "aliases": [
+        "limit does not exist"
+      ],
+      "kind": "principle",
+      "verbatim_span": "In this case the right and left hand limits are different, and hence we say that the limit of _f_ ( _x_ ) as _x_ tends to zero does not exist",
+      "source_section": "12.3",
+      "definition": "When left and right hand limits differ, the limit does not exist.",
+      "difficulty": "hard",
+      "bloom_level": "analyse",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C11CH12-004",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "433f2b8700f25db7"
+    },
+    {
+      "temp_id": "obj_05",
+      "canonical_name": "Limits of Trigonometric Functions",
+      "aliases": [
+        "trig limits"
+      ],
+      "kind": "principle",
+      "verbatim_span": "Limits of Trigonometric Functions",
+      "source_section": "12.4",
+      "definition": "Evaluation of limits involving trigonometric functions.",
+      "difficulty": "hard",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C11CH12-005",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "b90a90f39938ac65"
+    },
+    {
+      "temp_id": "obj_06",
+      "canonical_name": "Derivative of a Function",
+      "aliases": [
+        "derivative",
+        "first principle"
+      ],
+      "kind": "concept",
+      "verbatim_span": "The derivative of  f  at a is defined by",
+      "source_section": "12.5",
+      "definition": "The derivative of a real valued function f at a point a, defined as a limit.",
+      "difficulty": "hard",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C11CH12-006",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "ebd4053ae5262e40"
+    }
+  ],
+  "edges": [
+    {
+      "from": "obj_03",
+      "to": "obj_02",
+      "relationship": "prerequisite",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_02",
+      "to": "obj_04",
+      "relationship": "leads_to",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_02",
+      "to": "obj_05",
+      "relationship": "prerequisite",
+      "tier": "CURRICULUM_INFERRED",
+      "and_group": null
+    },
+    {
+      "from": "obj_01",
+      "to": "obj_06",
+      "relationship": "leads_to",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_02",
+      "to": "obj_06",
+      "relationship": "prerequisite",
+      "tier": "EXPLICIT",
+      "and_group": null
+    }
+  ]
+}

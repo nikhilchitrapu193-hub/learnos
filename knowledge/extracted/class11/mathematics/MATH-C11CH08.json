@@ -1,0 +1,236 @@
+{
+  "meta": {
+    "chapterCode": "MATH-C11CH08",
+    "subject": "mathematics",
+    "grade": 11,
+    "curriculum": "NCERT",
+    "source_document": "kemh108",
+    "extracted_at": "2026-07-07T22:53:40Z",
+    "extractor_version": "extract.mjs@v3"
+  },
+  "objects": [
+    {
+      "temp_id": "obj_01",
+      "canonical_name": "Sequence",
+      "aliases": [
+        "sequence"
+      ],
+      "kind": "concept",
+      "verbatim_span": "The various numbers occurring in a sequence are called its _terms_",
+      "source_section": "8.2",
+      "definition": "An ordered list of numbers (terms) following a rule.",
+      "difficulty": "easy",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C11CH08-001",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "4b324ea84ab83f8d"
+    },
+    {
+      "temp_id": "obj_02",
+      "canonical_name": "Finite and Infinite Sequence",
+      "aliases": [
+        "finite sequence",
+        "infinite sequence"
+      ],
+      "kind": "taxonomy",
+      "verbatim_span": "A sequence containing finite number of terms is called a _finite sequence_",
+      "source_section": "8.2",
+      "definition": "A sequence with a finite number of terms is finite; otherwise it is infinite.",
+      "difficulty": "easy",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C11CH08-002",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "1246e8a7e4c55364"
+    },
+    {
+      "temp_id": "obj_03",
+      "canonical_name": "Series",
+      "aliases": [
+        "series"
+      ],
+      "kind": "concept",
+      "verbatim_span": "the sum expressed as",
+      "source_section": "8.3",
+      "definition": "The sum of the terms of a sequence, a1 + a2 + a3 + ....",
+      "difficulty": "easy",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C11CH08-003",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "16ba615f76324174"
+    },
+    {
+      "temp_id": "obj_04",
+      "canonical_name": "Geometric Progression",
+      "aliases": [
+        "G.P.",
+        "geometric progression"
+      ],
+      "kind": "concept",
+      "verbatim_span": "Such sequences are called _geometric sequence_ or _geometric progression_ abbreviated as G.P.",
+      "source_section": "8.4",
+      "definition": "A sequence where each term bears a constant ratio to the preceding term.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C11CH08-004",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "0b68474745aa5fc9"
+    },
+    {
+      "temp_id": "obj_05",
+      "canonical_name": "Common Ratio of a G.P.",
+      "aliases": [
+        "common ratio"
+      ],
+      "kind": "concept",
+      "verbatim_span": "_a_ is called the _first term_ and _r_ is called the _common ratio_ of the G.P.",
+      "source_section": "8.4",
+      "definition": "The constant ratio r between consecutive terms of a G.P.",
+      "difficulty": "easy",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C11CH08-005",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "696f2a891c6d5191"
+    },
+    {
+      "temp_id": "obj_06",
+      "canonical_name": "General Term of a G.P.",
+      "aliases": [
+        "nth term of G.P."
+      ],
+      "kind": "principle",
+      "verbatim_span": "General term of a G .P.",
+      "source_section": "8.4",
+      "definition": "The nth term of a G.P. is a·r^(n-1).",
+      "difficulty": "medium",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C11CH08-006",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "7230756952c76b9a"
+    },
+    {
+      "temp_id": "obj_07",
+      "canonical_name": "Sum to n Terms of a G.P.",
+      "aliases": [
+        "sum of G.P."
+      ],
+      "kind": "principle",
+      "verbatim_span": "Sum to n terms of a G .P.",
+      "source_section": "8.4",
+      "definition": "The formula for the sum of the first n terms of a G.P.",
+      "difficulty": "medium",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C11CH08-007",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "01fc46102db3a734"
+    },
+    {
+      "temp_id": "obj_08",
+      "canonical_name": "Geometric Mean",
+      "aliases": [
+        "G.M.",
+        "geometric mean"
+      ],
+      "kind": "concept",
+      "verbatim_span": "The geometric mean of two positive numbers _a_",
+      "source_section": "8.4",
+      "definition": "The geometric mean of two positive numbers a and b is √(ab).",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C11CH08-008",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "834e6b0030f772c7"
+    },
+    {
+      "temp_id": "obj_09",
+      "canonical_name": "Relationship Between A.M. and G.M.",
+      "aliases": [
+        "AM GM inequality"
+      ],
+      "kind": "principle",
+      "verbatim_span": "Relationship Between A.M. and G.M.",
+      "source_section": "8.5",
+      "definition": "For two positive numbers, A.M. ≥ G.M.",
+      "difficulty": "hard",
+      "bloom_level": "analyse",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C11CH08-009",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "b68127f8a9425d82"
+    }
+  ],
+  "edges": [
+    {
+      "from": "obj_01",
+      "to": "obj_02",
+      "relationship": "has_component",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_01",
+      "to": "obj_03",
+      "relationship": "leads_to",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_01",
+      "to": "obj_04",
+      "relationship": "is_type_of",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_04",
+      "to": "obj_05",
+      "relationship": "has_component",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_04",
+      "to": "obj_06",
+      "relationship": "leads_to",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_04",
+      "to": "obj_07",
+      "relationship": "leads_to",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_04",
+      "to": "obj_08",
+      "relationship": "leads_to",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_08",
+      "to": "obj_09",
+      "relationship": "prerequisite",
+      "tier": "EXPLICIT",
+      "and_group": null
+    }
+  ]
+}

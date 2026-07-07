@@ -1,0 +1,160 @@
+{
+  "meta": {
+    "chapterCode": "MATH-C11CH13",
+    "subject": "mathematics",
+    "grade": 11,
+    "curriculum": "NCERT",
+    "source_document": "kemh113",
+    "extracted_at": "2026-07-07T22:53:41Z",
+    "extractor_version": "extract.mjs@v3"
+  },
+  "objects": [
+    {
+      "temp_id": "obj_01",
+      "canonical_name": "Measure of Central Tendency",
+      "aliases": [
+        "central tendency",
+        "mean median mode"
+      ],
+      "kind": "concept",
+      "verbatim_span": "A _measure of central tendency_ gives us a rough idea where data points are centred",
+      "source_section": "13.1",
+      "definition": "A representative value (mean, median, mode) indicating where data points are centred.",
+      "difficulty": "easy",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C11CH13-001",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "714b3189f13c046f"
+    },
+    {
+      "temp_id": "obj_02",
+      "canonical_name": "Measure of Dispersion",
+      "aliases": [
+        "dispersion",
+        "measures of dispersion"
+      ],
+      "kind": "concept",
+      "verbatim_span": "This single number is called a ‘ _measure of dispersion_ ’",
+      "source_section": "13.2",
+      "definition": "A single number describing the variability or scatter in data.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C11CH13-002",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "46871a637d405457"
+    },
+    {
+      "temp_id": "obj_03",
+      "canonical_name": "Range",
+      "aliases": [
+        "range"
+      ],
+      "kind": "concept",
+      "verbatim_span": "This difference is called the ‘Range’ of the data",
+      "source_section": "13.3",
+      "definition": "The difference between the maximum and minimum values of the data.",
+      "difficulty": "easy",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C11CH13-003",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "34c34fd79449ffd9"
+    },
+    {
+      "temp_id": "obj_04",
+      "canonical_name": "Mean Deviation",
+      "aliases": [
+        "mean deviation"
+      ],
+      "kind": "concept",
+      "verbatim_span": "This mean is called the ‘ _mean deviation_ ’",
+      "source_section": "13.4",
+      "definition": "The mean of the absolute values of deviations of observations from a central value.",
+      "difficulty": "medium",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C11CH13-004",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "557178d0c8d65add"
+    },
+    {
+      "temp_id": "obj_05",
+      "canonical_name": "Variance",
+      "aliases": [
+        "variance"
+      ],
+      "kind": "concept",
+      "verbatim_span": "mean of the squares of the deviations from mean is called the **_variance_**",
+      "source_section": "13.5",
+      "definition": "The mean of the squares of the deviations from the mean, denoted σ².",
+      "difficulty": "hard",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C11CH13-005",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "be075f12cb524433"
+    },
+    {
+      "temp_id": "obj_06",
+      "canonical_name": "Standard Deviation",
+      "aliases": [
+        "standard deviation"
+      ],
+      "kind": "concept",
+      "verbatim_span": "measure of dispersion about the mean of a set of observations is expressed as positive square-root of the variance and is called _standard deviation_",
+      "source_section": "13.5",
+      "definition": "The positive square root of the variance, denoted σ.",
+      "difficulty": "hard",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "concept_id": "MATH-C11CH13-006",
+      "verdict": "",
+      "span_found_in_source": true,
+      "span_hash": "e295eb9f06c09dbe"
+    }
+  ],
+  "edges": [
+    {
+      "from": "obj_01",
+      "to": "obj_02",
+      "relationship": "prerequisite",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_02",
+      "to": "obj_03",
+      "relationship": "is_type_of",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_02",
+      "to": "obj_04",
+      "relationship": "is_type_of",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_02",
+      "to": "obj_05",
+      "relationship": "is_type_of",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_05",
+      "to": "obj_06",
+      "relationship": "prerequisite",
+      "tier": "EXPLICIT",
+      "and_group": null
+    }
+  ]
+}
