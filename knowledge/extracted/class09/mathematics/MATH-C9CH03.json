@@ -1,0 +1,139 @@
+{
+  "meta": {
+    "chapterCode": "MATH-C9CH03",
+    "subject": "mathematics",
+    "grade": 9,
+    "curriculum": "NCERT",
+    "source_document": "iemh103",
+    "extracted_at": "2026-07-07T00:00:00Z",
+    "extractor_version": "extract.mjs@v3"
+  },
+  "objects": [
+    {
+      "temp_id": "obj_01",
+      "concept_id": "MATH-C9CH03-001",
+      "canonical_name": "Real Number System",
+      "aliases": [
+        "real numbers",
+        "number system",
+        "types of numbers"
+      ],
+      "kind": "concept",
+      "verbatim_span": "The World of Numbers",
+      "source_section": "3.1 The Dawn of Mathematics",
+      "definition": "The real number system includes natural numbers, integers, rational numbers, and irrational numbers.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_02",
+      "concept_id": "MATH-C9CH03-002",
+      "canonical_name": "Rational Number",
+      "aliases": [
+        "rational numbers",
+        "p/q form",
+        "fraction as ratio"
+      ],
+      "kind": "concept",
+      "verbatim_span": "rational",
+      "source_section": "Ch 3",
+      "definition": "A rational number can be expressed as p/q where p and q are integers and q\u22600.",
+      "difficulty": "medium",
+      "bloom_level": "remember",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_03",
+      "concept_id": "MATH-C9CH03-003",
+      "canonical_name": "Irrational Number",
+      "aliases": [
+        "irrational numbers",
+        "non-terminating non-recurring",
+        "\u221a2"
+      ],
+      "kind": "concept",
+      "verbatim_span": "irrational",
+      "source_section": "Ch 3",
+      "definition": "An irrational number cannot be expressed as p/q; its decimal expansion is non-terminating and non-recurring.",
+      "difficulty": "hard",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_04",
+      "concept_id": "MATH-C9CH03-004",
+      "canonical_name": "Real Number Line",
+      "aliases": [
+        "number line real numbers",
+        "representing real numbers",
+        "locating on number line"
+      ],
+      "kind": "representation",
+      "verbatim_span": "number line",
+      "source_section": "Ch 3",
+      "definition": "Every real number can be represented as a unique point on the number line.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_05",
+      "concept_id": "MATH-C9CH03-005",
+      "canonical_name": "Laws of Radicals",
+      "aliases": [
+        "surds",
+        "radical laws",
+        "simplifying surds",
+        "\u221aa \u00d7 \u221ab"
+      ],
+      "kind": "principle",
+      "verbatim_span": "cities, formulated laws, or studied the stars, there existed a fundame",
+      "source_section": "Ch 3",
+      "definition": "Laws of radicals: \u221aa \u00d7 \u221ab = \u221a(ab), \u221aa/\u221ab = \u221a(a/b), for positive a and b.",
+      "difficulty": "hard",
+      "bloom_level": "apply",
+      "fits_cleanly": false,
+      "verdict": "",
+      "span_found_in_source": true
+    }
+  ],
+  "edges": [
+    {
+      "from": "obj_02",
+      "to": "obj_01",
+      "relationship": "has_component",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_03",
+      "to": "obj_01",
+      "relationship": "has_component",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_01",
+      "to": "obj_04",
+      "relationship": "leads_to",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_03",
+      "to": "obj_05",
+      "relationship": "prerequisite",
+      "tier": "EXPLICIT",
+      "and_group": null
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "meta": {
+    "chapterCode": "MATH-C9CH06",
+    "subject": "mathematics",
+    "grade": 9,
+    "curriculum": "NCERT",
+    "source_document": "iemh106",
+    "extracted_at": "2026-07-07T00:00:00Z",
+    "extractor_version": "extract.mjs@v3"
+  },
+  "objects": [
+    {
+      "temp_id": "obj_01",
+      "concept_id": "MATH-C9CH06-001",
+      "canonical_name": "Heron's Formula",
+      "aliases": [
+        "herons formula",
+        "heron formula",
+        "area of triangle with sides"
+      ],
+      "kind": "procedure",
+      "verbatim_span": "Heron",
+      "source_section": "Ch 6",
+      "definition": "Heron's formula: Area = \u221a[s(s-a)(s-b)(s-c)] where s = (a+b+c)/2 is the semi-perimeter.",
+      "difficulty": "hard",
+      "bloom_level": "apply",
+      "fits_cleanly": false,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_02",
+      "concept_id": "MATH-C9CH06-002",
+      "canonical_name": "Semi-perimeter",
+      "aliases": [
+        "semi perimeter",
+        "half perimeter",
+        "s=(a+b+c)/2"
+      ],
+      "kind": "concept",
+      "verbatim_span": "semi-perimeter",
+      "source_section": "Ch 6",
+      "definition": "The semi-perimeter of a triangle is s = (a+b+c)/2, used in Heron's formula.",
+      "difficulty": "medium",
+      "bloom_level": "remember",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_03",
+      "concept_id": "MATH-C9CH06-003",
+      "canonical_name": "Area of Triangle",
+      "aliases": [
+        "area of triangle",
+        "base times height",
+        "triangle area"
+      ],
+      "kind": "procedure",
+      "verbatim_span": "and a square with equal area. Formulate a conjecture of your own about",
+      "source_section": "Ch 6",
+      "definition": "Area of a triangle = \u00bd \u00d7 base \u00d7 height; Heron's formula is used when height is unknown.",
+      "difficulty": "medium",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_04",
+      "concept_id": "MATH-C9CH06-004",
+      "canonical_name": "Area of Quadrilateral using Triangles",
+      "aliases": [
+        "area of quadrilateral",
+        "split into triangles",
+        "composite area"
+      ],
+      "kind": "procedure",
+      "verbatim_span": "triangle and a square with equal area",
+      "source_section": "Ch 6",
+      "definition": "Area of a quadrilateral is found by dividing it into triangles and summing their areas.",
+      "difficulty": "hard",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    }
+  ],
+  "edges": [
+    {
+      "from": "obj_02",
+      "to": "obj_01",
+      "relationship": "prerequisite",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_03",
+      "to": "obj_01",
+      "relationship": "leads_to",
+      "tier": "CURRICULUM_INFERRED",
+      "and_group": null
+    },
+    {
+      "from": "obj_01",
+      "to": "obj_04",
+      "relationship": "prerequisite",
+      "tier": "CURRICULUM_INFERRED",
+      "and_group": null
+    }
+  ]
+}

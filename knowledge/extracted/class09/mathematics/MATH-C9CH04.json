@@ -1,0 +1,121 @@
+{
+  "meta": {
+    "chapterCode": "MATH-C9CH04",
+    "subject": "mathematics",
+    "grade": 9,
+    "curriculum": "NCERT",
+    "source_document": "iemh104",
+    "extracted_at": "2026-07-07T00:00:00Z",
+    "extractor_version": "extract.mjs@v3"
+  },
+  "objects": [
+    {
+      "temp_id": "obj_01",
+      "concept_id": "MATH-C9CH04-001",
+      "canonical_name": "Algebraic Identities Advanced",
+      "aliases": [
+        "algebraic identities",
+        "(a+b)^2",
+        "(a+b+c)^2",
+        "(a+b)^3"
+      ],
+      "kind": "principle",
+      "verbatim_span": "( _a_ + _b_ )",
+      "source_section": "Ch 4",
+      "definition": "Advanced algebraic identities: (a+b)\u00b2=a\u00b2+2ab+b\u00b2, (a+b+c)\u00b2=a\u00b2+b\u00b2+c\u00b2+2ab+2bc+2ca, (a+b)\u00b3=a\u00b3+3a\u00b2b+3ab\u00b2+b\u00b3.",
+      "difficulty": "hard",
+      "bloom_level": "apply",
+      "fits_cleanly": false,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_02",
+      "concept_id": "MATH-C9CH04-002",
+      "canonical_name": "Difference of Squares",
+      "aliases": [
+        "a^2-b^2",
+        "(a+b)(a-b)",
+        "difference of squares"
+      ],
+      "kind": "principle",
+      "verbatim_span": "( _a_ + _b_ )",
+      "source_section": "Ch 4",
+      "definition": "a\u00b2-b\u00b2 = (a+b)(a-b) \u2014 the difference of squares factorises into two conjugate binomials.",
+      "difficulty": "medium",
+      "bloom_level": "apply",
+      "fits_cleanly": false,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_03",
+      "concept_id": "MATH-C9CH04-003",
+      "canonical_name": "Sum and Difference of Cubes",
+      "aliases": [
+        "a^3+b^3",
+        "a^3-b^3",
+        "sum of cubes",
+        "difference of cubes"
+      ],
+      "kind": "principle",
+      "verbatim_span": "+ _b_ ) = ( _a_ \u2013 _b_ ) [( _a_ \u2013 _b_ ) ( _a_ + _b_ )] \n\n= ( _a_ \u2013 _b_",
+      "source_section": "Ch 4",
+      "definition": "a\u00b3+b\u00b3 = (a+b)(a\u00b2-ab+b\u00b2) and a\u00b3-b\u00b3 = (a-b)(a\u00b2+ab+b\u00b2).",
+      "difficulty": "hard",
+      "bloom_level": "apply",
+      "fits_cleanly": false,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_04",
+      "concept_id": "MATH-C9CH04-004",
+      "canonical_name": "Expanding Algebraic Identities",
+      "aliases": [
+        "expanding",
+        "applying identities",
+        "using identities"
+      ],
+      "kind": "skill",
+      "verbatim_span": "Exploring Algebraic Identities",
+      "source_section": "Ch 4",
+      "definition": "Applying algebraic identities to expand and simplify expressions without direct multiplication.",
+      "difficulty": "hard",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    }
+  ],
+  "edges": [
+    {
+      "from": "obj_01",
+      "to": "obj_04",
+      "relationship": "prerequisite",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_02",
+      "to": "obj_04",
+      "relationship": "prerequisite",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_03",
+      "to": "obj_04",
+      "relationship": "prerequisite",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_01",
+      "to": "obj_03",
+      "relationship": "leads_to",
+      "tier": "CURRICULUM_INFERRED",
+      "and_group": null
+    }
+  ]
+}

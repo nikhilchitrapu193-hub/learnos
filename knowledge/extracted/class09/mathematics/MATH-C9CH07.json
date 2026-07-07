@@ -1,0 +1,140 @@
+{
+  "meta": {
+    "chapterCode": "MATH-C9CH07",
+    "subject": "mathematics",
+    "grade": 9,
+    "curriculum": "NCERT",
+    "source_document": "iemh107",
+    "extracted_at": "2026-07-07T00:00:00Z",
+    "extractor_version": "extract.mjs@v3"
+  },
+  "objects": [
+    {
+      "temp_id": "obj_01",
+      "concept_id": "MATH-C9CH07-001",
+      "canonical_name": "Probability",
+      "aliases": [
+        "probability",
+        "likelihood",
+        "chance"
+      ],
+      "kind": "concept",
+      "verbatim_span": "Probability",
+      "source_section": "7.1 What is Probability?",
+      "definition": "Probability measures the likelihood of an event occurring, expressed as a number between 0 and 1.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_02",
+      "concept_id": "MATH-C9CH07-002",
+      "canonical_name": "Experiment and Outcome",
+      "aliases": [
+        "experiment",
+        "outcome",
+        "sample space",
+        "event"
+      ],
+      "kind": "concept",
+      "verbatim_span": "experiment",
+      "source_section": "Ch 7",
+      "definition": "An experiment produces outcomes; the sample space is the set of all possible outcomes; an event is a subset.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_03",
+      "concept_id": "MATH-C9CH07-003",
+      "canonical_name": "Empirical Probability",
+      "aliases": [
+        "experimental probability",
+        "relative frequency",
+        "empirical probability"
+      ],
+      "kind": "concept",
+      "verbatim_span": "experimental",
+      "source_section": "Ch 7",
+      "definition": "Empirical (experimental) probability = number of times event occurs \u00f7 total number of trials.",
+      "difficulty": "medium",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_04",
+      "concept_id": "MATH-C9CH07-004",
+      "canonical_name": "Theoretical Probability",
+      "aliases": [
+        "theoretical probability",
+        "classical probability",
+        "equal likelihood"
+      ],
+      "kind": "concept",
+      "verbatim_span": "theoretical",
+      "source_section": "Ch 7",
+      "definition": "Theoretical probability = number of favourable outcomes \u00f7 total number of equally likely outcomes.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_05",
+      "concept_id": "MATH-C9CH07-005",
+      "canonical_name": "Probability of Complementary Events",
+      "aliases": [
+        "complement",
+        "P(not A)",
+        "complementary event",
+        "1 minus probability"
+      ],
+      "kind": "principle",
+      "verbatim_span": "ion to Probability<br><!-- End of picture text -->\n\n## 7.1 What is Pro",
+      "source_section": "Ch 7",
+      "definition": "P(A) + P(not A) = 1; the probability of an event and its complement always sum to 1.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": false,
+      "verdict": "",
+      "span_found_in_source": true
+    }
+  ],
+  "edges": [
+    {
+      "from": "obj_02",
+      "to": "obj_01",
+      "relationship": "has_component",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_03",
+      "to": "obj_01",
+      "relationship": "is_type_of",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_04",
+      "to": "obj_01",
+      "relationship": "is_type_of",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_01",
+      "to": "obj_05",
+      "relationship": "leads_to",
+      "tier": "EXPLICIT",
+      "and_group": null
+    }
+  ]
+}

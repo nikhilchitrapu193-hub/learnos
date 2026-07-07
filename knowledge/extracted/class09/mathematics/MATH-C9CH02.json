@@ -1,0 +1,138 @@
+{
+  "meta": {
+    "chapterCode": "MATH-C9CH02",
+    "subject": "mathematics",
+    "grade": 9,
+    "curriculum": "NCERT",
+    "source_document": "iemh102",
+    "extracted_at": "2026-07-07T00:00:00Z",
+    "extractor_version": "extract.mjs@v3"
+  },
+  "objects": [
+    {
+      "temp_id": "obj_01",
+      "concept_id": "MATH-C9CH02-001",
+      "canonical_name": "Polynomial",
+      "aliases": [
+        "polynomials",
+        "polynomial expression"
+      ],
+      "kind": "concept",
+      "verbatim_span": "polynomial",
+      "source_section": "2.1 Introduction",
+      "definition": "A polynomial is an algebraic expression with one or more terms, each being a product of a constant and non-negative integer powers of a variable.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_02",
+      "concept_id": "MATH-C9CH02-002",
+      "canonical_name": "Degree of Polynomial",
+      "aliases": [
+        "degree of polynomial",
+        "highest power",
+        "degree"
+      ],
+      "kind": "concept",
+      "verbatim_span": "degree",
+      "source_section": "Ch 2",
+      "definition": "The degree of a polynomial is the highest power of the variable in the expression.",
+      "difficulty": "medium",
+      "bloom_level": "remember",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_03",
+      "concept_id": "MATH-C9CH02-003",
+      "canonical_name": "Types of Polynomials",
+      "aliases": [
+        "linear polynomial",
+        "quadratic polynomial",
+        "cubic polynomial",
+        "monomial",
+        "binomial"
+      ],
+      "kind": "taxonomy",
+      "verbatim_span": "Linear Polynomials",
+      "source_section": "Ch 2",
+      "definition": "Polynomials are classified by degree: linear (1), quadratic (2), cubic (3); and by terms: monomial, binomial, trinomial.",
+      "difficulty": "medium",
+      "bloom_level": "remember",
+      "fits_cleanly": false,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_04",
+      "concept_id": "MATH-C9CH02-004",
+      "canonical_name": "Zeroes of a Polynomial",
+      "aliases": [
+        "zeros of polynomial",
+        "roots of polynomial",
+        "finding zeroes"
+      ],
+      "kind": "concept",
+      "verbatim_span": "<br>Linear Polynomials<br><!-- End of picture text -->\n\n## 2.1 Introdu",
+      "source_section": "Ch 2",
+      "definition": "The zeroes of a polynomial p(x) are the values of x for which p(x) = 0.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_05",
+      "concept_id": "MATH-C9CH02-005",
+      "canonical_name": "Factor Theorem",
+      "aliases": [
+        "factor theorem",
+        "remainder theorem"
+      ],
+      "kind": "principle",
+      "verbatim_span": "<br>Linear Polynomials<br><!-- End of picture text -->\n\n## 2.1 Introdu",
+      "source_section": "Ch 2",
+      "definition": "Factor theorem: (x-a) is a factor of p(x) if and only if p(a) = 0.",
+      "difficulty": "hard",
+      "bloom_level": "apply",
+      "fits_cleanly": false,
+      "verdict": "",
+      "span_found_in_source": true
+    }
+  ],
+  "edges": [
+    {
+      "from": "obj_02",
+      "to": "obj_01",
+      "relationship": "has_component",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_01",
+      "to": "obj_03",
+      "relationship": "is_type_of",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_01",
+      "to": "obj_04",
+      "relationship": "leads_to",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_04",
+      "to": "obj_05",
+      "relationship": "prerequisite",
+      "tier": "EXPLICIT",
+      "and_group": null
+    }
+  ]
+}

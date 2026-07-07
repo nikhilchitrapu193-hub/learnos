@@ -1,0 +1,139 @@
+{
+  "meta": {
+    "chapterCode": "MATH-C9CH05",
+    "subject": "mathematics",
+    "grade": 9,
+    "curriculum": "NCERT",
+    "source_document": "iemh105",
+    "extracted_at": "2026-07-07T00:00:00Z",
+    "extractor_version": "extract.mjs@v3"
+  },
+  "objects": [
+    {
+      "temp_id": "obj_01",
+      "concept_id": "MATH-C9CH05-001",
+      "canonical_name": "Circle",
+      "aliases": [
+        "circle",
+        "centre radius",
+        "locus of points"
+      ],
+      "kind": "concept",
+      "verbatim_span": "circle",
+      "source_section": "Ch 5",
+      "definition": "A circle is the set of all points in a plane at a fixed distance (radius) from a fixed point (centre).",
+      "difficulty": "easy",
+      "bloom_level": "remember",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_02",
+      "concept_id": "MATH-C9CH05-002",
+      "canonical_name": "Chord",
+      "aliases": [
+        "chord",
+        "line segment in circle",
+        "diameter is chord"
+      ],
+      "kind": "concept",
+      "verbatim_span": "Chord",
+      "source_section": "Ch 5",
+      "definition": "A chord is a line segment joining any two points on a circle; a diameter is the longest chord.",
+      "difficulty": "easy",
+      "bloom_level": "remember",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_03",
+      "concept_id": "MATH-C9CH05-003",
+      "canonical_name": "Arc",
+      "aliases": [
+        "arc",
+        "minor arc",
+        "major arc",
+        "semicircle"
+      ],
+      "kind": "concept",
+      "verbatim_span": "_Fig. 5.8: Chords and radii_ \n\nTie a thread at two points on a wheel;",
+      "source_section": "Ch 5",
+      "definition": "An arc is part of the circumference of a circle; a diameter divides a circle into two semicircles.",
+      "difficulty": "easy",
+      "bloom_level": "remember",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_04",
+      "concept_id": "MATH-C9CH05-004",
+      "canonical_name": "Angle in Semicircle",
+      "aliases": [
+        "angle in semicircle",
+        "90 degrees in semicircle",
+        "thales theorem"
+      ],
+      "kind": "principle",
+      "verbatim_span": "diameter",
+      "source_section": "Ch 5",
+      "definition": "The angle inscribed in a semicircle is always 90 degrees (Thales' theorem).",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": false,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_05",
+      "concept_id": "MATH-C9CH05-005",
+      "canonical_name": "Equal Chords and Equal Angles",
+      "aliases": [
+        "equal chords",
+        "equal arcs",
+        "perpendicular bisector chord"
+      ],
+      "kind": "principle",
+      "verbatim_span": "perpendicular",
+      "source_section": "Ch 5",
+      "definition": "Equal chords of a circle subtend equal angles at the centre; the perpendicular from centre bisects a chord.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": false,
+      "verdict": "",
+      "span_found_in_source": true
+    }
+  ],
+  "edges": [
+    {
+      "from": "obj_01",
+      "to": "obj_02",
+      "relationship": "has_component",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_01",
+      "to": "obj_03",
+      "relationship": "has_component",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_02",
+      "to": "obj_04",
+      "relationship": "leads_to",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_02",
+      "to": "obj_05",
+      "relationship": "leads_to",
+      "tier": "EXPLICIT",
+      "and_group": null
+    }
+  ]
+}

@@ -1,0 +1,148 @@
+{
+  "meta": {
+    "chapterCode": "MATH-C9CH08",
+    "subject": "mathematics",
+    "grade": 9,
+    "curriculum": "NCERT",
+    "source_document": "iemh108",
+    "extracted_at": "2026-07-07T00:00:00Z",
+    "extractor_version": "extract.mjs@v3"
+  },
+  "objects": [
+    {
+      "temp_id": "obj_01",
+      "concept_id": "MATH-C9CH08-001",
+      "canonical_name": "Sequence",
+      "aliases": [
+        "sequences",
+        "ordered list",
+        "number sequence"
+      ],
+      "kind": "concept",
+      "verbatim_span": "Sequences and Progressions",
+      "source_section": "8.1 Introduction",
+      "definition": "A sequence is an ordered list of numbers following a pattern or rule.",
+      "difficulty": "easy",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_02",
+      "concept_id": "MATH-C9CH08-002",
+      "canonical_name": "Arithmetic Progression",
+      "aliases": [
+        "AP",
+        "arithmetic progression",
+        "arithmetic sequence",
+        "common difference"
+      ],
+      "kind": "concept",
+      "verbatim_span": "arithmetic",
+      "source_section": "Ch 8",
+      "definition": "An arithmetic progression (AP) is a sequence where each term differs from the previous by a constant amount called the common difference.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_03",
+      "concept_id": "MATH-C9CH08-003",
+      "canonical_name": "nth Term of AP",
+      "aliases": [
+        "nth term",
+        "general term of AP",
+        "Tn formula",
+        "a+(n-1)d"
+      ],
+      "kind": "procedure",
+      "verbatim_span": "Reflect** \n\nConsider all the sequences we have discussed so far in thi",
+      "source_section": "Ch 8",
+      "definition": "The nth term of an AP is T\u2099 = a + (n-1)d, where a is the first term and d is the common difference.",
+      "difficulty": "medium",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_04",
+      "concept_id": "MATH-C9CH08-004",
+      "canonical_name": "Sum of n Terms of AP",
+      "aliases": [
+        "sum of AP",
+        "Sn formula",
+        "sum of arithmetic progression"
+      ],
+      "kind": "procedure",
+      "verbatim_span": "g Sequences and Progressions** \n\n\n\n#### 8.1 Introduction to Sequences",
+      "source_section": "Ch 8",
+      "definition": "Sum of n terms of an AP: S\u2099 = n/2 \u00d7 (2a + (n-1)d) = n/2 \u00d7 (first term + last term).",
+      "difficulty": "hard",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_05",
+      "concept_id": "MATH-C9CH08-005",
+      "canonical_name": "Geometric Progression",
+      "aliases": [
+        "GP",
+        "geometric progression",
+        "geometric sequence",
+        "common ratio"
+      ],
+      "kind": "concept",
+      "verbatim_span": "geometric",
+      "source_section": "Ch 8",
+      "definition": "A geometric progression (GP) is a sequence where each term is multiplied by a constant ratio called the common ratio.",
+      "difficulty": "hard",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    }
+  ],
+  "edges": [
+    {
+      "from": "obj_01",
+      "to": "obj_02",
+      "relationship": "is_type_of",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_01",
+      "to": "obj_05",
+      "relationship": "is_type_of",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_02",
+      "to": "obj_03",
+      "relationship": "leads_to",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_03",
+      "to": "obj_04",
+      "relationship": "leads_to",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_02",
+      "to": "obj_04",
+      "relationship": "prerequisite",
+      "tier": "EXPLICIT",
+      "and_group": null
+    }
+  ]
+}

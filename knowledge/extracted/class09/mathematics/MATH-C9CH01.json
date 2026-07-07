@@ -1,0 +1,140 @@
+{
+  "meta": {
+    "chapterCode": "MATH-C9CH01",
+    "subject": "mathematics",
+    "grade": 9,
+    "curriculum": "NCERT",
+    "source_document": "iemh101",
+    "extracted_at": "2026-07-07T00:00:00Z",
+    "extractor_version": "extract.mjs@v3"
+  },
+  "objects": [
+    {
+      "temp_id": "obj_01",
+      "concept_id": "MATH-C9CH01-001",
+      "canonical_name": "Cartesian Coordinate System",
+      "aliases": [
+        "cartesian plane",
+        "coordinate system",
+        "x-axis y-axis",
+        "coordinate geometry"
+      ],
+      "kind": "concept",
+      "verbatim_span": "A system of coordinates",
+      "source_section": "1.1 Introduction",
+      "definition": "The Cartesian coordinate system uses two perpendicular number lines (axes) to locate points in a plane.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_02",
+      "concept_id": "MATH-C9CH01-002",
+      "canonical_name": "Coordinate Axes",
+      "aliases": [
+        "x axis",
+        "y axis",
+        "origin",
+        "axes of coordinate system"
+      ],
+      "kind": "concept",
+      "verbatim_span": "x-axis",
+      "source_section": "Ch 1",
+      "definition": "The x-axis is horizontal and y-axis is vertical; they intersect at the origin (0,0).",
+      "difficulty": "medium",
+      "bloom_level": "remember",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_03",
+      "concept_id": "MATH-C9CH01-003",
+      "canonical_name": "Ordered Pair",
+      "aliases": [
+        "ordered pair",
+        "coordinates",
+        "(x,y)",
+        "point coordinates"
+      ],
+      "kind": "concept",
+      "verbatim_span": "a\u2019s work, the four-quadrant Cartesian plane, as we will study in this",
+      "source_section": "Ch 1",
+      "definition": "An ordered pair (x,y) gives the position of a point: x is the horizontal distance and y is the vertical distance from the origin.",
+      "difficulty": "medium",
+      "bloom_level": "understand",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_04",
+      "concept_id": "MATH-C9CH01-004",
+      "canonical_name": "Quadrants",
+      "aliases": [
+        "four quadrants",
+        "quadrant I II III IV"
+      ],
+      "kind": "concept",
+      "verbatim_span": "quadrant",
+      "source_section": "Ch 1",
+      "definition": "The axes divide the plane into four quadrants: I(+,+), II(-,+), III(-,-), IV(+,-).",
+      "difficulty": "medium",
+      "bloom_level": "remember",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    },
+    {
+      "temp_id": "obj_05",
+      "concept_id": "MATH-C9CH01-005",
+      "canonical_name": "Plotting Points on Coordinate Plane",
+      "aliases": [
+        "plotting points",
+        "graphing points",
+        "locating points"
+      ],
+      "kind": "skill",
+      "verbatim_span": "plotting",
+      "source_section": "Ch 1",
+      "definition": "Plotting a point means locating its position on the coordinate plane using its ordered pair.",
+      "difficulty": "medium",
+      "bloom_level": "apply",
+      "fits_cleanly": true,
+      "verdict": "",
+      "span_found_in_source": true
+    }
+  ],
+  "edges": [
+    {
+      "from": "obj_02",
+      "to": "obj_01",
+      "relationship": "has_component",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_03",
+      "to": "obj_05",
+      "relationship": "prerequisite",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_01",
+      "to": "obj_04",
+      "relationship": "leads_to",
+      "tier": "EXPLICIT",
+      "and_group": null
+    },
+    {
+      "from": "obj_03",
+      "to": "obj_01",
+      "relationship": "prerequisite",
+      "tier": "EXPLICIT",
+      "and_group": null
+    }
+  ]
+}
