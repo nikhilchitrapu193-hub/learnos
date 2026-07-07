@@ -1,0 +1,52 @@
+[
+  {
+    "kind": "concept",
+    "formulas": [],
+    "concept_id": "MATH-C11CH09-001",
+    "definition": "If θ is the inclination of a line l, tan θ is called the slope or gradient of the line l.",
+    "difficulty": "easy",
+    "bloom_level": "remember",
+    "chapter_ref": "MATH-C11CH09",
+    "description": "If θ is the inclination of a line, tan θ is called the slope or gradient of the line.",
+    "section_ref": "9.1",
+    "canonical_name": "Slope of a Line",
+    "expected_depth": "introductory",
+    "subject_domain": "mathematics",
+    "estimated_study_minutes": 20
+  },
+  {
+    "kind": "procedure",
+    "formulas": [
+      "y − y1 = m(x − x1)",
+      "x/a + y/b = 1"
+    ],
+    "concept_id": "MATH-C11CH09-002",
+    "definition": "A line can be written in point-slope, two-point, slope-intercept, intercept, or normal form.",
+    "difficulty": "medium",
+    "bloom_level": "apply",
+    "chapter_ref": "MATH-C11CH09",
+    "description": "Standard forms for writing the equation of a line: point-slope, two-point, slope-intercept, intercept, and normal form.",
+    "section_ref": "9.3",
+    "canonical_name": "Various Forms of the Equation of a Line",
+    "expected_depth": "mastery",
+    "subject_domain": "mathematics",
+    "estimated_study_minutes": 40
+  },
+  {
+    "kind": "procedure",
+    "formulas": [
+      "d = |Ax1+By1+C| / √(A²+B²)"
+    ],
+    "concept_id": "MATH-C11CH09-003",
+    "definition": "The distance of a point (x1,y1) from the line Ax+By+C=0 is |Ax1+By1+C| / √(A²+B²).",
+    "difficulty": "medium",
+    "bloom_level": "apply",
+    "chapter_ref": "MATH-C11CH09",
+    "description": "The perpendicular distance from a point to a line, computed via a standard formula.",
+    "section_ref": "9.4",
+    "canonical_name": "Distance of a Point From a Line",
+    "expected_depth": "developing",
+    "subject_domain": "mathematics",
+    "estimated_study_minutes": 30
+  }
+]

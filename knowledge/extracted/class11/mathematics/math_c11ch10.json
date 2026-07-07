@@ -1,0 +1,70 @@
+[
+  {
+    "kind": "concept",
+    "formulas": [
+      "(x−h)² + (y−k)² = r²"
+    ],
+    "concept_id": "MATH-C11CH10-001",
+    "definition": "A circle is the set of all points in a plane equidistant from a fixed point, the centre.",
+    "difficulty": "easy",
+    "bloom_level": "understand",
+    "chapter_ref": "MATH-C11CH10",
+    "description": "The set of all points in a plane that are equidistant from a fixed point (centre).",
+    "section_ref": "10.2",
+    "canonical_name": "Circle",
+    "expected_depth": "developing",
+    "subject_domain": "mathematics",
+    "estimated_study_minutes": 25
+  },
+  {
+    "kind": "concept",
+    "formulas": [
+      "y² = 4ax"
+    ],
+    "concept_id": "MATH-C11CH10-002",
+    "definition": "A parabola is the set of points equidistant from a fixed line (directrix) and a fixed point (focus) not on the line.",
+    "difficulty": "medium",
+    "bloom_level": "understand",
+    "chapter_ref": "MATH-C11CH10",
+    "description": "The set of all points in a plane equidistant from a fixed line (directrix) and a fixed point (focus) not on the line.",
+    "section_ref": "10.3",
+    "canonical_name": "Parabola",
+    "expected_depth": "developing",
+    "subject_domain": "mathematics",
+    "estimated_study_minutes": 30
+  },
+  {
+    "kind": "concept",
+    "formulas": [
+      "x²/a² + y²/b² = 1"
+    ],
+    "concept_id": "MATH-C11CH10-003",
+    "definition": "An ellipse is the set of points where the sum of distances to two fixed foci is constant.",
+    "difficulty": "hard",
+    "bloom_level": "understand",
+    "chapter_ref": "MATH-C11CH10",
+    "description": "The set of all points in a plane the sum of whose distances from two fixed points (foci) is constant.",
+    "section_ref": "10.4",
+    "canonical_name": "Ellipse",
+    "expected_depth": "mastery",
+    "subject_domain": "mathematics",
+    "estimated_study_minutes": 35
+  },
+  {
+    "kind": "concept",
+    "formulas": [
+      "x²/a² − y²/b² = 1"
+    ],
+    "concept_id": "MATH-C11CH10-004",
+    "definition": "A hyperbola is the set of points where the difference of distances to two fixed foci is constant.",
+    "difficulty": "hard",
+    "bloom_level": "understand",
+    "chapter_ref": "MATH-C11CH10",
+    "description": "The set of all points in a plane the difference of whose distances from two fixed points (foci) is constant.",
+    "section_ref": "10.5",
+    "canonical_name": "Hyperbola",
+    "expected_depth": "mastery",
+    "subject_domain": "mathematics",
+    "estimated_study_minutes": 35
+  }
+]

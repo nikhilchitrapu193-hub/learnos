@@ -1,0 +1,87 @@
+[
+  {
+    "kind": "concept",
+    "formulas": [
+      "i² = −1"
+    ],
+    "concept_id": "MATH-C11CH04-001",
+    "definition": "A number of the form a + ib, where a and b are real numbers, is a complex number; i² = −1.",
+    "difficulty": "easy",
+    "bloom_level": "remember",
+    "chapter_ref": "MATH-C11CH04",
+    "description": "A number of the form a + ib, where a and b are real numbers and i² = −1, extending the real number system.",
+    "section_ref": "4.2",
+    "canonical_name": "Complex Number",
+    "expected_depth": "introductory",
+    "subject_domain": "mathematics",
+    "estimated_study_minutes": 20
+  },
+  {
+    "kind": "procedure",
+    "formulas": [
+      "(a+ib)+(c+id) = (a+c)+i(b+d)",
+      "(a+ib)(c+id) = (ac−bd)+i(ad+bc)"
+    ],
+    "concept_id": "MATH-C11CH04-002",
+    "definition": "Sum: (a+ib)+(c+id)=(a+c)+i(b+d). Product: (a+ib)(c+id)=(ac−bd)+i(ad+bc).",
+    "difficulty": "medium",
+    "bloom_level": "apply",
+    "chapter_ref": "MATH-C11CH04",
+    "description": "Rules for adding, subtracting, and multiplying complex numbers.",
+    "section_ref": "4.3",
+    "canonical_name": "Algebra of Complex Numbers",
+    "expected_depth": "developing",
+    "subject_domain": "mathematics",
+    "estimated_study_minutes": 35
+  },
+  {
+    "kind": "concept",
+    "formulas": [
+      "|z| = √(a²+b²)",
+      "conjugate of (a+ib) = a−ib"
+    ],
+    "concept_id": "MATH-C11CH04-003",
+    "definition": "The modulus |z| = √(a²+b²); the conjugate of z = a+ib is a−ib.",
+    "difficulty": "medium",
+    "bloom_level": "understand",
+    "chapter_ref": "MATH-C11CH04",
+    "description": "The modulus is the distance of z from the origin; the conjugate reflects z across the real axis.",
+    "section_ref": "4.4",
+    "canonical_name": "Modulus and Conjugate of a Complex Number",
+    "expected_depth": "developing",
+    "subject_domain": "mathematics",
+    "estimated_study_minutes": 25
+  },
+  {
+    "kind": "representation",
+    "formulas": [],
+    "concept_id": "MATH-C11CH04-004",
+    "definition": "The Argand plane represents complex numbers x+iy as points (x,y); the real axis and imaginary axis form its axes.",
+    "difficulty": "medium",
+    "bloom_level": "understand",
+    "chapter_ref": "MATH-C11CH04",
+    "description": "A geometric plane in which complex numbers are plotted as points, enabling polar representation.",
+    "section_ref": "4.5",
+    "canonical_name": "Argand Plane and Polar Representation",
+    "expected_depth": "developing",
+    "subject_domain": "mathematics",
+    "estimated_study_minutes": 25
+  },
+  {
+    "kind": "procedure",
+    "formulas": [
+      "x = (−b ± √(b²−4ac)) / 2a"
+    ],
+    "concept_id": "MATH-C11CH04-005",
+    "definition": "When the discriminant b²−4ac < 0, the quadratic equation ax²+bx+c=0 has two complex conjugate roots.",
+    "difficulty": "hard",
+    "bloom_level": "apply",
+    "chapter_ref": "MATH-C11CH04",
+    "description": "Solving ax² + bx + c = 0 when the discriminant is negative, yielding complex conjugate roots.",
+    "section_ref": "4.1",
+    "canonical_name": "Quadratic Equations with Complex Roots",
+    "expected_depth": "mastery",
+    "subject_domain": "mathematics",
+    "estimated_study_minutes": 30
+  }
+]

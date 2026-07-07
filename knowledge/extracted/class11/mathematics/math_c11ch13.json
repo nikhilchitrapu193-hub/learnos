@@ -1,0 +1,52 @@
+[
+  {
+    "kind": "concept",
+    "formulas": [],
+    "concept_id": "MATH-C11CH13-001",
+    "definition": "Measures of dispersion quantify how spread out a data set is around a measure of central tendency.",
+    "difficulty": "easy",
+    "bloom_level": "understand",
+    "chapter_ref": "MATH-C11CH13",
+    "description": "Statistical measures (range, mean deviation, variance, standard deviation) that describe the spread of data around a central value.",
+    "section_ref": "13.2",
+    "canonical_name": "Measures of Dispersion",
+    "expected_depth": "introductory",
+    "subject_domain": "mathematics",
+    "estimated_study_minutes": 20
+  },
+  {
+    "kind": "procedure",
+    "formulas": [
+      "MD = Σ|xi − mean| / n"
+    ],
+    "concept_id": "MATH-C11CH13-002",
+    "definition": "Mean deviation is the average of the absolute deviations of observations from the mean or median.",
+    "difficulty": "medium",
+    "bloom_level": "apply",
+    "chapter_ref": "MATH-C11CH13",
+    "description": "The average of the absolute deviations of data points from the mean or median.",
+    "section_ref": "13.4",
+    "canonical_name": "Mean Deviation",
+    "expected_depth": "developing",
+    "subject_domain": "mathematics",
+    "estimated_study_minutes": 30
+  },
+  {
+    "kind": "procedure",
+    "formulas": [
+      "σ² = Σ(xi − mean)² / n",
+      "σ = √(σ²)"
+    ],
+    "concept_id": "MATH-C11CH13-003",
+    "definition": "Variance is the mean of squared deviations from the mean; standard deviation is its square root.",
+    "difficulty": "hard",
+    "bloom_level": "apply",
+    "chapter_ref": "MATH-C11CH13",
+    "description": "Variance is the average of squared deviations from the mean; standard deviation is its positive square root.",
+    "section_ref": "13.5",
+    "canonical_name": "Variance and Standard Deviation",
+    "expected_depth": "mastery",
+    "subject_domain": "mathematics",
+    "estimated_study_minutes": 35
+  }
+]

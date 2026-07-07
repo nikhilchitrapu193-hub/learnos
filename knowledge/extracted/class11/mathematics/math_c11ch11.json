@@ -1,0 +1,66 @@
+[
+  {
+    "kind": "concept",
+    "formulas": [],
+    "concept_id": "MATH-C11CH11-001",
+    "definition": "Three mutually perpendicular lines through the origin form the x, y, z axes, defining three coordinate planes.",
+    "difficulty": "easy",
+    "bloom_level": "remember",
+    "chapter_ref": "MATH-C11CH11",
+    "description": "Three mutually perpendicular lines (x, y, z axes) and the three coordinate planes they determine in space.",
+    "section_ref": "11.2",
+    "canonical_name": "Coordinate Axes and Planes in 3D Space",
+    "expected_depth": "introductory",
+    "subject_domain": "mathematics",
+    "estimated_study_minutes": 20
+  },
+  {
+    "kind": "concept",
+    "formulas": [],
+    "concept_id": "MATH-C11CH11-002",
+    "definition": "A point in space is uniquely specified by an ordered triple (x, y, z) of coordinates.",
+    "difficulty": "easy",
+    "bloom_level": "understand",
+    "chapter_ref": "MATH-C11CH11",
+    "description": "An ordered triple (x, y, z) uniquely locating a point relative to the three coordinate planes.",
+    "section_ref": "11.3",
+    "canonical_name": "Coordinates of a Point in Space",
+    "expected_depth": "developing",
+    "subject_domain": "mathematics",
+    "estimated_study_minutes": 20
+  },
+  {
+    "kind": "procedure",
+    "formulas": [
+      "d = √((x2−x1)² + (y2−y1)² + (z2−z1)²)"
+    ],
+    "concept_id": "MATH-C11CH11-003",
+    "definition": "The distance between two points in space extends the Pythagorean distance formula to three coordinates.",
+    "difficulty": "medium",
+    "bloom_level": "apply",
+    "chapter_ref": "MATH-C11CH11",
+    "description": "The formula extending the 2D distance formula to three dimensions.",
+    "section_ref": "11.4",
+    "canonical_name": "Distance Between Two Points in 3D",
+    "expected_depth": "developing",
+    "subject_domain": "mathematics",
+    "estimated_study_minutes": 25
+  },
+  {
+    "kind": "procedure",
+    "formulas": [
+      "P = ((mx2+nx1)/(m+n), (my2+ny1)/(m+n), (mz2+nz1)/(m+n))"
+    ],
+    "concept_id": "MATH-C11CH11-004",
+    "definition": "The coordinates of a point dividing the segment joining two points internally in ratio m:n are found using the section formula.",
+    "difficulty": "medium",
+    "bloom_level": "apply",
+    "chapter_ref": "MATH-C11CH11",
+    "description": "A formula for finding the coordinates of a point dividing the line segment joining two points in a given ratio.",
+    "section_ref": "11.5",
+    "canonical_name": "Section Formula in 3D",
+    "expected_depth": "mastery",
+    "subject_domain": "mathematics",
+    "estimated_study_minutes": 30
+  }
+]
