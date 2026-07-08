@@ -7,12 +7,12 @@
     "source_document": "fegp107",
     "extracted_at": "2026-07-07T00:00:00Z",
     "extractor_version": "extract.mjs@v3",
-    "note": "Concepts seeded under MATH-FRAC-* prefix. This JSON is the audit record."
+    "note": "Concepts seeded under MATH-C6CH7-* prefix (normalized from legacy MATH-FRAC-* on 2026-07-08)."
   },
   "objects": [
     {
       "temp_id": "obj_01",
-      "concept_id": "MATH-FRAC-001",
+      "concept_id": "MATH-C6CH7-001",
       "canonical_name": "Fraction",
       "aliases": [
         "fractions",
@@ -30,7 +30,7 @@
     },
     {
       "temp_id": "obj_02",
-      "concept_id": "MATH-FRAC-002",
+      "concept_id": "MATH-C6CH7-002",
       "canonical_name": "Fractional Unit",
       "aliases": [
         "unit fraction"
@@ -47,7 +47,7 @@
     },
     {
       "temp_id": "obj_03",
-      "concept_id": "MATH-FRAC-003",
+      "concept_id": "MATH-C6CH7-003",
       "canonical_name": "Larger Denominator Means Smaller Unit Fraction",
       "aliases": [
         "unit fraction comparison"
@@ -64,7 +64,7 @@
     },
     {
       "temp_id": "obj_04",
-      "concept_id": "MATH-FRAC-004",
+      "concept_id": "MATH-C6CH7-004",
       "canonical_name": "Denominator Size Bias Misconception",
       "aliases": [
         "bigger denominator means bigger fraction"
@@ -81,7 +81,7 @@
     },
     {
       "temp_id": "obj_05",
-      "concept_id": "MATH-FRAC-005",
+      "concept_id": "MATH-C6CH7-005",
       "canonical_name": "Numerator and Denominator",
       "aliases": [
         "numerator",
@@ -99,7 +99,7 @@
     },
     {
       "temp_id": "obj_06",
-      "concept_id": "MATH-FRAC-006",
+      "concept_id": "MATH-C6CH7-006",
       "canonical_name": "Fraction on Number Line",
       "aliases": [
         "number line representation of fractions"
@@ -116,7 +116,7 @@
     },
     {
       "temp_id": "obj_07",
-      "concept_id": "MATH-FRAC-007",
+      "concept_id": "MATH-C6CH7-007",
       "canonical_name": "Mixed Number",
       "aliases": [
         "mixed fraction"
@@ -133,7 +133,7 @@
     },
     {
       "temp_id": "obj_08",
-      "concept_id": "MATH-FRAC-008",
+      "concept_id": "MATH-C6CH7-008",
       "canonical_name": "Equivalent Fractions",
       "aliases": [
         "equivalent fraction"
@@ -150,7 +150,7 @@
     },
     {
       "temp_id": "obj_09",
-      "concept_id": "MATH-FRAC-009",
+      "concept_id": "MATH-C6CH7-009",
       "canonical_name": "Reduce Fraction to Lowest Terms",
       "aliases": [
         "simplify fraction",
@@ -168,7 +168,7 @@
     },
     {
       "temp_id": "obj_10",
-      "concept_id": "MATH-FRAC-010",
+      "concept_id": "MATH-C6CH7-010",
       "canonical_name": "Proper and Improper Fractions",
       "aliases": [
         "proper fraction",
@@ -186,7 +186,7 @@
     },
     {
       "temp_id": "obj_11",
-      "concept_id": "MATH-FRAC-011",
+      "concept_id": "MATH-C6CH7-011",
       "canonical_name": "Fractions in Ancient India",
       "aliases": [
         "tri-pada",
@@ -195,7 +195,7 @@
       "kind": "cultural",
       "verbatim_span": "the fraction 3 4 is referred to as tri-pada",
       "source_section": "Knowledge from the past!",
-      "definition": "Fractions were named in ancient India \u2014 3/4 is tri-pada in the Rig Veda.",
+      "definition": "Fractions were named in ancient India — 3/4 is tri-pada in the Rig Veda.",
       "difficulty": "easy",
       "bloom_level": "remember",
       "fits_cleanly": false,
@@ -204,7 +204,7 @@
     },
     {
       "temp_id": "obj_12",
-      "concept_id": "MATH-FRAC-012",
+      "concept_id": "MATH-C6CH7-012",
       "canonical_name": "Brahmagupta's Method for Adding Fractions",
       "aliases": [
         "brahmagupta method",
