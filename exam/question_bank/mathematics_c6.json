@@ -1,0 +1,1621 @@
+{
+  "grade": 6,
+  "generated_at": "2026-07-09",
+  "count": 161,
+  "tier_breakdown": {
+    "recall": 81,
+    "application": 80
+  },
+  "questions": [
+    {
+      "question_id": "C6CH1-recall-01",
+      "chapter_ref": "MATH-C6CH1",
+      "concept_id": "MATH-C6CH1-001",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Mathematics as Pattern Search\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Mathematics is fundamentally the search for patterns and the explanations for why those patterns exist.  [Provenance: \"Mathematics is, in large part, the search for patterns, and for the explanations as to why those patterns exist.\" — fegp101]"
+    },
+    {
+      "question_id": "C6CH1-application-01",
+      "chapter_ref": "MATH-C6CH1",
+      "concept_id": "MATH-C6CH1-001",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Mathematics as Pattern Search\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Mathematics as Pattern Search. Grader: award correct if the final result is mathematically sound and the method genuinely uses Mathematics as Pattern Search. Definition for reference: Mathematics is fundamentally the search for patterns and the explanations for why those patterns exist."
+    },
+    {
+      "question_id": "C6CH1-recall-02",
+      "chapter_ref": "MATH-C6CH1",
+      "concept_id": "MATH-C6CH1-002",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Number Sequence\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "A number sequence is an ordered list of numbers following a rule or pattern.  [Provenance: \"Number sequences are the most basic and among the most fascinating types of patterns that mathematicians study.\" — fegp101]"
+    },
+    {
+      "question_id": "C6CH1-application-02",
+      "chapter_ref": "MATH-C6CH1",
+      "concept_id": "MATH-C6CH1-002",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Number Sequence\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Number Sequence. Grader: award correct if the final result is mathematically sound and the method genuinely uses Number Sequence. Definition for reference: A number sequence is an ordered list of numbers following a rule or pattern."
+    },
+    {
+      "question_id": "C6CH1-recall-03",
+      "chapter_ref": "MATH-C6CH1",
+      "concept_id": "MATH-C6CH1-003",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Counting Numbers\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "The counting numbers are the sequence 1, 2, 3, 4, 5, â¦ used to count objects.  [Provenance: \"1, 2, 3, 4, 5, 6, 7, ...\" — fegp101]"
+    },
+    {
+      "question_id": "C6CH1-application-03",
+      "chapter_ref": "MATH-C6CH1",
+      "concept_id": "MATH-C6CH1-003",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Counting Numbers\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Counting Numbers. Grader: award correct if the final result is mathematically sound and the method genuinely uses Counting Numbers. Definition for reference: The counting numbers are the sequence 1, 2, 3, 4, 5, â¦ used to count objects."
+    },
+    {
+      "question_id": "C6CH1-recall-04",
+      "chapter_ref": "MATH-C6CH1",
+      "concept_id": "MATH-C6CH1-004",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Triangular Numbers\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Triangular numbers are counts of dots arranged in a triangle: 1, 3, 6, 10, 15, ...  [Provenance: \"1, 3, 6, 10, 15, 21, 28, ...\" — fegp101]"
+    },
+    {
+      "question_id": "C6CH1-application-04",
+      "chapter_ref": "MATH-C6CH1",
+      "concept_id": "MATH-C6CH1-004",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Triangular Numbers\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Triangular Numbers. Grader: award correct if the final result is mathematically sound and the method genuinely uses Triangular Numbers. Definition for reference: Triangular numbers are counts of dots arranged in a triangle: 1, 3, 6, 10, 15, ..."
+    },
+    {
+      "question_id": "C6CH1-recall-05",
+      "chapter_ref": "MATH-C6CH1",
+      "concept_id": "MATH-C6CH1-005",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Square Numbers\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Square numbers are counts of dots arranged in a square grid: 1, 4, 9, 16, 25, ...  [Provenance: \"1, 4, 9, 16, 25, 36, 49, ...\" — fegp101]"
+    },
+    {
+      "question_id": "C6CH1-application-05",
+      "chapter_ref": "MATH-C6CH1",
+      "concept_id": "MATH-C6CH1-005",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Square Numbers\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Square Numbers. Grader: award correct if the final result is mathematically sound and the method genuinely uses Square Numbers. Definition for reference: Square numbers are counts of dots arranged in a square grid: 1, 4, 9, 16, 25, ..."
+    },
+    {
+      "question_id": "C6CH1-recall-06",
+      "chapter_ref": "MATH-C6CH1",
+      "concept_id": "MATH-C6CH1-006",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Virahanka Numbers\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Virahanka numbers are formed by adding the two preceding numbers: 1, 2, 3, 5, 8, 13, ...  [Provenance: \"1, 2, 3, 5, 8, 13, 21, ...\" — fegp101]"
+    },
+    {
+      "question_id": "C6CH1-application-06",
+      "chapter_ref": "MATH-C6CH1",
+      "concept_id": "MATH-C6CH1-006",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Virahanka Numbers\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Virahanka Numbers. Grader: award correct if the final result is mathematically sound and the method genuinely uses Virahanka Numbers. Definition for reference: Virahanka numbers are formed by adding the two preceding numbers: 1, 2, 3, 5, 8, 13, ..."
+    },
+    {
+      "question_id": "C6CH1-recall-07",
+      "chapter_ref": "MATH-C6CH1",
+      "concept_id": "MATH-C6CH1-007",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Powers of 2\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Powers of 2 are formed by repeatedly multiplying by 2: 1, 2, 4, 8, 16, 32, ...  [Provenance: \"1, 2, 4, 8, 16, 32, 64, ...\" — fegp101]"
+    },
+    {
+      "question_id": "C6CH1-application-07",
+      "chapter_ref": "MATH-C6CH1",
+      "concept_id": "MATH-C6CH1-007",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Powers of 2\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Powers of 2. Grader: award correct if the final result is mathematically sound and the method genuinely uses Powers of 2. Definition for reference: Powers of 2 are formed by repeatedly multiplying by 2: 1, 2, 4, 8, 16, 32, ..."
+    },
+    {
+      "question_id": "C6CH1-recall-08",
+      "chapter_ref": "MATH-C6CH1",
+      "concept_id": "MATH-C6CH1-008",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Pictorial Representation of Number Sequences\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Number sequences can be visualised using dot arrangements that reveal their structure.  [Provenance: \"Visualising mathematical objects through pictures or diagrams can be a very fruitful way to understand mathematical patterns and concepts.\" — fegp101]"
+    },
+    {
+      "question_id": "C6CH1-application-08",
+      "chapter_ref": "MATH-C6CH1",
+      "concept_id": "MATH-C6CH1-008",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Construct and interpret the representation \"Pictorial Representation of Number Sequences\" for a specific case, and state what it reveals.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Pictorial Representation of Number Sequences. Grader: award correct if the final result is mathematically sound and the method genuinely uses Pictorial Representation of Number Sequences. Definition for reference: Number sequences can be visualised using dot arrangements that reveal their structure."
+    },
+    {
+      "question_id": "C6CH1-recall-09",
+      "chapter_ref": "MATH-C6CH1",
+      "concept_id": "MATH-C6CH1-009",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Sum of Odd Numbers Equals Square Numbers\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "The sum of the first n odd numbers equals n squared â shown by L-shaped dot arrangements.  [Provenance: \"This picture now makes it evident that\" — fegp101]"
+    },
+    {
+      "question_id": "C6CH1-application-09",
+      "chapter_ref": "MATH-C6CH1",
+      "concept_id": "MATH-C6CH1-009",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Use the principle \"Sum of Odd Numbers Equals Square Numbers\" to solve a problem that cannot be solved without it; show where the principle is invoked.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Sum of Odd Numbers Equals Square Numbers. Grader: award correct if the final result is mathematically sound and the method genuinely uses Sum of Odd Numbers Equals Square Numbers. Definition for reference: The sum of the first n odd numbers equals n squared â shown by L-shaped dot arrangements."
+    },
+    {
+      "question_id": "C6CH1-recall-10",
+      "chapter_ref": "MATH-C6CH1",
+      "concept_id": "MATH-C6CH1-010",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Number Theory\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Number theory is the branch of mathematics that studies patterns in whole numbers.  [Provenance: \"The branch of Mathematics that studies patterns in whole numbers is called number theory\" — fegp101]"
+    },
+    {
+      "question_id": "C6CH1-application-10",
+      "chapter_ref": "MATH-C6CH1",
+      "concept_id": "MATH-C6CH1-010",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Classify three distinct examples under \"Number Theory\", justifying each classification against the defining criteria.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Number Theory. Grader: award correct if the final result is mathematically sound and the method genuinely uses Number Theory. Definition for reference: Number theory is the branch of mathematics that studies patterns in whole numbers."
+    },
+    {
+      "question_id": "C6CH1-recall-11",
+      "chapter_ref": "MATH-C6CH1",
+      "concept_id": "MATH-C6CH1-011",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Geometry\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Geometry is the branch of mathematics that studies patterns in shapes.  [Provenance: \"The branch of Mathematics that studies patterns in shapes is called geometry.\" — fegp101]"
+    },
+    {
+      "question_id": "C6CH1-application-11",
+      "chapter_ref": "MATH-C6CH1",
+      "concept_id": "MATH-C6CH1-011",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Classify three distinct examples under \"Geometry\", justifying each classification against the defining criteria.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Geometry. Grader: award correct if the final result is mathematically sound and the method genuinely uses Geometry. Definition for reference: Geometry is the branch of mathematics that studies patterns in shapes."
+    },
+    {
+      "question_id": "C6CH1-recall-12",
+      "chapter_ref": "MATH-C6CH1",
+      "concept_id": "MATH-C6CH1-012",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Shape Sequence\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "A shape sequence is an ordered series of shapes following a rule or pattern.  [Provenance: \"Shape sequences are one important type of shape pattern that mathematicians study.\" — fegp101]"
+    },
+    {
+      "question_id": "C6CH1-application-12",
+      "chapter_ref": "MATH-C6CH1",
+      "concept_id": "MATH-C6CH1-012",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Shape Sequence\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Shape Sequence. Grader: award correct if the final result is mathematically sound and the method genuinely uses Shape Sequence. Definition for reference: A shape sequence is an ordered series of shapes following a rule or pattern."
+    },
+    {
+      "question_id": "C6CH1-recall-13",
+      "chapter_ref": "MATH-C6CH1",
+      "concept_id": "MATH-C6CH1-013",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Regular Polygon\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "A regular polygon has all sides equal in length and all angles equal in measure.  [Provenance: \"The word regular refers to the fact that these shapes have equal-length sides and also equal angles\" — fegp101]"
+    },
+    {
+      "question_id": "C6CH1-application-13",
+      "chapter_ref": "MATH-C6CH1",
+      "concept_id": "MATH-C6CH1-013",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Regular Polygon\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Regular Polygon. Grader: award correct if the final result is mathematically sound and the method genuinely uses Regular Polygon. Definition for reference: A regular polygon has all sides equal in length and all angles equal in measure."
+    },
+    {
+      "question_id": "C6CH1-recall-14",
+      "chapter_ref": "MATH-C6CH1",
+      "concept_id": "MATH-C6CH1-014",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Relation Between Shape and Number Sequences\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Shape sequences and number sequences are often related in surprising ways.  [Provenance: \"Often, shape sequences are related to number sequences in surprising ways.\" — fegp101]"
+    },
+    {
+      "question_id": "C6CH1-application-14",
+      "chapter_ref": "MATH-C6CH1",
+      "concept_id": "MATH-C6CH1-014",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Use the principle \"Relation Between Shape and Number Sequences\" to solve a problem that cannot be solved without it; show where the principle is invoked.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Relation Between Shape and Number Sequences. Grader: award correct if the final result is mathematically sound and the method genuinely uses Relation Between Shape and Number Sequences. Definition for reference: Shape sequences and number sequences are often related in surprising ways."
+    },
+    {
+      "question_id": "C6CH10-recall-01",
+      "chapter_ref": "MATH-C6CH10",
+      "concept_id": "MATH-C6CH10-001",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Integers\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Integers include positive numbers, negative numbers, and zero.  [Provenance: \"### integers\" — fegp110]"
+    },
+    {
+      "question_id": "C6CH10-application-01",
+      "chapter_ref": "MATH-C6CH10",
+      "concept_id": "MATH-C6CH10-001",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Integers\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Integers. Grader: award correct if the final result is mathematically sound and the method genuinely uses Integers. Definition for reference: Integers include positive numbers, negative numbers, and zero."
+    },
+    {
+      "question_id": "C6CH10-recall-02",
+      "chapter_ref": "MATH-C6CH10",
+      "concept_id": "MATH-C6CH10-002",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Negative Number\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "A negative number is less than zero, written with a minus sign.  [Provenance: \"**negative number**\" — fegp110]"
+    },
+    {
+      "question_id": "C6CH10-application-02",
+      "chapter_ref": "MATH-C6CH10",
+      "concept_id": "MATH-C6CH10-002",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Negative Number\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Negative Number. Grader: award correct if the final result is mathematically sound and the method genuinely uses Negative Number. Definition for reference: A negative number is less than zero, written with a minus sign."
+    },
+    {
+      "question_id": "C6CH10-recall-03",
+      "chapter_ref": "MATH-C6CH10",
+      "concept_id": "MATH-C6CH10-003",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Positive Number\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "A positive number is greater than zero, written with a plus sign.  [Provenance: \"a **positive number**\" — fegp110]"
+    },
+    {
+      "question_id": "C6CH10-application-03",
+      "chapter_ref": "MATH-C6CH10",
+      "concept_id": "MATH-C6CH10-003",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Positive Number\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Positive Number. Grader: award correct if the final result is mathematically sound and the method genuinely uses Positive Number. Definition for reference: A positive number is greater than zero, written with a plus sign."
+    },
+    {
+      "question_id": "C6CH10-recall-04",
+      "chapter_ref": "MATH-C6CH10",
+      "concept_id": "MATH-C6CH10-004",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Zero as Neither Positive Nor Negative\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Zero is neither positive nor negative â it is the reference point.  [Provenance: \"zero is neither a positive nor a negative number. we do not\" — fegp110]"
+    },
+    {
+      "question_id": "C6CH10-application-04",
+      "chapter_ref": "MATH-C6CH10",
+      "concept_id": "MATH-C6CH10-004",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Use the principle \"Zero as Neither Positive Nor Negative\" to solve a problem that cannot be solved without it; show where the principle is invoked.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Zero as Neither Positive Nor Negative. Grader: award correct if the final result is mathematically sound and the method genuinely uses Zero as Neither Positive Nor Negative. Definition for reference: Zero is neither positive nor negative â it is the reference point."
+    },
+    {
+      "question_id": "C6CH10-recall-05",
+      "chapter_ref": "MATH-C6CH10",
+      "concept_id": "MATH-C6CH10-005",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Additive Inverse\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "The additive inverse of a number is the number that when added gives zero.  [Provenance: \"We call â 3 the inverse of +3. Similarly, the inverse of â 3 is +3.\" — fegp110]"
+    },
+    {
+      "question_id": "C6CH10-application-05",
+      "chapter_ref": "MATH-C6CH10",
+      "concept_id": "MATH-C6CH10-005",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Additive Inverse\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Additive Inverse. Grader: award correct if the final result is mathematically sound and the method genuinely uses Additive Inverse. Definition for reference: The additive inverse of a number is the number that when added gives zero."
+    },
+    {
+      "question_id": "C6CH10-recall-06",
+      "chapter_ref": "MATH-C6CH10",
+      "concept_id": "MATH-C6CH10-006",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Integers on Number Line\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "The integer number line extends infinitely in both directions from zero.  [Provenance: \"this number ray can be completed to a true number line\" — fegp110]"
+    },
+    {
+      "question_id": "C6CH10-application-06",
+      "chapter_ref": "MATH-C6CH10",
+      "concept_id": "MATH-C6CH10-006",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Construct and interpret the representation \"Integers on Number Line\" for a specific case, and state what it reveals.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Integers on Number Line. Grader: award correct if the final result is mathematically sound and the method genuinely uses Integers on Number Line. Definition for reference: The integer number line extends infinitely in both directions from zero."
+    },
+    {
+      "question_id": "C6CH10-recall-07",
+      "chapter_ref": "MATH-C6CH10",
+      "concept_id": "MATH-C6CH10-007",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Comparing Integers\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Integers are compared by position on the number line.  [Provenance: \"Floor +3 is lower than Floor +4. So, we write +3 < +4.\" — fegp110]"
+    },
+    {
+      "question_id": "C6CH10-application-07",
+      "chapter_ref": "MATH-C6CH10",
+      "concept_id": "MATH-C6CH10-007",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Apply the skill \"Comparing Integers\" to a worked example: choose a representative non-trivial instance and carry out every step, showing the reasoning.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Comparing Integers. Grader: award correct if the final result is mathematically sound and the method genuinely uses Comparing Integers. Definition for reference: Integers are compared by position on the number line."
+    },
+    {
+      "question_id": "C6CH10-recall-08",
+      "chapter_ref": "MATH-C6CH10",
+      "concept_id": "MATH-C6CH10-008",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Adding Integers\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Adding integers is modelled as movement on a number line.  [Provenance: \"Starting Floor + Movement = Target Floor.\" — fegp110]"
+    },
+    {
+      "question_id": "C6CH10-application-08",
+      "chapter_ref": "MATH-C6CH10",
+      "concept_id": "MATH-C6CH10-008",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Execute the procedure \"Adding Integers\" fully on a representative case, justifying each step.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Adding Integers. Grader: award correct if the final result is mathematically sound and the method genuinely uses Adding Integers. Definition for reference: Adding integers is modelled as movement on a number line."
+    },
+    {
+      "question_id": "C6CH10-recall-09",
+      "chapter_ref": "MATH-C6CH10",
+      "concept_id": "MATH-C6CH10-009",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Negative Numbers in Real Life\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Negative numbers arise in real contexts like floors below ground and temperatures.  [Provenance: \"Can there be a number less than 0? Can you think of any ways to have less than 0 of something?\" — fegp110]"
+    },
+    {
+      "question_id": "C6CH10-application-09",
+      "chapter_ref": "MATH-C6CH10",
+      "concept_id": "MATH-C6CH10-009",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Use the principle \"Negative Numbers in Real Life\" to solve a problem that cannot be solved without it; show where the principle is invoked.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Negative Numbers in Real Life. Grader: award correct if the final result is mathematically sound and the method genuinely uses Negative Numbers in Real Life. Definition for reference: Negative numbers arise in real contexts like floors below ground and temperatures."
+    },
+    {
+      "question_id": "C6CH2-recall-01",
+      "chapter_ref": "MATH-C6CH2",
+      "concept_id": "MATH-C6CH2-001",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Point\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "A point determines a precise location with no length, breadth or height.  [Provenance: \"A point determines a precise location, but it has no length, breadth or height.\" — fegp102]"
+    },
+    {
+      "question_id": "C6CH2-application-01",
+      "chapter_ref": "MATH-C6CH2",
+      "concept_id": "MATH-C6CH2-001",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Point\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Point. Grader: award correct if the final result is mathematically sound and the method genuinely uses Point. Definition for reference: A point determines a precise location with no length, breadth or height."
+    },
+    {
+      "question_id": "C6CH2-recall-02",
+      "chapter_ref": "MATH-C6CH2",
+      "concept_id": "MATH-C6CH2-002",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Line Segment\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "A line segment is the shortest path between two endpoints A and B.  [Provenance: \"This shortest path from Point A to Point B (including A and B) as shown here is called the line segment from A to B.\" — fegp102]"
+    },
+    {
+      "question_id": "C6CH2-application-02",
+      "chapter_ref": "MATH-C6CH2",
+      "concept_id": "MATH-C6CH2-002",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Line Segment\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Line Segment. Grader: award correct if the final result is mathematically sound and the method genuinely uses Line Segment. Definition for reference: A line segment is the shortest path between two endpoints A and B."
+    },
+    {
+      "question_id": "C6CH2-recall-03",
+      "chapter_ref": "MATH-C6CH2",
+      "concept_id": "MATH-C6CH2-003",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Line\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "A line extends infinitely in both directions without endpoints.  [Provenance: \"the line segment from A to B (i.e., AB) is extended beyond A in one direction and beyond B in the other direction without any end\" — fegp102]"
+    },
+    {
+      "question_id": "C6CH2-application-03",
+      "chapter_ref": "MATH-C6CH2",
+      "concept_id": "MATH-C6CH2-003",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Line\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Line. Grader: award correct if the final result is mathematically sound and the method genuinely uses Line. Definition for reference: A line extends infinitely in both directions without endpoints."
+    },
+    {
+      "question_id": "C6CH2-recall-04",
+      "chapter_ref": "MATH-C6CH2",
+      "concept_id": "MATH-C6CH2-004",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Ray\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "A ray starts at one endpoint and extends infinitely in one direction.  [Provenance: \"A ray is a part of a line that has one endpoint and extends endlessly in one direction.\" — fegp102]"
+    },
+    {
+      "question_id": "C6CH2-application-04",
+      "chapter_ref": "MATH-C6CH2",
+      "concept_id": "MATH-C6CH2-004",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Ray\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Ray. Grader: award correct if the final result is mathematically sound and the method genuinely uses Ray. Definition for reference: A ray starts at one endpoint and extends infinitely in one direction."
+    },
+    {
+      "question_id": "C6CH2-recall-05",
+      "chapter_ref": "MATH-C6CH2",
+      "concept_id": "MATH-C6CH2-005",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Angle\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "An angle is formed by two rays sharing a common endpoint called the vertex.  [Provenance: \"An angle is made up of two rays starting from a common endpoint.\" — fegp102]"
+    },
+    {
+      "question_id": "C6CH2-application-05",
+      "chapter_ref": "MATH-C6CH2",
+      "concept_id": "MATH-C6CH2-005",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Angle\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Angle. Grader: award correct if the final result is mathematically sound and the method genuinely uses Angle. Definition for reference: An angle is formed by two rays sharing a common endpoint called the vertex."
+    },
+    {
+      "question_id": "C6CH2-recall-06",
+      "chapter_ref": "MATH-C6CH2",
+      "concept_id": "MATH-C6CH2-006",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Right Angle\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "A right angle measures exactly 90 degrees.  [Provenance: \"This is called a right angle. The measure of a right angle is 90Â°.\" — fegp102]"
+    },
+    {
+      "question_id": "C6CH2-application-06",
+      "chapter_ref": "MATH-C6CH2",
+      "concept_id": "MATH-C6CH2-006",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Right Angle\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Right Angle. Grader: award correct if the final result is mathematically sound and the method genuinely uses Right Angle. Definition for reference: A right angle measures exactly 90 degrees."
+    },
+    {
+      "question_id": "C6CH2-recall-07",
+      "chapter_ref": "MATH-C6CH2",
+      "concept_id": "MATH-C6CH2-007",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Acute Angle\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "An acute angle measures less than 90 degrees.  [Provenance: \"Angles smaller than a right angle are called acute angles.\" — fegp102]"
+    },
+    {
+      "question_id": "C6CH2-application-07",
+      "chapter_ref": "MATH-C6CH2",
+      "concept_id": "MATH-C6CH2-007",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Acute Angle\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Acute Angle. Grader: award correct if the final result is mathematically sound and the method genuinely uses Acute Angle. Definition for reference: An acute angle measures less than 90 degrees."
+    },
+    {
+      "question_id": "C6CH2-recall-08",
+      "chapter_ref": "MATH-C6CH2",
+      "concept_id": "MATH-C6CH2-008",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Obtuse Angle\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "An obtuse angle measures between 90 and 180 degrees.  [Provenance: \"Angles larger than a right angle but less than a straight angle are called obtuse angles.\" — fegp102]"
+    },
+    {
+      "question_id": "C6CH2-application-08",
+      "chapter_ref": "MATH-C6CH2",
+      "concept_id": "MATH-C6CH2-008",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Obtuse Angle\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Obtuse Angle. Grader: award correct if the final result is mathematically sound and the method genuinely uses Obtuse Angle. Definition for reference: An obtuse angle measures between 90 and 180 degrees."
+    },
+    {
+      "question_id": "C6CH2-recall-09",
+      "chapter_ref": "MATH-C6CH2",
+      "concept_id": "MATH-C6CH2-009",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Measuring Angles with Protractor\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Angles are measured in degrees using a protractor aligned at the vertex.  [Provenance: \"place the protractor so that the central mark is on the vertex of the angle\" — fegp102]"
+    },
+    {
+      "question_id": "C6CH2-application-09",
+      "chapter_ref": "MATH-C6CH2",
+      "concept_id": "MATH-C6CH2-009",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Apply the skill \"Measuring Angles with Protractor\" to a worked example: choose a representative non-trivial instance and carry out every step, showing the reasoning.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Measuring Angles with Protractor. Grader: award correct if the final result is mathematically sound and the method genuinely uses Measuring Angles with Protractor. Definition for reference: Angles are measured in degrees using a protractor aligned at the vertex."
+    },
+    {
+      "question_id": "C6CH2-recall-10",
+      "chapter_ref": "MATH-C6CH2",
+      "concept_id": "MATH-C6CH2-010",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Straight Angle\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "A straight angle measures exactly 180 degrees.  [Provenance: \"A straight angle is half of a revolution. The measure of a straight angle is 180Â°.\" — fegp102]"
+    },
+    {
+      "question_id": "C6CH2-application-10",
+      "chapter_ref": "MATH-C6CH2",
+      "concept_id": "MATH-C6CH2-010",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Straight Angle\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Straight Angle. Grader: award correct if the final result is mathematically sound and the method genuinely uses Straight Angle. Definition for reference: A straight angle measures exactly 180 degrees."
+    },
+    {
+      "question_id": "C6CH3-recall-01",
+      "chapter_ref": "MATH-C6CH3",
+      "concept_id": "MATH-C6CH3-001",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Supercell\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "A supercell is a number in a grid greater than all its neighbours.  [Provenance: \"Colour or mark the supercells in the table below.\" — fegp103]"
+    },
+    {
+      "question_id": "C6CH3-application-01",
+      "chapter_ref": "MATH-C6CH3",
+      "concept_id": "MATH-C6CH3-001",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Supercell\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Supercell. Grader: award correct if the final result is mathematically sound and the method genuinely uses Supercell. Definition for reference: A supercell is a number in a grid greater than all its neighbours."
+    },
+    {
+      "question_id": "C6CH3-recall-02",
+      "chapter_ref": "MATH-C6CH3",
+      "concept_id": "MATH-C6CH3-002",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Palindrome\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "A palindromic number reads the same forwards and backwards.  [Provenance: \"Pretty Palindromic Patterns\" — fegp103]"
+    },
+    {
+      "question_id": "C6CH3-application-02",
+      "chapter_ref": "MATH-C6CH3",
+      "concept_id": "MATH-C6CH3-002",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Palindrome\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Palindrome. Grader: award correct if the final result is mathematically sound and the method genuinely uses Palindrome. Definition for reference: A palindromic number reads the same forwards and backwards."
+    },
+    {
+      "question_id": "C6CH3-recall-03",
+      "chapter_ref": "MATH-C6CH3",
+      "concept_id": "MATH-C6CH3-003",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Kaprekar Constant\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Kaprekar constant 6174 is reached from any 4-digit number by subtracting digit rearrangements.  [Provenance: \"The Magic Number of Kaprekar\" — fegp103]"
+    },
+    {
+      "question_id": "C6CH3-application-03",
+      "chapter_ref": "MATH-C6CH3",
+      "concept_id": "MATH-C6CH3-003",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Kaprekar Constant\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Kaprekar Constant. Grader: award correct if the final result is mathematically sound and the method genuinely uses Kaprekar Constant. Definition for reference: Kaprekar constant 6174 is reached from any 4-digit number by subtracting digit rearrangements."
+    },
+    {
+      "question_id": "C6CH3-recall-04",
+      "chapter_ref": "MATH-C6CH3",
+      "concept_id": "MATH-C6CH3-004",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Number Line\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "A number line is a visual representation of numbers in order along a line.  [Provenance: \"Patterns of Numbers on the Number Line\" — fegp103]"
+    },
+    {
+      "question_id": "C6CH3-application-04",
+      "chapter_ref": "MATH-C6CH3",
+      "concept_id": "MATH-C6CH3-004",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Construct and interpret the representation \"Number Line\" for a specific case, and state what it reveals.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Number Line. Grader: award correct if the final result is mathematically sound and the method genuinely uses Number Line. Definition for reference: A number line is a visual representation of numbers in order along a line."
+    },
+    {
+      "question_id": "C6CH3-recall-05",
+      "chapter_ref": "MATH-C6CH3",
+      "concept_id": "MATH-C6CH3-005",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Digit Manipulation\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Digit manipulation involves rearranging digits to discover patterns.  [Provenance: \"Playing with Digits\" — fegp103]"
+    },
+    {
+      "question_id": "C6CH3-application-05",
+      "chapter_ref": "MATH-C6CH3",
+      "concept_id": "MATH-C6CH3-005",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Apply the skill \"Digit Manipulation\" to a worked example: choose a representative non-trivial instance and carry out every step, showing the reasoning.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Digit Manipulation. Grader: award correct if the final result is mathematically sound and the method genuinely uses Digit Manipulation. Definition for reference: Digit manipulation involves rearranging digits to discover patterns."
+    },
+    {
+      "question_id": "C6CH3-recall-06",
+      "chapter_ref": "MATH-C6CH3",
+      "concept_id": "MATH-C6CH3-006",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Mental Math Strategies\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Mental math strategies allow arithmetic without written working.  [Provenance: \"Mental Math\" — fegp103]"
+    },
+    {
+      "question_id": "C6CH3-application-06",
+      "chapter_ref": "MATH-C6CH3",
+      "concept_id": "MATH-C6CH3-006",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Apply the skill \"Mental Math Strategies\" to a worked example: choose a representative non-trivial instance and carry out every step, showing the reasoning.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Mental Math Strategies. Grader: award correct if the final result is mathematically sound and the method genuinely uses Mental Math Strategies. Definition for reference: Mental math strategies allow arithmetic without written working."
+    },
+    {
+      "question_id": "C6CH3-recall-07",
+      "chapter_ref": "MATH-C6CH3",
+      "concept_id": "MATH-C6CH3-007",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Calendar and Clock Patterns\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Clock and calendar systems use cyclic patterns based on 12, 24 and 7.  [Provenance: \"Clock and Calendar Numbers\" — fegp103]"
+    },
+    {
+      "question_id": "C6CH3-application-07",
+      "chapter_ref": "MATH-C6CH3",
+      "concept_id": "MATH-C6CH3-007",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Calendar and Clock Patterns\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Calendar and Clock Patterns. Grader: award correct if the final result is mathematically sound and the method genuinely uses Calendar and Clock Patterns. Definition for reference: Clock and calendar systems use cyclic patterns based on 12, 24 and 7."
+    },
+    {
+      "question_id": "C6CH4-recall-01",
+      "chapter_ref": "MATH-C6CH4",
+      "concept_id": "MATH-C6CH4-001",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Data\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Data is any collection of facts, numbers or observations that convey information.  [Provenance: \"any collection of facts, numbers, measures, observations or other descriptions\" — fegp104]"
+    },
+    {
+      "question_id": "C6CH4-application-01",
+      "chapter_ref": "MATH-C6CH4",
+      "concept_id": "MATH-C6CH4-001",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Data\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Data. Grader: award correct if the final result is mathematically sound and the method genuinely uses Data. Definition for reference: Data is any collection of facts, numbers or observations that convey information."
+    },
+    {
+      "question_id": "C6CH4-recall-02",
+      "chapter_ref": "MATH-C6CH4",
+      "concept_id": "MATH-C6CH4-002",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Tally Marks\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Tally marks are a counting representation using groups of five.  [Provenance: \"Tally marks are a quick way of keeping count\" — fegp104]"
+    },
+    {
+      "question_id": "C6CH4-application-02",
+      "chapter_ref": "MATH-C6CH4",
+      "concept_id": "MATH-C6CH4-002",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Construct and interpret the representation \"Tally Marks\" for a specific case, and state what it reveals.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Tally Marks. Grader: award correct if the final result is mathematically sound and the method genuinely uses Tally Marks. Definition for reference: Tally marks are a counting representation using groups of five."
+    },
+    {
+      "question_id": "C6CH4-recall-03",
+      "chapter_ref": "MATH-C6CH4",
+      "concept_id": "MATH-C6CH4-003",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Pictograph\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "A pictograph represents data using pictures where each symbol is a fixed quantity.  [Provenance: \"A pictograph uses pictures or symbols to represent data.\" — fegp104]"
+    },
+    {
+      "question_id": "C6CH4-application-03",
+      "chapter_ref": "MATH-C6CH4",
+      "concept_id": "MATH-C6CH4-003",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Construct and interpret the representation \"Pictograph\" for a specific case, and state what it reveals.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Pictograph. Grader: award correct if the final result is mathematically sound and the method genuinely uses Pictograph. Definition for reference: A pictograph represents data using pictures where each symbol is a fixed quantity."
+    },
+    {
+      "question_id": "C6CH4-recall-04",
+      "chapter_ref": "MATH-C6CH4",
+      "concept_id": "MATH-C6CH4-004",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Bar Graph\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "A bar graph displays data using rectangular bars whose lengths represent quantities.  [Provenance: \"A bar graph uses rectangular bars to show data.\" — fegp104]"
+    },
+    {
+      "question_id": "C6CH4-application-04",
+      "chapter_ref": "MATH-C6CH4",
+      "concept_id": "MATH-C6CH4-004",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Construct and interpret the representation \"Bar Graph\" for a specific case, and state what it reveals.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Bar Graph. Grader: award correct if the final result is mathematically sound and the method genuinely uses Bar Graph. Definition for reference: A bar graph displays data using rectangular bars whose lengths represent quantities."
+    },
+    {
+      "question_id": "C6CH4-recall-05",
+      "chapter_ref": "MATH-C6CH4",
+      "concept_id": "MATH-C6CH4-005",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Interpreting Data\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Interpreting data involves extracting meaning and inferences from charts and graphs.  [Provenance: \"we will explore some of the ways that data is presented, and how we can use some of those ways to correctly display, interpret and make inferences from such data\" — fegp104]"
+    },
+    {
+      "question_id": "C6CH4-application-05",
+      "chapter_ref": "MATH-C6CH4",
+      "concept_id": "MATH-C6CH4-005",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Apply the skill \"Interpreting Data\" to a worked example: choose a representative non-trivial instance and carry out every step, showing the reasoning.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Interpreting Data. Grader: award correct if the final result is mathematically sound and the method genuinely uses Interpreting Data. Definition for reference: Interpreting data involves extracting meaning and inferences from charts and graphs."
+    },
+    {
+      "question_id": "C6CH4-recall-06",
+      "chapter_ref": "MATH-C6CH4",
+      "concept_id": "MATH-C6CH4-006",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Frequency\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Frequency is how many times a particular value appears in a dataset.  [Provenance: \"The number of times a particular value appears in data is its frequency\" — fegp104]"
+    },
+    {
+      "question_id": "C6CH4-application-06",
+      "chapter_ref": "MATH-C6CH4",
+      "concept_id": "MATH-C6CH4-006",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Frequency\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Frequency. Grader: award correct if the final result is mathematically sound and the method genuinely uses Frequency. Definition for reference: Frequency is how many times a particular value appears in a dataset."
+    },
+    {
+      "question_id": "C6CH5-recall-01",
+      "chapter_ref": "MATH-C6CH5",
+      "concept_id": "MATH-C6CH5-001",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Prime Number\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "A prime number is greater than 1 with exactly two factors: 1 and itself.  [Provenance: \"A number greater than 1 that has no factors other than 1 and itself is called a prime number.\" — fegp105]"
+    },
+    {
+      "question_id": "C6CH5-application-01",
+      "chapter_ref": "MATH-C6CH5",
+      "concept_id": "MATH-C6CH5-001",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Prime Number\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Prime Number. Grader: award correct if the final result is mathematically sound and the method genuinely uses Prime Number. Definition for reference: A prime number is greater than 1 with exactly two factors: 1 and itself."
+    },
+    {
+      "question_id": "C6CH5-recall-02",
+      "chapter_ref": "MATH-C6CH5",
+      "concept_id": "MATH-C6CH5-002",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Composite Number\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "A composite number has more than two factors.  [Provenance: \"Numbers that have more than two factors are called composite numbers.\" — fegp105]"
+    },
+    {
+      "question_id": "C6CH5-application-02",
+      "chapter_ref": "MATH-C6CH5",
+      "concept_id": "MATH-C6CH5-002",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Composite Number\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Composite Number. Grader: award correct if the final result is mathematically sound and the method genuinely uses Composite Number. Definition for reference: A composite number has more than two factors."
+    },
+    {
+      "question_id": "C6CH5-recall-03",
+      "chapter_ref": "MATH-C6CH5",
+      "concept_id": "MATH-C6CH5-003",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Factor\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "A factor of a number divides it exactly with no remainder.  [Provenance: \"A factor of a number is an exact divisor of that number.\" — fegp105]"
+    },
+    {
+      "question_id": "C6CH5-application-03",
+      "chapter_ref": "MATH-C6CH5",
+      "concept_id": "MATH-C6CH5-003",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Factor\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Factor. Grader: award correct if the final result is mathematically sound and the method genuinely uses Factor. Definition for reference: A factor of a number divides it exactly with no remainder."
+    },
+    {
+      "question_id": "C6CH5-recall-04",
+      "chapter_ref": "MATH-C6CH5",
+      "concept_id": "MATH-C6CH5-004",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Multiple\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "A multiple is the result of multiplying a number by any natural number.  [Provenance: \"A multiple of a number is obtained by multiplying that number by a natural number.\" — fegp105]"
+    },
+    {
+      "question_id": "C6CH5-application-04",
+      "chapter_ref": "MATH-C6CH5",
+      "concept_id": "MATH-C6CH5-004",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Multiple\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Multiple. Grader: award correct if the final result is mathematically sound and the method genuinely uses Multiple. Definition for reference: A multiple is the result of multiplying a number by any natural number."
+    },
+    {
+      "question_id": "C6CH5-recall-05",
+      "chapter_ref": "MATH-C6CH5",
+      "concept_id": "MATH-C6CH5-005",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Prime Factorisation\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Prime factorisation expresses a number as a product of its prime factors.  [Provenance: \"Prime Factorisation\" — fegp105]"
+    },
+    {
+      "question_id": "C6CH5-application-05",
+      "chapter_ref": "MATH-C6CH5",
+      "concept_id": "MATH-C6CH5-005",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Execute the procedure \"Prime Factorisation\" fully on a representative case, justifying each step.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Prime Factorisation. Grader: award correct if the final result is mathematically sound and the method genuinely uses Prime Factorisation. Definition for reference: Prime factorisation expresses a number as a product of its prime factors."
+    },
+    {
+      "question_id": "C6CH5-recall-06",
+      "chapter_ref": "MATH-C6CH5",
+      "concept_id": "MATH-C6CH5-006",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Co-prime Numbers\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Two numbers are co-prime if their only common factor is 1.  [Provenance: \"Co-prime numbers for safekeeping treasures\" — fegp105]"
+    },
+    {
+      "question_id": "C6CH5-application-06",
+      "chapter_ref": "MATH-C6CH5",
+      "concept_id": "MATH-C6CH5-006",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Co-prime Numbers\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Co-prime Numbers. Grader: award correct if the final result is mathematically sound and the method genuinely uses Co-prime Numbers. Definition for reference: Two numbers are co-prime if their only common factor is 1."
+    },
+    {
+      "question_id": "C6CH5-recall-07",
+      "chapter_ref": "MATH-C6CH5",
+      "concept_id": "MATH-C6CH5-007",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Divisibility Rules\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Divisibility rules allow quick checking of divisibility without full division.  [Provenance: \"Divisibility Tests\" — fegp105]"
+    },
+    {
+      "question_id": "C6CH5-application-07",
+      "chapter_ref": "MATH-C6CH5",
+      "concept_id": "MATH-C6CH5-007",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Use the principle \"Divisibility Rules\" to solve a problem that cannot be solved without it; show where the principle is invoked.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Divisibility Rules. Grader: award correct if the final result is mathematically sound and the method genuinely uses Divisibility Rules. Definition for reference: Divisibility rules allow quick checking of divisibility without full division."
+    },
+    {
+      "question_id": "C6CH5-recall-08",
+      "chapter_ref": "MATH-C6CH5",
+      "concept_id": "MATH-C6CH5-008",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Common Factor\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "A common factor of two numbers divides both exactly.  [Provenance: \"Common Multiples and Common Factors\" — fegp105]"
+    },
+    {
+      "question_id": "C6CH5-application-08",
+      "chapter_ref": "MATH-C6CH5",
+      "concept_id": "MATH-C6CH5-008",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Common Factor\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Common Factor. Grader: award correct if the final result is mathematically sound and the method genuinely uses Common Factor. Definition for reference: A common factor of two numbers divides both exactly."
+    },
+    {
+      "question_id": "C6CH6-recall-01",
+      "chapter_ref": "MATH-C6CH6",
+      "concept_id": "MATH-C6CH6-001",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Perimeter\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Perimeter is the total length of the boundary of a closed figure.  [Provenance: \"The perimeter of a closed figure is the total length of its boundary.\" — fegp106]"
+    },
+    {
+      "question_id": "C6CH6-application-01",
+      "chapter_ref": "MATH-C6CH6",
+      "concept_id": "MATH-C6CH6-001",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Perimeter\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Perimeter. Grader: award correct if the final result is mathematically sound and the method genuinely uses Perimeter. Definition for reference: Perimeter is the total length of the boundary of a closed figure."
+    },
+    {
+      "question_id": "C6CH6-recall-02",
+      "chapter_ref": "MATH-C6CH6",
+      "concept_id": "MATH-C6CH6-002",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Area\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Area is the total surface enclosed within the boundary of a closed figure.  [Provenance: \"The area of a closed figure is the total surface enclosed within its boundary.\" — fegp106]"
+    },
+    {
+      "question_id": "C6CH6-application-02",
+      "chapter_ref": "MATH-C6CH6",
+      "concept_id": "MATH-C6CH6-002",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Area\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Area. Grader: award correct if the final result is mathematically sound and the method genuinely uses Area. Definition for reference: Area is the total surface enclosed within the boundary of a closed figure."
+    },
+    {
+      "question_id": "C6CH6-recall-03",
+      "chapter_ref": "MATH-C6CH6",
+      "concept_id": "MATH-C6CH6-003",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Perimeter of Rectangle\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Perimeter of a rectangle = 2 Ã (length + breadth).  [Provenance: \"Perimeter of a rectangle = 2 Ã (length + breadth)\" — fegp106]"
+    },
+    {
+      "question_id": "C6CH6-application-03",
+      "chapter_ref": "MATH-C6CH6",
+      "concept_id": "MATH-C6CH6-003",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Execute the procedure \"Perimeter of Rectangle\" fully on a representative case, justifying each step.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Perimeter of Rectangle. Grader: award correct if the final result is mathematically sound and the method genuinely uses Perimeter of Rectangle. Definition for reference: Perimeter of a rectangle = 2 Ã (length + breadth)."
+    },
+    {
+      "question_id": "C6CH6-recall-04",
+      "chapter_ref": "MATH-C6CH6",
+      "concept_id": "MATH-C6CH6-004",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Area of Rectangle\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Area of a rectangle = length Ã breadth.  [Provenance: \"Area of a rectangle = length Ã breadth\" — fegp106]"
+    },
+    {
+      "question_id": "C6CH6-application-04",
+      "chapter_ref": "MATH-C6CH6",
+      "concept_id": "MATH-C6CH6-004",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Execute the procedure \"Area of Rectangle\" fully on a representative case, justifying each step.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Area of Rectangle. Grader: award correct if the final result is mathematically sound and the method genuinely uses Area of Rectangle. Definition for reference: Area of a rectangle = length Ã breadth."
+    },
+    {
+      "question_id": "C6CH6-recall-05",
+      "chapter_ref": "MATH-C6CH6",
+      "concept_id": "MATH-C6CH6-005",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Area of Square\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Area of a square = side Ã side.  [Provenance: \"Area of a square = side Ã side\" — fegp106]"
+    },
+    {
+      "question_id": "C6CH6-application-05",
+      "chapter_ref": "MATH-C6CH6",
+      "concept_id": "MATH-C6CH6-005",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Execute the procedure \"Area of Square\" fully on a representative case, justifying each step.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Area of Square. Grader: award correct if the final result is mathematically sound and the method genuinely uses Area of Square. Definition for reference: Area of a square = side Ã side."
+    },
+    {
+      "question_id": "C6CH6-recall-06",
+      "chapter_ref": "MATH-C6CH6",
+      "concept_id": "MATH-C6CH6-006",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Unit of Measurement for Area\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Area is measured in square units such as cmÂ² or mÂ².  [Provenance: \"Area is measured in square units\" — fegp106]"
+    },
+    {
+      "question_id": "C6CH6-application-06",
+      "chapter_ref": "MATH-C6CH6",
+      "concept_id": "MATH-C6CH6-006",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Unit of Measurement for Area\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Unit of Measurement for Area. Grader: award correct if the final result is mathematically sound and the method genuinely uses Unit of Measurement for Area. Definition for reference: Area is measured in square units such as cmÂ² or mÂ²."
+    },
+    {
+      "question_id": "C6CH7-recall-01",
+      "chapter_ref": "MATH-C6CH7",
+      "concept_id": "MATH-C6CH7-001",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Fraction\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "A fraction tells how much each share is when a whole is divided equally.  [Provenance: \"fractions tell us how much each share is\" — NCERT_Class6_Maths_Ganita_Prakash_Ch7]"
+    },
+    {
+      "question_id": "C6CH7-application-01",
+      "chapter_ref": "MATH-C6CH7",
+      "concept_id": "MATH-C6CH7-001",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Fraction\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Fraction. Grader: award correct if the final result is mathematically sound and the method genuinely uses Fraction. Definition for reference: A fraction tells how much each share is when a whole is divided equally."
+    },
+    {
+      "question_id": "C6CH7-recall-02",
+      "chapter_ref": "MATH-C6CH7",
+      "concept_id": "MATH-C6CH7-002",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Fractional Unit\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "A fractional unit is one part when a whole is divided into equal parts; written 1/n.  [Provenance: \"When one unit is divided into several equal parts, each part is called a fractional unit\" — NCERT_Class6_Maths_Ganita_Prakash_Ch7]"
+    },
+    {
+      "question_id": "C6CH7-application-02",
+      "chapter_ref": "MATH-C6CH7",
+      "concept_id": "MATH-C6CH7-002",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Fractional Unit\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Fractional Unit. Grader: award correct if the final result is mathematically sound and the method genuinely uses Fractional Unit. Definition for reference: A fractional unit is one part when a whole is divided into equal parts; written 1/n."
+    },
+    {
+      "question_id": "C6CH7-recall-03",
+      "chapter_ref": "MATH-C6CH7",
+      "concept_id": "MATH-C6CH7-003",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Larger Denominator Means Smaller Unit Fraction\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "For unit fractions, a larger denominator means a smaller fraction.  [Provenance: \"If I share with more people, I will get less.\" — NCERT_Class6_Maths_Ganita_Prakash_Ch7]"
+    },
+    {
+      "question_id": "C6CH7-application-03",
+      "chapter_ref": "MATH-C6CH7",
+      "concept_id": "MATH-C6CH7-003",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Use the principle \"Larger Denominator Means Smaller Unit Fraction\" to solve a problem that cannot be solved without it; show where the principle is invoked.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Larger Denominator Means Smaller Unit Fraction. Grader: award correct if the final result is mathematically sound and the method genuinely uses Larger Denominator Means Smaller Unit Fraction. Definition for reference: For unit fractions, a larger denominator means a smaller fraction."
+    },
+    {
+      "question_id": "C6CH7-recall-04",
+      "chapter_ref": "MATH-C6CH7",
+      "concept_id": "MATH-C6CH7-004",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Denominator Size Bias Misconception\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Students wrongly believe larger denominator means larger fraction â the opposite is true.  [Provenance: \"No! That is a common mistake.\" — NCERT_Class6_Maths_Ganita_Prakash_Ch7]"
+    },
+    {
+      "question_id": "C6CH7-application-04",
+      "chapter_ref": "MATH-C6CH7",
+      "concept_id": "MATH-C6CH7-004",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "A student holds the misconception \"Denominator Size Bias Misconception\". Present a problem that exposes it, then give the correct reasoning.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Denominator Size Bias Misconception. Grader: award correct if the final result is mathematically sound and the method genuinely uses Denominator Size Bias Misconception. Definition for reference: Students wrongly believe larger denominator means larger fraction â the opposite is true."
+    },
+    {
+      "question_id": "C6CH7-recall-05",
+      "chapter_ref": "MATH-C6CH7",
+      "concept_id": "MATH-C6CH7-005",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Numerator and Denominator\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Numerator (top) counts the units; denominator (bottom) names the unit size.  [Provenance: \"5 is the numerator and 6 is the denominator\" — NCERT_Class6_Maths_Ganita_Prakash_Ch7]"
+    },
+    {
+      "question_id": "C6CH7-application-05",
+      "chapter_ref": "MATH-C6CH7",
+      "concept_id": "MATH-C6CH7-005",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Numerator and Denominator\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Numerator and Denominator. Grader: award correct if the final result is mathematically sound and the method genuinely uses Numerator and Denominator. Definition for reference: Numerator (top) counts the units; denominator (bottom) names the unit size."
+    },
+    {
+      "question_id": "C6CH7-recall-06",
+      "chapter_ref": "MATH-C6CH7",
+      "concept_id": "MATH-C6CH7-006",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Fraction on Number Line\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Fractions shown as lengths on a number line by dividing the unit interval equally.  [Provenance: \"The distance between 0 and 1 is one unit long. It is divided into two equal parts.\" — NCERT_Class6_Maths_Ganita_Prakash_Ch7]"
+    },
+    {
+      "question_id": "C6CH7-application-06",
+      "chapter_ref": "MATH-C6CH7",
+      "concept_id": "MATH-C6CH7-006",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Construct and interpret the representation \"Fraction on Number Line\" for a specific case, and state what it reveals.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Fraction on Number Line. Grader: award correct if the final result is mathematically sound and the method genuinely uses Fraction on Number Line. Definition for reference: Fractions shown as lengths on a number line by dividing the unit interval equally."
+    },
+    {
+      "question_id": "C6CH7-recall-07",
+      "chapter_ref": "MATH-C6CH7",
+      "concept_id": "MATH-C6CH7-007",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Mixed Number\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "A mixed number combines a whole-number part and a proper fraction part.  [Provenance: \"A mixed number or mixed fraction contains a whole number (called the whole part) and a fraction that is less than 1\" — NCERT_Class6_Maths_Ganita_Prakash_Ch7]"
+    },
+    {
+      "question_id": "C6CH7-application-07",
+      "chapter_ref": "MATH-C6CH7",
+      "concept_id": "MATH-C6CH7-007",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Mixed Number\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Mixed Number. Grader: award correct if the final result is mathematically sound and the method genuinely uses Mixed Number. Definition for reference: A mixed number combines a whole-number part and a proper fraction part."
+    },
+    {
+      "question_id": "C6CH7-recall-08",
+      "chapter_ref": "MATH-C6CH7",
+      "concept_id": "MATH-C6CH7-008",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Equivalent Fractions\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Equivalent fractions represent the same quantity using different denominators.  [Provenance: \"equivalent fractions that denote the same length, but they are expressed in terms of different fractional units\" — NCERT_Class6_Maths_Ganita_Prakash_Ch7]"
+    },
+    {
+      "question_id": "C6CH7-application-08",
+      "chapter_ref": "MATH-C6CH7",
+      "concept_id": "MATH-C6CH7-008",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Equivalent Fractions\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Equivalent Fractions. Grader: award correct if the final result is mathematically sound and the method genuinely uses Equivalent Fractions. Definition for reference: Equivalent fractions represent the same quantity using different denominators."
+    },
+    {
+      "question_id": "C6CH7-recall-09",
+      "chapter_ref": "MATH-C6CH7",
+      "concept_id": "MATH-C6CH7-009",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Reduce Fraction to Lowest Terms\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Reduce a fraction to simplest form by dividing by the greatest common factor.  [Provenance: \"Express the following fractions in lowest terms\" — NCERT_Class6_Maths_Ganita_Prakash_Ch7]"
+    },
+    {
+      "question_id": "C6CH7-application-09",
+      "chapter_ref": "MATH-C6CH7",
+      "concept_id": "MATH-C6CH7-009",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Apply the skill \"Reduce Fraction to Lowest Terms\" to a worked example: choose a representative non-trivial instance and carry out every step, showing the reasoning.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Reduce Fraction to Lowest Terms. Grader: award correct if the final result is mathematically sound and the method genuinely uses Reduce Fraction to Lowest Terms. Definition for reference: Reduce a fraction to simplest form by dividing by the greatest common factor."
+    },
+    {
+      "question_id": "C6CH7-recall-10",
+      "chapter_ref": "MATH-C6CH7",
+      "concept_id": "MATH-C6CH7-010",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Proper and Improper Fractions\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Proper: numerator < denominator. Improper: numerator > denominator.  [Provenance: \"the numerator is smaller than the denominator\" — NCERT_Class6_Maths_Ganita_Prakash_Ch7]"
+    },
+    {
+      "question_id": "C6CH7-application-10",
+      "chapter_ref": "MATH-C6CH7",
+      "concept_id": "MATH-C6CH7-010",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Use the principle \"Proper and Improper Fractions\" to solve a problem that cannot be solved without it; show where the principle is invoked.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Proper and Improper Fractions. Grader: award correct if the final result is mathematically sound and the method genuinely uses Proper and Improper Fractions. Definition for reference: Proper: numerator < denominator. Improper: numerator > denominator."
+    },
+    {
+      "question_id": "C6CH7-recall-11",
+      "chapter_ref": "MATH-C6CH7",
+      "concept_id": "MATH-C6CH7-011",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Fractions in Ancient India\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "3/4 is called tri-pada in the Rig Veda â fractions named in ancient India.  [Provenance: \"the fraction 3 4 is referred to as tri-pada\" — NCERT_Class6_Maths_Ganita_Prakash_Ch7]"
+    },
+    {
+      "question_id": "C6CH7-recall-12",
+      "chapter_ref": "MATH-C6CH7",
+      "concept_id": "MATH-C6CH7-012",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Brahmagupta's Method for Adding Fractions\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Brahmagupta method adds unlike fractions via equivalent fractions with common denominator.  [Provenance: \"Add the following fractions using Brahmagupta's method\" — NCERT_Class6_Maths_Ganita_Prakash_Ch7]"
+    },
+    {
+      "question_id": "C6CH7-application-12",
+      "chapter_ref": "MATH-C6CH7",
+      "concept_id": "MATH-C6CH7-012",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Execute the procedure \"Brahmagupta's Method for Adding Fractions\" fully on a representative case, justifying each step.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Brahmagupta's Method for Adding Fractions. Grader: award correct if the final result is mathematically sound and the method genuinely uses Brahmagupta's Method for Adding Fractions. Definition for reference: Brahmagupta method adds unlike fractions via equivalent fractions with common denominator."
+    },
+    {
+      "question_id": "C6CH8-recall-01",
+      "chapter_ref": "MATH-C6CH8",
+      "concept_id": "MATH-C6CH8-001",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Geometric Construction\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Geometric construction is drawing accurate shapes using ruler and compass.  [Provenance: \"Playing with Constructions\" — fegp108]"
+    },
+    {
+      "question_id": "C6CH8-application-01",
+      "chapter_ref": "MATH-C6CH8",
+      "concept_id": "MATH-C6CH8-001",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Apply the skill \"Geometric Construction\" to a worked example: choose a representative non-trivial instance and carry out every step, showing the reasoning.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Geometric Construction. Grader: award correct if the final result is mathematically sound and the method genuinely uses Geometric Construction. Definition for reference: Geometric construction is drawing accurate shapes using ruler and compass."
+    },
+    {
+      "question_id": "C6CH8-recall-02",
+      "chapter_ref": "MATH-C6CH8",
+      "concept_id": "MATH-C6CH8-002",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Square\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "A square is a regular quadrilateral with all four sides equal and all angles 90Â°.  [Provenance: \"Squares and Rectangles\" — fegp108]"
+    },
+    {
+      "question_id": "C6CH8-application-02",
+      "chapter_ref": "MATH-C6CH8",
+      "concept_id": "MATH-C6CH8-002",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Square\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Square. Grader: award correct if the final result is mathematically sound and the method genuinely uses Square. Definition for reference: A square is a regular quadrilateral with all four sides equal and all angles 90Â°."
+    },
+    {
+      "question_id": "C6CH8-recall-03",
+      "chapter_ref": "MATH-C6CH8",
+      "concept_id": "MATH-C6CH8-003",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Rectangle\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "A rectangle is a quadrilateral with opposite sides equal and all angles 90Â°.  [Provenance: \"Squares and Rectangles\" — fegp108]"
+    },
+    {
+      "question_id": "C6CH8-application-03",
+      "chapter_ref": "MATH-C6CH8",
+      "concept_id": "MATH-C6CH8-003",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Rectangle\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Rectangle. Grader: award correct if the final result is mathematically sound and the method genuinely uses Rectangle. Definition for reference: A rectangle is a quadrilateral with opposite sides equal and all angles 90Â°."
+    },
+    {
+      "question_id": "C6CH8-recall-04",
+      "chapter_ref": "MATH-C6CH8",
+      "concept_id": "MATH-C6CH8-004",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Perpendicular Lines\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Two lines are perpendicular when they meet at exactly 90 degrees.  [Provenance: \"Two lines are perpendicular if they meet at a right angle.\" — fegp108]"
+    },
+    {
+      "question_id": "C6CH8-application-04",
+      "chapter_ref": "MATH-C6CH8",
+      "concept_id": "MATH-C6CH8-004",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Perpendicular Lines\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Perpendicular Lines. Grader: award correct if the final result is mathematically sound and the method genuinely uses Perpendicular Lines. Definition for reference: Two lines are perpendicular when they meet at exactly 90 degrees."
+    },
+    {
+      "question_id": "C6CH8-recall-05",
+      "chapter_ref": "MATH-C6CH8",
+      "concept_id": "MATH-C6CH8-005",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Constructing Squares and Rectangles\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Procedure for constructing accurate squares and rectangles using ruler and set square.  [Provenance: \"Construct a square of side 6 cm\" — fegp108]"
+    },
+    {
+      "question_id": "C6CH8-application-05",
+      "chapter_ref": "MATH-C6CH8",
+      "concept_id": "MATH-C6CH8-005",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Execute the procedure \"Constructing Squares and Rectangles\" fully on a representative case, justifying each step.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Constructing Squares and Rectangles. Grader: award correct if the final result is mathematically sound and the method genuinely uses Constructing Squares and Rectangles. Definition for reference: Procedure for constructing accurate squares and rectangles using ruler and set square."
+    },
+    {
+      "question_id": "C6CH9-recall-01",
+      "chapter_ref": "MATH-C6CH9",
+      "concept_id": "MATH-C6CH9-001",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Line of Symmetry\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "A line of symmetry divides a shape into two mirror-image halves.  [Provenance: \"9.1 Line of Symmetry\" — fegp109]"
+    },
+    {
+      "question_id": "C6CH9-application-01",
+      "chapter_ref": "MATH-C6CH9",
+      "concept_id": "MATH-C6CH9-001",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Line of Symmetry\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Line of Symmetry. Grader: award correct if the final result is mathematically sound and the method genuinely uses Line of Symmetry. Definition for reference: A line of symmetry divides a shape into two mirror-image halves."
+    },
+    {
+      "question_id": "C6CH9-recall-02",
+      "chapter_ref": "MATH-C6CH9",
+      "concept_id": "MATH-C6CH9-002",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Reflection\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Reflection is the mirror image of a shape across a line of symmetry.  [Provenance: \"Reflection\" — fegp109]"
+    },
+    {
+      "question_id": "C6CH9-application-02",
+      "chapter_ref": "MATH-C6CH9",
+      "concept_id": "MATH-C6CH9-002",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Reflection\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Reflection. Grader: award correct if the final result is mathematically sound and the method genuinely uses Reflection. Definition for reference: Reflection is the mirror image of a shape across a line of symmetry."
+    },
+    {
+      "question_id": "C6CH9-recall-03",
+      "chapter_ref": "MATH-C6CH9",
+      "concept_id": "MATH-C6CH9-003",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Symmetry\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "A figure has symmetry when it can be divided into identical matching parts.  [Provenance: \"Figures with more than one line of symmetry\" — fegp109]"
+    },
+    {
+      "question_id": "C6CH9-application-03",
+      "chapter_ref": "MATH-C6CH9",
+      "concept_id": "MATH-C6CH9-003",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Symmetry\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Symmetry. Grader: award correct if the final result is mathematically sound and the method genuinely uses Symmetry. Definition for reference: A figure has symmetry when it can be divided into identical matching parts."
+    },
+    {
+      "question_id": "C6CH9-recall-04",
+      "chapter_ref": "MATH-C6CH9",
+      "concept_id": "MATH-C6CH9-004",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Generating Symmetric Shapes\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Symmetric shapes can be generated by paper folding, cutting or ink blot methods.  [Provenance: \"Generating shapes having lines of symmetry\" — fegp109]"
+    },
+    {
+      "question_id": "C6CH9-application-04",
+      "chapter_ref": "MATH-C6CH9",
+      "concept_id": "MATH-C6CH9-004",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Apply the skill \"Generating Symmetric Shapes\" to a worked example: choose a representative non-trivial instance and carry out every step, showing the reasoning.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Generating Symmetric Shapes. Grader: award correct if the final result is mathematically sound and the method genuinely uses Generating Symmetric Shapes. Definition for reference: Symmetric shapes can be generated by paper folding, cutting or ink blot methods."
+    }
+  ]
+}

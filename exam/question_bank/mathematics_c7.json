@@ -1,0 +1,1202 @@
+{
+  "grade": 7,
+  "generated_at": "2026-07-09",
+  "count": 119,
+  "tier_breakdown": {
+    "recall": 58,
+    "application": 57,
+    "synthesis": 4
+  },
+  "questions": [
+    {
+      "question_id": "C7CH1-recall-01",
+      "chapter_ref": "MATH-C7CH1",
+      "concept_id": "MATH-C7CH1-001",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Large Numbers\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Large numbers (lakhs, crores) represent populations and quantities in everyday life.  [Provenance: \"Large Numbers Around Us\" — gegp101]"
+    },
+    {
+      "question_id": "C7CH1-application-01",
+      "chapter_ref": "MATH-C7CH1",
+      "concept_id": "MATH-C7CH1-001",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Large Numbers\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Large Numbers. Grader: award correct if the final result is mathematically sound and the method genuinely uses Large Numbers. Definition for reference: Large numbers (lakhs, crores) represent populations and quantities in everyday life."
+    },
+    {
+      "question_id": "C7CH1-recall-02",
+      "chapter_ref": "MATH-C7CH1",
+      "concept_id": "MATH-C7CH1-002",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Place Value System\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "The place value system assigns value based on position: ones, tens, hundreds, thousands, lakhs, crores.  [Provenance: \"The largest 3-digit number is 999\" — gegp101]"
+    },
+    {
+      "question_id": "C7CH1-application-02",
+      "chapter_ref": "MATH-C7CH1",
+      "concept_id": "MATH-C7CH1-002",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Place Value System\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Place Value System. Grader: award correct if the final result is mathematically sound and the method genuinely uses Place Value System. Definition for reference: The place value system assigns value based on position: ones, tens, hundreds, thousands, lakhs, crores."
+    },
+    {
+      "question_id": "C7CH1-recall-03",
+      "chapter_ref": "MATH-C7CH1",
+      "concept_id": "MATH-C7CH1-003",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Estimation\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Estimation finds approximate values by comparing with known quantities.  [Provenance: \"get a better sense of their size when we compare them with something familiar\" — gegp101]"
+    },
+    {
+      "question_id": "C7CH1-application-03",
+      "chapter_ref": "MATH-C7CH1",
+      "concept_id": "MATH-C7CH1-003",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Apply the skill \"Estimation\" to a worked example: choose a representative non-trivial instance and carry out every step, showing the reasoning.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Estimation. Grader: award correct if the final result is mathematically sound and the method genuinely uses Estimation. Definition for reference: Estimation finds approximate values by comparing with known quantities."
+    },
+    {
+      "question_id": "C7CH1-recall-04",
+      "chapter_ref": "MATH-C7CH1",
+      "concept_id": "MATH-C7CH1-004",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Roman Numerals\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Roman numerals are an ancient system using letters I, V, X, L, C, D, M.  [Provenance: \"Roman Numerals\" — gegp101]"
+    },
+    {
+      "question_id": "C7CH1-application-04",
+      "chapter_ref": "MATH-C7CH1",
+      "concept_id": "MATH-C7CH1-004",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Roman Numerals\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Roman Numerals. Grader: award correct if the final result is mathematically sound and the method genuinely uses Roman Numerals. Definition for reference: Roman numerals are an ancient system using letters I, V, X, L, C, D, M."
+    },
+    {
+      "question_id": "C7CH10-recall-01",
+      "chapter_ref": "MATH-C7CH10",
+      "concept_id": "MATH-C7CH10-001",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Addition of Integers\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Adding integers: same signs add and keep; different signs subtract and take the larger sign.  [Provenance: \"A Quick Recap of Integers\" — gegp202]"
+    },
+    {
+      "question_id": "C7CH10-application-01",
+      "chapter_ref": "MATH-C7CH10",
+      "concept_id": "MATH-C7CH10-001",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Execute the procedure \"Addition of Integers\" fully on a representative case, justifying each step.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Addition of Integers. Grader: award correct if the final result is mathematically sound and the method genuinely uses Addition of Integers. Definition for reference: Adding integers: same signs add and keep; different signs subtract and take the larger sign."
+    },
+    {
+      "question_id": "C7CH10-recall-02",
+      "chapter_ref": "MATH-C7CH10",
+      "concept_id": "MATH-C7CH10-002",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Subtraction of Integers\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Subtracting an integer equals adding its additive inverse.  [Provenance: \"subtraction of integers\" — gegp202]"
+    },
+    {
+      "question_id": "C7CH10-application-02",
+      "chapter_ref": "MATH-C7CH10",
+      "concept_id": "MATH-C7CH10-002",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Execute the procedure \"Subtraction of Integers\" fully on a representative case, justifying each step.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Subtraction of Integers. Grader: award correct if the final result is mathematically sound and the method genuinely uses Subtraction of Integers. Definition for reference: Subtracting an integer equals adding its additive inverse."
+    },
+    {
+      "question_id": "C7CH10-recall-03",
+      "chapter_ref": "MATH-C7CH10",
+      "concept_id": "MATH-C7CH10-003",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Multiplication of Integers\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Multiplying integers: same signs give positive; different signs give negative.  [Provenance: \"Multiplication of Integers\" — gegp202]"
+    },
+    {
+      "question_id": "C7CH10-application-03",
+      "chapter_ref": "MATH-C7CH10",
+      "concept_id": "MATH-C7CH10-003",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Execute the procedure \"Multiplication of Integers\" fully on a representative case, justifying each step.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Multiplication of Integers. Grader: award correct if the final result is mathematically sound and the method genuinely uses Multiplication of Integers. Definition for reference: Multiplying integers: same signs give positive; different signs give negative."
+    },
+    {
+      "question_id": "C7CH10-recall-04",
+      "chapter_ref": "MATH-C7CH10",
+      "concept_id": "MATH-C7CH10-004",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Division of Integers\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Dividing integers: same signs give positive quotient; different signs give negative.  [Provenance: \"Division of Integers\" — gegp202]"
+    },
+    {
+      "question_id": "C7CH10-application-04",
+      "chapter_ref": "MATH-C7CH10",
+      "concept_id": "MATH-C7CH10-004",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Execute the procedure \"Division of Integers\" fully on a representative case, justifying each step.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Division of Integers. Grader: award correct if the final result is mathematically sound and the method genuinely uses Division of Integers. Definition for reference: Dividing integers: same signs give positive quotient; different signs give negative."
+    },
+    {
+      "question_id": "C7CH10-synthesis-01",
+      "chapter_ref": "MATH-C7CH10",
+      "concept_id": "MATH-C7CH10-001",
+      "tier": "synthesis",
+      "source": "jee_pattern",
+      "question_text": "Solve a problem that requires BOTH \"Integers\" (from an earlier chapter) AND \"Addition of Integers\" together. The problem must not be solvable using only one of them. Show the prerequisite step explicitly, then complete the solution.",
+      "options": null,
+      "expected_answer": "A correct solution that first invokes Integers as the prerequisite, then applies Addition of Integers. Grader: award correct only if BOTH concepts are genuinely used and the final answer is sound."
+    },
+    {
+      "question_id": "C7CH11-recall-01",
+      "chapter_ref": "MATH-C7CH11",
+      "concept_id": "MATH-C7CH11-001",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Prime Numbers Advanced\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "An exploration of prime properties, infinitude, and patterns in prime distribution.  [Provenance: \"Primes\" — gegp203]"
+    },
+    {
+      "question_id": "C7CH11-application-01",
+      "chapter_ref": "MATH-C7CH11",
+      "concept_id": "MATH-C7CH11-001",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Prime Numbers Advanced\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Prime Numbers Advanced. Grader: award correct if the final result is mathematically sound and the method genuinely uses Prime Numbers Advanced. Definition for reference: An exploration of prime properties, infinitude, and patterns in prime distribution."
+    },
+    {
+      "question_id": "C7CH11-recall-02",
+      "chapter_ref": "MATH-C7CH11",
+      "concept_id": "MATH-C7CH11-002",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Twin Primes\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Twin primes are pairs of primes differing by 2, e.g. (3,5), (5,7), (11,13).  [Provenance: \"conjecture\" — gegp203]"
+    },
+    {
+      "question_id": "C7CH11-application-02",
+      "chapter_ref": "MATH-C7CH11",
+      "concept_id": "MATH-C7CH11-002",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Twin Primes\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Twin Primes. Grader: award correct if the final result is mathematically sound and the method genuinely uses Twin Primes. Definition for reference: Twin primes are pairs of primes differing by 2, e.g. (3,5), (5,7), (11,13)."
+    },
+    {
+      "question_id": "C7CH11-recall-03",
+      "chapter_ref": "MATH-C7CH11",
+      "concept_id": "MATH-C7CH11-003",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Goldbach Conjecture\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Goldbach conjecture: every even number greater than 2 is the sum of two primes.  [Provenance: \"conjecture\" — gegp203]"
+    },
+    {
+      "question_id": "C7CH11-application-03",
+      "chapter_ref": "MATH-C7CH11",
+      "concept_id": "MATH-C7CH11-003",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Goldbach Conjecture\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Goldbach Conjecture. Grader: award correct if the final result is mathematically sound and the method genuinely uses Goldbach Conjecture. Definition for reference: Goldbach conjecture: every even number greater than 2 is the sum of two primes."
+    },
+    {
+      "question_id": "C7CH11-recall-04",
+      "chapter_ref": "MATH-C7CH11",
+      "concept_id": "MATH-C7CH11-004",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Sieve of Eratosthenes\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "The Sieve of Eratosthenes finds all primes up to a number by eliminating multiples.  [Provenance: \"Sieve of Eratosthenes\" — gegp203]"
+    },
+    {
+      "question_id": "C7CH11-application-04",
+      "chapter_ref": "MATH-C7CH11",
+      "concept_id": "MATH-C7CH11-004",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Execute the procedure \"Sieve of Eratosthenes\" fully on a representative case, justifying each step.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Sieve of Eratosthenes. Grader: award correct if the final result is mathematically sound and the method genuinely uses Sieve of Eratosthenes. Definition for reference: The Sieve of Eratosthenes finds all primes up to a number by eliminating multiples."
+    },
+    {
+      "question_id": "C7CH12-recall-01",
+      "chapter_ref": "MATH-C7CH12",
+      "concept_id": "MATH-C7CH12-001",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Multiplication of Decimals\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Multiply decimals as whole numbers, then place the decimal based on total decimal places.  [Provenance: \"A Quick Recap\" — gegp204]"
+    },
+    {
+      "question_id": "C7CH12-application-01",
+      "chapter_ref": "MATH-C7CH12",
+      "concept_id": "MATH-C7CH12-001",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Execute the procedure \"Multiplication of Decimals\" fully on a representative case, justifying each step.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Multiplication of Decimals. Grader: award correct if the final result is mathematically sound and the method genuinely uses Multiplication of Decimals. Definition for reference: Multiply decimals as whole numbers, then place the decimal based on total decimal places."
+    },
+    {
+      "question_id": "C7CH12-recall-02",
+      "chapter_ref": "MATH-C7CH12",
+      "concept_id": "MATH-C7CH12-002",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Division of Decimals\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "To divide decimals, convert to equivalent fractions or shift the decimal point.  [Provenance: \"division of decimals\" — gegp204]"
+    },
+    {
+      "question_id": "C7CH12-application-02",
+      "chapter_ref": "MATH-C7CH12",
+      "concept_id": "MATH-C7CH12-002",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Execute the procedure \"Division of Decimals\" fully on a representative case, justifying each step.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Division of Decimals. Grader: award correct if the final result is mathematically sound and the method genuinely uses Division of Decimals. Definition for reference: To divide decimals, convert to equivalent fractions or shift the decimal point."
+    },
+    {
+      "question_id": "C7CH12-recall-03",
+      "chapter_ref": "MATH-C7CH12",
+      "concept_id": "MATH-C7CH12-003",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Percentage\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Percentage is a fraction with denominator 100, expressing a ratio out of 100.  [Provenance: \"percentage\" — gegp204]"
+    },
+    {
+      "question_id": "C7CH12-application-03",
+      "chapter_ref": "MATH-C7CH12",
+      "concept_id": "MATH-C7CH12-003",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Percentage\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Percentage. Grader: award correct if the final result is mathematically sound and the method genuinely uses Percentage. Definition for reference: Percentage is a fraction with denominator 100, expressing a ratio out of 100."
+    },
+    {
+      "question_id": "C7CH13-recall-01",
+      "chapter_ref": "MATH-C7CH13",
+      "concept_id": "MATH-C7CH13-001",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Statistical Question\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "A statistical question anticipates variability and requires data collection.  [Provenance: \"example of statistical thinking. We regularly come across sta\" — gegp205]"
+    },
+    {
+      "question_id": "C7CH13-application-01",
+      "chapter_ref": "MATH-C7CH13",
+      "concept_id": "MATH-C7CH13-001",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Statistical Question\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Statistical Question. Grader: award correct if the final result is mathematically sound and the method genuinely uses Statistical Question. Definition for reference: A statistical question anticipates variability and requires data collection."
+    },
+    {
+      "question_id": "C7CH13-recall-02",
+      "chapter_ref": "MATH-C7CH13",
+      "concept_id": "MATH-C7CH13-002",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Mean\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "The mean is the sum of all values divided by the number of values.  [Provenance: \"mean\" — gegp205]"
+    },
+    {
+      "question_id": "C7CH13-application-02",
+      "chapter_ref": "MATH-C7CH13",
+      "concept_id": "MATH-C7CH13-002",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Mean\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Mean. Grader: award correct if the final result is mathematically sound and the method genuinely uses Mean. Definition for reference: The mean is the sum of all values divided by the number of values."
+    },
+    {
+      "question_id": "C7CH13-recall-03",
+      "chapter_ref": "MATH-C7CH13",
+      "concept_id": "MATH-C7CH13-003",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Median\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "The median is the middle value when data is arranged in order.  [Provenance: \"median\" — gegp205]"
+    },
+    {
+      "question_id": "C7CH13-application-03",
+      "chapter_ref": "MATH-C7CH13",
+      "concept_id": "MATH-C7CH13-003",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Median\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Median. Grader: award correct if the final result is mathematically sound and the method genuinely uses Median. Definition for reference: The median is the middle value when data is arranged in order."
+    },
+    {
+      "question_id": "C7CH13-recall-04",
+      "chapter_ref": "MATH-C7CH13",
+      "concept_id": "MATH-C7CH13-004",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Mode\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "The mode is the value that appears most frequently in a dataset.  [Provenance: \"frequently\" — gegp205]"
+    },
+    {
+      "question_id": "C7CH13-application-04",
+      "chapter_ref": "MATH-C7CH13",
+      "concept_id": "MATH-C7CH13-004",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Mode\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Mode. Grader: award correct if the final result is mathematically sound and the method genuinely uses Mode. Definition for reference: The mode is the value that appears most frequently in a dataset."
+    },
+    {
+      "question_id": "C7CH13-recall-05",
+      "chapter_ref": "MATH-C7CH13",
+      "concept_id": "MATH-C7CH13-005",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Scatter Plot\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "A scatter plot shows the relationship between two variables by plotting data points.  [Provenance: \"Connecting the Dots\" — gegp205]"
+    },
+    {
+      "question_id": "C7CH13-application-05",
+      "chapter_ref": "MATH-C7CH13",
+      "concept_id": "MATH-C7CH13-005",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Construct and interpret the representation \"Scatter Plot\" for a specific case, and state what it reveals.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Scatter Plot. Grader: award correct if the final result is mathematically sound and the method genuinely uses Scatter Plot. Definition for reference: A scatter plot shows the relationship between two variables by plotting data points."
+    },
+    {
+      "question_id": "C7CH14-recall-01",
+      "chapter_ref": "MATH-C7CH14",
+      "concept_id": "MATH-C7CH14-001",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Perpendicular Bisector\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "A perpendicular bisector cuts a segment into two equal halves at right angles.  [Provenance: \"Construction of Perpendicular Bisector\" — gegp206]"
+    },
+    {
+      "question_id": "C7CH14-application-01",
+      "chapter_ref": "MATH-C7CH14",
+      "concept_id": "MATH-C7CH14-001",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Perpendicular Bisector\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Perpendicular Bisector. Grader: award correct if the final result is mathematically sound and the method genuinely uses Perpendicular Bisector. Definition for reference: A perpendicular bisector cuts a segment into two equal halves at right angles."
+    },
+    {
+      "question_id": "C7CH14-recall-02",
+      "chapter_ref": "MATH-C7CH14",
+      "concept_id": "MATH-C7CH14-002",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Constructing Perpendicular Bisector\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Construct perpendicular bisector by drawing arcs from both endpoints and joining intersections.  [Provenance: \"also perpendicular to it\" — gegp206]"
+    },
+    {
+      "question_id": "C7CH14-application-02",
+      "chapter_ref": "MATH-C7CH14",
+      "concept_id": "MATH-C7CH14-002",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Execute the procedure \"Constructing Perpendicular Bisector\" fully on a representative case, justifying each step.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Constructing Perpendicular Bisector. Grader: award correct if the final result is mathematically sound and the method genuinely uses Constructing Perpendicular Bisector. Definition for reference: Construct perpendicular bisector by drawing arcs from both endpoints and joining intersections."
+    },
+    {
+      "question_id": "C7CH14-recall-03",
+      "chapter_ref": "MATH-C7CH14",
+      "concept_id": "MATH-C7CH14-003",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Angle Bisector\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "An angle bisector is a ray that divides an angle into two equal halves.  [Provenance: \"angle bisector\" — gegp206]"
+    },
+    {
+      "question_id": "C7CH14-application-03",
+      "chapter_ref": "MATH-C7CH14",
+      "concept_id": "MATH-C7CH14-003",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Angle Bisector\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Angle Bisector. Grader: award correct if the final result is mathematically sound and the method genuinely uses Angle Bisector. Definition for reference: An angle bisector is a ray that divides an angle into two equal halves."
+    },
+    {
+      "question_id": "C7CH15-recall-01",
+      "chapter_ref": "MATH-C7CH15",
+      "concept_id": "MATH-C7CH15-001",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Pattern to Formula\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Generalising a visual pattern into an algebraic formula â the core of early algebra.  [Provenance: \"FINDING THE UNKNOWN\" — gegp207]"
+    },
+    {
+      "question_id": "C7CH15-application-01",
+      "chapter_ref": "MATH-C7CH15",
+      "concept_id": "MATH-C7CH15-001",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Apply the skill \"Pattern to Formula\" to a worked example: choose a representative non-trivial instance and carry out every step, showing the reasoning.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Pattern to Formula. Grader: award correct if the final result is mathematically sound and the method genuinely uses Pattern to Formula. Definition for reference: Generalising a visual pattern into an algebraic formula â the core of early algebra."
+    },
+    {
+      "question_id": "C7CH15-recall-02",
+      "chapter_ref": "MATH-C7CH15",
+      "concept_id": "MATH-C7CH15-002",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Linear Pattern\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "A linear pattern increases by a constant amount each step, expressible as an + b.  [Provenance: \"Matchstick Pattern\" — gegp207]"
+    },
+    {
+      "question_id": "C7CH15-application-02",
+      "chapter_ref": "MATH-C7CH15",
+      "concept_id": "MATH-C7CH15-002",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Linear Pattern\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Linear Pattern. Grader: award correct if the final result is mathematically sound and the method genuinely uses Linear Pattern. Definition for reference: A linear pattern increases by a constant amount each step, expressible as an + b."
+    },
+    {
+      "question_id": "C7CH15-recall-03",
+      "chapter_ref": "MATH-C7CH15",
+      "concept_id": "MATH-C7CH15-003",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Generalisation\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Generalisation finds a rule that works for all cases of a pattern.  [Provenance: \"general\" — gegp207]"
+    },
+    {
+      "question_id": "C7CH15-application-03",
+      "chapter_ref": "MATH-C7CH15",
+      "concept_id": "MATH-C7CH15-003",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Use the principle \"Generalisation\" to solve a problem that cannot be solved without it; show where the principle is invoked.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Generalisation. Grader: award correct if the final result is mathematically sound and the method genuinely uses Generalisation. Definition for reference: Generalisation finds a rule that works for all cases of a pattern."
+    },
+    {
+      "question_id": "C7CH15-synthesis-01",
+      "chapter_ref": "MATH-C7CH15",
+      "concept_id": "MATH-C7CH15-001",
+      "tier": "synthesis",
+      "source": "jee_pattern",
+      "question_text": "Solve a problem that requires BOTH \"Number Sequence\" (from an earlier chapter) AND \"Pattern to Formula\" together. The problem must not be solvable using only one of them. Show the prerequisite step explicitly, then complete the solution.",
+      "options": null,
+      "expected_answer": "A correct solution that first invokes Number Sequence as the prerequisite, then applies Pattern to Formula. Grader: award correct only if BOTH concepts are genuinely used and the final answer is sound."
+    },
+    {
+      "question_id": "C7CH2-recall-01",
+      "chapter_ref": "MATH-C7CH2",
+      "concept_id": "MATH-C7CH2-001",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Arithmetic Expression\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "An arithmetic expression combines numbers and operations to represent a value.  [Provenance: \"EXPRESSIONS\" — gegp102]"
+    },
+    {
+      "question_id": "C7CH2-application-01",
+      "chapter_ref": "MATH-C7CH2",
+      "concept_id": "MATH-C7CH2-001",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Arithmetic Expression\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Arithmetic Expression. Grader: award correct if the final result is mathematically sound and the method genuinely uses Arithmetic Expression. Definition for reference: An arithmetic expression combines numbers and operations to represent a value."
+    },
+    {
+      "question_id": "C7CH2-recall-02",
+      "chapter_ref": "MATH-C7CH2",
+      "concept_id": "MATH-C7CH2-002",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Order of Operations\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "BODMAS defines the order: Brackets, Orders, Division, Multiplication, Addition, Subtraction.  [Provenance: \"looking at the expression 30 + 5\" — gegp102]"
+    },
+    {
+      "question_id": "C7CH2-application-02",
+      "chapter_ref": "MATH-C7CH2",
+      "concept_id": "MATH-C7CH2-002",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Use the principle \"Order of Operations\" to solve a problem that cannot be solved without it; show where the principle is invoked.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Order of Operations. Grader: award correct if the final result is mathematically sound and the method genuinely uses Order of Operations. Definition for reference: BODMAS defines the order: Brackets, Orders, Division, Multiplication, Addition, Subtraction."
+    },
+    {
+      "question_id": "C7CH2-recall-03",
+      "chapter_ref": "MATH-C7CH2",
+      "concept_id": "MATH-C7CH2-003",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Evaluating Expressions\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Evaluating an expression means computing its value by applying operations in correct order.  [Provenance: \"evaluate the following expressions\" — gegp102]"
+    },
+    {
+      "question_id": "C7CH2-application-03",
+      "chapter_ref": "MATH-C7CH2",
+      "concept_id": "MATH-C7CH2-003",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Apply the skill \"Evaluating Expressions\" to a worked example: choose a representative non-trivial instance and carry out every step, showing the reasoning.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Evaluating Expressions. Grader: award correct if the final result is mathematically sound and the method genuinely uses Evaluating Expressions. Definition for reference: Evaluating an expression means computing its value by applying operations in correct order."
+    },
+    {
+      "question_id": "C7CH2-recall-04",
+      "chapter_ref": "MATH-C7CH2",
+      "concept_id": "MATH-C7CH2-004",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Brackets in Expressions\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Brackets group parts of an expression to be evaluated first.  [Provenance: \"Brackets in Expressions\" — gegp102]"
+    },
+    {
+      "question_id": "C7CH2-application-04",
+      "chapter_ref": "MATH-C7CH2",
+      "concept_id": "MATH-C7CH2-004",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Brackets in Expressions\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Brackets in Expressions. Grader: award correct if the final result is mathematically sound and the method genuinely uses Brackets in Expressions. Definition for reference: Brackets group parts of an expression to be evaluated first."
+    },
+    {
+      "question_id": "C7CH3-recall-01",
+      "chapter_ref": "MATH-C7CH3",
+      "concept_id": "MATH-C7CH3-001",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Decimal Number\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "A decimal number uses a decimal point to represent values smaller than one.  [Provenance: \"PEEK BEYOND THE POINT\" — gegp103]"
+    },
+    {
+      "question_id": "C7CH3-application-01",
+      "chapter_ref": "MATH-C7CH3",
+      "concept_id": "MATH-C7CH3-001",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Decimal Number\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Decimal Number. Grader: award correct if the final result is mathematically sound and the method genuinely uses Decimal Number. Definition for reference: A decimal number uses a decimal point to represent values smaller than one."
+    },
+    {
+      "question_id": "C7CH3-recall-02",
+      "chapter_ref": "MATH-C7CH3",
+      "concept_id": "MATH-C7CH3-002",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Tenths and Hundredths\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Tenths (0.1) and hundredths (0.01) are the first two decimal places.  [Provenance: \"two and seven-tenth centimeters\" — gegp103]"
+    },
+    {
+      "question_id": "C7CH3-application-02",
+      "chapter_ref": "MATH-C7CH3",
+      "concept_id": "MATH-C7CH3-002",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Tenths and Hundredths\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Tenths and Hundredths. Grader: award correct if the final result is mathematically sound and the method genuinely uses Tenths and Hundredths. Definition for reference: Tenths (0.1) and hundredths (0.01) are the first two decimal places."
+    },
+    {
+      "question_id": "C7CH3-recall-03",
+      "chapter_ref": "MATH-C7CH3",
+      "concept_id": "MATH-C7CH3-003",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Comparing Decimals\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Decimals are compared digit by digit from left to right after the decimal point.  [Provenance: \"decimal\" — gegp103]"
+    },
+    {
+      "question_id": "C7CH3-application-03",
+      "chapter_ref": "MATH-C7CH3",
+      "concept_id": "MATH-C7CH3-003",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Apply the skill \"Comparing Decimals\" to a worked example: choose a representative non-trivial instance and carry out every step, showing the reasoning.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Comparing Decimals. Grader: award correct if the final result is mathematically sound and the method genuinely uses Comparing Decimals. Definition for reference: Decimals are compared digit by digit from left to right after the decimal point."
+    },
+    {
+      "question_id": "C7CH3-recall-04",
+      "chapter_ref": "MATH-C7CH3",
+      "concept_id": "MATH-C7CH3-004",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Decimals on Number Line\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Decimal numbers can be located on a number line by subdividing unit intervals into tenths.  [Provenance: \"represent decimal numbers on the number line\" — gegp103]"
+    },
+    {
+      "question_id": "C7CH3-application-04",
+      "chapter_ref": "MATH-C7CH3",
+      "concept_id": "MATH-C7CH3-004",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Construct and interpret the representation \"Decimals on Number Line\" for a specific case, and state what it reveals.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Decimals on Number Line. Grader: award correct if the final result is mathematically sound and the method genuinely uses Decimals on Number Line. Definition for reference: Decimal numbers can be located on a number line by subdividing unit intervals into tenths."
+    },
+    {
+      "question_id": "C7CH4-recall-01",
+      "chapter_ref": "MATH-C7CH4",
+      "concept_id": "MATH-C7CH4-001",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Variable\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "A variable is a symbol representing an unknown or changing quantity.  [Provenance: \"of Letter-Numbers\" — gegp104]"
+    },
+    {
+      "question_id": "C7CH4-application-01",
+      "chapter_ref": "MATH-C7CH4",
+      "concept_id": "MATH-C7CH4-001",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Variable\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Variable. Grader: award correct if the final result is mathematically sound and the method genuinely uses Variable. Definition for reference: A variable is a symbol representing an unknown or changing quantity."
+    },
+    {
+      "question_id": "C7CH4-recall-02",
+      "chapter_ref": "MATH-C7CH4",
+      "concept_id": "MATH-C7CH4-002",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Algebraic Expression\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "An algebraic expression combines variables and numbers using arithmetic operations.  [Provenance: \"Expressions Using Letter-Numbers\" — gegp104]"
+    },
+    {
+      "question_id": "C7CH4-application-02",
+      "chapter_ref": "MATH-C7CH4",
+      "concept_id": "MATH-C7CH4-002",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Algebraic Expression\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Algebraic Expression. Grader: award correct if the final result is mathematically sound and the method genuinely uses Algebraic Expression. Definition for reference: An algebraic expression combines variables and numbers using arithmetic operations."
+    },
+    {
+      "question_id": "C7CH4-recall-03",
+      "chapter_ref": "MATH-C7CH4",
+      "concept_id": "MATH-C7CH4-003",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Equation\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "An equation states that two expressions are equal.  [Provenance: \"Letter-Numbers\" — gegp104]"
+    },
+    {
+      "question_id": "C7CH4-application-03",
+      "chapter_ref": "MATH-C7CH4",
+      "concept_id": "MATH-C7CH4-003",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Equation\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Equation. Grader: award correct if the final result is mathematically sound and the method genuinely uses Equation. Definition for reference: An equation states that two expressions are equal."
+    },
+    {
+      "question_id": "C7CH4-recall-04",
+      "chapter_ref": "MATH-C7CH4",
+      "concept_id": "MATH-C7CH4-004",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Substitution\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Substitution replaces a variable with a number to evaluate an algebraic expression.  [Provenance: \"for different values of\" — gegp104]"
+    },
+    {
+      "question_id": "C7CH4-application-04",
+      "chapter_ref": "MATH-C7CH4",
+      "concept_id": "MATH-C7CH4-004",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Apply the skill \"Substitution\" to a worked example: choose a representative non-trivial instance and carry out every step, showing the reasoning.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Substitution. Grader: award correct if the final result is mathematically sound and the method genuinely uses Substitution. Definition for reference: Substitution replaces a variable with a number to evaluate an algebraic expression."
+    },
+    {
+      "question_id": "C7CH5-recall-01",
+      "chapter_ref": "MATH-C7CH5",
+      "concept_id": "MATH-C7CH5-001",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Parallel Lines\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Parallel lines lie in the same plane and never intersect.  [Provenance: \"Parallel and Intersecting Lines\" — gegp105]"
+    },
+    {
+      "question_id": "C7CH5-application-01",
+      "chapter_ref": "MATH-C7CH5",
+      "concept_id": "MATH-C7CH5-001",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Parallel Lines\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Parallel Lines. Grader: award correct if the final result is mathematically sound and the method genuinely uses Parallel Lines. Definition for reference: Parallel lines lie in the same plane and never intersect."
+    },
+    {
+      "question_id": "C7CH5-recall-02",
+      "chapter_ref": "MATH-C7CH5",
+      "concept_id": "MATH-C7CH5-002",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Intersecting Lines\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Intersecting lines cross at exactly one point.  [Provenance: \"Intersecting Lines\" — gegp105]"
+    },
+    {
+      "question_id": "C7CH5-application-02",
+      "chapter_ref": "MATH-C7CH5",
+      "concept_id": "MATH-C7CH5-002",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Intersecting Lines\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Intersecting Lines. Grader: award correct if the final result is mathematically sound and the method genuinely uses Intersecting Lines. Definition for reference: Intersecting lines cross at exactly one point."
+    },
+    {
+      "question_id": "C7CH5-recall-03",
+      "chapter_ref": "MATH-C7CH5",
+      "concept_id": "MATH-C7CH5-003",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Transversal\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "A transversal is a line that crosses two or more other lines at distinct points.  [Provenance: \"transversal\" — gegp105]"
+    },
+    {
+      "question_id": "C7CH5-application-03",
+      "chapter_ref": "MATH-C7CH5",
+      "concept_id": "MATH-C7CH5-003",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Transversal\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Transversal. Grader: award correct if the final result is mathematically sound and the method genuinely uses Transversal. Definition for reference: A transversal is a line that crosses two or more other lines at distinct points."
+    },
+    {
+      "question_id": "C7CH5-recall-04",
+      "chapter_ref": "MATH-C7CH5",
+      "concept_id": "MATH-C7CH5-004",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Corresponding Angles\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Corresponding angles formed when a transversal crosses parallel lines are equal.  [Provenance: \"corresponding angles\" — gegp105]"
+    },
+    {
+      "question_id": "C7CH5-application-04",
+      "chapter_ref": "MATH-C7CH5",
+      "concept_id": "MATH-C7CH5-004",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Corresponding Angles\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Corresponding Angles. Grader: award correct if the final result is mathematically sound and the method genuinely uses Corresponding Angles. Definition for reference: Corresponding angles formed when a transversal crosses parallel lines are equal."
+    },
+    {
+      "question_id": "C7CH5-recall-05",
+      "chapter_ref": "MATH-C7CH5",
+      "concept_id": "MATH-C7CH5-005",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Alternate Angles\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Alternate angles on opposite sides of a transversal crossing parallel lines are equal.  [Provenance: \"alternate angles\" — gegp105]"
+    },
+    {
+      "question_id": "C7CH5-application-05",
+      "chapter_ref": "MATH-C7CH5",
+      "concept_id": "MATH-C7CH5-005",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Alternate Angles\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Alternate Angles. Grader: award correct if the final result is mathematically sound and the method genuinely uses Alternate Angles. Definition for reference: Alternate angles on opposite sides of a transversal crossing parallel lines are equal."
+    },
+    {
+      "question_id": "C7CH5-synthesis-01",
+      "chapter_ref": "MATH-C7CH5",
+      "concept_id": "MATH-C7CH5-001",
+      "tier": "synthesis",
+      "source": "jee_pattern",
+      "question_text": "Solve a problem that requires BOTH \"Angle\" (from an earlier chapter) AND \"Parallel Lines\" together. The problem must not be solvable using only one of them. Show the prerequisite step explicitly, then complete the solution.",
+      "options": null,
+      "expected_answer": "A correct solution that first invokes Angle as the prerequisite, then applies Parallel Lines. Grader: award correct only if BOTH concepts are genuinely used and the final answer is sound."
+    },
+    {
+      "question_id": "C7CH6-recall-01",
+      "chapter_ref": "MATH-C7CH6",
+      "concept_id": "MATH-C7CH6-001",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Divisibility\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Divisibility determines whether one number divides another exactly with no remainder.  [Provenance: \"Numbers Tell us Things\" — gegp106]"
+    },
+    {
+      "question_id": "C7CH6-application-01",
+      "chapter_ref": "MATH-C7CH6",
+      "concept_id": "MATH-C7CH6-001",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Divisibility\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Divisibility. Grader: award correct if the final result is mathematically sound and the method genuinely uses Divisibility. Definition for reference: Divisibility determines whether one number divides another exactly with no remainder."
+    },
+    {
+      "question_id": "C7CH6-recall-02",
+      "chapter_ref": "MATH-C7CH6",
+      "concept_id": "MATH-C7CH6-002",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Greatest Common Divisor\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "The GCD (or HCF) is the largest number that divides two numbers exactly.  [Provenance: \"greatest common divisor\" — gegp106]"
+    },
+    {
+      "question_id": "C7CH6-application-02",
+      "chapter_ref": "MATH-C7CH6",
+      "concept_id": "MATH-C7CH6-002",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Greatest Common Divisor\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Greatest Common Divisor. Grader: award correct if the final result is mathematically sound and the method genuinely uses Greatest Common Divisor. Definition for reference: The GCD (or HCF) is the largest number that divides two numbers exactly."
+    },
+    {
+      "question_id": "C7CH6-recall-03",
+      "chapter_ref": "MATH-C7CH6",
+      "concept_id": "MATH-C7CH6-003",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Lowest Common Multiple\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "The LCM is the smallest number divisible by both given numbers.  [Provenance: \"lowest common multiple\" — gegp106]"
+    },
+    {
+      "question_id": "C7CH6-application-03",
+      "chapter_ref": "MATH-C7CH6",
+      "concept_id": "MATH-C7CH6-003",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Lowest Common Multiple\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Lowest Common Multiple. Grader: award correct if the final result is mathematically sound and the method genuinely uses Lowest Common Multiple. Definition for reference: The LCM is the smallest number divisible by both given numbers."
+    },
+    {
+      "question_id": "C7CH6-recall-04",
+      "chapter_ref": "MATH-C7CH6",
+      "concept_id": "MATH-C7CH6-004",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Cryptarithmetic\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Cryptarithmetic puzzles replace digits with letters to create arithmetic problems.  [Provenance: \"number puzzles\" — gegp106]"
+    },
+    {
+      "question_id": "C7CH7-recall-01",
+      "chapter_ref": "MATH-C7CH7",
+      "concept_id": "MATH-C7CH7-001",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Triangle\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "A triangle is the simplest polygon, formed by three line segments.  [Provenance: \"A triangle is the simplest polygon\" — gegp107]"
+    },
+    {
+      "question_id": "C7CH7-application-01",
+      "chapter_ref": "MATH-C7CH7",
+      "concept_id": "MATH-C7CH7-001",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Triangle\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Triangle. Grader: award correct if the final result is mathematically sound and the method genuinely uses Triangle. Definition for reference: A triangle is the simplest polygon, formed by three line segments."
+    },
+    {
+      "question_id": "C7CH7-recall-02",
+      "chapter_ref": "MATH-C7CH7",
+      "concept_id": "MATH-C7CH7-002",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Angle Sum Property of Triangle\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "The three angles of any triangle always sum to 180 degrees.  [Provenance: \"sum of angles of a triangle\" — gegp107]"
+    },
+    {
+      "question_id": "C7CH7-application-02",
+      "chapter_ref": "MATH-C7CH7",
+      "concept_id": "MATH-C7CH7-002",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Use the principle \"Angle Sum Property of Triangle\" to solve a problem that cannot be solved without it; show where the principle is invoked.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Angle Sum Property of Triangle. Grader: award correct if the final result is mathematically sound and the method genuinely uses Angle Sum Property of Triangle. Definition for reference: The three angles of any triangle always sum to 180 degrees."
+    },
+    {
+      "question_id": "C7CH7-recall-03",
+      "chapter_ref": "MATH-C7CH7",
+      "concept_id": "MATH-C7CH7-003",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Types of Triangles\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Triangles are classified by sides (equilateral, isosceles, scalene) and by angles.  [Provenance: \"types of triangles\" — gegp107]"
+    },
+    {
+      "question_id": "C7CH7-application-03",
+      "chapter_ref": "MATH-C7CH7",
+      "concept_id": "MATH-C7CH7-003",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Classify three distinct examples under \"Types of Triangles\", justifying each classification against the defining criteria.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Types of Triangles. Grader: award correct if the final result is mathematically sound and the method genuinely uses Types of Triangles. Definition for reference: Triangles are classified by sides (equilateral, isosceles, scalene) and by angles."
+    },
+    {
+      "question_id": "C7CH7-recall-04",
+      "chapter_ref": "MATH-C7CH7",
+      "concept_id": "MATH-C7CH7-004",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Exterior Angle of Triangle\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "The exterior angle of a triangle equals the sum of the two non-adjacent interior angles.  [Provenance: \"exterior angle of a triangle\" — gegp107]"
+    },
+    {
+      "question_id": "C7CH7-application-04",
+      "chapter_ref": "MATH-C7CH7",
+      "concept_id": "MATH-C7CH7-004",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Use the principle \"Exterior Angle of Triangle\" to solve a problem that cannot be solved without it; show where the principle is invoked.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Exterior Angle of Triangle. Grader: award correct if the final result is mathematically sound and the method genuinely uses Exterior Angle of Triangle. Definition for reference: The exterior angle of a triangle equals the sum of the two non-adjacent interior angles."
+    },
+    {
+      "question_id": "C7CH8-recall-01",
+      "chapter_ref": "MATH-C7CH8",
+      "concept_id": "MATH-C7CH8-001",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Multiplication of Fractions\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Multiply fractions by multiplying numerators together and denominators together.  [Provenance: \"Multiplication of Fractions\" — gegp108]"
+    },
+    {
+      "question_id": "C7CH8-application-01",
+      "chapter_ref": "MATH-C7CH8",
+      "concept_id": "MATH-C7CH8-001",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Execute the procedure \"Multiplication of Fractions\" fully on a representative case, justifying each step.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Multiplication of Fractions. Grader: award correct if the final result is mathematically sound and the method genuinely uses Multiplication of Fractions. Definition for reference: Multiply fractions by multiplying numerators together and denominators together."
+    },
+    {
+      "question_id": "C7CH8-recall-02",
+      "chapter_ref": "MATH-C7CH8",
+      "concept_id": "MATH-C7CH8-002",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Division of Fractions\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "To divide by a fraction, multiply by its reciprocal.  [Provenance: \"Division of Fractions\" — gegp108]"
+    },
+    {
+      "question_id": "C7CH8-application-02",
+      "chapter_ref": "MATH-C7CH8",
+      "concept_id": "MATH-C7CH8-002",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Execute the procedure \"Division of Fractions\" fully on a representative case, justifying each step.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Division of Fractions. Grader: award correct if the final result is mathematically sound and the method genuinely uses Division of Fractions. Definition for reference: To divide by a fraction, multiply by its reciprocal."
+    },
+    {
+      "question_id": "C7CH8-recall-03",
+      "chapter_ref": "MATH-C7CH8",
+      "concept_id": "MATH-C7CH8-003",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Reciprocal\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "The reciprocal of a/b is b/a; a fraction times its reciprocal equals 1.  [Provenance: \"reciprocal\" — gegp108]"
+    },
+    {
+      "question_id": "C7CH8-application-03",
+      "chapter_ref": "MATH-C7CH8",
+      "concept_id": "MATH-C7CH8-003",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Reciprocal\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Reciprocal. Grader: award correct if the final result is mathematically sound and the method genuinely uses Reciprocal. Definition for reference: The reciprocal of a/b is b/a; a fraction times its reciprocal equals 1."
+    },
+    {
+      "question_id": "C7CH8-recall-04",
+      "chapter_ref": "MATH-C7CH8",
+      "concept_id": "MATH-C7CH8-004",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Fraction of a Fraction\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Finding a fraction of a fraction means multiplying the two fractions.  [Provenance: \"fraction of a fraction\" — gegp108]"
+    },
+    {
+      "question_id": "C7CH8-application-04",
+      "chapter_ref": "MATH-C7CH8",
+      "concept_id": "MATH-C7CH8-004",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Fraction of a Fraction\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Fraction of a Fraction. Grader: award correct if the final result is mathematically sound and the method genuinely uses Fraction of a Fraction. Definition for reference: Finding a fraction of a fraction means multiplying the two fractions."
+    },
+    {
+      "question_id": "C7CH8-synthesis-01",
+      "chapter_ref": "MATH-C7CH8",
+      "concept_id": "MATH-C7CH8-001",
+      "tier": "synthesis",
+      "source": "jee_pattern",
+      "question_text": "Solve a problem that requires BOTH \"Fraction\" (from an earlier chapter) AND \"Multiplication of Fractions\" together. The problem must not be solvable using only one of them. Show the prerequisite step explicitly, then complete the solution.",
+      "options": null,
+      "expected_answer": "A correct solution that first invokes Fraction as the prerequisite, then applies Multiplication of Fractions. Grader: award correct only if BOTH concepts are genuinely used and the final answer is sound."
+    },
+    {
+      "question_id": "C7CH9-recall-01",
+      "chapter_ref": "MATH-C7CH9",
+      "concept_id": "MATH-C7CH9-001",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Congruence\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Two figures are congruent if they have exactly the same shape and size.  [Provenance: \"Geometric Twins\" — gegp201]"
+    },
+    {
+      "question_id": "C7CH9-application-01",
+      "chapter_ref": "MATH-C7CH9",
+      "concept_id": "MATH-C7CH9-001",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Congruence\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Congruence. Grader: award correct if the final result is mathematically sound and the method genuinely uses Congruence. Definition for reference: Two figures are congruent if they have exactly the same shape and size."
+    },
+    {
+      "question_id": "C7CH9-recall-02",
+      "chapter_ref": "MATH-C7CH9",
+      "concept_id": "MATH-C7CH9-002",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Congruence of Triangles\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Two triangles are congruent if corresponding sides and angles are equal.  [Provenance: \"congruent triangles\" — gegp201]"
+    },
+    {
+      "question_id": "C7CH9-application-02",
+      "chapter_ref": "MATH-C7CH9",
+      "concept_id": "MATH-C7CH9-002",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Use the principle \"Congruence of Triangles\" to solve a problem that cannot be solved without it; show where the principle is invoked.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Congruence of Triangles. Grader: award correct if the final result is mathematically sound and the method genuinely uses Congruence of Triangles. Definition for reference: Two triangles are congruent if corresponding sides and angles are equal."
+    },
+    {
+      "question_id": "C7CH9-recall-03",
+      "chapter_ref": "MATH-C7CH9",
+      "concept_id": "MATH-C7CH9-003",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"SSS Congruence Rule\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "SSS: two triangles are congruent if all three pairs of corresponding sides are equal.  [Provenance: \"If two triangles have the same sidelengths, then they are congruent. We call this the SSS (Side Side Side) condition for congruence.\" — gegp201]"
+    },
+    {
+      "question_id": "C7CH9-application-03",
+      "chapter_ref": "MATH-C7CH9",
+      "concept_id": "MATH-C7CH9-003",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Use the principle \"SSS Congruence Rule\" to solve a problem that cannot be solved without it; show where the principle is invoked.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on SSS Congruence Rule. Grader: award correct if the final result is mathematically sound and the method genuinely uses SSS Congruence Rule. Definition for reference: SSS: two triangles are congruent if all three pairs of corresponding sides are equal."
+    }
+  ]
+}

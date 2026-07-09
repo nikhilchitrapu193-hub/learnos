@@ -1,0 +1,1262 @@
+{
+  "grade": 12,
+  "generated_at": "2026-07-09",
+  "count": 125,
+  "tier_breakdown": {
+    "recall": 58,
+    "application": 58,
+    "synthesis": 9
+  },
+  "questions": [
+    {
+      "question_id": "C12CH01-recall-01",
+      "chapter_ref": "MATH-C12CH01",
+      "concept_id": "MATH-C12CH01-001",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Types of Relations\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Classification of relations in a set, including empty, universal, reflexive, symmetric, and transitive relations.  [Provenance: \"A relation R in a set A is called _empty relation_ , if no element of A is related to any element of A\" — lemh101]"
+    },
+    {
+      "question_id": "C12CH01-application-01",
+      "chapter_ref": "MATH-C12CH01",
+      "concept_id": "MATH-C12CH01-001",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Classify three distinct examples under \"Types of Relations\", justifying each classification against the defining criteria.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Types of Relations. Grader: award correct if the final result is mathematically sound and the method genuinely uses Types of Relations. Definition for reference: Classification of relations in a set, including empty, universal, reflexive, symmetric, and transitive relations."
+    },
+    {
+      "question_id": "C12CH01-recall-02",
+      "chapter_ref": "MATH-C12CH01",
+      "concept_id": "MATH-C12CH01-002",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Equivalence Relation\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "A relation that is reflexive, symmetric, and transitive.  [Provenance: \"A relation R in a set A is said to be an _equivalence relation_ if R is reflexive, symmetric and transitive\" — lemh101]"
+    },
+    {
+      "question_id": "C12CH01-application-02",
+      "chapter_ref": "MATH-C12CH01",
+      "concept_id": "MATH-C12CH01-002",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Equivalence Relation\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Equivalence Relation. Grader: award correct if the final result is mathematically sound and the method genuinely uses Equivalence Relation. Definition for reference: A relation that is reflexive, symmetric, and transitive."
+    },
+    {
+      "question_id": "C12CH01-recall-03",
+      "chapter_ref": "MATH-C12CH01",
+      "concept_id": "MATH-C12CH01-003",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"One-One and Onto Functions\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Types of functions: one-one (injective), onto (surjective), and bijective.  [Provenance: \"A function _f_ : X â Y is defined to be _one-one_ (or _injective_ ), if the images of distinct elements of X under _f_ are distinct\" — lemh101]"
+    },
+    {
+      "question_id": "C12CH01-application-03",
+      "chapter_ref": "MATH-C12CH01",
+      "concept_id": "MATH-C12CH01-003",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Classify three distinct examples under \"One-One and Onto Functions\", justifying each classification against the defining criteria.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on One-One and Onto Functions. Grader: award correct if the final result is mathematically sound and the method genuinely uses One-One and Onto Functions. Definition for reference: Types of functions: one-one (injective), onto (surjective), and bijective."
+    },
+    {
+      "question_id": "C12CH01-recall-04",
+      "chapter_ref": "MATH-C12CH01",
+      "concept_id": "MATH-C12CH01-004",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Onto (Surjective) Function\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "A function where every element of the codomain is an image of some element of the domain.  [Provenance: \"A function _f_ : X â Y is said to be _onto_ (or _surjective_ ), if every element of Y is the image of some element of X under _f_\" — lemh101]"
+    },
+    {
+      "question_id": "C12CH01-application-04",
+      "chapter_ref": "MATH-C12CH01",
+      "concept_id": "MATH-C12CH01-004",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Onto (Surjective) Function\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Onto (Surjective) Function. Grader: award correct if the final result is mathematically sound and the method genuinely uses Onto (Surjective) Function. Definition for reference: A function where every element of the codomain is an image of some element of the domain."
+    },
+    {
+      "question_id": "C12CH01-recall-05",
+      "chapter_ref": "MATH-C12CH01",
+      "concept_id": "MATH-C12CH01-005",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Composition of Functions\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "The function gof formed by applying f then g.  [Provenance: \"Let _f_ : A â B and _g_ : B â C be two functions. Then the composition of _f_ and _g_ , denoted by _gof_\" — lemh101]"
+    },
+    {
+      "question_id": "C12CH01-application-05",
+      "chapter_ref": "MATH-C12CH01",
+      "concept_id": "MATH-C12CH01-005",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Execute the procedure \"Composition of Functions\" fully on a representative case, justifying each step.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Composition of Functions. Grader: award correct if the final result is mathematically sound and the method genuinely uses Composition of Functions. Definition for reference: The function gof formed by applying f then g."
+    },
+    {
+      "question_id": "C12CH01-recall-06",
+      "chapter_ref": "MATH-C12CH01",
+      "concept_id": "MATH-C12CH01-006",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Invertible Function\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "A function that has an inverse g such that gof and fog are identity functions.  [Provenance: \"A function _f_ : X â Y is defined to be _invertible_ , if there exists a function _g_ : Y â X such that _gof_ = IX and _fog_ = IY\" — lemh101]"
+    },
+    {
+      "question_id": "C12CH01-application-06",
+      "chapter_ref": "MATH-C12CH01",
+      "concept_id": "MATH-C12CH01-006",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Invertible Function\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Invertible Function. Grader: award correct if the final result is mathematically sound and the method genuinely uses Invertible Function. Definition for reference: A function that has an inverse g such that gof and fog are identity functions."
+    },
+    {
+      "question_id": "C12CH02-recall-01",
+      "chapter_ref": "MATH-C12CH02",
+      "concept_id": "MATH-C12CH02-001",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Inverse Trigonometric Function\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Functions defined as inverses of trigonometric functions on restricted domains.  [Provenance: \"we shall study about the restrictions on domains and ranges of trigonometric functions which ensure the existence of their inverses\" — lemh102]"
+    },
+    {
+      "question_id": "C12CH02-application-01",
+      "chapter_ref": "MATH-C12CH02",
+      "concept_id": "MATH-C12CH02-001",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Inverse Trigonometric Function\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Inverse Trigonometric Function. Grader: award correct if the final result is mathematically sound and the method genuinely uses Inverse Trigonometric Function. Definition for reference: Functions defined as inverses of trigonometric functions on restricted domains."
+    },
+    {
+      "question_id": "C12CH02-recall-02",
+      "chapter_ref": "MATH-C12CH02",
+      "concept_id": "MATH-C12CH02-002",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Domain and Range Restrictions for Inverse Trig Functions\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Restricting domains of trig functions to make them bijective, defining principal value branches.  [Provenance: \"If we restrict the domain of cosine function to [0, Ï], then it becomes one-one and onto\" — lemh102]"
+    },
+    {
+      "question_id": "C12CH02-application-02",
+      "chapter_ref": "MATH-C12CH02",
+      "concept_id": "MATH-C12CH02-002",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Use the principle \"Domain and Range Restrictions for Inverse Trig Functions\" to solve a problem that cannot be solved without it; show where the principle is invoked.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Domain and Range Restrictions for Inverse Trig Functions. Grader: award correct if the final result is mathematically sound and the method genuinely uses Domain and Range Restrictions for Inverse Trig Functions. Definition for reference: Restricting domains of trig functions to make them bijective, defining principal value branches."
+    },
+    {
+      "question_id": "C12CH02-recall-03",
+      "chapter_ref": "MATH-C12CH02",
+      "concept_id": "MATH-C12CH02-003",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Properties of Inverse Trigonometric Functions\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Identities and relationships among inverse trigonometric functions.  [Provenance: \"Properties of Inverse Trigonometric Functions\" — lemh102]"
+    },
+    {
+      "question_id": "C12CH02-application-03",
+      "chapter_ref": "MATH-C12CH02",
+      "concept_id": "MATH-C12CH02-003",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Use the principle \"Properties of Inverse Trigonometric Functions\" to solve a problem that cannot be solved without it; show where the principle is invoked.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Properties of Inverse Trigonometric Functions. Grader: award correct if the final result is mathematically sound and the method genuinely uses Properties of Inverse Trigonometric Functions. Definition for reference: Identities and relationships among inverse trigonometric functions."
+    },
+    {
+      "question_id": "C12CH02-synthesis-01",
+      "chapter_ref": "MATH-C12CH02",
+      "concept_id": "MATH-C12CH02-001",
+      "tier": "synthesis",
+      "source": "jee_pattern",
+      "question_text": "Solve a problem that requires BOTH \"Trigonometric Functions\" (from an earlier chapter) AND \"Inverse Trigonometric Function\" together. The problem must not be solvable using only one of them. Show the prerequisite step explicitly, then complete the solution.",
+      "options": null,
+      "expected_answer": "A correct solution that first invokes Trigonometric Functions as the prerequisite, then applies Inverse Trigonometric Function. Grader: award correct only if BOTH concepts are genuinely used and the final answer is sound."
+    },
+    {
+      "question_id": "C12CH03-recall-01",
+      "chapter_ref": "MATH-C12CH03",
+      "concept_id": "MATH-C12CH03-001",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Matrix\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "An ordered rectangular array of numbers or functions.  [Provenance: \"A _matrix_ is an ordered rectangular array of numbers or functions\" — lemh103]"
+    },
+    {
+      "question_id": "C12CH03-application-01",
+      "chapter_ref": "MATH-C12CH03",
+      "concept_id": "MATH-C12CH03-001",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Matrix\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Matrix. Grader: award correct if the final result is mathematically sound and the method genuinely uses Matrix. Definition for reference: An ordered rectangular array of numbers or functions."
+    },
+    {
+      "question_id": "C12CH03-recall-02",
+      "chapter_ref": "MATH-C12CH03",
+      "concept_id": "MATH-C12CH03-002",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Equality of Matrices\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Two matrices are equal if they have the same order and corresponding elements are equal.  [Provenance: \"Two matrices A = [ _aij_ ] and B = [ _bij_ ] are said to be equal if\" — lemh103]"
+    },
+    {
+      "question_id": "C12CH03-application-02",
+      "chapter_ref": "MATH-C12CH03",
+      "concept_id": "MATH-C12CH03-002",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Use the principle \"Equality of Matrices\" to solve a problem that cannot be solved without it; show where the principle is invoked.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Equality of Matrices. Grader: award correct if the final result is mathematically sound and the method genuinely uses Equality of Matrices. Definition for reference: Two matrices are equal if they have the same order and corresponding elements are equal."
+    },
+    {
+      "question_id": "C12CH03-recall-03",
+      "chapter_ref": "MATH-C12CH03",
+      "concept_id": "MATH-C12CH03-003",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Operations on Matrices\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Addition, scalar multiplication, and multiplication of matrices.  [Provenance: \"Operations on Matrices\" — lemh103]"
+    },
+    {
+      "question_id": "C12CH03-application-03",
+      "chapter_ref": "MATH-C12CH03",
+      "concept_id": "MATH-C12CH03-003",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Execute the procedure \"Operations on Matrices\" fully on a representative case, justifying each step.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Operations on Matrices. Grader: award correct if the final result is mathematically sound and the method genuinely uses Operations on Matrices. Definition for reference: Addition, scalar multiplication, and multiplication of matrices."
+    },
+    {
+      "question_id": "C12CH03-recall-04",
+      "chapter_ref": "MATH-C12CH03",
+      "concept_id": "MATH-C12CH03-004",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Transpose of a Matrix\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "The matrix obtained by interchanging rows and columns.  [Provenance: \"the matrix obtained by interchanging the rows and columns of A is called the _transpose_ of A\" — lemh103]"
+    },
+    {
+      "question_id": "C12CH03-application-04",
+      "chapter_ref": "MATH-C12CH03",
+      "concept_id": "MATH-C12CH03-004",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Transpose of a Matrix\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Transpose of a Matrix. Grader: award correct if the final result is mathematically sound and the method genuinely uses Transpose of a Matrix. Definition for reference: The matrix obtained by interchanging rows and columns."
+    },
+    {
+      "question_id": "C12CH03-recall-05",
+      "chapter_ref": "MATH-C12CH03",
+      "concept_id": "MATH-C12CH03-005",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Symmetric and Skew Symmetric Matrices\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "A matrix is symmetric if A'=A and skew symmetric if A'=-A.  [Provenance: \"A square matrix A = [ _aij_ ] is said to be _symmetric_ if Aâ² = A\" — lemh103]"
+    },
+    {
+      "question_id": "C12CH03-application-05",
+      "chapter_ref": "MATH-C12CH03",
+      "concept_id": "MATH-C12CH03-005",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Symmetric and Skew Symmetric Matrices\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Symmetric and Skew Symmetric Matrices. Grader: award correct if the final result is mathematically sound and the method genuinely uses Symmetric and Skew Symmetric Matrices. Definition for reference: A matrix is symmetric if A'=A and skew symmetric if A'=-A."
+    },
+    {
+      "question_id": "C12CH03-recall-06",
+      "chapter_ref": "MATH-C12CH03",
+      "concept_id": "MATH-C12CH03-006",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Invertible Matrix\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "A square matrix A is invertible if there exists B with AB=BA=I.  [Provenance: \"there exists another square matrix B of the same order _m_ , such that AB = BA = I, then B is called the _inverse_ matrix of A\" — lemh103]"
+    },
+    {
+      "question_id": "C12CH03-application-06",
+      "chapter_ref": "MATH-C12CH03",
+      "concept_id": "MATH-C12CH03-006",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Invertible Matrix\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Invertible Matrix. Grader: award correct if the final result is mathematically sound and the method genuinely uses Invertible Matrix. Definition for reference: A square matrix A is invertible if there exists B with AB=BA=I."
+    },
+    {
+      "question_id": "C12CH04-recall-01",
+      "chapter_ref": "MATH-C12CH04",
+      "concept_id": "MATH-C12CH04-001",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Determinant of a Matrix\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "A number associated with every square matrix.  [Provenance: \"To every square matrix A = [ _aij_ ] of order _n_ , we can associate a number (real or complex) called determinant of the square matrix A\" — lemh104]"
+    },
+    {
+      "question_id": "C12CH04-application-01",
+      "chapter_ref": "MATH-C12CH04",
+      "concept_id": "MATH-C12CH04-001",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Determinant of a Matrix\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Determinant of a Matrix. Grader: award correct if the final result is mathematically sound and the method genuinely uses Determinant of a Matrix. Definition for reference: A number associated with every square matrix."
+    },
+    {
+      "question_id": "C12CH04-recall-02",
+      "chapter_ref": "MATH-C12CH04",
+      "concept_id": "MATH-C12CH04-002",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Minors and Cofactors\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "The minor is the sub-determinant deleting a row and column; the cofactor adds a sign.  [Provenance: \"Minor of an element _aij_ of a determinant is the determinant obtained by deleting its _i_ th row and _j_ th column\" — lemh104]"
+    },
+    {
+      "question_id": "C12CH04-application-02",
+      "chapter_ref": "MATH-C12CH04",
+      "concept_id": "MATH-C12CH04-002",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Minors and Cofactors\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Minors and Cofactors. Grader: award correct if the final result is mathematically sound and the method genuinely uses Minors and Cofactors. Definition for reference: The minor is the sub-determinant deleting a row and column; the cofactor adds a sign."
+    },
+    {
+      "question_id": "C12CH04-recall-03",
+      "chapter_ref": "MATH-C12CH04",
+      "concept_id": "MATH-C12CH04-003",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Adjoint of a Matrix\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "The transpose of the cofactor matrix.  [Provenance: \"The adjoint of a square matrix A = [ _aij_ ] _n_ Ã _n_ is defined as the transpose of the matrix [A _ij_ ] _n_ Ã _n_ , where A _ij_ is the cofactor\" — lemh104]"
+    },
+    {
+      "question_id": "C12CH04-application-03",
+      "chapter_ref": "MATH-C12CH04",
+      "concept_id": "MATH-C12CH04-003",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Adjoint of a Matrix\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Adjoint of a Matrix. Grader: award correct if the final result is mathematically sound and the method genuinely uses Adjoint of a Matrix. Definition for reference: The transpose of the cofactor matrix."
+    },
+    {
+      "question_id": "C12CH04-recall-04",
+      "chapter_ref": "MATH-C12CH04",
+      "concept_id": "MATH-C12CH04-004",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Singular and Non-Singular Matrix\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "A matrix is singular if its determinant is zero, non-singular otherwise.  [Provenance: \"A square matrix A is said to be singular if A = 0\" — lemh104]"
+    },
+    {
+      "question_id": "C12CH04-application-04",
+      "chapter_ref": "MATH-C12CH04",
+      "concept_id": "MATH-C12CH04-004",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Singular and Non-Singular Matrix\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Singular and Non-Singular Matrix. Grader: award correct if the final result is mathematically sound and the method genuinely uses Singular and Non-Singular Matrix. Definition for reference: A matrix is singular if its determinant is zero, non-singular otherwise."
+    },
+    {
+      "question_id": "C12CH04-recall-05",
+      "chapter_ref": "MATH-C12CH04",
+      "concept_id": "MATH-C12CH04-005",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Solving a System of Linear Equations Using Matrices\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Using the matrix inverse to solve systems of linear equations, classified as consistent or inconsistent.  [Provenance: \"A system of equations is said to be _consistent_ if its solution (one or more) exists\" — lemh104]"
+    },
+    {
+      "question_id": "C12CH04-application-05",
+      "chapter_ref": "MATH-C12CH04",
+      "concept_id": "MATH-C12CH04-005",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Execute the procedure \"Solving a System of Linear Equations Using Matrices\" fully on a representative case, justifying each step.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Solving a System of Linear Equations Using Matrices. Grader: award correct if the final result is mathematically sound and the method genuinely uses Solving a System of Linear Equations Using Matrices. Definition for reference: Using the matrix inverse to solve systems of linear equations, classified as consistent or inconsistent."
+    },
+    {
+      "question_id": "C12CH05-recall-01",
+      "chapter_ref": "MATH-C12CH05",
+      "concept_id": "MATH-C12CH05-001",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Continuity of a Function\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "A function continuous at every point in its domain.  [Provenance: \"A real function _f_ is said to be continuous if it is continuous at every point in the domain of _f_\" — lemh105]"
+    },
+    {
+      "question_id": "C12CH05-application-01",
+      "chapter_ref": "MATH-C12CH05",
+      "concept_id": "MATH-C12CH05-001",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Continuity of a Function\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Continuity of a Function. Grader: award correct if the final result is mathematically sound and the method genuinely uses Continuity of a Function. Definition for reference: A function continuous at every point in its domain."
+    },
+    {
+      "question_id": "C12CH05-recall-02",
+      "chapter_ref": "MATH-C12CH05",
+      "concept_id": "MATH-C12CH05-002",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Differentiability\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "The property of a function having a derivative at each point of its domain.  [Provenance: \"Suppose _f_ is a real function on a subset of the real numbers and let _c_ be a point in the domain of _f_ . Then _f_ is continuous at _c_ if\" — lemh105]"
+    },
+    {
+      "question_id": "C12CH05-application-02",
+      "chapter_ref": "MATH-C12CH05",
+      "concept_id": "MATH-C12CH05-002",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Differentiability\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Differentiability. Grader: award correct if the final result is mathematically sound and the method genuinely uses Differentiability. Definition for reference: The property of a function having a derivative at each point of its domain."
+    },
+    {
+      "question_id": "C12CH05-recall-03",
+      "chapter_ref": "MATH-C12CH05",
+      "concept_id": "MATH-C12CH05-003",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Logarithmic Differentiation\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "A technique using logarithms to differentiate products, quotients, and powers.  [Provenance: \"by logarithmic differentiation\" — lemh105]"
+    },
+    {
+      "question_id": "C12CH05-application-03",
+      "chapter_ref": "MATH-C12CH05",
+      "concept_id": "MATH-C12CH05-003",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Execute the procedure \"Logarithmic Differentiation\" fully on a representative case, justifying each step.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Logarithmic Differentiation. Grader: award correct if the final result is mathematically sound and the method genuinely uses Logarithmic Differentiation. Definition for reference: A technique using logarithms to differentiate products, quotients, and powers."
+    },
+    {
+      "question_id": "C12CH05-recall-04",
+      "chapter_ref": "MATH-C12CH05",
+      "concept_id": "MATH-C12CH05-004",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Derivatives of Functions in Parametric Form\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Differentiating functions where x and y are expressed via a parameter t.  [Provenance: \"a relation expressed between two variables _x_ and _y_ in the form _x_ = _f_ ( _t_ ), _y_ = _g_ ( _t_ ) is said to be parametric form with _t_ as a parameter\" — lemh105]"
+    },
+    {
+      "question_id": "C12CH05-application-04",
+      "chapter_ref": "MATH-C12CH05",
+      "concept_id": "MATH-C12CH05-004",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Execute the procedure \"Derivatives of Functions in Parametric Form\" fully on a representative case, justifying each step.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Derivatives of Functions in Parametric Form. Grader: award correct if the final result is mathematically sound and the method genuinely uses Derivatives of Functions in Parametric Form. Definition for reference: Differentiating functions where x and y are expressed via a parameter t."
+    },
+    {
+      "question_id": "C12CH05-recall-05",
+      "chapter_ref": "MATH-C12CH05",
+      "concept_id": "MATH-C12CH05-005",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Second Order Derivative\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "The derivative of the first derivative.  [Provenance: \"The second order derivative of _f_ ( _x_ ) is denoted by _f_ â³( _x_ )\" — lemh105]"
+    },
+    {
+      "question_id": "C12CH05-application-05",
+      "chapter_ref": "MATH-C12CH05",
+      "concept_id": "MATH-C12CH05-005",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Second Order Derivative\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Second Order Derivative. Grader: award correct if the final result is mathematically sound and the method genuinely uses Second Order Derivative. Definition for reference: The derivative of the first derivative."
+    },
+    {
+      "question_id": "C12CH05-synthesis-01",
+      "chapter_ref": "MATH-C12CH05",
+      "concept_id": "MATH-C12CH05-001",
+      "tier": "synthesis",
+      "source": "jee_pattern",
+      "question_text": "Solve a problem that requires BOTH \"Function\" (from an earlier chapter) AND \"Continuity of a Function\" together. The problem must not be solvable using only one of them. Show the prerequisite step explicitly, then complete the solution.",
+      "options": null,
+      "expected_answer": "A correct solution that first invokes Function as the prerequisite, then applies Continuity of a Function. Grader: award correct only if BOTH concepts are genuinely used and the final answer is sound."
+    },
+    {
+      "question_id": "C12CH05-synthesis-02",
+      "chapter_ref": "MATH-C12CH05",
+      "concept_id": "MATH-C12CH05-002",
+      "tier": "synthesis",
+      "source": "jee_pattern",
+      "question_text": "Solve a problem that requires BOTH \"Derivative of a Function\" (from an earlier chapter) AND \"Differentiability\" together. The problem must not be solvable using only one of them. Show the prerequisite step explicitly, then complete the solution.",
+      "options": null,
+      "expected_answer": "A correct solution that first invokes Derivative of a Function as the prerequisite, then applies Differentiability. Grader: award correct only if BOTH concepts are genuinely used and the final answer is sound."
+    },
+    {
+      "question_id": "C12CH06-recall-01",
+      "chapter_ref": "MATH-C12CH06",
+      "concept_id": "MATH-C12CH06-001",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Rate of Change of Quantities\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Using the derivative to measure how one quantity changes with respect to another.  [Provenance: \"we will learn how the derivative can be used (i) to determine rate of change of quantities\" — lemh106]"
+    },
+    {
+      "question_id": "C12CH06-application-01",
+      "chapter_ref": "MATH-C12CH06",
+      "concept_id": "MATH-C12CH06-001",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Rate of Change of Quantities\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Rate of Change of Quantities. Grader: award correct if the final result is mathematically sound and the method genuinely uses Rate of Change of Quantities. Definition for reference: Using the derivative to measure how one quantity changes with respect to another."
+    },
+    {
+      "question_id": "C12CH06-recall-02",
+      "chapter_ref": "MATH-C12CH06",
+      "concept_id": "MATH-C12CH06-002",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Increasing and Decreasing Functions\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Functions classified by whether values rise or fall over an interval, determined by derivative sign.  [Provenance: \"Let I be an interval contained in the domain of a real valued function _f_ . Then _f_ is said to be\" — lemh106]"
+    },
+    {
+      "question_id": "C12CH06-application-02",
+      "chapter_ref": "MATH-C12CH06",
+      "concept_id": "MATH-C12CH06-002",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Increasing and Decreasing Functions\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Increasing and Decreasing Functions. Grader: award correct if the final result is mathematically sound and the method genuinely uses Increasing and Decreasing Functions. Definition for reference: Functions classified by whether values rise or fall over an interval, determined by derivative sign."
+    },
+    {
+      "question_id": "C12CH06-recall-03",
+      "chapter_ref": "MATH-C12CH06",
+      "concept_id": "MATH-C12CH06-003",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Maxima and Minima\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Points where a function attains locally largest or smallest values.  [Provenance: \"if _x_ = _c_ is a point of local maxima of _f_ , then the graph of _f_ around _c_ will be as shown\" — lemh106]"
+    },
+    {
+      "question_id": "C12CH06-application-03",
+      "chapter_ref": "MATH-C12CH06",
+      "concept_id": "MATH-C12CH06-003",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Maxima and Minima\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Maxima and Minima. Grader: award correct if the final result is mathematically sound and the method genuinely uses Maxima and Minima. Definition for reference: Points where a function attains locally largest or smallest values."
+    },
+    {
+      "question_id": "C12CH06-recall-04",
+      "chapter_ref": "MATH-C12CH06",
+      "concept_id": "MATH-C12CH06-004",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"First and Second Derivative Tests for Extrema\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Tests using first and second derivatives to identify local maxima and minima.  [Provenance: \"Let _f_ be a function defined on an open interval I. Let _f_ be continuous at a critical point _c_ in I\" — lemh106]"
+    },
+    {
+      "question_id": "C12CH06-application-04",
+      "chapter_ref": "MATH-C12CH06",
+      "concept_id": "MATH-C12CH06-004",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Execute the procedure \"First and Second Derivative Tests for Extrema\" fully on a representative case, justifying each step.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on First and Second Derivative Tests for Extrema. Grader: award correct if the final result is mathematically sound and the method genuinely uses First and Second Derivative Tests for Extrema. Definition for reference: Tests using first and second derivatives to identify local maxima and minima."
+    },
+    {
+      "question_id": "C12CH06-synthesis-01",
+      "chapter_ref": "MATH-C12CH06",
+      "concept_id": "MATH-C12CH06-001",
+      "tier": "synthesis",
+      "source": "jee_pattern",
+      "question_text": "Solve a problem that requires BOTH \"Derivative of a Function\" (from an earlier chapter) AND \"Rate of Change of Quantities\" together. The problem must not be solvable using only one of them. Show the prerequisite step explicitly, then complete the solution.",
+      "options": null,
+      "expected_answer": "A correct solution that first invokes Derivative of a Function as the prerequisite, then applies Rate of Change of Quantities. Grader: award correct only if BOTH concepts are genuinely used and the final answer is sound."
+    },
+    {
+      "question_id": "C12CH07-recall-01",
+      "chapter_ref": "MATH-C12CH07",
+      "concept_id": "MATH-C12CH07-001",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Integration as an Inverse Process of Differentiation\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Integration as the reverse of differentiation, finding a function from its derivative.  [Provenance: \"Integration is the inverse process of differentiation. Instead of differentiating a function, we are given the derivative of a function and asked to find its primitive\" — lemh201]"
+    },
+    {
+      "question_id": "C12CH07-application-01",
+      "chapter_ref": "MATH-C12CH07",
+      "concept_id": "MATH-C12CH07-001",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Integration as an Inverse Process of Differentiation\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Integration as an Inverse Process of Differentiation. Grader: award correct if the final result is mathematically sound and the method genuinely uses Integration as an Inverse Process of Differentiation. Definition for reference: Integration as the reverse of differentiation, finding a function from its derivative."
+    },
+    {
+      "question_id": "C12CH07-recall-02",
+      "chapter_ref": "MATH-C12CH07",
+      "concept_id": "MATH-C12CH07-002",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Integration by Substitution\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "A method of integration by substituting a new variable.  [Provenance: \"This change of variable formula is one of the important tools available to us in the name of integration by substitution\" — lemh201]"
+    },
+    {
+      "question_id": "C12CH07-application-02",
+      "chapter_ref": "MATH-C12CH07",
+      "concept_id": "MATH-C12CH07-002",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Execute the procedure \"Integration by Substitution\" fully on a representative case, justifying each step.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Integration by Substitution. Grader: award correct if the final result is mathematically sound and the method genuinely uses Integration by Substitution. Definition for reference: A method of integration by substituting a new variable."
+    },
+    {
+      "question_id": "C12CH07-recall-03",
+      "chapter_ref": "MATH-C12CH07",
+      "concept_id": "MATH-C12CH07-003",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Integration by Partial Fractions\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Decomposing a rational function into simpler fractions to integrate.  [Provenance: \"It is always possible to write the integrand as a sum of simpler rational functions by a method called partial fraction decomposition\" — lemh201]"
+    },
+    {
+      "question_id": "C12CH07-application-03",
+      "chapter_ref": "MATH-C12CH07",
+      "concept_id": "MATH-C12CH07-003",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Execute the procedure \"Integration by Partial Fractions\" fully on a representative case, justifying each step.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Integration by Partial Fractions. Grader: award correct if the final result is mathematically sound and the method genuinely uses Integration by Partial Fractions. Definition for reference: Decomposing a rational function into simpler fractions to integrate."
+    },
+    {
+      "question_id": "C12CH07-recall-04",
+      "chapter_ref": "MATH-C12CH07",
+      "concept_id": "MATH-C12CH07-004",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Integration by Parts\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "A method to integrate the product of two functions.  [Provenance: \"integration by parts is not applicable to product of functions in all cases\" — lemh201]"
+    },
+    {
+      "question_id": "C12CH07-application-04",
+      "chapter_ref": "MATH-C12CH07",
+      "concept_id": "MATH-C12CH07-004",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Execute the procedure \"Integration by Parts\" fully on a representative case, justifying each step.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Integration by Parts. Grader: award correct if the final result is mathematically sound and the method genuinely uses Integration by Parts. Definition for reference: A method to integrate the product of two functions."
+    },
+    {
+      "question_id": "C12CH07-recall-05",
+      "chapter_ref": "MATH-C12CH07",
+      "concept_id": "MATH-C12CH07-005",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Definite Integral and Fundamental Theorem of Calculus\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "The theorem connecting definite and indefinite integrals.  [Provenance: \"There is a connection, known as the **_Fundamental Theorem of Calculus_** , between indefinite integral and definite integral\" — lemh201]"
+    },
+    {
+      "question_id": "C12CH07-application-05",
+      "chapter_ref": "MATH-C12CH07",
+      "concept_id": "MATH-C12CH07-005",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Use the principle \"Definite Integral and Fundamental Theorem of Calculus\" to solve a problem that cannot be solved without it; show where the principle is invoked.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Definite Integral and Fundamental Theorem of Calculus. Grader: award correct if the final result is mathematically sound and the method genuinely uses Definite Integral and Fundamental Theorem of Calculus. Definition for reference: The theorem connecting definite and indefinite integrals."
+    },
+    {
+      "question_id": "C12CH07-synthesis-01",
+      "chapter_ref": "MATH-C12CH07",
+      "concept_id": "MATH-C12CH07-001",
+      "tier": "synthesis",
+      "source": "jee_pattern",
+      "question_text": "Solve a problem that requires BOTH \"Derivative of a Function\" (from an earlier chapter) AND \"Integration as an Inverse Process of Differentiation\" together. The problem must not be solvable using only one of them. Show the prerequisite step explicitly, then complete the solution.",
+      "options": null,
+      "expected_answer": "A correct solution that first invokes Derivative of a Function as the prerequisite, then applies Integration as an Inverse Process of Differentiation. Grader: award correct only if BOTH concepts are genuinely used and the final answer is sound."
+    },
+    {
+      "question_id": "C12CH08-recall-01",
+      "chapter_ref": "MATH-C12CH08",
+      "concept_id": "MATH-C12CH08-001",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Area Under Simple Curves\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Finding the area between a curve, the x-axis, and two ordinates using definite integrals.  [Provenance: \"we consider the easy and intuitive way of finding the area bounded by the curve _y_ = _f_ ( _x_ ), _x_ -axis and the ordinates _x_ = _a_ and _x_ = _b_\" — lemh202]"
+    },
+    {
+      "question_id": "C12CH08-application-01",
+      "chapter_ref": "MATH-C12CH08",
+      "concept_id": "MATH-C12CH08-001",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Execute the procedure \"Area Under Simple Curves\" fully on a representative case, justifying each step.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Area Under Simple Curves. Grader: award correct if the final result is mathematically sound and the method genuinely uses Area Under Simple Curves. Definition for reference: Finding the area between a curve, the x-axis, and two ordinates using definite integrals."
+    },
+    {
+      "question_id": "C12CH08-recall-02",
+      "chapter_ref": "MATH-C12CH08",
+      "concept_id": "MATH-C12CH08-002",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Area Bounded by a Curve and a Line\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Finding areas of regions bounded by curves and lines using integration.  [Provenance: \"we shall study a specific application of integrals to find the area under simple curves, area between lines and arcs of circles, parabolas and ellipses\" — lemh202]"
+    },
+    {
+      "question_id": "C12CH08-application-02",
+      "chapter_ref": "MATH-C12CH08",
+      "concept_id": "MATH-C12CH08-002",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Execute the procedure \"Area Bounded by a Curve and a Line\" fully on a representative case, justifying each step.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Area Bounded by a Curve and a Line. Grader: award correct if the final result is mathematically sound and the method genuinely uses Area Bounded by a Curve and a Line. Definition for reference: Finding areas of regions bounded by curves and lines using integration."
+    },
+    {
+      "question_id": "C12CH09-recall-01",
+      "chapter_ref": "MATH-C12CH09",
+      "concept_id": "MATH-C12CH09-001",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Differential Equation: Order and Degree\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "An equation involving derivatives; order is the highest derivative, degree its highest power.  [Provenance: \"An equation involving derivatives of the dependent variable with respect to\" — lemh203]"
+    },
+    {
+      "question_id": "C12CH09-application-01",
+      "chapter_ref": "MATH-C12CH09",
+      "concept_id": "MATH-C12CH09-001",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Differential Equation: Order and Degree\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Differential Equation: Order and Degree. Grader: award correct if the final result is mathematically sound and the method genuinely uses Differential Equation: Order and Degree. Definition for reference: An equation involving derivatives; order is the highest derivative, degree its highest power."
+    },
+    {
+      "question_id": "C12CH09-recall-02",
+      "chapter_ref": "MATH-C12CH09",
+      "concept_id": "MATH-C12CH09-002",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Order of a Differential Equation\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "The order of the highest order derivative in the equation.  [Provenance: \"Order of a differential equation is defined as the order of the highest order derivative\" — lemh203]"
+    },
+    {
+      "question_id": "C12CH09-application-02",
+      "chapter_ref": "MATH-C12CH09",
+      "concept_id": "MATH-C12CH09-002",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Order of a Differential Equation\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Order of a Differential Equation. Grader: award correct if the final result is mathematically sound and the method genuinely uses Order of a Differential Equation. Definition for reference: The order of the highest order derivative in the equation."
+    },
+    {
+      "question_id": "C12CH09-recall-03",
+      "chapter_ref": "MATH-C12CH09",
+      "concept_id": "MATH-C12CH09-003",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"General and Particular Solutions of a Differential Equation\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "The general solution contains arbitrary constants; a particular solution fixes them.  [Provenance: \"General and Particular Solutions of a Differential Equation\" — lemh203]"
+    },
+    {
+      "question_id": "C12CH09-application-03",
+      "chapter_ref": "MATH-C12CH09",
+      "concept_id": "MATH-C12CH09-003",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"General and Particular Solutions of a Differential Equation\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on General and Particular Solutions of a Differential Equation. Grader: award correct if the final result is mathematically sound and the method genuinely uses General and Particular Solutions of a Differential Equation. Definition for reference: The general solution contains arbitrary constants; a particular solution fixes them."
+    },
+    {
+      "question_id": "C12CH09-recall-04",
+      "chapter_ref": "MATH-C12CH09",
+      "concept_id": "MATH-C12CH09-004",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Variable Separable Method\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "A method for equations where variables can be separated on each side.  [Provenance: \"the differential equation (1) is said to be of variable separable type\" — lemh203]"
+    },
+    {
+      "question_id": "C12CH09-application-04",
+      "chapter_ref": "MATH-C12CH09",
+      "concept_id": "MATH-C12CH09-004",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Execute the procedure \"Variable Separable Method\" fully on a representative case, justifying each step.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Variable Separable Method. Grader: award correct if the final result is mathematically sound and the method genuinely uses Variable Separable Method. Definition for reference: A method for equations where variables can be separated on each side."
+    },
+    {
+      "question_id": "C12CH09-recall-05",
+      "chapter_ref": "MATH-C12CH09",
+      "concept_id": "MATH-C12CH09-005",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Homogeneous Differential Equations\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Equations solved by substituting y=vx due to homogeneity.  [Provenance: \"To solve a homogeneous differential equation of the type\" — lemh203]"
+    },
+    {
+      "question_id": "C12CH09-application-05",
+      "chapter_ref": "MATH-C12CH09",
+      "concept_id": "MATH-C12CH09-005",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Execute the procedure \"Homogeneous Differential Equations\" fully on a representative case, justifying each step.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Homogeneous Differential Equations. Grader: award correct if the final result is mathematically sound and the method genuinely uses Homogeneous Differential Equations. Definition for reference: Equations solved by substituting y=vx due to homogeneity."
+    },
+    {
+      "question_id": "C12CH09-recall-06",
+      "chapter_ref": "MATH-C12CH09",
+      "concept_id": "MATH-C12CH09-006",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Linear Differential Equations\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "First order equations of the form dy/dx + Py = Q, solved using an integrating factor.  [Provenance: \"is known as a first order linear differential equation\" — lemh203]"
+    },
+    {
+      "question_id": "C12CH09-application-06",
+      "chapter_ref": "MATH-C12CH09",
+      "concept_id": "MATH-C12CH09-006",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Execute the procedure \"Linear Differential Equations\" fully on a representative case, justifying each step.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Linear Differential Equations. Grader: award correct if the final result is mathematically sound and the method genuinely uses Linear Differential Equations. Definition for reference: First order equations of the form dy/dx + Py = Q, solved using an integrating factor."
+    },
+    {
+      "question_id": "C12CH10-recall-01",
+      "chapter_ref": "MATH-C12CH10",
+      "concept_id": "MATH-C12CH10-001",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Vector: Basic Concepts\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "A quantity with both magnitude and direction.  [Provenance: \"A quantity that has magnitude as well as direction is called a vector\" — lemh204]"
+    },
+    {
+      "question_id": "C12CH10-application-01",
+      "chapter_ref": "MATH-C12CH10",
+      "concept_id": "MATH-C12CH10-001",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Vector: Basic Concepts\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Vector: Basic Concepts. Grader: award correct if the final result is mathematically sound and the method genuinely uses Vector: Basic Concepts. Definition for reference: A quantity with both magnitude and direction."
+    },
+    {
+      "question_id": "C12CH10-recall-02",
+      "chapter_ref": "MATH-C12CH10",
+      "concept_id": "MATH-C12CH10-002",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Types of Vectors\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Classification of vectors: zero, unit, coinitial, collinear, equal, negative.  [Provenance: \"Types of Vectors\" — lemh204]"
+    },
+    {
+      "question_id": "C12CH10-application-02",
+      "chapter_ref": "MATH-C12CH10",
+      "concept_id": "MATH-C12CH10-002",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Classify three distinct examples under \"Types of Vectors\", justifying each classification against the defining criteria.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Types of Vectors. Grader: award correct if the final result is mathematically sound and the method genuinely uses Types of Vectors. Definition for reference: Classification of vectors: zero, unit, coinitial, collinear, equal, negative."
+    },
+    {
+      "question_id": "C12CH10-recall-03",
+      "chapter_ref": "MATH-C12CH10",
+      "concept_id": "MATH-C12CH10-003",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Addition of Vectors\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Combining vectors using the triangle or parallelogram law.  [Provenance: \"This is known as the _triangle law of vector addition._\" — lemh204]"
+    },
+    {
+      "question_id": "C12CH10-application-03",
+      "chapter_ref": "MATH-C12CH10",
+      "concept_id": "MATH-C12CH10-003",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Execute the procedure \"Addition of Vectors\" fully on a representative case, justifying each step.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Addition of Vectors. Grader: award correct if the final result is mathematically sound and the method genuinely uses Addition of Vectors. Definition for reference: Combining vectors using the triangle or parallelogram law."
+    },
+    {
+      "question_id": "C12CH10-recall-04",
+      "chapter_ref": "MATH-C12CH10",
+      "concept_id": "MATH-C12CH10-004",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Scalar (Dot) Product of Two Vectors\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "A product of two vectors yielding a scalar, defined via magnitudes and the cosine of the angle.  [Provenance: \"The scalar product of two nonzero vectors , denoted by , is\" — lemh204]"
+    },
+    {
+      "question_id": "C12CH10-application-04",
+      "chapter_ref": "MATH-C12CH10",
+      "concept_id": "MATH-C12CH10-004",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Scalar (Dot) Product of Two Vectors\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Scalar (Dot) Product of Two Vectors. Grader: award correct if the final result is mathematically sound and the method genuinely uses Scalar (Dot) Product of Two Vectors. Definition for reference: A product of two vectors yielding a scalar, defined via magnitudes and the cosine of the angle."
+    },
+    {
+      "question_id": "C12CH10-recall-05",
+      "chapter_ref": "MATH-C12CH10",
+      "concept_id": "MATH-C12CH10-005",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Vector (Cross) Product of Two Vectors\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "A product of two vectors yielding a vector perpendicular to both.  [Provenance: \"The vector product of two nonzero vectors , is denoted by and defined as\" — lemh204]"
+    },
+    {
+      "question_id": "C12CH10-application-05",
+      "chapter_ref": "MATH-C12CH10",
+      "concept_id": "MATH-C12CH10-005",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Vector (Cross) Product of Two Vectors\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Vector (Cross) Product of Two Vectors. Grader: award correct if the final result is mathematically sound and the method genuinely uses Vector (Cross) Product of Two Vectors. Definition for reference: A product of two vectors yielding a vector perpendicular to both."
+    },
+    {
+      "question_id": "C12CH11-recall-01",
+      "chapter_ref": "MATH-C12CH11",
+      "concept_id": "MATH-C12CH11-001",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Direction Cosines and Direction Ratios of a Line\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Cosines of angles a line makes with the axes, and numbers proportional to them.  [Provenance: \"cosine of these angles, namely, cos Î±, cos Î² and cos Î³ are called direction cosines of the directed line L\" — lemh205]"
+    },
+    {
+      "question_id": "C12CH11-application-01",
+      "chapter_ref": "MATH-C12CH11",
+      "concept_id": "MATH-C12CH11-001",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Direction Cosines and Direction Ratios of a Line\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Direction Cosines and Direction Ratios of a Line. Grader: award correct if the final result is mathematically sound and the method genuinely uses Direction Cosines and Direction Ratios of a Line. Definition for reference: Cosines of angles a line makes with the axes, and numbers proportional to them."
+    },
+    {
+      "question_id": "C12CH11-recall-02",
+      "chapter_ref": "MATH-C12CH11",
+      "concept_id": "MATH-C12CH11-002",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Equation of a Line in Space\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Vector and Cartesian equations of a line in three dimensions.  [Provenance: \"vector equation of the line\" — lemh205]"
+    },
+    {
+      "question_id": "C12CH11-application-02",
+      "chapter_ref": "MATH-C12CH11",
+      "concept_id": "MATH-C12CH11-002",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Use the principle \"Equation of a Line in Space\" to solve a problem that cannot be solved without it; show where the principle is invoked.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Equation of a Line in Space. Grader: award correct if the final result is mathematically sound and the method genuinely uses Equation of a Line in Space. Definition for reference: Vector and Cartesian equations of a line in three dimensions."
+    },
+    {
+      "question_id": "C12CH11-recall-03",
+      "chapter_ref": "MATH-C12CH11",
+      "concept_id": "MATH-C12CH11-003",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Angle Between Two Lines\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "The angle between two lines using their direction ratios.  [Provenance: \"angle between them\" — lemh205]"
+    },
+    {
+      "question_id": "C12CH11-application-03",
+      "chapter_ref": "MATH-C12CH11",
+      "concept_id": "MATH-C12CH11-003",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Use the principle \"Angle Between Two Lines\" to solve a problem that cannot be solved without it; show where the principle is invoked.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Angle Between Two Lines. Grader: award correct if the final result is mathematically sound and the method genuinely uses Angle Between Two Lines. Definition for reference: The angle between two lines using their direction ratios."
+    },
+    {
+      "question_id": "C12CH11-recall-04",
+      "chapter_ref": "MATH-C12CH11",
+      "concept_id": "MATH-C12CH11-004",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Shortest Distance Between Two Lines\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "The shortest distance between two skew lines in space.  [Provenance: \"shortest distance between two skew lines\" — lemh205]"
+    },
+    {
+      "question_id": "C12CH11-application-04",
+      "chapter_ref": "MATH-C12CH11",
+      "concept_id": "MATH-C12CH11-004",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Use the principle \"Shortest Distance Between Two Lines\" to solve a problem that cannot be solved without it; show where the principle is invoked.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Shortest Distance Between Two Lines. Grader: award correct if the final result is mathematically sound and the method genuinely uses Shortest Distance Between Two Lines. Definition for reference: The shortest distance between two skew lines in space."
+    },
+    {
+      "question_id": "C12CH11-synthesis-01",
+      "chapter_ref": "MATH-C12CH11",
+      "concept_id": "MATH-C12CH11-001",
+      "tier": "synthesis",
+      "source": "jee_pattern",
+      "question_text": "Solve a problem that requires BOTH \"Distance Between Two Points in Space\" (from an earlier chapter) AND \"Direction Cosines and Direction Ratios of a Line\" together. The problem must not be solvable using only one of them. Show the prerequisite step explicitly, then complete the solution.",
+      "options": null,
+      "expected_answer": "A correct solution that first invokes Distance Between Two Points in Space as the prerequisite, then applies Direction Cosines and Direction Ratios of a Line. Grader: award correct only if BOTH concepts are genuinely used and the final answer is sound."
+    },
+    {
+      "question_id": "C12CH11-synthesis-02",
+      "chapter_ref": "MATH-C12CH11",
+      "concept_id": "MATH-C12CH11-002",
+      "tier": "synthesis",
+      "source": "jee_pattern",
+      "question_text": "Solve a problem that requires BOTH \"Various Forms of the Equation of a Line\" (from an earlier chapter) AND \"Equation of a Line in Space\" together. The problem must not be solvable using only one of them. Show the prerequisite step explicitly, then complete the solution.",
+      "options": null,
+      "expected_answer": "A correct solution that first invokes Various Forms of the Equation of a Line as the prerequisite, then applies Equation of a Line in Space. Grader: award correct only if BOTH concepts are genuinely used and the final answer is sound."
+    },
+    {
+      "question_id": "C12CH12-recall-01",
+      "chapter_ref": "MATH-C12CH12",
+      "concept_id": "MATH-C12CH12-001",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Linear Programming Problem\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "An optimisation problem finding the optimal value of a linear objective function subject to linear constraints.  [Provenance: \"a Linear Programming Problem is one that is concerned with finding the **optimal value** (maximum or minimum value) of  a linear function (called **objective function** )\" — lemh206]"
+    },
+    {
+      "question_id": "C12CH12-application-01",
+      "chapter_ref": "MATH-C12CH12",
+      "concept_id": "MATH-C12CH12-001",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Linear Programming Problem\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Linear Programming Problem. Grader: award correct if the final result is mathematically sound and the method genuinely uses Linear Programming Problem. Definition for reference: An optimisation problem finding the optimal value of a linear objective function subject to linear constraints."
+    },
+    {
+      "question_id": "C12CH12-recall-02",
+      "chapter_ref": "MATH-C12CH12",
+      "concept_id": "MATH-C12CH12-002",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Mathematical Formulation of an LPP\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Translating a real-world optimisation problem into objective function and constraints.  [Provenance: \"Mathematical formulation of the problem\" — lemh206]"
+    },
+    {
+      "question_id": "C12CH12-application-02",
+      "chapter_ref": "MATH-C12CH12",
+      "concept_id": "MATH-C12CH12-002",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Execute the procedure \"Mathematical Formulation of an LPP\" fully on a representative case, justifying each step.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Mathematical Formulation of an LPP. Grader: award correct if the final result is mathematically sound and the method genuinely uses Mathematical Formulation of an LPP. Definition for reference: Translating a real-world optimisation problem into objective function and constraints."
+    },
+    {
+      "question_id": "C12CH12-recall-03",
+      "chapter_ref": "MATH-C12CH12",
+      "concept_id": "MATH-C12CH12-003",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Graphical Method of Solving an LPP\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Solving an LPP by graphing constraints and evaluating the objective at corner points.  [Provenance: \"Graphical method of solving linear programming problems\" — lemh206]"
+    },
+    {
+      "question_id": "C12CH12-application-03",
+      "chapter_ref": "MATH-C12CH12",
+      "concept_id": "MATH-C12CH12-003",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Execute the procedure \"Graphical Method of Solving an LPP\" fully on a representative case, justifying each step.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Graphical Method of Solving an LPP. Grader: award correct if the final result is mathematically sound and the method genuinely uses Graphical Method of Solving an LPP. Definition for reference: Solving an LPP by graphing constraints and evaluating the objective at corner points."
+    },
+    {
+      "question_id": "C12CH12-synthesis-01",
+      "chapter_ref": "MATH-C12CH12",
+      "concept_id": "MATH-C12CH12-001",
+      "tier": "synthesis",
+      "source": "jee_pattern",
+      "question_text": "Solve a problem that requires BOTH \"Linear Inequality in One and Two Variables\" (from an earlier chapter) AND \"Linear Programming Problem\" together. The problem must not be solvable using only one of them. Show the prerequisite step explicitly, then complete the solution.",
+      "options": null,
+      "expected_answer": "A correct solution that first invokes Linear Inequality in One and Two Variables as the prerequisite, then applies Linear Programming Problem. Grader: award correct only if BOTH concepts are genuinely used and the final answer is sound."
+    },
+    {
+      "question_id": "C12CH13-recall-01",
+      "chapter_ref": "MATH-C12CH13",
+      "concept_id": "MATH-C12CH13-001",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Conditional Probability\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "The probability of an event E given that another event F has occurred.  [Provenance: \"the conditional probability of the event E given that F has occurred, i.e. P (E|F) is given by\" — lemh207]"
+    },
+    {
+      "question_id": "C12CH13-application-01",
+      "chapter_ref": "MATH-C12CH13",
+      "concept_id": "MATH-C12CH13-001",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Conditional Probability\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Conditional Probability. Grader: award correct if the final result is mathematically sound and the method genuinely uses Conditional Probability. Definition for reference: The probability of an event E given that another event F has occurred."
+    },
+    {
+      "question_id": "C12CH13-recall-02",
+      "chapter_ref": "MATH-C12CH13",
+      "concept_id": "MATH-C12CH13-002",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Multiplication Theorem on Probability\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "A rule for the probability of the simultaneous occurrence of two events.  [Provenance: \"Multiplication Theorem on Probability\" — lemh207]"
+    },
+    {
+      "question_id": "C12CH13-application-02",
+      "chapter_ref": "MATH-C12CH13",
+      "concept_id": "MATH-C12CH13-002",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Use the principle \"Multiplication Theorem on Probability\" to solve a problem that cannot be solved without it; show where the principle is invoked.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Multiplication Theorem on Probability. Grader: award correct if the final result is mathematically sound and the method genuinely uses Multiplication Theorem on Probability. Definition for reference: A rule for the probability of the simultaneous occurrence of two events."
+    },
+    {
+      "question_id": "C12CH13-recall-03",
+      "chapter_ref": "MATH-C12CH13",
+      "concept_id": "MATH-C12CH13-003",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Independent Events\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Events where the occurrence of one does not affect the probability of the other.  [Provenance: \"Two events E and F are said to be independent, if\" — lemh207]"
+    },
+    {
+      "question_id": "C12CH13-application-03",
+      "chapter_ref": "MATH-C12CH13",
+      "concept_id": "MATH-C12CH13-003",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Independent Events\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Independent Events. Grader: award correct if the final result is mathematically sound and the method genuinely uses Independent Events. Definition for reference: Events where the occurrence of one does not affect the probability of the other."
+    },
+    {
+      "question_id": "C12CH13-recall-04",
+      "chapter_ref": "MATH-C12CH13",
+      "concept_id": "MATH-C12CH13-004",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Bayes' Theorem\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "A theorem for finding reverse conditional probabilities using a partition of the sample space.  [Provenance: \"A set of events E1, E2, ..., En is said to represent a partition of the sample space S\" — lemh207]"
+    },
+    {
+      "question_id": "C12CH13-application-04",
+      "chapter_ref": "MATH-C12CH13",
+      "concept_id": "MATH-C12CH13-004",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Use the principle \"Bayes' Theorem\" to solve a problem that cannot be solved without it; show where the principle is invoked.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Bayes' Theorem. Grader: award correct if the final result is mathematically sound and the method genuinely uses Bayes' Theorem. Definition for reference: A theorem for finding reverse conditional probabilities using a partition of the sample space."
+    },
+    {
+      "question_id": "C12CH13-synthesis-01",
+      "chapter_ref": "MATH-C12CH13",
+      "concept_id": "MATH-C12CH13-001",
+      "tier": "synthesis",
+      "source": "jee_pattern",
+      "question_text": "Solve a problem that requires BOTH \"Axiomatic Approach to Probability\" (from an earlier chapter) AND \"Conditional Probability\" together. The problem must not be solvable using only one of them. Show the prerequisite step explicitly, then complete the solution.",
+      "options": null,
+      "expected_answer": "A correct solution that first invokes Axiomatic Approach to Probability as the prerequisite, then applies Conditional Probability. Grader: award correct only if BOTH concepts are genuinely used and the final answer is sound."
+    }
+  ]
+}

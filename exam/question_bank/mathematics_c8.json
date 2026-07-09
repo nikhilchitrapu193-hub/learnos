@@ -1,0 +1,1232 @@
+{
+  "grade": 8,
+  "generated_at": "2026-07-09",
+  "count": 122,
+  "tier_breakdown": {
+    "recall": 59,
+    "application": 58,
+    "synthesis": 5
+  },
+  "questions": [
+    {
+      "question_id": "C8CH01-recall-01",
+      "chapter_ref": "MATH-C8CH01",
+      "concept_id": "MATH-C8CH01-001",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Square of a Number\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "The square of a number is n Ã n (nÂ²).  [Provenance: \"A SQUARE AND A CUBE\" — hegp101]"
+    },
+    {
+      "question_id": "C8CH01-application-01",
+      "chapter_ref": "MATH-C8CH01",
+      "concept_id": "MATH-C8CH01-001",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Square of a Number\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Square of a Number. Grader: award correct if the final result is mathematically sound and the method genuinely uses Square of a Number. Definition for reference: The square of a number is n Ã n (nÂ²)."
+    },
+    {
+      "question_id": "C8CH01-recall-02",
+      "chapter_ref": "MATH-C8CH01",
+      "concept_id": "MATH-C8CH01-002",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Cube of a Number\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "The cube of a number is n Ã n Ã n (nÂ³).  [Provenance: \"A SQUARE AND A CUBE\" — hegp101]"
+    },
+    {
+      "question_id": "C8CH01-application-02",
+      "chapter_ref": "MATH-C8CH01",
+      "concept_id": "MATH-C8CH01-002",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Cube of a Number\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Cube of a Number. Grader: award correct if the final result is mathematically sound and the method genuinely uses Cube of a Number. Definition for reference: The cube of a number is n Ã n Ã n (nÂ³)."
+    },
+    {
+      "question_id": "C8CH01-recall-03",
+      "chapter_ref": "MATH-C8CH01",
+      "concept_id": "MATH-C8CH01-003",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Square Root\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "The square root of n is the value that when squared gives n.  [Provenance: \"square root\" — hegp101]"
+    },
+    {
+      "question_id": "C8CH01-application-03",
+      "chapter_ref": "MATH-C8CH01",
+      "concept_id": "MATH-C8CH01-003",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Square Root\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Square Root. Grader: award correct if the final result is mathematically sound and the method genuinely uses Square Root. Definition for reference: The square root of n is the value that when squared gives n."
+    },
+    {
+      "question_id": "C8CH01-recall-04",
+      "chapter_ref": "MATH-C8CH01",
+      "concept_id": "MATH-C8CH01-004",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Cube Root\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "The cube root of n is the value that when cubed gives n.  [Provenance: \"cube root\" — hegp101]"
+    },
+    {
+      "question_id": "C8CH01-application-04",
+      "chapter_ref": "MATH-C8CH01",
+      "concept_id": "MATH-C8CH01-004",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Cube Root\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Cube Root. Grader: award correct if the final result is mathematically sound and the method genuinely uses Cube Root. Definition for reference: The cube root of n is the value that when cubed gives n."
+    },
+    {
+      "question_id": "C8CH01-recall-05",
+      "chapter_ref": "MATH-C8CH01",
+      "concept_id": "MATH-C8CH01-005",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Perfect Square\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "A perfect square is the square of a whole number: 1, 4, 9, 16, 25...  [Provenance: \"perfect square\" — hegp101]"
+    },
+    {
+      "question_id": "C8CH01-application-05",
+      "chapter_ref": "MATH-C8CH01",
+      "concept_id": "MATH-C8CH01-005",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Perfect Square\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Perfect Square. Grader: award correct if the final result is mathematically sound and the method genuinely uses Perfect Square. Definition for reference: A perfect square is the square of a whole number: 1, 4, 9, 16, 25..."
+    },
+    {
+      "question_id": "C8CH01-recall-06",
+      "chapter_ref": "MATH-C8CH01",
+      "concept_id": "MATH-C8CH01-006",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Perfect Cube\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "A perfect cube is the cube of a whole number: 1, 8, 27, 64, 125...  [Provenance: \"perfect cube\" — hegp101]"
+    },
+    {
+      "question_id": "C8CH01-application-06",
+      "chapter_ref": "MATH-C8CH01",
+      "concept_id": "MATH-C8CH01-006",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Perfect Cube\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Perfect Cube. Grader: award correct if the final result is mathematically sound and the method genuinely uses Perfect Cube. Definition for reference: A perfect cube is the cube of a whole number: 1, 8, 27, 64, 125..."
+    },
+    {
+      "question_id": "C8CH02-recall-01",
+      "chapter_ref": "MATH-C8CH02",
+      "concept_id": "MATH-C8CH02-001",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Exponent\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "An exponent shows how many times a base is multiplied by itself.  [Provenance: \"POWER PLAY\" — hegp102]"
+    },
+    {
+      "question_id": "C8CH02-application-01",
+      "chapter_ref": "MATH-C8CH02",
+      "concept_id": "MATH-C8CH02-001",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Exponent\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Exponent. Grader: award correct if the final result is mathematically sound and the method genuinely uses Exponent. Definition for reference: An exponent shows how many times a base is multiplied by itself."
+    },
+    {
+      "question_id": "C8CH02-recall-02",
+      "chapter_ref": "MATH-C8CH02",
+      "concept_id": "MATH-C8CH02-002",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Laws of Exponents\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Laws of exponents: a^m Ã a^n = a^(m+n), a^m Ã· a^n = a^(m-n), (a^m)^n = a^(mn).  [Provenance: \"POWER PLAY 2.1 Experiencing the Power Play\" — hegp102]"
+    },
+    {
+      "question_id": "C8CH02-application-02",
+      "chapter_ref": "MATH-C8CH02",
+      "concept_id": "MATH-C8CH02-002",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Use the principle \"Laws of Exponents\" to solve a problem that cannot be solved without it; show where the principle is invoked.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Laws of Exponents. Grader: award correct if the final result is mathematically sound and the method genuinely uses Laws of Exponents. Definition for reference: Laws of exponents: a^m Ã a^n = a^(m+n), a^m Ã· a^n = a^(m-n), (a^m)^n = a^(mn)."
+    },
+    {
+      "question_id": "C8CH02-recall-03",
+      "chapter_ref": "MATH-C8CH02",
+      "concept_id": "MATH-C8CH02-003",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Zero Exponent\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Any non-zero number raised to the power 0 equals 1.  [Provenance: \"er just 46 folds, the thickness is more than 7,00,000 km. This is the\" — hegp102]"
+    },
+    {
+      "question_id": "C8CH02-application-03",
+      "chapter_ref": "MATH-C8CH02",
+      "concept_id": "MATH-C8CH02-003",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Use the principle \"Zero Exponent\" to solve a problem that cannot be solved without it; show where the principle is invoked.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Zero Exponent. Grader: award correct if the final result is mathematically sound and the method genuinely uses Zero Exponent. Definition for reference: Any non-zero number raised to the power 0 equals 1."
+    },
+    {
+      "question_id": "C8CH02-recall-04",
+      "chapter_ref": "MATH-C8CH02",
+      "concept_id": "MATH-C8CH02-004",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Negative Exponent\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "A negative exponent means the reciprocal: a^(-n) = 1/a^n.  [Provenance: \"100) + (6 Ã 10) + 1. This can be written using powers of 10 as (4\" — hegp102]"
+    },
+    {
+      "question_id": "C8CH02-application-04",
+      "chapter_ref": "MATH-C8CH02",
+      "concept_id": "MATH-C8CH02-004",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Negative Exponent\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Negative Exponent. Grader: award correct if the final result is mathematically sound and the method genuinely uses Negative Exponent. Definition for reference: A negative exponent means the reciprocal: a^(-n) = 1/a^n."
+    },
+    {
+      "question_id": "C8CH02-recall-05",
+      "chapter_ref": "MATH-C8CH02",
+      "concept_id": "MATH-C8CH02-005",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Scientific Notation\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Scientific notation: a decimal between 1 and 10 multiplied by a power of 10.  [Provenance: \"100) + (6 Ã 10) + 1. This can be written using powers of 10 as (4\" — hegp102]"
+    },
+    {
+      "question_id": "C8CH02-application-05",
+      "chapter_ref": "MATH-C8CH02",
+      "concept_id": "MATH-C8CH02-005",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Scientific Notation\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Scientific Notation. Grader: award correct if the final result is mathematically sound and the method genuinely uses Scientific Notation. Definition for reference: Scientific notation: a decimal between 1 and 10 multiplied by a power of 10."
+    },
+    {
+      "question_id": "C8CH03-recall-01",
+      "chapter_ref": "MATH-C8CH03",
+      "concept_id": "MATH-C8CH03-001",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Number Systems\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Different number systems use different bases to represent quantities.  [Provenance: \"STORY OF NUMBERS\" — hegp103]"
+    },
+    {
+      "question_id": "C8CH03-application-01",
+      "chapter_ref": "MATH-C8CH03",
+      "concept_id": "MATH-C8CH03-001",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Number Systems\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Number Systems. Grader: award correct if the final result is mathematically sound and the method genuinely uses Number Systems. Definition for reference: Different number systems use different bases to represent quantities."
+    },
+    {
+      "question_id": "C8CH03-recall-02",
+      "chapter_ref": "MATH-C8CH03",
+      "concept_id": "MATH-C8CH03-002",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Base-10 Number System\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "The base-10 system uses ten digits (0â9) with place values as powers of 10.  [Provenance: \"base-5 system\" — hegp103]"
+    },
+    {
+      "question_id": "C8CH03-application-02",
+      "chapter_ref": "MATH-C8CH03",
+      "concept_id": "MATH-C8CH03-002",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Base-10 Number System\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Base-10 Number System. Grader: award correct if the final result is mathematically sound and the method genuinely uses Base-10 Number System. Definition for reference: The base-10 system uses ten digits (0â9) with place values as powers of 10."
+    },
+    {
+      "question_id": "C8CH03-recall-03",
+      "chapter_ref": "MATH-C8CH03",
+      "concept_id": "MATH-C8CH03-003",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Historical Number Systems\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Different civilisations developed different number systems.  [Provenance: \"STORY OF NUMBERS\" — hegp103]"
+    },
+    {
+      "question_id": "C8CH04-recall-01",
+      "chapter_ref": "MATH-C8CH04",
+      "concept_id": "MATH-C8CH04-001",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Quadrilateral\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "A quadrilateral is a polygon with four sides, four angles, and four vertices.  [Provenance: \"QUADRILATERALS\" — hegp104]"
+    },
+    {
+      "question_id": "C8CH04-application-01",
+      "chapter_ref": "MATH-C8CH04",
+      "concept_id": "MATH-C8CH04-001",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Quadrilateral\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Quadrilateral. Grader: award correct if the final result is mathematically sound and the method genuinely uses Quadrilateral. Definition for reference: A quadrilateral is a polygon with four sides, four angles, and four vertices."
+    },
+    {
+      "question_id": "C8CH04-recall-02",
+      "chapter_ref": "MATH-C8CH04",
+      "concept_id": "MATH-C8CH04-002",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Types of Quadrilaterals\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Quadrilaterals classified as parallelograms, rhombuses, rectangles, squares, trapeziums, kites.  [Provenance: \"parallelogram\" — hegp104]"
+    },
+    {
+      "question_id": "C8CH04-application-02",
+      "chapter_ref": "MATH-C8CH04",
+      "concept_id": "MATH-C8CH04-002",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Classify three distinct examples under \"Types of Quadrilaterals\", justifying each classification against the defining criteria.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Types of Quadrilaterals. Grader: award correct if the final result is mathematically sound and the method genuinely uses Types of Quadrilaterals. Definition for reference: Quadrilaterals classified as parallelograms, rhombuses, rectangles, squares, trapeziums, kites."
+    },
+    {
+      "question_id": "C8CH04-recall-03",
+      "chapter_ref": "MATH-C8CH04",
+      "concept_id": "MATH-C8CH04-003",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Properties of Parallelogram\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "In a parallelogram: opposite sides equal and parallel, diagonals bisect each other.  [Provenance: \"parallelogram\" — hegp104]"
+    },
+    {
+      "question_id": "C8CH04-application-03",
+      "chapter_ref": "MATH-C8CH04",
+      "concept_id": "MATH-C8CH04-003",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Use the principle \"Properties of Parallelogram\" to solve a problem that cannot be solved without it; show where the principle is invoked.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Properties of Parallelogram. Grader: award correct if the final result is mathematically sound and the method genuinely uses Properties of Parallelogram. Definition for reference: In a parallelogram: opposite sides equal and parallel, diagonals bisect each other."
+    },
+    {
+      "question_id": "C8CH04-recall-04",
+      "chapter_ref": "MATH-C8CH04",
+      "concept_id": "MATH-C8CH04-004",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Angle Sum Property of Quadrilateral\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Sum of interior angles of any quadrilateral is 360 degrees.  [Provenance: \"Quadrilaterals\" — hegp104]"
+    },
+    {
+      "question_id": "C8CH04-application-04",
+      "chapter_ref": "MATH-C8CH04",
+      "concept_id": "MATH-C8CH04-004",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Use the principle \"Angle Sum Property of Quadrilateral\" to solve a problem that cannot be solved without it; show where the principle is invoked.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Angle Sum Property of Quadrilateral. Grader: award correct if the final result is mathematically sound and the method genuinely uses Angle Sum Property of Quadrilateral. Definition for reference: Sum of interior angles of any quadrilateral is 360 degrees."
+    },
+    {
+      "question_id": "C8CH04-recall-05",
+      "chapter_ref": "MATH-C8CH04",
+      "concept_id": "MATH-C8CH04-005",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Diagonal of Quadrilateral\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "A diagonal joins two non-adjacent vertices of a quadrilateral.  [Provenance: \"diagonal\" — hegp104]"
+    },
+    {
+      "question_id": "C8CH04-application-05",
+      "chapter_ref": "MATH-C8CH04",
+      "concept_id": "MATH-C8CH04-005",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Diagonal of Quadrilateral\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Diagonal of Quadrilateral. Grader: award correct if the final result is mathematically sound and the method genuinely uses Diagonal of Quadrilateral. Definition for reference: A diagonal joins two non-adjacent vertices of a quadrilateral."
+    },
+    {
+      "question_id": "C8CH05-recall-01",
+      "chapter_ref": "MATH-C8CH05",
+      "concept_id": "MATH-C8CH05-001",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Divisibility Advanced\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Advanced divisibility â understanding WHY rules work, not just applying them.  [Provenance: \"NUMBER PLAY\" — hegp105]"
+    },
+    {
+      "question_id": "C8CH05-application-01",
+      "chapter_ref": "MATH-C8CH05",
+      "concept_id": "MATH-C8CH05-001",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Use the principle \"Divisibility Advanced\" to solve a problem that cannot be solved without it; show where the principle is invoked.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Divisibility Advanced. Grader: award correct if the final result is mathematically sound and the method genuinely uses Divisibility Advanced. Definition for reference: Advanced divisibility â understanding WHY rules work, not just applying them."
+    },
+    {
+      "question_id": "C8CH05-recall-02",
+      "chapter_ref": "MATH-C8CH05",
+      "concept_id": "MATH-C8CH05-002",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Algebraic Proof\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Using algebra to prove number properties hold in general.  [Provenance: \"5.1 Is This a Multiple Of? Sum of Consecutive Numbers\" — hegp105]"
+    },
+    {
+      "question_id": "C8CH05-application-02",
+      "chapter_ref": "MATH-C8CH05",
+      "concept_id": "MATH-C8CH05-002",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Apply the skill \"Algebraic Proof\" to a worked example: choose a representative non-trivial instance and carry out every step, showing the reasoning.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Algebraic Proof. Grader: award correct if the final result is mathematically sound and the method genuinely uses Algebraic Proof. Definition for reference: Using algebra to prove number properties hold in general."
+    },
+    {
+      "question_id": "C8CH05-recall-03",
+      "chapter_ref": "MATH-C8CH05",
+      "concept_id": "MATH-C8CH05-003",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Remainder Patterns\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Remainder patterns arise when dividing by a fixed number cyclically.  [Provenance: \"remainder\" — hegp105]"
+    },
+    {
+      "question_id": "C8CH05-application-03",
+      "chapter_ref": "MATH-C8CH05",
+      "concept_id": "MATH-C8CH05-003",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Remainder Patterns\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Remainder Patterns. Grader: award correct if the final result is mathematically sound and the method genuinely uses Remainder Patterns. Definition for reference: Remainder patterns arise when dividing by a fixed number cyclically."
+    },
+    {
+      "question_id": "C8CH06-recall-01",
+      "chapter_ref": "MATH-C8CH06",
+      "concept_id": "MATH-C8CH06-001",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Distributive Property\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Distributive property: a(b+c) = ab + ac.  [Provenance: \"distributive property of multiplica\" — hegp106]"
+    },
+    {
+      "question_id": "C8CH06-application-01",
+      "chapter_ref": "MATH-C8CH06",
+      "concept_id": "MATH-C8CH06-001",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Use the principle \"Distributive Property\" to solve a problem that cannot be solved without it; show where the principle is invoked.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Distributive Property. Grader: award correct if the final result is mathematically sound and the method genuinely uses Distributive Property. Definition for reference: Distributive property: a(b+c) = ab + ac."
+    },
+    {
+      "question_id": "C8CH06-recall-02",
+      "chapter_ref": "MATH-C8CH06",
+      "concept_id": "MATH-C8CH06-002",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Expanding Brackets\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Expanding brackets means applying distributive property to algebraic expressions.  [Provenance: \"algebra makes use of letter symbols\" — hegp106]"
+    },
+    {
+      "question_id": "C8CH06-application-02",
+      "chapter_ref": "MATH-C8CH06",
+      "concept_id": "MATH-C8CH06-002",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Apply the skill \"Expanding Brackets\" to a worked example: choose a representative non-trivial instance and carry out every step, showing the reasoning.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Expanding Brackets. Grader: award correct if the final result is mathematically sound and the method genuinely uses Expanding Brackets. Definition for reference: Expanding brackets means applying distributive property to algebraic expressions."
+    },
+    {
+      "question_id": "C8CH06-recall-03",
+      "chapter_ref": "MATH-C8CH06",
+      "concept_id": "MATH-C8CH06-003",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Factorisation\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Factorisation writes an expression as a product of its factors."
+    },
+    {
+      "question_id": "C8CH06-application-03",
+      "chapter_ref": "MATH-C8CH06",
+      "concept_id": "MATH-C8CH06-003",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Apply the skill \"Factorisation\" to a worked example: choose a representative non-trivial instance and carry out every step, showing the reasoning.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Factorisation. Grader: award correct if the final result is mathematically sound and the method genuinely uses Factorisation. Definition for reference: Factorisation writes an expression as a product of its factors."
+    },
+    {
+      "question_id": "C8CH06-recall-04",
+      "chapter_ref": "MATH-C8CH06",
+      "concept_id": "MATH-C8CH06-004",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Algebraic Identity\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Algebraic identities: (a+b)Â²=aÂ²+2ab+bÂ², (a-b)Â²=aÂ²-2ab+bÂ², (a+b)(a-b)=aÂ²-bÂ².  [Provenance: \"identity\" — hegp106]"
+    },
+    {
+      "question_id": "C8CH06-application-04",
+      "chapter_ref": "MATH-C8CH06",
+      "concept_id": "MATH-C8CH06-004",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Use the principle \"Algebraic Identity\" to solve a problem that cannot be solved without it; show where the principle is invoked.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Algebraic Identity. Grader: award correct if the final result is mathematically sound and the method genuinely uses Algebraic Identity. Definition for reference: Algebraic identities: (a+b)Â²=aÂ²+2ab+bÂ², (a-b)Â²=aÂ²-2ab+bÂ², (a+b)(a-b)=aÂ²-bÂ²."
+    },
+    {
+      "question_id": "C8CH06-synthesis-01",
+      "chapter_ref": "MATH-C8CH06",
+      "concept_id": "MATH-C8CH06-001",
+      "tier": "synthesis",
+      "source": "jee_pattern",
+      "question_text": "Solve a problem that requires BOTH \"Algebraic Expression\" (from an earlier chapter) AND \"Distributive Property\" together. The problem must not be solvable using only one of them. Show the prerequisite step explicitly, then complete the solution.",
+      "options": null,
+      "expected_answer": "A correct solution that first invokes Algebraic Expression as the prerequisite, then applies Distributive Property. Grader: award correct only if BOTH concepts are genuinely used and the final answer is sound."
+    },
+    {
+      "question_id": "C8CH07-recall-01",
+      "chapter_ref": "MATH-C8CH07",
+      "concept_id": "MATH-C8CH07-001",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Ratio\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "A ratio compares two quantities of the same kind, written a:b.  [Provenance: \"PROPORTIONAL REASONING\" — hegp107]"
+    },
+    {
+      "question_id": "C8CH07-application-01",
+      "chapter_ref": "MATH-C8CH07",
+      "concept_id": "MATH-C8CH07-001",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Ratio\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Ratio. Grader: award correct if the final result is mathematically sound and the method genuinely uses Ratio. Definition for reference: A ratio compares two quantities of the same kind, written a:b."
+    },
+    {
+      "question_id": "C8CH07-recall-02",
+      "chapter_ref": "MATH-C8CH07",
+      "concept_id": "MATH-C8CH07-002",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Proportion\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "A proportion states two ratios are equal: a:b = c:d.  [Provenance: \"proportion\" — hegp107]"
+    },
+    {
+      "question_id": "C8CH07-application-02",
+      "chapter_ref": "MATH-C8CH07",
+      "concept_id": "MATH-C8CH07-002",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Proportion\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Proportion. Grader: award correct if the final result is mathematically sound and the method genuinely uses Proportion. Definition for reference: A proportion states two ratios are equal: a:b = c:d."
+    },
+    {
+      "question_id": "C8CH07-recall-03",
+      "chapter_ref": "MATH-C8CH07",
+      "concept_id": "MATH-C8CH07-003",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Direct Proportion\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Direct proportion: when one quantity increases, the other increases by the same factor.  [Provenance: \"PROPORTIONAL REASONING-1 7.1 Observing Similarity in Change\" — hegp107]"
+    },
+    {
+      "question_id": "C8CH07-application-03",
+      "chapter_ref": "MATH-C8CH07",
+      "concept_id": "MATH-C8CH07-003",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Direct Proportion\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Direct Proportion. Grader: award correct if the final result is mathematically sound and the method genuinely uses Direct Proportion. Definition for reference: Direct proportion: when one quantity increases, the other increases by the same factor."
+    },
+    {
+      "question_id": "C8CH07-recall-04",
+      "chapter_ref": "MATH-C8CH07",
+      "concept_id": "MATH-C8CH07-004",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Inverse Proportion\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Inverse proportion: when one increases, the other decreases proportionally.  [Provenance: \"tio of width to height of image C is 30 : 20, and that of image D is 9\" — hegp107]"
+    },
+    {
+      "question_id": "C8CH07-application-04",
+      "chapter_ref": "MATH-C8CH07",
+      "concept_id": "MATH-C8CH07-004",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Inverse Proportion\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Inverse Proportion. Grader: award correct if the final result is mathematically sound and the method genuinely uses Inverse Proportion. Definition for reference: Inverse proportion: when one increases, the other decreases proportionally."
+    },
+    {
+      "question_id": "C8CH07-recall-05",
+      "chapter_ref": "MATH-C8CH07",
+      "concept_id": "MATH-C8CH07-005",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Unitary Method\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Unitary method: find the value of one unit, then scale to any quantity.  [Provenance: \"PROPORTIONAL REASONING-1 7.1 Observing Similarity in Change\" — hegp107]"
+    },
+    {
+      "question_id": "C8CH07-application-05",
+      "chapter_ref": "MATH-C8CH07",
+      "concept_id": "MATH-C8CH07-005",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Execute the procedure \"Unitary Method\" fully on a representative case, justifying each step.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Unitary Method. Grader: award correct if the final result is mathematically sound and the method genuinely uses Unitary Method. Definition for reference: Unitary method: find the value of one unit, then scale to any quantity."
+    },
+    {
+      "question_id": "C8CH07-synthesis-01",
+      "chapter_ref": "MATH-C8CH07",
+      "concept_id": "MATH-C8CH07-001",
+      "tier": "synthesis",
+      "source": "jee_pattern",
+      "question_text": "Solve a problem that requires BOTH \"Multiplication of Fractions\" (from an earlier chapter) AND \"Ratio\" together. The problem must not be solvable using only one of them. Show the prerequisite step explicitly, then complete the solution.",
+      "options": null,
+      "expected_answer": "A correct solution that first invokes Multiplication of Fractions as the prerequisite, then applies Ratio. Grader: award correct only if BOTH concepts are genuinely used and the final answer is sound."
+    },
+    {
+      "question_id": "C8CH08-recall-01",
+      "chapter_ref": "MATH-C8CH08",
+      "concept_id": "MATH-C8CH08-001",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Linear Equation\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "A linear equation has the variable at power 1.  [Provenance: \"FRACTIONS IN DISGUISE\" — hegp201]"
+    },
+    {
+      "question_id": "C8CH08-application-01",
+      "chapter_ref": "MATH-C8CH08",
+      "concept_id": "MATH-C8CH08-001",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Linear Equation\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Linear Equation. Grader: award correct if the final result is mathematically sound and the method genuinely uses Linear Equation. Definition for reference: A linear equation has the variable at power 1."
+    },
+    {
+      "question_id": "C8CH08-recall-02",
+      "chapter_ref": "MATH-C8CH08",
+      "concept_id": "MATH-C8CH08-002",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Solving Linear Equations\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Solving: find the variable value that makes both sides equal.  [Provenance: \"Fractions in Disguise\" — hegp201]"
+    },
+    {
+      "question_id": "C8CH08-application-02",
+      "chapter_ref": "MATH-C8CH08",
+      "concept_id": "MATH-C8CH08-002",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Execute the procedure \"Solving Linear Equations\" fully on a representative case, justifying each step.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Solving Linear Equations. Grader: award correct if the final result is mathematically sound and the method genuinely uses Solving Linear Equations. Definition for reference: Solving: find the variable value that makes both sides equal."
+    },
+    {
+      "question_id": "C8CH08-recall-03",
+      "chapter_ref": "MATH-C8CH08",
+      "concept_id": "MATH-C8CH08-003",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Equations with Fractions\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Fractional equations solved by multiplying through by the LCD.  [Provenance: \"Fractions in Disguise\" — hegp201]"
+    },
+    {
+      "question_id": "C8CH08-application-03",
+      "chapter_ref": "MATH-C8CH08",
+      "concept_id": "MATH-C8CH08-003",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Execute the procedure \"Equations with Fractions\" fully on a representative case, justifying each step.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Equations with Fractions. Grader: award correct if the final result is mathematically sound and the method genuinely uses Equations with Fractions. Definition for reference: Fractional equations solved by multiplying through by the LCD."
+    },
+    {
+      "question_id": "C8CH08-recall-04",
+      "chapter_ref": "MATH-C8CH08",
+      "concept_id": "MATH-C8CH08-004",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Word Problems as Equations\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Translating word problems into equations by identifying unknowns and relationships.  [Provenance: \"e same as finding 2 th of 100? 5\" — hegp201]"
+    },
+    {
+      "question_id": "C8CH08-application-04",
+      "chapter_ref": "MATH-C8CH08",
+      "concept_id": "MATH-C8CH08-004",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Apply the skill \"Word Problems as Equations\" to a worked example: choose a representative non-trivial instance and carry out every step, showing the reasoning.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Word Problems as Equations. Grader: award correct if the final result is mathematically sound and the method genuinely uses Word Problems as Equations. Definition for reference: Translating word problems into equations by identifying unknowns and relationships."
+    },
+    {
+      "question_id": "C8CH08-synthesis-01",
+      "chapter_ref": "MATH-C8CH08",
+      "concept_id": "MATH-C8CH08-001",
+      "tier": "synthesis",
+      "source": "jee_pattern",
+      "question_text": "Solve a problem that requires BOTH \"Equation\" (from an earlier chapter) AND \"Linear Equation\" together. The problem must not be solvable using only one of them. Show the prerequisite step explicitly, then complete the solution.",
+      "options": null,
+      "expected_answer": "A correct solution that first invokes Equation as the prerequisite, then applies Linear Equation. Grader: award correct only if BOTH concepts are genuinely used and the final answer is sound."
+    },
+    {
+      "question_id": "C8CH09-recall-01",
+      "chapter_ref": "MATH-C8CH09",
+      "concept_id": "MATH-C8CH09-001",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Pythagoras Theorem\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Pythagoras: in a right triangle, aÂ²+bÂ²=cÂ² where c is the hypotenuse.  [Provenance: \"BAUDHÄYANAPYTHAGORAS THEOREM\" — hegp202]"
+    },
+    {
+      "question_id": "C8CH09-application-01",
+      "chapter_ref": "MATH-C8CH09",
+      "concept_id": "MATH-C8CH09-001",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Use the principle \"Pythagoras Theorem\" to solve a problem that cannot be solved without it; show where the principle is invoked.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Pythagoras Theorem. Grader: award correct if the final result is mathematically sound and the method genuinely uses Pythagoras Theorem. Definition for reference: Pythagoras: in a right triangle, aÂ²+bÂ²=cÂ² where c is the hypotenuse."
+    },
+    {
+      "question_id": "C8CH09-recall-02",
+      "chapter_ref": "MATH-C8CH09",
+      "concept_id": "MATH-C8CH09-002",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Hypotenuse\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "The hypotenuse is the longest side of a right triangle, opposite the right angle.  [Provenance: \"hypotenuse\" — hegp202]"
+    },
+    {
+      "question_id": "C8CH09-application-02",
+      "chapter_ref": "MATH-C8CH09",
+      "concept_id": "MATH-C8CH09-002",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Hypotenuse\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Hypotenuse. Grader: award correct if the final result is mathematically sound and the method genuinely uses Hypotenuse. Definition for reference: The hypotenuse is the longest side of a right triangle, opposite the right angle."
+    },
+    {
+      "question_id": "C8CH09-recall-03",
+      "chapter_ref": "MATH-C8CH09",
+      "concept_id": "MATH-C8CH09-003",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Pythagorean Triples\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Pythagorean triples: whole numbers satisfying aÂ²+bÂ²=cÂ², e.g. (3,4,5).  [Provenance: \"Pythagorean triple\" — hegp202]"
+    },
+    {
+      "question_id": "C8CH09-application-03",
+      "chapter_ref": "MATH-C8CH09",
+      "concept_id": "MATH-C8CH09-003",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Pythagorean Triples\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Pythagorean Triples. Grader: award correct if the final result is mathematically sound and the method genuinely uses Pythagorean Triples. Definition for reference: Pythagorean triples: whole numbers satisfying aÂ²+bÂ²=cÂ², e.g. (3,4,5)."
+    },
+    {
+      "question_id": "C8CH09-recall-04",
+      "chapter_ref": "MATH-C8CH09",
+      "concept_id": "MATH-C8CH09-004",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Converse of Pythagoras Theorem\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Converse: if aÂ²+bÂ²=cÂ² holds for three sides, the triangle is right-angled.  [Provenance: \"THEOREM 2.1 Doubling a Square In BaudhÄyana's Åulba-SÅ«t\" — hegp202]"
+    },
+    {
+      "question_id": "C8CH09-application-04",
+      "chapter_ref": "MATH-C8CH09",
+      "concept_id": "MATH-C8CH09-004",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Use the principle \"Converse of Pythagoras Theorem\" to solve a problem that cannot be solved without it; show where the principle is invoked.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Converse of Pythagoras Theorem. Grader: award correct if the final result is mathematically sound and the method genuinely uses Converse of Pythagoras Theorem. Definition for reference: Converse: if aÂ²+bÂ²=cÂ² holds for three sides, the triangle is right-angled."
+    },
+    {
+      "question_id": "C8CH09-synthesis-01",
+      "chapter_ref": "MATH-C8CH09",
+      "concept_id": "MATH-C8CH09-001",
+      "tier": "synthesis",
+      "source": "jee_pattern",
+      "question_text": "Solve a problem that requires BOTH \"Triangle\" (from an earlier chapter) AND \"Pythagoras Theorem\" together. The problem must not be solvable using only one of them. Show the prerequisite step explicitly, then complete the solution.",
+      "options": null,
+      "expected_answer": "A correct solution that first invokes Triangle as the prerequisite, then applies Pythagoras Theorem. Grader: award correct only if BOTH concepts are genuinely used and the final answer is sound."
+    },
+    {
+      "question_id": "C8CH10-recall-01",
+      "chapter_ref": "MATH-C8CH10",
+      "concept_id": "MATH-C8CH10-001",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Percentage\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Percentage expresses a ratio out of 100.  [Provenance: \"PROPORTIONAL REASONINGâ2 3.1 Proportionality â A Quick Recap\" — hegp203]"
+    },
+    {
+      "question_id": "C8CH10-application-01",
+      "chapter_ref": "MATH-C8CH10",
+      "concept_id": "MATH-C8CH10-001",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Percentage\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Percentage. Grader: award correct if the final result is mathematically sound and the method genuinely uses Percentage. Definition for reference: Percentage expresses a ratio out of 100."
+    },
+    {
+      "question_id": "C8CH10-recall-02",
+      "chapter_ref": "MATH-C8CH10",
+      "concept_id": "MATH-C8CH10-002",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Profit and Loss\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Profit/loss is the difference between selling price and cost price.  [Provenance: \"PROPORTIONAL REASONINGâ2 3.1 Proportionality â A Quick Recap\" — hegp203]"
+    },
+    {
+      "question_id": "C8CH10-application-02",
+      "chapter_ref": "MATH-C8CH10",
+      "concept_id": "MATH-C8CH10-002",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Profit and Loss\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Profit and Loss. Grader: award correct if the final result is mathematically sound and the method genuinely uses Profit and Loss. Definition for reference: Profit/loss is the difference between selling price and cost price."
+    },
+    {
+      "question_id": "C8CH10-recall-03",
+      "chapter_ref": "MATH-C8CH10",
+      "concept_id": "MATH-C8CH10-003",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Simple Interest\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Simple Interest = (Principal Ã Rate Ã Time) / 100.  [Provenance: \"3.1 Proportionality â A Quick Recap In an earlier chapter, we expl\" — hegp203]"
+    },
+    {
+      "question_id": "C8CH10-application-03",
+      "chapter_ref": "MATH-C8CH10",
+      "concept_id": "MATH-C8CH10-003",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Execute the procedure \"Simple Interest\" fully on a representative case, justifying each step.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Simple Interest. Grader: award correct if the final result is mathematically sound and the method genuinely uses Simple Interest. Definition for reference: Simple Interest = (Principal Ã Rate Ã Time) / 100."
+    },
+    {
+      "question_id": "C8CH10-recall-04",
+      "chapter_ref": "MATH-C8CH10",
+      "concept_id": "MATH-C8CH10-004",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Compound Interest\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Compound interest is calculated on principal plus previously accumulated interest.  [Provenance: \"3.1 Proportionality â A Quick Recap In an earlier chapter, we expl\" — hegp203]"
+    },
+    {
+      "question_id": "C8CH10-application-04",
+      "chapter_ref": "MATH-C8CH10",
+      "concept_id": "MATH-C8CH10-004",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Execute the procedure \"Compound Interest\" fully on a representative case, justifying each step.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Compound Interest. Grader: award correct if the final result is mathematically sound and the method genuinely uses Compound Interest. Definition for reference: Compound interest is calculated on principal plus previously accumulated interest."
+    },
+    {
+      "question_id": "C8CH10-synthesis-01",
+      "chapter_ref": "MATH-C8CH10",
+      "concept_id": "MATH-C8CH10-001",
+      "tier": "synthesis",
+      "source": "jee_pattern",
+      "question_text": "Solve a problem that requires BOTH \"Percentage\" (from an earlier chapter) AND \"Percentage\" together. The problem must not be solvable using only one of them. Show the prerequisite step explicitly, then complete the solution.",
+      "options": null,
+      "expected_answer": "A correct solution that first invokes Percentage as the prerequisite, then applies Percentage. Grader: award correct only if BOTH concepts are genuinely used and the final answer is sound."
+    },
+    {
+      "question_id": "C8CH11-recall-01",
+      "chapter_ref": "MATH-C8CH11",
+      "concept_id": "MATH-C8CH11-001",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Tessellation\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "A tessellation tiles a plane without gaps or overlaps.  [Provenance: \"GEOMETRIC THEMES\" — hegp204]"
+    },
+    {
+      "question_id": "C8CH11-application-01",
+      "chapter_ref": "MATH-C8CH11",
+      "concept_id": "MATH-C8CH11-001",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Tessellation\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Tessellation. Grader: award correct if the final result is mathematically sound and the method genuinely uses Tessellation. Definition for reference: A tessellation tiles a plane without gaps or overlaps."
+    },
+    {
+      "question_id": "C8CH11-recall-02",
+      "chapter_ref": "MATH-C8CH11",
+      "concept_id": "MATH-C8CH11-002",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Polygon Angle Sum\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Sum of interior angles of n-sided polygon = (n-2) Ã 180 degrees.  [Provenance: \"polygon\" — hegp204]"
+    },
+    {
+      "question_id": "C8CH11-application-02",
+      "chapter_ref": "MATH-C8CH11",
+      "concept_id": "MATH-C8CH11-002",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Use the principle \"Polygon Angle Sum\" to solve a problem that cannot be solved without it; show where the principle is invoked.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Polygon Angle Sum. Grader: award correct if the final result is mathematically sound and the method genuinely uses Polygon Angle Sum. Definition for reference: Sum of interior angles of n-sided polygon = (n-2) Ã 180 degrees."
+    },
+    {
+      "question_id": "C8CH11-recall-03",
+      "chapter_ref": "MATH-C8CH11",
+      "concept_id": "MATH-C8CH11-003",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Euler's Formula for Polyhedra\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Euler's formula: Vertices - Edges + Faces = 2 for any polyhedron.  [Provenance: \"Cuboid Parallelopiped Cylinder Cone Triangular prism\" — hegp204]"
+    },
+    {
+      "question_id": "C8CH11-application-03",
+      "chapter_ref": "MATH-C8CH11",
+      "concept_id": "MATH-C8CH11-003",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Use the principle \"Euler's Formula for Polyhedra\" to solve a problem that cannot be solved without it; show where the principle is invoked.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Euler's Formula for Polyhedra. Grader: award correct if the final result is mathematically sound and the method genuinely uses Euler's Formula for Polyhedra. Definition for reference: Euler's formula: Vertices - Edges + Faces = 2 for any polyhedron."
+    },
+    {
+      "question_id": "C8CH11-recall-04",
+      "chapter_ref": "MATH-C8CH11",
+      "concept_id": "MATH-C8CH11-004",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Regular Tessellation\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Only three regular polygons tessellate: equilateral triangles, squares, regular hexagons.  [Provenance: \"a solid to a plane. But depending on the orientation of the solid, we\" — hegp204]"
+    },
+    {
+      "question_id": "C8CH11-application-04",
+      "chapter_ref": "MATH-C8CH11",
+      "concept_id": "MATH-C8CH11-004",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Regular Tessellation\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Regular Tessellation. Grader: award correct if the final result is mathematically sound and the method genuinely uses Regular Tessellation. Definition for reference: Only three regular polygons tessellate: equilateral triangles, squares, regular hexagons."
+    },
+    {
+      "question_id": "C8CH12-recall-01",
+      "chapter_ref": "MATH-C8CH12",
+      "concept_id": "MATH-C8CH12-001",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Measures of Central Tendency\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Mean, median and mode are measures of central tendency.  [Provenance: \"DOTS AND LINES\" — hegp205]"
+    },
+    {
+      "question_id": "C8CH12-application-01",
+      "chapter_ref": "MATH-C8CH12",
+      "concept_id": "MATH-C8CH12-001",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Measures of Central Tendency\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Measures of Central Tendency. Grader: award correct if the final result is mathematically sound and the method genuinely uses Measures of Central Tendency. Definition for reference: Mean, median and mode are measures of central tendency."
+    },
+    {
+      "question_id": "C8CH12-recall-02",
+      "chapter_ref": "MATH-C8CH12",
+      "concept_id": "MATH-C8CH12-002",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Dot Plot\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "A dot plot displays data as dots on a number line.  [Provenance: \"dot plots\" — hegp205]"
+    },
+    {
+      "question_id": "C8CH12-application-02",
+      "chapter_ref": "MATH-C8CH12",
+      "concept_id": "MATH-C8CH12-002",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Construct and interpret the representation \"Dot Plot\" for a specific case, and state what it reveals.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Dot Plot. Grader: award correct if the final result is mathematically sound and the method genuinely uses Dot Plot. Definition for reference: A dot plot displays data as dots on a number line."
+    },
+    {
+      "question_id": "C8CH12-recall-03",
+      "chapter_ref": "MATH-C8CH12",
+      "concept_id": "MATH-C8CH12-003",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Box Plot\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "A box plot shows distribution using quartiles: min, Q1, median, Q3, max.  [Provenance: \"about the mean and median. Recall that the mean of some data is the su\" — hegp205]"
+    },
+    {
+      "question_id": "C8CH12-application-03",
+      "chapter_ref": "MATH-C8CH12",
+      "concept_id": "MATH-C8CH12-003",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Construct and interpret the representation \"Box Plot\" for a specific case, and state what it reveals.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Box Plot. Grader: award correct if the final result is mathematically sound and the method genuinely uses Box Plot. Definition for reference: A box plot shows distribution using quartiles: min, Q1, median, Q3, max."
+    },
+    {
+      "question_id": "C8CH12-recall-04",
+      "chapter_ref": "MATH-C8CH12",
+      "concept_id": "MATH-C8CH12-004",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Quartiles\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Quartiles divide an ordered dataset into four equal parts.  [Provenance: \", we get 3 + 11 + 9 = 23. This means the value in the 23rd position wh\" — hegp205]"
+    },
+    {
+      "question_id": "C8CH12-application-04",
+      "chapter_ref": "MATH-C8CH12",
+      "concept_id": "MATH-C8CH12-004",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Quartiles\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Quartiles. Grader: award correct if the final result is mathematically sound and the method genuinely uses Quartiles. Definition for reference: Quartiles divide an ordered dataset into four equal parts."
+    },
+    {
+      "question_id": "C8CH13-recall-01",
+      "chapter_ref": "MATH-C8CH13",
+      "concept_id": "MATH-C8CH13-001",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Linear Inequalities\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "A linear inequality uses <, >, â¤, â¥ instead of =.  [Provenance: \"ALGEBRA PLAY\" — hegp206]"
+    },
+    {
+      "question_id": "C8CH13-application-01",
+      "chapter_ref": "MATH-C8CH13",
+      "concept_id": "MATH-C8CH13-001",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Linear Inequalities\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Linear Inequalities. Grader: award correct if the final result is mathematically sound and the method genuinely uses Linear Inequalities. Definition for reference: A linear inequality uses <, >, â¤, â¥ instead of =."
+    },
+    {
+      "question_id": "C8CH13-recall-02",
+      "chapter_ref": "MATH-C8CH13",
+      "concept_id": "MATH-C8CH13-002",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Simultaneous Equations\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Simultaneous equations: two equations with two unknowns solved together.  [Provenance: \"es of unknown letter-numbers. Let's now have some fun with algebra. We\" — hegp206]"
+    },
+    {
+      "question_id": "C8CH13-application-02",
+      "chapter_ref": "MATH-C8CH13",
+      "concept_id": "MATH-C8CH13-002",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Simultaneous Equations\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Simultaneous Equations. Grader: award correct if the final result is mathematically sound and the method genuinely uses Simultaneous Equations. Definition for reference: Simultaneous equations: two equations with two unknowns solved together."
+    },
+    {
+      "question_id": "C8CH13-recall-03",
+      "chapter_ref": "MATH-C8CH13",
+      "concept_id": "MATH-C8CH13-003",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Graphical Solution of Equations\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Linear equations solved graphically by finding line intersection points.  [Provenance: \"ALGEBRA PLAY 6.1 Algebra Play Over the last two y\" — hegp206]"
+    },
+    {
+      "question_id": "C8CH13-application-03",
+      "chapter_ref": "MATH-C8CH13",
+      "concept_id": "MATH-C8CH13-003",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Construct and interpret the representation \"Graphical Solution of Equations\" for a specific case, and state what it reveals.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Graphical Solution of Equations. Grader: award correct if the final result is mathematically sound and the method genuinely uses Graphical Solution of Equations. Definition for reference: Linear equations solved graphically by finding line intersection points."
+    },
+    {
+      "question_id": "C8CH14-recall-01",
+      "chapter_ref": "MATH-C8CH14",
+      "concept_id": "MATH-C8CH14-001",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Area of Trapezium\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Area of trapezium = Â½ Ã (sum of parallel sides) Ã height.  [Provenance: \"AREA 7.1 Rectangle and Squares How many different\" — hegp207]"
+    },
+    {
+      "question_id": "C8CH14-application-01",
+      "chapter_ref": "MATH-C8CH14",
+      "concept_id": "MATH-C8CH14-001",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Execute the procedure \"Area of Trapezium\" fully on a representative case, justifying each step.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Area of Trapezium. Grader: award correct if the final result is mathematically sound and the method genuinely uses Area of Trapezium. Definition for reference: Area of trapezium = Â½ Ã (sum of parallel sides) Ã height."
+    },
+    {
+      "question_id": "C8CH14-recall-02",
+      "chapter_ref": "MATH-C8CH14",
+      "concept_id": "MATH-C8CH14-002",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Area of Quadrilateral using Diagonal\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Area of quadrilateral = Â½ Ã diagonal Ã (sum of perpendicular heights).  [Provenance: \"goli art form, in which regions of different shapes are beautifully co\" — hegp207]"
+    },
+    {
+      "question_id": "C8CH14-application-02",
+      "chapter_ref": "MATH-C8CH14",
+      "concept_id": "MATH-C8CH14-002",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Execute the procedure \"Area of Quadrilateral using Diagonal\" fully on a representative case, justifying each step.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Area of Quadrilateral using Diagonal. Grader: award correct if the final result is mathematically sound and the method genuinely uses Area of Quadrilateral using Diagonal. Definition for reference: Area of quadrilateral = Â½ Ã diagonal Ã (sum of perpendicular heights)."
+    },
+    {
+      "question_id": "C8CH14-recall-03",
+      "chapter_ref": "MATH-C8CH14",
+      "concept_id": "MATH-C8CH14-003",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Area of General Polygon\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Area of irregular polygon found by dividing into triangles or trapeziums.  [Provenance: \"owder to be coloured. Recall that we measure the area of a region by\" — hegp207]"
+    },
+    {
+      "question_id": "C8CH14-application-03",
+      "chapter_ref": "MATH-C8CH14",
+      "concept_id": "MATH-C8CH14-003",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Execute the procedure \"Area of General Polygon\" fully on a representative case, justifying each step.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Area of General Polygon. Grader: award correct if the final result is mathematically sound and the method genuinely uses Area of General Polygon. Definition for reference: Area of irregular polygon found by dividing into triangles or trapeziums."
+    },
+    {
+      "question_id": "C8CH14-recall-04",
+      "chapter_ref": "MATH-C8CH14",
+      "concept_id": "MATH-C8CH14-004",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Surface Area of Cuboid\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Surface area of cuboid = 2(lb + bh + lh).  [Provenance: \"ing unit squares (squares of sidelength 1 cm in this case) that can be\" — hegp207]"
+    },
+    {
+      "question_id": "C8CH14-application-04",
+      "chapter_ref": "MATH-C8CH14",
+      "concept_id": "MATH-C8CH14-004",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Execute the procedure \"Surface Area of Cuboid\" fully on a representative case, justifying each step.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Surface Area of Cuboid. Grader: award correct if the final result is mathematically sound and the method genuinely uses Surface Area of Cuboid. Definition for reference: Surface area of cuboid = 2(lb + bh + lh)."
+    },
+    {
+      "question_id": "C8CH14-recall-05",
+      "chapter_ref": "MATH-C8CH14",
+      "concept_id": "MATH-C8CH14-005",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Volume of Cuboid\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Volume of cuboid = length Ã breadth Ã height.  [Provenance: \"AREA 7.1 Rectangle and Squares How many different\" — hegp207]"
+    },
+    {
+      "question_id": "C8CH14-application-05",
+      "chapter_ref": "MATH-C8CH14",
+      "concept_id": "MATH-C8CH14-005",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Execute the procedure \"Volume of Cuboid\" fully on a representative case, justifying each step.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Volume of Cuboid. Grader: award correct if the final result is mathematically sound and the method genuinely uses Volume of Cuboid. Definition for reference: Volume of cuboid = length Ã breadth Ã height."
+    }
+  ]
+}

@@ -1,0 +1,822 @@
+{
+  "grade": 9,
+  "generated_at": "2026-07-09",
+  "count": 81,
+  "tier_breakdown": {
+    "recall": 38,
+    "application": 38,
+    "synthesis": 5
+  },
+  "questions": [
+    {
+      "question_id": "C9CH01-recall-01",
+      "chapter_ref": "MATH-C9CH01",
+      "concept_id": "MATH-C9CH01-001",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Cartesian Coordinate System\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Two perpendicular number lines (axes) locate points in a plane.  [Provenance: \"A system of coordinates\" — iemh101]"
+    },
+    {
+      "question_id": "C9CH01-application-01",
+      "chapter_ref": "MATH-C9CH01",
+      "concept_id": "MATH-C9CH01-001",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Cartesian Coordinate System\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Cartesian Coordinate System. Grader: award correct if the final result is mathematically sound and the method genuinely uses Cartesian Coordinate System. Definition for reference: Two perpendicular number lines (axes) locate points in a plane."
+    },
+    {
+      "question_id": "C9CH01-recall-02",
+      "chapter_ref": "MATH-C9CH01",
+      "concept_id": "MATH-C9CH01-002",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Coordinate Axes\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "x-axis is horizontal, y-axis is vertical, intersecting at origin (0,0).  [Provenance: \"x-axis\" — iemh101]"
+    },
+    {
+      "question_id": "C9CH01-application-02",
+      "chapter_ref": "MATH-C9CH01",
+      "concept_id": "MATH-C9CH01-002",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Coordinate Axes\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Coordinate Axes. Grader: award correct if the final result is mathematically sound and the method genuinely uses Coordinate Axes. Definition for reference: x-axis is horizontal, y-axis is vertical, intersecting at origin (0,0)."
+    },
+    {
+      "question_id": "C9CH01-recall-03",
+      "chapter_ref": "MATH-C9CH01",
+      "concept_id": "MATH-C9CH01-003",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Ordered Pair\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "An ordered pair (x,y) gives position: x=horizontal, y=vertical from origin.  [Provenance: \"a's work, the four-quadrant Cartesian plane, as we will study in this\" — iemh101]"
+    },
+    {
+      "question_id": "C9CH01-application-03",
+      "chapter_ref": "MATH-C9CH01",
+      "concept_id": "MATH-C9CH01-003",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Ordered Pair\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Ordered Pair. Grader: award correct if the final result is mathematically sound and the method genuinely uses Ordered Pair. Definition for reference: An ordered pair (x,y) gives position: x=horizontal, y=vertical from origin."
+    },
+    {
+      "question_id": "C9CH01-recall-04",
+      "chapter_ref": "MATH-C9CH01",
+      "concept_id": "MATH-C9CH01-004",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Quadrants\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Axes divide the plane into four quadrants: I(+,+), II(-,+), III(-,-), IV(+,-).  [Provenance: \"quadrant\" — iemh101]"
+    },
+    {
+      "question_id": "C9CH01-application-04",
+      "chapter_ref": "MATH-C9CH01",
+      "concept_id": "MATH-C9CH01-004",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Quadrants\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Quadrants. Grader: award correct if the final result is mathematically sound and the method genuinely uses Quadrants. Definition for reference: Axes divide the plane into four quadrants: I(+,+), II(-,+), III(-,-), IV(+,-)."
+    },
+    {
+      "question_id": "C9CH01-recall-05",
+      "chapter_ref": "MATH-C9CH01",
+      "concept_id": "MATH-C9CH01-005",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Plotting Points on Coordinate Plane\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Plotting a point means locating it on the coordinate plane using its ordered pair.  [Provenance: \"plotting\" — iemh101]"
+    },
+    {
+      "question_id": "C9CH01-application-05",
+      "chapter_ref": "MATH-C9CH01",
+      "concept_id": "MATH-C9CH01-005",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Apply the skill \"Plotting Points on Coordinate Plane\" to a worked example: choose a representative non-trivial instance and carry out every step, showing the reasoning.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Plotting Points on Coordinate Plane. Grader: award correct if the final result is mathematically sound and the method genuinely uses Plotting Points on Coordinate Plane. Definition for reference: Plotting a point means locating it on the coordinate plane using its ordered pair."
+    },
+    {
+      "question_id": "C9CH02-recall-01",
+      "chapter_ref": "MATH-C9CH02",
+      "concept_id": "MATH-C9CH02-001",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Polynomial\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "A polynomial has terms that are products of constants and non-negative integer powers.  [Provenance: \"polynomial\" — iemh102]"
+    },
+    {
+      "question_id": "C9CH02-application-01",
+      "chapter_ref": "MATH-C9CH02",
+      "concept_id": "MATH-C9CH02-001",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Polynomial\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Polynomial. Grader: award correct if the final result is mathematically sound and the method genuinely uses Polynomial. Definition for reference: A polynomial has terms that are products of constants and non-negative integer powers."
+    },
+    {
+      "question_id": "C9CH02-recall-02",
+      "chapter_ref": "MATH-C9CH02",
+      "concept_id": "MATH-C9CH02-002",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Degree of Polynomial\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "The degree of a polynomial is the highest power of the variable.  [Provenance: \"degree\" — iemh102]"
+    },
+    {
+      "question_id": "C9CH02-application-02",
+      "chapter_ref": "MATH-C9CH02",
+      "concept_id": "MATH-C9CH02-002",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Degree of Polynomial\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Degree of Polynomial. Grader: award correct if the final result is mathematically sound and the method genuinely uses Degree of Polynomial. Definition for reference: The degree of a polynomial is the highest power of the variable."
+    },
+    {
+      "question_id": "C9CH02-recall-03",
+      "chapter_ref": "MATH-C9CH02",
+      "concept_id": "MATH-C9CH02-003",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Types of Polynomials\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Polynomials by degree: linear(1), quadratic(2), cubic(3); by terms: monomial, binomial, trinomial.  [Provenance: \"Linear Polynomials\" — iemh102]"
+    },
+    {
+      "question_id": "C9CH02-application-03",
+      "chapter_ref": "MATH-C9CH02",
+      "concept_id": "MATH-C9CH02-003",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Classify three distinct examples under \"Types of Polynomials\", justifying each classification against the defining criteria.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Types of Polynomials. Grader: award correct if the final result is mathematically sound and the method genuinely uses Types of Polynomials. Definition for reference: Polynomials by degree: linear(1), quadratic(2), cubic(3); by terms: monomial, binomial, trinomial."
+    },
+    {
+      "question_id": "C9CH02-recall-04",
+      "chapter_ref": "MATH-C9CH02",
+      "concept_id": "MATH-C9CH02-004",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Zeroes of a Polynomial\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Zeroes of p(x) are values of x where p(x) = 0.  [Provenance: \"Linear Polynomials 2.1 Introdu\" — iemh102]"
+    },
+    {
+      "question_id": "C9CH02-application-04",
+      "chapter_ref": "MATH-C9CH02",
+      "concept_id": "MATH-C9CH02-004",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Zeroes of a Polynomial\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Zeroes of a Polynomial. Grader: award correct if the final result is mathematically sound and the method genuinely uses Zeroes of a Polynomial. Definition for reference: Zeroes of p(x) are values of x where p(x) = 0."
+    },
+    {
+      "question_id": "C9CH02-recall-05",
+      "chapter_ref": "MATH-C9CH02",
+      "concept_id": "MATH-C9CH02-005",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Factor Theorem\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Factor theorem: (x-a) is a factor of p(x) if and only if p(a) = 0.  [Provenance: \"Linear Polynomials 2.1 Introdu\" — iemh102]"
+    },
+    {
+      "question_id": "C9CH02-application-05",
+      "chapter_ref": "MATH-C9CH02",
+      "concept_id": "MATH-C9CH02-005",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Use the principle \"Factor Theorem\" to solve a problem that cannot be solved without it; show where the principle is invoked.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Factor Theorem. Grader: award correct if the final result is mathematically sound and the method genuinely uses Factor Theorem. Definition for reference: Factor theorem: (x-a) is a factor of p(x) if and only if p(a) = 0."
+    },
+    {
+      "question_id": "C9CH02-synthesis-01",
+      "chapter_ref": "MATH-C9CH02",
+      "concept_id": "MATH-C9CH02-001",
+      "tier": "synthesis",
+      "source": "jee_pattern",
+      "question_text": "Solve a problem that requires BOTH \"Linear Equation\" (from an earlier chapter) AND \"Polynomial\" together. The problem must not be solvable using only one of them. Show the prerequisite step explicitly, then complete the solution.",
+      "options": null,
+      "expected_answer": "A correct solution that first invokes Linear Equation as the prerequisite, then applies Polynomial. Grader: award correct only if BOTH concepts are genuinely used and the final answer is sound."
+    },
+    {
+      "question_id": "C9CH02-synthesis-02",
+      "chapter_ref": "MATH-C9CH02",
+      "concept_id": "MATH-C9CH02-005",
+      "tier": "synthesis",
+      "source": "jee_pattern",
+      "question_text": "Solve a problem that requires BOTH \"Factorisation\" (from an earlier chapter) AND \"Factor Theorem\" together. The problem must not be solvable using only one of them. Show the prerequisite step explicitly, then complete the solution.",
+      "options": null,
+      "expected_answer": "A correct solution that first invokes Factorisation as the prerequisite, then applies Factor Theorem. Grader: award correct only if BOTH concepts are genuinely used and the final answer is sound."
+    },
+    {
+      "question_id": "C9CH03-recall-01",
+      "chapter_ref": "MATH-C9CH03",
+      "concept_id": "MATH-C9CH03-001",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Real Number System\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Real numbers include natural numbers, integers, rational and irrational numbers.  [Provenance: \"The World of Numbers\" — iemh103]"
+    },
+    {
+      "question_id": "C9CH03-application-01",
+      "chapter_ref": "MATH-C9CH03",
+      "concept_id": "MATH-C9CH03-001",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Real Number System\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Real Number System. Grader: award correct if the final result is mathematically sound and the method genuinely uses Real Number System. Definition for reference: Real numbers include natural numbers, integers, rational and irrational numbers."
+    },
+    {
+      "question_id": "C9CH03-recall-02",
+      "chapter_ref": "MATH-C9CH03",
+      "concept_id": "MATH-C9CH03-002",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Rational Number\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "A rational number is expressed as p/q where p,q are integers and qâ 0.  [Provenance: \"rational\" — iemh103]"
+    },
+    {
+      "question_id": "C9CH03-application-02",
+      "chapter_ref": "MATH-C9CH03",
+      "concept_id": "MATH-C9CH03-002",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Rational Number\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Rational Number. Grader: award correct if the final result is mathematically sound and the method genuinely uses Rational Number. Definition for reference: A rational number is expressed as p/q where p,q are integers and qâ 0."
+    },
+    {
+      "question_id": "C9CH03-recall-03",
+      "chapter_ref": "MATH-C9CH03",
+      "concept_id": "MATH-C9CH03-003",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Irrational Number\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "An irrational number cannot be expressed as p/q; its decimal is non-terminating, non-recurring.  [Provenance: \"irrational\" — iemh103]"
+    },
+    {
+      "question_id": "C9CH03-application-03",
+      "chapter_ref": "MATH-C9CH03",
+      "concept_id": "MATH-C9CH03-003",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Irrational Number\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Irrational Number. Grader: award correct if the final result is mathematically sound and the method genuinely uses Irrational Number. Definition for reference: An irrational number cannot be expressed as p/q; its decimal is non-terminating, non-recurring."
+    },
+    {
+      "question_id": "C9CH03-recall-04",
+      "chapter_ref": "MATH-C9CH03",
+      "concept_id": "MATH-C9CH03-004",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Real Number Line\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Every real number corresponds to a unique point on the number line.  [Provenance: \"number line\" — iemh103]"
+    },
+    {
+      "question_id": "C9CH03-application-04",
+      "chapter_ref": "MATH-C9CH03",
+      "concept_id": "MATH-C9CH03-004",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Construct and interpret the representation \"Real Number Line\" for a specific case, and state what it reveals.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Real Number Line. Grader: award correct if the final result is mathematically sound and the method genuinely uses Real Number Line. Definition for reference: Every real number corresponds to a unique point on the number line."
+    },
+    {
+      "question_id": "C9CH03-recall-05",
+      "chapter_ref": "MATH-C9CH03",
+      "concept_id": "MATH-C9CH03-005",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Laws of Radicals\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Laws of radicals: âa Ã âb = â(ab), âa/âb = â(a/b) for positive a,b.  [Provenance: \"cities, formulated laws, or studied the stars, there existed a fundame\" — iemh103]"
+    },
+    {
+      "question_id": "C9CH03-application-05",
+      "chapter_ref": "MATH-C9CH03",
+      "concept_id": "MATH-C9CH03-005",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Use the principle \"Laws of Radicals\" to solve a problem that cannot be solved without it; show where the principle is invoked.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Laws of Radicals. Grader: award correct if the final result is mathematically sound and the method genuinely uses Laws of Radicals. Definition for reference: Laws of radicals: âa Ã âb = â(ab), âa/âb = â(a/b) for positive a,b."
+    },
+    {
+      "question_id": "C9CH03-synthesis-01",
+      "chapter_ref": "MATH-C9CH03",
+      "concept_id": "MATH-C9CH03-001",
+      "tier": "synthesis",
+      "source": "jee_pattern",
+      "question_text": "Solve a problem that requires BOTH \"Square of a Number\" (from an earlier chapter) AND \"Real Number System\" together. The problem must not be solvable using only one of them. Show the prerequisite step explicitly, then complete the solution.",
+      "options": null,
+      "expected_answer": "A correct solution that first invokes Square of a Number as the prerequisite, then applies Real Number System. Grader: award correct only if BOTH concepts are genuinely used and the final answer is sound."
+    },
+    {
+      "question_id": "C9CH04-recall-01",
+      "chapter_ref": "MATH-C9CH04",
+      "concept_id": "MATH-C9CH04-001",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Algebraic Identities Advanced\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Key identities: (a+b)Â²=aÂ²+2ab+bÂ², (a+b+c)Â²=aÂ²+bÂ²+cÂ²+2ab+2bc+2ca, (a+b)Â³=aÂ³+3aÂ²b+3abÂ²+bÂ³.  [Provenance: \"( a + b )\" — iemh104]"
+    },
+    {
+      "question_id": "C9CH04-application-01",
+      "chapter_ref": "MATH-C9CH04",
+      "concept_id": "MATH-C9CH04-001",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Use the principle \"Algebraic Identities Advanced\" to solve a problem that cannot be solved without it; show where the principle is invoked.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Algebraic Identities Advanced. Grader: award correct if the final result is mathematically sound and the method genuinely uses Algebraic Identities Advanced. Definition for reference: Key identities: (a+b)Â²=aÂ²+2ab+bÂ², (a+b+c)Â²=aÂ²+bÂ²+cÂ²+2ab+2bc+2ca, (a+b)Â³=aÂ³+3aÂ²b+3abÂ²+bÂ³."
+    },
+    {
+      "question_id": "C9CH04-recall-02",
+      "chapter_ref": "MATH-C9CH04",
+      "concept_id": "MATH-C9CH04-002",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Difference of Squares\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "aÂ²-bÂ² = (a+b)(a-b) â difference of squares factorises into conjugate binomials.  [Provenance: \"( a + b )\" — iemh104]"
+    },
+    {
+      "question_id": "C9CH04-application-02",
+      "chapter_ref": "MATH-C9CH04",
+      "concept_id": "MATH-C9CH04-002",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Use the principle \"Difference of Squares\" to solve a problem that cannot be solved without it; show where the principle is invoked.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Difference of Squares. Grader: award correct if the final result is mathematically sound and the method genuinely uses Difference of Squares. Definition for reference: aÂ²-bÂ² = (a+b)(a-b) â difference of squares factorises into conjugate binomials."
+    },
+    {
+      "question_id": "C9CH04-recall-03",
+      "chapter_ref": "MATH-C9CH04",
+      "concept_id": "MATH-C9CH04-003",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Sum and Difference of Cubes\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "aÂ³+bÂ³=(a+b)(aÂ²-ab+bÂ²) and aÂ³-bÂ³=(a-b)(aÂ²+ab+bÂ²).  [Provenance: \"+ b ) = ( a - b ) [( a - b ) ( a + b )]\" — iemh104]"
+    },
+    {
+      "question_id": "C9CH04-application-03",
+      "chapter_ref": "MATH-C9CH04",
+      "concept_id": "MATH-C9CH04-003",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Use the principle \"Sum and Difference of Cubes\" to solve a problem that cannot be solved without it; show where the principle is invoked.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Sum and Difference of Cubes. Grader: award correct if the final result is mathematically sound and the method genuinely uses Sum and Difference of Cubes. Definition for reference: aÂ³+bÂ³=(a+b)(aÂ²-ab+bÂ²) and aÂ³-bÂ³=(a-b)(aÂ²+ab+bÂ²)."
+    },
+    {
+      "question_id": "C9CH04-recall-04",
+      "chapter_ref": "MATH-C9CH04",
+      "concept_id": "MATH-C9CH04-004",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Expanding Algebraic Identities\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Applying algebraic identities to expand and simplify without direct multiplication.  [Provenance: \"Exploring Algebraic Identities\" — iemh104]"
+    },
+    {
+      "question_id": "C9CH04-application-04",
+      "chapter_ref": "MATH-C9CH04",
+      "concept_id": "MATH-C9CH04-004",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Apply the skill \"Expanding Algebraic Identities\" to a worked example: choose a representative non-trivial instance and carry out every step, showing the reasoning.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Expanding Algebraic Identities. Grader: award correct if the final result is mathematically sound and the method genuinely uses Expanding Algebraic Identities. Definition for reference: Applying algebraic identities to expand and simplify without direct multiplication."
+    },
+    {
+      "question_id": "C9CH04-synthesis-01",
+      "chapter_ref": "MATH-C9CH04",
+      "concept_id": "MATH-C9CH04-001",
+      "tier": "synthesis",
+      "source": "jee_pattern",
+      "question_text": "Solve a problem that requires BOTH \"Algebraic Identity\" (from an earlier chapter) AND \"Algebraic Identities Advanced\" together. The problem must not be solvable using only one of them. Show the prerequisite step explicitly, then complete the solution.",
+      "options": null,
+      "expected_answer": "A correct solution that first invokes Algebraic Identity as the prerequisite, then applies Algebraic Identities Advanced. Grader: award correct only if BOTH concepts are genuinely used and the final answer is sound."
+    },
+    {
+      "question_id": "C9CH05-recall-01",
+      "chapter_ref": "MATH-C9CH05",
+      "concept_id": "MATH-C9CH05-001",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Circle\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "A circle is all points at a fixed distance (radius) from a fixed point (centre).  [Provenance: \"circle\" — iemh105]"
+    },
+    {
+      "question_id": "C9CH05-application-01",
+      "chapter_ref": "MATH-C9CH05",
+      "concept_id": "MATH-C9CH05-001",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Circle\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Circle. Grader: award correct if the final result is mathematically sound and the method genuinely uses Circle. Definition for reference: A circle is all points at a fixed distance (radius) from a fixed point (centre)."
+    },
+    {
+      "question_id": "C9CH05-recall-02",
+      "chapter_ref": "MATH-C9CH05",
+      "concept_id": "MATH-C9CH05-002",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Chord\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "A chord joins any two points on a circle; a diameter is the longest chord.  [Provenance: \"Chord\" — iemh105]"
+    },
+    {
+      "question_id": "C9CH05-application-02",
+      "chapter_ref": "MATH-C9CH05",
+      "concept_id": "MATH-C9CH05-002",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Chord\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Chord. Grader: award correct if the final result is mathematically sound and the method genuinely uses Chord. Definition for reference: A chord joins any two points on a circle; a diameter is the longest chord."
+    },
+    {
+      "question_id": "C9CH05-recall-03",
+      "chapter_ref": "MATH-C9CH05",
+      "concept_id": "MATH-C9CH05-003",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Arc\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "An arc is part of the circumference; a diameter divides a circle into two semicircles.  [Provenance: \"Fig. 5.8: Chords and radii\" — iemh105]"
+    },
+    {
+      "question_id": "C9CH05-application-03",
+      "chapter_ref": "MATH-C9CH05",
+      "concept_id": "MATH-C9CH05-003",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Arc\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Arc. Grader: award correct if the final result is mathematically sound and the method genuinely uses Arc. Definition for reference: An arc is part of the circumference; a diameter divides a circle into two semicircles."
+    },
+    {
+      "question_id": "C9CH05-recall-04",
+      "chapter_ref": "MATH-C9CH05",
+      "concept_id": "MATH-C9CH05-004",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Angle in Semicircle\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "The angle inscribed in a semicircle is always 90 degrees (Thales theorem).  [Provenance: \"diameter\" — iemh105]"
+    },
+    {
+      "question_id": "C9CH05-application-04",
+      "chapter_ref": "MATH-C9CH05",
+      "concept_id": "MATH-C9CH05-004",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Use the principle \"Angle in Semicircle\" to solve a problem that cannot be solved without it; show where the principle is invoked.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Angle in Semicircle. Grader: award correct if the final result is mathematically sound and the method genuinely uses Angle in Semicircle. Definition for reference: The angle inscribed in a semicircle is always 90 degrees (Thales theorem)."
+    },
+    {
+      "question_id": "C9CH05-recall-05",
+      "chapter_ref": "MATH-C9CH05",
+      "concept_id": "MATH-C9CH05-005",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Equal Chords and Equal Angles\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Equal chords subtend equal angles at centre; perpendicular from centre bisects a chord.  [Provenance: \"perpendicular\" — iemh105]"
+    },
+    {
+      "question_id": "C9CH05-application-05",
+      "chapter_ref": "MATH-C9CH05",
+      "concept_id": "MATH-C9CH05-005",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Use the principle \"Equal Chords and Equal Angles\" to solve a problem that cannot be solved without it; show where the principle is invoked.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Equal Chords and Equal Angles. Grader: award correct if the final result is mathematically sound and the method genuinely uses Equal Chords and Equal Angles. Definition for reference: Equal chords subtend equal angles at centre; perpendicular from centre bisects a chord."
+    },
+    {
+      "question_id": "C9CH06-recall-01",
+      "chapter_ref": "MATH-C9CH06",
+      "concept_id": "MATH-C9CH06-001",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Heron's Formula\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Heron formula: Area = â[s(s-a)(s-b)(s-c)] where s is the semi-perimeter.  [Provenance: \"Heron\" — iemh106]"
+    },
+    {
+      "question_id": "C9CH06-application-01",
+      "chapter_ref": "MATH-C9CH06",
+      "concept_id": "MATH-C9CH06-001",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Execute the procedure \"Heron's Formula\" fully on a representative case, justifying each step.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Heron's Formula. Grader: award correct if the final result is mathematically sound and the method genuinely uses Heron's Formula. Definition for reference: Heron formula: Area = â[s(s-a)(s-b)(s-c)] where s is the semi-perimeter."
+    },
+    {
+      "question_id": "C9CH06-recall-02",
+      "chapter_ref": "MATH-C9CH06",
+      "concept_id": "MATH-C9CH06-002",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Semi-perimeter\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Semi-perimeter s = (a+b+c)/2, used in Heron formula.  [Provenance: \"semi-perimeter\" — iemh106]"
+    },
+    {
+      "question_id": "C9CH06-application-02",
+      "chapter_ref": "MATH-C9CH06",
+      "concept_id": "MATH-C9CH06-002",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Semi-perimeter\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Semi-perimeter. Grader: award correct if the final result is mathematically sound and the method genuinely uses Semi-perimeter. Definition for reference: Semi-perimeter s = (a+b+c)/2, used in Heron formula."
+    },
+    {
+      "question_id": "C9CH06-recall-03",
+      "chapter_ref": "MATH-C9CH06",
+      "concept_id": "MATH-C9CH06-003",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Area of Triangle\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Area of triangle = Â½ Ã base Ã height; Heron formula used when height unknown.  [Provenance: \"and a square with equal area. Formulate a conjecture of your own about\" — iemh106]"
+    },
+    {
+      "question_id": "C9CH06-application-03",
+      "chapter_ref": "MATH-C9CH06",
+      "concept_id": "MATH-C9CH06-003",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Execute the procedure \"Area of Triangle\" fully on a representative case, justifying each step.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Area of Triangle. Grader: award correct if the final result is mathematically sound and the method genuinely uses Area of Triangle. Definition for reference: Area of triangle = Â½ Ã base Ã height; Heron formula used when height unknown."
+    },
+    {
+      "question_id": "C9CH06-recall-04",
+      "chapter_ref": "MATH-C9CH06",
+      "concept_id": "MATH-C9CH06-004",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Area of Quadrilateral using Triangles\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Area of quadrilateral found by dividing into triangles and summing areas.  [Provenance: \"triangle and a square with equal area\" — iemh106]"
+    },
+    {
+      "question_id": "C9CH06-application-04",
+      "chapter_ref": "MATH-C9CH06",
+      "concept_id": "MATH-C9CH06-004",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Execute the procedure \"Area of Quadrilateral using Triangles\" fully on a representative case, justifying each step.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Area of Quadrilateral using Triangles. Grader: award correct if the final result is mathematically sound and the method genuinely uses Area of Quadrilateral using Triangles. Definition for reference: Area of quadrilateral found by dividing into triangles and summing areas."
+    },
+    {
+      "question_id": "C9CH07-recall-01",
+      "chapter_ref": "MATH-C9CH07",
+      "concept_id": "MATH-C9CH07-001",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Probability\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Probability measures likelihood of an event, expressed as a number between 0 and 1.  [Provenance: \"Probability\" — iemh107]"
+    },
+    {
+      "question_id": "C9CH07-application-01",
+      "chapter_ref": "MATH-C9CH07",
+      "concept_id": "MATH-C9CH07-001",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Probability\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Probability. Grader: award correct if the final result is mathematically sound and the method genuinely uses Probability. Definition for reference: Probability measures likelihood of an event, expressed as a number between 0 and 1."
+    },
+    {
+      "question_id": "C9CH07-recall-02",
+      "chapter_ref": "MATH-C9CH07",
+      "concept_id": "MATH-C9CH07-002",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Experiment and Outcome\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "An experiment produces outcomes; sample space is all possible outcomes; event is a subset.  [Provenance: \"experiment\" — iemh107]"
+    },
+    {
+      "question_id": "C9CH07-application-02",
+      "chapter_ref": "MATH-C9CH07",
+      "concept_id": "MATH-C9CH07-002",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Experiment and Outcome\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Experiment and Outcome. Grader: award correct if the final result is mathematically sound and the method genuinely uses Experiment and Outcome. Definition for reference: An experiment produces outcomes; sample space is all possible outcomes; event is a subset."
+    },
+    {
+      "question_id": "C9CH07-recall-03",
+      "chapter_ref": "MATH-C9CH07",
+      "concept_id": "MATH-C9CH07-003",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Empirical Probability\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Empirical probability = occurrences Ã· total trials.  [Provenance: \"experimental\" — iemh107]"
+    },
+    {
+      "question_id": "C9CH07-application-03",
+      "chapter_ref": "MATH-C9CH07",
+      "concept_id": "MATH-C9CH07-003",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Empirical Probability\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Empirical Probability. Grader: award correct if the final result is mathematically sound and the method genuinely uses Empirical Probability. Definition for reference: Empirical probability = occurrences Ã· total trials."
+    },
+    {
+      "question_id": "C9CH07-recall-04",
+      "chapter_ref": "MATH-C9CH07",
+      "concept_id": "MATH-C9CH07-004",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Theoretical Probability\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Theoretical probability = favourable outcomes Ã· total equally likely outcomes.  [Provenance: \"theoretical\" — iemh107]"
+    },
+    {
+      "question_id": "C9CH07-application-04",
+      "chapter_ref": "MATH-C9CH07",
+      "concept_id": "MATH-C9CH07-004",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Theoretical Probability\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Theoretical Probability. Grader: award correct if the final result is mathematically sound and the method genuinely uses Theoretical Probability. Definition for reference: Theoretical probability = favourable outcomes Ã· total equally likely outcomes."
+    },
+    {
+      "question_id": "C9CH07-recall-05",
+      "chapter_ref": "MATH-C9CH07",
+      "concept_id": "MATH-C9CH07-005",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Probability of Complementary Events\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "P(A) + P(not A) = 1; event and complement probabilities always sum to 1.  [Provenance: \"ion to Probability 7.1 What is Pro\" — iemh107]"
+    },
+    {
+      "question_id": "C9CH07-application-05",
+      "chapter_ref": "MATH-C9CH07",
+      "concept_id": "MATH-C9CH07-005",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Use the principle \"Probability of Complementary Events\" to solve a problem that cannot be solved without it; show where the principle is invoked.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Probability of Complementary Events. Grader: award correct if the final result is mathematically sound and the method genuinely uses Probability of Complementary Events. Definition for reference: P(A) + P(not A) = 1; event and complement probabilities always sum to 1."
+    },
+    {
+      "question_id": "C9CH07-synthesis-01",
+      "chapter_ref": "MATH-C9CH07",
+      "concept_id": "MATH-C9CH07-001",
+      "tier": "synthesis",
+      "source": "jee_pattern",
+      "question_text": "Solve a problem that requires BOTH \"Measures of Central Tendency\" (from an earlier chapter) AND \"Probability\" together. The problem must not be solvable using only one of them. Show the prerequisite step explicitly, then complete the solution.",
+      "options": null,
+      "expected_answer": "A correct solution that first invokes Measures of Central Tendency as the prerequisite, then applies Probability. Grader: award correct only if BOTH concepts are genuinely used and the final answer is sound."
+    },
+    {
+      "question_id": "C9CH08-recall-01",
+      "chapter_ref": "MATH-C9CH08",
+      "concept_id": "MATH-C9CH08-001",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Sequence\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "A sequence is an ordered list of numbers following a pattern.  [Provenance: \"Sequences and Progressions\" — iemh108]"
+    },
+    {
+      "question_id": "C9CH08-application-01",
+      "chapter_ref": "MATH-C9CH08",
+      "concept_id": "MATH-C9CH08-001",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Sequence\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Sequence. Grader: award correct if the final result is mathematically sound and the method genuinely uses Sequence. Definition for reference: A sequence is an ordered list of numbers following a pattern."
+    },
+    {
+      "question_id": "C9CH08-recall-02",
+      "chapter_ref": "MATH-C9CH08",
+      "concept_id": "MATH-C9CH08-002",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Arithmetic Progression\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "AP: each term differs from the previous by a constant common difference.  [Provenance: \"arithmetic\" — iemh108]"
+    },
+    {
+      "question_id": "C9CH08-application-02",
+      "chapter_ref": "MATH-C9CH08",
+      "concept_id": "MATH-C9CH08-002",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Arithmetic Progression\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Arithmetic Progression. Grader: award correct if the final result is mathematically sound and the method genuinely uses Arithmetic Progression. Definition for reference: AP: each term differs from the previous by a constant common difference."
+    },
+    {
+      "question_id": "C9CH08-recall-03",
+      "chapter_ref": "MATH-C9CH08",
+      "concept_id": "MATH-C9CH08-003",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"nth Term of AP\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "nth term of AP: Tâ = a + (n-1)d, where a=first term, d=common difference.  [Provenance: \"Reflect: Consider all the sequences we have discussed so far in thi\" — iemh108]"
+    },
+    {
+      "question_id": "C9CH08-application-03",
+      "chapter_ref": "MATH-C9CH08",
+      "concept_id": "MATH-C9CH08-003",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Execute the procedure \"nth Term of AP\" fully on a representative case, justifying each step.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on nth Term of AP. Grader: award correct if the final result is mathematically sound and the method genuinely uses nth Term of AP. Definition for reference: nth term of AP: Tâ = a + (n-1)d, where a=first term, d=common difference."
+    },
+    {
+      "question_id": "C9CH08-recall-04",
+      "chapter_ref": "MATH-C9CH08",
+      "concept_id": "MATH-C9CH08-004",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Sum of n Terms of AP\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Sum of n terms of AP: Sâ = n/2 Ã (2a + (n-1)d).  [Provenance: \"g Sequences and Progressions 8.1 Introduction to Sequences\" — iemh108]"
+    },
+    {
+      "question_id": "C9CH08-application-04",
+      "chapter_ref": "MATH-C9CH08",
+      "concept_id": "MATH-C9CH08-004",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Execute the procedure \"Sum of n Terms of AP\" fully on a representative case, justifying each step.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Sum of n Terms of AP. Grader: award correct if the final result is mathematically sound and the method genuinely uses Sum of n Terms of AP. Definition for reference: Sum of n terms of AP: Sâ = n/2 Ã (2a + (n-1)d)."
+    },
+    {
+      "question_id": "C9CH08-recall-05",
+      "chapter_ref": "MATH-C9CH08",
+      "concept_id": "MATH-C9CH08-005",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Geometric Progression\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "GP: each term multiplied by a constant common ratio.  [Provenance: \"geometric\" — iemh108]"
+    },
+    {
+      "question_id": "C9CH08-application-05",
+      "chapter_ref": "MATH-C9CH08",
+      "concept_id": "MATH-C9CH08-005",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Geometric Progression\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Geometric Progression. Grader: award correct if the final result is mathematically sound and the method genuinely uses Geometric Progression. Definition for reference: GP: each term multiplied by a constant common ratio."
+    }
+  ]
+}

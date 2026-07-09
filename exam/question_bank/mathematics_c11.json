@@ -1,0 +1,2322 @@
+{
+  "grade": 11,
+  "generated_at": "2026-07-09",
+  "count": 231,
+  "tier_breakdown": {
+    "recall": 112,
+    "application": 112,
+    "synthesis": 7
+  },
+  "questions": [
+    {
+      "question_id": "C11CH01-recall-01",
+      "chapter_ref": "MATH-C11CH01",
+      "concept_id": "MATH-C11CH01-001",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Set\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "A set is a well-defined collection of objects.  [Provenance: \"a set is a well-defined collection of objects\" — kemh101]"
+    },
+    {
+      "question_id": "C11CH01-application-01",
+      "chapter_ref": "MATH-C11CH01",
+      "concept_id": "MATH-C11CH01-001",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Set\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Set. Grader: award correct if the final result is mathematically sound and the method genuinely uses Set. Definition for reference: A set is a well-defined collection of objects."
+    },
+    {
+      "question_id": "C11CH01-recall-02",
+      "chapter_ref": "MATH-C11CH01",
+      "concept_id": "MATH-C11CH01-002",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Roster Form\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "A way of representing a set by listing all its elements, separated by commas, enclosed within braces.  [Provenance: \"In roster form, all the elements of a set are listed, the elements are being separated by commas and are enclosed within braces\" — kemh101]"
+    },
+    {
+      "question_id": "C11CH01-application-02",
+      "chapter_ref": "MATH-C11CH01",
+      "concept_id": "MATH-C11CH01-002",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Construct and interpret the representation \"Roster Form\" for a specific case, and state what it reveals.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Roster Form. Grader: award correct if the final result is mathematically sound and the method genuinely uses Roster Form. Definition for reference: A way of representing a set by listing all its elements, separated by commas, enclosed within braces."
+    },
+    {
+      "question_id": "C11CH01-recall-03",
+      "chapter_ref": "MATH-C11CH01",
+      "concept_id": "MATH-C11CH01-003",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Set-builder Form\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "A way of representing a set by stating a common property that all its elements possess and no element outside it possesses.  [Provenance: \"In set-builder form, all the elements of a set possess a single common property which is not possessed by any element outside the set\" — kemh101]"
+    },
+    {
+      "question_id": "C11CH01-application-03",
+      "chapter_ref": "MATH-C11CH01",
+      "concept_id": "MATH-C11CH01-003",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Construct and interpret the representation \"Set-builder Form\" for a specific case, and state what it reveals.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Set-builder Form. Grader: award correct if the final result is mathematically sound and the method genuinely uses Set-builder Form. Definition for reference: A way of representing a set by stating a common property that all its elements possess and no element outside it possesses."
+    },
+    {
+      "question_id": "C11CH01-recall-04",
+      "chapter_ref": "MATH-C11CH01",
+      "concept_id": "MATH-C11CH01-004",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Empty Set\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "A set which does not contain any element.  [Provenance: \"A set which does not contain any element is called the _empty set_ or the _null set_ or the _void set_\" — kemh101]"
+    },
+    {
+      "question_id": "C11CH01-application-04",
+      "chapter_ref": "MATH-C11CH01",
+      "concept_id": "MATH-C11CH01-004",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Empty Set\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Empty Set. Grader: award correct if the final result is mathematically sound and the method genuinely uses Empty Set. Definition for reference: A set which does not contain any element."
+    },
+    {
+      "question_id": "C11CH01-recall-05",
+      "chapter_ref": "MATH-C11CH01",
+      "concept_id": "MATH-C11CH01-005",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Finite and Infinite Sets\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "A set that is empty or has a definite number of elements is finite; otherwise it is infinite.  [Provenance: \"A set which is empty or consists of a definite number of elements is called _finite_ otherwise, the set is called _infinite_\" — kemh101]"
+    },
+    {
+      "question_id": "C11CH01-application-05",
+      "chapter_ref": "MATH-C11CH01",
+      "concept_id": "MATH-C11CH01-005",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Finite and Infinite Sets\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Finite and Infinite Sets. Grader: award correct if the final result is mathematically sound and the method genuinely uses Finite and Infinite Sets. Definition for reference: A set that is empty or has a definite number of elements is finite; otherwise it is infinite."
+    },
+    {
+      "question_id": "C11CH01-recall-06",
+      "chapter_ref": "MATH-C11CH01",
+      "concept_id": "MATH-C11CH01-006",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Equal Sets\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Two sets are equal if they have exactly the same elements.  [Provenance: \"Two sets A and B are said to be _equal_ if they have exactly the same elements and we write A = B\" — kemh101]"
+    },
+    {
+      "question_id": "C11CH01-application-06",
+      "chapter_ref": "MATH-C11CH01",
+      "concept_id": "MATH-C11CH01-006",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Equal Sets\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Equal Sets. Grader: award correct if the final result is mathematically sound and the method genuinely uses Equal Sets. Definition for reference: Two sets are equal if they have exactly the same elements."
+    },
+    {
+      "question_id": "C11CH01-recall-07",
+      "chapter_ref": "MATH-C11CH01",
+      "concept_id": "MATH-C11CH01-007",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Subset\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "A set A is a subset of B if every element of A is also an element of B.  [Provenance: \"A set A is said to be a subset of a set B if every element of A is also an element of B\" — kemh101]"
+    },
+    {
+      "question_id": "C11CH01-application-07",
+      "chapter_ref": "MATH-C11CH01",
+      "concept_id": "MATH-C11CH01-007",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Subset\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Subset. Grader: award correct if the final result is mathematically sound and the method genuinely uses Subset. Definition for reference: A set A is a subset of B if every element of A is also an element of B."
+    },
+    {
+      "question_id": "C11CH01-recall-08",
+      "chapter_ref": "MATH-C11CH01",
+      "concept_id": "MATH-C11CH01-008",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Interval\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "A subset of the real numbers between two endpoints, which may be open or closed depending on whether the endpoints are included.  [Provenance: \"the set of real numbers { _y : a < y < b_ } is called an _open interval_ and is denoted by ( _a_ , _b_ )\" — kemh101]"
+    },
+    {
+      "question_id": "C11CH01-application-08",
+      "chapter_ref": "MATH-C11CH01",
+      "concept_id": "MATH-C11CH01-008",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Construct and interpret the representation \"Interval\" for a specific case, and state what it reveals.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Interval. Grader: award correct if the final result is mathematically sound and the method genuinely uses Interval. Definition for reference: A subset of the real numbers between two endpoints, which may be open or closed depending on whether the endpoints are included."
+    },
+    {
+      "question_id": "C11CH01-recall-09",
+      "chapter_ref": "MATH-C11CH01",
+      "concept_id": "MATH-C11CH01-009",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Universal Set\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "The basic set relevant to a particular context, of which all sets under consideration are subsets, usually denoted by U.  [Provenance: \"This basic set is called the **â** _Universal Set_ **â.** The universal set is usually denoted by U\" — kemh101]"
+    },
+    {
+      "question_id": "C11CH01-application-09",
+      "chapter_ref": "MATH-C11CH01",
+      "concept_id": "MATH-C11CH01-009",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Universal Set\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Universal Set. Grader: award correct if the final result is mathematically sound and the method genuinely uses Universal Set. Definition for reference: The basic set relevant to a particular context, of which all sets under consideration are subsets, usually denoted by U."
+    },
+    {
+      "question_id": "C11CH01-recall-10",
+      "chapter_ref": "MATH-C11CH01",
+      "concept_id": "MATH-C11CH01-010",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Venn Diagram\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Diagrams consisting of a rectangle for the universal set and closed curves for its subsets, used to represent relationships between sets.  [Provenance: \"Most of the relationships between sets can be represented by means of diagrams which are known as _Venn diagrams_\" — kemh101]"
+    },
+    {
+      "question_id": "C11CH01-application-10",
+      "chapter_ref": "MATH-C11CH01",
+      "concept_id": "MATH-C11CH01-010",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Construct and interpret the representation \"Venn Diagram\" for a specific case, and state what it reveals.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Venn Diagram. Grader: award correct if the final result is mathematically sound and the method genuinely uses Venn Diagram. Definition for reference: Diagrams consisting of a rectangle for the universal set and closed curves for its subsets, used to represent relationships between sets."
+    },
+    {
+      "question_id": "C11CH01-recall-11",
+      "chapter_ref": "MATH-C11CH01",
+      "concept_id": "MATH-C11CH01-011",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Union of Sets\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "The set consisting of all elements of A and all elements of B, common elements taken once.  [Provenance: \"The union of  A and B is the set which consists of all the elements of A and all the elements of B, the common elements being taken only once\" — kemh101]"
+    },
+    {
+      "question_id": "C11CH01-application-11",
+      "chapter_ref": "MATH-C11CH01",
+      "concept_id": "MATH-C11CH01-011",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Execute the procedure \"Union of Sets\" fully on a representative case, justifying each step.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Union of Sets. Grader: award correct if the final result is mathematically sound and the method genuinely uses Union of Sets. Definition for reference: The set consisting of all elements of A and all elements of B, common elements taken once."
+    },
+    {
+      "question_id": "C11CH01-recall-12",
+      "chapter_ref": "MATH-C11CH01",
+      "concept_id": "MATH-C11CH01-012",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Intersection of Sets\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "The set of all elements common to both A and B.  [Provenance: \"The intersection of sets A and B is the set of all elements which are common to both A and B\" — kemh101]"
+    },
+    {
+      "question_id": "C11CH01-application-12",
+      "chapter_ref": "MATH-C11CH01",
+      "concept_id": "MATH-C11CH01-012",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Execute the procedure \"Intersection of Sets\" fully on a representative case, justifying each step.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Intersection of Sets. Grader: award correct if the final result is mathematically sound and the method genuinely uses Intersection of Sets. Definition for reference: The set of all elements common to both A and B."
+    },
+    {
+      "question_id": "C11CH01-recall-13",
+      "chapter_ref": "MATH-C11CH01",
+      "concept_id": "MATH-C11CH01-013",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Difference of Sets\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "The set of elements which belong to A but not to B.  [Provenance: \"The difference of the sets A and B in this order is the set of elements which belong to A but  not to B\" — kemh101]"
+    },
+    {
+      "question_id": "C11CH01-application-13",
+      "chapter_ref": "MATH-C11CH01",
+      "concept_id": "MATH-C11CH01-013",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Execute the procedure \"Difference of Sets\" fully on a representative case, justifying each step.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Difference of Sets. Grader: award correct if the final result is mathematically sound and the method genuinely uses Difference of Sets. Definition for reference: The set of elements which belong to A but not to B."
+    },
+    {
+      "question_id": "C11CH01-recall-14",
+      "chapter_ref": "MATH-C11CH01",
+      "concept_id": "MATH-C11CH01-014",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Complement of a Set\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "The set of all elements of the universal set U which are not in A, denoted Aâ².  [Provenance: \"the set {2, 3, 7} is called the _Complement_ of A with respect to U, and is denoted by Aâ²\" — kemh101]"
+    },
+    {
+      "question_id": "C11CH01-application-14",
+      "chapter_ref": "MATH-C11CH01",
+      "concept_id": "MATH-C11CH01-014",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Complement of a Set\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Complement of a Set. Grader: award correct if the final result is mathematically sound and the method genuinely uses Complement of a Set. Definition for reference: The set of all elements of the universal set U which are not in A, denoted Aâ²."
+    },
+    {
+      "question_id": "C11CH02-recall-01",
+      "chapter_ref": "MATH-C11CH02",
+      "concept_id": "MATH-C11CH02-001",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Cartesian Product of Sets\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "The set of all ordered pairs of elements from two non-empty sets P and Q.  [Provenance: \"The cartesian product P Ã Q is the set of all ordered pairs of elements from P and Q\" — kemh102]"
+    },
+    {
+      "question_id": "C11CH02-application-01",
+      "chapter_ref": "MATH-C11CH02",
+      "concept_id": "MATH-C11CH02-001",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Cartesian Product of Sets\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Cartesian Product of Sets. Grader: award correct if the final result is mathematically sound and the method genuinely uses Cartesian Product of Sets. Definition for reference: The set of all ordered pairs of elements from two non-empty sets P and Q."
+    },
+    {
+      "question_id": "C11CH02-recall-02",
+      "chapter_ref": "MATH-C11CH02",
+      "concept_id": "MATH-C11CH02-002",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Ordered Pair\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "A pair of elements from two sets written in a specific order.  [Provenance: \"an ordered pair of elements taken from any two sets P and Q is a pair of elements written in small\" — kemh102]"
+    },
+    {
+      "question_id": "C11CH02-application-02",
+      "chapter_ref": "MATH-C11CH02",
+      "concept_id": "MATH-C11CH02-002",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Ordered Pair\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Ordered Pair. Grader: award correct if the final result is mathematically sound and the method genuinely uses Ordered Pair. Definition for reference: A pair of elements from two sets written in a specific order."
+    },
+    {
+      "question_id": "C11CH02-recall-03",
+      "chapter_ref": "MATH-C11CH02",
+      "concept_id": "MATH-C11CH02-003",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Equality of Ordered Pairs\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Two ordered pairs are equal iff their corresponding first and second elements are equal.  [Provenance: \"Two ordered pairs are equal, if and only if  the corresponding first elements are equal and the second  elements are also equal\" — kemh102]"
+    },
+    {
+      "question_id": "C11CH02-application-03",
+      "chapter_ref": "MATH-C11CH02",
+      "concept_id": "MATH-C11CH02-003",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Use the principle \"Equality of Ordered Pairs\" to solve a problem that cannot be solved without it; show where the principle is invoked.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Equality of Ordered Pairs. Grader: award correct if the final result is mathematically sound and the method genuinely uses Equality of Ordered Pairs. Definition for reference: Two ordered pairs are equal iff their corresponding first and second elements are equal."
+    },
+    {
+      "question_id": "C11CH02-recall-04",
+      "chapter_ref": "MATH-C11CH02",
+      "concept_id": "MATH-C11CH02-004",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Relation\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "A subset of the cartesian product A Ã B, relating first elements to second elements.  [Provenance: \"A relation R from a non-empty set A to a non-empty set B is a subset of the cartesian product  A Ã B\" — kemh102]"
+    },
+    {
+      "question_id": "C11CH02-application-04",
+      "chapter_ref": "MATH-C11CH02",
+      "concept_id": "MATH-C11CH02-004",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Relation\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Relation. Grader: award correct if the final result is mathematically sound and the method genuinely uses Relation. Definition for reference: A subset of the cartesian product A Ã B, relating first elements to second elements."
+    },
+    {
+      "question_id": "C11CH02-recall-05",
+      "chapter_ref": "MATH-C11CH02",
+      "concept_id": "MATH-C11CH02-005",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Domain of a Relation\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "The set of all first elements of the ordered pairs in a relation.  [Provenance: \"The set of all first elements of the ordered pairs in a relation R from a set A to a set B is called the _domain_ of the relation R\" — kemh102]"
+    },
+    {
+      "question_id": "C11CH02-application-05",
+      "chapter_ref": "MATH-C11CH02",
+      "concept_id": "MATH-C11CH02-005",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Domain of a Relation\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Domain of a Relation. Grader: award correct if the final result is mathematically sound and the method genuinely uses Domain of a Relation. Definition for reference: The set of all first elements of the ordered pairs in a relation."
+    },
+    {
+      "question_id": "C11CH02-recall-06",
+      "chapter_ref": "MATH-C11CH02",
+      "concept_id": "MATH-C11CH02-006",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Range and Codomain of a Relation\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "The range is the set of all second elements; the codomain is the whole set B.  [Provenance: \"The set of all second elements in a relation R from a set A to a set B is called the _range_ of the relation R. The whole set B is called the _codomain_\" — kemh102]"
+    },
+    {
+      "question_id": "C11CH02-application-06",
+      "chapter_ref": "MATH-C11CH02",
+      "concept_id": "MATH-C11CH02-006",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Range and Codomain of a Relation\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Range and Codomain of a Relation. Grader: award correct if the final result is mathematically sound and the method genuinely uses Range and Codomain of a Relation. Definition for reference: The range is the set of all second elements; the codomain is the whole set B."
+    },
+    {
+      "question_id": "C11CH02-recall-07",
+      "chapter_ref": "MATH-C11CH02",
+      "concept_id": "MATH-C11CH02-007",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Function\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "A relation in which every element of A has one and only one image in B.  [Provenance: \"A relation _f_ from a set A to a set B is said to be a _function_ if every element of set A has one and only one image in set B\" — kemh102]"
+    },
+    {
+      "question_id": "C11CH02-application-07",
+      "chapter_ref": "MATH-C11CH02",
+      "concept_id": "MATH-C11CH02-007",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Function\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Function. Grader: award correct if the final result is mathematically sound and the method genuinely uses Function. Definition for reference: A relation in which every element of A has one and only one image in B."
+    },
+    {
+      "question_id": "C11CH02-recall-08",
+      "chapter_ref": "MATH-C11CH02",
+      "concept_id": "MATH-C11CH02-008",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Real Valued and Real Function\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "A function whose range is R or a subset of R; a real function additionally has domain in R.  [Provenance: \"A function which has either R or one of its subsets as its range is called a _real valued function_\" — kemh102]"
+    },
+    {
+      "question_id": "C11CH02-application-08",
+      "chapter_ref": "MATH-C11CH02",
+      "concept_id": "MATH-C11CH02-008",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Real Valued and Real Function\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Real Valued and Real Function. Grader: award correct if the final result is mathematically sound and the method genuinely uses Real Valued and Real Function. Definition for reference: A function whose range is R or a subset of R; a real function additionally has domain in R."
+    },
+    {
+      "question_id": "C11CH02-recall-09",
+      "chapter_ref": "MATH-C11CH02",
+      "concept_id": "MATH-C11CH02-009",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Identity Function\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "The function f(x) = x for each real x.  [Provenance: \"the real valued function _f_ : **R** â **R** by _y_ = _f_ ( _x_ ) = _x_ for each _x_ â **R** . Such a function is called the _identity function_\" — kemh102]"
+    },
+    {
+      "question_id": "C11CH02-application-09",
+      "chapter_ref": "MATH-C11CH02",
+      "concept_id": "MATH-C11CH02-009",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Identity Function\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Identity Function. Grader: award correct if the final result is mathematically sound and the method genuinely uses Identity Function. Definition for reference: The function f(x) = x for each real x."
+    },
+    {
+      "question_id": "C11CH02-recall-10",
+      "chapter_ref": "MATH-C11CH02",
+      "concept_id": "MATH-C11CH02-010",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Modulus Function\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "The function f(x) = |x| for each real x.  [Provenance: \"The function _f_ : **R** â **R** defined by _f_ ( _x_ ) = | _x_ | for each _x_ â **R** is called _modulus function_\" — kemh102]"
+    },
+    {
+      "question_id": "C11CH02-application-10",
+      "chapter_ref": "MATH-C11CH02",
+      "concept_id": "MATH-C11CH02-010",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Modulus Function\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Modulus Function. Grader: award correct if the final result is mathematically sound and the method genuinely uses Modulus Function. Definition for reference: The function f(x) = |x| for each real x."
+    },
+    {
+      "question_id": "C11CH02-recall-11",
+      "chapter_ref": "MATH-C11CH02",
+      "concept_id": "MATH-C11CH02-011",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Signum Function\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "The function whose range is {-1, 0, 1}, indicating the sign of x.  [Provenance: \"is called the _signum function_ . The domain of the signum function is **R** and the range is the set {â1, 0, 1}\" — kemh102]"
+    },
+    {
+      "question_id": "C11CH02-application-11",
+      "chapter_ref": "MATH-C11CH02",
+      "concept_id": "MATH-C11CH02-011",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Signum Function\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Signum Function. Grader: award correct if the final result is mathematically sound and the method genuinely uses Signum Function. Definition for reference: The function whose range is {-1, 0, 1}, indicating the sign of x."
+    },
+    {
+      "question_id": "C11CH02-recall-12",
+      "chapter_ref": "MATH-C11CH02",
+      "concept_id": "MATH-C11CH02-012",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Greatest Integer Function\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "The function f(x) = [x], the greatest integer less than or equal to x.  [Provenance: \"assumes the value of the greatest integer, less than or equal to _x_ . Such a function is called the _greatest integer function._\" — kemh102]"
+    },
+    {
+      "question_id": "C11CH02-application-12",
+      "chapter_ref": "MATH-C11CH02",
+      "concept_id": "MATH-C11CH02-012",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Greatest Integer Function\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Greatest Integer Function. Grader: award correct if the final result is mathematically sound and the method genuinely uses Greatest Integer Function. Definition for reference: The function f(x) = [x], the greatest integer less than or equal to x."
+    },
+    {
+      "question_id": "C11CH02-recall-13",
+      "chapter_ref": "MATH-C11CH02",
+      "concept_id": "MATH-C11CH02-013",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Algebra of Real Functions\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Operations of addition, subtraction, scalar multiplication, multiplication, and division on real functions.  [Provenance: \"we shall learn how to add two real functions, subtract a real function from another, multiply a real function by a scalar\" — kemh102]"
+    },
+    {
+      "question_id": "C11CH02-application-13",
+      "chapter_ref": "MATH-C11CH02",
+      "concept_id": "MATH-C11CH02-013",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Execute the procedure \"Algebra of Real Functions\" fully on a representative case, justifying each step.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Algebra of Real Functions. Grader: award correct if the final result is mathematically sound and the method genuinely uses Algebra of Real Functions. Definition for reference: Operations of addition, subtraction, scalar multiplication, multiplication, and division on real functions."
+    },
+    {
+      "question_id": "C11CH03-recall-01",
+      "chapter_ref": "MATH-C11CH03",
+      "concept_id": "MATH-C11CH03-001",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Angle (Positive and Negative)\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "A measure of rotation of a ray about its vertex, positive if anticlockwise and negative if clockwise.  [Provenance: \"we will generalise the concept of trigonometric ratios to trigonometric functions and study their properties\" — kemh103]"
+    },
+    {
+      "question_id": "C11CH03-application-01",
+      "chapter_ref": "MATH-C11CH03",
+      "concept_id": "MATH-C11CH03-001",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Angle (Positive and Negative)\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Angle (Positive and Negative). Grader: award correct if the final result is mathematically sound and the method genuinely uses Angle (Positive and Negative). Definition for reference: A measure of rotation of a ray about its vertex, positive if anticlockwise and negative if clockwise."
+    },
+    {
+      "question_id": "C11CH03-recall-02",
+      "chapter_ref": "MATH-C11CH03",
+      "concept_id": "MATH-C11CH03-002",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Radian Measure\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "The angle subtended at the centre by an arc of length 1 unit in a unit circle.  [Provenance: \"Angle subtended at the centre by an arc of length 1 unit in a unit circle (circle of radius 1 unit) is said to have a measure of 1 radian\" — kemh103]"
+    },
+    {
+      "question_id": "C11CH03-application-02",
+      "chapter_ref": "MATH-C11CH03",
+      "concept_id": "MATH-C11CH03-002",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Radian Measure\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Radian Measure. Grader: award correct if the final result is mathematically sound and the method genuinely uses Radian Measure. Definition for reference: The angle subtended at the centre by an arc of length 1 unit in a unit circle."
+    },
+    {
+      "question_id": "C11CH03-recall-03",
+      "chapter_ref": "MATH-C11CH03",
+      "concept_id": "MATH-C11CH03-003",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Relation Between Degree and Radian\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "2Ï radian = 360Â°, or Ï radian = 180Â°.  [Provenance: \"it follows that 2Ï radian = 360Â° or Ï radian = 180Â°\" — kemh103]"
+    },
+    {
+      "question_id": "C11CH03-application-03",
+      "chapter_ref": "MATH-C11CH03",
+      "concept_id": "MATH-C11CH03-003",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Use the principle \"Relation Between Degree and Radian\" to solve a problem that cannot be solved without it; show where the principle is invoked.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Relation Between Degree and Radian. Grader: award correct if the final result is mathematically sound and the method genuinely uses Relation Between Degree and Radian. Definition for reference: 2Ï radian = 360Â°, or Ï radian = 180Â°."
+    },
+    {
+      "question_id": "C11CH03-recall-04",
+      "chapter_ref": "MATH-C11CH03",
+      "concept_id": "MATH-C11CH03-004",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Arc Length Formula\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "In a circle of radius r, an arc of length l subtends angle Î¸ where l = rÎ¸.  [Provenance: \"a circle of radius _r_ , an arc of length _l_ subtends an angle Î¸ radian at the centre\" — kemh103]"
+    },
+    {
+      "question_id": "C11CH03-application-04",
+      "chapter_ref": "MATH-C11CH03",
+      "concept_id": "MATH-C11CH03-004",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Use the principle \"Arc Length Formula\" to solve a problem that cannot be solved without it; show where the principle is invoked.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Arc Length Formula. Grader: award correct if the final result is mathematically sound and the method genuinely uses Arc Length Formula. Definition for reference: In a circle of radius r, an arc of length l subtends angle Î¸ where l = rÎ¸."
+    },
+    {
+      "question_id": "C11CH03-recall-05",
+      "chapter_ref": "MATH-C11CH03",
+      "concept_id": "MATH-C11CH03-005",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Trigonometric Functions\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "The extension of trigonometric ratios to any angle in terms of radian measure.  [Provenance: \"We will now extend the definition of trigonometric ratios to any angle in terms of radian measure and study them as trigonometric functions\" — kemh103]"
+    },
+    {
+      "question_id": "C11CH03-application-05",
+      "chapter_ref": "MATH-C11CH03",
+      "concept_id": "MATH-C11CH03-005",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Trigonometric Functions\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Trigonometric Functions. Grader: award correct if the final result is mathematically sound and the method genuinely uses Trigonometric Functions. Definition for reference: The extension of trigonometric ratios to any angle in terms of radian measure."
+    },
+    {
+      "question_id": "C11CH03-recall-06",
+      "chapter_ref": "MATH-C11CH03",
+      "concept_id": "MATH-C11CH03-006",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Fundamental Trigonometric Identity\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "For every point on the unit circle, cosÂ²x + sinÂ²x = 1.  [Provenance: \"or cos<sup>2</sup> _x_ + sin<sup>2</sup> _x_ = 1\" — kemh103]"
+    },
+    {
+      "question_id": "C11CH03-application-06",
+      "chapter_ref": "MATH-C11CH03",
+      "concept_id": "MATH-C11CH03-006",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Use the principle \"Fundamental Trigonometric Identity\" to solve a problem that cannot be solved without it; show where the principle is invoked.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Fundamental Trigonometric Identity. Grader: award correct if the final result is mathematically sound and the method genuinely uses Fundamental Trigonometric Identity. Definition for reference: For every point on the unit circle, cosÂ²x + sinÂ²x = 1."
+    },
+    {
+      "question_id": "C11CH03-recall-07",
+      "chapter_ref": "MATH-C11CH03",
+      "concept_id": "MATH-C11CH03-007",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Sign of Trigonometric Functions\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "The sign of each trigonometric function in each of the four quadrants.  [Provenance: \"Sign of trigonometric functions\" — kemh103]"
+    },
+    {
+      "question_id": "C11CH03-application-07",
+      "chapter_ref": "MATH-C11CH03",
+      "concept_id": "MATH-C11CH03-007",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Sign of Trigonometric Functions\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Sign of Trigonometric Functions. Grader: award correct if the final result is mathematically sound and the method genuinely uses Sign of Trigonometric Functions. Definition for reference: The sign of each trigonometric function in each of the four quadrants."
+    },
+    {
+      "question_id": "C11CH03-recall-08",
+      "chapter_ref": "MATH-C11CH03",
+      "concept_id": "MATH-C11CH03-008",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Domain and Range of Trigonometric Functions\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "The domain and range of each trigonometric function.  [Provenance: \"From the definition of sine and cosine functions, we observe that they are defined for all real numbers\" — kemh103]"
+    },
+    {
+      "question_id": "C11CH03-application-08",
+      "chapter_ref": "MATH-C11CH03",
+      "concept_id": "MATH-C11CH03-008",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Domain and Range of Trigonometric Functions\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Domain and Range of Trigonometric Functions. Grader: award correct if the final result is mathematically sound and the method genuinely uses Domain and Range of Trigonometric Functions. Definition for reference: The domain and range of each trigonometric function."
+    },
+    {
+      "question_id": "C11CH03-recall-09",
+      "chapter_ref": "MATH-C11CH03",
+      "concept_id": "MATH-C11CH03-009",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Trigonometric Functions of Sum and Difference\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Expressions for trigonometric functions of the sum and difference of two angles.  [Provenance: \"we shall derive expressions for trigonometric functions of the sum and difference of two numbers (angles) and related expressions\" — kemh103]"
+    },
+    {
+      "question_id": "C11CH03-application-09",
+      "chapter_ref": "MATH-C11CH03",
+      "concept_id": "MATH-C11CH03-009",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Use the principle \"Trigonometric Functions of Sum and Difference\" to solve a problem that cannot be solved without it; show where the principle is invoked.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Trigonometric Functions of Sum and Difference. Grader: award correct if the final result is mathematically sound and the method genuinely uses Trigonometric Functions of Sum and Difference. Definition for reference: Expressions for trigonometric functions of the sum and difference of two angles."
+    },
+    {
+      "question_id": "C11CH03-synthesis-01",
+      "chapter_ref": "MATH-C11CH03",
+      "concept_id": "MATH-C11CH03-005",
+      "tier": "synthesis",
+      "source": "jee_pattern",
+      "question_text": "Solve a problem that requires BOTH \"Trigonometric Ratios of Standard Angles\" (from an earlier chapter) AND \"Trigonometric Functions\" together. The problem must not be solvable using only one of them. Show the prerequisite step explicitly, then complete the solution.",
+      "options": null,
+      "expected_answer": "A correct solution that first invokes Trigonometric Ratios of Standard Angles as the prerequisite, then applies Trigonometric Functions. Grader: award correct only if BOTH concepts are genuinely used and the final answer is sound."
+    },
+    {
+      "question_id": "C11CH04-recall-01",
+      "chapter_ref": "MATH-C11CH04",
+      "concept_id": "MATH-C11CH04-001",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Imaginary Unit i\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "The symbol i denoting a square root of -1, so that iÂ² = -1.  [Provenance: \"This means that _i_ is a solution of the equation _x_<sup>2</sup> + 1 = 0\" — kemh104]"
+    },
+    {
+      "question_id": "C11CH04-application-01",
+      "chapter_ref": "MATH-C11CH04",
+      "concept_id": "MATH-C11CH04-001",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Imaginary Unit i\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Imaginary Unit i. Grader: award correct if the final result is mathematically sound and the method genuinely uses Imaginary Unit i. Definition for reference: The symbol i denoting a square root of -1, so that iÂ² = -1."
+    },
+    {
+      "question_id": "C11CH04-recall-02",
+      "chapter_ref": "MATH-C11CH04",
+      "concept_id": "MATH-C11CH04-002",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Complex Number\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "A number of the form a + ib where a and b are real numbers.  [Provenance: \"For the complex number _z_ = _a_ + _ib_ , _a_ is called the _real part_ , denoted by Re _z_ and _b_ is called the _imaginary part_\" — kemh104]"
+    },
+    {
+      "question_id": "C11CH04-application-02",
+      "chapter_ref": "MATH-C11CH04",
+      "concept_id": "MATH-C11CH04-002",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Complex Number\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Complex Number. Grader: award correct if the final result is mathematically sound and the method genuinely uses Complex Number. Definition for reference: A number of the form a + ib where a and b are real numbers."
+    },
+    {
+      "question_id": "C11CH04-recall-03",
+      "chapter_ref": "MATH-C11CH04",
+      "concept_id": "MATH-C11CH04-003",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Equality of Complex Numbers\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Two complex numbers are equal iff their real parts and imaginary parts are respectively equal.  [Provenance: \"Two complex numbers _z_ 1 = _a_ + _ib_ and _z_ 2 = _c_ + _id_ are equal if _a_ = _c_ and _b_ = _d_\" — kemh104]"
+    },
+    {
+      "question_id": "C11CH04-application-03",
+      "chapter_ref": "MATH-C11CH04",
+      "concept_id": "MATH-C11CH04-003",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Use the principle \"Equality of Complex Numbers\" to solve a problem that cannot be solved without it; show where the principle is invoked.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Equality of Complex Numbers. Grader: award correct if the final result is mathematically sound and the method genuinely uses Equality of Complex Numbers. Definition for reference: Two complex numbers are equal iff their real parts and imaginary parts are respectively equal."
+    },
+    {
+      "question_id": "C11CH04-recall-04",
+      "chapter_ref": "MATH-C11CH04",
+      "concept_id": "MATH-C11CH04-004",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Addition of Complex Numbers\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "The sum of two complex numbers, adding real and imaginary parts separately.  [Provenance: \"_z_ 1 + _z_ 2 = ( _a_ + _c_ ) + _i_ ( _b_ + _d_ ), which is again a complex number\" — kemh104]"
+    },
+    {
+      "question_id": "C11CH04-application-04",
+      "chapter_ref": "MATH-C11CH04",
+      "concept_id": "MATH-C11CH04-004",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Execute the procedure \"Addition of Complex Numbers\" fully on a representative case, justifying each step.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Addition of Complex Numbers. Grader: award correct if the final result is mathematically sound and the method genuinely uses Addition of Complex Numbers. Definition for reference: The sum of two complex numbers, adding real and imaginary parts separately."
+    },
+    {
+      "question_id": "C11CH04-recall-05",
+      "chapter_ref": "MATH-C11CH04",
+      "concept_id": "MATH-C11CH04-005",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Multiplication of Complex Numbers\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "The product of two complex numbers defined as (acâbd) + i(ad+bc).  [Provenance: \"_z_ 1 _z_ 2 = ( _ac_ â _bd_ ) + _i_ ( _ad_ + _bc_ )\" — kemh104]"
+    },
+    {
+      "question_id": "C11CH04-application-05",
+      "chapter_ref": "MATH-C11CH04",
+      "concept_id": "MATH-C11CH04-005",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Execute the procedure \"Multiplication of Complex Numbers\" fully on a representative case, justifying each step.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Multiplication of Complex Numbers. Grader: award correct if the final result is mathematically sound and the method genuinely uses Multiplication of Complex Numbers. Definition for reference: The product of two complex numbers defined as (acâbd) + i(ad+bc)."
+    },
+    {
+      "question_id": "C11CH04-recall-06",
+      "chapter_ref": "MATH-C11CH04",
+      "concept_id": "MATH-C11CH04-006",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Powers of i\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "The cyclic pattern of integer powers of i with period 4.  [Provenance: \"In general, for any integer _k_ , _i_<sup>4</sup><sup>_k_</sup> = 1, _i_<sup>4</sup><sup>_k_+ 1</sup> = _i, i_<sup>4</sup><sup>_k_+ 2</sup> = â1, _i_<sup>4</sup><sup>_k_+ 3</sup> = â _i_\" — kemh104]"
+    },
+    {
+      "question_id": "C11CH04-application-06",
+      "chapter_ref": "MATH-C11CH04",
+      "concept_id": "MATH-C11CH04-006",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Use the principle \"Powers of i\" to solve a problem that cannot be solved without it; show where the principle is invoked.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Powers of i. Grader: award correct if the final result is mathematically sound and the method genuinely uses Powers of i. Definition for reference: The cyclic pattern of integer powers of i with period 4."
+    },
+    {
+      "question_id": "C11CH04-recall-07",
+      "chapter_ref": "MATH-C11CH04",
+      "concept_id": "MATH-C11CH04-007",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Square Root of a Negative Real Number\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "For positive real a, the square root of -a is âa Â· i.  [Provenance: \"Generally, if _a_ is a positive real number, â _a_ = _a_ â1 = _a i_\" — kemh104]"
+    },
+    {
+      "question_id": "C11CH04-application-07",
+      "chapter_ref": "MATH-C11CH04",
+      "concept_id": "MATH-C11CH04-007",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Square Root of a Negative Real Number\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Square Root of a Negative Real Number. Grader: award correct if the final result is mathematically sound and the method genuinely uses Square Root of a Negative Real Number. Definition for reference: For positive real a, the square root of -a is âa Â· i."
+    },
+    {
+      "question_id": "C11CH04-recall-08",
+      "chapter_ref": "MATH-C11CH04",
+      "concept_id": "MATH-C11CH04-008",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Modulus and Conjugate of a Complex Number\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "The modulus |z| is â(aÂ²+bÂ²); the conjugate is a â ib.  [Provenance: \"the modulus of _z_ , denoted by | _z_ |, is defined to be the  non-negative real number\" — kemh104]"
+    },
+    {
+      "question_id": "C11CH04-application-08",
+      "chapter_ref": "MATH-C11CH04",
+      "concept_id": "MATH-C11CH04-008",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Modulus and Conjugate of a Complex Number\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Modulus and Conjugate of a Complex Number. Grader: award correct if the final result is mathematically sound and the method genuinely uses Modulus and Conjugate of a Complex Number. Definition for reference: The modulus |z| is â(aÂ²+bÂ²); the conjugate is a â ib."
+    },
+    {
+      "question_id": "C11CH04-recall-09",
+      "chapter_ref": "MATH-C11CH04",
+      "concept_id": "MATH-C11CH04-009",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Multiplicative Inverse of a Complex Number\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "For non-zero z, the multiplicative inverse expressed using the conjugate and modulus.  [Provenance: \"Observe that the multiplicative inverse of the non-zero complex number _z_ is given by\" — kemh104]"
+    },
+    {
+      "question_id": "C11CH04-application-09",
+      "chapter_ref": "MATH-C11CH04",
+      "concept_id": "MATH-C11CH04-009",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Execute the procedure \"Multiplicative Inverse of a Complex Number\" fully on a representative case, justifying each step.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Multiplicative Inverse of a Complex Number. Grader: award correct if the final result is mathematically sound and the method genuinely uses Multiplicative Inverse of a Complex Number. Definition for reference: For non-zero z, the multiplicative inverse expressed using the conjugate and modulus."
+    },
+    {
+      "question_id": "C11CH04-recall-10",
+      "chapter_ref": "MATH-C11CH04",
+      "concept_id": "MATH-C11CH04-010",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Argand Plane\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "The plane in which each point represents a complex number.  [Provenance: \"The plane having a complex number assigned to each of its point is called the _complex plane_ or the _Argand plane_\" — kemh104]"
+    },
+    {
+      "question_id": "C11CH04-application-10",
+      "chapter_ref": "MATH-C11CH04",
+      "concept_id": "MATH-C11CH04-010",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Construct and interpret the representation \"Argand Plane\" for a specific case, and state what it reveals.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Argand Plane. Grader: award correct if the final result is mathematically sound and the method genuinely uses Argand Plane. Definition for reference: The plane in which each point represents a complex number."
+    },
+    {
+      "question_id": "C11CH04-synthesis-01",
+      "chapter_ref": "MATH-C11CH04",
+      "concept_id": "MATH-C11CH04-002",
+      "tier": "synthesis",
+      "source": "jee_pattern",
+      "question_text": "Solve a problem that requires BOTH \"Quadratic Formula\" (from an earlier chapter) AND \"Complex Number\" together. The problem must not be solvable using only one of them. Show the prerequisite step explicitly, then complete the solution.",
+      "options": null,
+      "expected_answer": "A correct solution that first invokes Quadratic Formula as the prerequisite, then applies Complex Number. Grader: award correct only if BOTH concepts are genuinely used and the final answer is sound."
+    },
+    {
+      "question_id": "C11CH05-recall-01",
+      "chapter_ref": "MATH-C11CH05",
+      "concept_id": "MATH-C11CH05-001",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Inequality\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Two real numbers or algebraic expressions related by <, >, â¤ or â¥.  [Provenance: \"Two real numbers or two algebraic expressions related by the symbol â<â, â>â, ââ¤â or ââ¥â form an _inequality_\" — kemh105]"
+    },
+    {
+      "question_id": "C11CH05-application-01",
+      "chapter_ref": "MATH-C11CH05",
+      "concept_id": "MATH-C11CH05-001",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Inequality\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Inequality. Grader: award correct if the final result is mathematically sound and the method genuinely uses Inequality. Definition for reference: Two real numbers or algebraic expressions related by <, >, â¤ or â¥."
+    },
+    {
+      "question_id": "C11CH05-recall-02",
+      "chapter_ref": "MATH-C11CH05",
+      "concept_id": "MATH-C11CH05-002",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Strict and Slack Inequalities\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Inequalities using < or > are strict; those using â¤ or â¥ are slack.  [Provenance: \"are _strict inequalities_ while inequalities (7), (8), (11), (12), and (13) are _slack inequalities_\" — kemh105]"
+    },
+    {
+      "question_id": "C11CH05-application-02",
+      "chapter_ref": "MATH-C11CH05",
+      "concept_id": "MATH-C11CH05-002",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Classify three distinct examples under \"Strict and Slack Inequalities\", justifying each classification against the defining criteria.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Strict and Slack Inequalities. Grader: award correct if the final result is mathematically sound and the method genuinely uses Strict and Slack Inequalities. Definition for reference: Inequalities using < or > are strict; those using â¤ or â¥ are slack."
+    },
+    {
+      "question_id": "C11CH05-recall-03",
+      "chapter_ref": "MATH-C11CH05",
+      "concept_id": "MATH-C11CH05-003",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Linear Inequality in One and Two Variables\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Inequalities linear in one or two variables.  [Provenance: \"_are linear inequalities in two variables x and y_ when _a_ â  0, _b_ â  0\" — kemh105]"
+    },
+    {
+      "question_id": "C11CH05-application-03",
+      "chapter_ref": "MATH-C11CH05",
+      "concept_id": "MATH-C11CH05-003",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Linear Inequality in One and Two Variables\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Linear Inequality in One and Two Variables. Grader: award correct if the final result is mathematically sound and the method genuinely uses Linear Inequality in One and Two Variables. Definition for reference: Inequalities linear in one or two variables."
+    },
+    {
+      "question_id": "C11CH05-recall-04",
+      "chapter_ref": "MATH-C11CH05",
+      "concept_id": "MATH-C11CH05-004",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Solution of an Inequality\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "A value of the variable that makes the inequality a true statement.  [Provenance: \"any solution of an inequality in one variable is a value of the variable which makes it a true statement\" — kemh105]"
+    },
+    {
+      "question_id": "C11CH05-application-04",
+      "chapter_ref": "MATH-C11CH05",
+      "concept_id": "MATH-C11CH05-004",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Solution of an Inequality\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Solution of an Inequality. Grader: award correct if the final result is mathematically sound and the method genuinely uses Solution of an Inequality. Definition for reference: A value of the variable that makes the inequality a true statement."
+    },
+    {
+      "question_id": "C11CH05-recall-05",
+      "chapter_ref": "MATH-C11CH05",
+      "concept_id": "MATH-C11CH05-005",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Algebraic Solution and Graphical Representation\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Solving linear inequalities algebraically and representing the solution on a number line.  [Provenance: \"Algebraic Solutions of Linear Inequalities in One Variable and their Graphical Representation\" — kemh105]"
+    },
+    {
+      "question_id": "C11CH05-application-05",
+      "chapter_ref": "MATH-C11CH05",
+      "concept_id": "MATH-C11CH05-005",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Execute the procedure \"Algebraic Solution and Graphical Representation\" fully on a representative case, justifying each step.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Algebraic Solution and Graphical Representation. Grader: award correct if the final result is mathematically sound and the method genuinely uses Algebraic Solution and Graphical Representation. Definition for reference: Solving linear inequalities algebraically and representing the solution on a number line."
+    },
+    {
+      "question_id": "C11CH06-recall-01",
+      "chapter_ref": "MATH-C11CH06",
+      "concept_id": "MATH-C11CH06-001",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Fundamental Principle of Counting\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "If an event can occur in m ways and another in n ways, both can occur in m Ã n ways.  [Provenance: \"the following principle known as the _fundamental principle of counting_ , or, simply, the _multiplication principle_\" — kemh106]"
+    },
+    {
+      "question_id": "C11CH06-application-01",
+      "chapter_ref": "MATH-C11CH06",
+      "concept_id": "MATH-C11CH06-001",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Use the principle \"Fundamental Principle of Counting\" to solve a problem that cannot be solved without it; show where the principle is invoked.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Fundamental Principle of Counting. Grader: award correct if the final result is mathematically sound and the method genuinely uses Fundamental Principle of Counting. Definition for reference: If an event can occur in m ways and another in n ways, both can occur in m Ã n ways."
+    },
+    {
+      "question_id": "C11CH06-recall-02",
+      "chapter_ref": "MATH-C11CH06",
+      "concept_id": "MATH-C11CH06-002",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Permutation\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "An arrangement in a definite order of objects taken some or all at a time.  [Provenance: \"A permutation is an arrangement in a definite order of a number of objects taken some or all at a time\" — kemh106]"
+    },
+    {
+      "question_id": "C11CH06-application-02",
+      "chapter_ref": "MATH-C11CH06",
+      "concept_id": "MATH-C11CH06-002",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Permutation\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Permutation. Grader: award correct if the final result is mathematically sound and the method genuinely uses Permutation. Definition for reference: An arrangement in a definite order of objects taken some or all at a time."
+    },
+    {
+      "question_id": "C11CH06-recall-03",
+      "chapter_ref": "MATH-C11CH06",
+      "concept_id": "MATH-C11CH06-003",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Factorial Notation\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "n! is the product of the first n natural numbers.  [Provenance: \"The notation _n_ ! represents the product of first _n_ natural numbers\" — kemh106]"
+    },
+    {
+      "question_id": "C11CH06-application-03",
+      "chapter_ref": "MATH-C11CH06",
+      "concept_id": "MATH-C11CH06-003",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Construct and interpret the representation \"Factorial Notation\" for a specific case, and state what it reveals.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Factorial Notation. Grader: award correct if the final result is mathematically sound and the method genuinely uses Factorial Notation. Definition for reference: n! is the product of the first n natural numbers."
+    },
+    {
+      "question_id": "C11CH06-recall-04",
+      "chapter_ref": "MATH-C11CH06",
+      "concept_id": "MATH-C11CH06-004",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Number of Permutations of n Distinct Objects\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "The count of permutations of n distinct objects taken r at a time, denoted nPr.  [Provenance: \"The number of permutations of _n_ different objects taken _r_ at a time, where 0 < _r_ â¤ _n_ and the objects do not repeat\" — kemh106]"
+    },
+    {
+      "question_id": "C11CH06-application-04",
+      "chapter_ref": "MATH-C11CH06",
+      "concept_id": "MATH-C11CH06-004",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Use the principle \"Number of Permutations of n Distinct Objects\" to solve a problem that cannot be solved without it; show where the principle is invoked.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Number of Permutations of n Distinct Objects. Grader: award correct if the final result is mathematically sound and the method genuinely uses Number of Permutations of n Distinct Objects. Definition for reference: The count of permutations of n distinct objects taken r at a time, denoted nPr."
+    },
+    {
+      "question_id": "C11CH06-recall-05",
+      "chapter_ref": "MATH-C11CH06",
+      "concept_id": "MATH-C11CH06-005",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Permutations with Repetition Allowed\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "When repetition is allowed, the number of permutations is n^r.  [Provenance: \"The number of permutations of _n_ different objects taken _r_ at a time, where repetition is allowed, is _n_<sup>_r_</sup>\" — kemh106]"
+    },
+    {
+      "question_id": "C11CH06-application-05",
+      "chapter_ref": "MATH-C11CH06",
+      "concept_id": "MATH-C11CH06-005",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Use the principle \"Permutations with Repetition Allowed\" to solve a problem that cannot be solved without it; show where the principle is invoked.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Permutations with Repetition Allowed. Grader: award correct if the final result is mathematically sound and the method genuinely uses Permutations with Repetition Allowed. Definition for reference: When repetition is allowed, the number of permutations is n^r."
+    },
+    {
+      "question_id": "C11CH06-recall-06",
+      "chapter_ref": "MATH-C11CH06",
+      "concept_id": "MATH-C11CH06-006",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Permutations When Objects Are Not Distinct\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Counting permutations when some objects are identical.  [Provenance: \"Permutations when all the objects are not distinct objects\" — kemh106]"
+    },
+    {
+      "question_id": "C11CH06-application-06",
+      "chapter_ref": "MATH-C11CH06",
+      "concept_id": "MATH-C11CH06-006",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Use the principle \"Permutations When Objects Are Not Distinct\" to solve a problem that cannot be solved without it; show where the principle is invoked.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Permutations When Objects Are Not Distinct. Grader: award correct if the final result is mathematically sound and the method genuinely uses Permutations When Objects Are Not Distinct. Definition for reference: Counting permutations when some objects are identical."
+    },
+    {
+      "question_id": "C11CH06-recall-07",
+      "chapter_ref": "MATH-C11CH06",
+      "concept_id": "MATH-C11CH06-007",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Combination\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "A selection of objects where order is not important.  [Provenance: \"each selection is called a _combination of 3 different objects taken 2 at a time_ . In a combination, the order is not important\" — kemh106]"
+    },
+    {
+      "question_id": "C11CH06-application-07",
+      "chapter_ref": "MATH-C11CH06",
+      "concept_id": "MATH-C11CH06-007",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Combination\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Combination. Grader: award correct if the final result is mathematically sound and the method genuinely uses Combination. Definition for reference: A selection of objects where order is not important."
+    },
+    {
+      "question_id": "C11CH06-recall-08",
+      "chapter_ref": "MATH-C11CH06",
+      "concept_id": "MATH-C11CH06-008",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Relationship Between Permutations and Combinations\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "nPr = nCr Ã r!, relating combinations to permutations.  [Provenance: \"Corresponding to each combination of<sup>_n_</sup> C _r_ , we  have _r_ ! permutations\" — kemh106]"
+    },
+    {
+      "question_id": "C11CH06-application-08",
+      "chapter_ref": "MATH-C11CH06",
+      "concept_id": "MATH-C11CH06-008",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Use the principle \"Relationship Between Permutations and Combinations\" to solve a problem that cannot be solved without it; show where the principle is invoked.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Relationship Between Permutations and Combinations. Grader: award correct if the final result is mathematically sound and the method genuinely uses Relationship Between Permutations and Combinations. Definition for reference: nPr = nCr Ã r!, relating combinations to permutations."
+    },
+    {
+      "question_id": "C11CH07-recall-01",
+      "chapter_ref": "MATH-C11CH07",
+      "concept_id": "MATH-C11CH07-001",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Binomial Theorem for Positive Integral Indices\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "A theorem giving the expansion of (a+b)^n for positive integer n.  [Provenance: \"This difficulty was overcome by a theorem known as binomial theorem. It gives an easier way to expand ( _a_ + _b_ )<sup>_n_</sup>\" — kemh107]"
+    },
+    {
+      "question_id": "C11CH07-application-01",
+      "chapter_ref": "MATH-C11CH07",
+      "concept_id": "MATH-C11CH07-001",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Use the principle \"Binomial Theorem for Positive Integral Indices\" to solve a problem that cannot be solved without it; show where the principle is invoked.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Binomial Theorem for Positive Integral Indices. Grader: award correct if the final result is mathematically sound and the method genuinely uses Binomial Theorem for Positive Integral Indices. Definition for reference: A theorem giving the expansion of (a+b)^n for positive integer n."
+    },
+    {
+      "question_id": "C11CH07-recall-02",
+      "chapter_ref": "MATH-C11CH07",
+      "concept_id": "MATH-C11CH07-002",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Pascal's Triangle\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "A triangular array of binomial coefficients.  [Provenance: \"This array of numbers is known as _Pascalâs triangle_ , after the name of French mathematician Blaise Pascal\" — kemh107]"
+    },
+    {
+      "question_id": "C11CH07-application-02",
+      "chapter_ref": "MATH-C11CH07",
+      "concept_id": "MATH-C11CH07-002",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Construct and interpret the representation \"Pascal's Triangle\" for a specific case, and state what it reveals.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Pascal's Triangle. Grader: award correct if the final result is mathematically sound and the method genuinely uses Pascal's Triangle. Definition for reference: A triangular array of binomial coefficients."
+    },
+    {
+      "question_id": "C11CH07-recall-03",
+      "chapter_ref": "MATH-C11CH07",
+      "concept_id": "MATH-C11CH07-003",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"General Binomial Expansion\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "The expansion of (a+b)^n using binomial coefficients nC0 to nCn.  [Provenance: \"Binomial theorem for any positive integer n\" — kemh107]"
+    },
+    {
+      "question_id": "C11CH07-application-03",
+      "chapter_ref": "MATH-C11CH07",
+      "concept_id": "MATH-C11CH07-003",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Use the principle \"General Binomial Expansion\" to solve a problem that cannot be solved without it; show where the principle is invoked.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on General Binomial Expansion. Grader: award correct if the final result is mathematically sound and the method genuinely uses General Binomial Expansion. Definition for reference: The expansion of (a+b)^n using binomial coefficients nC0 to nCn."
+    },
+    {
+      "question_id": "C11CH07-recall-04",
+      "chapter_ref": "MATH-C11CH07",
+      "concept_id": "MATH-C11CH07-004",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Binomial Coefficients\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "The coefficients nCr occurring in the binomial theorem.  [Provenance: \"The coefficients<sup>_n_</sup> C _r_ occuring in the binomial theorem are known as binomial coefficients\" — kemh107]"
+    },
+    {
+      "question_id": "C11CH07-application-04",
+      "chapter_ref": "MATH-C11CH07",
+      "concept_id": "MATH-C11CH07-004",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Binomial Coefficients\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Binomial Coefficients. Grader: award correct if the final result is mathematically sound and the method genuinely uses Binomial Coefficients. Definition for reference: The coefficients nCr occurring in the binomial theorem."
+    },
+    {
+      "question_id": "C11CH07-recall-05",
+      "chapter_ref": "MATH-C11CH07",
+      "concept_id": "MATH-C11CH07-005",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Number of Terms in the Expansion\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "The expansion of (a+b)^n has n+1 terms.  [Provenance: \"There are ( _n_ +1) terms in the expansion of ( _a_ + _b_ )<sup>_n_</sup> , i.e., one more than the index\" — kemh107]"
+    },
+    {
+      "question_id": "C11CH07-application-05",
+      "chapter_ref": "MATH-C11CH07",
+      "concept_id": "MATH-C11CH07-005",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Use the principle \"Number of Terms in the Expansion\" to solve a problem that cannot be solved without it; show where the principle is invoked.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Number of Terms in the Expansion. Grader: award correct if the final result is mathematically sound and the method genuinely uses Number of Terms in the Expansion. Definition for reference: The expansion of (a+b)^n has n+1 terms."
+    },
+    {
+      "question_id": "C11CH07-recall-06",
+      "chapter_ref": "MATH-C11CH07",
+      "concept_id": "MATH-C11CH07-006",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Special Cases of the Binomial Theorem\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Special cases obtained by substituting particular values into the binomial expansion.  [Provenance: \"Some special cases\" — kemh107]"
+    },
+    {
+      "question_id": "C11CH07-application-06",
+      "chapter_ref": "MATH-C11CH07",
+      "concept_id": "MATH-C11CH07-006",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Use the principle \"Special Cases of the Binomial Theorem\" to solve a problem that cannot be solved without it; show where the principle is invoked.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Special Cases of the Binomial Theorem. Grader: award correct if the final result is mathematically sound and the method genuinely uses Special Cases of the Binomial Theorem. Definition for reference: Special cases obtained by substituting particular values into the binomial expansion."
+    },
+    {
+      "question_id": "C11CH08-recall-01",
+      "chapter_ref": "MATH-C11CH08",
+      "concept_id": "MATH-C11CH08-001",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Sequence\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "An ordered list of numbers (terms) following a rule.  [Provenance: \"The various numbers occurring in a sequence are called its _terms_\" — kemh108]"
+    },
+    {
+      "question_id": "C11CH08-application-01",
+      "chapter_ref": "MATH-C11CH08",
+      "concept_id": "MATH-C11CH08-001",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Sequence\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Sequence. Grader: award correct if the final result is mathematically sound and the method genuinely uses Sequence. Definition for reference: An ordered list of numbers (terms) following a rule."
+    },
+    {
+      "question_id": "C11CH08-recall-02",
+      "chapter_ref": "MATH-C11CH08",
+      "concept_id": "MATH-C11CH08-002",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Finite and Infinite Sequence\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "A sequence with a finite number of terms is finite; otherwise it is infinite.  [Provenance: \"A sequence containing finite number of terms is called a _finite sequence_\" — kemh108]"
+    },
+    {
+      "question_id": "C11CH08-application-02",
+      "chapter_ref": "MATH-C11CH08",
+      "concept_id": "MATH-C11CH08-002",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Classify three distinct examples under \"Finite and Infinite Sequence\", justifying each classification against the defining criteria.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Finite and Infinite Sequence. Grader: award correct if the final result is mathematically sound and the method genuinely uses Finite and Infinite Sequence. Definition for reference: A sequence with a finite number of terms is finite; otherwise it is infinite."
+    },
+    {
+      "question_id": "C11CH08-recall-03",
+      "chapter_ref": "MATH-C11CH08",
+      "concept_id": "MATH-C11CH08-003",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Series\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "The sum of the terms of a sequence, a1 + a2 + a3 + ....  [Provenance: \"the sum expressed as\" — kemh108]"
+    },
+    {
+      "question_id": "C11CH08-application-03",
+      "chapter_ref": "MATH-C11CH08",
+      "concept_id": "MATH-C11CH08-003",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Series\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Series. Grader: award correct if the final result is mathematically sound and the method genuinely uses Series. Definition for reference: The sum of the terms of a sequence, a1 + a2 + a3 + ...."
+    },
+    {
+      "question_id": "C11CH08-recall-04",
+      "chapter_ref": "MATH-C11CH08",
+      "concept_id": "MATH-C11CH08-004",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Geometric Progression\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "A sequence where each term bears a constant ratio to the preceding term.  [Provenance: \"Such sequences are called _geometric sequence_ or _geometric progression_ abbreviated as G.P.\" — kemh108]"
+    },
+    {
+      "question_id": "C11CH08-application-04",
+      "chapter_ref": "MATH-C11CH08",
+      "concept_id": "MATH-C11CH08-004",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Geometric Progression\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Geometric Progression. Grader: award correct if the final result is mathematically sound and the method genuinely uses Geometric Progression. Definition for reference: A sequence where each term bears a constant ratio to the preceding term."
+    },
+    {
+      "question_id": "C11CH08-recall-05",
+      "chapter_ref": "MATH-C11CH08",
+      "concept_id": "MATH-C11CH08-005",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Common Ratio of a G.P.\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "The constant ratio r between consecutive terms of a G.P.  [Provenance: \"_a_ is called the _first term_ and _r_ is called the _common ratio_ of the G.P.\" — kemh108]"
+    },
+    {
+      "question_id": "C11CH08-application-05",
+      "chapter_ref": "MATH-C11CH08",
+      "concept_id": "MATH-C11CH08-005",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Common Ratio of a G.P.\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Common Ratio of a G.P.. Grader: award correct if the final result is mathematically sound and the method genuinely uses Common Ratio of a G.P.. Definition for reference: The constant ratio r between consecutive terms of a G.P."
+    },
+    {
+      "question_id": "C11CH08-recall-06",
+      "chapter_ref": "MATH-C11CH08",
+      "concept_id": "MATH-C11CH08-006",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"General Term of a G.P.\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "The nth term of a G.P. is aÂ·r^(n-1).  [Provenance: \"General term of a G .P.\" — kemh108]"
+    },
+    {
+      "question_id": "C11CH08-application-06",
+      "chapter_ref": "MATH-C11CH08",
+      "concept_id": "MATH-C11CH08-006",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Use the principle \"General Term of a G.P.\" to solve a problem that cannot be solved without it; show where the principle is invoked.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on General Term of a G.P.. Grader: award correct if the final result is mathematically sound and the method genuinely uses General Term of a G.P.. Definition for reference: The nth term of a G.P. is aÂ·r^(n-1)."
+    },
+    {
+      "question_id": "C11CH08-recall-07",
+      "chapter_ref": "MATH-C11CH08",
+      "concept_id": "MATH-C11CH08-007",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Sum to n Terms of a G.P.\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "The formula for the sum of the first n terms of a G.P.  [Provenance: \"Sum to n terms of a G .P.\" — kemh108]"
+    },
+    {
+      "question_id": "C11CH08-application-07",
+      "chapter_ref": "MATH-C11CH08",
+      "concept_id": "MATH-C11CH08-007",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Use the principle \"Sum to n Terms of a G.P.\" to solve a problem that cannot be solved without it; show where the principle is invoked.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Sum to n Terms of a G.P.. Grader: award correct if the final result is mathematically sound and the method genuinely uses Sum to n Terms of a G.P.. Definition for reference: The formula for the sum of the first n terms of a G.P."
+    },
+    {
+      "question_id": "C11CH08-recall-08",
+      "chapter_ref": "MATH-C11CH08",
+      "concept_id": "MATH-C11CH08-008",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Geometric Mean\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "The geometric mean of two positive numbers a and b is â(ab).  [Provenance: \"The geometric mean of two positive numbers _a_\" — kemh108]"
+    },
+    {
+      "question_id": "C11CH08-application-08",
+      "chapter_ref": "MATH-C11CH08",
+      "concept_id": "MATH-C11CH08-008",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Geometric Mean\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Geometric Mean. Grader: award correct if the final result is mathematically sound and the method genuinely uses Geometric Mean. Definition for reference: The geometric mean of two positive numbers a and b is â(ab)."
+    },
+    {
+      "question_id": "C11CH08-recall-09",
+      "chapter_ref": "MATH-C11CH08",
+      "concept_id": "MATH-C11CH08-009",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Relationship Between A.M. and G.M.\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "For two positive numbers, A.M. â¥ G.M.  [Provenance: \"Relationship Between A.M. and G.M.\" — kemh108]"
+    },
+    {
+      "question_id": "C11CH08-application-09",
+      "chapter_ref": "MATH-C11CH08",
+      "concept_id": "MATH-C11CH08-009",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Use the principle \"Relationship Between A.M. and G.M.\" to solve a problem that cannot be solved without it; show where the principle is invoked.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Relationship Between A.M. and G.M.. Grader: award correct if the final result is mathematically sound and the method genuinely uses Relationship Between A.M. and G.M.. Definition for reference: For two positive numbers, A.M. â¥ G.M."
+    },
+    {
+      "question_id": "C11CH08-synthesis-01",
+      "chapter_ref": "MATH-C11CH08",
+      "concept_id": "MATH-C11CH08-004",
+      "tier": "synthesis",
+      "source": "jee_pattern",
+      "question_text": "Solve a problem that requires BOTH \"Sum of n Terms of AP\" (from an earlier chapter) AND \"Geometric Progression\" together. The problem must not be solvable using only one of them. Show the prerequisite step explicitly, then complete the solution.",
+      "options": null,
+      "expected_answer": "A correct solution that first invokes Sum of n Terms of AP as the prerequisite, then applies Geometric Progression. Grader: award correct only if BOTH concepts are genuinely used and the final answer is sound."
+    },
+    {
+      "question_id": "C11CH09-recall-01",
+      "chapter_ref": "MATH-C11CH09",
+      "concept_id": "MATH-C11CH09-001",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Slope (Gradient) of a Line\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "The tangent of the inclination angle of a line, denoted m.  [Provenance: \"If Î¸ is the inclination of a line _l_ , then tan Î¸ is called the _slope_ or _gradient_ of the line _l_\" — kemh109]"
+    },
+    {
+      "question_id": "C11CH09-application-01",
+      "chapter_ref": "MATH-C11CH09",
+      "concept_id": "MATH-C11CH09-001",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Slope (Gradient) of a Line\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Slope (Gradient) of a Line. Grader: award correct if the final result is mathematically sound and the method genuinely uses Slope (Gradient) of a Line. Definition for reference: The tangent of the inclination angle of a line, denoted m."
+    },
+    {
+      "question_id": "C11CH09-recall-02",
+      "chapter_ref": "MATH-C11CH09",
+      "concept_id": "MATH-C11CH09-002",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Slope from Two Points\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "The slope of a line in terms of the coordinates of two points on it.  [Provenance: \"Slope of a line when coordinates of any two points on the line are given\" — kemh109]"
+    },
+    {
+      "question_id": "C11CH09-application-02",
+      "chapter_ref": "MATH-C11CH09",
+      "concept_id": "MATH-C11CH09-002",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Use the principle \"Slope from Two Points\" to solve a problem that cannot be solved without it; show where the principle is invoked.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Slope from Two Points. Grader: award correct if the final result is mathematically sound and the method genuinely uses Slope from Two Points. Definition for reference: The slope of a line in terms of the coordinates of two points on it."
+    },
+    {
+      "question_id": "C11CH09-recall-03",
+      "chapter_ref": "MATH-C11CH09",
+      "concept_id": "MATH-C11CH09-003",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Parallelism and Perpendicularity Conditions\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Two non-vertical lines are parallel iff slopes are equal, perpendicular iff slopes are negative reciprocals.  [Provenance: \"two non vertical lines l_ 1 _and l_ 2 _are parallel if and only if their slopes are equal\" — kemh109]"
+    },
+    {
+      "question_id": "C11CH09-application-03",
+      "chapter_ref": "MATH-C11CH09",
+      "concept_id": "MATH-C11CH09-003",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Use the principle \"Parallelism and Perpendicularity Conditions\" to solve a problem that cannot be solved without it; show where the principle is invoked.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Parallelism and Perpendicularity Conditions. Grader: award correct if the final result is mathematically sound and the method genuinely uses Parallelism and Perpendicularity Conditions. Definition for reference: Two non-vertical lines are parallel iff slopes are equal, perpendicular iff slopes are negative reciprocals."
+    },
+    {
+      "question_id": "C11CH09-recall-04",
+      "chapter_ref": "MATH-C11CH09",
+      "concept_id": "MATH-C11CH09-004",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Various Forms of the Equation of a Line\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "The different algebraic forms representing a straight line.  [Provenance: \"Various Forms of the Equation of a Line\" — kemh109]"
+    },
+    {
+      "question_id": "C11CH09-application-04",
+      "chapter_ref": "MATH-C11CH09",
+      "concept_id": "MATH-C11CH09-004",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Classify three distinct examples under \"Various Forms of the Equation of a Line\", justifying each classification against the defining criteria.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Various Forms of the Equation of a Line. Grader: award correct if the final result is mathematically sound and the method genuinely uses Various Forms of the Equation of a Line. Definition for reference: The different algebraic forms representing a straight line."
+    },
+    {
+      "question_id": "C11CH09-recall-05",
+      "chapter_ref": "MATH-C11CH09",
+      "concept_id": "MATH-C11CH09-005",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Point-slope Form\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "The equation of a line through a fixed point with given slope.  [Provenance: \"Suppose that P0 ( _x_ 0 _, y_ 0) is a fixed point on a non-vertical line L, whose slope is _m_\" — kemh109]"
+    },
+    {
+      "question_id": "C11CH09-application-05",
+      "chapter_ref": "MATH-C11CH09",
+      "concept_id": "MATH-C11CH09-005",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Use the principle \"Point-slope Form\" to solve a problem that cannot be solved without it; show where the principle is invoked.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Point-slope Form. Grader: award correct if the final result is mathematically sound and the method genuinely uses Point-slope Form. Definition for reference: The equation of a line through a fixed point with given slope."
+    },
+    {
+      "question_id": "C11CH09-recall-06",
+      "chapter_ref": "MATH-C11CH09",
+      "concept_id": "MATH-C11CH09-006",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Two-point Form\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "The equation of a line passing through two given points.  [Provenance: \"Let the line L passes through two given points P1 ( _x_ 1 _, y_ 1) and P2 ( _x_ 2 _, y_ 2)\" — kemh109]"
+    },
+    {
+      "question_id": "C11CH09-application-06",
+      "chapter_ref": "MATH-C11CH09",
+      "concept_id": "MATH-C11CH09-006",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Use the principle \"Two-point Form\" to solve a problem that cannot be solved without it; show where the principle is invoked.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Two-point Form. Grader: award correct if the final result is mathematically sound and the method genuinely uses Two-point Form. Definition for reference: The equation of a line passing through two given points."
+    },
+    {
+      "question_id": "C11CH09-recall-07",
+      "chapter_ref": "MATH-C11CH09",
+      "concept_id": "MATH-C11CH09-007",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Distance of a Point From a Line\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "The length of the perpendicular from the point to the line.  [Provenance: \"The distance of a point from a line is the length of the perpendicular drawn from the point to the line\" — kemh109]"
+    },
+    {
+      "question_id": "C11CH09-application-07",
+      "chapter_ref": "MATH-C11CH09",
+      "concept_id": "MATH-C11CH09-007",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Use the principle \"Distance of a Point From a Line\" to solve a problem that cannot be solved without it; show where the principle is invoked.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Distance of a Point From a Line. Grader: award correct if the final result is mathematically sound and the method genuinely uses Distance of a Point From a Line. Definition for reference: The length of the perpendicular from the point to the line."
+    },
+    {
+      "question_id": "C11CH09-synthesis-01",
+      "chapter_ref": "MATH-C11CH09",
+      "concept_id": "MATH-C11CH09-001",
+      "tier": "synthesis",
+      "source": "jee_pattern",
+      "question_text": "Solve a problem that requires BOTH \"Area of Triangle using Coordinates\" (from an earlier chapter) AND \"Slope (Gradient) of a Line\" together. The problem must not be solvable using only one of them. Show the prerequisite step explicitly, then complete the solution.",
+      "options": null,
+      "expected_answer": "A correct solution that first invokes Area of Triangle using Coordinates as the prerequisite, then applies Slope (Gradient) of a Line. Grader: award correct only if BOTH concepts are genuinely used and the final answer is sound."
+    },
+    {
+      "question_id": "C11CH10-recall-01",
+      "chapter_ref": "MATH-C11CH10",
+      "concept_id": "MATH-C11CH10-001",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Conic Section\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "A curve obtained by intersecting a right circular cone with a plane.  [Provenance: \"If we take the intersection of a plane with a cone, the section so obtained is called a _conic section_\" — kemh110]"
+    },
+    {
+      "question_id": "C11CH10-application-01",
+      "chapter_ref": "MATH-C11CH10",
+      "concept_id": "MATH-C11CH10-001",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Conic Section\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Conic Section. Grader: award correct if the final result is mathematically sound and the method genuinely uses Conic Section. Definition for reference: A curve obtained by intersecting a right circular cone with a plane."
+    },
+    {
+      "question_id": "C11CH10-recall-02",
+      "chapter_ref": "MATH-C11CH10",
+      "concept_id": "MATH-C11CH10-002",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Circle\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "The set of all points in a plane equidistant from a fixed point.  [Provenance: \"A circle is the set of all points in a plane that are equidistant from a fixed point in the plane\" — kemh110]"
+    },
+    {
+      "question_id": "C11CH10-application-02",
+      "chapter_ref": "MATH-C11CH10",
+      "concept_id": "MATH-C11CH10-002",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Circle\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Circle. Grader: award correct if the final result is mathematically sound and the method genuinely uses Circle. Definition for reference: The set of all points in a plane equidistant from a fixed point."
+    },
+    {
+      "question_id": "C11CH10-recall-03",
+      "chapter_ref": "MATH-C11CH10",
+      "concept_id": "MATH-C11CH10-003",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Parabola\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "The set of all points equidistant from a fixed line (directrix) and a fixed point (focus).  [Provenance: \"A parabola is the set of all points in a plane that are equidistant from a fixed line and a fixed point (not on the line) in the plane\" — kemh110]"
+    },
+    {
+      "question_id": "C11CH10-application-03",
+      "chapter_ref": "MATH-C11CH10",
+      "concept_id": "MATH-C11CH10-003",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Parabola\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Parabola. Grader: award correct if the final result is mathematically sound and the method genuinely uses Parabola. Definition for reference: The set of all points equidistant from a fixed line (directrix) and a fixed point (focus)."
+    },
+    {
+      "question_id": "C11CH10-recall-04",
+      "chapter_ref": "MATH-C11CH10",
+      "concept_id": "MATH-C11CH10-004",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Focus and Directrix\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "The fixed line (directrix) and fixed point (focus) defining a conic.  [Provenance: \"The fixed line is called the _directrix_ of the parabola and the fixed point F is called the _focus_\" — kemh110]"
+    },
+    {
+      "question_id": "C11CH10-application-04",
+      "chapter_ref": "MATH-C11CH10",
+      "concept_id": "MATH-C11CH10-004",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Focus and Directrix\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Focus and Directrix. Grader: award correct if the final result is mathematically sound and the method genuinely uses Focus and Directrix. Definition for reference: The fixed line (directrix) and fixed point (focus) defining a conic."
+    },
+    {
+      "question_id": "C11CH10-recall-05",
+      "chapter_ref": "MATH-C11CH10",
+      "concept_id": "MATH-C11CH10-005",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Ellipse\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "The set of all points the sum of whose distances from two foci is constant.  [Provenance: \"An _ellipse_ is the set of all points in a plane, the sum of whose distances from two fixed points in the plane is a constant\" — kemh110]"
+    },
+    {
+      "question_id": "C11CH10-application-05",
+      "chapter_ref": "MATH-C11CH10",
+      "concept_id": "MATH-C11CH10-005",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Ellipse\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Ellipse. Grader: award correct if the final result is mathematically sound and the method genuinely uses Ellipse. Definition for reference: The set of all points the sum of whose distances from two foci is constant."
+    },
+    {
+      "question_id": "C11CH10-recall-06",
+      "chapter_ref": "MATH-C11CH10",
+      "concept_id": "MATH-C11CH10-006",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Eccentricity\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "The ratio of distances from the centre to a focus and to a vertex.  [Provenance: \"The eccentricity of an ellipse is the ratio of the distances from the centre of the ellipse to one of the foci and to one of the vertices of the ellipse\" — kemh110]"
+    },
+    {
+      "question_id": "C11CH10-application-06",
+      "chapter_ref": "MATH-C11CH10",
+      "concept_id": "MATH-C11CH10-006",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Eccentricity\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Eccentricity. Grader: award correct if the final result is mathematically sound and the method genuinely uses Eccentricity. Definition for reference: The ratio of distances from the centre to a focus and to a vertex."
+    },
+    {
+      "question_id": "C11CH10-recall-07",
+      "chapter_ref": "MATH-C11CH10",
+      "concept_id": "MATH-C11CH10-007",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Hyperbola\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "The set of all points the difference of whose distances from two foci is constant.  [Provenance: \"A hyperbola is the set of all points in a plane, the difference of whose distances from two fixed points in the plane is a constant\" — kemh110]"
+    },
+    {
+      "question_id": "C11CH10-application-07",
+      "chapter_ref": "MATH-C11CH10",
+      "concept_id": "MATH-C11CH10-007",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Hyperbola\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Hyperbola. Grader: award correct if the final result is mathematically sound and the method genuinely uses Hyperbola. Definition for reference: The set of all points the difference of whose distances from two foci is constant."
+    },
+    {
+      "question_id": "C11CH10-synthesis-01",
+      "chapter_ref": "MATH-C11CH10",
+      "concept_id": "MATH-C11CH10-002",
+      "tier": "synthesis",
+      "source": "jee_pattern",
+      "question_text": "Solve a problem that requires BOTH \"Criteria for Similarity\" (from an earlier chapter) AND \"Circle\" together. The problem must not be solvable using only one of them. Show the prerequisite step explicitly, then complete the solution.",
+      "options": null,
+      "expected_answer": "A correct solution that first invokes Criteria for Similarity as the prerequisite, then applies Circle. Grader: award correct only if BOTH concepts are genuinely used and the final answer is sound."
+    },
+    {
+      "question_id": "C11CH11-recall-01",
+      "chapter_ref": "MATH-C11CH11",
+      "concept_id": "MATH-C11CH11-001",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Coordinate Axes and Planes in Space\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Three mutually perpendicular axes (x, y, z) and the three coordinate planes they form.  [Provenance: \"These lines constitute the _rectangular coordinate system_\" — kemh111]"
+    },
+    {
+      "question_id": "C11CH11-application-01",
+      "chapter_ref": "MATH-C11CH11",
+      "concept_id": "MATH-C11CH11-001",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Coordinate Axes and Planes in Space\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Coordinate Axes and Planes in Space. Grader: award correct if the final result is mathematically sound and the method genuinely uses Coordinate Axes and Planes in Space. Definition for reference: Three mutually perpendicular axes (x, y, z) and the three coordinate planes they form."
+    },
+    {
+      "question_id": "C11CH11-recall-02",
+      "chapter_ref": "MATH-C11CH11",
+      "concept_id": "MATH-C11CH11-002",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Octants\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "The eight regions into which the three coordinate planes divide space.  [Provenance: \"The three coordinate planes divide the space into eight parts known as _octants_\" — kemh111]"
+    },
+    {
+      "question_id": "C11CH11-application-02",
+      "chapter_ref": "MATH-C11CH11",
+      "concept_id": "MATH-C11CH11-002",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Octants\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Octants. Grader: award correct if the final result is mathematically sound and the method genuinely uses Octants. Definition for reference: The eight regions into which the three coordinate planes divide space."
+    },
+    {
+      "question_id": "C11CH11-recall-03",
+      "chapter_ref": "MATH-C11CH11",
+      "concept_id": "MATH-C11CH11-003",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Coordinates of a Point in Space\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "The three numbers (x, y, z) locating a point in three-dimensional space.  [Provenance: \"Then _x,y_ and _z_ are called the _x_ , _y_ and _z coordinates_ , respectively, of the point P in the space\" — kemh111]"
+    },
+    {
+      "question_id": "C11CH11-application-03",
+      "chapter_ref": "MATH-C11CH11",
+      "concept_id": "MATH-C11CH11-003",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Coordinates of a Point in Space\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Coordinates of a Point in Space. Grader: award correct if the final result is mathematically sound and the method genuinely uses Coordinates of a Point in Space. Definition for reference: The three numbers (x, y, z) locating a point in three-dimensional space."
+    },
+    {
+      "question_id": "C11CH11-recall-04",
+      "chapter_ref": "MATH-C11CH11",
+      "concept_id": "MATH-C11CH11-004",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Sign of Coordinates Determines Octant\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "The signs of x, y, z determine which octant a point lies in.  [Provenance: \"The sign of the coordinates of a point determine the octant in which the point lies\" — kemh111]"
+    },
+    {
+      "question_id": "C11CH11-application-04",
+      "chapter_ref": "MATH-C11CH11",
+      "concept_id": "MATH-C11CH11-004",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Use the principle \"Sign of Coordinates Determines Octant\" to solve a problem that cannot be solved without it; show where the principle is invoked.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Sign of Coordinates Determines Octant. Grader: award correct if the final result is mathematically sound and the method genuinely uses Sign of Coordinates Determines Octant. Definition for reference: The signs of x, y, z determine which octant a point lies in."
+    },
+    {
+      "question_id": "C11CH11-recall-05",
+      "chapter_ref": "MATH-C11CH11",
+      "concept_id": "MATH-C11CH11-005",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Distance Between Two Points in Space\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "The formula for the distance between two points in 3D space.  [Provenance: \"We have studied about the distance between two points in two-dimensional coordinate system. Let us now extend this study to three-dimensional system\" — kemh111]"
+    },
+    {
+      "question_id": "C11CH11-application-05",
+      "chapter_ref": "MATH-C11CH11",
+      "concept_id": "MATH-C11CH11-005",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Use the principle \"Distance Between Two Points in Space\" to solve a problem that cannot be solved without it; show where the principle is invoked.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Distance Between Two Points in Space. Grader: award correct if the final result is mathematically sound and the method genuinely uses Distance Between Two Points in Space. Definition for reference: The formula for the distance between two points in 3D space."
+    },
+    {
+      "question_id": "C11CH12-recall-01",
+      "chapter_ref": "MATH-C11CH12",
+      "concept_id": "MATH-C11CH12-001",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Intuitive Idea of Derivative\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "The derivative introduced intuitively as a rate of change, e.g., velocity as rate of change of displacement.  [Provenance: \"_velocity is the rate of change of displacement_\" — kemh112]"
+    },
+    {
+      "question_id": "C11CH12-application-01",
+      "chapter_ref": "MATH-C11CH12",
+      "concept_id": "MATH-C11CH12-001",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Intuitive Idea of Derivative\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Intuitive Idea of Derivative. Grader: award correct if the final result is mathematically sound and the method genuinely uses Intuitive Idea of Derivative. Definition for reference: The derivative introduced intuitively as a rate of change, e.g., velocity as rate of change of displacement."
+    },
+    {
+      "question_id": "C11CH12-recall-02",
+      "chapter_ref": "MATH-C11CH12",
+      "concept_id": "MATH-C11CH12-002",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Limit of a Function\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "The common value of the left and right hand limits of a function at a point.  [Provenance: \"If the right and left hand limits coincide, we call that common value as the limit of _f_ ( _x_ ) at _x_ = _a_\" — kemh112]"
+    },
+    {
+      "question_id": "C11CH12-application-02",
+      "chapter_ref": "MATH-C11CH12",
+      "concept_id": "MATH-C11CH12-002",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Limit of a Function\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Limit of a Function. Grader: award correct if the final result is mathematically sound and the method genuinely uses Limit of a Function. Definition for reference: The common value of the left and right hand limits of a function at a point."
+    },
+    {
+      "question_id": "C11CH12-recall-03",
+      "chapter_ref": "MATH-C11CH12",
+      "concept_id": "MATH-C11CH12-003",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Left Hand and Right Hand Limits\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "The limits of a function as x approaches a point from the left and from the right.  [Provenance: \"This naturally leads to two limits â the _right hand limit_ and the _left hand limit_\" — kemh112]"
+    },
+    {
+      "question_id": "C11CH12-application-03",
+      "chapter_ref": "MATH-C11CH12",
+      "concept_id": "MATH-C11CH12-003",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Left Hand and Right Hand Limits\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Left Hand and Right Hand Limits. Grader: award correct if the final result is mathematically sound and the method genuinely uses Left Hand and Right Hand Limits. Definition for reference: The limits of a function as x approaches a point from the left and from the right."
+    },
+    {
+      "question_id": "C11CH12-recall-04",
+      "chapter_ref": "MATH-C11CH12",
+      "concept_id": "MATH-C11CH12-004",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Non-existence of a Limit\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "When left and right hand limits differ, the limit does not exist.  [Provenance: \"In this case the right and left hand limits are different, and hence we say that the limit of _f_ ( _x_ ) as _x_ tends to zero does not exist\" — kemh112]"
+    },
+    {
+      "question_id": "C11CH12-application-04",
+      "chapter_ref": "MATH-C11CH12",
+      "concept_id": "MATH-C11CH12-004",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Use the principle \"Non-existence of a Limit\" to solve a problem that cannot be solved without it; show where the principle is invoked.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Non-existence of a Limit. Grader: award correct if the final result is mathematically sound and the method genuinely uses Non-existence of a Limit. Definition for reference: When left and right hand limits differ, the limit does not exist."
+    },
+    {
+      "question_id": "C11CH12-recall-05",
+      "chapter_ref": "MATH-C11CH12",
+      "concept_id": "MATH-C11CH12-005",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Limits of Trigonometric Functions\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Evaluation of limits involving trigonometric functions.  [Provenance: \"Limits of Trigonometric Functions\" — kemh112]"
+    },
+    {
+      "question_id": "C11CH12-application-05",
+      "chapter_ref": "MATH-C11CH12",
+      "concept_id": "MATH-C11CH12-005",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Use the principle \"Limits of Trigonometric Functions\" to solve a problem that cannot be solved without it; show where the principle is invoked.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Limits of Trigonometric Functions. Grader: award correct if the final result is mathematically sound and the method genuinely uses Limits of Trigonometric Functions. Definition for reference: Evaluation of limits involving trigonometric functions."
+    },
+    {
+      "question_id": "C11CH12-recall-06",
+      "chapter_ref": "MATH-C11CH12",
+      "concept_id": "MATH-C11CH12-006",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Derivative of a Function\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "The derivative of a real valued function f at a point a, defined as a limit.  [Provenance: \"The derivative of  f  at a is defined by\" — kemh112]"
+    },
+    {
+      "question_id": "C11CH12-application-06",
+      "chapter_ref": "MATH-C11CH12",
+      "concept_id": "MATH-C11CH12-006",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Derivative of a Function\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Derivative of a Function. Grader: award correct if the final result is mathematically sound and the method genuinely uses Derivative of a Function. Definition for reference: The derivative of a real valued function f at a point a, defined as a limit."
+    },
+    {
+      "question_id": "C11CH13-recall-01",
+      "chapter_ref": "MATH-C11CH13",
+      "concept_id": "MATH-C11CH13-001",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Measure of Central Tendency\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "A representative value (mean, median, mode) indicating where data points are centred.  [Provenance: \"A _measure of central tendency_ gives us a rough idea where data points are centred\" — kemh113]"
+    },
+    {
+      "question_id": "C11CH13-application-01",
+      "chapter_ref": "MATH-C11CH13",
+      "concept_id": "MATH-C11CH13-001",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Measure of Central Tendency\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Measure of Central Tendency. Grader: award correct if the final result is mathematically sound and the method genuinely uses Measure of Central Tendency. Definition for reference: A representative value (mean, median, mode) indicating where data points are centred."
+    },
+    {
+      "question_id": "C11CH13-recall-02",
+      "chapter_ref": "MATH-C11CH13",
+      "concept_id": "MATH-C11CH13-002",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Measure of Dispersion\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "A single number describing the variability or scatter in data.  [Provenance: \"This single number is called a â _measure of dispersion_ â\" — kemh113]"
+    },
+    {
+      "question_id": "C11CH13-application-02",
+      "chapter_ref": "MATH-C11CH13",
+      "concept_id": "MATH-C11CH13-002",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Measure of Dispersion\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Measure of Dispersion. Grader: award correct if the final result is mathematically sound and the method genuinely uses Measure of Dispersion. Definition for reference: A single number describing the variability or scatter in data."
+    },
+    {
+      "question_id": "C11CH13-recall-03",
+      "chapter_ref": "MATH-C11CH13",
+      "concept_id": "MATH-C11CH13-003",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Range\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "The difference between the maximum and minimum values of the data.  [Provenance: \"This difference is called the âRangeâ of the data\" — kemh113]"
+    },
+    {
+      "question_id": "C11CH13-application-03",
+      "chapter_ref": "MATH-C11CH13",
+      "concept_id": "MATH-C11CH13-003",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Range\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Range. Grader: award correct if the final result is mathematically sound and the method genuinely uses Range. Definition for reference: The difference between the maximum and minimum values of the data."
+    },
+    {
+      "question_id": "C11CH13-recall-04",
+      "chapter_ref": "MATH-C11CH13",
+      "concept_id": "MATH-C11CH13-004",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Mean Deviation\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "The mean of the absolute values of deviations of observations from a central value.  [Provenance: \"This mean is called the â _mean deviation_ â\" — kemh113]"
+    },
+    {
+      "question_id": "C11CH13-application-04",
+      "chapter_ref": "MATH-C11CH13",
+      "concept_id": "MATH-C11CH13-004",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Mean Deviation\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Mean Deviation. Grader: award correct if the final result is mathematically sound and the method genuinely uses Mean Deviation. Definition for reference: The mean of the absolute values of deviations of observations from a central value."
+    },
+    {
+      "question_id": "C11CH13-recall-05",
+      "chapter_ref": "MATH-C11CH13",
+      "concept_id": "MATH-C11CH13-005",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Variance\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "The mean of the squares of the deviations from the mean, denoted ÏÂ².  [Provenance: \"mean of the squares of the deviations from mean is called the **_variance_**\" — kemh113]"
+    },
+    {
+      "question_id": "C11CH13-application-05",
+      "chapter_ref": "MATH-C11CH13",
+      "concept_id": "MATH-C11CH13-005",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Variance\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Variance. Grader: award correct if the final result is mathematically sound and the method genuinely uses Variance. Definition for reference: The mean of the squares of the deviations from the mean, denoted ÏÂ²."
+    },
+    {
+      "question_id": "C11CH13-recall-06",
+      "chapter_ref": "MATH-C11CH13",
+      "concept_id": "MATH-C11CH13-006",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Standard Deviation\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "The positive square root of the variance, denoted Ï.  [Provenance: \"measure of dispersion about the mean of a set of observations is expressed as positive square-root of the variance and is called _standard deviation_\" — kemh113]"
+    },
+    {
+      "question_id": "C11CH13-application-06",
+      "chapter_ref": "MATH-C11CH13",
+      "concept_id": "MATH-C11CH13-006",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Standard Deviation\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Standard Deviation. Grader: award correct if the final result is mathematically sound and the method genuinely uses Standard Deviation. Definition for reference: The positive square root of the variance, denoted Ï."
+    },
+    {
+      "question_id": "C11CH13-synthesis-01",
+      "chapter_ref": "MATH-C11CH13",
+      "concept_id": "MATH-C11CH13-002",
+      "tier": "synthesis",
+      "source": "jee_pattern",
+      "question_text": "Solve a problem that requires BOTH \"Cumulative Frequency Curve\" (from an earlier chapter) AND \"Measure of Dispersion\" together. The problem must not be solvable using only one of them. Show the prerequisite step explicitly, then complete the solution.",
+      "options": null,
+      "expected_answer": "A correct solution that first invokes Cumulative Frequency Curve as the prerequisite, then applies Measure of Dispersion. Grader: award correct only if BOTH concepts are genuinely used and the final answer is sound."
+    },
+    {
+      "question_id": "C11CH14-recall-01",
+      "chapter_ref": "MATH-C11CH14",
+      "concept_id": "MATH-C11CH14-001",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Random Experiment and Sample Space\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "The set of all possible outcomes of a random experiment, serving as the universal set.  [Provenance: \"We have studied about random experiment and sample space associated with an experiment. The sample space serves as an universal set for all questions concerned with the experiment\" — kemh114]"
+    },
+    {
+      "question_id": "C11CH14-application-01",
+      "chapter_ref": "MATH-C11CH14",
+      "concept_id": "MATH-C11CH14-001",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Random Experiment and Sample Space\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Random Experiment and Sample Space. Grader: award correct if the final result is mathematically sound and the method genuinely uses Random Experiment and Sample Space. Definition for reference: The set of all possible outcomes of a random experiment, serving as the universal set."
+    },
+    {
+      "question_id": "C11CH14-recall-02",
+      "chapter_ref": "MATH-C11CH14",
+      "concept_id": "MATH-C11CH14-002",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Event\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Any subset of a sample space.  [Provenance: \"Any subset E of a sample space S is called _an event_\" — kemh114]"
+    },
+    {
+      "question_id": "C11CH14-application-02",
+      "chapter_ref": "MATH-C11CH14",
+      "concept_id": "MATH-C11CH14-002",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Event\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Event. Grader: award correct if the final result is mathematically sound and the method genuinely uses Event. Definition for reference: Any subset of a sample space."
+    },
+    {
+      "question_id": "C11CH14-recall-03",
+      "chapter_ref": "MATH-C11CH14",
+      "concept_id": "MATH-C11CH14-003",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Impossible and Sure Events\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "The empty set is the impossible event; the whole sample space is the sure event.  [Provenance: \"Ï is called an _impossible event_ and S, i.e., the whole sample space is called the _sure event_\" — kemh114]"
+    },
+    {
+      "question_id": "C11CH14-application-03",
+      "chapter_ref": "MATH-C11CH14",
+      "concept_id": "MATH-C11CH14-003",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Classify three distinct examples under \"Impossible and Sure Events\", justifying each classification against the defining criteria.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Impossible and Sure Events. Grader: award correct if the final result is mathematically sound and the method genuinely uses Impossible and Sure Events. Definition for reference: The empty set is the impossible event; the whole sample space is the sure event."
+    },
+    {
+      "question_id": "C11CH14-recall-04",
+      "chapter_ref": "MATH-C11CH14",
+      "concept_id": "MATH-C11CH14-004",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Simple and Compound Events\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "A simple event has one sample point; a compound event has more than one.  [Provenance: \"If an event E has only one sample point of a sample space, it is called a _simple_ (or _elementary_ ) _event_\" — kemh114]"
+    },
+    {
+      "question_id": "C11CH14-application-04",
+      "chapter_ref": "MATH-C11CH14",
+      "concept_id": "MATH-C11CH14-004",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Classify three distinct examples under \"Simple and Compound Events\", justifying each classification against the defining criteria.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Simple and Compound Events. Grader: award correct if the final result is mathematically sound and the method genuinely uses Simple and Compound Events. Definition for reference: A simple event has one sample point; a compound event has more than one."
+    },
+    {
+      "question_id": "C11CH14-recall-05",
+      "chapter_ref": "MATH-C11CH14",
+      "concept_id": "MATH-C11CH14-005",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Mutually Exclusive Events\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Events that cannot occur simultaneously (disjoint sets).  [Provenance: \"two events A and B are called _mutually exclusive_ events if the occurrence of any one of them excludes the occurrence of the other event\" — kemh114]"
+    },
+    {
+      "question_id": "C11CH14-application-05",
+      "chapter_ref": "MATH-C11CH14",
+      "concept_id": "MATH-C11CH14-005",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Mutually Exclusive Events\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Mutually Exclusive Events. Grader: award correct if the final result is mathematically sound and the method genuinely uses Mutually Exclusive Events. Definition for reference: Events that cannot occur simultaneously (disjoint sets)."
+    },
+    {
+      "question_id": "C11CH14-recall-06",
+      "chapter_ref": "MATH-C11CH14",
+      "concept_id": "MATH-C11CH14-006",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Exhaustive Events\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Events at least one of which necessarily occurs when the experiment is performed.  [Provenance: \"events E1, E2, ..., E _n_ are said to be exhaustive if atleast one of them necessarily occurs whenever the experiment is performed\" — kemh114]"
+    },
+    {
+      "question_id": "C11CH14-application-06",
+      "chapter_ref": "MATH-C11CH14",
+      "concept_id": "MATH-C11CH14-006",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Exhaustive Events\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Exhaustive Events. Grader: award correct if the final result is mathematically sound and the method genuinely uses Exhaustive Events. Definition for reference: Events at least one of which necessarily occurs when the experiment is performed."
+    },
+    {
+      "question_id": "C11CH14-recall-07",
+      "chapter_ref": "MATH-C11CH14",
+      "concept_id": "MATH-C11CH14-007",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Axiomatic Approach to Probability\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Probability defined as a function from the power set of S to [0,1] satisfying certain axioms.  [Provenance: \"The probability P is a real valued function whose domain is the power set of S and range is the interval [0,1] satisfying the following axioms\" — kemh114]"
+    },
+    {
+      "question_id": "C11CH14-application-07",
+      "chapter_ref": "MATH-C11CH14",
+      "concept_id": "MATH-C11CH14-007",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Use the principle \"Axiomatic Approach to Probability\" to solve a problem that cannot be solved without it; show where the principle is invoked.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Axiomatic Approach to Probability. Grader: award correct if the final result is mathematically sound and the method genuinely uses Axiomatic Approach to Probability. Definition for reference: Probability defined as a function from the power set of S to [0,1] satisfying certain axioms."
+    },
+    {
+      "question_id": "C11CH14-synthesis-01",
+      "chapter_ref": "MATH-C11CH14",
+      "concept_id": "MATH-C11CH14-007",
+      "tier": "synthesis",
+      "source": "jee_pattern",
+      "question_text": "Solve a problem that requires BOTH \"Probability using Sample Space\" (from an earlier chapter) AND \"Axiomatic Approach to Probability\" together. The problem must not be solvable using only one of them. Show the prerequisite step explicitly, then complete the solution.",
+      "options": null,
+      "expected_answer": "A correct solution that first invokes Probability using Sample Space as the prerequisite, then applies Axiomatic Approach to Probability. Grader: award correct only if BOTH concepts are genuinely used and the final answer is sound."
+    }
+  ]
+}

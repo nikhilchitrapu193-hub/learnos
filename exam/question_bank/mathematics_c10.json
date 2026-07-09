@@ -1,0 +1,1102 @@
+{
+  "grade": 10,
+  "generated_at": "2026-07-09",
+  "count": 109,
+  "tier_breakdown": {
+    "recall": 52,
+    "application": 52,
+    "synthesis": 5
+  },
+  "questions": [
+    {
+      "question_id": "C10CH01-recall-01",
+      "chapter_ref": "MATH-C10CH01",
+      "concept_id": "MATH-C10CH01-001",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Euclid's Division Lemma\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "For positive integers a,b: a=bq+r where 0â¤r<b (unique q and r).  [Provenance: \"Euclid\" — jemh101]"
+    },
+    {
+      "question_id": "C10CH01-application-01",
+      "chapter_ref": "MATH-C10CH01",
+      "concept_id": "MATH-C10CH01-001",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Use the principle \"Euclid's Division Lemma\" to solve a problem that cannot be solved without it; show where the principle is invoked.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Euclid's Division Lemma. Grader: award correct if the final result is mathematically sound and the method genuinely uses Euclid's Division Lemma. Definition for reference: For positive integers a,b: a=bq+r where 0â¤r<b (unique q and r)."
+    },
+    {
+      "question_id": "C10CH01-recall-02",
+      "chapter_ref": "MATH-C10CH01",
+      "concept_id": "MATH-C10CH01-002",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Fundamental Theorem of Arithmetic\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Every composite number is a unique product of primes.  [Provenance: \"Fundamental Theorem of Arithmetic\" — jemh101]"
+    },
+    {
+      "question_id": "C10CH01-application-02",
+      "chapter_ref": "MATH-C10CH01",
+      "concept_id": "MATH-C10CH01-002",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Use the principle \"Fundamental Theorem of Arithmetic\" to solve a problem that cannot be solved without it; show where the principle is invoked.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Fundamental Theorem of Arithmetic. Grader: award correct if the final result is mathematically sound and the method genuinely uses Fundamental Theorem of Arithmetic. Definition for reference: Every composite number is a unique product of primes."
+    },
+    {
+      "question_id": "C10CH01-recall-03",
+      "chapter_ref": "MATH-C10CH01",
+      "concept_id": "MATH-C10CH01-003",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Irrational Numbers Proof\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Proving a number irrational using contradiction and prime factorisation.  [Provenance: \"irrational\" — jemh101]"
+    },
+    {
+      "question_id": "C10CH01-application-03",
+      "chapter_ref": "MATH-C10CH01",
+      "concept_id": "MATH-C10CH01-003",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Apply the skill \"Irrational Numbers Proof\" to a worked example: choose a representative non-trivial instance and carry out every step, showing the reasoning.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Irrational Numbers Proof. Grader: award correct if the final result is mathematically sound and the method genuinely uses Irrational Numbers Proof. Definition for reference: Proving a number irrational using contradiction and prime factorisation."
+    },
+    {
+      "question_id": "C10CH01-recall-04",
+      "chapter_ref": "MATH-C10CH01",
+      "concept_id": "MATH-C10CH01-004",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"HCF and LCM using Prime Factorisation\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "HCF = product of smallest powers of common primes; LCM = product of greatest powers.  [Provenance: \"it mainly to compute the HCF of two positive integers. The Fundamen\" — jemh101]"
+    },
+    {
+      "question_id": "C10CH01-application-04",
+      "chapter_ref": "MATH-C10CH01",
+      "concept_id": "MATH-C10CH01-004",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Execute the procedure \"HCF and LCM using Prime Factorisation\" fully on a representative case, justifying each step.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on HCF and LCM using Prime Factorisation. Grader: award correct if the final result is mathematically sound and the method genuinely uses HCF and LCM using Prime Factorisation. Definition for reference: HCF = product of smallest powers of common primes; LCM = product of greatest powers."
+    },
+    {
+      "question_id": "C10CH01-synthesis-01",
+      "chapter_ref": "MATH-C10CH01",
+      "concept_id": "MATH-C10CH01-002",
+      "tier": "synthesis",
+      "source": "jee_pattern",
+      "question_text": "Solve a problem that requires BOTH \"Real Number System\" (from an earlier chapter) AND \"Fundamental Theorem of Arithmetic\" together. The problem must not be solvable using only one of them. Show the prerequisite step explicitly, then complete the solution.",
+      "options": null,
+      "expected_answer": "A correct solution that first invokes Real Number System as the prerequisite, then applies Fundamental Theorem of Arithmetic. Grader: award correct only if BOTH concepts are genuinely used and the final answer is sound."
+    },
+    {
+      "question_id": "C10CH02-recall-01",
+      "chapter_ref": "MATH-C10CH02",
+      "concept_id": "MATH-C10CH02-001",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Geometrical Meaning of Zeroes\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Zeroes of p(x) correspond to x-coordinates where y=p(x) crosses x-axis.  [Provenance: \"zeroes\" — jemh102]"
+    },
+    {
+      "question_id": "C10CH02-application-01",
+      "chapter_ref": "MATH-C10CH02",
+      "concept_id": "MATH-C10CH02-001",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Construct and interpret the representation \"Geometrical Meaning of Zeroes\" for a specific case, and state what it reveals.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Geometrical Meaning of Zeroes. Grader: award correct if the final result is mathematically sound and the method genuinely uses Geometrical Meaning of Zeroes. Definition for reference: Zeroes of p(x) correspond to x-coordinates where y=p(x) crosses x-axis."
+    },
+    {
+      "question_id": "C10CH02-recall-02",
+      "chapter_ref": "MATH-C10CH02",
+      "concept_id": "MATH-C10CH02-002",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Relationship Between Zeroes and Coefficients\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "For axÂ²+bx+c: sum of zeroes = -b/a, product of zeroes = c/a.  [Provenance: \"relationship\" — jemh102]"
+    },
+    {
+      "question_id": "C10CH02-application-02",
+      "chapter_ref": "MATH-C10CH02",
+      "concept_id": "MATH-C10CH02-002",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Use the principle \"Relationship Between Zeroes and Coefficients\" to solve a problem that cannot be solved without it; show where the principle is invoked.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Relationship Between Zeroes and Coefficients. Grader: award correct if the final result is mathematically sound and the method genuinely uses Relationship Between Zeroes and Coefficients. Definition for reference: For axÂ²+bx+c: sum of zeroes = -b/a, product of zeroes = c/a."
+    },
+    {
+      "question_id": "C10CH02-recall-03",
+      "chapter_ref": "MATH-C10CH02",
+      "concept_id": "MATH-C10CH02-003",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Division Algorithm for Polynomials\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "p(x) = g(x)Â·q(x) + r(x), where degree of r < degree of g.  [Provenance: \"Division Algorithm\" — jemh102]"
+    },
+    {
+      "question_id": "C10CH02-application-03",
+      "chapter_ref": "MATH-C10CH02",
+      "concept_id": "MATH-C10CH02-003",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Execute the procedure \"Division Algorithm for Polynomials\" fully on a representative case, justifying each step.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Division Algorithm for Polynomials. Grader: award correct if the final result is mathematically sound and the method genuinely uses Division Algorithm for Polynomials. Definition for reference: p(x) = g(x)Â·q(x) + r(x), where degree of r < degree of g."
+    },
+    {
+      "question_id": "C10CH02-synthesis-01",
+      "chapter_ref": "MATH-C10CH02",
+      "concept_id": "MATH-C10CH02-001",
+      "tier": "synthesis",
+      "source": "jee_pattern",
+      "question_text": "Solve a problem that requires BOTH \"Polynomial\" (from an earlier chapter) AND \"Geometrical Meaning of Zeroes\" together. The problem must not be solvable using only one of them. Show the prerequisite step explicitly, then complete the solution.",
+      "options": null,
+      "expected_answer": "A correct solution that first invokes Polynomial as the prerequisite, then applies Geometrical Meaning of Zeroes. Grader: award correct only if BOTH concepts are genuinely used and the final answer is sound."
+    },
+    {
+      "question_id": "C10CH03-recall-01",
+      "chapter_ref": "MATH-C10CH03",
+      "concept_id": "MATH-C10CH03-001",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"System of Linear Equations\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "A pair of linear equations in two variables represents two lines; solution is intersection.  [Provenance: \"PAIR OF LINEAR EQUATIONS\" — jemh103]"
+    },
+    {
+      "question_id": "C10CH03-application-01",
+      "chapter_ref": "MATH-C10CH03",
+      "concept_id": "MATH-C10CH03-001",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"System of Linear Equations\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on System of Linear Equations. Grader: award correct if the final result is mathematically sound and the method genuinely uses System of Linear Equations. Definition for reference: A pair of linear equations in two variables represents two lines; solution is intersection."
+    },
+    {
+      "question_id": "C10CH03-recall-02",
+      "chapter_ref": "MATH-C10CH03",
+      "concept_id": "MATH-C10CH03-002",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Graphical Method\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Plot both equations; intersection point gives the solution.  [Provenance: \"graphical method\" — jemh103]"
+    },
+    {
+      "question_id": "C10CH03-application-02",
+      "chapter_ref": "MATH-C10CH03",
+      "concept_id": "MATH-C10CH03-002",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Execute the procedure \"Graphical Method\" fully on a representative case, justifying each step.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Graphical Method. Grader: award correct if the final result is mathematically sound and the method genuinely uses Graphical Method. Definition for reference: Plot both equations; intersection point gives the solution."
+    },
+    {
+      "question_id": "C10CH03-recall-03",
+      "chapter_ref": "MATH-C10CH03",
+      "concept_id": "MATH-C10CH03-003",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Substitution Method\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Express one variable in terms of the other, substitute, then solve.  [Provenance: \"Substitution Method\" — jemh103]"
+    },
+    {
+      "question_id": "C10CH03-application-03",
+      "chapter_ref": "MATH-C10CH03",
+      "concept_id": "MATH-C10CH03-003",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Execute the procedure \"Substitution Method\" fully on a representative case, justifying each step.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Substitution Method. Grader: award correct if the final result is mathematically sound and the method genuinely uses Substitution Method. Definition for reference: Express one variable in terms of the other, substitute, then solve."
+    },
+    {
+      "question_id": "C10CH03-recall-04",
+      "chapter_ref": "MATH-C10CH03",
+      "concept_id": "MATH-C10CH03-004",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Elimination Method\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Multiply to equalise coefficients, then add/subtract to eliminate one variable.  [Provenance: \"Elimination Method\" — jemh103]"
+    },
+    {
+      "question_id": "C10CH03-application-04",
+      "chapter_ref": "MATH-C10CH03",
+      "concept_id": "MATH-C10CH03-004",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Execute the procedure \"Elimination Method\" fully on a representative case, justifying each step.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Elimination Method. Grader: award correct if the final result is mathematically sound and the method genuinely uses Elimination Method. Definition for reference: Multiply to equalise coefficients, then add/subtract to eliminate one variable."
+    },
+    {
+      "question_id": "C10CH03-recall-05",
+      "chapter_ref": "MATH-C10CH03",
+      "concept_id": "MATH-C10CH03-005",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Consistency of Linear Equations\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Consistent: unique solution; inconsistent: no solution; dependent: infinite solutions.  [Provenance: \"consistent\" — jemh103]"
+    },
+    {
+      "question_id": "C10CH03-application-05",
+      "chapter_ref": "MATH-C10CH03",
+      "concept_id": "MATH-C10CH03-005",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Use the principle \"Consistency of Linear Equations\" to solve a problem that cannot be solved without it; show where the principle is invoked.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Consistency of Linear Equations. Grader: award correct if the final result is mathematically sound and the method genuinely uses Consistency of Linear Equations. Definition for reference: Consistent: unique solution; inconsistent: no solution; dependent: infinite solutions."
+    },
+    {
+      "question_id": "C10CH04-recall-01",
+      "chapter_ref": "MATH-C10CH04",
+      "concept_id": "MATH-C10CH04-001",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Quadratic Equation\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Quadratic equation: axÂ²+bx+c=0 where aâ 0; has at most two solutions.  [Provenance: \"QUADRATIC EQUATIONS\" — jemh104]"
+    },
+    {
+      "question_id": "C10CH04-application-01",
+      "chapter_ref": "MATH-C10CH04",
+      "concept_id": "MATH-C10CH04-001",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Quadratic Equation\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Quadratic Equation. Grader: award correct if the final result is mathematically sound and the method genuinely uses Quadratic Equation. Definition for reference: Quadratic equation: axÂ²+bx+c=0 where aâ 0; has at most two solutions."
+    },
+    {
+      "question_id": "C10CH04-recall-02",
+      "chapter_ref": "MATH-C10CH04",
+      "concept_id": "MATH-C10CH04-002",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Solving by Factorisation\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Split middle term so quadratic factors into two linear factors.  [Provenance: \"factorisation\" — jemh104]"
+    },
+    {
+      "question_id": "C10CH04-application-02",
+      "chapter_ref": "MATH-C10CH04",
+      "concept_id": "MATH-C10CH04-002",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Execute the procedure \"Solving by Factorisation\" fully on a representative case, justifying each step.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Solving by Factorisation. Grader: award correct if the final result is mathematically sound and the method genuinely uses Solving by Factorisation. Definition for reference: Split middle term so quadratic factors into two linear factors."
+    },
+    {
+      "question_id": "C10CH04-recall-03",
+      "chapter_ref": "MATH-C10CH04",
+      "concept_id": "MATH-C10CH04-003",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Quadratic Formula\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Quadratic formula: x = (-b Â± â(bÂ²-4ac)) / 2a.  [Provenance: \"quadratic formula\" — jemh104]"
+    },
+    {
+      "question_id": "C10CH04-application-03",
+      "chapter_ref": "MATH-C10CH04",
+      "concept_id": "MATH-C10CH04-003",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Execute the procedure \"Quadratic Formula\" fully on a representative case, justifying each step.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Quadratic Formula. Grader: award correct if the final result is mathematically sound and the method genuinely uses Quadratic Formula. Definition for reference: Quadratic formula: x = (-b Â± â(bÂ²-4ac)) / 2a."
+    },
+    {
+      "question_id": "C10CH04-recall-04",
+      "chapter_ref": "MATH-C10CH04",
+      "concept_id": "MATH-C10CH04-004",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Discriminant\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "D=bÂ²-4ac: D>0 two distinct real roots, D=0 equal roots, D<0 no real roots.  [Provenance: \"discriminant\" — jemh104]"
+    },
+    {
+      "question_id": "C10CH04-application-04",
+      "chapter_ref": "MATH-C10CH04",
+      "concept_id": "MATH-C10CH04-004",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Discriminant\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Discriminant. Grader: award correct if the final result is mathematically sound and the method genuinely uses Discriminant. Definition for reference: D=bÂ²-4ac: D>0 two distinct real roots, D=0 equal roots, D<0 no real roots."
+    },
+    {
+      "question_id": "C10CH05-recall-01",
+      "chapter_ref": "MATH-C10CH05",
+      "concept_id": "MATH-C10CH05-001",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Arithmetic Progression\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "AP: sequence where each term differs from previous by constant common difference.  [Provenance: \"ARITHMETIC PROGRESSIONS\" — jemh105]"
+    },
+    {
+      "question_id": "C10CH05-application-01",
+      "chapter_ref": "MATH-C10CH05",
+      "concept_id": "MATH-C10CH05-001",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Arithmetic Progression\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Arithmetic Progression. Grader: award correct if the final result is mathematically sound and the method genuinely uses Arithmetic Progression. Definition for reference: AP: sequence where each term differs from previous by constant common difference."
+    },
+    {
+      "question_id": "C10CH05-recall-02",
+      "chapter_ref": "MATH-C10CH05",
+      "concept_id": "MATH-C10CH05-002",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"nth Term of AP\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "nth term: aâ = a + (n-1)d.  [Provenance: \"nth term\" — jemh105]"
+    },
+    {
+      "question_id": "C10CH05-application-02",
+      "chapter_ref": "MATH-C10CH05",
+      "concept_id": "MATH-C10CH05-002",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Execute the procedure \"nth Term of AP\" fully on a representative case, justifying each step.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on nth Term of AP. Grader: award correct if the final result is mathematically sound and the method genuinely uses nth Term of AP. Definition for reference: nth term: aâ = a + (n-1)d."
+    },
+    {
+      "question_id": "C10CH05-recall-03",
+      "chapter_ref": "MATH-C10CH05",
+      "concept_id": "MATH-C10CH05-003",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Sum of n Terms of AP\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Sâ = n/2[2a + (n-1)d] = n/2(first + last term).  [Provenance: \"nique to find the sum of the first n terms of an AP\" — jemh105]"
+    },
+    {
+      "question_id": "C10CH05-application-03",
+      "chapter_ref": "MATH-C10CH05",
+      "concept_id": "MATH-C10CH05-003",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Execute the procedure \"Sum of n Terms of AP\" fully on a representative case, justifying each step.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Sum of n Terms of AP. Grader: award correct if the final result is mathematically sound and the method genuinely uses Sum of n Terms of AP. Definition for reference: Sâ = n/2[2a + (n-1)d] = n/2(first + last term)."
+    },
+    {
+      "question_id": "C10CH05-synthesis-01",
+      "chapter_ref": "MATH-C10CH05",
+      "concept_id": "MATH-C10CH05-001",
+      "tier": "synthesis",
+      "source": "jee_pattern",
+      "question_text": "Solve a problem that requires BOTH \"Arithmetic Progression\" (from an earlier chapter) AND \"Arithmetic Progression\" together. The problem must not be solvable using only one of them. Show the prerequisite step explicitly, then complete the solution.",
+      "options": null,
+      "expected_answer": "A correct solution that first invokes Arithmetic Progression as the prerequisite, then applies Arithmetic Progression. Grader: award correct only if BOTH concepts are genuinely used and the final answer is sound."
+    },
+    {
+      "question_id": "C10CH06-recall-01",
+      "chapter_ref": "MATH-C10CH06",
+      "concept_id": "MATH-C10CH06-001",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Similar Triangles\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Similar triangles: corresponding angles equal, corresponding sides proportional.  [Provenance: \"TRIANGLES\" — jemh106]"
+    },
+    {
+      "question_id": "C10CH06-application-01",
+      "chapter_ref": "MATH-C10CH06",
+      "concept_id": "MATH-C10CH06-001",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Similar Triangles\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Similar Triangles. Grader: award correct if the final result is mathematically sound and the method genuinely uses Similar Triangles. Definition for reference: Similar triangles: corresponding angles equal, corresponding sides proportional."
+    },
+    {
+      "question_id": "C10CH06-recall-02",
+      "chapter_ref": "MATH-C10CH06",
+      "concept_id": "MATH-C10CH06-002",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Criteria for Similarity\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Similarity criteria: AA, SAS, SSS.  [Provenance: \"criteria\" — jemh106]"
+    },
+    {
+      "question_id": "C10CH06-application-02",
+      "chapter_ref": "MATH-C10CH06",
+      "concept_id": "MATH-C10CH06-002",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Use the principle \"Criteria for Similarity\" to solve a problem that cannot be solved without it; show where the principle is invoked.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Criteria for Similarity. Grader: award correct if the final result is mathematically sound and the method genuinely uses Criteria for Similarity. Definition for reference: Similarity criteria: AA, SAS, SSS."
+    },
+    {
+      "question_id": "C10CH06-recall-03",
+      "chapter_ref": "MATH-C10CH06",
+      "concept_id": "MATH-C10CH06-003",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Basic Proportionality Theorem\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "BPT: A line parallel to one side divides the other two sides in the same ratio.  [Provenance: \"Basic Proportionality Theorem\" — jemh106]"
+    },
+    {
+      "question_id": "C10CH06-application-03",
+      "chapter_ref": "MATH-C10CH06",
+      "concept_id": "MATH-C10CH06-003",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Use the principle \"Basic Proportionality Theorem\" to solve a problem that cannot be solved without it; show where the principle is invoked.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Basic Proportionality Theorem. Grader: award correct if the final result is mathematically sound and the method genuinely uses Basic Proportionality Theorem. Definition for reference: BPT: A line parallel to one side divides the other two sides in the same ratio."
+    },
+    {
+      "question_id": "C10CH06-recall-04",
+      "chapter_ref": "MATH-C10CH06",
+      "concept_id": "MATH-C10CH06-004",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Pythagoras Theorem Proof\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Pythagoras: in right triangle, square of hypotenuse = sum of squares of other sides.  [Provenance: \"Pythagoras Theorem\" — jemh106]"
+    },
+    {
+      "question_id": "C10CH06-application-04",
+      "chapter_ref": "MATH-C10CH06",
+      "concept_id": "MATH-C10CH06-004",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Use the principle \"Pythagoras Theorem Proof\" to solve a problem that cannot be solved without it; show where the principle is invoked.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Pythagoras Theorem Proof. Grader: award correct if the final result is mathematically sound and the method genuinely uses Pythagoras Theorem Proof. Definition for reference: Pythagoras: in right triangle, square of hypotenuse = sum of squares of other sides."
+    },
+    {
+      "question_id": "C10CH06-recall-05",
+      "chapter_ref": "MATH-C10CH06",
+      "concept_id": "MATH-C10CH06-005",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Areas of Similar Triangles\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Ratio of areas of similar triangles = square of ratio of corresponding sides.  [Provenance: \"TRIANGLES 73\" — jemh106]"
+    },
+    {
+      "question_id": "C10CH06-application-05",
+      "chapter_ref": "MATH-C10CH06",
+      "concept_id": "MATH-C10CH06-005",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Use the principle \"Areas of Similar Triangles\" to solve a problem that cannot be solved without it; show where the principle is invoked.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Areas of Similar Triangles. Grader: award correct if the final result is mathematically sound and the method genuinely uses Areas of Similar Triangles. Definition for reference: Ratio of areas of similar triangles = square of ratio of corresponding sides."
+    },
+    {
+      "question_id": "C10CH07-recall-01",
+      "chapter_ref": "MATH-C10CH07",
+      "concept_id": "MATH-C10CH07-001",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Distance Formula\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Distance = â[(xâ-xâ)Â²+(yâ-yâ)Â²].  [Provenance: \"Distance Formula\" — jemh107]"
+    },
+    {
+      "question_id": "C10CH07-application-01",
+      "chapter_ref": "MATH-C10CH07",
+      "concept_id": "MATH-C10CH07-001",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Execute the procedure \"Distance Formula\" fully on a representative case, justifying each step.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Distance Formula. Grader: award correct if the final result is mathematically sound and the method genuinely uses Distance Formula. Definition for reference: Distance = â[(xâ-xâ)Â²+(yâ-yâ)Â²]."
+    },
+    {
+      "question_id": "C10CH07-recall-02",
+      "chapter_ref": "MATH-C10CH07",
+      "concept_id": "MATH-C10CH07-002",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Section Formula\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Point dividing segment in ratio m:n: ((mxâ+nxâ)/(m+n), (myâ+nyâ)/(m+n)).  [Provenance: \"Section Formula\" — jemh107]"
+    },
+    {
+      "question_id": "C10CH07-application-02",
+      "chapter_ref": "MATH-C10CH07",
+      "concept_id": "MATH-C10CH07-002",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Execute the procedure \"Section Formula\" fully on a representative case, justifying each step.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Section Formula. Grader: award correct if the final result is mathematically sound and the method genuinely uses Section Formula. Definition for reference: Point dividing segment in ratio m:n: ((mxâ+nxâ)/(m+n), (myâ+nyâ)/(m+n))."
+    },
+    {
+      "question_id": "C10CH07-recall-03",
+      "chapter_ref": "MATH-C10CH07",
+      "concept_id": "MATH-C10CH07-003",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Area of Triangle using Coordinates\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Area = Â½|xâ(yâ-yâ)+xâ(yâ-yâ)+xâ(yâ-yâ)|.  [Provenance: \"ate. The coordinates of a point on the x-axis are of the form\" — jemh107]"
+    },
+    {
+      "question_id": "C10CH07-application-03",
+      "chapter_ref": "MATH-C10CH07",
+      "concept_id": "MATH-C10CH07-003",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Execute the procedure \"Area of Triangle using Coordinates\" fully on a representative case, justifying each step.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Area of Triangle using Coordinates. Grader: award correct if the final result is mathematically sound and the method genuinely uses Area of Triangle using Coordinates. Definition for reference: Area = Â½|xâ(yâ-yâ)+xâ(yâ-yâ)+xâ(yâ-yâ)|."
+    },
+    {
+      "question_id": "C10CH07-synthesis-01",
+      "chapter_ref": "MATH-C10CH07",
+      "concept_id": "MATH-C10CH07-001",
+      "tier": "synthesis",
+      "source": "jee_pattern",
+      "question_text": "Solve a problem that requires BOTH \"Cartesian Coordinate System\" (from an earlier chapter) AND \"Distance Formula\" together. The problem must not be solvable using only one of them. Show the prerequisite step explicitly, then complete the solution.",
+      "options": null,
+      "expected_answer": "A correct solution that first invokes Cartesian Coordinate System as the prerequisite, then applies Distance Formula. Grader: award correct only if BOTH concepts are genuinely used and the final answer is sound."
+    },
+    {
+      "question_id": "C10CH08-recall-01",
+      "chapter_ref": "MATH-C10CH08",
+      "concept_id": "MATH-C10CH08-001",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Trigonometric Ratios\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Six trig ratios (sin,cos,tan,cosec,sec,cot) relate angles to sides in right triangles.  [Provenance: \"Trigonometric Ratios\" — jemh108]"
+    },
+    {
+      "question_id": "C10CH08-application-01",
+      "chapter_ref": "MATH-C10CH08",
+      "concept_id": "MATH-C10CH08-001",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Trigonometric Ratios\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Trigonometric Ratios. Grader: award correct if the final result is mathematically sound and the method genuinely uses Trigonometric Ratios. Definition for reference: Six trig ratios (sin,cos,tan,cosec,sec,cot) relate angles to sides in right triangles."
+    },
+    {
+      "question_id": "C10CH08-recall-02",
+      "chapter_ref": "MATH-C10CH08",
+      "concept_id": "MATH-C10CH08-002",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Trigonometric Ratios of Standard Angles\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Values of sin,cos,tan for 0Â°,30Â°,45Â°,60Â°,90Â° from geometric derivation.  [Provenance: \"Trigonometric Ratios of Some Specific Angles\" — jemh108]"
+    },
+    {
+      "question_id": "C10CH08-application-02",
+      "chapter_ref": "MATH-C10CH08",
+      "concept_id": "MATH-C10CH08-002",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Use the principle \"Trigonometric Ratios of Standard Angles\" to solve a problem that cannot be solved without it; show where the principle is invoked.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Trigonometric Ratios of Standard Angles. Grader: award correct if the final result is mathematically sound and the method genuinely uses Trigonometric Ratios of Standard Angles. Definition for reference: Values of sin,cos,tan for 0Â°,30Â°,45Â°,60Â°,90Â° from geometric derivation."
+    },
+    {
+      "question_id": "C10CH08-recall-03",
+      "chapter_ref": "MATH-C10CH08",
+      "concept_id": "MATH-C10CH08-003",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Trigonometric Identities\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "sinÂ²Î¸+cosÂ²Î¸=1; 1+tanÂ²Î¸=secÂ²Î¸; 1+cotÂ²Î¸=cosecÂ²Î¸.  [Provenance: \"Trigonometric Identities\" — jemh108]"
+    },
+    {
+      "question_id": "C10CH08-application-03",
+      "chapter_ref": "MATH-C10CH08",
+      "concept_id": "MATH-C10CH08-003",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Use the principle \"Trigonometric Identities\" to solve a problem that cannot be solved without it; show where the principle is invoked.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Trigonometric Identities. Grader: award correct if the final result is mathematically sound and the method genuinely uses Trigonometric Identities. Definition for reference: sinÂ²Î¸+cosÂ²Î¸=1; 1+tanÂ²Î¸=secÂ²Î¸; 1+cotÂ²Î¸=cosecÂ²Î¸."
+    },
+    {
+      "question_id": "C10CH08-recall-04",
+      "chapter_ref": "MATH-C10CH08",
+      "concept_id": "MATH-C10CH08-004",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Complementary Angles in Trigonometry\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "sin(90Â°-A)=cosA, cos(90Â°-A)=sinA, tan(90Â°-A)=cotA.  [Provenance: \"Trigonometric Ratios of Complementary Angles\" — jemh108]"
+    },
+    {
+      "question_id": "C10CH08-application-04",
+      "chapter_ref": "MATH-C10CH08",
+      "concept_id": "MATH-C10CH08-004",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Use the principle \"Complementary Angles in Trigonometry\" to solve a problem that cannot be solved without it; show where the principle is invoked.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Complementary Angles in Trigonometry. Grader: award correct if the final result is mathematically sound and the method genuinely uses Complementary Angles in Trigonometry. Definition for reference: sin(90Â°-A)=cosA, cos(90Â°-A)=sinA, tan(90Â°-A)=cotA."
+    },
+    {
+      "question_id": "C10CH09-recall-01",
+      "chapter_ref": "MATH-C10CH09",
+      "concept_id": "MATH-C10CH09-001",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Angle of Elevation\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Angle of elevation: angle from horizontal to line of sight when looking upward.  [Provenance: \"Heights and Distances\" — jemh109]"
+    },
+    {
+      "question_id": "C10CH09-application-01",
+      "chapter_ref": "MATH-C10CH09",
+      "concept_id": "MATH-C10CH09-001",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Angle of Elevation\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Angle of Elevation. Grader: award correct if the final result is mathematically sound and the method genuinely uses Angle of Elevation. Definition for reference: Angle of elevation: angle from horizontal to line of sight when looking upward."
+    },
+    {
+      "question_id": "C10CH09-recall-02",
+      "chapter_ref": "MATH-C10CH09",
+      "concept_id": "MATH-C10CH09-002",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Angle of Depression\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Angle of depression: angle from horizontal to line of sight when looking downward.  [Provenance: \"angle of depression\" — jemh109]"
+    },
+    {
+      "question_id": "C10CH09-application-02",
+      "chapter_ref": "MATH-C10CH09",
+      "concept_id": "MATH-C10CH09-002",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Angle of Depression\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Angle of Depression. Grader: award correct if the final result is mathematically sound and the method genuinely uses Angle of Depression. Definition for reference: Angle of depression: angle from horizontal to line of sight when looking downward."
+    },
+    {
+      "question_id": "C10CH09-recall-03",
+      "chapter_ref": "MATH-C10CH09",
+      "concept_id": "MATH-C10CH09-003",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Heights and Distances Problems\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Using trig ratios to calculate heights and distances in real situations.  [Provenance: \"Heights and Distances\" — jemh109]"
+    },
+    {
+      "question_id": "C10CH09-application-03",
+      "chapter_ref": "MATH-C10CH09",
+      "concept_id": "MATH-C10CH09-003",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Apply the skill \"Heights and Distances Problems\" to a worked example: choose a representative non-trivial instance and carry out every step, showing the reasoning.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Heights and Distances Problems. Grader: award correct if the final result is mathematically sound and the method genuinely uses Heights and Distances Problems. Definition for reference: Using trig ratios to calculate heights and distances in real situations."
+    },
+    {
+      "question_id": "C10CH10-recall-01",
+      "chapter_ref": "MATH-C10CH10",
+      "concept_id": "MATH-C10CH10-001",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Tangent to a Circle\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "A tangent touches a circle at exactly one point (point of tangency).  [Provenance: \"tangent\" — jemh110]"
+    },
+    {
+      "question_id": "C10CH10-application-01",
+      "chapter_ref": "MATH-C10CH10",
+      "concept_id": "MATH-C10CH10-001",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Tangent to a Circle\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Tangent to a Circle. Grader: award correct if the final result is mathematically sound and the method genuinely uses Tangent to a Circle. Definition for reference: A tangent touches a circle at exactly one point (point of tangency)."
+    },
+    {
+      "question_id": "C10CH10-recall-02",
+      "chapter_ref": "MATH-C10CH10",
+      "concept_id": "MATH-C10CH10-002",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Tangent is Perpendicular to Radius\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "The tangent at any point is perpendicular to the radius at that point.  [Provenance: \"tangent at any point\" — jemh110]"
+    },
+    {
+      "question_id": "C10CH10-application-02",
+      "chapter_ref": "MATH-C10CH10",
+      "concept_id": "MATH-C10CH10-002",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Use the principle \"Tangent is Perpendicular to Radius\" to solve a problem that cannot be solved without it; show where the principle is invoked.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Tangent is Perpendicular to Radius. Grader: award correct if the final result is mathematically sound and the method genuinely uses Tangent is Perpendicular to Radius. Definition for reference: The tangent at any point is perpendicular to the radius at that point."
+    },
+    {
+      "question_id": "C10CH10-recall-03",
+      "chapter_ref": "MATH-C10CH10",
+      "concept_id": "MATH-C10CH10-003",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Two Tangents from External Point\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Two tangents from an external point to a circle are equal in length.  [Provenance: \"two tangents\" — jemh110]"
+    },
+    {
+      "question_id": "C10CH10-application-03",
+      "chapter_ref": "MATH-C10CH10",
+      "concept_id": "MATH-C10CH10-003",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Use the principle \"Two Tangents from External Point\" to solve a problem that cannot be solved without it; show where the principle is invoked.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Two Tangents from External Point. Grader: award correct if the final result is mathematically sound and the method genuinely uses Two Tangents from External Point. Definition for reference: Two tangents from an external point to a circle are equal in length."
+    },
+    {
+      "question_id": "C10CH10-synthesis-01",
+      "chapter_ref": "MATH-C10CH10",
+      "concept_id": "MATH-C10CH10-001",
+      "tier": "synthesis",
+      "source": "jee_pattern",
+      "question_text": "Solve a problem that requires BOTH \"Circle\" (from an earlier chapter) AND \"Tangent to a Circle\" together. The problem must not be solvable using only one of them. Show the prerequisite step explicitly, then complete the solution.",
+      "options": null,
+      "expected_answer": "A correct solution that first invokes Circle as the prerequisite, then applies Tangent to a Circle. Grader: award correct only if BOTH concepts are genuinely used and the final answer is sound."
+    },
+    {
+      "question_id": "C10CH11-recall-01",
+      "chapter_ref": "MATH-C10CH11",
+      "concept_id": "MATH-C10CH11-001",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Area of Circle\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Area of circle = ÏrÂ².  [Provenance: \"AREAS RELATED\" — jemh111]"
+    },
+    {
+      "question_id": "C10CH11-application-01",
+      "chapter_ref": "MATH-C10CH11",
+      "concept_id": "MATH-C10CH11-001",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Execute the procedure \"Area of Circle\" fully on a representative case, justifying each step.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Area of Circle. Grader: award correct if the final result is mathematically sound and the method genuinely uses Area of Circle. Definition for reference: Area of circle = ÏrÂ²."
+    },
+    {
+      "question_id": "C10CH11-recall-02",
+      "chapter_ref": "MATH-C10CH11",
+      "concept_id": "MATH-C10CH11-002",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Area of Sector\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Area of sector = (Î¸/360Â°) Ã ÏrÂ².  [Provenance: \"sector\" — jemh111]"
+    },
+    {
+      "question_id": "C10CH11-application-02",
+      "chapter_ref": "MATH-C10CH11",
+      "concept_id": "MATH-C10CH11-002",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Execute the procedure \"Area of Sector\" fully on a representative case, justifying each step.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Area of Sector. Grader: award correct if the final result is mathematically sound and the method genuinely uses Area of Sector. Definition for reference: Area of sector = (Î¸/360Â°) Ã ÏrÂ²."
+    },
+    {
+      "question_id": "C10CH11-recall-03",
+      "chapter_ref": "MATH-C10CH11",
+      "concept_id": "MATH-C10CH11-003",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Area of Segment\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Area of segment = Area of sector â Area of triangle.  [Provenance: \"segment\" — jemh111]"
+    },
+    {
+      "question_id": "C10CH11-application-03",
+      "chapter_ref": "MATH-C10CH11",
+      "concept_id": "MATH-C10CH11-003",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Execute the procedure \"Area of Segment\" fully on a representative case, justifying each step.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Area of Segment. Grader: award correct if the final result is mathematically sound and the method genuinely uses Area of Segment. Definition for reference: Area of segment = Area of sector â Area of triangle."
+    },
+    {
+      "question_id": "C10CH12-recall-01",
+      "chapter_ref": "MATH-C10CH12",
+      "concept_id": "MATH-C10CH12-001",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Surface Area of Combination of Solids\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Surface area of combined solids: add visible areas, subtract hidden parts.  [Provenance: \"SURFACE AREAS AND VOLUMES\" — jemh112]"
+    },
+    {
+      "question_id": "C10CH12-application-01",
+      "chapter_ref": "MATH-C10CH12",
+      "concept_id": "MATH-C10CH12-001",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Execute the procedure \"Surface Area of Combination of Solids\" fully on a representative case, justifying each step.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Surface Area of Combination of Solids. Grader: award correct if the final result is mathematically sound and the method genuinely uses Surface Area of Combination of Solids. Definition for reference: Surface area of combined solids: add visible areas, subtract hidden parts."
+    },
+    {
+      "question_id": "C10CH12-recall-02",
+      "chapter_ref": "MATH-C10CH12",
+      "concept_id": "MATH-C10CH12-002",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Volume of Combination of Solids\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Volume of combined solids = sum of individual component volumes.  [Provenance: \"Volume of a Combination\" — jemh112]"
+    },
+    {
+      "question_id": "C10CH12-application-02",
+      "chapter_ref": "MATH-C10CH12",
+      "concept_id": "MATH-C10CH12-002",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Execute the procedure \"Volume of Combination of Solids\" fully on a representative case, justifying each step.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Volume of Combination of Solids. Grader: award correct if the final result is mathematically sound and the method genuinely uses Volume of Combination of Solids. Definition for reference: Volume of combined solids = sum of individual component volumes."
+    },
+    {
+      "question_id": "C10CH12-recall-03",
+      "chapter_ref": "MATH-C10CH12",
+      "concept_id": "MATH-C10CH12-003",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Conversion of Solids\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "When a solid is melted and recast, volume remains the same.  [Provenance: \"e by scooping out a hemisphere from each end of a solid cyl\" — jemh112]"
+    },
+    {
+      "question_id": "C10CH12-application-03",
+      "chapter_ref": "MATH-C10CH12",
+      "concept_id": "MATH-C10CH12-003",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Use the principle \"Conversion of Solids\" to solve a problem that cannot be solved without it; show where the principle is invoked.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Conversion of Solids. Grader: award correct if the final result is mathematically sound and the method genuinely uses Conversion of Solids. Definition for reference: When a solid is melted and recast, volume remains the same."
+    },
+    {
+      "question_id": "C10CH12-recall-04",
+      "chapter_ref": "MATH-C10CH12",
+      "concept_id": "MATH-C10CH12-004",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Frustum of a Cone\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "A frustum is the portion of a cone between two parallel planes, with two circular faces.  [Provenance: \"combinations of two or more of the basic so\" — jemh112]"
+    },
+    {
+      "question_id": "C10CH12-application-04",
+      "chapter_ref": "MATH-C10CH12",
+      "concept_id": "MATH-C10CH12-004",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Frustum of a Cone\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Frustum of a Cone. Grader: award correct if the final result is mathematically sound and the method genuinely uses Frustum of a Cone. Definition for reference: A frustum is the portion of a cone between two parallel planes, with two circular faces."
+    },
+    {
+      "question_id": "C10CH13-recall-01",
+      "chapter_ref": "MATH-C10CH13",
+      "concept_id": "MATH-C10CH13-001",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Mean of Grouped Data\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Mean of grouped data: direct, assumed mean, or step deviation method.  [Provenance: \"STATISTICS\" — jemh113]"
+    },
+    {
+      "question_id": "C10CH13-application-01",
+      "chapter_ref": "MATH-C10CH13",
+      "concept_id": "MATH-C10CH13-001",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Execute the procedure \"Mean of Grouped Data\" fully on a representative case, justifying each step.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Mean of Grouped Data. Grader: award correct if the final result is mathematically sound and the method genuinely uses Mean of Grouped Data. Definition for reference: Mean of grouped data: direct, assumed mean, or step deviation method."
+    },
+    {
+      "question_id": "C10CH13-recall-02",
+      "chapter_ref": "MATH-C10CH13",
+      "concept_id": "MATH-C10CH13-002",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Median of Grouped Data\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Median: use cumulative frequency to find median class, apply median formula.  [Provenance: \"Median\" — jemh113]"
+    },
+    {
+      "question_id": "C10CH13-application-02",
+      "chapter_ref": "MATH-C10CH13",
+      "concept_id": "MATH-C10CH13-002",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Execute the procedure \"Median of Grouped Data\" fully on a representative case, justifying each step.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Median of Grouped Data. Grader: award correct if the final result is mathematically sound and the method genuinely uses Median of Grouped Data. Definition for reference: Median: use cumulative frequency to find median class, apply median formula."
+    },
+    {
+      "question_id": "C10CH13-recall-03",
+      "chapter_ref": "MATH-C10CH13",
+      "concept_id": "MATH-C10CH13-003",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Mode of Grouped Data\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Mode = l + [(fâ-fâ)/(2fâ-fâ-fâ)] Ã h, where l is modal class lower boundary.  [Provenance: \"an and mode. In this chapter, we shall extend the study\" — jemh113]"
+    },
+    {
+      "question_id": "C10CH13-application-03",
+      "chapter_ref": "MATH-C10CH13",
+      "concept_id": "MATH-C10CH13-003",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Execute the procedure \"Mode of Grouped Data\" fully on a representative case, justifying each step.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Mode of Grouped Data. Grader: award correct if the final result is mathematically sound and the method genuinely uses Mode of Grouped Data. Definition for reference: Mode = l + [(fâ-fâ)/(2fâ-fâ-fâ)] Ã h, where l is modal class lower boundary."
+    },
+    {
+      "question_id": "C10CH13-recall-04",
+      "chapter_ref": "MATH-C10CH13",
+      "concept_id": "MATH-C10CH13-004",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Cumulative Frequency Curve\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Ogive: cumulative frequency curve used to find median and percentiles.  [Provenance: \"cumulative frequency\" — jemh113]"
+    },
+    {
+      "question_id": "C10CH13-application-04",
+      "chapter_ref": "MATH-C10CH13",
+      "concept_id": "MATH-C10CH13-004",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Construct and interpret the representation \"Cumulative Frequency Curve\" for a specific case, and state what it reveals.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Cumulative Frequency Curve. Grader: award correct if the final result is mathematically sound and the method genuinely uses Cumulative Frequency Curve. Definition for reference: Ogive: cumulative frequency curve used to find median and percentiles."
+    },
+    {
+      "question_id": "C10CH14-recall-01",
+      "chapter_ref": "MATH-C10CH14",
+      "concept_id": "MATH-C10CH14-001",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Classical Probability\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Classical probability = favourable outcomes / total equally likely outcomes.  [Provenance: \"PROBABILITY\" — jemh114]"
+    },
+    {
+      "question_id": "C10CH14-application-01",
+      "chapter_ref": "MATH-C10CH14",
+      "concept_id": "MATH-C10CH14-001",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Classical Probability\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Classical Probability. Grader: award correct if the final result is mathematically sound and the method genuinely uses Classical Probability. Definition for reference: Classical probability = favourable outcomes / total equally likely outcomes."
+    },
+    {
+      "question_id": "C10CH14-recall-02",
+      "chapter_ref": "MATH-C10CH14",
+      "concept_id": "MATH-C10CH14-002",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Complementary Events\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "P(A) + P(not A) = 1.  [Provenance: \"complementary\" — jemh114]"
+    },
+    {
+      "question_id": "C10CH14-application-02",
+      "chapter_ref": "MATH-C10CH14",
+      "concept_id": "MATH-C10CH14-002",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Use the principle \"Complementary Events\" to solve a problem that cannot be solved without it; show where the principle is invoked.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Complementary Events. Grader: award correct if the final result is mathematically sound and the method genuinely uses Complementary Events. Definition for reference: P(A) + P(not A) = 1."
+    },
+    {
+      "question_id": "C10CH14-recall-03",
+      "chapter_ref": "MATH-C10CH14",
+      "concept_id": "MATH-C10CH14-003",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Impossible and Certain Events\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Impossible event: P=0; certain event: P=1; all others between 0 and 1.  [Provenance: \"impossible\" — jemh114]"
+    },
+    {
+      "question_id": "C10CH14-application-03",
+      "chapter_ref": "MATH-C10CH14",
+      "concept_id": "MATH-C10CH14-003",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Give a problem where correctly identifying \"Impossible and Certain Events\" is essential, then solve it, explaining why the concept applies.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Impossible and Certain Events. Grader: award correct if the final result is mathematically sound and the method genuinely uses Impossible and Certain Events. Definition for reference: Impossible event: P=0; certain event: P=1; all others between 0 and 1."
+    },
+    {
+      "question_id": "C10CH14-recall-04",
+      "chapter_ref": "MATH-C10CH14",
+      "concept_id": "MATH-C10CH14-004",
+      "tier": "recall",
+      "source": "genome_derived",
+      "question_text": "State precisely what is meant by \"Probability using Sample Space\" as defined in the NCERT curriculum, and give the defining property.",
+      "options": null,
+      "expected_answer": "Listing the sample space ensures all equally likely outcomes are counted.  [Provenance: \"PROBABILITY 14\" — jemh114]"
+    },
+    {
+      "question_id": "C10CH14-application-04",
+      "chapter_ref": "MATH-C10CH14",
+      "concept_id": "MATH-C10CH14-004",
+      "tier": "application",
+      "source": "genome_derived",
+      "question_text": "Apply the skill \"Probability using Sample Space\" to a worked example: choose a representative non-trivial instance and carry out every step, showing the reasoning.",
+      "options": null,
+      "expected_answer": "A correct multi-step solution centred on Probability using Sample Space. Grader: award correct if the final result is mathematically sound and the method genuinely uses Probability using Sample Space. Definition for reference: Listing the sample space ensures all equally likely outcomes are counted."
+    }
+  ]
+}
