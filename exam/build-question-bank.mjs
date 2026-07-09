@@ -38,6 +38,10 @@ import url from 'node:url'
 const __dirname = path.dirname(url.fileURLToPath(import.meta.url))
 const REPO_ROOT = path.resolve(__dirname, '..')
 
+// Windows-safe dynamic import: Node's ESM loader rejects raw drive-letter paths
+// (C:\...); it requires a file:// URL. Use this for every local .ts/.mjs import.
+const fileUrl = p => url.pathToFileURL(p).href
+
 // ── args ────────────────────────────────────────────────────────────────────
 const args = Object.fromEntries(process.argv.slice(2).map(a => {
   const [k, v] = a.replace(/^--/, '').split('='); return [k, v ?? true]
@@ -52,7 +56,7 @@ const EXEMPLAR_ONLY = !!args.exemplarOnly
 async function loadChat() {
   const dotenv = await import('dotenv')
   dotenv.config({ path: path.join(REPO_ROOT, '.env.local') })
-  const ai = await import(path.join(REPO_ROOT, 'lib', 'ai.ts'))
+  const ai = await import(fileUrl(path.join(REPO_ROOT, 'lib', 'ai.ts')))
   return ai.chat
 }
 

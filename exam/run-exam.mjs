@@ -30,6 +30,10 @@ import crypto from 'node:crypto'
 const __dirname = path.dirname(url.fileURLToPath(import.meta.url))
 const REPO_ROOT = path.resolve(__dirname, '..')
 
+// Windows-safe dynamic import (see build-question-bank.mjs): drive-letter paths
+// must be converted to file:// URLs for Node's ESM loader.
+const fileUrl = p => url.pathToFileURL(p).href
+
 const args = Object.fromEntries(process.argv.slice(2).map(a => {
   const [k, v] = a.replace(/^--/, '').split('='); return [k, v ?? true]
 }))
@@ -40,7 +44,7 @@ const DRY   = !!args.dry
 const LABEL = args.label || `c${GRADE ?? 'all'}-${new Date().toISOString().slice(0,10)}`
 
 const dotenv = await import('dotenv'); dotenv.config({ path: path.join(REPO_ROOT, '.env.local') })
-const chat = (await import(path.join(REPO_ROOT, 'lib', 'ai.ts'))).chat
+const chat = (await import(fileUrl(path.join(REPO_ROOT, 'lib', 'ai.ts')))).chat
 
 const PROV = JSON.parse(fs.readFileSync(path.join(__dirname, 'provenance_by_concept.json'), 'utf8'))
 

@@ -1,0 +1,2926 @@
+{
+  "MATH-C6CH1": [
+    {
+      "concept_id": "MATH-C6CH1-001",
+      "canonical_name": "Mathematics as Pattern Search",
+      "kind": "concept",
+      "definition": "Mathematics is fundamentally the search for patterns and the explanations for why those patterns exist."
+    },
+    {
+      "concept_id": "MATH-C6CH1-002",
+      "canonical_name": "Number Sequence",
+      "kind": "concept",
+      "definition": "A number sequence is an ordered list of numbers following a rule or pattern."
+    },
+    {
+      "concept_id": "MATH-C6CH1-003",
+      "canonical_name": "Counting Numbers",
+      "kind": "concept",
+      "definition": "The counting numbers are the sequence 1, 2, 3, 4, 5, … used to count objects."
+    },
+    {
+      "concept_id": "MATH-C6CH1-004",
+      "canonical_name": "Triangular Numbers",
+      "kind": "concept",
+      "definition": "Triangular numbers are counts of dots arranged in a triangle: 1, 3, 6, 10, 15, ..."
+    },
+    {
+      "concept_id": "MATH-C6CH1-005",
+      "canonical_name": "Square Numbers",
+      "kind": "concept",
+      "definition": "Square numbers are counts of dots arranged in a square grid: 1, 4, 9, 16, 25, ..."
+    },
+    {
+      "concept_id": "MATH-C6CH1-006",
+      "canonical_name": "Virahanka Numbers",
+      "kind": "concept",
+      "definition": "Virahanka numbers are formed by adding the two preceding numbers: 1, 2, 3, 5, 8, 13, ..."
+    },
+    {
+      "concept_id": "MATH-C6CH1-007",
+      "canonical_name": "Powers of 2",
+      "kind": "concept",
+      "definition": "Powers of 2 are formed by repeatedly multiplying by 2: 1, 2, 4, 8, 16, 32, ..."
+    },
+    {
+      "concept_id": "MATH-C6CH1-008",
+      "canonical_name": "Pictorial Representation of Number Sequences",
+      "kind": "representation",
+      "definition": "Number sequences can be visualised using dot arrangements that reveal their structure."
+    },
+    {
+      "concept_id": "MATH-C6CH1-009",
+      "canonical_name": "Sum of Odd Numbers Equals Square Numbers",
+      "kind": "principle",
+      "definition": "The sum of the first n odd numbers equals n squared — shown by L-shaped dot arrangements."
+    },
+    {
+      "concept_id": "MATH-C6CH1-010",
+      "canonical_name": "Number Theory",
+      "kind": "taxonomy",
+      "definition": "Number theory is the branch of mathematics that studies patterns in whole numbers."
+    },
+    {
+      "concept_id": "MATH-C6CH1-011",
+      "canonical_name": "Geometry",
+      "kind": "taxonomy",
+      "definition": "Geometry is the branch of mathematics that studies patterns in shapes."
+    },
+    {
+      "concept_id": "MATH-C6CH1-012",
+      "canonical_name": "Shape Sequence",
+      "kind": "concept",
+      "definition": "A shape sequence is an ordered series of shapes following a rule or pattern."
+    },
+    {
+      "concept_id": "MATH-C6CH1-013",
+      "canonical_name": "Regular Polygon",
+      "kind": "concept",
+      "definition": "A regular polygon has all sides equal in length and all angles equal in measure."
+    },
+    {
+      "concept_id": "MATH-C6CH1-014",
+      "canonical_name": "Relation Between Shape and Number Sequences",
+      "kind": "principle",
+      "definition": "Shape sequences and number sequences are often related in surprising ways."
+    }
+  ],
+  "MATH-C6CH2": [
+    {
+      "concept_id": "MATH-C6CH2-001",
+      "canonical_name": "Point",
+      "kind": "concept",
+      "definition": "A point determines a precise location with no length, breadth or height."
+    },
+    {
+      "concept_id": "MATH-C6CH2-002",
+      "canonical_name": "Line Segment",
+      "kind": "concept",
+      "definition": "A line segment is the shortest path between two endpoints A and B."
+    },
+    {
+      "concept_id": "MATH-C6CH2-003",
+      "canonical_name": "Line",
+      "kind": "concept",
+      "definition": "A line extends infinitely in both directions without endpoints."
+    },
+    {
+      "concept_id": "MATH-C6CH2-004",
+      "canonical_name": "Ray",
+      "kind": "concept",
+      "definition": "A ray starts at one endpoint and extends infinitely in one direction."
+    },
+    {
+      "concept_id": "MATH-C6CH2-005",
+      "canonical_name": "Angle",
+      "kind": "concept",
+      "definition": "An angle is formed by two rays sharing a common endpoint called the vertex."
+    },
+    {
+      "concept_id": "MATH-C6CH2-006",
+      "canonical_name": "Right Angle",
+      "kind": "concept",
+      "definition": "A right angle measures exactly 90 degrees."
+    },
+    {
+      "concept_id": "MATH-C6CH2-007",
+      "canonical_name": "Acute Angle",
+      "kind": "concept",
+      "definition": "An acute angle measures less than 90 degrees."
+    },
+    {
+      "concept_id": "MATH-C6CH2-008",
+      "canonical_name": "Obtuse Angle",
+      "kind": "concept",
+      "definition": "An obtuse angle measures between 90 and 180 degrees."
+    },
+    {
+      "concept_id": "MATH-C6CH2-009",
+      "canonical_name": "Measuring Angles with Protractor",
+      "kind": "skill",
+      "definition": "Angles are measured in degrees using a protractor aligned at the vertex."
+    },
+    {
+      "concept_id": "MATH-C6CH2-010",
+      "canonical_name": "Straight Angle",
+      "kind": "concept",
+      "definition": "A straight angle measures exactly 180 degrees."
+    }
+  ],
+  "MATH-C6CH3": [
+    {
+      "concept_id": "MATH-C6CH3-001",
+      "canonical_name": "Supercell",
+      "kind": "concept",
+      "definition": "A supercell is a number in a grid greater than all its neighbours."
+    },
+    {
+      "concept_id": "MATH-C6CH3-002",
+      "canonical_name": "Palindrome",
+      "kind": "concept",
+      "definition": "A palindromic number reads the same forwards and backwards."
+    },
+    {
+      "concept_id": "MATH-C6CH3-003",
+      "canonical_name": "Kaprekar Constant",
+      "kind": "concept",
+      "definition": "Kaprekar constant 6174 is reached from any 4-digit number by subtracting digit rearrangements."
+    },
+    {
+      "concept_id": "MATH-C6CH3-004",
+      "canonical_name": "Number Line",
+      "kind": "representation",
+      "definition": "A number line is a visual representation of numbers in order along a line."
+    },
+    {
+      "concept_id": "MATH-C6CH3-005",
+      "canonical_name": "Digit Manipulation",
+      "kind": "skill",
+      "definition": "Digit manipulation involves rearranging digits to discover patterns."
+    },
+    {
+      "concept_id": "MATH-C6CH3-006",
+      "canonical_name": "Mental Math Strategies",
+      "kind": "skill",
+      "definition": "Mental math strategies allow arithmetic without written working."
+    },
+    {
+      "concept_id": "MATH-C6CH3-007",
+      "canonical_name": "Calendar and Clock Patterns",
+      "kind": "concept",
+      "definition": "Clock and calendar systems use cyclic patterns based on 12, 24 and 7."
+    }
+  ],
+  "MATH-C6CH4": [
+    {
+      "concept_id": "MATH-C6CH4-001",
+      "canonical_name": "Data",
+      "kind": "concept",
+      "definition": "Data is any collection of facts, numbers or observations that convey information."
+    },
+    {
+      "concept_id": "MATH-C6CH4-002",
+      "canonical_name": "Tally Marks",
+      "kind": "representation",
+      "definition": "Tally marks are a counting representation using groups of five."
+    },
+    {
+      "concept_id": "MATH-C6CH4-003",
+      "canonical_name": "Pictograph",
+      "kind": "representation",
+      "definition": "A pictograph represents data using pictures where each symbol is a fixed quantity."
+    },
+    {
+      "concept_id": "MATH-C6CH4-004",
+      "canonical_name": "Bar Graph",
+      "kind": "representation",
+      "definition": "A bar graph displays data using rectangular bars whose lengths represent quantities."
+    },
+    {
+      "concept_id": "MATH-C6CH4-005",
+      "canonical_name": "Interpreting Data",
+      "kind": "skill",
+      "definition": "Interpreting data involves extracting meaning and inferences from charts and graphs."
+    },
+    {
+      "concept_id": "MATH-C6CH4-006",
+      "canonical_name": "Frequency",
+      "kind": "concept",
+      "definition": "Frequency is how many times a particular value appears in a dataset."
+    }
+  ],
+  "MATH-C6CH5": [
+    {
+      "concept_id": "MATH-C6CH5-001",
+      "canonical_name": "Prime Number",
+      "kind": "concept",
+      "definition": "A prime number is greater than 1 with exactly two factors: 1 and itself."
+    },
+    {
+      "concept_id": "MATH-C6CH5-002",
+      "canonical_name": "Composite Number",
+      "kind": "concept",
+      "definition": "A composite number has more than two factors."
+    },
+    {
+      "concept_id": "MATH-C6CH5-003",
+      "canonical_name": "Factor",
+      "kind": "concept",
+      "definition": "A factor of a number divides it exactly with no remainder."
+    },
+    {
+      "concept_id": "MATH-C6CH5-004",
+      "canonical_name": "Multiple",
+      "kind": "concept",
+      "definition": "A multiple is the result of multiplying a number by any natural number."
+    },
+    {
+      "concept_id": "MATH-C6CH5-005",
+      "canonical_name": "Prime Factorisation",
+      "kind": "procedure",
+      "definition": "Prime factorisation expresses a number as a product of its prime factors."
+    },
+    {
+      "concept_id": "MATH-C6CH5-006",
+      "canonical_name": "Co-prime Numbers",
+      "kind": "concept",
+      "definition": "Two numbers are co-prime if their only common factor is 1."
+    },
+    {
+      "concept_id": "MATH-C6CH5-007",
+      "canonical_name": "Divisibility Rules",
+      "kind": "principle",
+      "definition": "Divisibility rules allow quick checking of divisibility without full division."
+    },
+    {
+      "concept_id": "MATH-C6CH5-008",
+      "canonical_name": "Common Factor",
+      "kind": "concept",
+      "definition": "A common factor of two numbers divides both exactly."
+    }
+  ],
+  "MATH-C6CH6": [
+    {
+      "concept_id": "MATH-C6CH6-001",
+      "canonical_name": "Perimeter",
+      "kind": "concept",
+      "definition": "Perimeter is the total length of the boundary of a closed figure."
+    },
+    {
+      "concept_id": "MATH-C6CH6-002",
+      "canonical_name": "Area",
+      "kind": "concept",
+      "definition": "Area is the total surface enclosed within the boundary of a closed figure."
+    },
+    {
+      "concept_id": "MATH-C6CH6-003",
+      "canonical_name": "Perimeter of Rectangle",
+      "kind": "procedure",
+      "definition": "Perimeter of a rectangle = 2 × (length + breadth)."
+    },
+    {
+      "concept_id": "MATH-C6CH6-004",
+      "canonical_name": "Area of Rectangle",
+      "kind": "procedure",
+      "definition": "Area of a rectangle = length × breadth."
+    },
+    {
+      "concept_id": "MATH-C6CH6-005",
+      "canonical_name": "Area of Square",
+      "kind": "procedure",
+      "definition": "Area of a square = side × side."
+    },
+    {
+      "concept_id": "MATH-C6CH6-006",
+      "canonical_name": "Unit of Measurement for Area",
+      "kind": "concept",
+      "definition": "Area is measured in square units such as cm² or m²."
+    }
+  ],
+  "MATH-C6CH8": [
+    {
+      "concept_id": "MATH-C6CH8-001",
+      "canonical_name": "Geometric Construction",
+      "kind": "skill",
+      "definition": "Geometric construction is drawing accurate shapes using ruler and compass."
+    },
+    {
+      "concept_id": "MATH-C6CH8-002",
+      "canonical_name": "Square",
+      "kind": "concept",
+      "definition": "A square is a regular quadrilateral with all four sides equal and all angles 90°."
+    },
+    {
+      "concept_id": "MATH-C6CH8-003",
+      "canonical_name": "Rectangle",
+      "kind": "concept",
+      "definition": "A rectangle is a quadrilateral with opposite sides equal and all angles 90°."
+    },
+    {
+      "concept_id": "MATH-C6CH8-004",
+      "canonical_name": "Perpendicular Lines",
+      "kind": "concept",
+      "definition": "Two lines are perpendicular when they meet at exactly 90 degrees."
+    },
+    {
+      "concept_id": "MATH-C6CH8-005",
+      "canonical_name": "Constructing Squares and Rectangles",
+      "kind": "procedure",
+      "definition": "Procedure for constructing accurate squares and rectangles using ruler and set square."
+    }
+  ],
+  "MATH-C6CH9": [
+    {
+      "concept_id": "MATH-C6CH9-001",
+      "canonical_name": "Line of Symmetry",
+      "kind": "concept",
+      "definition": "A line of symmetry divides a shape into two mirror-image halves."
+    },
+    {
+      "concept_id": "MATH-C6CH9-002",
+      "canonical_name": "Reflection",
+      "kind": "concept",
+      "definition": "Reflection is the mirror image of a shape across a line of symmetry."
+    },
+    {
+      "concept_id": "MATH-C6CH9-003",
+      "canonical_name": "Symmetry",
+      "kind": "concept",
+      "definition": "A figure has symmetry when it can be divided into identical matching parts."
+    },
+    {
+      "concept_id": "MATH-C6CH9-004",
+      "canonical_name": "Generating Symmetric Shapes",
+      "kind": "skill",
+      "definition": "Symmetric shapes can be generated by paper folding, cutting or ink blot methods."
+    }
+  ],
+  "MATH-C6CH10": [
+    {
+      "concept_id": "MATH-C6CH10-001",
+      "canonical_name": "Integers",
+      "kind": "concept",
+      "definition": "Integers include positive numbers, negative numbers, and zero."
+    },
+    {
+      "concept_id": "MATH-C6CH10-002",
+      "canonical_name": "Negative Number",
+      "kind": "concept",
+      "definition": "A negative number is less than zero, written with a minus sign."
+    },
+    {
+      "concept_id": "MATH-C6CH10-003",
+      "canonical_name": "Positive Number",
+      "kind": "concept",
+      "definition": "A positive number is greater than zero, written with a plus sign."
+    },
+    {
+      "concept_id": "MATH-C6CH10-004",
+      "canonical_name": "Zero as Neither Positive Nor Negative",
+      "kind": "principle",
+      "definition": "Zero is neither positive nor negative — it is the reference point."
+    },
+    {
+      "concept_id": "MATH-C6CH10-005",
+      "canonical_name": "Additive Inverse",
+      "kind": "concept",
+      "definition": "The additive inverse of a number is the number that when added gives zero."
+    },
+    {
+      "concept_id": "MATH-C6CH10-006",
+      "canonical_name": "Integers on Number Line",
+      "kind": "representation",
+      "definition": "The integer number line extends infinitely in both directions from zero."
+    },
+    {
+      "concept_id": "MATH-C6CH10-007",
+      "canonical_name": "Comparing Integers",
+      "kind": "skill",
+      "definition": "Integers are compared by position on the number line."
+    },
+    {
+      "concept_id": "MATH-C6CH10-008",
+      "canonical_name": "Adding Integers",
+      "kind": "procedure",
+      "definition": "Adding integers is modelled as movement on a number line."
+    },
+    {
+      "concept_id": "MATH-C6CH10-009",
+      "canonical_name": "Negative Numbers in Real Life",
+      "kind": "principle",
+      "definition": "Negative numbers arise in real contexts like floors below ground and temperatures."
+    }
+  ],
+  "MATH-C7CH1": [
+    {
+      "concept_id": "MATH-C7CH1-001",
+      "canonical_name": "Large Numbers",
+      "kind": "concept",
+      "definition": "Large numbers (lakhs, crores) represent populations and quantities in everyday life."
+    },
+    {
+      "concept_id": "MATH-C7CH1-002",
+      "canonical_name": "Place Value System",
+      "kind": "concept",
+      "definition": "The place value system assigns value based on position: ones, tens, hundreds, thousands, lakhs, crores."
+    },
+    {
+      "concept_id": "MATH-C7CH1-003",
+      "canonical_name": "Estimation",
+      "kind": "skill",
+      "definition": "Estimation finds approximate values by comparing with known quantities."
+    },
+    {
+      "concept_id": "MATH-C7CH1-004",
+      "canonical_name": "Roman Numerals",
+      "kind": "concept",
+      "definition": "Roman numerals are an ancient system using letters I, V, X, L, C, D, M."
+    }
+  ],
+  "MATH-C7CH2": [
+    {
+      "concept_id": "MATH-C7CH2-001",
+      "canonical_name": "Arithmetic Expression",
+      "kind": "concept",
+      "definition": "An arithmetic expression combines numbers and operations to represent a value."
+    },
+    {
+      "concept_id": "MATH-C7CH2-002",
+      "canonical_name": "Order of Operations",
+      "kind": "principle",
+      "definition": "BODMAS defines the order: Brackets, Orders, Division, Multiplication, Addition, Subtraction."
+    },
+    {
+      "concept_id": "MATH-C7CH2-003",
+      "canonical_name": "Evaluating Expressions",
+      "kind": "skill",
+      "definition": "Evaluating an expression means computing its value by applying operations in correct order."
+    },
+    {
+      "concept_id": "MATH-C7CH2-004",
+      "canonical_name": "Brackets in Expressions",
+      "kind": "concept",
+      "definition": "Brackets group parts of an expression to be evaluated first."
+    }
+  ],
+  "MATH-C7CH3": [
+    {
+      "concept_id": "MATH-C7CH3-001",
+      "canonical_name": "Decimal Number",
+      "kind": "concept",
+      "definition": "A decimal number uses a decimal point to represent values smaller than one."
+    },
+    {
+      "concept_id": "MATH-C7CH3-002",
+      "canonical_name": "Tenths and Hundredths",
+      "kind": "concept",
+      "definition": "Tenths (0.1) and hundredths (0.01) are the first two decimal places."
+    },
+    {
+      "concept_id": "MATH-C7CH3-003",
+      "canonical_name": "Comparing Decimals",
+      "kind": "skill",
+      "definition": "Decimals are compared digit by digit from left to right after the decimal point."
+    },
+    {
+      "concept_id": "MATH-C7CH3-004",
+      "canonical_name": "Decimals on Number Line",
+      "kind": "representation",
+      "definition": "Decimal numbers can be located on a number line by subdividing unit intervals into tenths."
+    }
+  ],
+  "MATH-C7CH4": [
+    {
+      "concept_id": "MATH-C7CH4-001",
+      "canonical_name": "Variable",
+      "kind": "concept",
+      "definition": "A variable is a symbol representing an unknown or changing quantity."
+    },
+    {
+      "concept_id": "MATH-C7CH4-002",
+      "canonical_name": "Algebraic Expression",
+      "kind": "concept",
+      "definition": "An algebraic expression combines variables and numbers using arithmetic operations."
+    },
+    {
+      "concept_id": "MATH-C7CH4-003",
+      "canonical_name": "Equation",
+      "kind": "concept",
+      "definition": "An equation states that two expressions are equal."
+    },
+    {
+      "concept_id": "MATH-C7CH4-004",
+      "canonical_name": "Substitution",
+      "kind": "skill",
+      "definition": "Substitution replaces a variable with a number to evaluate an algebraic expression."
+    }
+  ],
+  "MATH-C7CH5": [
+    {
+      "concept_id": "MATH-C7CH5-001",
+      "canonical_name": "Parallel Lines",
+      "kind": "concept",
+      "definition": "Parallel lines lie in the same plane and never intersect."
+    },
+    {
+      "concept_id": "MATH-C7CH5-002",
+      "canonical_name": "Intersecting Lines",
+      "kind": "concept",
+      "definition": "Intersecting lines cross at exactly one point."
+    },
+    {
+      "concept_id": "MATH-C7CH5-003",
+      "canonical_name": "Transversal",
+      "kind": "concept",
+      "definition": "A transversal is a line that crosses two or more other lines at distinct points."
+    },
+    {
+      "concept_id": "MATH-C7CH5-004",
+      "canonical_name": "Corresponding Angles",
+      "kind": "concept",
+      "definition": "Corresponding angles formed when a transversal crosses parallel lines are equal."
+    },
+    {
+      "concept_id": "MATH-C7CH5-005",
+      "canonical_name": "Alternate Angles",
+      "kind": "concept",
+      "definition": "Alternate angles on opposite sides of a transversal crossing parallel lines are equal."
+    }
+  ],
+  "MATH-C7CH6": [
+    {
+      "concept_id": "MATH-C7CH6-001",
+      "canonical_name": "Divisibility",
+      "kind": "concept",
+      "definition": "Divisibility determines whether one number divides another exactly with no remainder."
+    },
+    {
+      "concept_id": "MATH-C7CH6-002",
+      "canonical_name": "Greatest Common Divisor",
+      "kind": "concept",
+      "definition": "The GCD (or HCF) is the largest number that divides two numbers exactly."
+    },
+    {
+      "concept_id": "MATH-C7CH6-003",
+      "canonical_name": "Lowest Common Multiple",
+      "kind": "concept",
+      "definition": "The LCM is the smallest number divisible by both given numbers."
+    },
+    {
+      "concept_id": "MATH-C7CH6-004",
+      "canonical_name": "Cryptarithmetic",
+      "kind": "UNCLEAR",
+      "definition": "Cryptarithmetic puzzles replace digits with letters to create arithmetic problems."
+    }
+  ],
+  "MATH-C8CH04": [
+    {
+      "concept_id": "MATH-C8CH04-005",
+      "canonical_name": "Diagonal of Quadrilateral",
+      "kind": "concept",
+      "definition": "A diagonal joins two non-adjacent vertices of a quadrilateral."
+    },
+    {
+      "concept_id": "MATH-C8CH04-001",
+      "canonical_name": "Quadrilateral",
+      "kind": "concept",
+      "definition": "A quadrilateral is a polygon with four sides, four angles, and four vertices."
+    },
+    {
+      "concept_id": "MATH-C8CH04-002",
+      "canonical_name": "Types of Quadrilaterals",
+      "kind": "taxonomy",
+      "definition": "Quadrilaterals classified as parallelograms, rhombuses, rectangles, squares, trapeziums, kites."
+    },
+    {
+      "concept_id": "MATH-C8CH04-003",
+      "canonical_name": "Properties of Parallelogram",
+      "kind": "principle",
+      "definition": "In a parallelogram: opposite sides equal and parallel, diagonals bisect each other."
+    },
+    {
+      "concept_id": "MATH-C8CH04-004",
+      "canonical_name": "Angle Sum Property of Quadrilateral",
+      "kind": "principle",
+      "definition": "Sum of interior angles of any quadrilateral is 360 degrees."
+    }
+  ],
+  "MATH-C7CH7": [
+    {
+      "concept_id": "MATH-C7CH7-001",
+      "canonical_name": "Triangle",
+      "kind": "concept",
+      "definition": "A triangle is the simplest polygon, formed by three line segments."
+    },
+    {
+      "concept_id": "MATH-C7CH7-002",
+      "canonical_name": "Angle Sum Property of Triangle",
+      "kind": "principle",
+      "definition": "The three angles of any triangle always sum to 180 degrees."
+    },
+    {
+      "concept_id": "MATH-C7CH7-003",
+      "canonical_name": "Types of Triangles",
+      "kind": "taxonomy",
+      "definition": "Triangles are classified by sides (equilateral, isosceles, scalene) and by angles."
+    },
+    {
+      "concept_id": "MATH-C7CH7-004",
+      "canonical_name": "Exterior Angle of Triangle",
+      "kind": "principle",
+      "definition": "The exterior angle of a triangle equals the sum of the two non-adjacent interior angles."
+    }
+  ],
+  "MATH-C7CH8": [
+    {
+      "concept_id": "MATH-C7CH8-001",
+      "canonical_name": "Multiplication of Fractions",
+      "kind": "procedure",
+      "definition": "Multiply fractions by multiplying numerators together and denominators together."
+    },
+    {
+      "concept_id": "MATH-C7CH8-002",
+      "canonical_name": "Division of Fractions",
+      "kind": "procedure",
+      "definition": "To divide by a fraction, multiply by its reciprocal."
+    },
+    {
+      "concept_id": "MATH-C7CH8-003",
+      "canonical_name": "Reciprocal",
+      "kind": "concept",
+      "definition": "The reciprocal of a/b is b/a; a fraction times its reciprocal equals 1."
+    },
+    {
+      "concept_id": "MATH-C7CH8-004",
+      "canonical_name": "Fraction of a Fraction",
+      "kind": "concept",
+      "definition": "Finding a fraction of a fraction means multiplying the two fractions."
+    }
+  ],
+  "MATH-C7CH9": [
+    {
+      "concept_id": "MATH-C7CH9-001",
+      "canonical_name": "Congruence",
+      "kind": "concept",
+      "definition": "Two figures are congruent if they have exactly the same shape and size."
+    },
+    {
+      "concept_id": "MATH-C7CH9-002",
+      "canonical_name": "Congruence of Triangles",
+      "kind": "principle",
+      "definition": "Two triangles are congruent if corresponding sides and angles are equal."
+    },
+    {
+      "concept_id": "MATH-C7CH9-003",
+      "canonical_name": "SSS Congruence Rule",
+      "kind": "principle",
+      "definition": "SSS: two triangles are congruent if all three pairs of corresponding sides are equal."
+    }
+  ],
+  "MATH-C7CH10": [
+    {
+      "concept_id": "MATH-C7CH10-001",
+      "canonical_name": "Addition of Integers",
+      "kind": "procedure",
+      "definition": "Adding integers: same signs add and keep; different signs subtract and take the larger sign."
+    },
+    {
+      "concept_id": "MATH-C7CH10-002",
+      "canonical_name": "Subtraction of Integers",
+      "kind": "procedure",
+      "definition": "Subtracting an integer equals adding its additive inverse."
+    },
+    {
+      "concept_id": "MATH-C7CH10-003",
+      "canonical_name": "Multiplication of Integers",
+      "kind": "procedure",
+      "definition": "Multiplying integers: same signs give positive; different signs give negative."
+    },
+    {
+      "concept_id": "MATH-C7CH10-004",
+      "canonical_name": "Division of Integers",
+      "kind": "procedure",
+      "definition": "Dividing integers: same signs give positive quotient; different signs give negative."
+    }
+  ],
+  "MATH-C7CH12": [
+    {
+      "concept_id": "MATH-C7CH12-001",
+      "canonical_name": "Multiplication of Decimals",
+      "kind": "procedure",
+      "definition": "Multiply decimals as whole numbers, then place the decimal based on total decimal places."
+    },
+    {
+      "concept_id": "MATH-C7CH12-002",
+      "canonical_name": "Division of Decimals",
+      "kind": "procedure",
+      "definition": "To divide decimals, convert to equivalent fractions or shift the decimal point."
+    },
+    {
+      "concept_id": "MATH-C7CH12-003",
+      "canonical_name": "Percentage",
+      "kind": "concept",
+      "definition": "Percentage is a fraction with denominator 100, expressing a ratio out of 100."
+    }
+  ],
+  "MATH-C7CH13": [
+    {
+      "concept_id": "MATH-C7CH13-001",
+      "canonical_name": "Statistical Question",
+      "kind": "concept",
+      "definition": "A statistical question anticipates variability and requires data collection."
+    },
+    {
+      "concept_id": "MATH-C7CH13-002",
+      "canonical_name": "Mean",
+      "kind": "concept",
+      "definition": "The mean is the sum of all values divided by the number of values."
+    },
+    {
+      "concept_id": "MATH-C7CH13-003",
+      "canonical_name": "Median",
+      "kind": "concept",
+      "definition": "The median is the middle value when data is arranged in order."
+    },
+    {
+      "concept_id": "MATH-C7CH13-004",
+      "canonical_name": "Mode",
+      "kind": "concept",
+      "definition": "The mode is the value that appears most frequently in a dataset."
+    },
+    {
+      "concept_id": "MATH-C7CH13-005",
+      "canonical_name": "Scatter Plot",
+      "kind": "representation",
+      "definition": "A scatter plot shows the relationship between two variables by plotting data points."
+    }
+  ],
+  "MATH-C8CH01": [
+    {
+      "concept_id": "MATH-C8CH01-001",
+      "canonical_name": "Square of a Number",
+      "kind": "concept",
+      "definition": "The square of a number is n × n (n²)."
+    },
+    {
+      "concept_id": "MATH-C8CH01-002",
+      "canonical_name": "Cube of a Number",
+      "kind": "concept",
+      "definition": "The cube of a number is n × n × n (n³)."
+    },
+    {
+      "concept_id": "MATH-C8CH01-003",
+      "canonical_name": "Square Root",
+      "kind": "concept",
+      "definition": "The square root of n is the value that when squared gives n."
+    },
+    {
+      "concept_id": "MATH-C8CH01-004",
+      "canonical_name": "Cube Root",
+      "kind": "concept",
+      "definition": "The cube root of n is the value that when cubed gives n."
+    },
+    {
+      "concept_id": "MATH-C8CH01-005",
+      "canonical_name": "Perfect Square",
+      "kind": "concept",
+      "definition": "A perfect square is the square of a whole number: 1, 4, 9, 16, 25..."
+    },
+    {
+      "concept_id": "MATH-C8CH01-006",
+      "canonical_name": "Perfect Cube",
+      "kind": "concept",
+      "definition": "A perfect cube is the cube of a whole number: 1, 8, 27, 64, 125..."
+    }
+  ],
+  "MATH-C8CH02": [
+    {
+      "concept_id": "MATH-C8CH02-001",
+      "canonical_name": "Exponent",
+      "kind": "concept",
+      "definition": "An exponent shows how many times a base is multiplied by itself."
+    },
+    {
+      "concept_id": "MATH-C8CH02-002",
+      "canonical_name": "Laws of Exponents",
+      "kind": "principle",
+      "definition": "Laws of exponents: a^m × a^n = a^(m+n), a^m ÷ a^n = a^(m-n), (a^m)^n = a^(mn)."
+    },
+    {
+      "concept_id": "MATH-C8CH02-003",
+      "canonical_name": "Zero Exponent",
+      "kind": "principle",
+      "definition": "Any non-zero number raised to the power 0 equals 1."
+    },
+    {
+      "concept_id": "MATH-C8CH02-004",
+      "canonical_name": "Negative Exponent",
+      "kind": "concept",
+      "definition": "A negative exponent means the reciprocal: a^(-n) = 1/a^n."
+    },
+    {
+      "concept_id": "MATH-C8CH02-005",
+      "canonical_name": "Scientific Notation",
+      "kind": "concept",
+      "definition": "Scientific notation: a decimal between 1 and 10 multiplied by a power of 10."
+    }
+  ],
+  "MATH-C8CH03": [
+    {
+      "concept_id": "MATH-C8CH03-001",
+      "canonical_name": "Number Systems",
+      "kind": "concept",
+      "definition": "Different number systems use different bases to represent quantities."
+    },
+    {
+      "concept_id": "MATH-C8CH03-002",
+      "canonical_name": "Base-10 Number System",
+      "kind": "concept",
+      "definition": "The base-10 system uses ten digits (0–9) with place values as powers of 10."
+    },
+    {
+      "concept_id": "MATH-C8CH03-003",
+      "canonical_name": "Historical Number Systems",
+      "kind": "cultural",
+      "definition": "Different civilisations developed different number systems."
+    }
+  ],
+  "MATH-C7CH11": [
+    {
+      "concept_id": "MATH-C7CH11-001",
+      "canonical_name": "Prime Numbers Advanced",
+      "kind": "concept",
+      "definition": "An exploration of prime properties, infinitude, and patterns in prime distribution."
+    },
+    {
+      "concept_id": "MATH-C7CH11-002",
+      "canonical_name": "Twin Primes",
+      "kind": "concept",
+      "definition": "Twin primes are pairs of primes differing by 2, e.g. (3,5), (5,7), (11,13)."
+    },
+    {
+      "concept_id": "MATH-C7CH11-003",
+      "canonical_name": "Goldbach Conjecture",
+      "kind": "concept",
+      "definition": "Goldbach conjecture: every even number greater than 2 is the sum of two primes."
+    },
+    {
+      "concept_id": "MATH-C7CH11-004",
+      "canonical_name": "Sieve of Eratosthenes",
+      "kind": "procedure",
+      "definition": "The Sieve of Eratosthenes finds all primes up to a number by eliminating multiples."
+    }
+  ],
+  "MATH-C8CH05": [
+    {
+      "concept_id": "MATH-C8CH05-001",
+      "canonical_name": "Divisibility Advanced",
+      "kind": "principle",
+      "definition": "Advanced divisibility — understanding WHY rules work, not just applying them."
+    },
+    {
+      "concept_id": "MATH-C8CH05-002",
+      "canonical_name": "Algebraic Proof",
+      "kind": "skill",
+      "definition": "Using algebra to prove number properties hold in general."
+    },
+    {
+      "concept_id": "MATH-C8CH05-003",
+      "canonical_name": "Remainder Patterns",
+      "kind": "concept",
+      "definition": "Remainder patterns arise when dividing by a fixed number cyclically."
+    }
+  ],
+  "MATH-C8CH06": [
+    {
+      "concept_id": "MATH-C8CH06-001",
+      "canonical_name": "Distributive Property",
+      "kind": "principle",
+      "definition": "Distributive property: a(b+c) = ab + ac."
+    },
+    {
+      "concept_id": "MATH-C8CH06-002",
+      "canonical_name": "Expanding Brackets",
+      "kind": "skill",
+      "definition": "Expanding brackets means applying distributive property to algebraic expressions."
+    },
+    {
+      "concept_id": "MATH-C8CH06-003",
+      "canonical_name": "Factorisation",
+      "kind": "skill",
+      "definition": "Factorisation writes an expression as a product of its factors."
+    },
+    {
+      "concept_id": "MATH-C8CH06-004",
+      "canonical_name": "Algebraic Identity",
+      "kind": "principle",
+      "definition": "Algebraic identities: (a+b)²=a²+2ab+b², (a-b)²=a²-2ab+b², (a+b)(a-b)=a²-b²."
+    }
+  ],
+  "MATH-C8CH07": [
+    {
+      "concept_id": "MATH-C8CH07-001",
+      "canonical_name": "Ratio",
+      "kind": "concept",
+      "definition": "A ratio compares two quantities of the same kind, written a:b."
+    },
+    {
+      "concept_id": "MATH-C8CH07-002",
+      "canonical_name": "Proportion",
+      "kind": "concept",
+      "definition": "A proportion states two ratios are equal: a:b = c:d."
+    },
+    {
+      "concept_id": "MATH-C8CH07-003",
+      "canonical_name": "Direct Proportion",
+      "kind": "concept",
+      "definition": "Direct proportion: when one quantity increases, the other increases by the same factor."
+    },
+    {
+      "concept_id": "MATH-C8CH07-004",
+      "canonical_name": "Inverse Proportion",
+      "kind": "concept",
+      "definition": "Inverse proportion: when one increases, the other decreases proportionally."
+    },
+    {
+      "concept_id": "MATH-C8CH07-005",
+      "canonical_name": "Unitary Method",
+      "kind": "procedure",
+      "definition": "Unitary method: find the value of one unit, then scale to any quantity."
+    }
+  ],
+  "MATH-C8CH08": [
+    {
+      "concept_id": "MATH-C8CH08-001",
+      "canonical_name": "Linear Equation",
+      "kind": "concept",
+      "definition": "A linear equation has the variable at power 1."
+    },
+    {
+      "concept_id": "MATH-C8CH08-002",
+      "canonical_name": "Solving Linear Equations",
+      "kind": "procedure",
+      "definition": "Solving: find the variable value that makes both sides equal."
+    },
+    {
+      "concept_id": "MATH-C8CH08-003",
+      "canonical_name": "Equations with Fractions",
+      "kind": "procedure",
+      "definition": "Fractional equations solved by multiplying through by the LCD."
+    },
+    {
+      "concept_id": "MATH-C8CH08-004",
+      "canonical_name": "Word Problems as Equations",
+      "kind": "skill",
+      "definition": "Translating word problems into equations by identifying unknowns and relationships."
+    }
+  ],
+  "MATH-C8CH09": [
+    {
+      "concept_id": "MATH-C8CH09-001",
+      "canonical_name": "Pythagoras Theorem",
+      "kind": "principle",
+      "definition": "Pythagoras: in a right triangle, a²+b²=c² where c is the hypotenuse."
+    },
+    {
+      "concept_id": "MATH-C8CH09-002",
+      "canonical_name": "Hypotenuse",
+      "kind": "concept",
+      "definition": "The hypotenuse is the longest side of a right triangle, opposite the right angle."
+    },
+    {
+      "concept_id": "MATH-C8CH09-003",
+      "canonical_name": "Pythagorean Triples",
+      "kind": "concept",
+      "definition": "Pythagorean triples: whole numbers satisfying a²+b²=c², e.g. (3,4,5)."
+    },
+    {
+      "concept_id": "MATH-C8CH09-004",
+      "canonical_name": "Converse of Pythagoras Theorem",
+      "kind": "principle",
+      "definition": "Converse: if a²+b²=c² holds for three sides, the triangle is right-angled."
+    }
+  ],
+  "MATH-C8CH10": [
+    {
+      "concept_id": "MATH-C8CH10-001",
+      "canonical_name": "Percentage",
+      "kind": "concept",
+      "definition": "Percentage expresses a ratio out of 100."
+    },
+    {
+      "concept_id": "MATH-C8CH10-002",
+      "canonical_name": "Profit and Loss",
+      "kind": "concept",
+      "definition": "Profit/loss is the difference between selling price and cost price."
+    },
+    {
+      "concept_id": "MATH-C8CH10-003",
+      "canonical_name": "Simple Interest",
+      "kind": "procedure",
+      "definition": "Simple Interest = (Principal × Rate × Time) / 100."
+    },
+    {
+      "concept_id": "MATH-C8CH10-004",
+      "canonical_name": "Compound Interest",
+      "kind": "procedure",
+      "definition": "Compound interest is calculated on principal plus previously accumulated interest."
+    }
+  ],
+  "MATH-C8CH11": [
+    {
+      "concept_id": "MATH-C8CH11-001",
+      "canonical_name": "Tessellation",
+      "kind": "concept",
+      "definition": "A tessellation tiles a plane without gaps or overlaps."
+    },
+    {
+      "concept_id": "MATH-C8CH11-002",
+      "canonical_name": "Polygon Angle Sum",
+      "kind": "principle",
+      "definition": "Sum of interior angles of n-sided polygon = (n-2) × 180 degrees."
+    },
+    {
+      "concept_id": "MATH-C8CH11-003",
+      "canonical_name": "Euler's Formula for Polyhedra",
+      "kind": "principle",
+      "definition": "Euler's formula: Vertices - Edges + Faces = 2 for any polyhedron."
+    },
+    {
+      "concept_id": "MATH-C8CH11-004",
+      "canonical_name": "Regular Tessellation",
+      "kind": "concept",
+      "definition": "Only three regular polygons tessellate: equilateral triangles, squares, regular hexagons."
+    }
+  ],
+  "MATH-C8CH12": [
+    {
+      "concept_id": "MATH-C8CH12-001",
+      "canonical_name": "Measures of Central Tendency",
+      "kind": "concept",
+      "definition": "Mean, median and mode are measures of central tendency."
+    },
+    {
+      "concept_id": "MATH-C8CH12-002",
+      "canonical_name": "Dot Plot",
+      "kind": "representation",
+      "definition": "A dot plot displays data as dots on a number line."
+    },
+    {
+      "concept_id": "MATH-C8CH12-003",
+      "canonical_name": "Box Plot",
+      "kind": "representation",
+      "definition": "A box plot shows distribution using quartiles: min, Q1, median, Q3, max."
+    },
+    {
+      "concept_id": "MATH-C8CH12-004",
+      "canonical_name": "Quartiles",
+      "kind": "concept",
+      "definition": "Quartiles divide an ordered dataset into four equal parts."
+    }
+  ],
+  "MATH-C8CH13": [
+    {
+      "concept_id": "MATH-C8CH13-001",
+      "canonical_name": "Linear Inequalities",
+      "kind": "concept",
+      "definition": "A linear inequality uses <, >, ≤, ≥ instead of =."
+    },
+    {
+      "concept_id": "MATH-C8CH13-002",
+      "canonical_name": "Simultaneous Equations",
+      "kind": "concept",
+      "definition": "Simultaneous equations: two equations with two unknowns solved together."
+    },
+    {
+      "concept_id": "MATH-C8CH13-003",
+      "canonical_name": "Graphical Solution of Equations",
+      "kind": "representation",
+      "definition": "Linear equations solved graphically by finding line intersection points."
+    }
+  ],
+  "MATH-C8CH14": [
+    {
+      "concept_id": "MATH-C8CH14-001",
+      "canonical_name": "Area of Trapezium",
+      "kind": "procedure",
+      "definition": "Area of trapezium = ½ × (sum of parallel sides) × height."
+    },
+    {
+      "concept_id": "MATH-C8CH14-002",
+      "canonical_name": "Area of Quadrilateral using Diagonal",
+      "kind": "procedure",
+      "definition": "Area of quadrilateral = ½ × diagonal × (sum of perpendicular heights)."
+    },
+    {
+      "concept_id": "MATH-C8CH14-003",
+      "canonical_name": "Area of General Polygon",
+      "kind": "procedure",
+      "definition": "Area of irregular polygon found by dividing into triangles or trapeziums."
+    },
+    {
+      "concept_id": "MATH-C8CH14-004",
+      "canonical_name": "Surface Area of Cuboid",
+      "kind": "procedure",
+      "definition": "Surface area of cuboid = 2(lb + bh + lh)."
+    },
+    {
+      "concept_id": "MATH-C8CH14-005",
+      "canonical_name": "Volume of Cuboid",
+      "kind": "procedure",
+      "definition": "Volume of cuboid = length × breadth × height."
+    }
+  ],
+  "MATH-C9CH01": [
+    {
+      "concept_id": "MATH-C9CH01-001",
+      "canonical_name": "Cartesian Coordinate System",
+      "kind": "concept",
+      "definition": "Two perpendicular number lines (axes) locate points in a plane."
+    },
+    {
+      "concept_id": "MATH-C9CH01-002",
+      "canonical_name": "Coordinate Axes",
+      "kind": "concept",
+      "definition": "x-axis is horizontal, y-axis is vertical, intersecting at origin (0,0)."
+    },
+    {
+      "concept_id": "MATH-C9CH01-003",
+      "canonical_name": "Ordered Pair",
+      "kind": "concept",
+      "definition": "An ordered pair (x,y) gives position: x=horizontal, y=vertical from origin."
+    },
+    {
+      "concept_id": "MATH-C9CH01-004",
+      "canonical_name": "Quadrants",
+      "kind": "concept",
+      "definition": "Axes divide the plane into four quadrants: I(+,+), II(-,+), III(-,-), IV(+,-)."
+    },
+    {
+      "concept_id": "MATH-C9CH01-005",
+      "canonical_name": "Plotting Points on Coordinate Plane",
+      "kind": "skill",
+      "definition": "Plotting a point means locating it on the coordinate plane using its ordered pair."
+    }
+  ],
+  "MATH-C9CH02": [
+    {
+      "concept_id": "MATH-C9CH02-001",
+      "canonical_name": "Polynomial",
+      "kind": "concept",
+      "definition": "A polynomial has terms that are products of constants and non-negative integer powers."
+    },
+    {
+      "concept_id": "MATH-C9CH02-002",
+      "canonical_name": "Degree of Polynomial",
+      "kind": "concept",
+      "definition": "The degree of a polynomial is the highest power of the variable."
+    },
+    {
+      "concept_id": "MATH-C9CH02-003",
+      "canonical_name": "Types of Polynomials",
+      "kind": "taxonomy",
+      "definition": "Polynomials by degree: linear(1), quadratic(2), cubic(3); by terms: monomial, binomial, trinomial."
+    },
+    {
+      "concept_id": "MATH-C9CH02-004",
+      "canonical_name": "Zeroes of a Polynomial",
+      "kind": "concept",
+      "definition": "Zeroes of p(x) are values of x where p(x) = 0."
+    },
+    {
+      "concept_id": "MATH-C9CH02-005",
+      "canonical_name": "Factor Theorem",
+      "kind": "principle",
+      "definition": "Factor theorem: (x-a) is a factor of p(x) if and only if p(a) = 0."
+    }
+  ],
+  "MATH-C9CH03": [
+    {
+      "concept_id": "MATH-C9CH03-001",
+      "canonical_name": "Real Number System",
+      "kind": "concept",
+      "definition": "Real numbers include natural numbers, integers, rational and irrational numbers."
+    },
+    {
+      "concept_id": "MATH-C9CH03-002",
+      "canonical_name": "Rational Number",
+      "kind": "concept",
+      "definition": "A rational number is expressed as p/q where p,q are integers and q≠0."
+    },
+    {
+      "concept_id": "MATH-C9CH03-003",
+      "canonical_name": "Irrational Number",
+      "kind": "concept",
+      "definition": "An irrational number cannot be expressed as p/q; its decimal is non-terminating, non-recurring."
+    },
+    {
+      "concept_id": "MATH-C9CH03-004",
+      "canonical_name": "Real Number Line",
+      "kind": "representation",
+      "definition": "Every real number corresponds to a unique point on the number line."
+    },
+    {
+      "concept_id": "MATH-C9CH03-005",
+      "canonical_name": "Laws of Radicals",
+      "kind": "principle",
+      "definition": "Laws of radicals: √a × √b = √(ab), √a/√b = √(a/b) for positive a,b."
+    }
+  ],
+  "MATH-C9CH04": [
+    {
+      "concept_id": "MATH-C9CH04-001",
+      "canonical_name": "Algebraic Identities Advanced",
+      "kind": "principle",
+      "definition": "Key identities: (a+b)²=a²+2ab+b², (a+b+c)²=a²+b²+c²+2ab+2bc+2ca, (a+b)³=a³+3a²b+3ab²+b³."
+    },
+    {
+      "concept_id": "MATH-C9CH04-002",
+      "canonical_name": "Difference of Squares",
+      "kind": "principle",
+      "definition": "a²-b² = (a+b)(a-b) — difference of squares factorises into conjugate binomials."
+    },
+    {
+      "concept_id": "MATH-C9CH04-003",
+      "canonical_name": "Sum and Difference of Cubes",
+      "kind": "principle",
+      "definition": "a³+b³=(a+b)(a²-ab+b²) and a³-b³=(a-b)(a²+ab+b²)."
+    },
+    {
+      "concept_id": "MATH-C9CH04-004",
+      "canonical_name": "Expanding Algebraic Identities",
+      "kind": "skill",
+      "definition": "Applying algebraic identities to expand and simplify without direct multiplication."
+    }
+  ],
+  "MATH-C9CH05": [
+    {
+      "concept_id": "MATH-C9CH05-001",
+      "canonical_name": "Circle",
+      "kind": "concept",
+      "definition": "A circle is all points at a fixed distance (radius) from a fixed point (centre)."
+    },
+    {
+      "concept_id": "MATH-C9CH05-002",
+      "canonical_name": "Chord",
+      "kind": "concept",
+      "definition": "A chord joins any two points on a circle; a diameter is the longest chord."
+    },
+    {
+      "concept_id": "MATH-C9CH05-003",
+      "canonical_name": "Arc",
+      "kind": "concept",
+      "definition": "An arc is part of the circumference; a diameter divides a circle into two semicircles."
+    },
+    {
+      "concept_id": "MATH-C9CH05-004",
+      "canonical_name": "Angle in Semicircle",
+      "kind": "principle",
+      "definition": "The angle inscribed in a semicircle is always 90 degrees (Thales theorem)."
+    },
+    {
+      "concept_id": "MATH-C9CH05-005",
+      "canonical_name": "Equal Chords and Equal Angles",
+      "kind": "principle",
+      "definition": "Equal chords subtend equal angles at centre; perpendicular from centre bisects a chord."
+    }
+  ],
+  "MATH-C9CH06": [
+    {
+      "concept_id": "MATH-C9CH06-001",
+      "canonical_name": "Heron's Formula",
+      "kind": "procedure",
+      "definition": "Heron formula: Area = √[s(s-a)(s-b)(s-c)] where s is the semi-perimeter."
+    },
+    {
+      "concept_id": "MATH-C9CH06-002",
+      "canonical_name": "Semi-perimeter",
+      "kind": "concept",
+      "definition": "Semi-perimeter s = (a+b+c)/2, used in Heron formula."
+    },
+    {
+      "concept_id": "MATH-C9CH06-003",
+      "canonical_name": "Area of Triangle",
+      "kind": "procedure",
+      "definition": "Area of triangle = ½ × base × height; Heron formula used when height unknown."
+    },
+    {
+      "concept_id": "MATH-C9CH06-004",
+      "canonical_name": "Area of Quadrilateral using Triangles",
+      "kind": "procedure",
+      "definition": "Area of quadrilateral found by dividing into triangles and summing areas."
+    }
+  ],
+  "MATH-C11CH08": [
+    {
+      "concept_id": "MATH-C11CH08-003",
+      "canonical_name": "Series",
+      "kind": "concept",
+      "definition": "The sum of the terms of a sequence, a1 + a2 + a3 + ...."
+    },
+    {
+      "concept_id": "MATH-C11CH08-001",
+      "canonical_name": "Sequence",
+      "kind": "concept",
+      "definition": "An ordered list of numbers (terms) following a rule."
+    },
+    {
+      "concept_id": "MATH-C11CH08-002",
+      "canonical_name": "Finite and Infinite Sequence",
+      "kind": "taxonomy",
+      "definition": "A sequence with a finite number of terms is finite; otherwise it is infinite."
+    },
+    {
+      "concept_id": "MATH-C11CH08-004",
+      "canonical_name": "Geometric Progression",
+      "kind": "concept",
+      "definition": "A sequence where each term bears a constant ratio to the preceding term."
+    },
+    {
+      "concept_id": "MATH-C11CH08-005",
+      "canonical_name": "Common Ratio of a G.P.",
+      "kind": "concept",
+      "definition": "The constant ratio r between consecutive terms of a G.P."
+    },
+    {
+      "concept_id": "MATH-C11CH08-006",
+      "canonical_name": "General Term of a G.P.",
+      "kind": "principle",
+      "definition": "The nth term of a G.P. is a·r^(n-1)."
+    },
+    {
+      "concept_id": "MATH-C11CH08-007",
+      "canonical_name": "Sum to n Terms of a G.P.",
+      "kind": "principle",
+      "definition": "The formula for the sum of the first n terms of a G.P."
+    },
+    {
+      "concept_id": "MATH-C11CH08-008",
+      "canonical_name": "Geometric Mean",
+      "kind": "concept",
+      "definition": "The geometric mean of two positive numbers a and b is √(ab)."
+    },
+    {
+      "concept_id": "MATH-C11CH08-009",
+      "canonical_name": "Relationship Between A.M. and G.M.",
+      "kind": "principle",
+      "definition": "For two positive numbers, A.M. ≥ G.M."
+    }
+  ],
+  "MATH-C9CH07": [
+    {
+      "concept_id": "MATH-C9CH07-001",
+      "canonical_name": "Probability",
+      "kind": "concept",
+      "definition": "Probability measures likelihood of an event, expressed as a number between 0 and 1."
+    },
+    {
+      "concept_id": "MATH-C9CH07-002",
+      "canonical_name": "Experiment and Outcome",
+      "kind": "concept",
+      "definition": "An experiment produces outcomes; sample space is all possible outcomes; event is a subset."
+    },
+    {
+      "concept_id": "MATH-C9CH07-003",
+      "canonical_name": "Empirical Probability",
+      "kind": "concept",
+      "definition": "Empirical probability = occurrences ÷ total trials."
+    },
+    {
+      "concept_id": "MATH-C9CH07-004",
+      "canonical_name": "Theoretical Probability",
+      "kind": "concept",
+      "definition": "Theoretical probability = favourable outcomes ÷ total equally likely outcomes."
+    },
+    {
+      "concept_id": "MATH-C9CH07-005",
+      "canonical_name": "Probability of Complementary Events",
+      "kind": "principle",
+      "definition": "P(A) + P(not A) = 1; event and complement probabilities always sum to 1."
+    }
+  ],
+  "MATH-C9CH08": [
+    {
+      "concept_id": "MATH-C9CH08-001",
+      "canonical_name": "Sequence",
+      "kind": "concept",
+      "definition": "A sequence is an ordered list of numbers following a pattern."
+    },
+    {
+      "concept_id": "MATH-C9CH08-002",
+      "canonical_name": "Arithmetic Progression",
+      "kind": "concept",
+      "definition": "AP: each term differs from the previous by a constant common difference."
+    },
+    {
+      "concept_id": "MATH-C9CH08-003",
+      "canonical_name": "nth Term of AP",
+      "kind": "procedure",
+      "definition": "nth term of AP: Tₙ = a + (n-1)d, where a=first term, d=common difference."
+    },
+    {
+      "concept_id": "MATH-C9CH08-004",
+      "canonical_name": "Sum of n Terms of AP",
+      "kind": "procedure",
+      "definition": "Sum of n terms of AP: Sₙ = n/2 × (2a + (n-1)d)."
+    },
+    {
+      "concept_id": "MATH-C9CH08-005",
+      "canonical_name": "Geometric Progression",
+      "kind": "concept",
+      "definition": "GP: each term multiplied by a constant common ratio."
+    }
+  ],
+  "MATH-C10CH01": [
+    {
+      "concept_id": "MATH-C10CH01-001",
+      "canonical_name": "Euclid's Division Lemma",
+      "kind": "principle",
+      "definition": "For positive integers a,b: a=bq+r where 0≤r<b (unique q and r)."
+    },
+    {
+      "concept_id": "MATH-C10CH01-002",
+      "canonical_name": "Fundamental Theorem of Arithmetic",
+      "kind": "principle",
+      "definition": "Every composite number is a unique product of primes."
+    },
+    {
+      "concept_id": "MATH-C10CH01-003",
+      "canonical_name": "Irrational Numbers Proof",
+      "kind": "skill",
+      "definition": "Proving a number irrational using contradiction and prime factorisation."
+    },
+    {
+      "concept_id": "MATH-C10CH01-004",
+      "canonical_name": "HCF and LCM using Prime Factorisation",
+      "kind": "procedure",
+      "definition": "HCF = product of smallest powers of common primes; LCM = product of greatest powers."
+    }
+  ],
+  "MATH-C10CH02": [
+    {
+      "concept_id": "MATH-C10CH02-001",
+      "canonical_name": "Geometrical Meaning of Zeroes",
+      "kind": "representation",
+      "definition": "Zeroes of p(x) correspond to x-coordinates where y=p(x) crosses x-axis."
+    },
+    {
+      "concept_id": "MATH-C10CH02-002",
+      "canonical_name": "Relationship Between Zeroes and Coefficients",
+      "kind": "principle",
+      "definition": "For ax²+bx+c: sum of zeroes = -b/a, product of zeroes = c/a."
+    },
+    {
+      "concept_id": "MATH-C10CH02-003",
+      "canonical_name": "Division Algorithm for Polynomials",
+      "kind": "procedure",
+      "definition": "p(x) = g(x)·q(x) + r(x), where degree of r < degree of g."
+    }
+  ],
+  "MATH-C10CH03": [
+    {
+      "concept_id": "MATH-C10CH03-001",
+      "canonical_name": "System of Linear Equations",
+      "kind": "concept",
+      "definition": "A pair of linear equations in two variables represents two lines; solution is intersection."
+    },
+    {
+      "concept_id": "MATH-C10CH03-002",
+      "canonical_name": "Graphical Method",
+      "kind": "procedure",
+      "definition": "Plot both equations; intersection point gives the solution."
+    },
+    {
+      "concept_id": "MATH-C10CH03-003",
+      "canonical_name": "Substitution Method",
+      "kind": "procedure",
+      "definition": "Express one variable in terms of the other, substitute, then solve."
+    },
+    {
+      "concept_id": "MATH-C10CH03-004",
+      "canonical_name": "Elimination Method",
+      "kind": "procedure",
+      "definition": "Multiply to equalise coefficients, then add/subtract to eliminate one variable."
+    },
+    {
+      "concept_id": "MATH-C10CH03-005",
+      "canonical_name": "Consistency of Linear Equations",
+      "kind": "principle",
+      "definition": "Consistent: unique solution; inconsistent: no solution; dependent: infinite solutions."
+    }
+  ],
+  "MATH-C10CH04": [
+    {
+      "concept_id": "MATH-C10CH04-001",
+      "canonical_name": "Quadratic Equation",
+      "kind": "concept",
+      "definition": "Quadratic equation: ax²+bx+c=0 where a≠0; has at most two solutions."
+    },
+    {
+      "concept_id": "MATH-C10CH04-002",
+      "canonical_name": "Solving by Factorisation",
+      "kind": "procedure",
+      "definition": "Split middle term so quadratic factors into two linear factors."
+    },
+    {
+      "concept_id": "MATH-C10CH04-003",
+      "canonical_name": "Quadratic Formula",
+      "kind": "procedure",
+      "definition": "Quadratic formula: x = (-b ± √(b²-4ac)) / 2a."
+    },
+    {
+      "concept_id": "MATH-C10CH04-004",
+      "canonical_name": "Discriminant",
+      "kind": "concept",
+      "definition": "D=b²-4ac: D>0 two distinct real roots, D=0 equal roots, D<0 no real roots."
+    }
+  ],
+  "MATH-C10CH05": [
+    {
+      "concept_id": "MATH-C10CH05-001",
+      "canonical_name": "Arithmetic Progression",
+      "kind": "concept",
+      "definition": "AP: sequence where each term differs from previous by constant common difference."
+    },
+    {
+      "concept_id": "MATH-C10CH05-002",
+      "canonical_name": "nth Term of AP",
+      "kind": "procedure",
+      "definition": "nth term: aₙ = a + (n-1)d."
+    },
+    {
+      "concept_id": "MATH-C10CH05-003",
+      "canonical_name": "Sum of n Terms of AP",
+      "kind": "procedure",
+      "definition": "Sₙ = n/2[2a + (n-1)d] = n/2(first + last term)."
+    }
+  ],
+  "MATH-C10CH06": [
+    {
+      "concept_id": "MATH-C10CH06-001",
+      "canonical_name": "Similar Triangles",
+      "kind": "concept",
+      "definition": "Similar triangles: corresponding angles equal, corresponding sides proportional."
+    },
+    {
+      "concept_id": "MATH-C10CH06-002",
+      "canonical_name": "Criteria for Similarity",
+      "kind": "principle",
+      "definition": "Similarity criteria: AA, SAS, SSS."
+    },
+    {
+      "concept_id": "MATH-C10CH06-003",
+      "canonical_name": "Basic Proportionality Theorem",
+      "kind": "principle",
+      "definition": "BPT: A line parallel to one side divides the other two sides in the same ratio."
+    },
+    {
+      "concept_id": "MATH-C10CH06-004",
+      "canonical_name": "Pythagoras Theorem Proof",
+      "kind": "principle",
+      "definition": "Pythagoras: in right triangle, square of hypotenuse = sum of squares of other sides."
+    },
+    {
+      "concept_id": "MATH-C10CH06-005",
+      "canonical_name": "Areas of Similar Triangles",
+      "kind": "principle",
+      "definition": "Ratio of areas of similar triangles = square of ratio of corresponding sides."
+    }
+  ],
+  "MATH-C10CH07": [
+    {
+      "concept_id": "MATH-C10CH07-001",
+      "canonical_name": "Distance Formula",
+      "kind": "procedure",
+      "definition": "Distance = √[(x₂-x₁)²+(y₂-y₁)²]."
+    },
+    {
+      "concept_id": "MATH-C10CH07-002",
+      "canonical_name": "Section Formula",
+      "kind": "procedure",
+      "definition": "Point dividing segment in ratio m:n: ((mx₂+nx₁)/(m+n), (my₂+ny₁)/(m+n))."
+    },
+    {
+      "concept_id": "MATH-C10CH07-003",
+      "canonical_name": "Area of Triangle using Coordinates",
+      "kind": "procedure",
+      "definition": "Area = ½|x₁(y₂-y₃)+x₂(y₃-y₁)+x₃(y₁-y₂)|."
+    }
+  ],
+  "MATH-C10CH08": [
+    {
+      "concept_id": "MATH-C10CH08-001",
+      "canonical_name": "Trigonometric Ratios",
+      "kind": "concept",
+      "definition": "Six trig ratios (sin,cos,tan,cosec,sec,cot) relate angles to sides in right triangles."
+    },
+    {
+      "concept_id": "MATH-C10CH08-002",
+      "canonical_name": "Trigonometric Ratios of Standard Angles",
+      "kind": "principle",
+      "definition": "Values of sin,cos,tan for 0°,30°,45°,60°,90° from geometric derivation."
+    },
+    {
+      "concept_id": "MATH-C10CH08-003",
+      "canonical_name": "Trigonometric Identities",
+      "kind": "principle",
+      "definition": "sin²θ+cos²θ=1; 1+tan²θ=sec²θ; 1+cot²θ=cosec²θ."
+    },
+    {
+      "concept_id": "MATH-C10CH08-004",
+      "canonical_name": "Complementary Angles in Trigonometry",
+      "kind": "principle",
+      "definition": "sin(90°-A)=cosA, cos(90°-A)=sinA, tan(90°-A)=cotA."
+    }
+  ],
+  "MATH-C10CH09": [
+    {
+      "concept_id": "MATH-C10CH09-001",
+      "canonical_name": "Angle of Elevation",
+      "kind": "concept",
+      "definition": "Angle of elevation: angle from horizontal to line of sight when looking upward."
+    },
+    {
+      "concept_id": "MATH-C10CH09-002",
+      "canonical_name": "Angle of Depression",
+      "kind": "concept",
+      "definition": "Angle of depression: angle from horizontal to line of sight when looking downward."
+    },
+    {
+      "concept_id": "MATH-C10CH09-003",
+      "canonical_name": "Heights and Distances Problems",
+      "kind": "skill",
+      "definition": "Using trig ratios to calculate heights and distances in real situations."
+    }
+  ],
+  "MATH-C10CH10": [
+    {
+      "concept_id": "MATH-C10CH10-001",
+      "canonical_name": "Tangent to a Circle",
+      "kind": "concept",
+      "definition": "A tangent touches a circle at exactly one point (point of tangency)."
+    },
+    {
+      "concept_id": "MATH-C10CH10-002",
+      "canonical_name": "Tangent is Perpendicular to Radius",
+      "kind": "principle",
+      "definition": "The tangent at any point is perpendicular to the radius at that point."
+    },
+    {
+      "concept_id": "MATH-C10CH10-003",
+      "canonical_name": "Two Tangents from External Point",
+      "kind": "principle",
+      "definition": "Two tangents from an external point to a circle are equal in length."
+    }
+  ],
+  "MATH-C10CH11": [
+    {
+      "concept_id": "MATH-C10CH11-001",
+      "canonical_name": "Area of Circle",
+      "kind": "procedure",
+      "definition": "Area of circle = πr²."
+    },
+    {
+      "concept_id": "MATH-C10CH11-002",
+      "canonical_name": "Area of Sector",
+      "kind": "procedure",
+      "definition": "Area of sector = (θ/360°) × πr²."
+    },
+    {
+      "concept_id": "MATH-C10CH11-003",
+      "canonical_name": "Area of Segment",
+      "kind": "procedure",
+      "definition": "Area of segment = Area of sector − Area of triangle."
+    }
+  ],
+  "MATH-C10CH12": [
+    {
+      "concept_id": "MATH-C10CH12-001",
+      "canonical_name": "Surface Area of Combination of Solids",
+      "kind": "procedure",
+      "definition": "Surface area of combined solids: add visible areas, subtract hidden parts."
+    },
+    {
+      "concept_id": "MATH-C10CH12-002",
+      "canonical_name": "Volume of Combination of Solids",
+      "kind": "procedure",
+      "definition": "Volume of combined solids = sum of individual component volumes."
+    },
+    {
+      "concept_id": "MATH-C10CH12-003",
+      "canonical_name": "Conversion of Solids",
+      "kind": "principle",
+      "definition": "When a solid is melted and recast, volume remains the same."
+    },
+    {
+      "concept_id": "MATH-C10CH12-004",
+      "canonical_name": "Frustum of a Cone",
+      "kind": "concept",
+      "definition": "A frustum is the portion of a cone between two parallel planes, with two circular faces."
+    }
+  ],
+  "MATH-C10CH13": [
+    {
+      "concept_id": "MATH-C10CH13-001",
+      "canonical_name": "Mean of Grouped Data",
+      "kind": "procedure",
+      "definition": "Mean of grouped data: direct, assumed mean, or step deviation method."
+    },
+    {
+      "concept_id": "MATH-C10CH13-002",
+      "canonical_name": "Median of Grouped Data",
+      "kind": "procedure",
+      "definition": "Median: use cumulative frequency to find median class, apply median formula."
+    },
+    {
+      "concept_id": "MATH-C10CH13-003",
+      "canonical_name": "Mode of Grouped Data",
+      "kind": "procedure",
+      "definition": "Mode = l + [(f₁-f₀)/(2f₁-f₀-f₂)] × h, where l is modal class lower boundary."
+    },
+    {
+      "concept_id": "MATH-C10CH13-004",
+      "canonical_name": "Cumulative Frequency Curve",
+      "kind": "representation",
+      "definition": "Ogive: cumulative frequency curve used to find median and percentiles."
+    }
+  ],
+  "MATH-C10CH14": [
+    {
+      "concept_id": "MATH-C10CH14-001",
+      "canonical_name": "Classical Probability",
+      "kind": "concept",
+      "definition": "Classical probability = favourable outcomes / total equally likely outcomes."
+    },
+    {
+      "concept_id": "MATH-C10CH14-002",
+      "canonical_name": "Complementary Events",
+      "kind": "principle",
+      "definition": "P(A) + P(not A) = 1."
+    },
+    {
+      "concept_id": "MATH-C10CH14-003",
+      "canonical_name": "Impossible and Certain Events",
+      "kind": "concept",
+      "definition": "Impossible event: P=0; certain event: P=1; all others between 0 and 1."
+    },
+    {
+      "concept_id": "MATH-C10CH14-004",
+      "canonical_name": "Probability using Sample Space",
+      "kind": "skill",
+      "definition": "Listing the sample space ensures all equally likely outcomes are counted."
+    }
+  ],
+  "MATH-C11CH13": [
+    {
+      "concept_id": "MATH-C11CH13-005",
+      "canonical_name": "Variance",
+      "kind": "concept",
+      "definition": "The mean of the squares of the deviations from the mean, denoted σ²."
+    },
+    {
+      "concept_id": "MATH-C11CH13-006",
+      "canonical_name": "Standard Deviation",
+      "kind": "concept",
+      "definition": "The positive square root of the variance, denoted σ."
+    },
+    {
+      "concept_id": "MATH-C11CH13-001",
+      "canonical_name": "Measure of Central Tendency",
+      "kind": "concept",
+      "definition": "A representative value (mean, median, mode) indicating where data points are centred."
+    },
+    {
+      "concept_id": "MATH-C11CH13-002",
+      "canonical_name": "Measure of Dispersion",
+      "kind": "concept",
+      "definition": "A single number describing the variability or scatter in data."
+    },
+    {
+      "concept_id": "MATH-C11CH13-003",
+      "canonical_name": "Range",
+      "kind": "concept",
+      "definition": "The difference between the maximum and minimum values of the data."
+    },
+    {
+      "concept_id": "MATH-C11CH13-004",
+      "canonical_name": "Mean Deviation",
+      "kind": "concept",
+      "definition": "The mean of the absolute values of deviations of observations from a central value."
+    }
+  ],
+  "MATH-C11CH01": [
+    {
+      "concept_id": "MATH-C11CH01-001",
+      "canonical_name": "Set",
+      "kind": "concept",
+      "definition": "A set is a well-defined collection of objects."
+    },
+    {
+      "concept_id": "MATH-C11CH01-002",
+      "canonical_name": "Roster Form",
+      "kind": "representation",
+      "definition": "A way of representing a set by listing all its elements, separated by commas, enclosed within braces."
+    },
+    {
+      "concept_id": "MATH-C11CH01-003",
+      "canonical_name": "Set-builder Form",
+      "kind": "representation",
+      "definition": "A way of representing a set by stating a common property that all its elements possess and no element outside it possesses."
+    },
+    {
+      "concept_id": "MATH-C11CH01-004",
+      "canonical_name": "Empty Set",
+      "kind": "concept",
+      "definition": "A set which does not contain any element."
+    },
+    {
+      "concept_id": "MATH-C11CH01-005",
+      "canonical_name": "Finite and Infinite Sets",
+      "kind": "concept",
+      "definition": "A set that is empty or has a definite number of elements is finite; otherwise it is infinite."
+    },
+    {
+      "concept_id": "MATH-C11CH01-006",
+      "canonical_name": "Equal Sets",
+      "kind": "concept",
+      "definition": "Two sets are equal if they have exactly the same elements."
+    },
+    {
+      "concept_id": "MATH-C11CH01-007",
+      "canonical_name": "Subset",
+      "kind": "concept",
+      "definition": "A set A is a subset of B if every element of A is also an element of B."
+    },
+    {
+      "concept_id": "MATH-C11CH01-008",
+      "canonical_name": "Interval",
+      "kind": "representation",
+      "definition": "A subset of the real numbers between two endpoints, which may be open or closed depending on whether the endpoints are included."
+    },
+    {
+      "concept_id": "MATH-C11CH01-009",
+      "canonical_name": "Universal Set",
+      "kind": "concept",
+      "definition": "The basic set relevant to a particular context, of which all sets under consideration are subsets, usually denoted by U."
+    },
+    {
+      "concept_id": "MATH-C11CH01-010",
+      "canonical_name": "Venn Diagram",
+      "kind": "representation",
+      "definition": "Diagrams consisting of a rectangle for the universal set and closed curves for its subsets, used to represent relationships between sets."
+    },
+    {
+      "concept_id": "MATH-C11CH01-011",
+      "canonical_name": "Union of Sets",
+      "kind": "procedure",
+      "definition": "The set consisting of all elements of A and all elements of B, common elements taken once."
+    },
+    {
+      "concept_id": "MATH-C11CH01-012",
+      "canonical_name": "Intersection of Sets",
+      "kind": "procedure",
+      "definition": "The set of all elements common to both A and B."
+    },
+    {
+      "concept_id": "MATH-C11CH01-013",
+      "canonical_name": "Difference of Sets",
+      "kind": "procedure",
+      "definition": "The set of elements which belong to A but not to B."
+    },
+    {
+      "concept_id": "MATH-C11CH01-014",
+      "canonical_name": "Complement of a Set",
+      "kind": "concept",
+      "definition": "The set of all elements of the universal set U which are not in A, denoted A′."
+    }
+  ],
+  "MATH-C11CH02": [
+    {
+      "concept_id": "MATH-C11CH02-001",
+      "canonical_name": "Cartesian Product of Sets",
+      "kind": "concept",
+      "definition": "The set of all ordered pairs of elements from two non-empty sets P and Q."
+    },
+    {
+      "concept_id": "MATH-C11CH02-002",
+      "canonical_name": "Ordered Pair",
+      "kind": "concept",
+      "definition": "A pair of elements from two sets written in a specific order."
+    },
+    {
+      "concept_id": "MATH-C11CH02-003",
+      "canonical_name": "Equality of Ordered Pairs",
+      "kind": "principle",
+      "definition": "Two ordered pairs are equal iff their corresponding first and second elements are equal."
+    },
+    {
+      "concept_id": "MATH-C11CH02-004",
+      "canonical_name": "Relation",
+      "kind": "concept",
+      "definition": "A subset of the cartesian product A × B, relating first elements to second elements."
+    },
+    {
+      "concept_id": "MATH-C11CH02-005",
+      "canonical_name": "Domain of a Relation",
+      "kind": "concept",
+      "definition": "The set of all first elements of the ordered pairs in a relation."
+    },
+    {
+      "concept_id": "MATH-C11CH02-006",
+      "canonical_name": "Range and Codomain of a Relation",
+      "kind": "concept",
+      "definition": "The range is the set of all second elements; the codomain is the whole set B."
+    },
+    {
+      "concept_id": "MATH-C11CH02-007",
+      "canonical_name": "Function",
+      "kind": "concept",
+      "definition": "A relation in which every element of A has one and only one image in B."
+    },
+    {
+      "concept_id": "MATH-C11CH02-008",
+      "canonical_name": "Real Valued and Real Function",
+      "kind": "concept",
+      "definition": "A function whose range is R or a subset of R; a real function additionally has domain in R."
+    },
+    {
+      "concept_id": "MATH-C11CH02-009",
+      "canonical_name": "Identity Function",
+      "kind": "concept",
+      "definition": "The function f(x) = x for each real x."
+    },
+    {
+      "concept_id": "MATH-C11CH02-010",
+      "canonical_name": "Modulus Function",
+      "kind": "concept",
+      "definition": "The function f(x) = |x| for each real x."
+    },
+    {
+      "concept_id": "MATH-C11CH02-011",
+      "canonical_name": "Signum Function",
+      "kind": "concept",
+      "definition": "The function whose range is {-1, 0, 1}, indicating the sign of x."
+    },
+    {
+      "concept_id": "MATH-C11CH02-012",
+      "canonical_name": "Greatest Integer Function",
+      "kind": "concept",
+      "definition": "The function f(x) = [x], the greatest integer less than or equal to x."
+    },
+    {
+      "concept_id": "MATH-C11CH02-013",
+      "canonical_name": "Algebra of Real Functions",
+      "kind": "procedure",
+      "definition": "Operations of addition, subtraction, scalar multiplication, multiplication, and division on real functions."
+    }
+  ],
+  "MATH-C11CH03": [
+    {
+      "concept_id": "MATH-C11CH03-001",
+      "canonical_name": "Angle (Positive and Negative)",
+      "kind": "concept",
+      "definition": "A measure of rotation of a ray about its vertex, positive if anticlockwise and negative if clockwise."
+    },
+    {
+      "concept_id": "MATH-C11CH03-002",
+      "canonical_name": "Radian Measure",
+      "kind": "concept",
+      "definition": "The angle subtended at the centre by an arc of length 1 unit in a unit circle."
+    },
+    {
+      "concept_id": "MATH-C11CH03-003",
+      "canonical_name": "Relation Between Degree and Radian",
+      "kind": "principle",
+      "definition": "2π radian = 360°, or π radian = 180°."
+    },
+    {
+      "concept_id": "MATH-C11CH03-004",
+      "canonical_name": "Arc Length Formula",
+      "kind": "principle",
+      "definition": "In a circle of radius r, an arc of length l subtends angle θ where l = rθ."
+    },
+    {
+      "concept_id": "MATH-C11CH03-005",
+      "canonical_name": "Trigonometric Functions",
+      "kind": "concept",
+      "definition": "The extension of trigonometric ratios to any angle in terms of radian measure."
+    },
+    {
+      "concept_id": "MATH-C11CH03-006",
+      "canonical_name": "Fundamental Trigonometric Identity",
+      "kind": "principle",
+      "definition": "For every point on the unit circle, cos²x + sin²x = 1."
+    },
+    {
+      "concept_id": "MATH-C11CH03-007",
+      "canonical_name": "Sign of Trigonometric Functions",
+      "kind": "concept",
+      "definition": "The sign of each trigonometric function in each of the four quadrants."
+    },
+    {
+      "concept_id": "MATH-C11CH03-008",
+      "canonical_name": "Domain and Range of Trigonometric Functions",
+      "kind": "concept",
+      "definition": "The domain and range of each trigonometric function."
+    },
+    {
+      "concept_id": "MATH-C11CH03-009",
+      "canonical_name": "Trigonometric Functions of Sum and Difference",
+      "kind": "principle",
+      "definition": "Expressions for trigonometric functions of the sum and difference of two angles."
+    }
+  ],
+  "MATH-C11CH04": [
+    {
+      "concept_id": "MATH-C11CH04-001",
+      "canonical_name": "Imaginary Unit i",
+      "kind": "concept",
+      "definition": "The symbol i denoting a square root of -1, so that i² = -1."
+    },
+    {
+      "concept_id": "MATH-C11CH04-002",
+      "canonical_name": "Complex Number",
+      "kind": "concept",
+      "definition": "A number of the form a + ib where a and b are real numbers."
+    },
+    {
+      "concept_id": "MATH-C11CH04-003",
+      "canonical_name": "Equality of Complex Numbers",
+      "kind": "principle",
+      "definition": "Two complex numbers are equal iff their real parts and imaginary parts are respectively equal."
+    },
+    {
+      "concept_id": "MATH-C11CH04-004",
+      "canonical_name": "Addition of Complex Numbers",
+      "kind": "procedure",
+      "definition": "The sum of two complex numbers, adding real and imaginary parts separately."
+    },
+    {
+      "concept_id": "MATH-C11CH04-005",
+      "canonical_name": "Multiplication of Complex Numbers",
+      "kind": "procedure",
+      "definition": "The product of two complex numbers defined as (ac−bd) + i(ad+bc)."
+    },
+    {
+      "concept_id": "MATH-C11CH04-006",
+      "canonical_name": "Powers of i",
+      "kind": "principle",
+      "definition": "The cyclic pattern of integer powers of i with period 4."
+    },
+    {
+      "concept_id": "MATH-C11CH04-007",
+      "canonical_name": "Square Root of a Negative Real Number",
+      "kind": "concept",
+      "definition": "For positive real a, the square root of -a is √a · i."
+    },
+    {
+      "concept_id": "MATH-C11CH04-008",
+      "canonical_name": "Modulus and Conjugate of a Complex Number",
+      "kind": "concept",
+      "definition": "The modulus |z| is √(a²+b²); the conjugate is a − ib."
+    },
+    {
+      "concept_id": "MATH-C11CH04-009",
+      "canonical_name": "Multiplicative Inverse of a Complex Number",
+      "kind": "procedure",
+      "definition": "For non-zero z, the multiplicative inverse expressed using the conjugate and modulus."
+    },
+    {
+      "concept_id": "MATH-C11CH04-010",
+      "canonical_name": "Argand Plane",
+      "kind": "representation",
+      "definition": "The plane in which each point represents a complex number."
+    }
+  ],
+  "MATH-C11CH05": [
+    {
+      "concept_id": "MATH-C11CH05-001",
+      "canonical_name": "Inequality",
+      "kind": "concept",
+      "definition": "Two real numbers or algebraic expressions related by <, >, ≤ or ≥."
+    },
+    {
+      "concept_id": "MATH-C11CH05-002",
+      "canonical_name": "Strict and Slack Inequalities",
+      "kind": "taxonomy",
+      "definition": "Inequalities using < or > are strict; those using ≤ or ≥ are slack."
+    },
+    {
+      "concept_id": "MATH-C11CH05-003",
+      "canonical_name": "Linear Inequality in One and Two Variables",
+      "kind": "concept",
+      "definition": "Inequalities linear in one or two variables."
+    },
+    {
+      "concept_id": "MATH-C11CH05-004",
+      "canonical_name": "Solution of an Inequality",
+      "kind": "concept",
+      "definition": "A value of the variable that makes the inequality a true statement."
+    },
+    {
+      "concept_id": "MATH-C11CH05-005",
+      "canonical_name": "Algebraic Solution and Graphical Representation",
+      "kind": "procedure",
+      "definition": "Solving linear inequalities algebraically and representing the solution on a number line."
+    }
+  ],
+  "MATH-C11CH06": [
+    {
+      "concept_id": "MATH-C11CH06-001",
+      "canonical_name": "Fundamental Principle of Counting",
+      "kind": "principle",
+      "definition": "If an event can occur in m ways and another in n ways, both can occur in m × n ways."
+    },
+    {
+      "concept_id": "MATH-C11CH06-002",
+      "canonical_name": "Permutation",
+      "kind": "concept",
+      "definition": "An arrangement in a definite order of objects taken some or all at a time."
+    },
+    {
+      "concept_id": "MATH-C11CH06-003",
+      "canonical_name": "Factorial Notation",
+      "kind": "representation",
+      "definition": "n! is the product of the first n natural numbers."
+    },
+    {
+      "concept_id": "MATH-C11CH06-004",
+      "canonical_name": "Number of Permutations of n Distinct Objects",
+      "kind": "principle",
+      "definition": "The count of permutations of n distinct objects taken r at a time, denoted nPr."
+    },
+    {
+      "concept_id": "MATH-C11CH06-005",
+      "canonical_name": "Permutations with Repetition Allowed",
+      "kind": "principle",
+      "definition": "When repetition is allowed, the number of permutations is n^r."
+    },
+    {
+      "concept_id": "MATH-C11CH06-006",
+      "canonical_name": "Permutations When Objects Are Not Distinct",
+      "kind": "principle",
+      "definition": "Counting permutations when some objects are identical."
+    },
+    {
+      "concept_id": "MATH-C11CH06-007",
+      "canonical_name": "Combination",
+      "kind": "concept",
+      "definition": "A selection of objects where order is not important."
+    },
+    {
+      "concept_id": "MATH-C11CH06-008",
+      "canonical_name": "Relationship Between Permutations and Combinations",
+      "kind": "principle",
+      "definition": "nPr = nCr × r!, relating combinations to permutations."
+    }
+  ],
+  "MATH-C11CH07": [
+    {
+      "concept_id": "MATH-C11CH07-001",
+      "canonical_name": "Binomial Theorem for Positive Integral Indices",
+      "kind": "principle",
+      "definition": "A theorem giving the expansion of (a+b)^n for positive integer n."
+    },
+    {
+      "concept_id": "MATH-C11CH07-002",
+      "canonical_name": "Pascal's Triangle",
+      "kind": "representation",
+      "definition": "A triangular array of binomial coefficients."
+    },
+    {
+      "concept_id": "MATH-C11CH07-003",
+      "canonical_name": "General Binomial Expansion",
+      "kind": "principle",
+      "definition": "The expansion of (a+b)^n using binomial coefficients nC0 to nCn."
+    },
+    {
+      "concept_id": "MATH-C11CH07-004",
+      "canonical_name": "Binomial Coefficients",
+      "kind": "concept",
+      "definition": "The coefficients nCr occurring in the binomial theorem."
+    },
+    {
+      "concept_id": "MATH-C11CH07-005",
+      "canonical_name": "Number of Terms in the Expansion",
+      "kind": "principle",
+      "definition": "The expansion of (a+b)^n has n+1 terms."
+    },
+    {
+      "concept_id": "MATH-C11CH07-006",
+      "canonical_name": "Special Cases of the Binomial Theorem",
+      "kind": "principle",
+      "definition": "Special cases obtained by substituting particular values into the binomial expansion."
+    }
+  ],
+  "MATH-C11CH09": [
+    {
+      "concept_id": "MATH-C11CH09-001",
+      "canonical_name": "Slope (Gradient) of a Line",
+      "kind": "concept",
+      "definition": "The tangent of the inclination angle of a line, denoted m."
+    },
+    {
+      "concept_id": "MATH-C11CH09-002",
+      "canonical_name": "Slope from Two Points",
+      "kind": "principle",
+      "definition": "The slope of a line in terms of the coordinates of two points on it."
+    },
+    {
+      "concept_id": "MATH-C11CH09-003",
+      "canonical_name": "Parallelism and Perpendicularity Conditions",
+      "kind": "principle",
+      "definition": "Two non-vertical lines are parallel iff slopes are equal, perpendicular iff slopes are negative reciprocals."
+    },
+    {
+      "concept_id": "MATH-C11CH09-004",
+      "canonical_name": "Various Forms of the Equation of a Line",
+      "kind": "taxonomy",
+      "definition": "The different algebraic forms representing a straight line."
+    },
+    {
+      "concept_id": "MATH-C11CH09-005",
+      "canonical_name": "Point-slope Form",
+      "kind": "principle",
+      "definition": "The equation of a line through a fixed point with given slope."
+    },
+    {
+      "concept_id": "MATH-C11CH09-006",
+      "canonical_name": "Two-point Form",
+      "kind": "principle",
+      "definition": "The equation of a line passing through two given points."
+    },
+    {
+      "concept_id": "MATH-C11CH09-007",
+      "canonical_name": "Distance of a Point From a Line",
+      "kind": "principle",
+      "definition": "The length of the perpendicular from the point to the line."
+    }
+  ],
+  "MATH-C11CH10": [
+    {
+      "concept_id": "MATH-C11CH10-001",
+      "canonical_name": "Conic Section",
+      "kind": "concept",
+      "definition": "A curve obtained by intersecting a right circular cone with a plane."
+    },
+    {
+      "concept_id": "MATH-C11CH10-002",
+      "canonical_name": "Circle",
+      "kind": "concept",
+      "definition": "The set of all points in a plane equidistant from a fixed point."
+    },
+    {
+      "concept_id": "MATH-C11CH10-003",
+      "canonical_name": "Parabola",
+      "kind": "concept",
+      "definition": "The set of all points equidistant from a fixed line (directrix) and a fixed point (focus)."
+    },
+    {
+      "concept_id": "MATH-C11CH10-004",
+      "canonical_name": "Focus and Directrix",
+      "kind": "concept",
+      "definition": "The fixed line (directrix) and fixed point (focus) defining a conic."
+    },
+    {
+      "concept_id": "MATH-C11CH10-005",
+      "canonical_name": "Ellipse",
+      "kind": "concept",
+      "definition": "The set of all points the sum of whose distances from two foci is constant."
+    },
+    {
+      "concept_id": "MATH-C11CH10-006",
+      "canonical_name": "Eccentricity",
+      "kind": "concept",
+      "definition": "The ratio of distances from the centre to a focus and to a vertex."
+    },
+    {
+      "concept_id": "MATH-C11CH10-007",
+      "canonical_name": "Hyperbola",
+      "kind": "concept",
+      "definition": "The set of all points the difference of whose distances from two foci is constant."
+    }
+  ],
+  "MATH-C11CH11": [
+    {
+      "concept_id": "MATH-C11CH11-001",
+      "canonical_name": "Coordinate Axes and Planes in Space",
+      "kind": "concept",
+      "definition": "Three mutually perpendicular axes (x, y, z) and the three coordinate planes they form."
+    },
+    {
+      "concept_id": "MATH-C11CH11-002",
+      "canonical_name": "Octants",
+      "kind": "concept",
+      "definition": "The eight regions into which the three coordinate planes divide space."
+    },
+    {
+      "concept_id": "MATH-C11CH11-003",
+      "canonical_name": "Coordinates of a Point in Space",
+      "kind": "concept",
+      "definition": "The three numbers (x, y, z) locating a point in three-dimensional space."
+    },
+    {
+      "concept_id": "MATH-C11CH11-004",
+      "canonical_name": "Sign of Coordinates Determines Octant",
+      "kind": "principle",
+      "definition": "The signs of x, y, z determine which octant a point lies in."
+    },
+    {
+      "concept_id": "MATH-C11CH11-005",
+      "canonical_name": "Distance Between Two Points in Space",
+      "kind": "principle",
+      "definition": "The formula for the distance between two points in 3D space."
+    }
+  ],
+  "MATH-C11CH12": [
+    {
+      "concept_id": "MATH-C11CH12-001",
+      "canonical_name": "Intuitive Idea of Derivative",
+      "kind": "concept",
+      "definition": "The derivative introduced intuitively as a rate of change, e.g., velocity as rate of change of displacement."
+    },
+    {
+      "concept_id": "MATH-C11CH12-002",
+      "canonical_name": "Limit of a Function",
+      "kind": "concept",
+      "definition": "The common value of the left and right hand limits of a function at a point."
+    },
+    {
+      "concept_id": "MATH-C11CH12-003",
+      "canonical_name": "Left Hand and Right Hand Limits",
+      "kind": "concept",
+      "definition": "The limits of a function as x approaches a point from the left and from the right."
+    },
+    {
+      "concept_id": "MATH-C11CH12-004",
+      "canonical_name": "Non-existence of a Limit",
+      "kind": "principle",
+      "definition": "When left and right hand limits differ, the limit does not exist."
+    },
+    {
+      "concept_id": "MATH-C11CH12-005",
+      "canonical_name": "Limits of Trigonometric Functions",
+      "kind": "principle",
+      "definition": "Evaluation of limits involving trigonometric functions."
+    },
+    {
+      "concept_id": "MATH-C11CH12-006",
+      "canonical_name": "Derivative of a Function",
+      "kind": "concept",
+      "definition": "The derivative of a real valued function f at a point a, defined as a limit."
+    }
+  ],
+  "MATH-C11CH14": [
+    {
+      "concept_id": "MATH-C11CH14-001",
+      "canonical_name": "Random Experiment and Sample Space",
+      "kind": "concept",
+      "definition": "The set of all possible outcomes of a random experiment, serving as the universal set."
+    },
+    {
+      "concept_id": "MATH-C11CH14-002",
+      "canonical_name": "Event",
+      "kind": "concept",
+      "definition": "Any subset of a sample space."
+    },
+    {
+      "concept_id": "MATH-C11CH14-003",
+      "canonical_name": "Impossible and Sure Events",
+      "kind": "taxonomy",
+      "definition": "The empty set is the impossible event; the whole sample space is the sure event."
+    },
+    {
+      "concept_id": "MATH-C11CH14-004",
+      "canonical_name": "Simple and Compound Events",
+      "kind": "taxonomy",
+      "definition": "A simple event has one sample point; a compound event has more than one."
+    },
+    {
+      "concept_id": "MATH-C11CH14-005",
+      "canonical_name": "Mutually Exclusive Events",
+      "kind": "concept",
+      "definition": "Events that cannot occur simultaneously (disjoint sets)."
+    },
+    {
+      "concept_id": "MATH-C11CH14-006",
+      "canonical_name": "Exhaustive Events",
+      "kind": "concept",
+      "definition": "Events at least one of which necessarily occurs when the experiment is performed."
+    },
+    {
+      "concept_id": "MATH-C11CH14-007",
+      "canonical_name": "Axiomatic Approach to Probability",
+      "kind": "principle",
+      "definition": "Probability defined as a function from the power set of S to [0,1] satisfying certain axioms."
+    }
+  ],
+  "MATH-C12CH01": [
+    {
+      "concept_id": "MATH-C12CH01-001",
+      "canonical_name": "Types of Relations",
+      "kind": "taxonomy",
+      "definition": "Classification of relations in a set, including empty, universal, reflexive, symmetric, and transitive relations."
+    },
+    {
+      "concept_id": "MATH-C12CH01-002",
+      "canonical_name": "Equivalence Relation",
+      "kind": "concept",
+      "definition": "A relation that is reflexive, symmetric, and transitive."
+    },
+    {
+      "concept_id": "MATH-C12CH01-003",
+      "canonical_name": "One-One and Onto Functions",
+      "kind": "taxonomy",
+      "definition": "Types of functions: one-one (injective), onto (surjective), and bijective."
+    },
+    {
+      "concept_id": "MATH-C12CH01-004",
+      "canonical_name": "Onto (Surjective) Function",
+      "kind": "concept",
+      "definition": "A function where every element of the codomain is an image of some element of the domain."
+    },
+    {
+      "concept_id": "MATH-C12CH01-005",
+      "canonical_name": "Composition of Functions",
+      "kind": "procedure",
+      "definition": "The function gof formed by applying f then g."
+    },
+    {
+      "concept_id": "MATH-C12CH01-006",
+      "canonical_name": "Invertible Function",
+      "kind": "concept",
+      "definition": "A function that has an inverse g such that gof and fog are identity functions."
+    }
+  ],
+  "MATH-C12CH02": [
+    {
+      "concept_id": "MATH-C12CH02-001",
+      "canonical_name": "Inverse Trigonometric Function",
+      "kind": "concept",
+      "definition": "Functions defined as inverses of trigonometric functions on restricted domains."
+    },
+    {
+      "concept_id": "MATH-C12CH02-002",
+      "canonical_name": "Domain and Range Restrictions for Inverse Trig Functions",
+      "kind": "principle",
+      "definition": "Restricting domains of trig functions to make them bijective, defining principal value branches."
+    },
+    {
+      "concept_id": "MATH-C12CH02-003",
+      "canonical_name": "Properties of Inverse Trigonometric Functions",
+      "kind": "principle",
+      "definition": "Identities and relationships among inverse trigonometric functions."
+    }
+  ],
+  "MATH-C12CH03": [
+    {
+      "concept_id": "MATH-C12CH03-001",
+      "canonical_name": "Matrix",
+      "kind": "concept",
+      "definition": "An ordered rectangular array of numbers or functions."
+    },
+    {
+      "concept_id": "MATH-C12CH03-002",
+      "canonical_name": "Equality of Matrices",
+      "kind": "principle",
+      "definition": "Two matrices are equal if they have the same order and corresponding elements are equal."
+    },
+    {
+      "concept_id": "MATH-C12CH03-003",
+      "canonical_name": "Operations on Matrices",
+      "kind": "procedure",
+      "definition": "Addition, scalar multiplication, and multiplication of matrices."
+    },
+    {
+      "concept_id": "MATH-C12CH03-004",
+      "canonical_name": "Transpose of a Matrix",
+      "kind": "concept",
+      "definition": "The matrix obtained by interchanging rows and columns."
+    },
+    {
+      "concept_id": "MATH-C12CH03-005",
+      "canonical_name": "Symmetric and Skew Symmetric Matrices",
+      "kind": "concept",
+      "definition": "A matrix is symmetric if A'=A and skew symmetric if A'=-A."
+    },
+    {
+      "concept_id": "MATH-C12CH03-006",
+      "canonical_name": "Invertible Matrix",
+      "kind": "concept",
+      "definition": "A square matrix A is invertible if there exists B with AB=BA=I."
+    }
+  ],
+  "MATH-C12CH04": [
+    {
+      "concept_id": "MATH-C12CH04-001",
+      "canonical_name": "Determinant of a Matrix",
+      "kind": "concept",
+      "definition": "A number associated with every square matrix."
+    },
+    {
+      "concept_id": "MATH-C12CH04-002",
+      "canonical_name": "Minors and Cofactors",
+      "kind": "concept",
+      "definition": "The minor is the sub-determinant deleting a row and column; the cofactor adds a sign."
+    },
+    {
+      "concept_id": "MATH-C12CH04-003",
+      "canonical_name": "Adjoint of a Matrix",
+      "kind": "concept",
+      "definition": "The transpose of the cofactor matrix."
+    },
+    {
+      "concept_id": "MATH-C12CH04-004",
+      "canonical_name": "Singular and Non-Singular Matrix",
+      "kind": "concept",
+      "definition": "A matrix is singular if its determinant is zero, non-singular otherwise."
+    },
+    {
+      "concept_id": "MATH-C12CH04-005",
+      "canonical_name": "Solving a System of Linear Equations Using Matrices",
+      "kind": "procedure",
+      "definition": "Using the matrix inverse to solve systems of linear equations, classified as consistent or inconsistent."
+    }
+  ],
+  "MATH-C12CH05": [
+    {
+      "concept_id": "MATH-C12CH05-001",
+      "canonical_name": "Continuity of a Function",
+      "kind": "concept",
+      "definition": "A function continuous at every point in its domain."
+    },
+    {
+      "concept_id": "MATH-C12CH05-002",
+      "canonical_name": "Differentiability",
+      "kind": "concept",
+      "definition": "The property of a function having a derivative at each point of its domain."
+    },
+    {
+      "concept_id": "MATH-C12CH05-003",
+      "canonical_name": "Logarithmic Differentiation",
+      "kind": "procedure",
+      "definition": "A technique using logarithms to differentiate products, quotients, and powers."
+    },
+    {
+      "concept_id": "MATH-C12CH05-004",
+      "canonical_name": "Derivatives of Functions in Parametric Form",
+      "kind": "procedure",
+      "definition": "Differentiating functions where x and y are expressed via a parameter t."
+    },
+    {
+      "concept_id": "MATH-C12CH05-005",
+      "canonical_name": "Second Order Derivative",
+      "kind": "concept",
+      "definition": "The derivative of the first derivative."
+    }
+  ],
+  "MATH-C12CH06": [
+    {
+      "concept_id": "MATH-C12CH06-001",
+      "canonical_name": "Rate of Change of Quantities",
+      "kind": "concept",
+      "definition": "Using the derivative to measure how one quantity changes with respect to another."
+    },
+    {
+      "concept_id": "MATH-C12CH06-002",
+      "canonical_name": "Increasing and Decreasing Functions",
+      "kind": "concept",
+      "definition": "Functions classified by whether values rise or fall over an interval, determined by derivative sign."
+    },
+    {
+      "concept_id": "MATH-C12CH06-003",
+      "canonical_name": "Maxima and Minima",
+      "kind": "concept",
+      "definition": "Points where a function attains locally largest or smallest values."
+    },
+    {
+      "concept_id": "MATH-C12CH06-004",
+      "canonical_name": "First and Second Derivative Tests for Extrema",
+      "kind": "procedure",
+      "definition": "Tests using first and second derivatives to identify local maxima and minima."
+    }
+  ],
+  "MATH-C12CH07": [
+    {
+      "concept_id": "MATH-C12CH07-001",
+      "canonical_name": "Integration as an Inverse Process of Differentiation",
+      "kind": "concept",
+      "definition": "Integration as the reverse of differentiation, finding a function from its derivative."
+    },
+    {
+      "concept_id": "MATH-C12CH07-002",
+      "canonical_name": "Integration by Substitution",
+      "kind": "procedure",
+      "definition": "A method of integration by substituting a new variable."
+    },
+    {
+      "concept_id": "MATH-C12CH07-003",
+      "canonical_name": "Integration by Partial Fractions",
+      "kind": "procedure",
+      "definition": "Decomposing a rational function into simpler fractions to integrate."
+    },
+    {
+      "concept_id": "MATH-C12CH07-004",
+      "canonical_name": "Integration by Parts",
+      "kind": "procedure",
+      "definition": "A method to integrate the product of two functions."
+    },
+    {
+      "concept_id": "MATH-C12CH07-005",
+      "canonical_name": "Definite Integral and Fundamental Theorem of Calculus",
+      "kind": "principle",
+      "definition": "The theorem connecting definite and indefinite integrals."
+    }
+  ],
+  "MATH-C12CH08": [
+    {
+      "concept_id": "MATH-C12CH08-001",
+      "canonical_name": "Area Under Simple Curves",
+      "kind": "procedure",
+      "definition": "Finding the area between a curve, the x-axis, and two ordinates using definite integrals."
+    },
+    {
+      "concept_id": "MATH-C12CH08-002",
+      "canonical_name": "Area Bounded by a Curve and a Line",
+      "kind": "procedure",
+      "definition": "Finding areas of regions bounded by curves and lines using integration."
+    }
+  ],
+  "MATH-C12CH09": [
+    {
+      "concept_id": "MATH-C12CH09-001",
+      "canonical_name": "Differential Equation: Order and Degree",
+      "kind": "concept",
+      "definition": "An equation involving derivatives; order is the highest derivative, degree its highest power."
+    },
+    {
+      "concept_id": "MATH-C12CH09-002",
+      "canonical_name": "Order of a Differential Equation",
+      "kind": "concept",
+      "definition": "The order of the highest order derivative in the equation."
+    },
+    {
+      "concept_id": "MATH-C12CH09-003",
+      "canonical_name": "General and Particular Solutions of a Differential Equation",
+      "kind": "concept",
+      "definition": "The general solution contains arbitrary constants; a particular solution fixes them."
+    },
+    {
+      "concept_id": "MATH-C12CH09-004",
+      "canonical_name": "Variable Separable Method",
+      "kind": "procedure",
+      "definition": "A method for equations where variables can be separated on each side."
+    },
+    {
+      "concept_id": "MATH-C12CH09-005",
+      "canonical_name": "Homogeneous Differential Equations",
+      "kind": "procedure",
+      "definition": "Equations solved by substituting y=vx due to homogeneity."
+    },
+    {
+      "concept_id": "MATH-C12CH09-006",
+      "canonical_name": "Linear Differential Equations",
+      "kind": "procedure",
+      "definition": "First order equations of the form dy/dx + Py = Q, solved using an integrating factor."
+    }
+  ],
+  "MATH-C12CH10": [
+    {
+      "concept_id": "MATH-C12CH10-001",
+      "canonical_name": "Vector: Basic Concepts",
+      "kind": "concept",
+      "definition": "A quantity with both magnitude and direction."
+    },
+    {
+      "concept_id": "MATH-C12CH10-002",
+      "canonical_name": "Types of Vectors",
+      "kind": "taxonomy",
+      "definition": "Classification of vectors: zero, unit, coinitial, collinear, equal, negative."
+    },
+    {
+      "concept_id": "MATH-C12CH10-003",
+      "canonical_name": "Addition of Vectors",
+      "kind": "procedure",
+      "definition": "Combining vectors using the triangle or parallelogram law."
+    },
+    {
+      "concept_id": "MATH-C12CH10-004",
+      "canonical_name": "Scalar (Dot) Product of Two Vectors",
+      "kind": "concept",
+      "definition": "A product of two vectors yielding a scalar, defined via magnitudes and the cosine of the angle."
+    },
+    {
+      "concept_id": "MATH-C12CH10-005",
+      "canonical_name": "Vector (Cross) Product of Two Vectors",
+      "kind": "concept",
+      "definition": "A product of two vectors yielding a vector perpendicular to both."
+    }
+  ],
+  "MATH-C12CH11": [
+    {
+      "concept_id": "MATH-C12CH11-001",
+      "canonical_name": "Direction Cosines and Direction Ratios of a Line",
+      "kind": "concept",
+      "definition": "Cosines of angles a line makes with the axes, and numbers proportional to them."
+    },
+    {
+      "concept_id": "MATH-C12CH11-002",
+      "canonical_name": "Equation of a Line in Space",
+      "kind": "principle",
+      "definition": "Vector and Cartesian equations of a line in three dimensions."
+    },
+    {
+      "concept_id": "MATH-C12CH11-003",
+      "canonical_name": "Angle Between Two Lines",
+      "kind": "principle",
+      "definition": "The angle between two lines using their direction ratios."
+    },
+    {
+      "concept_id": "MATH-C12CH11-004",
+      "canonical_name": "Shortest Distance Between Two Lines",
+      "kind": "principle",
+      "definition": "The shortest distance between two skew lines in space."
+    }
+  ],
+  "MATH-C12CH12": [
+    {
+      "concept_id": "MATH-C12CH12-001",
+      "canonical_name": "Linear Programming Problem",
+      "kind": "concept",
+      "definition": "An optimisation problem finding the optimal value of a linear objective function subject to linear constraints."
+    },
+    {
+      "concept_id": "MATH-C12CH12-002",
+      "canonical_name": "Mathematical Formulation of an LPP",
+      "kind": "procedure",
+      "definition": "Translating a real-world optimisation problem into objective function and constraints."
+    },
+    {
+      "concept_id": "MATH-C12CH12-003",
+      "canonical_name": "Graphical Method of Solving an LPP",
+      "kind": "procedure",
+      "definition": "Solving an LPP by graphing constraints and evaluating the objective at corner points."
+    }
+  ],
+  "MATH-C12CH13": [
+    {
+      "concept_id": "MATH-C12CH13-001",
+      "canonical_name": "Conditional Probability",
+      "kind": "concept",
+      "definition": "The probability of an event E given that another event F has occurred."
+    },
+    {
+      "concept_id": "MATH-C12CH13-002",
+      "canonical_name": "Multiplication Theorem on Probability",
+      "kind": "principle",
+      "definition": "A rule for the probability of the simultaneous occurrence of two events."
+    },
+    {
+      "concept_id": "MATH-C12CH13-003",
+      "canonical_name": "Independent Events",
+      "kind": "concept",
+      "definition": "Events where the occurrence of one does not affect the probability of the other."
+    },
+    {
+      "concept_id": "MATH-C12CH13-004",
+      "canonical_name": "Bayes' Theorem",
+      "kind": "principle",
+      "definition": "A theorem for finding reverse conditional probabilities using a partition of the sample space."
+    }
+  ],
+  "MATH-C6CH7": [
+    {
+      "concept_id": "MATH-C6CH7-001",
+      "canonical_name": "Fraction",
+      "kind": "concept",
+      "definition": "A fraction tells how much each share is when a whole is divided equally."
+    },
+    {
+      "concept_id": "MATH-C6CH7-002",
+      "canonical_name": "Fractional Unit",
+      "kind": "concept",
+      "definition": "A fractional unit is one part when a whole is divided into equal parts; written 1/n."
+    },
+    {
+      "concept_id": "MATH-C6CH7-003",
+      "canonical_name": "Larger Denominator Means Smaller Unit Fraction",
+      "kind": "principle",
+      "definition": "For unit fractions, a larger denominator means a smaller fraction."
+    },
+    {
+      "concept_id": "MATH-C6CH7-004",
+      "canonical_name": "Denominator Size Bias Misconception",
+      "kind": "misconception",
+      "definition": "Students wrongly believe larger denominator means larger fraction — the opposite is true."
+    },
+    {
+      "concept_id": "MATH-C6CH7-005",
+      "canonical_name": "Numerator and Denominator",
+      "kind": "concept",
+      "definition": "Numerator (top) counts the units; denominator (bottom) names the unit size."
+    },
+    {
+      "concept_id": "MATH-C6CH7-006",
+      "canonical_name": "Fraction on Number Line",
+      "kind": "representation",
+      "definition": "Fractions shown as lengths on a number line by dividing the unit interval equally."
+    },
+    {
+      "concept_id": "MATH-C6CH7-007",
+      "canonical_name": "Mixed Number",
+      "kind": "concept",
+      "definition": "A mixed number combines a whole-number part and a proper fraction part."
+    },
+    {
+      "concept_id": "MATH-C6CH7-008",
+      "canonical_name": "Equivalent Fractions",
+      "kind": "concept",
+      "definition": "Equivalent fractions represent the same quantity using different denominators."
+    },
+    {
+      "concept_id": "MATH-C6CH7-009",
+      "canonical_name": "Reduce Fraction to Lowest Terms",
+      "kind": "skill",
+      "definition": "Reduce a fraction to simplest form by dividing by the greatest common factor."
+    },
+    {
+      "concept_id": "MATH-C6CH7-010",
+      "canonical_name": "Proper and Improper Fractions",
+      "kind": "principle",
+      "definition": "Proper: numerator < denominator. Improper: numerator > denominator."
+    },
+    {
+      "concept_id": "MATH-C6CH7-011",
+      "canonical_name": "Fractions in Ancient India",
+      "kind": "cultural",
+      "definition": "3/4 is called tri-pada in the Rig Veda — fractions named in ancient India."
+    },
+    {
+      "concept_id": "MATH-C6CH7-012",
+      "canonical_name": "Brahmagupta's Method for Adding Fractions",
+      "kind": "procedure",
+      "definition": "Brahmagupta method adds unlike fractions via equivalent fractions with common denominator."
+    }
+  ],
+  "MATH-C7CH14": [
+    {
+      "concept_id": "MATH-C7CH14-001",
+      "canonical_name": "Perpendicular Bisector",
+      "kind": "concept",
+      "definition": "A perpendicular bisector cuts a segment into two equal halves at right angles."
+    },
+    {
+      "concept_id": "MATH-C7CH14-002",
+      "canonical_name": "Constructing Perpendicular Bisector",
+      "kind": "procedure",
+      "definition": "Construct perpendicular bisector by drawing arcs from both endpoints and joining intersections."
+    },
+    {
+      "concept_id": "MATH-C7CH14-003",
+      "canonical_name": "Angle Bisector",
+      "kind": "concept",
+      "definition": "An angle bisector is a ray that divides an angle into two equal halves."
+    }
+  ],
+  "MATH-C7CH15": [
+    {
+      "concept_id": "MATH-C7CH15-001",
+      "canonical_name": "Pattern to Formula",
+      "kind": "skill",
+      "definition": "Generalising a visual pattern into an algebraic formula — the core of early algebra."
+    },
+    {
+      "concept_id": "MATH-C7CH15-002",
+      "canonical_name": "Linear Pattern",
+      "kind": "concept",
+      "definition": "A linear pattern increases by a constant amount each step, expressible as an + b."
+    },
+    {
+      "concept_id": "MATH-C7CH15-003",
+      "canonical_name": "Generalisation",
+      "kind": "principle",
+      "definition": "Generalisation finds a rule that works for all cases of a pattern."
+    }
+  ]
+}

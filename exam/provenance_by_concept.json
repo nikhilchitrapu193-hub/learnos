@@ -1,0 +1,3208 @@
+{
+  "MATH-C6CH1-001": [
+    {
+      "verbatim_span": "Mathematics is, in large part, the search for patterns, and for the explanations as to why those patterns exist.",
+      "source_document": "fegp101",
+      "section": "1.1 What is Mathematics?"
+    }
+  ],
+  "MATH-C6CH1-002": [
+    {
+      "verbatim_span": "Number sequences are the most basic and among the most fascinating types of patterns that mathematicians study.",
+      "source_document": "fegp101",
+      "section": "1.2 Patterns in Numbers"
+    }
+  ],
+  "MATH-C6CH1-003": [
+    {
+      "verbatim_span": "1, 2, 3, 4, 5, 6, 7, ...",
+      "source_document": "fegp101",
+      "section": "Table 1"
+    }
+  ],
+  "MATH-C6CH1-004": [
+    {
+      "verbatim_span": "1, 3, 6, 10, 15, 21, 28, ...",
+      "source_document": "fegp101",
+      "section": "Table 1"
+    }
+  ],
+  "MATH-C6CH1-005": [
+    {
+      "verbatim_span": "1, 4, 9, 16, 25, 36, 49, ...",
+      "source_document": "fegp101",
+      "section": "Table 1"
+    }
+  ],
+  "MATH-C6CH1-006": [
+    {
+      "verbatim_span": "1, 2, 3, 5, 8, 13, 21, ...",
+      "source_document": "fegp101",
+      "section": "Table 1"
+    }
+  ],
+  "MATH-C6CH1-007": [
+    {
+      "verbatim_span": "1, 2, 4, 8, 16, 32, 64, ...",
+      "source_document": "fegp101",
+      "section": "Table 1"
+    }
+  ],
+  "MATH-C6CH1-008": [
+    {
+      "verbatim_span": "Visualising mathematical objects through pictures or diagrams can be a very fruitful way to understand mathematical patterns and concepts.",
+      "source_document": "fegp101",
+      "section": "1.3 Visualising Number Sequences"
+    }
+  ],
+  "MATH-C6CH1-009": [
+    {
+      "verbatim_span": "This picture now makes it evident that",
+      "source_document": "fegp101",
+      "section": "1.4 Relations among Number Sequences"
+    }
+  ],
+  "MATH-C6CH1-010": [
+    {
+      "verbatim_span": "The branch of Mathematics that studies patterns in whole numbers is called number theory",
+      "source_document": "fegp101",
+      "section": "1.2 Patterns in Numbers"
+    }
+  ],
+  "MATH-C6CH1-011": [
+    {
+      "verbatim_span": "The branch of Mathematics that studies patterns in shapes is called geometry.",
+      "source_document": "fegp101",
+      "section": "1.5 Patterns in Shapes"
+    }
+  ],
+  "MATH-C6CH1-012": [
+    {
+      "verbatim_span": "Shape sequences are one important type of shape pattern that mathematicians study.",
+      "source_document": "fegp101",
+      "section": "1.5 Patterns in Shapes"
+    }
+  ],
+  "MATH-C6CH1-013": [
+    {
+      "verbatim_span": "The word regular refers to the fact that these shapes have equal-length sides and also equal angles",
+      "source_document": "fegp101",
+      "section": "1.6 Relation to Number Sequences"
+    }
+  ],
+  "MATH-C6CH1-014": [
+    {
+      "verbatim_span": "Often, shape sequences are related to number sequences in surprising ways.",
+      "source_document": "fegp101",
+      "section": "1.6 Relation to Number Sequences"
+    }
+  ],
+  "MATH-C6CH2-001": [
+    {
+      "verbatim_span": "A point determines a precise location, but it has no length, breadth or height.",
+      "source_document": "fegp102",
+      "section": "2.1 Point"
+    }
+  ],
+  "MATH-C6CH2-002": [
+    {
+      "verbatim_span": "This shortest path from Point A to Point B (including A and B) as shown here is called the line segment from A to B.",
+      "source_document": "fegp102",
+      "section": "2.2 Line Segment"
+    }
+  ],
+  "MATH-C6CH2-003": [
+    {
+      "verbatim_span": "the line segment from A to B (i.e., AB) is extended beyond A in one direction and beyond B in the other direction without any end",
+      "source_document": "fegp102",
+      "section": "2.3 Line"
+    }
+  ],
+  "MATH-C6CH2-004": [
+    {
+      "verbatim_span": "A ray is a part of a line that has one endpoint and extends endlessly in one direction.",
+      "source_document": "fegp102",
+      "section": "2.4 Ray"
+    }
+  ],
+  "MATH-C6CH2-005": [
+    {
+      "verbatim_span": "An angle is made up of two rays starting from a common endpoint.",
+      "source_document": "fegp102",
+      "section": "2.5 Angle"
+    }
+  ],
+  "MATH-C6CH2-006": [
+    {
+      "verbatim_span": "This is called a right angle. The measure of a right angle is 90°.",
+      "source_document": "fegp102",
+      "section": "2.8 Special Types of Angles"
+    }
+  ],
+  "MATH-C6CH2-007": [
+    {
+      "verbatim_span": "Angles smaller than a right angle are called acute angles.",
+      "source_document": "fegp102",
+      "section": "2.8 Special Types of Angles"
+    }
+  ],
+  "MATH-C6CH2-008": [
+    {
+      "verbatim_span": "Angles larger than a right angle but less than a straight angle are called obtuse angles.",
+      "source_document": "fegp102",
+      "section": "2.8 Special Types of Angles"
+    }
+  ],
+  "MATH-C6CH2-009": [
+    {
+      "verbatim_span": "place the protractor so that the central mark is on the vertex of the angle",
+      "source_document": "fegp102",
+      "section": "2.9 Measuring Angles"
+    }
+  ],
+  "MATH-C6CH2-010": [
+    {
+      "verbatim_span": "A straight angle is half of a revolution. The measure of a straight angle is 180°.",
+      "source_document": "fegp102",
+      "section": "2.8 Special Types of Angles"
+    }
+  ],
+  "MATH-C6CH3-001": [
+    {
+      "verbatim_span": "Colour or mark the supercells in the table below.",
+      "source_document": "fegp103",
+      "section": "3.2 Supercells"
+    }
+  ],
+  "MATH-C6CH3-002": [
+    {
+      "verbatim_span": "Pretty Palindromic Patterns",
+      "source_document": "fegp103",
+      "section": "3.5 Pretty Palindromic Patterns"
+    }
+  ],
+  "MATH-C6CH3-003": [
+    {
+      "verbatim_span": "The Magic Number of Kaprekar",
+      "source_document": "fegp103",
+      "section": "3.6 The Magic Number of Kaprekar"
+    }
+  ],
+  "MATH-C6CH3-004": [
+    {
+      "verbatim_span": "Patterns of Numbers on the Number Line",
+      "source_document": "fegp103",
+      "section": "3.3 Patterns of Numbers on the Number Line"
+    }
+  ],
+  "MATH-C6CH3-005": [
+    {
+      "verbatim_span": "Playing with Digits",
+      "source_document": "fegp103",
+      "section": "3.4 Playing with Digits"
+    }
+  ],
+  "MATH-C6CH3-006": [
+    {
+      "verbatim_span": "Mental Math",
+      "source_document": "fegp103",
+      "section": "3.8 Mental Math"
+    }
+  ],
+  "MATH-C6CH3-007": [
+    {
+      "verbatim_span": "Clock and Calendar Numbers",
+      "source_document": "fegp103",
+      "section": "3.7 Clock and Calendar Numbers"
+    }
+  ],
+  "MATH-C6CH4-001": [
+    {
+      "verbatim_span": "any collection of facts, numbers, measures, observations or other descriptions",
+      "source_document": "fegp104",
+      "section": "4.1 Collecting and Organising Data"
+    }
+  ],
+  "MATH-C6CH4-002": [
+    {
+      "verbatim_span": "Tally marks are a quick way of keeping count",
+      "source_document": "fegp104",
+      "section": "4.1 Collecting and Organising Data"
+    }
+  ],
+  "MATH-C6CH4-003": [
+    {
+      "verbatim_span": "A pictograph uses pictures or symbols to represent data.",
+      "source_document": "fegp104",
+      "section": "4.2 Pictographs"
+    }
+  ],
+  "MATH-C6CH4-004": [
+    {
+      "verbatim_span": "A bar graph uses rectangular bars to show data.",
+      "source_document": "fegp104",
+      "section": "4.3 Bar Graphs"
+    }
+  ],
+  "MATH-C6CH4-005": [
+    {
+      "verbatim_span": "we will explore some of the ways that data is presented, and how we can use some of those ways to correctly display, interpret and make inferences from such data",
+      "source_document": "fegp104",
+      "section": "4.3 Bar Graphs"
+    }
+  ],
+  "MATH-C6CH4-006": [
+    {
+      "verbatim_span": "The number of times a particular value appears in data is its frequency",
+      "source_document": "fegp104",
+      "section": "4.1 Collecting and Organising Data"
+    }
+  ],
+  "MATH-C6CH5-001": [
+    {
+      "verbatim_span": "A number greater than 1 that has no factors other than 1 and itself is called a prime number.",
+      "source_document": "fegp105",
+      "section": "5.2 Prime Numbers"
+    }
+  ],
+  "MATH-C6CH5-002": [
+    {
+      "verbatim_span": "Numbers that have more than two factors are called composite numbers.",
+      "source_document": "fegp105",
+      "section": "5.2 Prime Numbers"
+    }
+  ],
+  "MATH-C6CH5-003": [
+    {
+      "verbatim_span": "A factor of a number is an exact divisor of that number.",
+      "source_document": "fegp105",
+      "section": "5.1 Common Multiples and Common Factors"
+    }
+  ],
+  "MATH-C6CH5-004": [
+    {
+      "verbatim_span": "A multiple of a number is obtained by multiplying that number by a natural number.",
+      "source_document": "fegp105",
+      "section": "5.1 Common Multiples and Common Factors"
+    }
+  ],
+  "MATH-C6CH5-005": [
+    {
+      "verbatim_span": "Prime Factorisation",
+      "source_document": "fegp105",
+      "section": "5.4 Prime Factorisation"
+    }
+  ],
+  "MATH-C6CH5-006": [
+    {
+      "verbatim_span": "Co-prime numbers for safekeeping treasures",
+      "source_document": "fegp105",
+      "section": "5.3 Co-prime numbers"
+    }
+  ],
+  "MATH-C6CH5-007": [
+    {
+      "verbatim_span": "Divisibility Tests",
+      "source_document": "fegp105",
+      "section": "5.5 Divisibility Tests"
+    }
+  ],
+  "MATH-C6CH5-008": [
+    {
+      "verbatim_span": "Common Multiples and Common Factors",
+      "source_document": "fegp105",
+      "section": "5.1 Common Multiples and Common Factors"
+    }
+  ],
+  "MATH-C6CH6-001": [
+    {
+      "verbatim_span": "The perimeter of a closed figure is the total length of its boundary.",
+      "source_document": "fegp106",
+      "section": "6.1 Perimeter"
+    }
+  ],
+  "MATH-C6CH6-002": [
+    {
+      "verbatim_span": "The area of a closed figure is the total surface enclosed within its boundary.",
+      "source_document": "fegp106",
+      "section": "6.2 Area"
+    }
+  ],
+  "MATH-C6CH6-003": [
+    {
+      "verbatim_span": "Perimeter of a rectangle = 2 × (length + breadth)",
+      "source_document": "fegp106",
+      "section": "6.1 Perimeter"
+    }
+  ],
+  "MATH-C6CH6-004": [
+    {
+      "verbatim_span": "Area of a rectangle = length × breadth",
+      "source_document": "fegp106",
+      "section": "6.2 Area"
+    }
+  ],
+  "MATH-C6CH6-005": [
+    {
+      "verbatim_span": "Area of a square = side × side",
+      "source_document": "fegp106",
+      "section": "6.2 Area"
+    }
+  ],
+  "MATH-C6CH6-006": [
+    {
+      "verbatim_span": "Area is measured in square units",
+      "source_document": "fegp106",
+      "section": "6.2 Area"
+    }
+  ],
+  "MATH-C6CH8-001": [
+    {
+      "verbatim_span": "Playing with Constructions",
+      "source_document": "fegp108",
+      "section": "Ch 8 Playing with Constructions"
+    }
+  ],
+  "MATH-C6CH8-002": [
+    {
+      "verbatim_span": "Squares and Rectangles",
+      "source_document": "fegp108",
+      "section": "8.2 Squares and Rectangles"
+    }
+  ],
+  "MATH-C6CH8-003": [
+    {
+      "verbatim_span": "Squares and Rectangles",
+      "source_document": "fegp108",
+      "section": "8.2 Squares and Rectangles"
+    }
+  ],
+  "MATH-C6CH8-004": [
+    {
+      "verbatim_span": "Two lines are perpendicular if they meet at a right angle.",
+      "source_document": "fegp108",
+      "section": "8.2 Squares and Rectangles"
+    }
+  ],
+  "MATH-C6CH8-005": [
+    {
+      "verbatim_span": "Construct a square of side 6 cm",
+      "source_document": "fegp108",
+      "section": "8.2 Squares and Rectangles"
+    }
+  ],
+  "MATH-C6CH9-001": [
+    {
+      "verbatim_span": "9.1 Line of Symmetry",
+      "source_document": "fegp109",
+      "section": "9.1 Line of Symmetry"
+    }
+  ],
+  "MATH-C6CH9-002": [
+    {
+      "verbatim_span": "Reflection",
+      "source_document": "fegp109",
+      "section": "Reflection"
+    }
+  ],
+  "MATH-C6CH9-003": [
+    {
+      "verbatim_span": "Figures with more than one line of symmetry",
+      "source_document": "fegp109",
+      "section": "Figures with more than one line of symmetry"
+    }
+  ],
+  "MATH-C6CH9-004": [
+    {
+      "verbatim_span": "Generating shapes having lines of symmetry",
+      "source_document": "fegp109",
+      "section": "Generating shapes having lines of symmetry"
+    }
+  ],
+  "MATH-C6CH10-001": [
+    {
+      "verbatim_span": "### integers",
+      "source_document": "fegp110",
+      "section": "10.1 Bela's Building of Fun"
+    }
+  ],
+  "MATH-C6CH10-002": [
+    {
+      "verbatim_span": "**negative number**",
+      "source_document": "fegp110",
+      "section": "10.1 Bela's Building of Fun"
+    }
+  ],
+  "MATH-C6CH10-003": [
+    {
+      "verbatim_span": "a **positive number**",
+      "source_document": "fegp110",
+      "section": "10.1 Bela's Building of Fun"
+    }
+  ],
+  "MATH-C6CH10-004": [
+    {
+      "verbatim_span": "zero is neither a positive nor a negative number. we do not",
+      "source_document": "fegp110",
+      "section": "10.1 Bela's Building of Fun"
+    }
+  ],
+  "MATH-C6CH10-005": [
+    {
+      "verbatim_span": "We call – 3 the inverse of +3. Similarly, the inverse of – 3 is +3.",
+      "source_document": "fegp110",
+      "section": "Back to zero!"
+    }
+  ],
+  "MATH-C6CH10-006": [
+    {
+      "verbatim_span": "this number ray can be completed to a true number line",
+      "source_document": "fegp110",
+      "section": "Ch 10 intro"
+    }
+  ],
+  "MATH-C6CH10-007": [
+    {
+      "verbatim_span": "Floor +3 is lower than Floor +4. So, we write +3 < +4.",
+      "source_document": "fegp110",
+      "section": "Comparing numbers using floors"
+    }
+  ],
+  "MATH-C6CH10-008": [
+    {
+      "verbatim_span": "Starting Floor + Movement = Target Floor.",
+      "source_document": "fegp110",
+      "section": "Addition to keep track of movement"
+    }
+  ],
+  "MATH-C6CH10-009": [
+    {
+      "verbatim_span": "Can there be a number less than 0? Can you think of any ways to have less than 0 of something?",
+      "source_document": "fegp110",
+      "section": "Ch 10 intro"
+    }
+  ],
+  "MATH-C7CH1-001": [
+    {
+      "verbatim_span": "Large Numbers Around Us",
+      "source_document": "gegp101",
+      "section": "Ch 1"
+    }
+  ],
+  "MATH-C7CH1-002": [
+    {
+      "verbatim_span": "The largest 3-digit number is 999",
+      "source_document": "gegp101",
+      "section": "Ch 1"
+    }
+  ],
+  "MATH-C7CH1-003": [
+    {
+      "verbatim_span": "get a better sense of their size when we compare them with something familiar",
+      "source_document": "gegp101",
+      "section": "Getting a Feel of Large Numbers"
+    }
+  ],
+  "MATH-C7CH1-004": [
+    {
+      "verbatim_span": "Roman Numerals",
+      "source_document": "gegp101",
+      "section": "Ch 1"
+    }
+  ],
+  "MATH-C7CH2-001": [
+    {
+      "verbatim_span": "EXPRESSIONS",
+      "source_document": "gegp102",
+      "section": "2.1 Simple Expressions"
+    }
+  ],
+  "MATH-C7CH2-002": [
+    {
+      "verbatim_span": "looking at the expression 30 + 5",
+      "source_document": "gegp102",
+      "section": "2.1 Simple Expressions"
+    }
+  ],
+  "MATH-C7CH2-003": [
+    {
+      "verbatim_span": "evaluate the following expressions",
+      "source_document": "gegp102",
+      "section": "2.1 Simple Expressions"
+    }
+  ],
+  "MATH-C7CH2-004": [
+    {
+      "verbatim_span": "Brackets in Expressions",
+      "source_document": "gegp102",
+      "section": "Brackets in Expressions"
+    }
+  ],
+  "MATH-C7CH3-001": [
+    {
+      "verbatim_span": "PEEK BEYOND THE POINT",
+      "source_document": "gegp103",
+      "section": "3.1 The Need for Smaller Units"
+    }
+  ],
+  "MATH-C7CH3-002": [
+    {
+      "verbatim_span": "two and seven-tenth centimeters",
+      "source_document": "gegp103",
+      "section": "3.1 The Need for Smaller Units"
+    }
+  ],
+  "MATH-C7CH3-003": [
+    {
+      "verbatim_span": "decimal",
+      "source_document": "gegp103",
+      "section": "Ch 3"
+    }
+  ],
+  "MATH-C7CH3-004": [
+    {
+      "verbatim_span": "represent decimal numbers on the number line",
+      "source_document": "gegp103",
+      "section": "Ch 3"
+    }
+  ],
+  "MATH-C7CH4-001": [
+    {
+      "verbatim_span": "of Letter-Numbers",
+      "source_document": "gegp104",
+      "section": "4.1 The Notion of Letter-Number"
+    }
+  ],
+  "MATH-C7CH4-002": [
+    {
+      "verbatim_span": "Expressions Using Letter-Numbers",
+      "source_document": "gegp104",
+      "section": "Ch 4"
+    }
+  ],
+  "MATH-C7CH4-003": [
+    {
+      "verbatim_span": "Letter-Numbers",
+      "source_document": "gegp104",
+      "section": "Ch 4"
+    }
+  ],
+  "MATH-C7CH4-004": [
+    {
+      "verbatim_span": "for different values of",
+      "source_document": "gegp104",
+      "section": "Ch 4"
+    }
+  ],
+  "MATH-C7CH5-001": [
+    {
+      "verbatim_span": "Parallel and Intersecting Lines",
+      "source_document": "gegp105",
+      "section": "Ch 5"
+    }
+  ],
+  "MATH-C7CH5-002": [
+    {
+      "verbatim_span": "Intersecting Lines",
+      "source_document": "gegp105",
+      "section": "Ch 5"
+    }
+  ],
+  "MATH-C7CH5-003": [
+    {
+      "verbatim_span": "transversal",
+      "source_document": "gegp105",
+      "section": "Ch 5"
+    }
+  ],
+  "MATH-C7CH5-004": [
+    {
+      "verbatim_span": "corresponding angles",
+      "source_document": "gegp105",
+      "section": "Ch 5"
+    }
+  ],
+  "MATH-C7CH5-005": [
+    {
+      "verbatim_span": "alternate angles",
+      "source_document": "gegp105",
+      "section": "Ch 5"
+    }
+  ],
+  "MATH-C7CH6-001": [
+    {
+      "verbatim_span": "Numbers Tell us Things",
+      "source_document": "gegp106",
+      "section": "6.1 Numbers Tell us Things"
+    }
+  ],
+  "MATH-C8CH04-005": [
+    {
+      "verbatim_span": "diagonal",
+      "source_document": "hegp104",
+      "section": "Ch 4"
+    }
+  ],
+  "MATH-C7CH6-002": [
+    {
+      "verbatim_span": "greatest common divisor",
+      "source_document": "gegp106",
+      "section": "Ch 6"
+    }
+  ],
+  "MATH-C7CH6-003": [
+    {
+      "verbatim_span": "lowest common multiple",
+      "source_document": "gegp106",
+      "section": "Ch 6"
+    }
+  ],
+  "MATH-C7CH6-004": [
+    {
+      "verbatim_span": "number puzzles",
+      "source_document": "gegp106",
+      "section": "Ch 6"
+    }
+  ],
+  "MATH-C7CH7-001": [
+    {
+      "verbatim_span": "A triangle is the simplest polygon",
+      "source_document": "gegp107",
+      "section": "Ch 7"
+    }
+  ],
+  "MATH-C7CH7-002": [
+    {
+      "verbatim_span": "sum of angles of a triangle",
+      "source_document": "gegp107",
+      "section": "Ch 7"
+    }
+  ],
+  "MATH-C7CH7-003": [
+    {
+      "verbatim_span": "types of triangles",
+      "source_document": "gegp107",
+      "section": "Ch 7"
+    }
+  ],
+  "MATH-C7CH7-004": [
+    {
+      "verbatim_span": "exterior angle of a triangle",
+      "source_document": "gegp107",
+      "section": "Ch 7"
+    }
+  ],
+  "MATH-C7CH8-001": [
+    {
+      "verbatim_span": "Multiplication of Fractions",
+      "source_document": "gegp108",
+      "section": "8.1 Multiplication of Fractions"
+    }
+  ],
+  "MATH-C7CH8-002": [
+    {
+      "verbatim_span": "Division of Fractions",
+      "source_document": "gegp108",
+      "section": "8.2 Division of Fractions"
+    }
+  ],
+  "MATH-C7CH8-003": [
+    {
+      "verbatim_span": "reciprocal",
+      "source_document": "gegp108",
+      "section": "8.2 Division of Fractions"
+    }
+  ],
+  "MATH-C7CH8-004": [
+    {
+      "verbatim_span": "fraction of a fraction",
+      "source_document": "gegp108",
+      "section": "8.1 Multiplication of Fractions"
+    }
+  ],
+  "MATH-C7CH9-001": [
+    {
+      "verbatim_span": "Geometric Twins",
+      "source_document": "gegp201",
+      "section": "1.1 Geometric Twins"
+    }
+  ],
+  "MATH-C7CH9-002": [
+    {
+      "verbatim_span": "congruent triangles",
+      "source_document": "gegp201",
+      "section": "Ch 9"
+    }
+  ],
+  "MATH-C7CH9-003": [
+    {
+      "verbatim_span": "If two triangles have the same sidelengths, then they are congruent. We call this the SSS (Side Side Side) condition for congruence.",
+      "source_document": "gegp201",
+      "section": "9"
+    }
+  ],
+  "MATH-C7CH10-001": [
+    {
+      "verbatim_span": "A Quick Recap of Integers",
+      "source_document": "gegp202",
+      "section": "2.1 A Quick Recap of Integers"
+    }
+  ],
+  "MATH-C7CH10-002": [
+    {
+      "verbatim_span": "subtraction of integers",
+      "source_document": "gegp202",
+      "section": "Ch 10"
+    }
+  ],
+  "MATH-C7CH10-003": [
+    {
+      "verbatim_span": "Multiplication of Integers",
+      "source_document": "gegp202",
+      "section": "Ch 10"
+    }
+  ],
+  "MATH-C7CH10-004": [
+    {
+      "verbatim_span": "Division of Integers",
+      "source_document": "gegp202",
+      "section": "Ch 10"
+    }
+  ],
+  "MATH-C7CH12-001": [
+    {
+      "verbatim_span": "A Quick Recap",
+      "source_document": "gegp204",
+      "section": "4.1 A Quick Recap"
+    }
+  ],
+  "MATH-C7CH12-002": [
+    {
+      "verbatim_span": "division of decimals",
+      "source_document": "gegp204",
+      "section": "Ch 12"
+    }
+  ],
+  "MATH-C7CH12-003": [
+    {
+      "verbatim_span": "percentage",
+      "source_document": "gegp204",
+      "section": "Ch 12"
+    }
+  ],
+  "MATH-C7CH13-001": [
+    {
+      "verbatim_span": "example of statistical thinking. We regularly come across sta",
+      "source_document": "gegp205",
+      "section": "5.1 Of Questions and Statistics"
+    }
+  ],
+  "MATH-C7CH13-002": [
+    {
+      "verbatim_span": "mean",
+      "source_document": "gegp205",
+      "section": "Ch 13"
+    }
+  ],
+  "MATH-C7CH13-003": [
+    {
+      "verbatim_span": "median",
+      "source_document": "gegp205",
+      "section": "Ch 13"
+    }
+  ],
+  "MATH-C7CH13-004": [
+    {
+      "verbatim_span": "frequently",
+      "source_document": "gegp205",
+      "section": "Ch 13"
+    }
+  ],
+  "MATH-C7CH13-005": [
+    {
+      "verbatim_span": "Connecting the Dots",
+      "source_document": "gegp205",
+      "section": "Ch 13"
+    }
+  ],
+  "MATH-C8CH01-001": [
+    {
+      "verbatim_span": "A SQUARE AND A CUBE",
+      "source_document": "hegp101",
+      "section": "Ch 1"
+    }
+  ],
+  "MATH-C8CH01-002": [
+    {
+      "verbatim_span": "A SQUARE AND A CUBE",
+      "source_document": "hegp101",
+      "section": "Ch 1"
+    }
+  ],
+  "MATH-C8CH01-003": [
+    {
+      "verbatim_span": "square root",
+      "source_document": "hegp101",
+      "section": "Ch 1"
+    }
+  ],
+  "MATH-C8CH01-004": [
+    {
+      "verbatim_span": "cube root",
+      "source_document": "hegp101",
+      "section": "Ch 1"
+    }
+  ],
+  "MATH-C8CH01-005": [
+    {
+      "verbatim_span": "perfect square",
+      "source_document": "hegp101",
+      "section": "Ch 1"
+    }
+  ],
+  "MATH-C8CH01-006": [
+    {
+      "verbatim_span": "perfect cube",
+      "source_document": "hegp101",
+      "section": "Ch 1"
+    }
+  ],
+  "MATH-C8CH02-001": [
+    {
+      "verbatim_span": "POWER PLAY",
+      "source_document": "hegp102",
+      "section": "2.1"
+    }
+  ],
+  "MATH-C8CH02-002": [
+    {
+      "verbatim_span": "POWER PLAY 2.1 Experiencing the Power Play",
+      "source_document": "hegp102",
+      "section": "Ch 2"
+    }
+  ],
+  "MATH-C8CH02-003": [
+    {
+      "verbatim_span": "er just 46 folds, the thickness is more than 7,00,000 km. This is the",
+      "source_document": "hegp102",
+      "section": "Ch 2"
+    }
+  ],
+  "MATH-C8CH02-004": [
+    {
+      "verbatim_span": "100) + (6 × 10) + 1. This can be written using powers of 10 as (4",
+      "source_document": "hegp102",
+      "section": "Ch 2"
+    }
+  ],
+  "MATH-C8CH02-005": [
+    {
+      "verbatim_span": "100) + (6 × 10) + 1. This can be written using powers of 10 as (4",
+      "source_document": "hegp102",
+      "section": "Ch 2"
+    }
+  ],
+  "MATH-C8CH03-001": [
+    {
+      "verbatim_span": "STORY OF NUMBERS",
+      "source_document": "hegp103",
+      "section": "3.1 Reema's Curiosity"
+    }
+  ],
+  "MATH-C8CH03-002": [
+    {
+      "verbatim_span": "base-5 system",
+      "source_document": "hegp103",
+      "section": "3.4 Place Value"
+    }
+  ],
+  "MATH-C8CH03-003": [
+    {
+      "verbatim_span": "STORY OF NUMBERS",
+      "source_document": "hegp103",
+      "section": "Ch 3"
+    }
+  ],
+  "MATH-C8CH04-001": [
+    {
+      "verbatim_span": "QUADRILATERALS",
+      "source_document": "hegp104",
+      "section": "Ch 4"
+    }
+  ],
+  "MATH-C8CH04-002": [
+    {
+      "verbatim_span": "parallelogram",
+      "source_document": "hegp104",
+      "section": "Ch 4"
+    }
+  ],
+  "MATH-C8CH04-003": [
+    {
+      "verbatim_span": "parallelogram",
+      "source_document": "hegp104",
+      "section": "Ch 4"
+    }
+  ],
+  "MATH-C8CH04-004": [
+    {
+      "verbatim_span": "Quadrilaterals",
+      "source_document": "hegp104",
+      "section": "Ch 4"
+    }
+  ],
+  "MATH-C7CH11-001": [
+    {
+      "verbatim_span": "Primes",
+      "source_document": "gegp203",
+      "section": "Ch 11 Finding Common Ground"
+    }
+  ],
+  "MATH-C7CH11-002": [
+    {
+      "verbatim_span": "conjecture",
+      "source_document": "gegp203",
+      "section": "Ch 11 Finding Common Ground"
+    }
+  ],
+  "MATH-C7CH11-003": [
+    {
+      "verbatim_span": "conjecture",
+      "source_document": "gegp203",
+      "section": "Ch 11 Finding Common Ground"
+    }
+  ],
+  "MATH-C7CH11-004": [
+    {
+      "verbatim_span": "Sieve of Eratosthenes",
+      "source_document": "gegp203",
+      "section": "Ch 11 Finding Common Ground"
+    }
+  ],
+  "MATH-C8CH05-001": [
+    {
+      "verbatim_span": "NUMBER PLAY",
+      "source_document": "hegp105",
+      "section": "Ch 5"
+    }
+  ],
+  "MATH-C8CH05-002": [
+    {
+      "verbatim_span": "5.1 Is This a Multiple Of? Sum of Consecutive Numbers",
+      "source_document": "hegp105",
+      "section": "Ch 5"
+    }
+  ],
+  "MATH-C8CH05-003": [
+    {
+      "verbatim_span": "remainder",
+      "source_document": "hegp105",
+      "section": "Ch 5"
+    }
+  ],
+  "MATH-C8CH06-001": [
+    {
+      "verbatim_span": "distributive property of multiplica",
+      "source_document": "hegp106",
+      "section": "Ch 6"
+    }
+  ],
+  "MATH-C8CH06-002": [
+    {
+      "verbatim_span": "algebra makes use of letter symbols",
+      "source_document": "hegp106",
+      "section": "Ch 6"
+    }
+  ],
+  "MATH-C8CH06-003": [
+    {
+      "verbatim_span": "[INFERRED — no verbatim source in NCERT Ganita Prakash Ch 6]",
+      "source_document": "hegp106",
+      "section": "Ch 6"
+    }
+  ],
+  "MATH-C8CH06-004": [
+    {
+      "verbatim_span": "identity",
+      "source_document": "hegp106",
+      "section": "Ch 6"
+    }
+  ],
+  "MATH-C8CH07-001": [
+    {
+      "verbatim_span": "PROPORTIONAL REASONING",
+      "source_document": "hegp107",
+      "section": "Ch 7"
+    }
+  ],
+  "MATH-C8CH07-002": [
+    {
+      "verbatim_span": "proportion",
+      "source_document": "hegp107",
+      "section": "Ch 7"
+    }
+  ],
+  "MATH-C8CH07-003": [
+    {
+      "verbatim_span": "PROPORTIONAL REASONING-1 7.1 Observing Similarity in Change",
+      "source_document": "hegp107",
+      "section": "Ch 7"
+    }
+  ],
+  "MATH-C8CH07-004": [
+    {
+      "verbatim_span": "tio of width to height of image C is 30 : 20, and that of image D is 9",
+      "source_document": "hegp107",
+      "section": "Ch 7"
+    }
+  ],
+  "MATH-C8CH07-005": [
+    {
+      "verbatim_span": "PROPORTIONAL REASONING-1 7.1 Observing Similarity in Change",
+      "source_document": "hegp107",
+      "section": "Ch 7"
+    }
+  ],
+  "MATH-C8CH08-001": [
+    {
+      "verbatim_span": "FRACTIONS IN DISGUISE",
+      "source_document": "hegp201",
+      "section": "Ch 8"
+    }
+  ],
+  "MATH-C8CH08-002": [
+    {
+      "verbatim_span": "Fractions in Disguise",
+      "source_document": "hegp201",
+      "section": "Ch 8"
+    }
+  ],
+  "MATH-C8CH08-003": [
+    {
+      "verbatim_span": "Fractions in Disguise",
+      "source_document": "hegp201",
+      "section": "Ch 8"
+    }
+  ],
+  "MATH-C8CH08-004": [
+    {
+      "verbatim_span": "e same as finding 2 th of 100? 5",
+      "source_document": "hegp201",
+      "section": "Ch 8"
+    }
+  ],
+  "MATH-C8CH09-001": [
+    {
+      "verbatim_span": "BAUDHĀYANAPYTHAGORAS THEOREM",
+      "source_document": "hegp202",
+      "section": "Ch 9"
+    }
+  ],
+  "MATH-C8CH09-002": [
+    {
+      "verbatim_span": "hypotenuse",
+      "source_document": "hegp202",
+      "section": "Ch 9"
+    }
+  ],
+  "MATH-C8CH09-003": [
+    {
+      "verbatim_span": "Pythagorean triple",
+      "source_document": "hegp202",
+      "section": "Ch 9"
+    }
+  ],
+  "MATH-C8CH09-004": [
+    {
+      "verbatim_span": "THEOREM 2.1 Doubling a Square In Baudhāyana's Śulba-Sūt",
+      "source_document": "hegp202",
+      "section": "Ch 9"
+    }
+  ],
+  "MATH-C8CH10-001": [
+    {
+      "verbatim_span": "PROPORTIONAL REASONING–2 3.1 Proportionality — A Quick Recap",
+      "source_document": "hegp203",
+      "section": "Ch 10"
+    }
+  ],
+  "MATH-C8CH10-002": [
+    {
+      "verbatim_span": "PROPORTIONAL REASONING–2 3.1 Proportionality — A Quick Recap",
+      "source_document": "hegp203",
+      "section": "Ch 10"
+    }
+  ],
+  "MATH-C8CH10-003": [
+    {
+      "verbatim_span": "3.1 Proportionality — A Quick Recap In an earlier chapter, we expl",
+      "source_document": "hegp203",
+      "section": "Ch 10"
+    }
+  ],
+  "MATH-C8CH10-004": [
+    {
+      "verbatim_span": "3.1 Proportionality — A Quick Recap In an earlier chapter, we expl",
+      "source_document": "hegp203",
+      "section": "Ch 10"
+    }
+  ],
+  "MATH-C8CH11-001": [
+    {
+      "verbatim_span": "GEOMETRIC THEMES",
+      "source_document": "hegp204",
+      "section": "Ch 11"
+    }
+  ],
+  "MATH-C8CH11-002": [
+    {
+      "verbatim_span": "polygon",
+      "source_document": "hegp204",
+      "section": "Ch 11"
+    }
+  ],
+  "MATH-C8CH11-003": [
+    {
+      "verbatim_span": "Cuboid Parallelopiped Cylinder Cone Triangular prism",
+      "source_document": "hegp204",
+      "section": "Ch 11"
+    }
+  ],
+  "MATH-C8CH11-004": [
+    {
+      "verbatim_span": "a solid to a plane. But depending on the orientation of the solid, we",
+      "source_document": "hegp204",
+      "section": "Ch 11"
+    }
+  ],
+  "MATH-C8CH12-001": [
+    {
+      "verbatim_span": "DOTS AND LINES",
+      "source_document": "hegp205",
+      "section": "5.1 The Balancing Act"
+    }
+  ],
+  "MATH-C8CH12-002": [
+    {
+      "verbatim_span": "dot plots",
+      "source_document": "hegp205",
+      "section": "Ch 12"
+    }
+  ],
+  "MATH-C8CH12-003": [
+    {
+      "verbatim_span": "about the mean and median. Recall that the mean of some data is the su",
+      "source_document": "hegp205",
+      "section": "Ch 12"
+    }
+  ],
+  "MATH-C8CH12-004": [
+    {
+      "verbatim_span": ", we get 3 + 11 + 9 = 23. This means the value in the 23rd position wh",
+      "source_document": "hegp205",
+      "section": "Ch 12"
+    }
+  ],
+  "MATH-C8CH13-001": [
+    {
+      "verbatim_span": "ALGEBRA PLAY",
+      "source_document": "hegp206",
+      "section": "Ch 13"
+    }
+  ],
+  "MATH-C8CH13-002": [
+    {
+      "verbatim_span": "es of unknown letter-numbers. Let's now have some fun with algebra. We",
+      "source_document": "hegp206",
+      "section": "Ch 13"
+    }
+  ],
+  "MATH-C8CH13-003": [
+    {
+      "verbatim_span": "ALGEBRA PLAY 6.1 Algebra Play Over the last two y",
+      "source_document": "hegp206",
+      "section": "Ch 13"
+    }
+  ],
+  "MATH-C8CH14-001": [
+    {
+      "verbatim_span": "AREA 7.1 Rectangle and Squares How many different",
+      "source_document": "hegp207",
+      "section": "Ch 14"
+    }
+  ],
+  "MATH-C8CH14-002": [
+    {
+      "verbatim_span": "goli art form, in which regions of different shapes are beautifully co",
+      "source_document": "hegp207",
+      "section": "Ch 14"
+    }
+  ],
+  "MATH-C8CH14-003": [
+    {
+      "verbatim_span": "owder to be coloured. Recall that we measure the area of a region by",
+      "source_document": "hegp207",
+      "section": "Ch 14"
+    }
+  ],
+  "MATH-C8CH14-004": [
+    {
+      "verbatim_span": "ing unit squares (squares of sidelength 1 cm in this case) that can be",
+      "source_document": "hegp207",
+      "section": "Ch 14"
+    }
+  ],
+  "MATH-C8CH14-005": [
+    {
+      "verbatim_span": "AREA 7.1 Rectangle and Squares How many different",
+      "source_document": "hegp207",
+      "section": "Ch 14"
+    }
+  ],
+  "MATH-C9CH01-001": [
+    {
+      "verbatim_span": "A system of coordinates",
+      "source_document": "iemh101",
+      "section": "1.1 Introduction"
+    }
+  ],
+  "MATH-C9CH01-002": [
+    {
+      "verbatim_span": "x-axis",
+      "source_document": "iemh101",
+      "section": "Ch 1"
+    }
+  ],
+  "MATH-C9CH01-003": [
+    {
+      "verbatim_span": "a's work, the four-quadrant Cartesian plane, as we will study in this",
+      "source_document": "iemh101",
+      "section": "Ch 1"
+    }
+  ],
+  "MATH-C9CH01-004": [
+    {
+      "verbatim_span": "quadrant",
+      "source_document": "iemh101",
+      "section": "Ch 1"
+    }
+  ],
+  "MATH-C9CH01-005": [
+    {
+      "verbatim_span": "plotting",
+      "source_document": "iemh101",
+      "section": "Ch 1"
+    }
+  ],
+  "MATH-C9CH02-001": [
+    {
+      "verbatim_span": "polynomial",
+      "source_document": "iemh102",
+      "section": "2.1 Introduction"
+    }
+  ],
+  "MATH-C9CH02-002": [
+    {
+      "verbatim_span": "degree",
+      "source_document": "iemh102",
+      "section": "Ch 2"
+    }
+  ],
+  "MATH-C9CH02-003": [
+    {
+      "verbatim_span": "Linear Polynomials",
+      "source_document": "iemh102",
+      "section": "Ch 2"
+    }
+  ],
+  "MATH-C9CH02-004": [
+    {
+      "verbatim_span": "Linear Polynomials 2.1 Introdu",
+      "source_document": "iemh102",
+      "section": "Ch 2"
+    }
+  ],
+  "MATH-C9CH02-005": [
+    {
+      "verbatim_span": "Linear Polynomials 2.1 Introdu",
+      "source_document": "iemh102",
+      "section": "Ch 2"
+    }
+  ],
+  "MATH-C9CH03-001": [
+    {
+      "verbatim_span": "The World of Numbers",
+      "source_document": "iemh103",
+      "section": "3.1 The Dawn of Mathematics"
+    }
+  ],
+  "MATH-C9CH03-002": [
+    {
+      "verbatim_span": "rational",
+      "source_document": "iemh103",
+      "section": "Ch 3"
+    }
+  ],
+  "MATH-C9CH03-003": [
+    {
+      "verbatim_span": "irrational",
+      "source_document": "iemh103",
+      "section": "Ch 3"
+    }
+  ],
+  "MATH-C9CH03-004": [
+    {
+      "verbatim_span": "number line",
+      "source_document": "iemh103",
+      "section": "Ch 3"
+    }
+  ],
+  "MATH-C9CH03-005": [
+    {
+      "verbatim_span": "cities, formulated laws, or studied the stars, there existed a fundame",
+      "source_document": "iemh103",
+      "section": "Ch 3"
+    }
+  ],
+  "MATH-C9CH04-001": [
+    {
+      "verbatim_span": "( a + b )",
+      "source_document": "iemh104",
+      "section": "Ch 4"
+    }
+  ],
+  "MATH-C9CH04-002": [
+    {
+      "verbatim_span": "( a + b )",
+      "source_document": "iemh104",
+      "section": "Ch 4"
+    }
+  ],
+  "MATH-C9CH04-003": [
+    {
+      "verbatim_span": "+ b ) = ( a - b ) [( a - b ) ( a + b )]",
+      "source_document": "iemh104",
+      "section": "Ch 4"
+    }
+  ],
+  "MATH-C9CH04-004": [
+    {
+      "verbatim_span": "Exploring Algebraic Identities",
+      "source_document": "iemh104",
+      "section": "Ch 4"
+    }
+  ],
+  "MATH-C9CH05-001": [
+    {
+      "verbatim_span": "circle",
+      "source_document": "iemh105",
+      "section": "Ch 5"
+    }
+  ],
+  "MATH-C9CH05-002": [
+    {
+      "verbatim_span": "Chord",
+      "source_document": "iemh105",
+      "section": "Ch 5"
+    }
+  ],
+  "MATH-C9CH05-003": [
+    {
+      "verbatim_span": "Fig. 5.8: Chords and radii",
+      "source_document": "iemh105",
+      "section": "Ch 5"
+    }
+  ],
+  "MATH-C9CH05-004": [
+    {
+      "verbatim_span": "diameter",
+      "source_document": "iemh105",
+      "section": "Ch 5"
+    }
+  ],
+  "MATH-C9CH05-005": [
+    {
+      "verbatim_span": "perpendicular",
+      "source_document": "iemh105",
+      "section": "Ch 5"
+    }
+  ],
+  "MATH-C9CH06-001": [
+    {
+      "verbatim_span": "Heron",
+      "source_document": "iemh106",
+      "section": "Ch 6"
+    }
+  ],
+  "MATH-C9CH06-002": [
+    {
+      "verbatim_span": "semi-perimeter",
+      "source_document": "iemh106",
+      "section": "Ch 6"
+    }
+  ],
+  "MATH-C9CH06-003": [
+    {
+      "verbatim_span": "and a square with equal area. Formulate a conjecture of your own about",
+      "source_document": "iemh106",
+      "section": "Ch 6"
+    }
+  ],
+  "MATH-C11CH08-003": [
+    {
+      "verbatim_span": "the sum expressed as",
+      "source_document": "kemh108",
+      "section": "8.3"
+    }
+  ],
+  "MATH-C9CH06-004": [
+    {
+      "verbatim_span": "triangle and a square with equal area",
+      "source_document": "iemh106",
+      "section": "Ch 6"
+    }
+  ],
+  "MATH-C9CH07-001": [
+    {
+      "verbatim_span": "Probability",
+      "source_document": "iemh107",
+      "section": "7.1 What is Probability?"
+    }
+  ],
+  "MATH-C9CH07-002": [
+    {
+      "verbatim_span": "experiment",
+      "source_document": "iemh107",
+      "section": "Ch 7"
+    }
+  ],
+  "MATH-C9CH07-003": [
+    {
+      "verbatim_span": "experimental",
+      "source_document": "iemh107",
+      "section": "Ch 7"
+    }
+  ],
+  "MATH-C9CH07-004": [
+    {
+      "verbatim_span": "theoretical",
+      "source_document": "iemh107",
+      "section": "Ch 7"
+    }
+  ],
+  "MATH-C9CH07-005": [
+    {
+      "verbatim_span": "ion to Probability 7.1 What is Pro",
+      "source_document": "iemh107",
+      "section": "Ch 7"
+    }
+  ],
+  "MATH-C9CH08-001": [
+    {
+      "verbatim_span": "Sequences and Progressions",
+      "source_document": "iemh108",
+      "section": "8.1 Introduction"
+    }
+  ],
+  "MATH-C9CH08-002": [
+    {
+      "verbatim_span": "arithmetic",
+      "source_document": "iemh108",
+      "section": "Ch 8"
+    }
+  ],
+  "MATH-C9CH08-003": [
+    {
+      "verbatim_span": "Reflect: Consider all the sequences we have discussed so far in thi",
+      "source_document": "iemh108",
+      "section": "Ch 8"
+    }
+  ],
+  "MATH-C9CH08-004": [
+    {
+      "verbatim_span": "g Sequences and Progressions 8.1 Introduction to Sequences",
+      "source_document": "iemh108",
+      "section": "Ch 8"
+    }
+  ],
+  "MATH-C9CH08-005": [
+    {
+      "verbatim_span": "geometric",
+      "source_document": "iemh108",
+      "section": "Ch 8"
+    }
+  ],
+  "MATH-C10CH01-001": [
+    {
+      "verbatim_span": "Euclid",
+      "source_document": "jemh101",
+      "section": "1.1"
+    }
+  ],
+  "MATH-C10CH01-002": [
+    {
+      "verbatim_span": "Fundamental Theorem of Arithmetic",
+      "source_document": "jemh101",
+      "section": "1.2"
+    }
+  ],
+  "MATH-C10CH01-003": [
+    {
+      "verbatim_span": "irrational",
+      "source_document": "jemh101",
+      "section": "1.3"
+    }
+  ],
+  "MATH-C10CH01-004": [
+    {
+      "verbatim_span": "it mainly to compute the HCF of two positive integers. The Fundamen",
+      "source_document": "jemh101",
+      "section": "1.2"
+    }
+  ],
+  "MATH-C10CH02-001": [
+    {
+      "verbatim_span": "zeroes",
+      "source_document": "jemh102",
+      "section": "2.1"
+    }
+  ],
+  "MATH-C10CH02-002": [
+    {
+      "verbatim_span": "relationship",
+      "source_document": "jemh102",
+      "section": "2.2"
+    }
+  ],
+  "MATH-C10CH02-003": [
+    {
+      "verbatim_span": "Division Algorithm",
+      "source_document": "jemh102",
+      "section": "2.3"
+    }
+  ],
+  "MATH-C10CH03-001": [
+    {
+      "verbatim_span": "PAIR OF LINEAR EQUATIONS",
+      "source_document": "jemh103",
+      "section": "Ch 3"
+    }
+  ],
+  "MATH-C10CH03-002": [
+    {
+      "verbatim_span": "graphical method",
+      "source_document": "jemh103",
+      "section": "Ch 3"
+    }
+  ],
+  "MATH-C10CH03-003": [
+    {
+      "verbatim_span": "Substitution Method",
+      "source_document": "jemh103",
+      "section": "Ch 3"
+    }
+  ],
+  "MATH-C10CH03-004": [
+    {
+      "verbatim_span": "Elimination Method",
+      "source_document": "jemh103",
+      "section": "Ch 3"
+    }
+  ],
+  "MATH-C10CH03-005": [
+    {
+      "verbatim_span": "consistent",
+      "source_document": "jemh103",
+      "section": "Ch 3"
+    }
+  ],
+  "MATH-C10CH04-001": [
+    {
+      "verbatim_span": "QUADRATIC EQUATIONS",
+      "source_document": "jemh104",
+      "section": "Ch 4"
+    }
+  ],
+  "MATH-C10CH04-002": [
+    {
+      "verbatim_span": "factorisation",
+      "source_document": "jemh104",
+      "section": "Ch 4"
+    }
+  ],
+  "MATH-C10CH04-003": [
+    {
+      "verbatim_span": "quadratic formula",
+      "source_document": "jemh104",
+      "section": "Ch 4"
+    }
+  ],
+  "MATH-C10CH04-004": [
+    {
+      "verbatim_span": "discriminant",
+      "source_document": "jemh104",
+      "section": "Ch 4"
+    }
+  ],
+  "MATH-C10CH05-001": [
+    {
+      "verbatim_span": "ARITHMETIC PROGRESSIONS",
+      "source_document": "jemh105",
+      "section": "Ch 5"
+    }
+  ],
+  "MATH-C10CH05-002": [
+    {
+      "verbatim_span": "nth term",
+      "source_document": "jemh105",
+      "section": "Ch 5"
+    }
+  ],
+  "MATH-C10CH05-003": [
+    {
+      "verbatim_span": "nique to find the sum of the first n terms of an AP",
+      "source_document": "jemh105",
+      "section": "Ch 5"
+    }
+  ],
+  "MATH-C10CH06-001": [
+    {
+      "verbatim_span": "TRIANGLES",
+      "source_document": "jemh106",
+      "section": "Ch 6"
+    }
+  ],
+  "MATH-C10CH06-002": [
+    {
+      "verbatim_span": "criteria",
+      "source_document": "jemh106",
+      "section": "Ch 6"
+    }
+  ],
+  "MATH-C10CH06-003": [
+    {
+      "verbatim_span": "Basic Proportionality Theorem",
+      "source_document": "jemh106",
+      "section": "Ch 6"
+    }
+  ],
+  "MATH-C10CH06-004": [
+    {
+      "verbatim_span": "Pythagoras Theorem",
+      "source_document": "jemh106",
+      "section": "Ch 6"
+    }
+  ],
+  "MATH-C10CH06-005": [
+    {
+      "verbatim_span": "TRIANGLES 73",
+      "source_document": "jemh106",
+      "section": "Ch 6"
+    }
+  ],
+  "MATH-C10CH07-001": [
+    {
+      "verbatim_span": "Distance Formula",
+      "source_document": "jemh107",
+      "section": "Ch 7"
+    }
+  ],
+  "MATH-C10CH07-002": [
+    {
+      "verbatim_span": "Section Formula",
+      "source_document": "jemh107",
+      "section": "Ch 7"
+    }
+  ],
+  "MATH-C10CH07-003": [
+    {
+      "verbatim_span": "ate. The coordinates of a point on the x-axis are of the form",
+      "source_document": "jemh107",
+      "section": "Ch 7"
+    }
+  ],
+  "MATH-C10CH08-001": [
+    {
+      "verbatim_span": "Trigonometric Ratios",
+      "source_document": "jemh108",
+      "section": "8.1"
+    }
+  ],
+  "MATH-C10CH08-002": [
+    {
+      "verbatim_span": "Trigonometric Ratios of Some Specific Angles",
+      "source_document": "jemh108",
+      "section": "8.2"
+    }
+  ],
+  "MATH-C10CH08-003": [
+    {
+      "verbatim_span": "Trigonometric Identities",
+      "source_document": "jemh108",
+      "section": "8.3"
+    }
+  ],
+  "MATH-C10CH08-004": [
+    {
+      "verbatim_span": "Trigonometric Ratios of Complementary Angles",
+      "source_document": "jemh108",
+      "section": "8.4"
+    }
+  ],
+  "MATH-C10CH09-001": [
+    {
+      "verbatim_span": "Heights and Distances",
+      "source_document": "jemh109",
+      "section": "9.1"
+    }
+  ],
+  "MATH-C10CH09-002": [
+    {
+      "verbatim_span": "angle of depression",
+      "source_document": "jemh109",
+      "section": "9.1"
+    }
+  ],
+  "MATH-C10CH09-003": [
+    {
+      "verbatim_span": "Heights and Distances",
+      "source_document": "jemh109",
+      "section": "9.1"
+    }
+  ],
+  "MATH-C10CH10-001": [
+    {
+      "verbatim_span": "tangent",
+      "source_document": "jemh110",
+      "section": "Ch 10"
+    }
+  ],
+  "MATH-C10CH10-002": [
+    {
+      "verbatim_span": "tangent at any point",
+      "source_document": "jemh110",
+      "section": "Ch 10"
+    }
+  ],
+  "MATH-C10CH10-003": [
+    {
+      "verbatim_span": "two tangents",
+      "source_document": "jemh110",
+      "section": "Ch 10"
+    }
+  ],
+  "MATH-C10CH11-001": [
+    {
+      "verbatim_span": "AREAS RELATED",
+      "source_document": "jemh111",
+      "section": "Ch 11"
+    }
+  ],
+  "MATH-C10CH11-002": [
+    {
+      "verbatim_span": "sector",
+      "source_document": "jemh111",
+      "section": "Ch 11"
+    }
+  ],
+  "MATH-C10CH11-003": [
+    {
+      "verbatim_span": "segment",
+      "source_document": "jemh111",
+      "section": "Ch 11"
+    }
+  ],
+  "MATH-C10CH12-001": [
+    {
+      "verbatim_span": "SURFACE AREAS AND VOLUMES",
+      "source_document": "jemh112",
+      "section": "Ch 12"
+    }
+  ],
+  "MATH-C10CH12-002": [
+    {
+      "verbatim_span": "Volume of a Combination",
+      "source_document": "jemh112",
+      "section": "Ch 12"
+    }
+  ],
+  "MATH-C10CH12-003": [
+    {
+      "verbatim_span": "e by scooping out a hemisphere from each end of a solid cyl",
+      "source_document": "jemh112",
+      "section": "Ch 12"
+    }
+  ],
+  "MATH-C10CH12-004": [
+    {
+      "verbatim_span": "combinations of two or more of the basic so",
+      "source_document": "jemh112",
+      "section": "Ch 12"
+    }
+  ],
+  "MATH-C10CH13-001": [
+    {
+      "verbatim_span": "STATISTICS",
+      "source_document": "jemh113",
+      "section": "Ch 13"
+    }
+  ],
+  "MATH-C10CH13-002": [
+    {
+      "verbatim_span": "Median",
+      "source_document": "jemh113",
+      "section": "Ch 13"
+    }
+  ],
+  "MATH-C10CH13-003": [
+    {
+      "verbatim_span": "an and mode. In this chapter, we shall extend the study",
+      "source_document": "jemh113",
+      "section": "Ch 13"
+    }
+  ],
+  "MATH-C10CH13-004": [
+    {
+      "verbatim_span": "cumulative frequency",
+      "source_document": "jemh113",
+      "section": "Ch 13"
+    }
+  ],
+  "MATH-C10CH14-001": [
+    {
+      "verbatim_span": "PROBABILITY",
+      "source_document": "jemh114",
+      "section": "Ch 14"
+    }
+  ],
+  "MATH-C10CH14-002": [
+    {
+      "verbatim_span": "complementary",
+      "source_document": "jemh114",
+      "section": "Ch 14"
+    }
+  ],
+  "MATH-C10CH14-003": [
+    {
+      "verbatim_span": "impossible",
+      "source_document": "jemh114",
+      "section": "Ch 14"
+    }
+  ],
+  "MATH-C10CH14-004": [
+    {
+      "verbatim_span": "PROBABILITY 14",
+      "source_document": "jemh114",
+      "section": "Ch 14"
+    }
+  ],
+  "MATH-C11CH13-005": [
+    {
+      "verbatim_span": "mean of the squares of the deviations from mean is called the **_variance_**",
+      "source_document": "kemh113",
+      "section": "13.5"
+    }
+  ],
+  "MATH-C11CH13-006": [
+    {
+      "verbatim_span": "measure of dispersion about the mean of a set of observations is expressed as positive square-root of the variance and is called _standard deviation_",
+      "source_document": "kemh113",
+      "section": "13.5"
+    }
+  ],
+  "MATH-C11CH01-001": [
+    {
+      "verbatim_span": "a set is a well-defined collection of objects",
+      "source_document": "kemh101",
+      "section": "1.2"
+    }
+  ],
+  "MATH-C11CH01-002": [
+    {
+      "verbatim_span": "In roster form, all the elements of a set are listed, the elements are being separated by commas and are enclosed within braces",
+      "source_document": "kemh101",
+      "section": "1.2"
+    }
+  ],
+  "MATH-C11CH01-003": [
+    {
+      "verbatim_span": "In set-builder form, all the elements of a set possess a single common property which is not possessed by any element outside the set",
+      "source_document": "kemh101",
+      "section": "1.2"
+    }
+  ],
+  "MATH-C11CH01-004": [
+    {
+      "verbatim_span": "A set which does not contain any element is called the _empty set_ or the _null set_ or the _void set_",
+      "source_document": "kemh101",
+      "section": "1.3"
+    }
+  ],
+  "MATH-C11CH01-005": [
+    {
+      "verbatim_span": "A set which is empty or consists of a definite number of elements is called _finite_ otherwise, the set is called _infinite_",
+      "source_document": "kemh101",
+      "section": "1.4"
+    }
+  ],
+  "MATH-C11CH01-006": [
+    {
+      "verbatim_span": "Two sets A and B are said to be _equal_ if they have exactly the same elements and we write A = B",
+      "source_document": "kemh101",
+      "section": "1.5"
+    }
+  ],
+  "MATH-C11CH01-007": [
+    {
+      "verbatim_span": "A set A is said to be a subset of a set B if every element of A is also an element of B",
+      "source_document": "kemh101",
+      "section": "1.6"
+    }
+  ],
+  "MATH-C11CH01-008": [
+    {
+      "verbatim_span": "the set of real numbers { _y : a < y < b_ } is called an _open interval_ and is denoted by ( _a_ , _b_ )",
+      "source_document": "kemh101",
+      "section": "1.6"
+    }
+  ],
+  "MATH-C11CH01-009": [
+    {
+      "verbatim_span": "This basic set is called the **“** _Universal Set_ **”.** The universal set is usually denoted by U",
+      "source_document": "kemh101",
+      "section": "1.7"
+    }
+  ],
+  "MATH-C11CH01-010": [
+    {
+      "verbatim_span": "Most of the relationships between sets can be represented by means of diagrams which are known as _Venn diagrams_",
+      "source_document": "kemh101",
+      "section": "1.8"
+    }
+  ],
+  "MATH-C11CH01-011": [
+    {
+      "verbatim_span": "The union of  A and B is the set which consists of all the elements of A and all the elements of B, the common elements being taken only once",
+      "source_document": "kemh101",
+      "section": "1.9"
+    }
+  ],
+  "MATH-C11CH01-012": [
+    {
+      "verbatim_span": "The intersection of sets A and B is the set of all elements which are common to both A and B",
+      "source_document": "kemh101",
+      "section": "1.9"
+    }
+  ],
+  "MATH-C11CH01-013": [
+    {
+      "verbatim_span": "The difference of the sets A and B in this order is the set of elements which belong to A but  not to B",
+      "source_document": "kemh101",
+      "section": "1.9"
+    }
+  ],
+  "MATH-C11CH01-014": [
+    {
+      "verbatim_span": "the set {2, 3, 7} is called the _Complement_ of A with respect to U, and is denoted by A′",
+      "source_document": "kemh101",
+      "section": "1.10"
+    }
+  ],
+  "MATH-C11CH02-001": [
+    {
+      "verbatim_span": "The cartesian product P × Q is the set of all ordered pairs of elements from P and Q",
+      "source_document": "kemh102",
+      "section": "2.2"
+    }
+  ],
+  "MATH-C11CH02-002": [
+    {
+      "verbatim_span": "an ordered pair of elements taken from any two sets P and Q is a pair of elements written in small",
+      "source_document": "kemh102",
+      "section": "2.2"
+    }
+  ],
+  "MATH-C11CH02-003": [
+    {
+      "verbatim_span": "Two ordered pairs are equal, if and only if  the corresponding first elements are equal and the second  elements are also equal",
+      "source_document": "kemh102",
+      "section": "2.2"
+    }
+  ],
+  "MATH-C11CH02-004": [
+    {
+      "verbatim_span": "A relation R from a non-empty set A to a non-empty set B is a subset of the cartesian product  A × B",
+      "source_document": "kemh102",
+      "section": "2.3"
+    }
+  ],
+  "MATH-C11CH02-005": [
+    {
+      "verbatim_span": "The set of all first elements of the ordered pairs in a relation R from a set A to a set B is called the _domain_ of the relation R",
+      "source_document": "kemh102",
+      "section": "2.3"
+    }
+  ],
+  "MATH-C11CH02-006": [
+    {
+      "verbatim_span": "The set of all second elements in a relation R from a set A to a set B is called the _range_ of the relation R. The whole set B is called the _codomain_",
+      "source_document": "kemh102",
+      "section": "2.3"
+    }
+  ],
+  "MATH-C11CH02-007": [
+    {
+      "verbatim_span": "A relation _f_ from a set A to a set B is said to be a _function_ if every element of set A has one and only one image in set B",
+      "source_document": "kemh102",
+      "section": "2.4"
+    }
+  ],
+  "MATH-C11CH02-008": [
+    {
+      "verbatim_span": "A function which has either R or one of its subsets as its range is called a _real valued function_",
+      "source_document": "kemh102",
+      "section": "2.4"
+    }
+  ],
+  "MATH-C11CH02-009": [
+    {
+      "verbatim_span": "the real valued function _f_ : **R** → **R** by _y_ = _f_ ( _x_ ) = _x_ for each _x_ ∈ **R** . Such a function is called the _identity function_",
+      "source_document": "kemh102",
+      "section": "2.4"
+    }
+  ],
+  "MATH-C11CH02-010": [
+    {
+      "verbatim_span": "The function _f_ : **R** → **R** defined by _f_ ( _x_ ) = | _x_ | for each _x_ ∈ **R** is called _modulus function_",
+      "source_document": "kemh102",
+      "section": "2.4"
+    }
+  ],
+  "MATH-C11CH02-011": [
+    {
+      "verbatim_span": "is called the _signum function_ . The domain of the signum function is **R** and the range is the set {–1, 0, 1}",
+      "source_document": "kemh102",
+      "section": "2.4"
+    }
+  ],
+  "MATH-C11CH02-012": [
+    {
+      "verbatim_span": "assumes the value of the greatest integer, less than or equal to _x_ . Such a function is called the _greatest integer function._",
+      "source_document": "kemh102",
+      "section": "2.4"
+    }
+  ],
+  "MATH-C11CH02-013": [
+    {
+      "verbatim_span": "we shall learn how to add two real functions, subtract a real function from another, multiply a real function by a scalar",
+      "source_document": "kemh102",
+      "section": "2.4"
+    }
+  ],
+  "MATH-C11CH03-001": [
+    {
+      "verbatim_span": "we will generalise the concept of trigonometric ratios to trigonometric functions and study their properties",
+      "source_document": "kemh103",
+      "section": "3.1"
+    }
+  ],
+  "MATH-C11CH03-002": [
+    {
+      "verbatim_span": "Angle subtended at the centre by an arc of length 1 unit in a unit circle (circle of radius 1 unit) is said to have a measure of 1 radian",
+      "source_document": "kemh103",
+      "section": "3.2"
+    }
+  ],
+  "MATH-C11CH03-003": [
+    {
+      "verbatim_span": "it follows that 2π radian = 360° or π radian = 180°",
+      "source_document": "kemh103",
+      "section": "3.2"
+    }
+  ],
+  "MATH-C11CH03-004": [
+    {
+      "verbatim_span": "a circle of radius _r_ , an arc of length _l_ subtends an angle θ radian at the centre",
+      "source_document": "kemh103",
+      "section": "3.2"
+    }
+  ],
+  "MATH-C11CH03-005": [
+    {
+      "verbatim_span": "We will now extend the definition of trigonometric ratios to any angle in terms of radian measure and study them as trigonometric functions",
+      "source_document": "kemh103",
+      "section": "3.3"
+    }
+  ],
+  "MATH-C11CH03-006": [
+    {
+      "verbatim_span": "or cos<sup>2</sup> _x_ + sin<sup>2</sup> _x_ = 1",
+      "source_document": "kemh103",
+      "section": "3.3"
+    }
+  ],
+  "MATH-C11CH03-007": [
+    {
+      "verbatim_span": "Sign of trigonometric functions",
+      "source_document": "kemh103",
+      "section": "3.3"
+    }
+  ],
+  "MATH-C11CH03-008": [
+    {
+      "verbatim_span": "From the definition of sine and cosine functions, we observe that they are defined for all real numbers",
+      "source_document": "kemh103",
+      "section": "3.3"
+    }
+  ],
+  "MATH-C11CH03-009": [
+    {
+      "verbatim_span": "we shall derive expressions for trigonometric functions of the sum and difference of two numbers (angles) and related expressions",
+      "source_document": "kemh103",
+      "section": "3.4"
+    }
+  ],
+  "MATH-C11CH04-001": [
+    {
+      "verbatim_span": "This means that _i_ is a solution of the equation _x_<sup>2</sup> + 1 = 0",
+      "source_document": "kemh104",
+      "section": "4.2"
+    }
+  ],
+  "MATH-C11CH04-002": [
+    {
+      "verbatim_span": "For the complex number _z_ = _a_ + _ib_ , _a_ is called the _real part_ , denoted by Re _z_ and _b_ is called the _imaginary part_",
+      "source_document": "kemh104",
+      "section": "4.2"
+    }
+  ],
+  "MATH-C11CH04-003": [
+    {
+      "verbatim_span": "Two complex numbers _z_ 1 = _a_ + _ib_ and _z_ 2 = _c_ + _id_ are equal if _a_ = _c_ and _b_ = _d_",
+      "source_document": "kemh104",
+      "section": "4.2"
+    }
+  ],
+  "MATH-C11CH04-004": [
+    {
+      "verbatim_span": "_z_ 1 + _z_ 2 = ( _a_ + _c_ ) + _i_ ( _b_ + _d_ ), which is again a complex number",
+      "source_document": "kemh104",
+      "section": "4.3"
+    }
+  ],
+  "MATH-C11CH04-005": [
+    {
+      "verbatim_span": "_z_ 1 _z_ 2 = ( _ac_ – _bd_ ) + _i_ ( _ad_ + _bc_ )",
+      "source_document": "kemh104",
+      "section": "4.3"
+    }
+  ],
+  "MATH-C11CH04-006": [
+    {
+      "verbatim_span": "In general, for any integer _k_ , _i_<sup>4</sup><sup>_k_</sup> = 1, _i_<sup>4</sup><sup>_k_+ 1</sup> = _i, i_<sup>4</sup><sup>_k_+ 2</sup> = –1, _i_<sup>4</sup><sup>_k_+ 3</sup> = – _i_",
+      "source_document": "kemh104",
+      "section": "4.3"
+    }
+  ],
+  "MATH-C11CH04-007": [
+    {
+      "verbatim_span": "Generally, if _a_ is a positive real number, − _a_ = _a_ −1 = _a i_",
+      "source_document": "kemh104",
+      "section": "4.3"
+    }
+  ],
+  "MATH-C11CH04-008": [
+    {
+      "verbatim_span": "the modulus of _z_ , denoted by | _z_ |, is defined to be the  non-negative real number",
+      "source_document": "kemh104",
+      "section": "4.4"
+    }
+  ],
+  "MATH-C11CH04-009": [
+    {
+      "verbatim_span": "Observe that the multiplicative inverse of the non-zero complex number _z_ is given by",
+      "source_document": "kemh104",
+      "section": "4.4"
+    }
+  ],
+  "MATH-C11CH04-010": [
+    {
+      "verbatim_span": "The plane having a complex number assigned to each of its point is called the _complex plane_ or the _Argand plane_",
+      "source_document": "kemh104",
+      "section": "4.5"
+    }
+  ],
+  "MATH-C11CH05-001": [
+    {
+      "verbatim_span": "Two real numbers or two algebraic expressions related by the symbol ‘<’, ‘>’, ‘≤’ or ‘≥’ form an _inequality_",
+      "source_document": "kemh105",
+      "section": "5.2"
+    }
+  ],
+  "MATH-C11CH05-002": [
+    {
+      "verbatim_span": "are _strict inequalities_ while inequalities (7), (8), (11), (12), and (13) are _slack inequalities_",
+      "source_document": "kemh105",
+      "section": "5.2"
+    }
+  ],
+  "MATH-C11CH05-003": [
+    {
+      "verbatim_span": "_are linear inequalities in two variables x and y_ when _a_ ≠ 0, _b_ ≠ 0",
+      "source_document": "kemh105",
+      "section": "5.2"
+    }
+  ],
+  "MATH-C11CH05-004": [
+    {
+      "verbatim_span": "any solution of an inequality in one variable is a value of the variable which makes it a true statement",
+      "source_document": "kemh105",
+      "section": "5.3"
+    }
+  ],
+  "MATH-C11CH05-005": [
+    {
+      "verbatim_span": "Algebraic Solutions of Linear Inequalities in One Variable and their Graphical Representation",
+      "source_document": "kemh105",
+      "section": "5.3"
+    }
+  ],
+  "MATH-C11CH06-001": [
+    {
+      "verbatim_span": "the following principle known as the _fundamental principle of counting_ , or, simply, the _multiplication principle_",
+      "source_document": "kemh106",
+      "section": "6.2"
+    }
+  ],
+  "MATH-C11CH06-002": [
+    {
+      "verbatim_span": "A permutation is an arrangement in a definite order of a number of objects taken some or all at a time",
+      "source_document": "kemh106",
+      "section": "6.3"
+    }
+  ],
+  "MATH-C11CH06-003": [
+    {
+      "verbatim_span": "The notation _n_ ! represents the product of first _n_ natural numbers",
+      "source_document": "kemh106",
+      "section": "6.3"
+    }
+  ],
+  "MATH-C11CH06-004": [
+    {
+      "verbatim_span": "The number of permutations of _n_ different objects taken _r_ at a time, where 0 < _r_ ≤ _n_ and the objects do not repeat",
+      "source_document": "kemh106",
+      "section": "6.3"
+    }
+  ],
+  "MATH-C11CH06-005": [
+    {
+      "verbatim_span": "The number of permutations of _n_ different objects taken _r_ at a time, where repetition is allowed, is _n_<sup>_r_</sup>",
+      "source_document": "kemh106",
+      "section": "6.3"
+    }
+  ],
+  "MATH-C11CH06-006": [
+    {
+      "verbatim_span": "Permutations when all the objects are not distinct objects",
+      "source_document": "kemh106",
+      "section": "6.3"
+    }
+  ],
+  "MATH-C11CH06-007": [
+    {
+      "verbatim_span": "each selection is called a _combination of 3 different objects taken 2 at a time_ . In a combination, the order is not important",
+      "source_document": "kemh106",
+      "section": "6.4"
+    }
+  ],
+  "MATH-C11CH06-008": [
+    {
+      "verbatim_span": "Corresponding to each combination of<sup>_n_</sup> C _r_ , we  have _r_ ! permutations",
+      "source_document": "kemh106",
+      "section": "6.4"
+    }
+  ],
+  "MATH-C11CH07-001": [
+    {
+      "verbatim_span": "This difficulty was overcome by a theorem known as binomial theorem. It gives an easier way to expand ( _a_ + _b_ )<sup>_n_</sup>",
+      "source_document": "kemh107",
+      "section": "7.2"
+    }
+  ],
+  "MATH-C11CH07-002": [
+    {
+      "verbatim_span": "This array of numbers is known as _Pascal’s triangle_ , after the name of French mathematician Blaise Pascal",
+      "source_document": "kemh107",
+      "section": "7.2"
+    }
+  ],
+  "MATH-C11CH07-003": [
+    {
+      "verbatim_span": "Binomial theorem for any positive integer n",
+      "source_document": "kemh107",
+      "section": "7.2"
+    }
+  ],
+  "MATH-C11CH07-004": [
+    {
+      "verbatim_span": "The coefficients<sup>_n_</sup> C _r_ occuring in the binomial theorem are known as binomial coefficients",
+      "source_document": "kemh107",
+      "section": "7.2"
+    }
+  ],
+  "MATH-C11CH07-005": [
+    {
+      "verbatim_span": "There are ( _n_ +1) terms in the expansion of ( _a_ + _b_ )<sup>_n_</sup> , i.e., one more than the index",
+      "source_document": "kemh107",
+      "section": "7.2"
+    }
+  ],
+  "MATH-C11CH07-006": [
+    {
+      "verbatim_span": "Some special cases",
+      "source_document": "kemh107",
+      "section": "7.2"
+    }
+  ],
+  "MATH-C11CH08-001": [
+    {
+      "verbatim_span": "The various numbers occurring in a sequence are called its _terms_",
+      "source_document": "kemh108",
+      "section": "8.2"
+    }
+  ],
+  "MATH-C11CH08-002": [
+    {
+      "verbatim_span": "A sequence containing finite number of terms is called a _finite sequence_",
+      "source_document": "kemh108",
+      "section": "8.2"
+    }
+  ],
+  "MATH-C11CH08-004": [
+    {
+      "verbatim_span": "Such sequences are called _geometric sequence_ or _geometric progression_ abbreviated as G.P.",
+      "source_document": "kemh108",
+      "section": "8.4"
+    }
+  ],
+  "MATH-C11CH08-005": [
+    {
+      "verbatim_span": "_a_ is called the _first term_ and _r_ is called the _common ratio_ of the G.P.",
+      "source_document": "kemh108",
+      "section": "8.4"
+    }
+  ],
+  "MATH-C11CH08-006": [
+    {
+      "verbatim_span": "General term of a G .P.",
+      "source_document": "kemh108",
+      "section": "8.4"
+    }
+  ],
+  "MATH-C11CH08-007": [
+    {
+      "verbatim_span": "Sum to n terms of a G .P.",
+      "source_document": "kemh108",
+      "section": "8.4"
+    }
+  ],
+  "MATH-C11CH08-008": [
+    {
+      "verbatim_span": "The geometric mean of two positive numbers _a_",
+      "source_document": "kemh108",
+      "section": "8.4"
+    }
+  ],
+  "MATH-C11CH08-009": [
+    {
+      "verbatim_span": "Relationship Between A.M. and G.M.",
+      "source_document": "kemh108",
+      "section": "8.5"
+    }
+  ],
+  "MATH-C11CH09-001": [
+    {
+      "verbatim_span": "If θ is the inclination of a line _l_ , then tan θ is called the _slope_ or _gradient_ of the line _l_",
+      "source_document": "kemh109",
+      "section": "9.2"
+    }
+  ],
+  "MATH-C11CH09-002": [
+    {
+      "verbatim_span": "Slope of a line when coordinates of any two points on the line are given",
+      "source_document": "kemh109",
+      "section": "9.2"
+    }
+  ],
+  "MATH-C11CH09-003": [
+    {
+      "verbatim_span": "two non vertical lines l_ 1 _and l_ 2 _are parallel if and only if their slopes are equal",
+      "source_document": "kemh109",
+      "section": "9.2"
+    }
+  ],
+  "MATH-C11CH09-004": [
+    {
+      "verbatim_span": "Various Forms of the Equation of a Line",
+      "source_document": "kemh109",
+      "section": "9.3"
+    }
+  ],
+  "MATH-C11CH09-005": [
+    {
+      "verbatim_span": "Suppose that P0 ( _x_ 0 _, y_ 0) is a fixed point on a non-vertical line L, whose slope is _m_",
+      "source_document": "kemh109",
+      "section": "9.3"
+    }
+  ],
+  "MATH-C11CH09-006": [
+    {
+      "verbatim_span": "Let the line L passes through two given points P1 ( _x_ 1 _, y_ 1) and P2 ( _x_ 2 _, y_ 2)",
+      "source_document": "kemh109",
+      "section": "9.3"
+    }
+  ],
+  "MATH-C11CH09-007": [
+    {
+      "verbatim_span": "The distance of a point from a line is the length of the perpendicular drawn from the point to the line",
+      "source_document": "kemh109",
+      "section": "9.4"
+    }
+  ],
+  "MATH-C11CH10-001": [
+    {
+      "verbatim_span": "If we take the intersection of a plane with a cone, the section so obtained is called a _conic section_",
+      "source_document": "kemh110",
+      "section": "10.2"
+    }
+  ],
+  "MATH-C11CH10-002": [
+    {
+      "verbatim_span": "A circle is the set of all points in a plane that are equidistant from a fixed point in the plane",
+      "source_document": "kemh110",
+      "section": "10.3"
+    }
+  ],
+  "MATH-C11CH10-003": [
+    {
+      "verbatim_span": "A parabola is the set of all points in a plane that are equidistant from a fixed line and a fixed point (not on the line) in the plane",
+      "source_document": "kemh110",
+      "section": "10.4"
+    }
+  ],
+  "MATH-C11CH10-004": [
+    {
+      "verbatim_span": "The fixed line is called the _directrix_ of the parabola and the fixed point F is called the _focus_",
+      "source_document": "kemh110",
+      "section": "10.4"
+    }
+  ],
+  "MATH-C11CH10-005": [
+    {
+      "verbatim_span": "An _ellipse_ is the set of all points in a plane, the sum of whose distances from two fixed points in the plane is a constant",
+      "source_document": "kemh110",
+      "section": "10.5"
+    }
+  ],
+  "MATH-C11CH10-006": [
+    {
+      "verbatim_span": "The eccentricity of an ellipse is the ratio of the distances from the centre of the ellipse to one of the foci and to one of the vertices of the ellipse",
+      "source_document": "kemh110",
+      "section": "10.5"
+    }
+  ],
+  "MATH-C11CH10-007": [
+    {
+      "verbatim_span": "A hyperbola is the set of all points in a plane, the difference of whose distances from two fixed points in the plane is a constant",
+      "source_document": "kemh110",
+      "section": "10.6"
+    }
+  ],
+  "MATH-C11CH11-001": [
+    {
+      "verbatim_span": "These lines constitute the _rectangular coordinate system_",
+      "source_document": "kemh111",
+      "section": "11.2"
+    }
+  ],
+  "MATH-C11CH11-002": [
+    {
+      "verbatim_span": "The three coordinate planes divide the space into eight parts known as _octants_",
+      "source_document": "kemh111",
+      "section": "11.2"
+    }
+  ],
+  "MATH-C11CH11-003": [
+    {
+      "verbatim_span": "Then _x,y_ and _z_ are called the _x_ , _y_ and _z coordinates_ , respectively, of the point P in the space",
+      "source_document": "kemh111",
+      "section": "11.3"
+    }
+  ],
+  "MATH-C11CH11-004": [
+    {
+      "verbatim_span": "The sign of the coordinates of a point determine the octant in which the point lies",
+      "source_document": "kemh111",
+      "section": "11.3"
+    }
+  ],
+  "MATH-C11CH11-005": [
+    {
+      "verbatim_span": "We have studied about the distance between two points in two-dimensional coordinate system. Let us now extend this study to three-dimensional system",
+      "source_document": "kemh111",
+      "section": "11.4"
+    }
+  ],
+  "MATH-C11CH12-001": [
+    {
+      "verbatim_span": "_velocity is the rate of change of displacement_",
+      "source_document": "kemh112",
+      "section": "12.2"
+    }
+  ],
+  "MATH-C11CH12-002": [
+    {
+      "verbatim_span": "If the right and left hand limits coincide, we call that common value as the limit of _f_ ( _x_ ) at _x_ = _a_",
+      "source_document": "kemh112",
+      "section": "12.3"
+    }
+  ],
+  "MATH-C11CH12-003": [
+    {
+      "verbatim_span": "This naturally leads to two limits – the _right hand limit_ and the _left hand limit_",
+      "source_document": "kemh112",
+      "section": "12.3"
+    }
+  ],
+  "MATH-C11CH12-004": [
+    {
+      "verbatim_span": "In this case the right and left hand limits are different, and hence we say that the limit of _f_ ( _x_ ) as _x_ tends to zero does not exist",
+      "source_document": "kemh112",
+      "section": "12.3"
+    }
+  ],
+  "MATH-C11CH12-005": [
+    {
+      "verbatim_span": "Limits of Trigonometric Functions",
+      "source_document": "kemh112",
+      "section": "12.4"
+    }
+  ],
+  "MATH-C11CH12-006": [
+    {
+      "verbatim_span": "The derivative of  f  at a is defined by",
+      "source_document": "kemh112",
+      "section": "12.5"
+    }
+  ],
+  "MATH-C11CH13-001": [
+    {
+      "verbatim_span": "A _measure of central tendency_ gives us a rough idea where data points are centred",
+      "source_document": "kemh113",
+      "section": "13.1"
+    }
+  ],
+  "MATH-C11CH13-002": [
+    {
+      "verbatim_span": "This single number is called a ‘ _measure of dispersion_ ’",
+      "source_document": "kemh113",
+      "section": "13.2"
+    }
+  ],
+  "MATH-C11CH13-003": [
+    {
+      "verbatim_span": "This difference is called the ‘Range’ of the data",
+      "source_document": "kemh113",
+      "section": "13.3"
+    }
+  ],
+  "MATH-C11CH13-004": [
+    {
+      "verbatim_span": "This mean is called the ‘ _mean deviation_ ’",
+      "source_document": "kemh113",
+      "section": "13.4"
+    }
+  ],
+  "MATH-C11CH14-001": [
+    {
+      "verbatim_span": "We have studied about random experiment and sample space associated with an experiment. The sample space serves as an universal set for all questions concerned with the experiment",
+      "source_document": "kemh114",
+      "section": "14.1"
+    }
+  ],
+  "MATH-C11CH14-002": [
+    {
+      "verbatim_span": "Any subset E of a sample space S is called _an event_",
+      "source_document": "kemh114",
+      "section": "14.1"
+    }
+  ],
+  "MATH-C11CH14-003": [
+    {
+      "verbatim_span": "φ is called an _impossible event_ and S, i.e., the whole sample space is called the _sure event_",
+      "source_document": "kemh114",
+      "section": "14.1"
+    }
+  ],
+  "MATH-C11CH14-004": [
+    {
+      "verbatim_span": "If an event E has only one sample point of a sample space, it is called a _simple_ (or _elementary_ ) _event_",
+      "source_document": "kemh114",
+      "section": "14.1"
+    }
+  ],
+  "MATH-C11CH14-005": [
+    {
+      "verbatim_span": "two events A and B are called _mutually exclusive_ events if the occurrence of any one of them excludes the occurrence of the other event",
+      "source_document": "kemh114",
+      "section": "14.1"
+    }
+  ],
+  "MATH-C11CH14-006": [
+    {
+      "verbatim_span": "events E1, E2, ..., E _n_ are said to be exhaustive if atleast one of them necessarily occurs whenever the experiment is performed",
+      "source_document": "kemh114",
+      "section": "14.1"
+    }
+  ],
+  "MATH-C11CH14-007": [
+    {
+      "verbatim_span": "The probability P is a real valued function whose domain is the power set of S and range is the interval [0,1] satisfying the following axioms",
+      "source_document": "kemh114",
+      "section": "14.2"
+    }
+  ],
+  "MATH-C12CH01-001": [
+    {
+      "verbatim_span": "A relation R in a set A is called _empty relation_ , if no element of A is related to any element of A",
+      "source_document": "lemh101",
+      "section": "1.2"
+    }
+  ],
+  "MATH-C12CH01-002": [
+    {
+      "verbatim_span": "A relation R in a set A is said to be an _equivalence relation_ if R is reflexive, symmetric and transitive",
+      "source_document": "lemh101",
+      "section": "1.2"
+    }
+  ],
+  "MATH-C12CH01-003": [
+    {
+      "verbatim_span": "A function _f_ : X → Y is defined to be _one-one_ (or _injective_ ), if the images of distinct elements of X under _f_ are distinct",
+      "source_document": "lemh101",
+      "section": "1.3"
+    }
+  ],
+  "MATH-C12CH01-004": [
+    {
+      "verbatim_span": "A function _f_ : X → Y is said to be _onto_ (or _surjective_ ), if every element of Y is the image of some element of X under _f_",
+      "source_document": "lemh101",
+      "section": "1.3"
+    }
+  ],
+  "MATH-C12CH01-005": [
+    {
+      "verbatim_span": "Let _f_ : A → B and _g_ : B → C be two functions. Then the composition of _f_ and _g_ , denoted by _gof_",
+      "source_document": "lemh101",
+      "section": "1.4"
+    }
+  ],
+  "MATH-C12CH01-006": [
+    {
+      "verbatim_span": "A function _f_ : X → Y is defined to be _invertible_ , if there exists a function _g_ : Y → X such that _gof_ = IX and _fog_ = IY",
+      "source_document": "lemh101",
+      "section": "1.4"
+    }
+  ],
+  "MATH-C12CH02-001": [
+    {
+      "verbatim_span": "we shall study about the restrictions on domains and ranges of trigonometric functions which ensure the existence of their inverses",
+      "source_document": "lemh102",
+      "section": "2.1"
+    }
+  ],
+  "MATH-C12CH02-002": [
+    {
+      "verbatim_span": "If we restrict the domain of cosine function to [0, π], then it becomes one-one and onto",
+      "source_document": "lemh102",
+      "section": "2.2"
+    }
+  ],
+  "MATH-C12CH02-003": [
+    {
+      "verbatim_span": "Properties of Inverse Trigonometric Functions",
+      "source_document": "lemh102",
+      "section": "2.3"
+    }
+  ],
+  "MATH-C12CH03-001": [
+    {
+      "verbatim_span": "A _matrix_ is an ordered rectangular array of numbers or functions",
+      "source_document": "lemh103",
+      "section": "3.2"
+    }
+  ],
+  "MATH-C12CH03-002": [
+    {
+      "verbatim_span": "Two matrices A = [ _aij_ ] and B = [ _bij_ ] are said to be equal if",
+      "source_document": "lemh103",
+      "section": "3.3"
+    }
+  ],
+  "MATH-C12CH03-003": [
+    {
+      "verbatim_span": "Operations on Matrices",
+      "source_document": "lemh103",
+      "section": "3.4"
+    }
+  ],
+  "MATH-C12CH03-004": [
+    {
+      "verbatim_span": "the matrix obtained by interchanging the rows and columns of A is called the _transpose_ of A",
+      "source_document": "lemh103",
+      "section": "3.5"
+    }
+  ],
+  "MATH-C12CH03-005": [
+    {
+      "verbatim_span": "A square matrix A = [ _aij_ ] is said to be _symmetric_ if A′ = A",
+      "source_document": "lemh103",
+      "section": "3.6"
+    }
+  ],
+  "MATH-C12CH03-006": [
+    {
+      "verbatim_span": "there exists another square matrix B of the same order _m_ , such that AB = BA = I, then B is called the _inverse_ matrix of A",
+      "source_document": "lemh103",
+      "section": "3.7"
+    }
+  ],
+  "MATH-C12CH04-001": [
+    {
+      "verbatim_span": "To every square matrix A = [ _aij_ ] of order _n_ , we can associate a number (real or complex) called determinant of the square matrix A",
+      "source_document": "lemh104",
+      "section": "4.2"
+    }
+  ],
+  "MATH-C12CH04-002": [
+    {
+      "verbatim_span": "Minor of an element _aij_ of a determinant is the determinant obtained by deleting its _i_ th row and _j_ th column",
+      "source_document": "lemh104",
+      "section": "4.4"
+    }
+  ],
+  "MATH-C12CH04-003": [
+    {
+      "verbatim_span": "The adjoint of a square matrix A = [ _aij_ ] _n_ × _n_ is defined as the transpose of the matrix [A _ij_ ] _n_ × _n_ , where A _ij_ is the cofactor",
+      "source_document": "lemh104",
+      "section": "4.5"
+    }
+  ],
+  "MATH-C12CH04-004": [
+    {
+      "verbatim_span": "A square matrix A is said to be singular if A = 0",
+      "source_document": "lemh104",
+      "section": "4.5"
+    }
+  ],
+  "MATH-C12CH04-005": [
+    {
+      "verbatim_span": "A system of equations is said to be _consistent_ if its solution (one or more) exists",
+      "source_document": "lemh104",
+      "section": "4.6"
+    }
+  ],
+  "MATH-C12CH05-001": [
+    {
+      "verbatim_span": "A real function _f_ is said to be continuous if it is continuous at every point in the domain of _f_",
+      "source_document": "lemh105",
+      "section": "5.2"
+    }
+  ],
+  "MATH-C12CH05-002": [
+    {
+      "verbatim_span": "Suppose _f_ is a real function on a subset of the real numbers and let _c_ be a point in the domain of _f_ . Then _f_ is continuous at _c_ if",
+      "source_document": "lemh105",
+      "section": "5.3"
+    }
+  ],
+  "MATH-C12CH05-003": [
+    {
+      "verbatim_span": "by logarithmic differentiation",
+      "source_document": "lemh105",
+      "section": "5.4"
+    }
+  ],
+  "MATH-C12CH05-004": [
+    {
+      "verbatim_span": "a relation expressed between two variables _x_ and _y_ in the form _x_ = _f_ ( _t_ ), _y_ = _g_ ( _t_ ) is said to be parametric form with _t_ as a parameter",
+      "source_document": "lemh105",
+      "section": "5.6"
+    }
+  ],
+  "MATH-C12CH05-005": [
+    {
+      "verbatim_span": "The second order derivative of _f_ ( _x_ ) is denoted by _f_ ″( _x_ )",
+      "source_document": "lemh105",
+      "section": "5.7"
+    }
+  ],
+  "MATH-C12CH06-001": [
+    {
+      "verbatim_span": "we will learn how the derivative can be used (i) to determine rate of change of quantities",
+      "source_document": "lemh106",
+      "section": "6.2"
+    }
+  ],
+  "MATH-C12CH06-002": [
+    {
+      "verbatim_span": "Let I be an interval contained in the domain of a real valued function _f_ . Then _f_ is said to be",
+      "source_document": "lemh106",
+      "section": "6.3"
+    }
+  ],
+  "MATH-C12CH06-003": [
+    {
+      "verbatim_span": "if _x_ = _c_ is a point of local maxima of _f_ , then the graph of _f_ around _c_ will be as shown",
+      "source_document": "lemh106",
+      "section": "6.4"
+    }
+  ],
+  "MATH-C12CH06-004": [
+    {
+      "verbatim_span": "Let _f_ be a function defined on an open interval I. Let _f_ be continuous at a critical point _c_ in I",
+      "source_document": "lemh106",
+      "section": "6.4"
+    }
+  ],
+  "MATH-C12CH07-001": [
+    {
+      "verbatim_span": "Integration is the inverse process of differentiation. Instead of differentiating a function, we are given the derivative of a function and asked to find its primitive",
+      "source_document": "lemh201",
+      "section": "7.2"
+    }
+  ],
+  "MATH-C12CH07-002": [
+    {
+      "verbatim_span": "This change of variable formula is one of the important tools available to us in the name of integration by substitution",
+      "source_document": "lemh201",
+      "section": "7.3"
+    }
+  ],
+  "MATH-C12CH07-003": [
+    {
+      "verbatim_span": "It is always possible to write the integrand as a sum of simpler rational functions by a method called partial fraction decomposition",
+      "source_document": "lemh201",
+      "section": "7.5"
+    }
+  ],
+  "MATH-C12CH07-004": [
+    {
+      "verbatim_span": "integration by parts is not applicable to product of functions in all cases",
+      "source_document": "lemh201",
+      "section": "7.6"
+    }
+  ],
+  "MATH-C12CH07-005": [
+    {
+      "verbatim_span": "There is a connection, known as the **_Fundamental Theorem of Calculus_** , between indefinite integral and definite integral",
+      "source_document": "lemh201",
+      "section": "7.8"
+    }
+  ],
+  "MATH-C12CH08-001": [
+    {
+      "verbatim_span": "we consider the easy and intuitive way of finding the area bounded by the curve _y_ = _f_ ( _x_ ), _x_ -axis and the ordinates _x_ = _a_ and _x_ = _b_",
+      "source_document": "lemh202",
+      "section": "8.2"
+    }
+  ],
+  "MATH-C12CH08-002": [
+    {
+      "verbatim_span": "we shall study a specific application of integrals to find the area under simple curves, area between lines and arcs of circles, parabolas and ellipses",
+      "source_document": "lemh202",
+      "section": "8.2"
+    }
+  ],
+  "MATH-C12CH09-001": [
+    {
+      "verbatim_span": "An equation involving derivatives of the dependent variable with respect to",
+      "source_document": "lemh203",
+      "section": "9.2"
+    }
+  ],
+  "MATH-C12CH09-002": [
+    {
+      "verbatim_span": "Order of a differential equation is defined as the order of the highest order derivative",
+      "source_document": "lemh203",
+      "section": "9.2"
+    }
+  ],
+  "MATH-C12CH09-003": [
+    {
+      "verbatim_span": "General and Particular Solutions of a Differential Equation",
+      "source_document": "lemh203",
+      "section": "9.3"
+    }
+  ],
+  "MATH-C12CH09-004": [
+    {
+      "verbatim_span": "the differential equation (1) is said to be of variable separable type",
+      "source_document": "lemh203",
+      "section": "9.4"
+    }
+  ],
+  "MATH-C12CH09-005": [
+    {
+      "verbatim_span": "To solve a homogeneous differential equation of the type",
+      "source_document": "lemh203",
+      "section": "9.4"
+    }
+  ],
+  "MATH-C12CH09-006": [
+    {
+      "verbatim_span": "is known as a first order linear differential equation",
+      "source_document": "lemh203",
+      "section": "9.4"
+    }
+  ],
+  "MATH-C12CH10-001": [
+    {
+      "verbatim_span": "A quantity that has magnitude as well as direction is called a vector",
+      "source_document": "lemh204",
+      "section": "10.2"
+    }
+  ],
+  "MATH-C12CH10-002": [
+    {
+      "verbatim_span": "Types of Vectors",
+      "source_document": "lemh204",
+      "section": "10.3"
+    }
+  ],
+  "MATH-C12CH10-003": [
+    {
+      "verbatim_span": "This is known as the _triangle law of vector addition._",
+      "source_document": "lemh204",
+      "section": "10.4"
+    }
+  ],
+  "MATH-C12CH10-004": [
+    {
+      "verbatim_span": "The scalar product of two nonzero vectors , denoted by , is",
+      "source_document": "lemh204",
+      "section": "10.6"
+    }
+  ],
+  "MATH-C12CH10-005": [
+    {
+      "verbatim_span": "The vector product of two nonzero vectors , is denoted by and defined as",
+      "source_document": "lemh204",
+      "section": "10.6"
+    }
+  ],
+  "MATH-C12CH11-001": [
+    {
+      "verbatim_span": "cosine of these angles, namely, cos α, cos β and cos γ are called direction cosines of the directed line L",
+      "source_document": "lemh205",
+      "section": "11.2"
+    }
+  ],
+  "MATH-C12CH11-002": [
+    {
+      "verbatim_span": "vector equation of the line",
+      "source_document": "lemh205",
+      "section": "11.3"
+    }
+  ],
+  "MATH-C12CH11-003": [
+    {
+      "verbatim_span": "angle between them",
+      "source_document": "lemh205",
+      "section": "11.4"
+    }
+  ],
+  "MATH-C12CH11-004": [
+    {
+      "verbatim_span": "shortest distance between two skew lines",
+      "source_document": "lemh205",
+      "section": "11.5"
+    }
+  ],
+  "MATH-C12CH12-001": [
+    {
+      "verbatim_span": "a Linear Programming Problem is one that is concerned with finding the **optimal value** (maximum or minimum value) of  a linear function (called **objective function** )",
+      "source_document": "lemh206",
+      "section": "12.2"
+    }
+  ],
+  "MATH-C12CH12-002": [
+    {
+      "verbatim_span": "Mathematical formulation of the problem",
+      "source_document": "lemh206",
+      "section": "12.2"
+    }
+  ],
+  "MATH-C12CH12-003": [
+    {
+      "verbatim_span": "Graphical method of solving linear programming problems",
+      "source_document": "lemh206",
+      "section": "12.2"
+    }
+  ],
+  "MATH-C12CH13-001": [
+    {
+      "verbatim_span": "the conditional probability of the event E given that F has occurred, i.e. P (E|F) is given by",
+      "source_document": "lemh207",
+      "section": "13.2"
+    }
+  ],
+  "MATH-C12CH13-002": [
+    {
+      "verbatim_span": "Multiplication Theorem on Probability",
+      "source_document": "lemh207",
+      "section": "13.3"
+    }
+  ],
+  "MATH-C12CH13-003": [
+    {
+      "verbatim_span": "Two events E and F are said to be independent, if",
+      "source_document": "lemh207",
+      "section": "13.4"
+    }
+  ],
+  "MATH-C12CH13-004": [
+    {
+      "verbatim_span": "A set of events E1, E2, ..., En is said to represent a partition of the sample space S",
+      "source_document": "lemh207",
+      "section": "13.5"
+    }
+  ],
+  "MATH-C6CH7-001": [
+    {
+      "verbatim_span": "fractions tell us how much each share is",
+      "source_document": "NCERT_Class6_Maths_Ganita_Prakash_Ch7",
+      "section": "Chapter intro"
+    }
+  ],
+  "MATH-C6CH7-002": [
+    {
+      "verbatim_span": "When one unit is divided into several equal parts, each part is called a fractional unit",
+      "source_document": "NCERT_Class6_Maths_Ganita_Prakash_Ch7",
+      "section": "7.1 Fractional Units and Equal Shares"
+    }
+  ],
+  "MATH-C6CH7-003": [
+    {
+      "verbatim_span": "If I share with more people, I will get less.",
+      "source_document": "NCERT_Class6_Maths_Ganita_Prakash_Ch7",
+      "section": "7.1 Fractional Units and Equal Shares"
+    }
+  ],
+  "MATH-C6CH7-004": [
+    {
+      "verbatim_span": "No! That is a common mistake.",
+      "source_document": "NCERT_Class6_Maths_Ganita_Prakash_Ch7",
+      "section": "7.1 Fractional Units and Equal Shares"
+    }
+  ],
+  "MATH-C6CH7-005": [
+    {
+      "verbatim_span": "5 is the numerator and 6 is the denominator",
+      "source_document": "NCERT_Class6_Maths_Ganita_Prakash_Ch7",
+      "section": "Reading Fractions"
+    }
+  ],
+  "MATH-C6CH7-006": [
+    {
+      "verbatim_span": "The distance between 0 and 1 is one unit long. It is divided into two equal parts.",
+      "source_document": "NCERT_Class6_Maths_Ganita_Prakash_Ch7",
+      "section": "7.4 Marking Fraction Lengths on the Number Line"
+    }
+  ],
+  "MATH-C6CH7-007": [
+    {
+      "verbatim_span": "A mixed number or mixed fraction contains a whole number (called the whole part) and a fraction that is less than 1",
+      "source_document": "NCERT_Class6_Maths_Ganita_Prakash_Ch7",
+      "section": "7.5 Mixed Fractions"
+    }
+  ],
+  "MATH-C6CH7-008": [
+    {
+      "verbatim_span": "equivalent fractions that denote the same length, but they are expressed in terms of different fractional units",
+      "source_document": "NCERT_Class6_Maths_Ganita_Prakash_Ch7",
+      "section": "7.6 Equivalent Fractions"
+    }
+  ],
+  "MATH-C6CH7-009": [
+    {
+      "verbatim_span": "Express the following fractions in lowest terms",
+      "source_document": "NCERT_Class6_Maths_Ganita_Prakash_Ch7",
+      "section": "7.6 Equivalent Fractions exercises"
+    }
+  ],
+  "MATH-C6CH7-010": [
+    {
+      "verbatim_span": "the numerator is smaller than the denominator",
+      "source_document": "NCERT_Class6_Maths_Ganita_Prakash_Ch7",
+      "section": "7.5 Mixed Fractions"
+    }
+  ],
+  "MATH-C6CH7-011": [
+    {
+      "verbatim_span": "the fraction 3 4 is referred to as tri-pada",
+      "source_document": "NCERT_Class6_Maths_Ganita_Prakash_Ch7",
+      "section": "Knowledge from the past!"
+    }
+  ],
+  "MATH-C6CH7-012": [
+    {
+      "verbatim_span": "Add the following fractions using Brahmagupta's method",
+      "source_document": "NCERT_Class6_Maths_Ganita_Prakash_Ch7",
+      "section": "7.8 Addition and Subtraction of Fractions"
+    }
+  ],
+  "MATH-C7CH14-001": [
+    {
+      "verbatim_span": "Construction of Perpendicular Bisector",
+      "source_document": "gegp206",
+      "section": "Ch 14 Constructions and Tilings"
+    }
+  ],
+  "MATH-C7CH14-002": [
+    {
+      "verbatim_span": "also perpendicular to it",
+      "source_document": "gegp206",
+      "section": "Ch 14"
+    }
+  ],
+  "MATH-C7CH14-003": [
+    {
+      "verbatim_span": "angle bisector",
+      "source_document": "gegp206",
+      "section": "Ch 14"
+    }
+  ],
+  "MATH-C7CH15-001": [
+    {
+      "verbatim_span": "FINDING THE UNKNOWN",
+      "source_document": "gegp207",
+      "section": "Ch 15 Finding the Unknown"
+    }
+  ],
+  "MATH-C7CH15-002": [
+    {
+      "verbatim_span": "Matchstick Pattern",
+      "source_document": "gegp207",
+      "section": "Ch 15"
+    }
+  ],
+  "MATH-C7CH15-003": [
+    {
+      "verbatim_span": "general",
+      "source_document": "gegp207",
+      "section": "Ch 15"
+    }
+  ]
+}
