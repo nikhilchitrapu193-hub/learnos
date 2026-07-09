@@ -45,7 +45,7 @@
       "bloom_level": "understand",
       "fits_cleanly": false,
       "verdict": "",
-      "note": "principle \u2014 congruence conditions",
+      "note": "principle — congruence conditions",
       "span_found_in_source": true
     },
     {
@@ -58,13 +58,13 @@
         "three sides congruence"
       ],
       "kind": "principle",
-      "verbatim_span": "hus, we have the following result: \n\n**If two triangles have the same sidelength",
-      "source_section": "Ch 9",
+      "verbatim_span": "If two triangles have the same sidelengths, then they are congruent. We call this the SSS (Side Side Side) condition for congruence.",
+      "source_section": "9",
       "definition": "Two triangles are congruent if all three pairs of corresponding sides are equal (SSS).",
       "difficulty": "medium",
       "bloom_level": "apply",
       "fits_cleanly": true,
-      "verdict": "",
+      "verdict": "verified: span located at gegp201 line 146",
       "span_found_in_source": true
     }
   ],

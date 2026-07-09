@@ -1,0 +1,2132 @@
+6.1 Overview
+6.1.1 Rate of change of quantities
+For the function y = f (x), d
+dx (f (x)) represents the rate of change of y with respect to x.
+Thus if ‘s’ represents the distance and ‘t’ the time, then ds
+dt represents the rate of
+change of distance with respect to time.
+6.1.2 Tangents and normals
+A line touching a curve y = f (x) at a point (x1, y1) is called the tangent to the curve at
+that point and its equation is given
+1
+1
+1
+(
+,
+)
+1
+( –
+)
+x y
+dy
+y
+y
+x
+x
+dx
+
+
+−
+=
+
+
+
+.
+The normal to the curve is the line perpendicular to the tangent at the point of contact,
+and its equation is given as:
+y – y1 =
+1
+1
+1
+(
+,
+)
+–1
+(
+)
+x y
+x
+x
+dy
+dx
+−
+
+
+
+
+
+
+The angle of intersection between two curves is the angle between the tangents to the
+curves at the point of intersection.
+6.1.3 Approximation
+Since f ′(x) =
+0
+(
+)–
+( )
+lim
+x
+f x
+x
+f x
+x
+∆→
++∆
+∆
+, we can say that f ′(x) is approximately equal
+to
+(
+)–
+( )
+f x
+x
+f x
+x
++∆
+∆
+⇒  approximate value of f (x + ∆ x) = f (x) + ∆x .f ′ (x).
+Chapter 6
+APPLICATION OF DERIVATIVES
+
+118    MATHEMATICS
+6.1.4 Increasing/decreasing functions
+A continuous function in an interval (a, b) is :
+(i)
+strictly increasing if for all x1, x2 ∈ (a, b), x1< x2 ⇒f (x1) < f (x2) or for all
+x ∈ (a, b), f ′  (x) > 0
+(ii)
+strictly decreasing if for all x1, x2 ∈ (a, b), x1 < x2 ⇒ f (x1) > f (x2) or for all
+x ∈ (a, b), f ′(x) < 0
+6.1.5 Theorem : Let f  be a continuous function on [a, b] and differentiable in (a, b) then
+(i)
+f is increasing in [a, b] if f ′ (x) > 0 for each x ∈ (a, b)
+(ii)
+f is decreasing in [a, b] if f ′ (x) < 0 for each x ∈ (a, b)
+(iii)
+f is a constant function in [a, b] if f ′ (x) = 0 for each x ∈ (a, b).
+6.1.6 Maxima and minima
+Local Maximum/Local Minimum for a real valued function f
+A point c in the interior of the domain of f, is called
+(i)
+local maxima, if there exists an h > 0 , such that f (c) > f (x), for all x in
+(c – h, c + h).
+The value f (c) is called the local maximum value of f .
+(ii)
+local minima if there exists an h > 0 such that f (c) < f (x), for all x in
+(c – h, c + h).
+The value f (c) is called the local minimum value of f.
+A function f  defined over [a, b] is said to have maximum (or absolute maximum) at
+x = c, c ∈ [a, b], if f  (x) ≤f (c) for all x ∈ [a, b].
+Similarly, a function f (x) defined over [a, b] is said to have a minimum [or absolute
+minimum] at x = d,  if f (x) ≥f (d) for all x ∈ [a, b].
+6.1.7
+Critical point of f : A point c in the domain of a function f at which either
+f ′ (c) = 0 or f is not differentiable is called a critical point of f.
+Working rule for finding points of local maxima or local minima:
+(a)
+First derivative test:
+(i)
+If f ′ (x) changes sign from positive to negative as x increases through
+c, then c is a point of local maxima, and f (c) is local maximum value.
+
+APPLICATION OF DERIVATIVES    119
+(ii)
+If f ′ (x) changes sign from negative to positive as x increases through
+c, then c is a point of local minima, and f (c) is local minimum value.
+(iii)
+If f ′ (x) does not change sign as x increases through c, then c is
+neither a point of  local minima nor a point of local maxima. Such a
+point is called a point of inflection.
+(b)
+Second Derivative test: Let f be a function defined on an interval I and
+c ∈ I. Let f be twice differentiable at c. Then
+(i)
+x = c is a point of local maxima if f ′(c) = 0 and f ″(c) < 0. In this case
+f (c) is then the local maximum value.
+(ii)
+x = c is a point of local minima if f ′ (c) = 0 and f ″(c) > 0. In this case
+f (c) is the local minimum value.
+(iii)
+The test fails if f ′(c) = 0 and f ″ (c) = 0. In this case, we go back to
+first derivative test.
+6.1.8
+Working rule for finding absolute maxima and or absolute minima :
+Step 1 : Find all the critical points of f in the given interval.
+Step 2 :  At all these points and at the end points of the interval, calculate the
+values of f.
+Step 3 : Identify the maximum and minimum values of f out of the values
+calculated in step 2. The maximum value will be the absolute maximum
+value of f  and the minimum value will be the absolute minimum
+value of f.
+6.2 Solved Examples
+Short Answer Type (S.A.)
+Example 1 For the curve y = 5x – 2x3, if x increases at the rate of 2 units/sec, then
+how fast is the slope of curve changing when x = 3?
+Solution Slope of curve = dy
+dx = 5 – 6x2
+⇒
+d
+dy
+dt
+dx
+
+
+
+
+
+ = –12x. dx
+dt
+
+120    MATHEMATICS
+= –12 . (3) . (2)
+        = –72 units/sec.
+Thus, slope of curve is decreasing at the rate of 72 units/sec when x is increasing at the
+rate of 2 units/sec.
+Example 2 Water is dripping out from a conical funnel of semi-vertical angle 4
+π at the
+uniform rate of 2 cm2/sec in the surface area, through a tiny hole at the vertex of the
+bottom. When the slant height of cone  is 4 cm, find the rate of decrease of the slant
+height of water.
+Solution If s represents the surface area, then
+d s
+d t = 2cm2 /sec
+s = π r.l = πl . sin 4
+π
+.l =
+2
+2
+l
+π
+Therefore, ds
+dt =
+2
+.
+2
+dl
+l dt
+π
+=
+2
+.dl
+l dt
+π
+when l = 4 cm,
+1
+1
+2
+.2
+ cm/s
+4
+2 .4
+2 2
+dl
+dt =
+=
+=
+π
+π
+π
+.
+Example 3 Find the angle of intersection of the curves y2 = x and x2 = y.
+Solution Solving the given equations, we have y2= x and x2= y ⇒x4 = x  or  x4 – x = 0
+⇒ x (x3 – 1) = 0 ⇒x = 0, x = 1
+Therefore,
+y = 0, y = 1
+i.e. points of intersection are (0, 0) and (1, 1)
+Further y2 = x
+⇒
+2y dy
+dx = 1
+⇒dy
+dx =
+1
+2y
+and
+x2 = y ⇒dy
+dx = 2x.
+
+APPLICATION OF DERIVATIVES    121
+At (0, 0), the slope of the tangent to the curve y2 = x is parallel to y-axis and the
+tangent to the curve x2 = y is parallel to x-axis.
+⇒ angle of intersection = 2
+π
+At (1, 1), slope of the tangent to the curve y2 = x is equal to 1
+2 and that of x2= y is 2.
+tan θ  =
+1
+2– 2
+1 1
++
+ = 3
+4 .
+⇒
+θ = tan–1
+3
+4
+
+
+
+
+
+
+Example 4 Prove that the function f (x) = tanx – 4x is strictly decreasing on
+– ,
+3
+3
+π π
+
+
+
+
+
+.
+Solution f (x) = tan x – 4x ⇒f ′(x) = sec2x – 4
+When –
+3
+π < x < 3
+π , 1 < secx < 2
+Therefore, 1 < sec2x < 4 ⇒ –3 < (sec2x – 4) < 0
+Thus for –
+3
+π < x < 3
+π , f ′(x) < 0
+Hence f is strictly decreasing on
+– ,
+3
+3
+π π
+
+
+
+
+
+.
+Example 5 Determine for which values of x, the function y = x4 –
+3
+4
+3
+x is increasing
+and for which values, it is decreasing.
+Solution y = x4 –
+3
+4
+3
+x
+⇒dy
+dx = 4x3 – 4x2 = 4x2 (x – 1)
+
+122    MATHEMATICS
+Now, dy
+dx = 0 ⇒x = 0, x = 1.
+Since f ′ (x) < 0
+x
+∀∈(– ∞, 0) ∪(0, 1) and f is continuous in (– ∞, 0] and [0, 1].
+Therefore f  is decreasing in (– ∞, 1] and f  is increasing in [1, ∞).
+Note: Here f  is strictly decreasing in (– ∞, 0) ∪(0, 1) and is strictly increasing in
+(1, ∞).
+Example 6 Show that the function f (x) = 4x3 – 18x2 + 27x – 7 has neither maxima
+nor minima.
+Solution f (x) = 4x3 – 18x2 + 27x – 7
+ f ′ (x) = 12x2 – 36x + 27 = 3 (4x2 – 12x + 9) = 3 (2x – 3)2
+f ′ (x) = 0 ⇒x =
+3
+2 (critical point)
+Since f ′ (x) > 0 for all x
+3
+2
+<
+ and for all x > 3
+2
+Hence x =
+3
+2 is a point of inflexion i.e., neither a point of maxima nor a point of minima.
+x =
+3
+2 is the only critical point, and f has neither maxima nor minima.
+Example 7 Using differentials, find the approximate value of
+0.082
+Solution Let f (x) =
+x
+Using f (x + ∆x) f (x) + ∆x . f ′(x), taking x = .09 and ∆x = – 0.008,
+we get f (0.09 – 0.008) =  f (0.09) +  (– 0.008) f ′ (0.09)
+⇒
+0.082 =
+0.09 – 0.008 .
+1
+2 0.09
+
+
+
+
+
+ = 0.3 – 0.008
+0.6
+= 0.3 – 0.0133 = 0.2867.
+
+APPLICATION OF DERIVATIVES    123
+Example 8 Find  the condition for the curves
+2
+2
+2
+2
+–
+x
+y
+a
+b = 1; xy = c2 to intersect
+orthogonally.
+Solution Let the curves intersect at (x1, y1). Therefore,
+2
+2
+2
+2
+–
+x
+y
+a
+b = 1 ⇒
+2
+2
+2
+2
+–
+x
+y dy
+dx
+a
+b
+= 0 ⇒ 
+2
+2
+dy
+b x
+dx
+a y
+=
+⇒ slope of tangent at the point of intersection  (m1) =
+2
+1
+2
+1
+b x
+a y
+Again xy = c2 ⇒
+dy
+x
+y
+dx +
+= 0 ⇒
+–
+dy
+y
+dx
+x
+=
+⇒ m2 =
+1
+1
+y
+x
+−
+ .
+For orthoganality, m1 × m2= – 1 ⇒ 
+2
+2
+b
+a = 1  or a2 – b2 = 0.
+Example 9 Find all the points of local maxima and local minima of the function
+f (x) =
+4
+3
+2
+3
+45
+–
+– 8
+–
+105
+4
+2
+x
+x
+x +
+.
+Solution f ′ (x) = –3x3 – 24x2 – 45x
+= – 3x (x2 + 8x + 15) = – 3x (x + 5) (x + 3)
+f ′  (x) = 0 ⇒x = –5, x = –3, x = 0
+f ″(x) = –9x2 – 48x – 45
+= –3 (3x2 + 16x + 15)
+f ″(0) = – 45 < 0. Therefore, x = 0 is point of local maxima
+f ″(–3) = 18 > 0. Therefore, x = –3 is point of local minima
+f ″(–5) = –30 < 0. Therefore x = –5 is point of local maxima.
+
+124    MATHEMATICS
+Example 10 Show that the local maximum value of
+1
+x
+x
++
+is less than local minimum
+value.
+Solution Let y =
+1
+x
+x
++
+⇒dy
+dx = 1 –
+2
+1
+x ,
+dy
+dx = 0 ⇒x2 = 1 ⇒x = ± 1.
+2
+2
+d y
+dx
+= +
+3
+2
+x
+, therefore
+2
+2
+d y
+dx
+(at x = 1) > 0 and
+2
+2
+d y
+dx
+(at x = –1) < 0.
+Hence local maximum value of y is at x = –1 and the local maximum value = – 2.
+Local minimum value of y is at x = 1 and local minimum value = 2.
+Therefore, local maximum value (–2) is less than local minimum value 2.
+Long Answer Type (L.A.)
+Example 11 Water is dripping out at a steady rate of 1 cu cm/sec through a tiny hole
+at the vertex of the conical vessel, whose axis is vertical. When the slant height of
+water in the vessel is 4 cm, find the rate of decrease of slant height, where the vertical
+angle of the conical vessel is 6
+π .
+Solution
+Given that dv
+dt = 1 cm3/s, where v is the volume of water in the
+conical vessel.
+From the Fig.6.2, l = 4cm, h = l cos 6
+π =
+3
+2 l and r = l sin 6
+π = 2
+l .
+Therefore, v = 1
+3 πr2h =
+2
+3
+3
+3
+3 4
+2
+24
+l
+l
+l
+π
+π
+=
+.
+
+APPLICATION OF DERIVATIVES    125
+2
+3
+8
+dv
+dl
+l
+dt
+dt
+π
+=
+Therefore, 1 =
+3 16.
+8
+dl
+dt
+π
+⇒
+1
+2 3
+dl
+dt =
+π
+cm/s.
+Therefore, the rate of decrease of slant height =
+1
+2 3π cm/s.
+Example 12 Find the equation of all the tangents to the curve y = cos (x + y),
+–2π ≤x ≤ 2π, that are parallel to the line x + 2y = 0.
+Solution Given that y = cos (x + y) ⇒dy
+dx = – sin (x + y) 1 dy
+dx
+
+
++
+
+
+
+
+...(i)
+or
+dy
+dx = –
+(
+)
+(
+)
+sin
+1 sin
+x
+y
+x
+y
++
++
++
+Since tangent is parallel to x + 2y = 0, therefore slope of tangent =
+1
+– 2
+Therefore,
+(
+)
+(
+)
+sin
+– 1 sin
+x
+y
+x
+y
++
++
++
+=
+1
+– 2 ⇒ sin (x + y) = 1
+.... (ii)
+Since
+cos (x + y) = y and sin (x + y) = 1 ⇒ cos2 (x + y) + sin2 (x + y) = y2 + 1
+⇒
+1 = y2 + 1 or y = 0.
+Therefore,  cosx = 0.
+Therefore,  x = (2n + 1) 2
+π , n = 0, ± 1, ± 2...
+
+126    MATHEMATICS
+Thus, x =
+3
+,
+2
+2
+π
+π
+±
+±
+,  but x = 2
+π , x = –3
+2
+π satisfy equation (ii)
+Hence, the points are
+, 0
+2
+π
+
+
+
+
+
+,
+–3 ,0
+2
+π
+
+
+
+
+
+.
+Therefore, equation of tangent at
+, 0
+2
+π
+
+
+
+
+
+ is y =
+1
+– 2
+– 2
+x
+π
+
+
+
+
+
+ or 2x + 4y – π = 0, and
+equation of tangent at
+–3 ,0
+2
+π
+
+
+
+
+
+is y =
+1
+– 2
+3
+2
+x
+π
+
+
++
+
+
+
+
+or 2x + 4y + 3π = 0.
+Example 13 Find the angle of intersection of the curves y2 = 4ax and x2 = 4by.
+Solution Given that y2 = 4ax...(i) and x2 = 4by... (ii). Solving (i) and (ii), we get
+2
+2
+4
+x
+b
+
+
+
+
+
+
+= 4ax ⇒  x4 = 64 ab2 x
+or
+x (x3 – 64 ab2) = 0 ⇒ x = 0,
+1
+2
+3
+3
+4
+x
+a b
+=
+Therefore, the points of intersection are (0, 0) and
+1
+2
+2
+1
+3
+3
+3
+3
+4
+,4
+a b
+a b
+
+
+
+
+
+
+
+
+.
+Again, y2 = 4ax ⇒
+4
+2
+2
+dy
+a
+a
+dx
+y
+y
+=
+=
+and x2 = 4by
+⇒  
+2
+4
+2
+dy
+x
+x
+dx
+b
+b
+=
+=
+Therefore, at (0, 0) the tangent to the curve y2 = 4ax is parallel to y-axis and tangent
+to the curve x2= 4by is parallel to x-axis.
+⇒   Angle between curves = 2
+π
+At
+1
+2
+2
+1
+3
+3
+3
+3
+4
+,4
+a b
+a b
+
+
+
+
+
+
+
+
+, m1(slope of the tangent to the curve (i)) =
+1
+3
+2
+a
+b
+
+
+
+
+
+
+=
+1
+3
+2
+1
+3
+3
+2
+1
+2
+4
+a
+a
+b
+a b
+
+
+=
+
+
+
+, m2(slope of the tangent to the curve (ii)) =
+1
+2
+1
+3
+3
+3
+4
+2
+2
+a b
+a
+b
+b
+
+
+=
+
+
+
+
+
+APPLICATION OF DERIVATIVES    127
+Therefore, tan θ =
+2
+1
+1
+2
+–
+1
+m
+m
+m m
++
+ =
+1
+1
+3
+3
+1
+1
+3
+3
+1
+2
+– 2
+1
+1 2
+2
+a
+a
+b
+b
+a
+a
+b
+b
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
++ 
+
+
+
+
+
+
+
+ =
+1
+1
+3
+3
+2
+2
+3
+3
+3
+.
+2
+a
+b
+a
+b
+
+
++
+
+
+
+
+
+
+Hence, θ = tan–1
+1
+1
+3
+3
+2
+2
+3
+3
+3
+.
+2
+a
+b
+a
+b
+
+
+
+
+
+
+
+
+
+
+
+
++
+
+
+
+
+
+
+
+
+
+
+Example 14
+Show that the equation of normal at any point on the curve
+x = 3cos θ – cos3θ, y =  3sinθ – sin3θ is 4 (y cos3θ – x sin3θ) = 3 sin 4θ.
+Solution
+We have x = 3cos θ – cos3θ
+Therefore,
+dx
+dθ = –3sin θ + 3cos2θ sinθ = – 3sinθ (1 – cos2θ) = –3sin3θ .
+dy
+dθ = 3cos θ – 3sin2θ cosθ =  3cosθ  (1 – sin2θ) = 3cos3θ
+3
+3
+cos
+–
+sin
+dy
+dx
+θ
+=
+θ . Therefore, slope of normal =
+3
+3
+sin
+cos
+θ
++
+θ
+Hence the equation of normal is
+y – (3sinθ – sin3θ) =
+3
+3
+sin
+cos
+θ
+θ [x – (3cosθ – cos3θ)]
+⇒ y cos3θ – 3sinθ cos3θ + sin3θ cos3θ = xsin3θ – 3sin3θ cosθ + sin3θ cos3θ
+⇒ y cos3θ – xsin3θ = 3sinθ cosθ (cos2θ – sin2θ)
+
+128    MATHEMATICS
+     = 3
+2 sin2θ . cos2θ
+     = 3
+4 sin4θ
+or
+4 (ycos3 θ – xsin3 θ) = 3 sin4θ.
+Example 15 Find the maximum and minimum values of
+f (x) = secx + log cos2x, 0 < x < 2π
+Solution  f (x) = secx + 2 log cosx
+Therefore,  f (x) = secx tanx – 2 tanx = tanx (secx –2)
+ f  (x) = 0 ⇒ tanx = 0 or secx = 2 or cosx = 1
+2
+Therefore, possible values of x are x = 0,
+or
+x = π  and
+     x = 3
+π
+or
+x = 5
+3
+π
+Again,
+f ′ (x)  = sec2x (secx –2) + tanx (secx tanx)
+                = sec3x + secx tan2x – 2sec2x
+   = secx (sec2x + tan2x – 2secx). We note that
+f ′ (0) = 1 (1 + 0 – 2) = –1 < 0. Therefore, x = 0 is a point of maxima.
+f ′ (π) = –1 (1 + 0 + 2) = –3 < 0. Therefore, x = π is a point of maxima.
+f ′
+3
+π
+
+
+
+
+
+ = 2 (4 + 3 – 4) = 6 > 0. Therefore, x = 3
+π is a point of minima.
+f ′
+5
+3
+π
+
+
+
+
+
+ = 2 (4 + 3 – 4) = 6 > 0. Therefore, x = 5
+3
+π is a point of minima.
+
+APPLICATION OF DERIVATIVES    129
+Maximum Value of y at x = 0 is
+1 + 0 = 1
+Maximum Value of y at x = π is
+–1 + 0 = –1
+Minimum Value of y at x = 3
+π is
+2 + 2 log 1
+2
+ = 2 (1 – log2)
+Minimum Value of y at x = 5
+3
+π is
+2 + 2 log 1
+2
+ = 2 (1 – log2)
+Example 16 Find the area of greatest rectangle that can be inscribed in an ellipse
+2
+2
+2
+2
+1
+x
+y
+a
+b
++
+= .
+Solution Let ABCD be the rectangle of maximum area with sides AB = 2x and
+BC = 2y, where C (x, y) is a point on the ellipse
+2
+2
+2
+2
+1
+x
+y
+a
+b
++
+= as shown in the Fig.6.3.
+The area A of the rectangle is 4xy i.e. A = 4xy which gives A2 = 16x2y2 = s (say)
+Therefore, s = 16x2
+2
+2
+2
+1–
+.
+x
+b
+a
+
+
+
+
+
+
+ =
+2
+2
+16b
+a
+ (a2x2 – x4)
+⇒
+2
+2
+16
+ds
+b
+dx
+a
+=
+. [2a2x – 4x3].
+Again, ds
+dx = 0 ⇒ x =
+and
+2
+2
+a
+b
+y =
+Now,
+2
+2
+2
+2
+16
+d s
+b
+dx
+a
+=
+[2a2 – 12x2]
+At
+2
+2
+2
+2
+2
+2
+2
+2
+2
+16
+16
+,
+[2
+6
+]
+( 4
+)
+0
+2
+a
+d s
+b
+b
+x
+a
+a
+a
+dx
+a
+a
+=
+=
+−
+=
+−
+<
+
+130    MATHEMATICS
+Thus at x =
+2
+a
+, y =
+2
+b
+, s  is maximum and hence the area A is maximum.
+Maximum area = 4.x.y = 4 .
+2
+a
+.
+2
+b
+= 2ab sq units.
+Example 17 Find the difference between the greatest and least values of the
+function f (x) = sin2x – x, on
+–
+,
+2
+2
+π π
+
+
+
+
+
+.
+Solution f (x) = sin2x – x
+⇒
+f ′(x) = 2 cos2 x – 1
+Therefore, f ′(x) = 0 ⇒ cos2x = 1
+2 ⇒ 2x is
+or
+3
+3
+−π
+π
+⇒x = –
+or
+6
+6
+π
+π
+– 2
+f
+π
+
+
+
+
+
+ = sin (– π) + 2
+2
+π
+π
+=
+– 6
+f
+π
+
+
+
+
+
+ =
+2
+sin – 6
+6
+π
+π
+
++
+
+
+
+
+=
+3
+– 2
+6
+π
++
+6
+f
+π
+
+
+
+
+
+ =
+2
+sin
+–
+6
+6
+π
+π
+
+
+
+
+
+
+=
+3 –
+2
+6
+π
+2
+f
+π
+
+
+
+
+
+ =
+( )
+sin
+– 2
+π
+π
+= – 2
+π
+Clearly, 2
+π is the greatest value and – 2
+π is the least.
+Therefore, difference = 2
+π + 2
+π = π
+
+APPLICATION OF DERIVATIVES    131
+Example 18 An isosceles triangle of vertical angle 2θ is inscribed in a circle of radius
+a. Show that the area of triangle is maximum when θ = 6
+π .
+Solution Let ABC be an isosceles triangle inscribed in the circle with radius a such
+that  AB = AC.
+AD = AO + OD = a + a cos2θ and BC = 2BD = 2a sin2θ (see fig. 16.4)
+Therefore, area of  the triangle ABC i.e. ∆ = 1
+2 BC . AD
+= 1
+2 2a sin2θ . (a + a cos2θ)
+= a2sin2θ (1 + cos2θ)
+⇒
+∆= a2sin2θ + 1
+2 a2 sin4θ
+Therefore, d
+d
+∆
+θ = 2a2cos2θ + 2a2cos4θ
+           = 2a2(cos2θ + cos4θ)
+d
+d
+∆
+θ = 0 ⇒ cos2θ = –cos4θ = cos (π – 4θ)
+Therefore, 2θ = π – 4θ ⇒θ = 6
+π
+2
+2
+d
+d
+∆
+θ = 2a2 (–2sin2θ – 4sin4θ) < 0 (at θ = 6
+π ).
+Therefore, Area of triangle is maximum when θ = 6
+π .
+
+132    MATHEMATICS
+Objective Type Questions
+Choose the correct answer from the given four options in each of the following Examples
+19 to 23.
+Example 19 The abscissa of the point on the curve 3y = 6x – 5x3, the normal at which
+passes through origin is:
+(A) 1
+(B) 1
+3
+(C) 2
+(D) 1
+2
+Solution Let (x1, y1) be the point on the given curve 3y = 6x – 5x3 at which the normal
+passes through the origin. Then we have
+1
+1
+2
+1
+(
+,
+)
+2 – 5
+x y
+dy
+x
+dx
+
+
+=
+
+
+
+
+. Again the equation of
+the normal at (x1, y1) passing through the origin gives
+2
+1
+1
+2
+1
+1
+–
+–3
+2 –5
+6 –5
+x
+x
+y
+x
+=
+=
+.
+Since x1 = 1 satisfies the equation, therefore, Correct answer is (A).
+Example 20 The two curves x3 – 3xy2 + 2 = 0 and 3x2y – y3 = 2
+(A) touch each other
+(B) cut at right angle
+(C) cut at an angle 3
+π
+(D) cut at an angle 4
+π
+Solution From first equation of the curve, we have 3x2 – 3y2 – 6xy dy
+dx = 0
+⇒dy
+dx =
+2
+2
+–
+2
+x
+y
+xy
+= (m1) say and second equation of the curve gives
+6xy + 3x2 dy
+dx – 3y2 dy
+dx = 0
+⇒
+dy
+dx =
+2
+2
+–2
+–
+xy
+x
+y = (m2) say
+Since   m1 . m2 = –1. Therefore, correct answer is (B).
+
+APPLICATION OF DERIVATIVES    133
+Example 21 The tangent to the curve given by x = et . cost, y = et . sint at t = 4
+π makes
+with x-axis an  angle:
+(A) 0
+(B) 4
+π
+(C) 3
+π
+(D) 2
+π
+Solution dx
+dt = – et . sint + etcost, dy
+dt = etcost + etsint
+Therefore,
+4
+t
+dy
+dx
+π
+=
+
+
+
+
+
+
+=
+cos
+sin
+cos – sin
+t
+t
+t
+t
++
+=
+2
+0 and hence the correct answer is (D).
+Example 22 The equation of the normal to the curve y = sinx at (0, 0) is:
+(A) x = 0
+(B) y = 0
+(C) x + y = 0
+        (D) x – y = 0
+Solution dy
+dx = cosx. Therefore, slope of normal =
+0
+–1
+cos
+x
+x
+=
+
+
+
+
+
+
+= –1. Hence the equation
+of normal is y – 0 = –1(x – 0) or x + y = 0
+Therefore, correct answer is (C).
+Example 23 The point on the curve y2 = x, where the tangent makes an angle of
+4
+π with x-axis is
+(A)
+1
+,
+2 4
+1
+
+
+
+
+
+
+(B)
+1
+,
+4 2
+1
+
+
+
+
+
+
+(C) (4, 2)
+(D) (1, 1)
+Solution
+1
+2
+dy
+dx
+y
+=
+= tan 4
+π = 1 ⇒y = 1
+2 ⇒x = 4
+1
+Therefore, correct answer is B.
+
+134    MATHEMATICS
+Fill in the blanks in each of the following Examples 24 to 29.
+Example 24 The values of a for which y = x2 + ax + 25 touches the axis of x
+are______.
+Solution
+0
+2
+0
+dy
+x
+a
+dx =
+⇒
++ =
+i.e.
+x =
+2
+a
+−
+,
+Therefore,
+2
+25
+0
+4
+2
+a
+a
+a
+
++
+−
++
+=
+
+
+
+
+⇒
+a = ± 10
+Hence, the values of a are ± 10.
+Example 25 If f (x) =
+2
+1
+4
+2
+1
+x
+x
++
++ , then its maximum value is _______.
+Solution  For f  to be maximum, 4x2 + 2x + 1 should be minimum i.e.
+4x2 + 2x + 1  = 4 (x + 1
+4 )2 +
+1
+1
+4
+
+
+−
+
+
+
+giving the minimum value of 4x2+ 2x + 1 = 3
+4 .
+Hence maximum value of f = 4
+3 .
+Example 26
+Let f have second deriative at c such that f ′(c) = 0 and
+f″(c) > 0, then c is a point of ______.
+Solution  Local minima.
+Example 27 Minimum value of f if f (x) = sinx in
+– ,
+2
+2
+π π
+
+
+
+
+
+is _____.
+Solution –1
+Example 28 The maximum value of sinx + cosx is _____.
+Solution
+2 .
+
+APPLICATION OF DERIVATIVES    135
+Example 29 The rate of change of volume of a sphere with respect to its surface
+area, when the radius is 2 cm, is______.
+Solution 1 cm3/cm2
+v =
+3
+2
+4
+4
+3
+dv
+r
+r
+dr
+π
+⇒
+= π
+, s =
+2
+4
+ds
+r
+dr
+π
+⇒
+ = 8
+2
+dv
+r
+r
+ds
+π ⇒
+=
+= 1 at r = 2.
+6.3  EXERCISE
+Short Answer (S.A.)
+1.
+A spherical ball of salt is dissolving in water in such a manner that the rate of
+decrease of the volume at any instant is propotional to the surface. Prove that
+the radius is decreasing at a constant rate.
+2.
+If the area of a circle increases at a uniform rate, then prove that perimeter
+varies inversely as the radius.
+3.
+A kite is moving horizontally at a height of 151.5 meters. If the speed of kite is
+10 m/s, how fast is the string being let out; when the kite is 250 m away from
+the boy who is flying the kite? The height of boy is 1.5 m.
+4.
+Two  men A and B start with velocities v at the same time from the junction of
+two roads inclined at 45° to each other. If they travel by different roads, find
+the rate at which they are being seperated..
+5.
+Find an angle θ, 0 < θ < 2
+, which increases twice as fast as its sine.
+6.
+Find the approximate value of (1.999)5.
+7.
+Find the approximate volume of metal in a hollow spherical shell whose internal
+and external radii are 3 cm and 3.0005 cm, respectively.
+8.
+A man, 2m tall, walks at the rate of
+2
+13 m/s towards a street light which is
+1
+53 m above the ground. At what rate is the tip of his shadow moving? At what
+
+136    MATHEMATICS
+rate is the length of the shadow changing when he is
+1
+33 m from the base of
+the light?
+9.
+A swimming pool is to be drained for cleaning. If L represents the number of
+litres of water in the pool t seconds after the pool has been plugged off to drain
+and L = 200 (10 – t)2. How fast is the water running out at the end of 5
+seconds? What is the average rate at which the water flows out during the
+first 5 seconds?
+10.
+The volume of a cube increases at a constant rate. Prove that the increase in
+its surface area varies inversely as the length of the side.
+11.
+x and y are the sides of two squares such that y = x – x2 . Find the rate of
+change of the area of second square with respect to the area of first square.
+12.
+Find the condition that the curves 2x = y2 and 2xy = k intersect orthogonally.
+13.
+Prove that the curves xy = 4 and x2 + y2 = 8 touch each other.
+14.
+Find the co-ordinates of the point on the curve
++
+x
+y = 4 at which tangent
+is equally inclined to the axes.
+15.
+Find the angle of intersection of the curves y = 4 – x2 and y = x2.
+16.
+Prove that the curves y2 = 4x and x2 + y2 – 6x + 1 = 0 touch each other at the
+point (1, 2).
+17.
+Find the equation of the normal lines to the curve 3x2 – y2 = 8 which are
+parallel to the line x + 3y = 4.
+18.
+At what points on the curve x2 + y2 – 2x – 4y + 1 = 0, the tangents are parallel
+to the y-axis?
+19.
+Show that the line
++
+x
+y
+a
+b = 1, touches the curve y = b .
+– x
+a
+e
+at the point where
+the curve intersects the axis of y.
+20.
+Show that f (x) = 2x + cot–1x + log (
+)
+2
+1 x
+x
++
+−
+is increasing in R.
+
+APPLICATION OF DERIVATIVES    137
+21.
+Show that for a ≥1, f (x) =
+3 sinx – cosx – 2ax + b is decreasing in R.
+22.
+Show that f (x) = tan–1(sinx + cosx) is an increasing function in
+0, 4
+
+
+
+
+
+
+.
+23.
+At what point, the slope of the curve y = – x3 + 3x2 + 9x – 27 is maximum?
+Also find the maximum slope.
+24.
+Prove that f (x) = sinx +
+3 cosx has maximum value at x = 6
+.
+Long Answer (L.A.)
+25.
+If the sum of the lengths of the hypotenuse and a side of a right angled triangle
+is given, show that the area of the triangle is maximum when the angle between
+them is 3
+.
+26.
+Find the points of local maxima, local minima and the points of inflection of the
+function f (x) = x5 – 5x4 + 5x3 – 1.  Also find the corresponding local maximum
+and local minimum values.
+27.
+A telephone company in a town has 500 subscribers on its list and collects
+fixed charges of Rs 300/- per subscriber per year. The company proposes to
+increase the annual subscription and it is believed that for every increase of
+Re 1/- one subscriber will discontinue the service. Find what increase will
+bring maximum profit?
+28.
+If the straight line x cosα + y sinα = p touches the curve
+2
+2
+2
+2
++
+x
+y
+a
+b = 1, then
+prove that a2 cos2α + b2 sin2α = p2.
+29.
+An open box with square base is to be made of a given quantity of card board
+of area c2. Show that the maximum volume of the box is
+3
+6 3
+c
+ cubic units.
+30.
+Find the dimensions of the rectangle of perimeter 36 cm which will sweep out
+a volume as large as possible, when revolved about one of its sides. Also find
+the maximum volume.
+
+138    MATHEMATICS
+31.
+If the sum of the surface areas of cube and a sphere is constant, what is the
+ratio of an edge of the cube to the diameter of the sphere, when the sum of
+their volumes is minimum?
+32.
+AB is a diameter of a circle and C is any point on the circle. Show that the
+area of ∆ ABC is maximum, when it is isosceles.
+33.
+A metal box with a square base and vertical sides is to contain 1024 cm3. The
+material for the top and bottom costs Rs 5/cm2 and the material for the sides
+costs Rs 2.50/cm2 . Find the least cost of the box.
+34.
+The sum of the surface areas of a rectangular parallelopiped with sides x, 2x
+and 3
+x and a sphere is given to be constant. Prove that the sum of their volumes
+is minimum, if x is equal to three times the radius of the sphere. Also find the
+minimum value of the sum of their volumes.
+Objective Type Questions
+Choose the correct answer from the given four options in each of the following questions
+35 to 39:
+35.
+The sides of an equilateral triangle are increasing at the rate of 2 cm/sec. The
+rate at which the area increases, when side is 10 cm is:
+(A) 10 cm2/s
+(B)
+3 cm2/s
+(C) 10
+3 cm2/s
+(D) 10
+3 cm2/s
+36.
+A ladder, 5 meter long, standing on a horizontal floor, leans against a vertical
+wall. If the top of the ladder slides downwards at the rate of 10 cm/sec, then
+the rate at which the angle between the floor and the ladder is decreasing
+when lower end of ladder is 2 metres from the wall is:
+(A) 1
+10 radian/sec
+(B) 1
+20 radian/sec
+(C) 20 radian/sec
+(D) 10 radian/sec
+37.
+The curve y =
+1
+5
+x has at (0, 0)
+
+APPLICATION OF DERIVATIVES    139
+(A) a vertical tangent (parallel to y-axis)
+(B) a horizontal tangent (parallel to x-axis)
+(C) an oblique tangent
+(D) no tangent
+38.
+The equation of normal to the curve 3x2 – y2 = 8 which is parallel to the line
+x + 3y = 8 is
+(A) 3x – y = 8
+(B) 3x + y + 8 = 0
+(C) x + 3y ± 8 = 0
+(D) x + 3y = 0
+39.
+If the curve ay + x2 = 7  and x3 = y, cut orthogonally at (1, 1), then the value of
+a is:
+(A) 1
+(B) 0
+(C) – 6
+(D) .6
+40.
+If y = x4 – 10 and if x changes from 2 to 1.99, what is the change in y
+(A) .32
+(B) .032
+(C) 5.68
+(D) 5.968
+41.
+The equation of tangent to the curve y (1 + x2) = 2 – x, where it crosses x-axis
+is:
+(A) x + 5y = 2
+(B) x – 5y = 2
+(C) 5x – y = 2
+(D) 5x + y = 2
+42.
+The points at which the tangents to the curve y = x3 – 12x + 18 are parallel to
+x-axis are:
+(A) (2, –2), (–2, –34)
+(B) (2, 34), (–2, 0)
+(C) (0, 34), (–2, 0)
+(D) (2, 2), (–2, 34)
+43.
+The tangent to the curve y = e2x at the point (0, 1) meets x-axis at:
+(A) (0, 1)
+(B)
+1
+–
+,0
+2
+
+
+
+
+
+
+(C) (2, 0)
+(D) (0, 2)
+44.
+The slope of tangent to the curve x = t2 + 3t – 8, y = 2t2 – 2t – 5 at the point
+(2, –1) is:
+
+140    MATHEMATICS
+(A) 22
+7
+(B) 6
+7
+(C) –6
+7
+(D) – 6
+45.
+The two curves x3 – 3xy2+ 2 = 0 and 3x2y – y3 – 2 = 0 intersect at an angle of
+(A) 4
+
+(B) 3
+
+(C) 2
+
+(D) 6
+
+46.
+The interval on which the function f (x) = 2x3 + 9x2 + 12x – 1 is decreasing is:
+(A) [–1, ∞)
+(B) [–2, –1]
+(C)
+(– ∞, –2]
+(D) [–1, 1]
+47.
+Let the f : R →R be defined by f (x) = 2x + cosx, then f :
+(A) has a minimum at x = π
+(B) has a maximum, at x = 0
+(C) is a decreasing function
+(D) is an increasing function
+48.
+y = x (x – 3)2 decreases for the values of x given by :
+(A) 1 < x < 3
+(B) x < 0
+(C) x > 0
+(D) 0 < x < 3
+2
+49.
+The function f (x) = 4 sin3x – 6 sin2x + 12 sinx + 100 is strictly
+(A) increasing in
+3π
+π, 2
+
+
+
+
+
+
+(B) decreasing in
+π , π
+2
+
+
+
+
+
+
+(C) decreasing in
+–
+,
+2
+2
+
+
+
+
+
+
+
+(D) decreasing in
+0, 2
+
+
+
+
+
+
+
+50.
+Which of the following functions is decreasing on
+0, 2
+
+
+
+
+
+
+
+(A) sin2x
+(B) tanx
+(C) cosx
+(D) cos 3x
+51.
+The function f (x) = tanx – x
+(A) always increases
+(B) always decreases
+(C) never increases
+(D) sometimes increases and sometimes
+      decreases.
+
+APPLICATION OF DERIVATIVES    141
+52.
+If x is real, the minimum value of x2 – 8x + 17 is
+(A) –1
+(B) 0
+(C) 1
+(D) 2
+53.
+The smallest value of the polynomial x3 – 18x2 + 96x in [0, 9] is
+(A) 126
+(B) 0
+(C)
+135
+(D) 160
+54.
+The function f (x) = 2x3 – 3x2 – 12x + 4, has
+(A) two points of local maximum
+(B) two points of local minimum
+(C) one maxima and one minima
+(D) no maxima or minima
+55.
+The maximum value of sin x . cos x is
+(A) 1
+4
+(B) 1
+2
+(C)
+2
+(D) 2 2
+56.
+At x = 5
+6
+, f (x) = 2 sin3x + 3 cos3x is:
+(A) maximum
+(B) minimum
+(C) zero
+(D) neither maximum nor minimum.
+57.
+Maximum slope of the curve y = –x3 + 3x2 + 9x – 27 is:
+(A) 0
+(B) 12
+(C) 16
+(D) 32
+58.
+f (x) = xxhas a stationary point at
+(A) x = e
+(B) x = 1
+e
+(C) x = 1
+(D) x =
+e
+59.
+The maximum value of
+1
+
+
+
+
+
+
+x
+x
+is:
+(A) e
+(B) ee
+(C)
+1
+ee
+(D)
+1
+1
+
+
+
+e
+e
+
+142    MATHEMATICS
+Fill in the blanks in each of the following Exercises 60 to 64:
+60.
+The curves y = 4x2 + 2x – 8 and y = x3 – x + 13 touch each other at the
+point_____.
+61.
+The equation of normal to the curve y = tanx at (0, 0) is ________.
+62.
+The values of a for which the function f (x) = sinx – ax + b increases on R are
+______.
+63.
+The function f (x) =
+2
+4
+2
+–1
+x
+x
+, x > 0, decreases in the interval _______.
+64.
+The least value of the function f (x) = ax + b
+x (a > 0, b > 0, x > 0) is ______.

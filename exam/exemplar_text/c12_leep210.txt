@@ -1,0 +1,2899 @@
+10.1 Overview
+10.1.1 A quantity that has magnitude as well as direction is called a vector.
+10.1.2 The unit vector in the direction of a is given by |
+|
+a
+a
+
+ and is represented by a .
+10.1.3 Position vector of a point P (x, y, z) is given as
+ˆ
+ˆ
+ˆ
+OP
+xi
+y j z k
+=
++
++
+
+ and its
+magnitude as
+2
+2
+2
+| OP |
+x
+y
+z
+=
++
++
+
+, where O is the origin.
+10.1.4 The scalar components of a vector are its direction ratios, and represent its
+projections along the respective axes.
+10.1.5 The magnitude r, direction ratios (a, b, c) and direction cosines (l, m, n) of any
+vector are related as:
+,
+,
+a
+b
+c
+l
+m
+n
+r
+r
+r
+=
+=
+=
+.
+10.1.6 The sum of the vectors representing the three sides of a triangle taken in order is0
+
+10.1.7 The triangle law of vector addition states that “If two vectors are represented
+by two sides of a triangle taken in order, then their sum or resultant is given by the third
+side taken in opposite order”.
+10.1.8 Scalar multiplication
+If a is a given vector and λ a scalar, then λ ais a vector whose magnitude is |λ a| = |λ|
+|a|. The direction of λ a is same as that of a if λ is positive and, opposite to that of aif
+λ is negative.
+Chapter 10
+VECTOR  ALGEBRA
+
+VECTOR ALGEBRA    205
+10.1.9 Vector joining two points
+If P1 (x1, y1,z1) and P2 (x2, y2,z2) are any two points, then
+1
+2
+2
+1
+2
+1
+2
+1 ˆ
+ˆ
+ˆ
+P P
+(
+)
+(
+)
+(
+)
+x
+x
+i
+y
+y
+j
+z
+z k
+=
+−
++
+−
++
+−
+
+2
+2
+2
+1
+2
+2
+1
+2
+1
+2
+1
+| P P |
+(
+)
+(
+)
+(
+)
+x
+x
+y
+y
+z
+z
+=
+−
++
+−
++
+−
+
+10.1.10 Section formula
+The position vector of a point R dividing the line segment joining the points P and Q
+whose position vectors are a and b
+
+(i)
+in the ratio m : n internally, is given by
+na
+mb
+m
+n
++
++
+
+
+(ii)
+in the ratio m : n externally, is given by
+–
+–
+mb
+na
+m
+n
+
+
+10.1.11 Projection of aalong b
+
+ is
+.
+| |
+a b
+b
+
+
+
+and the Projection vector of
+aalong b
+
+is
+.
+|
+|
+a b
+b
+
+
+
+
+
+
+
+
+
+
+b.
+10.1.12 Scalar or dot product
+The scalar or dot product of two given vectors a and b having an angle θ between
+them is defined as
+a.b
+
+= | a| |b
+
+| cos θ
+10.1.13 Vector or cross product
+The cross product of two vectors aand b
+
+ having angle θ between them is given as
+a × b
+
+ = | a| |b
+
+| sin θ ˆn,
+
+206    MATHEMATICS
+where ˆn is a unit vector perpendicular to the plane containing a and b
+
+ and a,b
+
+, ˆn
+form a right handed system.
+10.1.14  If a =
+1
+2
+3 ˆ
+ˆ
+ˆ
+a i
+a j
+a k
++
++
+and b
+
+=
+1
+2
+3 ˆ
+ˆ
+ˆ
+b i
+b j
+b k
++
++
+ are two vectors and λ is
+any scalar, then
+a+ b
+
+=
+1
+1
+2
+2
+3
+3 ˆ
+ˆ
+ˆ
+(
+)
+(
+)
+(
+)
+a
+b i
+a
+b
+j
+a
+b k
++
++
++
++
++
+λ a=
+1
+2
+3
+ˆ
+ˆ
+ˆ
+(λ 
+)
+(λ 
+)
+(λ 
+)
+a i
+a
+j
+a
+k
++
++
+a.b
+
+= a1 b1+ a2 b2 + a3 b3
+a×b
+
+=
+1
+1
+1
+2
+2
+2
+ˆ
+ˆ
+ˆ
+i
+j
+k
+a
+b
+c
+a
+b
+c
+ = (b1c2 – b2c1) ˆi + (a2c1 – c1c2) ˆj + (a1bb – a2b1) ˆk
+Angle between two vectors aand b
+
+is given by
+cos θ =
+.
+|
+| | |
+a b
+a
+b
+
+
+
+
+=
+1
+1
+2
+2
+3
+3
+2
+2
+2
+2
+2
+2
+1
+2
+3
+1
+2
+3
+a b
+a b
+a b
+a
+a
+a
+b
+b
+b
++
++
++
++
++
++
+10.2  Solved Examples
+Short Answer (S.A.)
+Example 1 Find the unit vector in the direction of the sum of the vectors
+a=
+ˆ
+ˆ
+ˆ
+2
+2
+i
+j
+k
+−
++
+ and b
+
+= –
+ˆ
+ˆ
+ˆ
+3
+i
+j
+k
++
++
+.
+Solution Let c denote the sum of a and b
+
+. We have
+c =
+ˆ
+ˆ
+ˆ
+ˆ
+ˆ
+ˆ
+(2
+2
+)
+(
+3 )
+i
+j
+k
+i
+j
+k
+−
++
++ −+
++
+ =
+ˆ
+ˆ
+5
+i
+k
++
+Now
+2
+2
+|
+|
+1
+5
+26
+c =
++
+=
+
+.
+
+VECTOR ALGEBRA    207
+Thus, the required unit vector is
+
+(
+)
+
+1
+1
+5
+5
+26
+26
+26
+c
+c
+i
+k
+i
+k
+c
+=
+=
++
+=
++
+
+
+
+
+
+.
+Example 2 Find a vector of magnitude 11 in the direction opposite to that of PQ
+,
+where P and Q are the points (1, 3, 2) and (–1, 0, 8), respetively.
+Solution The vector with initial point P (1, 3, 2) and terminal point Q (–1, 0, 8) is given by
+PQ
+= (– 1 – 1) ˆi + (0 – 3) ˆj + (8 – 2) ˆk = – 2 ˆi – 3 ˆj + 6 ˆk
+Thus
+Q P
+
+= – PQ
+
+ =
+ˆ
+ˆ
+ˆ
+2
+3
+6
+i
+j
+k
++
+−
+2
+2
+2
+|
+|
+2
+3
+(–6)
+4
+9
+36
+49
+7
+QP
+⇒
+=
++
++
+=
++
++
+=
+=
+
+Therefore, unit vector in the direction of QP
+
+ is given by
+
+ˆ
+ˆ
+ˆ
+2
+3
+6
+Q P
+QP
+7
+| 
+|
+Q P
+i
+j
+k
++
+−
+=
+=
+
+
+Hence, the required vector of magnitude 11 in direction of QP
+
+ is
+11 
+QP = 11
+ˆ
+ˆ
+ˆ
+2
+3
+6
+7
+i
+j
+k
+
+
++
+−
+
+
+
+ = 22
+33
+66 ˆ
+ˆ
+ˆ –
+7
+7
+7
+i
+j
+k
++
+.
+Example 3 Find the position vector of a point R which divides the line joining the two
+points P and Q with position vectors
+2
+O P
+a
+b
+=
++
+
+
+
+and
+– 2
+OQ
+a
+b
+=
+
+
+
+,  respectively,
+in the ratio 1:2, (i) internally and (ii) externally.
+Solution (i) The position vector of the point R dividing the join of P and Q internally in
+the ratio 1:2 is given by
+2(2
+)
+1(
+– 2 )
+5
+OR
+1
+2
+3
+a
+a
+a
+b
+b
++
++
+=
+=
++
+
+
+
+
+
+
+.
+
+208    MATHEMATICS
+(ii)
+The position vector of the point R′ dividing the join of P and Q in the ratio
+1 : 2 externally is given by
+2(2
+)
+1(
+2 )
+3
+4
+OR
+2
+1
+a
+a
+b
+b
+a
+b
++
+−
+−
+=
+=
++
+′
+−
+
+
+
+
+.
+Example 4 If the points (–1, –1, 2), (2,m, 5) and (3,11, 6) are collinear, find the value ofm.
+Solution Let the given points be A (–1, –1, 2), B (2, m, 5) and C (3, 11, 6). Then
+ˆ
+ˆ
+ˆ
+A B
+(2
+1)
+(
+1)
+(5 – 2)
+i
+m
+j
+k
+=
++
++
++
++
+
+ =
+ˆ
+ˆ
+ˆ
+3
+(
+1)
+3
+i
+m
+j
+k
++
++
++
+and
+ˆ
+ˆ
+ˆ
+A C
+(3 1)
+(11 1)
+(6 2)
+i
+j
+k
+=
++
++
++
++
+−
+
+   =
+ˆ
+ˆ
+ˆ
+4
+12
+4
+i
+j
+k
++
++
+.
+Since A, B, C, are collinear, we have AB
+
+ = λ A C
+, i.e.,
+(
+ˆ
+ˆ
+ˆ
+ˆ
+ˆ
+ˆ
+3
+(
+1)
+3 )
+λ(4 +12 +4 )
+i
+m
+j
+k
+i
+j
+k
++
++
++
+=
+⇒
+ 3 = 4 λ  and m + 1 = 12 λ
+Therefore
+m = 8.
+Example 5  Find a vector r
+ of magnitude 3 2 units which makes an angle of π
+4 and
+π
+2  with y and z - axes, respectively.
+Solution Here m =
+π
+1
+cos 4
+2
+=
+   and n = cos
+π
+2 = 0.
+Therefore,
+l2 + m2 + n2 = 1
+  gives
+l2 +
+1
+2 + 0   = 1
+⇒
+l   = ±
+1
+2
+
+VECTOR ALGEBRA    209
+Hence, the required vector r
+= 3 2
+ˆ
+ˆ
+ˆ
+(
+)
+li
+m j
+nk
++
++
+ is given by
+r
+=3 2
+1
+1
+ˆ
+ˆ
+ˆ
+(
+0 )
+2
+2
+i
+j
+k
+±
++
++
+ = r
+=
+ˆ
+ˆ
+3
+3
+i
+j
+±
++
+.
+Example 6 If
+ˆ
+ˆ
+ˆ
+2
+,
+a
+i
+j
+k
+=
+−
++
+
+b
+ = ˆi + ˆj –
+ˆ
+2k and c
+= ˆi +
+ˆ
+3j – ˆk , find λ such that
+a
+is perpendicular to
+b
+c
++
+
+
+
+.
+Solution
+We have
+λ b
+ + c = λ  ( ˆi + ˆj – 2 ˆk ) + ( ˆi + 3 ˆj – ˆk )
+  = ( λ + 1) ˆi + (λ + 3 ) ˆj – (2λ + 1) ˆk
+Since a⊥ (λ b
+ + c), a .(λ b
+ + c) = 0
+⇒ (2 ˆi – ˆj + ˆk ) . [( λ + 1) ˆi + (λ + 3) ˆj – (2λ + 1) ˆk ] = 0
+⇒ 2 (λ + 1) – (λ + 3)  – (2λ + 1) = 0
+⇒λ = – 2.
+Example 7 Find all vectors of magnitude 10 3 that are perpendicular to the plane
+of
+ˆ
+ˆ
+ˆ
+2
+i
+j
+k
++
++
+ and
+ˆ
+ˆ
+ˆ
+3
+4
+i
+j
+k
+−+
++
+.
+Solution Let a=
+ˆ
+ˆ
+ˆ
+2
+i
+j
+k
++
++
+ and b
+ =
+ˆ
+ˆ
+ˆ
+3
+4
+i
+j
+k
+−+
++
+. Then
+ˆ
+ˆ
+ˆ
+ˆ
+ˆ
+ˆ
+1
+2
+1
+(8 3)
+(4 1)
+(3 2)
+–1
+3
+4
+i
+j
+k
+a
+b
+i
+j
+k
+×
+=
+=
+−
+−
++
++
++
+
+
+  = 5 ˆi – 5 ˆj + 5 ˆk
+⇒
+2
+2
+2
+2
+(5)
+( 5)
+(5)
+3(5)
+5 3
+a
+b
+×
+=
++ −
++
+=
+=
+
+
+.
+
+210    MATHEMATICS
+Therefore, unit vector perpendicular to the plane of a and b
+is given by
+ˆ
+ˆ
+ˆ
+5
+5
+5
+5 3
+a
+b
+i
+j
+k
+a
+b
+×
+−
++
+=
+×
+
+
+
+
+Hence, vectors of magnitude of 10 3 that are perpendicular to plane of a and b
+
+are
+ˆ
+ˆ
+ˆ
+5
+5
+5
+10 3
+5 3
+i
+j
+k
+
+
+−
++
+±
+
+
+
+, i.e.,
+ˆ
+ˆ
+ˆ
+10(
+)
+i
+j
+k
+±
+−+
+.
+Long Answer (L.A.)
+Example 8 Using vectors, prove that cos (A – B) = cosA cosB + sinA sinB.
+Solution Let 
+OP and 
+OQ   be unit vectors making angles A and B, respectively, with
+positive direction of x-axis. Then ∠QOP = A – B [Fig. 10.1]
+We know 
+OP  =
+ˆ
+ˆ
+OM + MP
+cosA + sin A
+i
+j
+=
+
+
+and 
+OQ =
+ˆ
+ˆ
+ON + NQ
+cosB + sinB.
+i
+j
+=
+
+
+By definition 
+
+(
+)
+OP. OQ
+OP OQ cos A-B
+=
+ = cos (A – B)
+... (1)
+
+
+(
+)
+OP
+1
+OQ
+= =
+
+In terms of components, we have
+
+OP. OQ = ˆ
+ˆ
+ˆ
+ˆ
+( cosA
+sin A).( cosB
+sin B)
+i
+j
+i
+j
++
++
+= cosA cosB + sinA sinB
+... (2)
+From (1) and (2), we get
+cos (A – B) = cosA cosB + sinA sinB.
+
+VECTOR ALGEBRA    211
+Example  9 Prove that in a ∆ ABC, sin A
+sin B
+sinC
+a
+b
+c
+=
+=
+, where a, b, c represent the
+magnitudes of the sides opposite to vertices A, B, C, respectively.
+Solution Let the three sides of the triangle BC, CA and AB be represented by
+, and
+a b
+c
+
+
+, respectively [Fig. 10.2].
+We have
+0
+a b c
++ + =
+
+
+
+. i.e., a
+b
+c
++
+= −
+
+
+
+which pre cross multiplying by a, and
+post cross multiplying by b
+, gives
+a b
+c
+a
+× = ×
+
+
+
+
+and
+a
+b
+b
+c
+×
+=
+×
+
+
+
+
+respectively. Therefore,
+a
+b
+b
+c
+c
+a
+×
+=
+× = ×
+
+
+
+
+
+
+⇒
+a
+b
+b
+c
+c
+a
+×
+=
+×
+=
+×
+
+
+
+
+
+
+⇒
+sin(
+– C)
+sin(
+– A)
+sin(
+– B)
+a b
+b c
+c a
+π
+=
+π
+=
+π
+
+
+
+
+
+⇒
+ab sin C = bc sinA = ca sinB
+Dividing by abc, we get
+sinC
+sin A
+sin B
+c
+a
+b
+=
+=
+ i.e. sin A
+sin B
+sinC
+a
+b
+c
+=
+=
+Objective Type Questions
+Choose the correct answer from the given four options in each of the Examples 10 to 21.
+Example 10 The  magnitude of the vector
+ˆ
+ˆ
+ˆ
+6
+2
+3
+i
+j
+k
++
++
+ is
+
+212    MATHEMATICS
+(A)
+5
+(B)
+7
+(C)
+12
+(D)
+1
+Solution (B) is the correct answer.
+Example 11 The  position vector of the point which divides the join of points with
+position vectors a
+b
++
+
+
+and 2a
+b
+−
+
+
+in the ratio 1 : 2 is
+(A)
+3
+2
+3
+a
+b
++
+
+
+(B)
+a
+(C)
+5
+3
+a
+b
+−
+
+
+(D) 4
+3
+a
+b
++
+
+
+Solution (D) is the correct answer. Applying section formula the position vector of
+the required point is
+2(
+) 1(2
+)
+4
+2 1
+3
+a
+b
+a
+b
+a
+b
++
++
+−
++
+=
++
+
+
+
+
+
+
+Example 12 The  vector with initial point P (2, –3, 5) and terminal point Q(3, –4, 7) is
+(A)
+ˆ
+ˆ
+ˆ
+2
+i
+j
+k
+−+
+(B)
+ˆ
+ˆ
+ˆ
+5
+7
+12
+i
+j
+k
+−
++
+(C)
+ˆ
+ˆ
+ˆ
+2
+i
+j
+k
+−+ −
+(D)
+None of these
+Solution (A) is the correct answer.
+Example 13 The  angle between the vectors ˆ
+ˆ
+i
+j
+−
+ and
+ˆ
+ˆj
+k
+−
+ is
+(A)
+3
+π
+(B)
+2
+3
+π
+(C)
+3
+−π
+(D)
+5
+6
+π
+Solution (B) is the correct answer. Apply the formula cosθ = 
+.
+.
+a b
+a b
+
+
+
+
+.
+Example 14 The value of λ  for which the two vectors
+ˆ
+ˆ
+ˆ
+2
+2
+i
+j
+k
+−+
+  and
+ˆ
+ˆ
+ˆ
+3i
+j
+k
++λ +
+are perpendicular is
+(A)
+2
+(B)
+4
+(C)
+6
+(D)
+8
+Solution (D) is the correct answer.
+
+VECTOR ALGEBRA    213
+Example 15 The area of the parallelogram whose adjacent sides are
+ˆ
+ˆi
+k
++
+ and
+ˆ
+ˆ
+ˆ
+2i
+j
+k
++ +
+ is
+(A)
+2
+(B)
+3
+(C)
+3
+(D)
+4
+Solution (B) is the correct answer. Area of the parallelogram whose adjacent sides
+are
+and
+a
+b
+
+
+ is
+ˆ
+a b
+×
+
+.
+Example 16 If a= 8,
+3
+b =
+
+ and
+12
+a
+b
+×
+=
+
+
+, then value of
+.
+a b
+
+
+ is
+(A)
+6 3
+(B)
+8 3
+(C)
+12 3
+(D)
+None of these
+Solution (C) is the correct answer. Using the formula
+.
+a
+b
+a b
+×
+=
+
+
+
+
+|sinθ|, we get
+6
+π
+θ=±
+.
+Therefore, .
+a b
+
+
+ =
+.
+cos
+a b
+θ
+
+
+ = 8 × 3 ×
+3
+2 = 12 3 .
+Example 17 The  2 vectors
+ˆ
+ˆ
+ˆ
+ˆ
+ˆ
+and 3
+4
+j
+k
+i
+j
+k
++
+−+
+ represents the two sides AB and
+AC, respectively of a ∆ABC. The length of the median through A is
+(A)
+34
+2
+(B)
+48
+2
+(C)
+18
+(D)
+None of these
+Solution (A) is the correct answer. Median AD
+
+ is given by
+1
+34
+ˆ
+ˆ
+ˆ
+AD
+3
+5
+2
+2
+i
+j
+k
+=
++ +
+=
+
+Example 18 The projection of vector
+ˆ
+ˆ
+ˆ
+2
+a
+i
+j
+k
+=
+−
++
+
+ along
+ˆ
+ˆ
+ˆ
+2
+2
+b
+i
+j
+k
+= +
++
+
+ is
+
+214    MATHEMATICS
+(A)
+2
+3
+(B)
+1
+3
+(C)
+2
+(D)
+6
+Solution  (A) is the correct answer. Projection of a vector
+on
+is
+a
+b
+
+
+.
+a b
+b
+
+
+ =
+ˆ
+ˆ
+ˆ
+ˆ
+ˆ
+ˆ
+(2
+).(
+2
+2 )
+1 4
+4
+i
+j
+k
+i
+j
+k
+−
++
++
++
++ +
+2
+3
+=
+.
+Example 19 If
+and
+a
+b
+
+
+are unit vectors, then what is the angle between
+and
+a
+b
+
+
+for
+3a
+b
+−
+
+
+ to be a unit vector?
+(A)
+30°
+(B)
+45°
+(C)
+60°
+(D)
+90°
+Solution  (A) is the correct answer. We have
+2
+2
+2
+( 3
+)
+3
+2 3 .
+a b
+a
+b
+a b
+−
+=
++
+−
+
+
+
+
+
+
+⇒
+.
+a b
+
+
+ =
+3
+2
+⇒  cosθ =
+3
+2 ⇒θ = 30°.
+Example 20 The unit vector perpendicular to the vectors ˆ
+ˆ
+i
+j
+−
+and ˆ
+ˆ
+i
+j
++
+ forming a
+right handed system is
+(A)
+ˆk
+(B)
+– ˆk
+(C)
+ˆ
+ˆ
+2
+i
+j
+−
+(D)
+ˆ
+ˆ
+2
+i
+j
++
+Solution  (A) is the correct answer. Required unit vector is
+(
+) (
+)
+(
+) (
+)
+ˆ
+ˆ
+ˆ
+ˆ
+ˆ
+ˆ
+ˆ
+ˆ
+i
+j
+i
+j
+i
+j
+i
+j
+−
+×
++
+−
+×
++
+ =
+ˆ
+2
+ˆ
+2
+k
+k
+=
+.
+Example 21 If
+3
+a =
+
+ and –1
+2
+k
+≤≤
+, then ka lies in the interval
+(A)
+[0, 6]
+(B)
+[– 3, 6]
+(C)
+[ 3, 6]
+(D)
+[1, 2]
+
+VECTOR ALGEBRA    215
+Solution (A) is the correct  answer. The smallest value of ka  will exist at numerically
+smallest value of k, i.e., at k = 0, which gives
+0 3 0
+ka
+k a
+=
+= × =
+
+
+The numerically greatest value of k is 2 at which
+6
+ka =
+
+.
+10.3 EXERCISE
+Short Answer (S.A.)
+1.
+Find the unit vector in the direction of sum of vectors
+ˆ
+ˆ
+ˆ
+2
+a
+i
+j
+k
+=
+−+
+
+and
+ˆ
+ˆ
+2
+b
+j
+k
+=
++
+
+.
+2.
+If
+ˆ
+ˆ
+ˆ
+2
+a
+i
+j
+k
+= + +
+
+ and
+ˆ
+ˆ
+ˆ
+2
+2
+b
+i
+j
+k
+=
++
+−
+
+, find the unit vector in the direction of
+(i)6b
+
+(ii)
+2a
+b
+−
+
+
+3.
+Find a unit vector in the direction of PQ
+, where P and Q have co-ordinates
+(5, 0, 8) and (3, 3, 2), respectively.
+4.
+If
+and
+a
+b
+
+
+ are the position vectors of A and B, respectively, find the position
+vector of a point C in BA produced such that BC = 1.5 BA.
+5.
+Using vectors, find the value of k such that the points (k, – 10, 3), (1, –1, 3) and
+(3, 5, 3) are collinear.
+6.
+A vector ris inclined at equal angles to the three axes. If the magnitude of r is
+2 3 units, find r.
+7.
+A vector rhas magnitude 14 and direction ratios 2, 3, – 6. Find the direction
+cosines and components of r, given that r makes an acute angle with x-axis.
+8.
+Find a vector of magnitude 6, which is perpendicular to both the vectors
+ˆ
+ˆ
+ˆ
+2
+2
+i
+j
+k
+−+
+and
+ˆ
+ˆ
+ˆ
+4 –
+3
+i
+j
+k
++
+.
+9.
+Find the angle between the vectors
+ˆ
+ˆ
+ˆ
+2i
+j
+k
+−+
+ and
+ˆ
+ˆ
+ˆ
+3
+4
+i
+j
+k
++
+−
+.
+10.
+If
+0
+a
+b
+c
++
++ =
+
+
+
+, show that a b
+b
+c
+c
+a
+× = × = ×
+
+
+
+
+
+. Interpret the result geometrically?
+11.
+Find the sine of the angle between the vectors
+ˆ
+ˆ
+ˆ
+3
+2
+a
+i
+j
+k
+=
++ +
+
+ and
+ˆ
+ˆ
+ˆ
+2
+2
+4
+b
+i
+j
+k
+=
+−
++
+
+.
+
+216    MATHEMATICS
+12.
+If A, B, C, D are the points with position vectors
+ˆ
+ˆ
+ˆ
+i
+j
+k
++
+−
+,
+ˆ
+ˆ
+ˆ
+2
+3
+i
+j
+k
+−
++
+,
+ˆ
+ˆ
+ˆ
+ˆ
+ˆ
+2
+3 , 3
+2
+i
+k
+i
+j k
+−
+−
++ , respectively, find the projection of AB
+
+ along CD
+.
+13.
+Using vectors, find the area of the triangle ABC with vertices A(1, 2, 3),
+B(2, – 1, 4) and C(4, 5, – 1).
+14.
+Using vectors, prove that the parallelogram on the same base and between the
+same parallels are equal in area.
+Long Answer (L.A.)
+15.
+Prove that in any triangle ABC,
+2
+2
+2
+–
+cosA
+2
+b
+c
+a
+bc
++
+=
+, where a, b, c are the
+magnitudes of the sides opposite to the vertices A, B, C, respectively.
+16.
+If
+, ,
+a b c
+
+
+ determine the vertices of a triangle, show that
+1
+2 b
+c
+c
+a
+a
+b
+
+
+× +
+× + ×
+
+
+
+
+
+
+
+
+gives the vector area of the triangle. Hence deduce the
+condition that the three points
+, ,
+a b c
+
+
+ are collinear. Also find the unit vector normal
+to the plane of the triangle.
+17.
+Show that area of the parallelogram whose diagonals are given by a and b
+is
+2
+a
+b
+×
+
+
+. Also find the area of the parallelogram whose diagonals are
+ˆ
+ˆ
+ˆ
+2i
+j
+k
+−+
+and
+ˆ
+ˆ
+ˆ
+3
+i
+j
+k
++
+−
+.
+18.
+If a=
+ˆ
+ˆ
+ˆ
+i
+j
+k
++ +
+ and
+ˆ
+ˆ
+b
+j
+k
+= −
+
+, find a vector c such that a
+c
+b
+× =
+
+
+
+ and
+.
+3
+a c =
+
+.
+Objective Type Questions
+Choose the correct answer from the given four options in each of the Exercises from
+19 to 33 (M.C.Q)
+19.
+The vector in the direction of the vector
+ˆ
+ˆ
+ˆ
+2
+2
+i
+j
+k
+−
++
+that has magnitude 9 is
+(A)
+ˆ
+ˆ
+ˆ
+2
+2
+i
+j
+k
+−
++
+(B)
+ˆ
+ˆ
+ˆ
+2
+2
+3
+i
+j
+k
+−
++
+(C)
+ˆ
+ˆ
+ˆ
+3(
+2
+2 )
+i
+j
+k
+−
++
+(D)
+ˆ
+ˆ
+ˆ
+9(
+2
+2 )
+i
+j
+k
+−
++
+
+VECTOR ALGEBRA    217
+20.
+The position vector of the point which divides the join of points 2
+3
+a
+b
+−
+
+
+and a
+b
++
+
+
+in the ratio 3 : 1 is
+(A)
+3
+2
+2
+a
+b
+−
+
+
+(B)
+7
+8
+4
+a
+b
+−
+
+
+(C) 3
+4
+a
+     (D)
+5
+4
+a
+21.
+The vector having initial and terminal points as (2, 5, 0) and (–3, 7, 4), respectively
+is
+(A)
+ˆ
+ˆ
+ˆ
+12
+4
+i
+j
+k
+−+
++
+(B)
+ˆ
+ˆ
+ˆ
+5
+2
+4
+i
+j
+k
++
+−
+(C)
+ˆ
+ˆ
+ˆ
+5
+2
+4
+i
+j
+k
+−
++
++
+(D)
+ˆ
+ˆ
+ˆ
+i
+j
+k
++ +
+22.
+The angle between two vectors
+and
+a
+b
+
+
+ with magnitudes
+3 and 4, respectively,
+and
+.
+2 3
+a b =
+
+
+is
+(A)
+6
+π
+(B)
+3
+π
+(C)
+2
+π
+(D)
+5
+2
+π
+23.
+Find the value of λ such that the vectors
+ˆ
+ˆ
+ˆ
+2
+a
+i
+j
+k
+=
++ λ +
+
+ and
+ˆ
+ˆ
+ˆ
+2
+3
+b
+i
+j
+k
+= +
++
+
+ are
+orthogonal
+(A)
+0
+(B)
+1
+(C)
+3
+2
+(D)
+– 5
+2
+24.
+The value of λ for which the vectors
+ˆ
+ˆ
+ˆ
+ˆ
+ˆ
+ˆ
+3
+6
+and 2
+4
+i
+j
+k
+i
+j
+k
+−
++
+−
++ λ are parallel is
+(A)
+2
+3
+(B)
+3
+2
+(C)
+5
+2
+(D)
+2
+5
+25.
+The 
+vectors 
+from 
+origin 
+to 
+the 
+points 
+A 
+and 
+B 
+are
+ˆ
+ˆ
+ˆ
+ˆ
+ˆ
+ˆ
+2
+3
+2
+and
+2
+3
+a
+i
+j
+k
+b
+i
+j
+k
+=
+−
++
+=
++
++
+
+
+,respectively, then the area of triangle OAB is
+(A)
+340
+(B)
+25
+(C)
+229
+(D)
+1
+229
+2
+
+218    MATHEMATICS
+26.
+For any vector a, the value of
+2
+2
+2
+ˆ
+ˆ
+ˆ
+(
+)
+(
+)
+(
+)
+a
+i
+a
+j
+a
+k
+×
++
+×
++
+×
+
+
+
+ is equal to
+(A)
+2
+a
+(B)
+2
+3a
+(C)
+4
+2
+a
+(D)
+2
+2
+a
+27.
+If
+a = 10, b
+
+= 2 and
+.
+12
+a b =
+
+
+, then value of a
+b
+×
+
+
+ is
+(A)
+5
+(B)
+10
+(C)
+14
+(D)
+16
+28.
+The vectors
+ˆ
+ˆ
+ˆ
+ˆ
+ˆ
+ˆ
+ˆ
+ˆ
+ˆ
+2 ,
+and 2
+i
+j
+k
+i
+j
+k
+i
+j
+k
+λ + +
++ λ −
+−+ λ are coplanar if
+(A)
+λ = –2
+(B)
+λ = 0
+(C)
+λ = 1
+(D)
+λ = – 1
+29.
+If
+, ,
+a b c
+
+
+ are unit vectors such that
+0
+a b
+c
++
++
+=
+
+
+
+
+, then the value of
+.
+.
+.
+a b b c c a
++
++
+
+
+
+ is
+(A)
+1
+(B)
+3
+(C)
+– 3
+2
+(D)  None of these
+30.
+Projection vector of a on b
+ is
+(A)
+2
+.
+a b b
+b
+
+
+
+
+
+
+
+
+
+
+
+
+(B)
+.
+a b
+b
+
+
+
+(C)
+.a b
+a
+
+
+
+(D)
+2
+.
+ˆ
+a b b
+a
+
+
+
+
+
+
+
+
+
+31.
+If
+, ,
+a b c
+
+
+ are three vectors such that
+0
+a b
+c
++
++
+=
+
+
+
+
+ and
+2
+a =
+
+,
+3
+b =
+
+,
+5
+c =
+
+,
+then value of
+.
+.
+.
+a b b c
+c a
++
++
+
+
+
+
+ is
+(A)
+0
+(B)
+1
+(C)
+– 19
+(D)
+38
+32.
+If
+4
+a =
+
+ and
+3
+2
+−≤λ≤
+, then the range of
+a
+λ is
+(A)
+[0, 8]
+(B)
+[– 12, 8] (C)
+[0, 12] (D)
+[8, 12]
+33.
+The number of vectors of unit length perpendicular to the vectors
+ˆ
+ˆ
+ˆ
+2
+2
+a
+i
+j
+k
+=
++ +
+
+and
+ˆ
+ˆ
+b
+j
+k
+= +
+
+ is
+(A)
+one
+(B)
+two
+(C)
+three
+(D)
+infinite
+Fill in the blanks in each of the Exercises from 34 to 40.
+34.
+The vector
+a+ b
+ bisects the angle between the non-collinear vectors aand
+b
+if ________
+
+VECTOR ALGEBRA    219
+35.
+If
+.
+0, .
+0, and
+.
+0
+r a
+r b
+r c
+=
+=
+=
+
+
+
+
+ for some non-zero vector r, then the value of
+.(
+)
+a b
+c
+×
+
+
+ is   ________
+36.
+The vectors
+ˆ
+3
+2
+2
+a
+i
+j
+k
+=
+−
++
+
+ and
+
+–
+2
+b
+i
+k
+=
+−
+
+
+ are the adjacent sides of a
+parallelogram. The acute angle between its diagonals is ________.
+37.
+The values of k for which
+1
+and
+2
+ka
+a
+ka
+a
+<
++
+
+
+
+ is parallel to a holds true
+are _______.
+38.
+The value of the expression
+2
+2
+( . )
+a b
+a b
+×
++
+
+
+
+
+ is _______.
+39.
+If
+2
+2
+.
+a
+b
+a b
+×
++
+
+
+
+
+= 144 and
+4
+a =
+
+, then b
+
+ is equal to _______.
+40.
+If a is any non-zero vector, then
+(
+)
+(
+)ˆ ˆ
+ˆ ˆ
+ˆ ˆ
+( . )
+.
+.
+a i i
+a j j
+a k k
++
++
+
+
+
+ equals _______.
+State True or False in each of the following Exercises.
+41.
+If a
+b
+=
+
+
+, then necessarily it implies a
+b
+= ±
+
+
+.
+42.
+Position vector of a point P is a vector whose initial point is origin.
+43.
+If a
+b
+a
+b
++
+=
+−
+
+
+
+
+, then the vectors a and b
+ are orthogonal.
+44.
+The formula
+2
+2
+2
+(
+)
+2
+a
+b
+a
+b
+a
+b
++
+=
++
++
+×
+
+
+
+
+
+
+ is valid for non-zero vectors a and b
+.
+45.
+If a and b
+are adjacent sides of a rhombus, then a .b
+= 0.

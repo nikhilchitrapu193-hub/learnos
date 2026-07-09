@@ -1,0 +1,4062 @@
+13.1 Overview
+13.1.1  Limits of a function
+Let f be a function defined in a domain which we take to be an interval, say, I. We shall
+study the concept of limit of f at a point ‘a’ in I.
+We say 
+–
+lim
+( )
+x
+a f x
+→
+ is the expected value of f at x = a given the values of f near to the
+left of a. This value is called the left hand limit of f at a.
+We say lim
+( )
+x
+a f x
++
+→
+ is the expected value of f at x = a given the values of f near to the
+right of a. This value is called the right hand limit of f at a.
+If the right and left hand limits coincide, we call the common value as the limit of f at
+x = a and denote it by lim
+( )
+x
+a f x
+→
+.
+Some properties of limits
+Let f and g be two functions such that both lim
+( )
+x
+a f x
+→
+ and lim ( )
+x
+a g x
+→
+ exist. Then
+(i)
+lim [ ( )
+( )]
+lim
+( )
+lim ( )
+x
+a
+x
+a
+x
+a
+f x
+g x
+f x
+g x
+→
+→
+→
++
+=
++
+(ii)
+lim [ ( )
+( )]
+lim
+( )
+lim ( )
+x
+a
+x
+a
+x
+a
+f x
+g x
+f x
+g x
+→
+→
+→
+−
+=
+−
+(iii)
+For every real number α
+lim (
+)( )
+lim
+( )
+x
+a
+x
+a
+f
+x
+f x
+→
+→
+α
+= α
+(iv)
+lim [
+( )
+( )]
+[lim
+( ) lim ( )]
+x
+a
+x
+a
+x
+a
+f x g x
+f x
+g x
+→
+→
+→
+=
+lim
+( )
+( )
+lim
+( )
+lim
+( )
+x
+a
+x
+a
+x
+a
+f x
+f x
+g x
+g x
+→
+→
+→
+=
+, provided g (x) ≠  0
+Chapter 13
+LIMITS AND DERIVATIVES
+2025-26
+
+226    EXEMPLAR PROBLEMS – MATHEMATICS
+Limits of polynomials and rational functions
+If f is a polynomial function, then lim
+( )
+x
+a f x
+→
+ exists and is given by
+lim
+( )
+( )
+x
+a f x
+f a
+→
+=
+An Important limit
+An important limit which is very useful and used in the sequel is given below:
+1
+lim
+n
+n
+n
+x
+a
+x
+a
+na
+x
+a
+−
+→
+−
+=
+−
+Remark  The above expression remains valid for any rational number provided ‘a’ is
+positive.
+Limits of trigonometric functions
+To evaluate the limits of trigonometric functions, we shall make use of the following
+limits which are given below:
+(i)
+0
+sin
+lim
+x
+x
+x
+→
+ = 1 (ii)
+0
+lim cos
+1
+x
+x
+→
+=
+(iii)
+0
+lim sin
+0
+x
+x
+→
+=
+13.1.2  Derivatives  Suppose f is a real valued function, then
+f ′(x) =
+0
+(
+)
+( )
+lim
+h
+f x
+h
+f x
+h
+→
++
+−
+... (1)
+is called the derivative of  f  at x, provided the limit on the R.H.S. of (1) exists.
+Algebra of derivative of functions  Since the very definition of derivatives involve
+limits in a rather direct fashion, we expect the rules of derivatives to follow closely that
+of limits as given below:
+Let f and g be two functions such that their derivatives are defined in a common
+domain. Then :
+(i)
+Derivative of the sum of two function is the sum of the derivatives of the functions.
+[
+]
+( )
+( )
+d
+f x
+g x
+dx
++
+ =
+( )
+( )
+d
+d
+f x
+g x
+dx
+dx
++
+(ii)
+Derivative of the difference of two functions is the difference of the derivatives
+of the functions.
+[
+]
+( )
+( )
+d
+f x
+g x
+dx
+−
+ =
+( )
+( )
+d
+d
+f x
+g x
+dx
+dx
+−
+2025-26
+
+LIMITS AND DERIVATIVES    227
+(iii)
+Derivative of the product of two functions is given by the following product
+rule.
+[
+]
+( )
+( )
+d
+f x
+g x
+dx
+⋅
+=
+d
+dx f x
+g x
+f x
+d
+dx g x
+( )
+( )
+( )
+( )
+
+
+
+⋅
++
+⋅
+
+
+
+This is referred to as Leibnitz Rule for the product of two functions.
+(iv)
+Derivative of quotient of two functions is given by the following quotient rule
+(wherever the denominator is non-zero).
+d
+dx
+f x
+g x
+( )
+( )
+
+
+
+ =
+d
+dx f x
+g x
+f x
+d
+dx g x
+g x
+( )
+( )
+( )
+( )
+( )
+
+
+
+⋅
+−
+⋅
+
+
+
+(
+)
+2
+13.2  Solved Examples
+Short Answer Type
+Example 1  Evaluate lim
+(
+)
+x
+x
+x
+x
+x
+x
+→
+−
+−
+−
+−
++
+
+
+
+
+2
+3
+2
+1
+2
+2 2
+3
+3
+2
+Solution  We have
+lim
+(
+)
+x
+x
+x
+x
+x
+x
+→
+−
+−
+−
+−
++
+
+
+
+
+2
+3
+2
+1
+2
+2 2
+3
+3
+2
+ =
+lim
+(
+)
+(
+) (
+x
+x
+x
+x x
+x
+→
+−
+−
+−
+−
+−
+
+
+
+
+2
+1
+2
+2 2
+3
+1
+2
+=
+lim
+(
+)
+(
+)
+(
+) (
+)
+x
+x x
+x
+x x
+x
+→
+−
+−
+−
+−
+−
+
+
+
+
+2
+1
+2 2
+3
+1
+2
+=
+lim
+(
+) (
+)
+x
+x
+x
+x x
+x
+→
+−
++
+−
+−
+
+
+
+
+2
+2
+5
+6
+1
+2
+=
+lim
+(
+) (
+)
+(
+) (
+)
+x
+x
+x
+x x
+x
+→
+−
+−
+−
+−
+
+
+
+
+2
+2
+3
+1
+2
+ [x – 2 ≠ 0]
+=
+lim
+(
+)
+x
+x
+x x
+→
+−
+−
+
+
+
+= −
+2
+3
+1
+1
+2
+2025-26
+
+228    EXEMPLAR PROBLEMS – MATHEMATICS
+Example 2  Evaluate 
+0
+2
+2
+lim
+x
+x
+x
+→
++
+−
+Solution  Put y = 2 + x so that when x → 0, y → 2. Then
+0
+2
+2
+lim
+x
+x
+x
+→
++
+−
+ =
+1
+1
+2
+2
+2
+2
+lim
+2
+y
+y
+y
+→
+−
+−
+=
+1
+1
+1
+2
+2
+1
+1
+1
+(2)
+2
+2
+2
+2 2
+−
+−
+=
+⋅
+=
+Example 3  Find the positive integer n so that 
+3
+3
+lim
+108
+3
+n
+n
+x
+x
+x
+→
+−
+=
+−
+.
+Solution  We have
+3
+3
+lim
+3
+n
+n
+x
+x
+x
+→
+−
+−
+ =
+n(3)n – 1
+Therefore,
+n(3)n – 1 =
+108 = 4 (27) = 4(3)4 – 1
+Comparing, we get
+n =
+4
+Example 4  Evaluate 
+2
+lim (sec
+tan )
+x
+x
+x
+π
+→
+−
+Solution  Put y = 2
+x
+π −
+. Then y → 0 as x →
+2
+π . Therefore
+2
+lim (sec
+tan )
+x
+x
+x
+π
+→
+−
+=
+0
+lim [sec(
+)
+tan (
+)]
+2
+2
+y
+y
+y
+→
+π
+π
+−
+−
+−
+=
+0
+lim (cosec
+cot
+)
+y
+y
+y
+→
+−
+=
+lim
+sin
+cos
+sin
+y
+y
+y
+y
+→
+−
+
+
+
+
+0
+1
+=
+lim
+cos
+sin
+y
+y
+y
+→
+−
+
+
+
+
+0
+1
+2025-26
+
+LIMITS AND DERIVATIVES    229
+=   
+2
+0
+2 sin 2
+lim
+2sin
+cos
+2
+2
+y
+y
+y
+y
+→
+sin
+sin
+cos
+sin
+sin
+cos
+ce,
+2
+2
+1
+2
+2
+2
+2
+y
+y
+y
+y
+y
+=
+−
+=
+
+
+
+
+
+
+
+
+
+
+=
+0
+2
+lim tan 2
+y
+y
+→
+ = 0
+Example 5  Evaluate  
+0
+sin (2
+)
+sin(2
+)
+lim
+x
+x
+x
+x
+→
++
+−
+−
+Solution  (i) We have
+0
+sin (2
+)
+sin(2
+)
+lim
+x
+x
+x
+x
+→
++
+−
+−
+ =
+ 
+0
+(2
+2
+)
+(2
+2
+)
+2cos
+sin
+2
+2
+lim
+x
+x
+x
+x
+x
+x
+→
++
++
+−
++
+−
++
+=
+0
+2cos 2 sin
+lim
+x
+x
+x
+→
+= 2 cos 2 
+0
+sin
+lim
+2cos 2
+x
+x
+x
+→
+=
+ as lim sin
+x
+x
+x
+→
+=
+
+
+
+
+0
+1
+Example 6 Find the derivative of f (x) = ax + b, where a and b are non-zero constants,
+by first principle.
+Solution  By definition,
+f ′(x) =
+0
+(
+)
+( )
+lim
+h
+f x
+h
+f x
+h
+→
++
+−
+=
+0
+(
+)
+(
+)
+lim
+h
+a x
+h
+b
+ax
+b
+h
+→
++
++
+−
++
+ = 
+0
+lim
+h
+bh
+h
+→
+ = b
+Example 7  Find the derivative of f(x) = ax2 + bx + c, where a, b and c are none-zero
+constant, by first principle.
+Solution  By definition,
+f ′(x) =
+0
+(
+)
+( )
+lim
+h
+f x
+h
+f x
+h
+→
++
+−
+2025-26
+
+230    EXEMPLAR PROBLEMS – MATHEMATICS
+=
+2
+2
+0
+(
+)
+(
+)
+lim
+h
+a x
+h
+b x
+h
+c
+ax
+bx
+c
+h
+→
++
++
++
++
+−
+−
+−
+= 
+2
+0
+2
+lim
+h
+bh
+ah
+axh
+h
+→
++
++
+ =
+0
+lim
+h→ ah + 2ax + b = b + 2ax
+Example 8 Find the derivative of f (x) = x3, by first principle.
+Solution  By definition,
+f ′(x) =
+0
+(
+)
+( )
+lim
+h
+f x
+h
+f x
+h
+→
++
+−
+=
+3
+3
+0
+(
+)
+lim
+h
+x
+h
+x
+h
+→
++
+−
+=
+3
+3
+3
+0
+3
+(
+)
+lim
+h
+x
+h
+xh x
+h
+x
+h
+→
++
++
++
+−
+=
+0
+lim
+h→(h2 + 3x (x + h)) = 3x2
+Example 9 Find the derivative of f(x) = 1
+x by first principle.
+Solution  By definition,
+f ′(x) =
+0
+(
+)
+( )
+lim
+h
+f x
+h
+f x
+h
+→
++
+−
+=
+lim
+h
+h
+x
+h
+x
+→
++
+−
+
+
+
+
+0
+1
+1
+1
+=
+0
+lim
+(
+)
+h
+h
+h x
+h x
+→
+−
++
+ = 
+2
+1
+−
+x .
+Example 10  Find the derivative of f (x) = sin x, by first principle.
+Solution  By definition,
+f ′(x) =
+0
+(
+)
+( )
+lim
+h
+f x
+h
+f x
+h
+→
++
+−
+2025-26
+
+LIMITS AND DERIVATIVES    231
+=
+0
+sin (
+)
+sin
+lim
+h
+x
+h
+x
+h
+→
++
+−
+=
+lim
+cos
+sin
+h
+x
+h
+h
+h
+→
++
+
+
+
+
+⋅
+0
+2
+2
+2
+2
+2 2
+=
+0
+0
+sin
+(2
+)
+2
+lim cos
+lim
+2
+2
+h
+h
+h
+x
+h
+h
+→
+→
++
+⋅
+= cos x.1 = cos x
+Example 11  Find the derivative of f (x) = xn, where n is positive integer, by first
+principle.
+Solution  By definition,
+f ′(x) =
+(
+)
+( )
+f x
+h
+f x
+h
++
+−
+=
+(
+)n
+n
+x
+h
+x
+h
++
+−
+Using Binomial theorem, we have (x + h)n = nC0 xn + nC1 xn – 1 h + ... + nCn
+ hn
+Thus,
+f ′(x) =
+0
+(
+)
+lim
+n
+n
+h
+x
+h
+x
+h
+→
++
+−
+=
+1
+1
+0
+(
+...
+]
+lim
+n
+n
+h
+h nx
+h
+h
+−
+−
+→
++
++
+ = nxn – 1.
+Example 12  Find the derivative of 2x4 + x.
+Solution  Let y = 2x4 + x
+Differentiating both sides with respect to x, we get
+dy
+dx =
+4
+(2
+)
+( )
+d
+d
+x
+x
+dx
+dx
++
+= 2 × 4x4 – 1 + 1x0
+2025-26
+
+232    EXEMPLAR PROBLEMS – MATHEMATICS
+= 8x3 + 1
+Therefore,
+4
+(2
+)
+d
+x
+x
+dx
++
+ =
+8x3 + 1.
+Example 13  Find the derivative of x2 cosx.
+Solution  Let y = x2 cosx
+Differentiating both sides with respect to x, we get
+dy
+dx =
+2
+(
+cos )
+d
+x
+x
+dx
+=
+2
+2
+(cos )
+cos
+(
+)
+d
+d
+x
+x
+x
+x
+dx
+dx
++
+= x2 (– sinx) + cosx (2x)
+= 2x cosx – x2 sinx
+Long Answer Type
+Example 14  Evaluate 
+2
+2
+6
+2sin
+sin
+1
+lim
+2sin
+3sin
+1
+x
+x
+x
+x
+x
+π
+→
++
+−
+−
++
+Solution  Note that
+2 sin2 x + sin x – 1 =
+(2 sin x – 1) (sin x + 1)
+2 sin2 x – 3 sin x + 1 =
+(2 sin x – 1) (sin x – 1)
+Therefore,
+2
+2
+6
+2sin
+sin
+1
+lim
+2sin
+3sin
+1
+x
+x
+x
+x
+x
+π
+→
++
+−
+−
++
+ =
+6
+(2sin
+1) (sin
+1)
+lim (2sin
+1) (sin
+1)
+x
+x
+x
+x
+x
+π
+→
+−
++
+−
+−
+=
+6
+sin
+1
+lim sin
+1
+x
+x
+x
+π
+→
++
+−
+(as 2 sin x – 1 ≠ 0)
+=
+1
+sin 6
+sin
+1
+6
+π
++
+π −
+ = –3
+2025-26
+
+LIMITS AND DERIVATIVES    233
+Example 15  Evaluate 
+3
+0
+tan
+sin
+lim
+sin
+x
+x
+x
+x
+→
+−
+Solution  We have
+3
+0
+tan
+sin
+lim
+sin
+x
+x
+x
+x
+→
+−
+ =
+lim
+sin
+cos
+sin
+x
+x
+x
+x
+→
+−
+
+
+
+
+0
+3
+1
+1
+=
+2
+0
+1
+cos
+lim
+cos
+sin
+x
+x
+x
+x
+→
+−
+=
+lim
+sin
+cos
+sin
+cos
+x
+x
+x
+x
+x
+→
+⋅
+
+
+
+
+0
+2
+2
+2
+2
+2
+4
+2
+2
+ = 1
+2 .
+Example 16  Evaluate 
+2
+3
+lim
+3
+2
+x
+a
+a
+x
+x
+a
+x
+x
+→
++
+−
++
+−
+Solution  We have 
+2
+3
+lim
+3
+2
+x
+a
+a
+x
+x
+a
+x
+x
+→
++
+−
++
+−
+=
+2
+3
+2
+3
+lim
+3
+2
+2
+3
+x
+a
+a
+x
+x
+a
+x
+x
+a
+x
+x
+a
+x
+x
+→
++
+−
++
++
+×
++
+−
++
++
+=
+(
+)(
+)
+2
+3
+lim
+3
+2
+2
+3
+x
+a
+a
+x
+x
+a
+x
+x
+a
+x
+x
+→
++
+−
++
+−
++
++
+=
+(
+)
+(
+)(
+)(
+)
+(
+)
+3
+2
+lim
+2
+3
+3
+2
+3
+2
+x
+a
+a
+x
+a
+x
+x
+a
+x
+x
+a
+x
+x
+a
+x
+x
+→
+−
++
++
++
++
++
+−
++
++
+=
+(
+)(
+)
+(
+)
+3
+2
+lim
+2
+3
+3
+4
+x
+a
+a
+x
+a
+x
+x
+a
+x
+x
+a
+x
+x
+→
+ 
+−
++
++
+ 
++
++
++
+−
+2025-26
+
+234    EXEMPLAR PROBLEMS – MATHEMATICS
+=
+4
+3
+2
+3
+a
+a
+×
+ = 
+2
+2 3
+9
+3 3
+=
+.
+Example 17  Evaluate 
+0
+cos
+cos
+lim
+cos
+1
+x
+ax
+bx
+cx
+→
+−
+−
+Solution  We have  lim
+sin
+(
+)
+sin (
+)
+sin
+x
+a
+b x
+a
+b x
+cx
+→
++
+
+
+
+
+−
+0
+2
+2
+2
+2
+2
+2
+=
+2
+2
+0
+2
+(
+)
+(
+)
+2sin
+sin
+2
+2
+lim
+sin
+2
+x
+a
+b x
+a
+b x
+x
+cx
+x
+→
++
+−
+⋅
+⋅
+= lim
+sin (
+)
+(
+)
+sin (
+)
+(
+)
+x
+a
+b x
+a
+b x
+a
+b
+a
+b x
+a
+b x
+a
+b
+→
++
++
+⋅
++
+
+
+
+
+⋅
+−
+−
+⋅
+−
+⋅
+0
+2
+2
+2
+2
+2
+2
+cx
+c
+cx
+2
+4
+2
+2
+2
+2
+
+
+
+
+×
+sin
+=
+a
+b
+a
+b
+c
++
+×
+−
+×
+
+
+
+
+2
+2
+4
+2
+ = 
+2
+2
+2
+a
+b
+c
+−
+Example 18  Evaluate 
+2
+2
+0
+(
+) sin (
+)
+sin
+lim
+h
+a
+h
+a
+h
+a
+a
+h
+→
++
++
+−
+Solution  We have 
+2
+2
+0
+(
+) sin (
+)
+sin
+lim
+h
+a
+h
+a
+h
+a
+a
+h
+→
++
++
+−
+= 
+2
+2
+2
+0
+(
+2
+)[sin
+cos
+cos
+sin ]
+sin
+lim
+h
+a
+h
+ah
+a
+h
+a
+h
+a
+a
+h
+→
++
++
++
+−
+       = 
+2
+2
+0
+sin
+(cos
+1)
+cos
+sin
+lim [
+h
+a
+a
+h
+a
+a
+h
+h
+h
+→
+−
++
+(
+2 ) (sin
+cos
+cos
+sin )]
+h
+a
+a
+h
+a
+h
++
++
++
+2025-26
+
+LIMITS AND DERIVATIVES    235
+= lim
+sin
+(
+sin
+)
+lim
+cos
+sin
+h
+h
+a
+a
+h
+h
+h
+a
+a
+h
+h
+→
+→
+−
+⋅
+
+
+
+
+
+
+
+
+
+
+
+
++
+0
+2
+2
+2
+0
+2
+2
+2
+2
+2
++
++
++
+→
+lim (
+) sin (
+)
+h
+h
+a
+a
+h
+0
+2
+= a2 sin a × 0 + a2 cos a (1) + 2a sin a
+= a2 cos a + 2a sin a.
+Example 19  Find the derivative of f (x) = tan (ax + b), by first principle.
+Solution  We have f ′(x) = 
+0
+(
+)
+( )
+lim
+h
+f x
+h
+f x
+h
+→
++
+−
+=
+(
+)
+0
+tan
+(
+)
+tan (
+)
+lim
+h
+a x
+h
+b
+ax
+b
+h
+→
++
++
+−
++
+=
+0
+sin (
+)
+sin (
+)
+cos (
+)
+cos (
+)
+lim
+h
+ax
+ah
+b
+ax
+b
+ax
+ah
+b
+ax
+b
+h
+→
++
++
++
+−
++
++
++
+=
+0
+sin (
+) cos (
+)
+sin (
+) cos (
+)
+lim
+cos (
+) cos (
+)
+h
+ax
+ah
+b
+ax
+b
+ax
+b
+ax
+ah
+b
+h
+ax
+b
+ax
+ah
+b
+→
++
++
++
+−
++
++
++
++
++
++
+=
+0
+sin (
+)
+lim
+cos (
+) cos (
+)
+h
+a
+ah
+a h
+ax
+b
+ax
+ah
+b
+→
+⋅
++
++
++
+=
+0
+0
+sin
+lim
+lim
+cos (
+) cos (
+)
+h
+ah
+a
+ah
+ax
+b
+ax
+ah
+b
+ah
+→
+→
++
++
++
+ [as h → 0 ah → 0]
+=
+2
+cos (
+)
+a
+ax
+b
++
+ = a sec2 (ax + b).
+Example 20  Find the derivative of 
+( )
+sin
+f x
+x
+=
+, by first principle.
+Solution  By definition,
+f ′(x) = 
+0
+(
+)
+( )
+lim
+h
+f x
+h
+f x
+h
+→
++
+−
+2025-26
+
+236    EXEMPLAR PROBLEMS – MATHEMATICS
+=
+0
+sin (
+)
+sin
+lim
+h
+x
+h
+x
+h
+→
++
+−
+=
+(
+)(
+)
+(
+)
+0
+sin (
+)
+sin
+sin (
+)
+sin
+lim
+sin (
+)
+sin
+h
+x
+h
+x
+x
+h
+x
+h
+x
+h
+x
+→
++
+−
++
++
++
++
+=
+(
+)
+0
+sin (
+)
+sin
+lim
+sin (
+)
+sin
+h
+x
+h
+x
+h
+x
+h
+x
+→
++
+−
++
++
+=
+lim
+cos
+sin
+sin (
+)
+sin
+h
+x
+h
+h
+h
+x
+h
+x
+→
++
+
+
+
+
+⋅
++
++
+(
+)
+0
+2
+2
+2
+2
+2 2
+=
+cos
+2
+sin
+x
+x
+  = 1 cot
+sin
+2
+x
+x
+Example 21  Find the derivative of  
+cos
+1
+sin
+x
+x
++
+.
+Solution  Let y = 
+cos
+1
+sin
+x
+x
++
+Differentiating both sides with respects to x, we get
+dy
+dx =
+d
+dx
+x
+x
+cos
+sin
+1+
+
+
+
+
+   =
+2
+(1
+sin )
+(cos )
+cos
+(1
+sin )
+(1
+sin )
+d
+d
+x
+x
+x
+x
+dx
+dx
+x
++
+−
++
++
+=
+2
+(1
+sin ) ( sin )
+cos
+(cos )
+(1
+sin )
+x
+x
+x
+x
+x
++
+−
+−
++
+2025-26
+
+LIMITS AND DERIVATIVES    237
+=
+2
+2
+2
+sin
+sin
+cos
+(1
+sin )
+x
+x
+x
+x
+−
+−
+−
++
+=
+2
+(1
+sin )
+(1
+sin )
+x
+x
+−
++
++
+ = 
+1
+1
+sin x
+−
++
+Objective Type Questions
+Choose the correct answer out of the four options given against each Example 22 to 28
+(M.C.Q.).
+Example22  
+0
+sin
+lim
+(1
+cos )
+x
+x
+x
+x
+→
++
+ is equal to
+(A)
+0
+(B) 1
+2
+(C) 1
+(D) –1
+Solution  (B)  is the correct answer, we have
+0
+sin
+lim
+(1
+cos )
+x
+x
+x
+x
+→
++
+ =
+lim
+sin
+cos
+cos
+x
+x
+x
+x
+x
+→
+
+
+
+
+0
+2
+2
+2
+2
+2
+2
+=
+0
+tan
+1
+2
+lim
+2
+2
+x
+x
+x
+→
+ = 1
+2
+Example23 
+2
+1
+sin
+lim
+cos
+x
+x
+x
+π
+→
+−
+ is equal to
+(A)
+0
+(B) –1
+(C) 1
+(D) does not exit
+Solution  (A) is the correct answer, since
+2
+1
+sin
+lim
+cos
+x
+x
+x
+π
+→
+−
+ =
+lim
+sin
+cos
+y
+y
+y
+x
+y
+→
+−
+−
+
+
+
+
+−
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+−
+=
+0
+1
+2
+2
+2
+π
+π
+π
+taking
+
+
+
+
+2025-26
+
+238    EXEMPLAR PROBLEMS – MATHEMATICS
+=
+0
+1
+cos
+lim
+sin
+y
+y
+y
+→
+−
+ = 
+2
+0
+2sin 2
+lim
+2sin
+cos
+2
+2
+y
+y
+y
+y
+→
+=
+0
+lim tan 2
+y
+y
+→
+ = 0
+Example 24  
+0
+|
+|
+lim
+x
+x
+x
+→
+ is equal to
+(A)
+1
+(B) –1
+(C) 0
+(D) does not exists
+Solution  (D) is the correct answer, since
+R.H.S =
+0
+|
+|
+lim
+1
+x
+x
+x
+x
+x
++
+→
+=
+=
+and
+L.H.S =
+–
+0
+|
+|
+lim
+1
+x
+x
+x
+x
+x
+→
+−
+=
+= −
+Example 25  
+1
+lim [
+1]
+x
+x
+→
+−
+, where [.] is greatest integer function, is equal to
+(A)
+1
+(B) 2
+(C) 0
+(D) does not exists
+Solution  (D) is the correct answer, since
+R.H.S =
+1
+lim [
+1]
+0
+x
+x
++
+→
+−
+=
+and
+L.H.S =
+1
+lim [
+1]
+–1
+x
+x
+−
+→
+−
+=
+Example 26  
+0
+1
+lim
+sin
+x
+x
+x
+→
+ is equals to
+(A)
+0
+(B) 1
+(C) 1
+2
+(D) does not exist
+Solution  (A) is the correct answer, since
+0
+lim
+0
+x
+x
+→
+=
+ and –1 ≤ 
+1
+sin x ≤1, by Sandwitch Theorem, we have
+2025-26
+
+LIMITS AND DERIVATIVES    239
+0
+1
+lim
+sin
+x
+x
+x
+→
+ =
+0
+Example 27  
+2
+1
+2
+3
+...
+lim
+n
+n
+n
+→∞
++
++
++
++
+,  n ∈ N, is equal to
+(A)
+0
+(B) 1
+(C) 1
+2
+(D) 1
+4
+Solution  (C) is the correct answer. As  
+2
+1
+2
+3
+...
+lim
+x
+n
+n
+→∞
++
++
++
++
+= 
+2
+(
+1)
+lim
+2
+n
+n n
+n
+→∞
++
+ =
+lim
+x
+n
+→∞
++
+
+
+
+=
+1
+2 1
+1
+1
+2
+Example 28  If f(x) = x sinx, then f ′
+
+
+
+π
+2
+ is equal to
+(A)
+0
+(B) 1
+(C) –1
+(D) 1
+2
+Solution  (B) is the correct answer. As  f′ (x) = x cosx + sinx
+So,
+f ′
+
+
+
+π
+2
+ =
+cos
+sin
+1
+2
+2
+2
+π
+π
+π
++
+=
+13.3   EXERCISE
+Short Answer Type
+Evaluate :
+1.
+2
+3
+9
+lim
+3
+x
+x
+x
+→
+−
+−
+2.
+2
+1
+2
+4
+1
+lim 2
+1
+x
+x
+x
+→
+−
+−
+3.
+0
+lim
+h
+x
+h
+x
+h
+→
++
+−
+4.
+1
+1
+3
+3
+0
+(
+2)
+2
+lim
+x
+x
+x
+→
++
+−
+5.
+6
+2
+1
+(1
+)
+1
+lim
+(1
+)
+1
+x
+x
+x
+→
++
+−
++
+−
+6.
+5
+5
+2
+2
+(2
+)
+(
+2)
+lim
+x
+a
+x
+a
+x
+a
+→
++
+−
++
+−
+2025-26
+
+240    EXEMPLAR PROBLEMS – MATHEMATICS
+7.
+4
+1
+lim
+1
+x
+x
+x
+x
+→
+−
+−
+8.
+2
+2
+4
+lim
+3
+2
+2
+x
+x
+x
+x
+→
+−
+−
+−
++
+9.
+4
+2
+2
+4
+lim
+3 2
+8
+x
+x
+x
+x
+→
+−
++
+−
+10.
+7
+5
+3
+2
+1
+2
+1
+lim
+3
+2
+x
+x
+x
+x
+x
+→
+−
++
+−
++
+11.
+3
+3
+2
+0
+1
+1
+lim
+x
+x
+x
+x
+→
++
+−
+−
+12.
+3
+5
+3
+27
+lim
+243
+x
+x
+x
+→−
++
++
+13. lim
+x
+x
+x
+x
+x
+→
+−
+−
+−
++
+−
+
+
+
+
+1
+2
+2
+2
+8
+3
+2
+1
+4
+1
+4
+1
+14. Find ‘n’, if 
+2
+2
+lim
+80
+2
+n
+n
+x
+x
+x
+→
+−
+=
+−
+, n ∈ N
+15.
+sin 3
+lim sin 7
+x
+a
+x
+x
+→
+16.
+2
+2
+0
+sin 2
+lim
+sin 4
+x
+x
+x
+→
+17.
+2
+0
+1
+cos2
+lim
+x
+x
+x
+→
+−
+18.
+3
+0
+2sin
+sin 2
+lim
+x
+x
+x
+x
+→
+−
+19.
+0
+1
+cos
+lim 1
+cos
+x
+mx
+nx
+→
+−
+−
+20.
+lim
+cos
+x
+x
+x
+→
+−
+−
+
+
+
+
+π
+π
+3
+1
+6
+2
+3
+21.
+4
+sin
+cos
+lim
+4
+x
+x
+x
+x
+π
+→
+−
+π
+−
+22.
+6
+3 sin
+cos
+lim
+6
+x
+x
+x
+x
+π
+→
+−
+π
+−
+23.
+0
+sin 2
+3
+lim 2
+tan3
+x
+x
+x
+x
+x
+→
++
++
+24.
+sin
+sin
+lim
+x
+a
+x
+a
+x
+a
+→
+−
+−
+25.
+2
+6
+cot
+3
+lim cosec
+2
+x
+x
+x
+π
+→
+−
+−
+26.
+2
+0
+2
+1
+cos
+lim
+sin
+x
+x
+x
+→
+−
++
+27.
+0
+sin
+2sin3
+sin5
+lim
+x
+x
+x
+x
+x
+→
+−
++
+28. If 
+4
+3
+3
+2
+2
+1
+1
+lim
+lim
+1
+x
+x
+k
+x
+x
+k
+x
+x
+k
+→
+→
+−
+−
+=
+−
+−
+, then find the value of k.
+Differentiate each of the functions w. r. to x in Exercises 29 to 42.
+29.
+4
+3
+2
+1
+x
+x
+x
+x
++
++
++
+30.
+x
+x
++
+
+
+
+
+1
+3
+31. (3x + 5) (1 + tanx)
+2025-26
+
+LIMITS AND DERIVATIVES    241
+32. (sec x – 1) (sec x + 1) 33.
+2
+3
+4
+5
+7
+9
+x
+x
+x
++
+−
++
+34.
+5
+cos
+sin
+x
+x
+x
+−
+35.
+2 cos 4
+sin
+x
+x
+π
+36. (ax2 + cotx) (p + q cosx)
+37.
+sin
+cos
+a
+b
+x
+c
+d
+x
++
++
+38. (sin x + cosx)2
+39. (2x – 7)2 (3x + 5)3
+40. x2 sinx + cos2x
+41. sin3x cos3x
+42.
+2
+1
+ax
+bx
+c
++
++
+Long Answer Type
+Differentiate each of the functions with respect to ‘x’ in Exercises 43 to 46 using first
+principle.
+43. cos (x2 + 1)
+44.
+ax
+b
+cx
+d
++
++
+45.
+2
+3
+x
+46. x cosx
+Evaluate each of the following limits in Exercises 47 to 53.
+47.
+0
+(
+) sec(
+)
+sec
+lim
+y
+x
+y
+x
+y
+x
+x
+y
+→
++
++
+−
+48.
+0
+(sin(
+)
+sin(
+)
+sin 2
+)
+lim
+cos 2
+cos 2
+x
+x
+x
+x
+x
+x
+x
+→
+α + β
++
+α −β
++
+α
+⋅
+β −
+α
+49.
+lim tan
+tan
+cos
+x
+x
+x
+x
+→
+−
++
+
+
+
+
+π
+π
+4
+3
+4
+50. lim
+sin
+cos
+cos
+sin
+x
+x
+x
+x
+x
+→
+−
+−
+
+
+
+
+π
+1
+2
+2
+4
+4
+51. Show that  
+4
+|
+4|
+lim
+4
+x
+x
+x
+→
+−
+−
+ does not exists
+2025-26
+
+242    EXEMPLAR PROBLEMS – MATHEMATICS
+52. Let  f (x) =
+k
+x
+x
+x
+x
+cos
+π
+π
+π
+−
+≠
+=
+
+
+
+
+
+
+2
+2
+2
+when
+3
+ and if 
+2
+lim
+( )
+( )
+2
+x
+f x
+f
+π
+→
+π
+=
+,
+find the value of k.
+53. Let  f (x) =
+x
+x
+cx
+x
++
+≤
+> −
+
+
+
+2
+1
+1
+2
+
+ , find ‘c’ if 
+–1
+lim
+( )
+x
+f x
+→
+ exists.
+Objective Type Questions
+Choose the correct answer out of 4 options given against each Exercise 54 to 76
+(M.C.Q).
+54.
+sin
+lim
+x
+x
+x
+→π
+−π is
+(A)
+1
+(B) 2
+(C) –1
+(D) –2
+55.
+2
+0
+cos
+lim 1
+cos
+x
+x
+x
+x
+→
+−
+ is
+(A)
+2
+(B) 3
+2
+(C)
+3
+2
+−
+(D) 1
+56.
+0
+(1
+)
+1
+lim
+n
+x
+x
+x
+→
++
+−
+ is
+(A)
+n
+(B) 1
+(C) –n
+(D) 0
+57.
+1
+1
+lim
+1
+m
+n
+x
+x
+x
+→
+−
+−
+ is
+(A)
+1
+(B) m
+n
+(C)
+m
+n
+−
+(D)
+2
+2
+m
+n
+58.
+0
+1
+cos4
+lim 1
+cos6
+x→
+−
+θ
+−
+θ is
+2025-26
+
+LIMITS AND DERIVATIVES    243
+(A)
+4
+9
+(B) 1
+2
+(C)
+1
+2
+−
+(D) –1
+59.
+0
+cosec
+cot
+lim
+x
+x
+x
+x
+→
+−
+ is
+(A)
+1
+2
+−
+(B) 1
+(C) 1
+2
+(D) 1
+60.
+0
+sin
+lim
+1
+1
+x
+x
+x
+x
+→
++
+−
+−
+ is
+(A)
+2
+(B) 0
+(C) 1
+(D) –1
+61.
+2
+4
+sec
+2
+lim tan
+1
+x
+x
+x
+π
+→
+−
+−
+ is
+(A)
+3
+(B) 1
+(C) 0
+(D)
+2
+62.
+(
+)(
+)
+2
+1
+1
+2
+3
+lim
+2
+3
+x
+x
+x
+x
+x
+→
+−
+−
++
+−
+ is
+(A)
+1
+10
+(B)
+1
+10
+−
+(C) 1
+(D) None of these
+63.
+If f (x) =
+sin[ ]
+[ ] ,[ ]
+,[ ]
+x
+x
+x
+x
+≠
+=
+
+
+
+0
+0
+0
+,  where [.] denotes the greatest integer function ,
+then 
+0
+lim
+( )
+x
+f x
+→
+ is equal to
+(A)
+1
+(B) 0
+(C) –1
+(D) None of these
+64.
+0
+| sin
+|
+lim
+x
+x
+x
+→
+ is
+(A)
+1
+(B) –1
+(C) does not exist(D) None of these
+65.
+Let f (x) = 
+x
+x
+x
+x
+2
+1 0
+2
+2
+3 2
+3
+−
+<
+<
++
+≤
+<
+
+
+
+,
+,
+, the quadratic equation whose roots are 
+–
+2
+lim
+( )
+x
+f x
+→
+ and
+2
+lim
+( )
+x
+f x
++
+→
+ is
+2025-26
+
+244    EXEMPLAR PROBLEMS – MATHEMATICS
+(A)
+x2 – 6x + 9 = 0
+(B) x2 – 7x + 8 = 0
+(C)
+x2 – 14x + 49 = 0
+(D) x2 – 10x + 21 = 0
+66.
+0
+tan 2
+lim 3
+sin
+x
+x
+x
+x
+x
+→
+−
+−
+ is
+(A)
+2
+(B) 1
+2
+(C)
+1
+2
+−
+(D) 1
+4
+67.
+Let f (x) = x – [x]; ∈ R, then f ′
+
+
+1
+2 is
+(A)
+3
+2
+(B) 1
+(C) 0
+(D) –1
+68.
+If y =
+1
+x
+x
++
+, then dy
+dx at x = 1 is
+(A)
+1
+(B) 1
+2
+(C)
+1
+2
+(D) 0
+69.
+If f (x) =
+4
+2
+x
+x
+−
+, then f ′(1) is
+(A)
+5
+4
+(B) 4
+5
+(C) 1
+(D) 0
+70.
+If
+2
+2
+1
+1
+1
+1
+x
+y
+x
++
+=
+−
+, then dy
+dx is
+(A)
+2
+2
+4
+(
+1)
+x
+x
+−
+−
+(B)
+2
+4
+1
+x
+x
+−
+−
+(C)
+2
+1
+4
+x
+x
+−
+(D)
+2
+4
+1
+x
+x −
+71.
+If
+sin
+cos
+sin
+cos
+x
+x
+y
+x
+x
++
+=
+−
+, then dy
+dx at x = 0 is
+2025-26
+
+LIMITS AND DERIVATIVES    245
+(A)
+–2
+(B) 0
+(C) 1
+2
+(D) does not exist
+72.
+If
+sin(
+9)
+cos
+x
+y
+x
++
+=
+, then dy
+dx at x = 0 is
+(A)
+cos 9
+(B) sin 9
+(C) 0
+(D) 1
+73.
+If f (x) = 
+2
+100
+1
+...
+2
+100
+x
+x
+x
++
++
++
++
+, then f ′(1) is equal to
+(A)
+1
+100
+(B) 100
+(C) does not exist
+(D) 0
+74.
+If 
+( )
+n
+n
+x
+a
+f x
+x
+a
+−
+=
+−
+ for some constant ‘a’, then f ′(a) is
+(A)
+1
+(B) 0
+(C) does not exist
+(D) 1
+2
+75.
+If f (x) = x100 + x99 + ... + x + 1, then f ′(1) is equal to
+(A)
+5050
+(B) 5049
+(C) 5051
+(D) 50051
+76.
+If f (x) = 1 – x + x2 – x3 ... – x99 + x100, then f ′(1) is euqal to
+(A)
+150
+(B) –50
+(C) –150
+(D) 50
+Fill in the blanks in Exercises 77 to 80.
+77.
+If  f (x) = tan x
+x −π , then lim
+( )
+x
+f x
+→π
+ = ______________
+78.
+lim sin
+cot
+x
+mx
+x
+→
+
+
+
+=
+0
+3
+2 , then m =  ______________
+79.
+if
+2
+3
+1
+...
+1!
+2!
+3!
+x
+x
+x
+y = +
++
++
++
+, then dy
+dx =  ______________
+80.
+3
+lim [ ]
+x
+x
+x
++
+→
+ = ______________
+2025-26

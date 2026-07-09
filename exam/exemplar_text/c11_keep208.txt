@@ -1,0 +1,2816 @@
+8.1 Overview:
+8.1.1  An expression consisting of two terms, connected by + or – sign is called a
+binomial expression. For example, x + a, 2x – 3y, 
+3
+1
+1
+4
+, 7
+5
+x
+x
+y
+x
+−
+−
+, etc., are all binomial
+expressions.
+8.1.2  Binomial theorem
+If a and b are real numbers and n is a positive integer, then
+(a + b)n =nC0 an + nC1 an – 1 b1 + nC2 an – 2 b2 + ...
+... + nCr an – r br + ... + nCn bn, where nCr =
+n
+r n
+r
+−
+ for 0 ≤ r ≤ n
+The general term or (r + 1)th term in the expansion is given by
+Tr + 1 = nCr an–r br
+8.1.3  Some important observations
+1.
+The total number of terms in the binomial expansion of (a + b)n is n + 1, i.e. one
+more than the exponent n.
+2.
+In the expansion, the first term is raised to the power of the binomial and in each
+subsequent terms the power of a reduces by one with simultaneous increase in
+the power of b by one, till power of b becomes equal to the power of binomial,
+i.e., the power of a is n in the first term, (n – 1) in the second term and so on
+ending with zero in the last term. At the same time power of b is 0 in the first
+term, 1 in the second term and 2 in the third term and so on, ending with n in the
+last term.
+3.
+In any term the sum of the indices (exponents) of ‘a’ and ‘b’ is equal to n (i.e.,
+the power of the binomial).
+4.
+The coefficients in the expansion follow a certain pattern known as pascal’s
+triangle.
+Chapter 8
+BINOMIAL THEOREM
+2025-26
+
+130   EXEMPLAR PROBLEMS – MATHEMATICS
+Index of Binomial
+Coefficient of various terms
+0
+1
+1
+1
+1
+2
+1
+2
+1
+3
+1
+3
+3
+1
+4
+1
+4
+6
+4
+1
+5
+1
+5
+10
+10
+5
+1
+Each coefficient of any row is obtained by adding two coefficients in the preceding
+row, one on the immediate left and the other on the immediate right and each row is
+bounded by 1 on both sides.
+The (r + 1)th term or general term is given by
+Tr + 1 =
+nCr an – r br
+8.1.4  Some particular cases
+If n is a positive integer, then
+(a + b)n = nC0 an b0 + nC1 an b1 + nC2 an – 2  b2 + ... + nCr an – r br + ... +
+nCn a0 bn
+... (1)
+In particular
+1.
+Replacing b by – b in (i), we get
+(a – b)n = nC0 an b0 – nC1 an – 1 b1 + nC2 an – 2 b2 + ... + (–1)r nCr an – r br + ... +
+(–1)n nCn a0 bn
+... (2)
+2.
+Adding (1) and (2), we get
+(a + b)n + (a – b)n = 2 [nC0 an b0 + nC2 an – 2 b2 + nC4 an – 4 b4 + ... ]
+= 2 [terms at odd places]
+3.
+Subtracting (2) from (1), we get
+(a + b)n – (a – b)n = 2 [nC1 an – 1 b1 + nC3 an – 3 b3 + ... ]
+= 2 [sum of terms at even places]
+4.
+Replacing a by 1 and b by x in (1), we get
+(1 + x)n =nC0 x0 + nC1 x + nC2 x2 + ... + nCr xr + ... + nCn – 1 xn – 1  + nCn xn
+i.e.
+(1 + x)n =
+0
+C
+= 
+n
+n
+r
+r
+r
+x
+
+2025-26
+
+BINOMIAL THEOREM    131
+5.
+Replacing a by 1 and b by –x in ... (1), we get
+(1 – x)n = nC0 x0 – nC1 x + nC2 x2  ... + nCn–1 (–1)n–1 xn-1 + nCn  (–1)n  xn
+i.e.,
+(1 – x)n =
+0
+( 1)
+C
+n
+r n
+r
+r
+r
+x
+=
+−
+
+8.1.5 The pth term from the end
+The pth  term from the end in the expansion of (a + b)n is (n – p + 2)th term from the
+beginning.
+8.1.6  Middle terms
+The middle term depends upon the value of n.
+(a)
+If n is even: then the total number of terms in the expansion of (a + b)n is n + 1
+(odd). Hence, there is only one middle term, i.e., 
+th
+1
+2
+n
+
+
++
+
+
+
+
+ term is the middle
+term.
+(b)
+If n is odd: then the total number of terms in the expansion of (a + b)n is n + 1
+(even). So there are two middle terms i.e., 
+th
+th
+1
+3
+and
+2
+2
++
++
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+n
+n
+ are two
+middle terms.
+8.1.7  Binomial coefficient
+In the Binomial expression, we have
+(a + b)n =nC0 an + nC1 an – 1 b + nC2 an – 2 b2 + ... + nCn bn
+... (1)
+The coefficients nC0, nC1, nC2, ... , nCn are known as binomial or combinatorial
+coefficients.
+Putting a = b = 1 in (1), we get
+nC0 + nC1 + nC2 + ... + nCn = 2n
+Thus the sum of all the binomial coefficients is equal to 2n.
+Again, putting a = 1 and b = –1 in (i), we get
+nC0 + nC2 + nC4 + ... = nC1 + nC3 + nC5 + ...
+Thus, the sum of all the odd binomial coefficients is equal to the sum of all the even
+binomial coefficients and each is equal to 
+1
+2
+2
+2
+n
+n−
+=
+.
+nC0 + nC2 + nC4 + ... = nC1 + nC3 + nC5 + ... = 2n – 1
+
+
+
+
+
+
+
+
+
+
+
+
+2025-26
+
+132   EXEMPLAR PROBLEMS – MATHEMATICS
+8.2 Solved Examples
+Short Answer Type
+Example 1  Find the rth term in the expansion of 
+2
+1
+r
+x
+x
+
+
++
+
+
+
+
+.
+Solution  We have
+Tr = 2rCr – 1 (x)2r – r + 1
+1
+1
+r
+x
+−
+
+
+
+
+
+
+=
+2
+1
+1
+r
+r
+r
+−
++ xr + 1 –  r + 1
+=
+2
+2
+1
+1
+−
++
+r
+x
+r
+r
+Example 2  Expand the following (1 – x + x2)4
+Solution  Put 1 – x = y. Then
+(1 – x + x2)4 = (y + x2)4
+=
+4C0  y4 (x2)0 + 4C1  y3 (x2)1
++ 4C2  y2 (x2)2 + 4C3  y (x2)3 +  4C4 (x2)4
+= y4 + 4y3 x2 + 6y2 x4 + 4y x6 + x8
+= (1 – x)4 + 4x2 (1 – x)3 + 6x4 (1 – x)2 + 4x6 (1 – x) + x8
+= 1 – 4x + 10x2 – 16x3 + 19x4 – 16x5 + 10x6 – 4x7 + x8
+Example 3  Find the 4th term from the end in the expansion of 
+9
+3
+2
+2
+2
+x
+x
+
+
+−
+
+
+
+
+Solution  Since  rth term from the end in the expansion of (a + b)n is (n – r + 2)th term
+from the beginning. Therefore 4th term from the end is 9 – 4 + 2, i.e., 7th term from the
+beginning, which is given by
+T7 =
+3
+6
+3
+9
+6
+2
+2
+C
+2
+x
+x
+
+
+−
+
+
+
+ 
+
+
+ 
+ = 
+9
+9
+3
+12
+3
+3
+64
+9
+8
+7
+64
+672
+C
+8
+3
+2
+1
+×
+×
+⋅
+=
+×
+=
+×
+×
+x
+x
+x
+x
+Example 4  Evaluate: (
+)
+(
+)
+4
+4
+2
+2
+2
+2
+1
+1
+x
+x
+x
+x
+−
+−
++
++
+−
+2025-26
+
+BINOMIAL THEOREM    133
+Solution  Putting 
+2
+1
+x
+y
+−
+=
+, we get
+The given expression = (x2 – y)4 + (x2 + y)4 = 2 [x8 + 4C2 x4 y2 + 4C4 y4]
+=
+8
+4
+2
+2 2
+4
+3
+2
+(1 –
+)
+(1
+)
+2
+1
+×
+ 
+ 
++
+⋅
++
+−
+ 
+×
+ 
+ 
+x
+x
+x
+x
+= 2 [x8 + 6x4 (1 – x2) + (1 – 2x2 + x4]
+= 2x8 – 12x6 + 14x4 – 4x2 + 2
+Example 5  Find the coefficient of x11 in the expansion of 
+12
+3
+2
+2
+ 
+ 
+−
+ 
+ 
+ 
+ 
+x
+x
+Solution  Let the general term, i.e., (r + 1)th contain x11.
+We have
+Tr + 1 = 12Cr (x3)12 – r
+2
+2
+r
+x
+
+
+−
+
+
+
+
+= 12Cr x36 – 3r – 2r (–1)r 2r
+= 12Cr (–1)r 2r x36– 5r
+Now for this to contain x11, we observe that
+36 – 5r = 11, i.e., r = 5
+Thus, the coefficient of x11 is
+12C5 (–1)5 25 =
+12 11 10
+9
+8
+32
+5
+4
+3
+2
+×
+×
+× ×
+−
+×
+×
+× ×
+ = –25344
+Example 6  Determine whether the expansion of 
+18
+2
+2 
+−
+  
+x
+x
+ will contain a term
+containing x10?
+Solution  Let Tr + 1 contain x10. Then
+Tr + 1 =
+18
+2 18
+2
+C (
+)
+−
+−
+ 
+ 
+ 
+ 
+ 
+ 
+r
+r
+r x
+x
+= 18Cr x36  – 2r (–1)r . 2r x– r
+= (–1)r 2r 18Cr x36 – 3r
+Thus,
+36 – 3r = 10, i.e., r = 26
+3
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+2025-26
+
+134   EXEMPLAR PROBLEMS – MATHEMATICS
+Since r is a fraction, the given expansion cannot have a term containing x10.
+Example 7  Find the term independent of x in the expansion of 
+10
+2
+3
+2
+3
+x
+x
+
+
++
+
+
+
+
+.
+Solution  Let (r + 1)th  term be independent of x which is given by
+Tr+1 =
+10
+10
+2
+3
+C
+3
+2
+−
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+r
+r
+r
+x
+x
+=
+10
+2
+10
+2
+2
+1
+C
+3
+3
+2
+−
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+r
+r
+r
+r
+r
+x
+x
+=
+10
+10
+2
+10
+2
+2
+2
+C 3
+2
+−
+−
+−
+−
+−
+r
+r
+r
+r
+r
+r
+x
+Since the term is independent of x, we have
+10
+2
+2
+r
+r
+−
+−
+ = 0        ⇒        r =
+2
+Hence 3rd term is independent of x and its value is given by
+T3 =
+3
+10
+2
+3
+10
+9
+1
+5
+C
+4
+2 1
+9 12
+12
+−
+×
+=
+×
+=
+×
+×
+Example 8  Find the middle term in the expansion of 
+12
+2
+2
+ 
+−
+ 
+ 
+ 
+ 
+b
+ax
+x
+.
+Solution  Since the power of binomial is even, it has one middle term which is the
+th
+12
+2
+2
++
+ 
+ 
+  
+ 
+term and it is given by
+T7 =
+6
+12
+6
+6
+2
+C (2
+)
+b
+ax
+x
+−
+
+
+
+
+
+
+=
+6
+6
+6
+6
+12
+6
+12
+2
+(
+)
+C
+a x
+b
+x
+⋅−
+=
+6
+6
+6
+6
+6
+12
+6
+6
+6
+2
+59136
+C
+a b
+a b
+x
+x
+=
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+2025-26
+
+BINOMIAL THEOREM    135
+Example 9  Find the middle term (terms) in the expansion of 
+9
+p
+x
+x
+p
++
+.
+Solution  Since the power of binomial is odd. Therefore, we have two middle terms
+which are 5th and 6th terms. These are given by
+5
+4
+9
+9
+5
+4
+4
+126
+T
+C
+C
+p
+x
+p
+p
+x
+p
+x
+x
+
+ 
+
+=
+=
+=
+
+ 
+
+
+ 
+
+and
+T6 =
+4
+5
+9
+9
+5
+5
+126
+C
+C
+p
+x
+x
+x
+x
+p
+p
+p
+
+ 
+ =
+=
+
+ 
+
+
+ 
+
+Example 10  Show that 24n + 4 – 15n – 16, where n ∈ N is divisible by 225.
+Solution  We have
+24n + 4 – 15n – 16 = 24 (n + 1) – 15n – 16
+= 16n + 1 – 15n – 16
+= (1 + 15)n + 1 – 15n – 16
+=
+n + 1C0 150 + n + 1C1 151 + n + 1C2 152 + n + 1C3 153
++ ... + n + 1Cn + 1 (15)n + 1 – 15n – 16
+= 1 + (n + 1) 15 + n + 1C2 152 + n + 1C3 153
++ ... + n + 1Cn + 1 (15)n + 1 – 15n – 16
+= 1 + 15n + 15 + n + 1C2 152 + n + 1C3 153
++ ... + n + 1Cn + 1 (15)n + 1 – 15n – 16
+= 152 [n + 1C2 + n + 1C3 15 + ... so on]
+Thus, 24n + 4 – 15n – 16 is divisible by 225.
+Long Answer Type
+Example 11  Find numerically the greatest term in the expansion of (2 + 3x)9, where
+x = 3
+2 .
+Solution  We have (2 + 3x)9 = 
+9
+9
+3
+2
+1
+2
+x
+
+
++
+
+
+
+
+
+
+
+
+
+
+2025-26
+
+136   EXEMPLAR PROBLEMS – MATHEMATICS
+Now,
+1
+T
+T
+r
+r
++ =
+9
+9
+1
+9
+9
+1
+3
+2
+C
+2
+3
+2
+C
+2
+r
+r
+r
+r
+x
+x
+−
+−
+
+	
+
+
+
+
+
+
+
+
+
+
+
+	
+
+
+
+
+
+
+
+
+
+
+=
+9
+9
+1
+C
+3
+2
+C
+r
+r
+x
+−
+ = 
+1 10
+9
+3
+9
+9
+2
+r
+r
+x
+r
+r
+−
+−
+⋅
+−
+= 10
+3
+2
+r
+x
+r
+−
+ = 10
+9
+4
+r
+r
+−
+
+
+
+
+
+
+Since
+x = 3
+2
+Therefore,
+1
+T
+1
+T
+r
+r
++ ≥ ⇒90
+9
+1
+4
+r
+r
+−
+≥
+⇒90 – 9r ≥ 4r
+(Why?)
+⇒r ≤90
+13
+⇒r ≤ 6 12
+13
+Thus the maximum value of r is 6. Therefore, the greatest term is Tr + 1 = T7.
+Hence,
+T7 =
+6
+9
+9
+6
+3
+2
+C
+2
+x
+
+	
+
+
+
+
+
+
+
+
+
+ ,
+where x = 3
+2
+=
+6
+9
+9
+6
+9
+2
+C
+4
+
+
+⋅
+
+
+
+ = 
+12
+13
+9
+12
+9
+8
+7
+3
+7
+3
+2
+3
+2 1
+2
+2
+
+
+× ×
+×
+⋅
+=
+
+
+×
+×
+
+
+Example 12  If n is a positive integer, find the coefficient of x–1 in the expansion of
+(1 + x)n 
+1
+1
+n
+x
+
+
++
+
+
+
+ .
+Solution  We have
+(1 + x)n 
+1
+1
+n
+x
+ 
++
+ 
+ 
+ 
+ 
+ = (1 + x)n 
+1
+n
+x
+x
++
+ 
+ 
+ 
+ 
+ 
+ 
+ = 
+2
+(1
+)
++
+n
+n
+x
+x
+
+
+
+
+
+
+
+
+
+
+
+
+2025-26
+
+BINOMIAL THEOREM    137
+Now to find the coefficient of x–1 in (1 + x)n 
+1
+1
+n
+x
+ 
++
+ 
+  
+, it is equivalent to finding
+coefficient of x–1 in 
+2
+(1
+)
++
+n
+n
+x
+x
+ which in turn is equal to the coefficient of xn – 1 in the
+expansion of  (1 + x)2n.
+Since (1 + x)2n = 2nC0 x0 + 2nC1 x1 + 2nC2
+ x2 + ... + 2nCn – 1
+ xn–1 + ... + 2nC2n x2n
+Thus the coefficient of xn – 1 is 2nCn – 1
+=
+2
+1 2
+1
+n
+n
+n
+n
+−
+−
++
+ = 
+2
+1
+1
+n
+n
+n
+−
++
+Example 13  Which of the following is larger?
+9950 + 10050 or 10150
+We have (101)50 = (100 + 1)50
+= 10050 + 50 (100)49 + 50.49
+2.1
+(100)48 +
+47
+50.49.48 (100)
+3.2.1
++ ... (1)
+Similarly
+9950 = (100 – 1)50
+= 10050 – 50 . 10049 + 50.49
+2.1
+(100)48–
+47
+50.49.48 (100)
+3.2.1
++ ... (2)
+Subtracting (2) from (1), we get
+10150 – 9950 =
+49
+47
+50 49 48
+2 50 (100)
+100
+...
+3 2 1
+⋅
+⋅
+ 
+ 
+⋅
++
++
+ 
+ 
+⋅
+⋅
+ 
+ 
+⇒
+10150 – 9950 = 10050 + 
+47
+50 49 48
+2
+100
+...
+3 2 1
+⋅
+⋅
+ 
+ 
++
+ 
+ 
+⋅
+⋅
+ 
+ 
+⇒
+10150 – 9950 > 10050
+Hence 10150 >9950 + 10050
+Example 14 Find the coefficient of x50 after simplifying and collecting the like terms
+in the expansion of (1 + x)1000 + x (1 + x)999 + x2 (1 + x)998 + ... + x1000.
+Solution  Since the above series is a geometric series with the common ratio 1
+x
+x
++
+,
+its sum is
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+2025-26
+
+138   EXEMPLAR PROBLEMS – MATHEMATICS
+1001
+1000
+(1
+)
+1
+1
+1
+1
+x
+x
+x
+x
+x
+ 
+ 
+ 
+ 
++
+−
+ 
+ 
+ 
+ 
++
+ 
+ 
+ 
+ 
+ 
+ 
+− 
+ 
+ 
+ 
++
+ 
+ 
+ 
+=
+1001
+1000
+(1
+)
+1
+1
+1
++
+−
++
++
+−
++
+x
+x
+x
+x
+x
+x
+ = (1 + x)1001 – x1001
+Hence, coefficient of x50 is given by
+1001C50 =
+1001
+50 951
+Example 15  If a1, a2, a3 and a4 are the coefficient of any four consecutive terms in
+the expansion of (1 + x)n, prove that
+3
+1
+2
+1
+2
+3
+4
+2
+3
+2
+a
+a
+a
+a
+a
+a
+a
+a
+a
++
+=
++
++
++
+Solution  Let a1, a2, a3 and a4 be the coefficient of four consecutive terms Tr + 1, Tr +
+2, Tr + 3, and Tr + 4 respectively. Then
+a1 = coefficient of Tr + 1 = nCr
+a2 = coefficient of Tr + 2 = nCr + 1
+a3 = coefficient of Tr + 3 = nCr + 2
+and
+a4 = coefficient of Tr + 4 = nCr + 3
+Thus
+1
+1
+2
+a
+a
+a
++
+ =
+1
+C
+C
+C
+n
+r
+n
+n
+r
+r +
++
+=
+1
+1
+C
+C
+n
+r
+n
+r
++
++
+(
+nCr + nCr + 1 = n + 1Cr + 1 )
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+∵
+2025-26
+
+BINOMIAL THEOREM    139
+=
+n
+r n
+r
+−
+ × 
+1
+1
+r
+n
+r
+n
++
+−
++
+ = 
+1
+1
+r
+n
++
+ 
+ 
+ 
+ 
++
+ 
+ 
+Similarly,
+3
+3
+4
+a
+a
+a
++
+ =
+2
+2
+3
+C
+C
+C
+n
+r
+n
+n
+r
+r
++
++
++
++
+=
+2
+1
+3
+C
+C
+n
+r
+n
+r
++
++
++
+ = 
+3
+1
+r
+n
++
++
+Hence,
+L.H.S. =
+3
+1
+1
+2
+3
+4
+1
+3
+2
+4
+1
+1
+1
+a
+a
+r
+r
+r
+a
+a
+a
+a
+n
+n
+n
++
++
++
++
+=
++
+=
++
++
++
++
++
+and
+R.H.S. =
+(
+)
+(
+)
+1
+1
+2
+1
+2
+3
+1
+2
+2
+2
+C
+2
+C
+2
+C
+C
+C
++
++
++
++
++
++
+=
+=
++
++
+n
+n
+r
+r
+n
+n
+n
+r
+r
+r
+a
+a
+a
+=
+2
+1
+2 (
+2)
+2
+1
+1
+1
+1
+r
+n
+r
+n
+r
+r
+n
+r
+n
+n
++
+−
+−
++
+×
+=
++
+−
+−
++
++
+Objective Type Questions (M.C.Q)
+Example 16  The total number of terms in the expansion of (x + a)51 – (x – a)51 after
+simplification is
+(a)
+102
+(b)
+25
+(c)
+26
+(d)
+None of these
+Solution  C is the correct choice since the total number of terms are 52 of which 26
+terms get cancelled.
+Example 17  If the coefficients of x7 and x8 in 2
+3
+n
+x
+ 
+ 
++
+ 
+  
+ are equal, then n is
+(a)
+56
+(b)
+55
+(c)
+45
+(d)
+15
+Solution B is the correct choice. Since Tr + 1 = nCr an – r xr in expansion of (a + x)n,
+Therefore,
+T8 =
+7
+7
+7
+7
+7
+7
+7
+2
+C (2)
+C
+3
+3
+n
+n
+n
+n
+x
+x
+−
+−
+ =
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+2025-26
+
+140   EXEMPLAR PROBLEMS – MATHEMATICS
+and
+T9 =    nC8 (2)n–8
+8
+8
+8
+8
+8
+2
+C
+3
+3
+n
+n
+x
+x
+−
+
+ =
+
+
+
+
+Therefore,    
+7
+7
+7
+2
+C
+3
+n
+n
+−
+ =  
+8
+8
+8
+2
+C
+3
+n
+n
+−
+(since it is given that coefficient of x7 = coefficient x8)
+⇒
+8
+8
+7
+7
+n
+n
+n
+n
+−
+×
+−
+ =
+8
+7
+8
+7
+2
+3
+3
+2
+n
+n
+−
+−
+⋅
+⇒
+8
+7
+n −
+ = 1
+6    ⇒    n = 55
+Example 18  If (1 – x + x2)n = a0 + a1 x + a2 x2 + ... + a2n x2n, then a0 + a2 + a4 + ...
++ a2n equals.
+(A)
+3
+1
+2
+n +
+(B)
+3
+1
+2
+n −
+(C)
+1
+3
+2
+−
+n
+(D)
+1
+3
+2
+n +
+Solution  A is the correct choice. Putting x = 1 and –1 in
+(1 – x + x2)n = a0 + a1 x + a2 x2 + ... + a2n x2n
+we get
+1 = a0 + a1 + a2 + a3 + ... + a2n
+... (1)
+and
+3n = a0 – a1 + a2 – a3 + ... + a2n
+...
+(2)
+Adding (1) and (2), we get
+3n + 1 = 2 (a0 + a2 + a4 + ... + a2n)
+Therefore   a0 + a2 + a4 + ... + a2n = 3
+1
+2
+n +
+Example 19  The coefficient of  xp and xq (p and q are positive integers) in the
+expansion of (1 + x)p + q are
+(A)
+equal
+(B)
+equal with opposite signs
+(C)
+reciprocal of each other
+(D)
+none of these
+Solution  A is the correct choice. Coefficient of xp and xq in the expansion of (1 + x)p
++ q are p + qCp and p + qCq
+and
+p + qCp = p + qCq =
+p
+q
+p q
++
+Hence (a) is the correct answer.
+2025-26
+
+BINOMIAL THEOREM    141
+Example 20  The number of terms in the expansion of (a + b + c)n, where n ∈ N is
+(A)
+(
+1) (
+2)
+2
+n
+n
++
++
+(B)
+n + 1
+(C)
+n + 2
+(D)
+(n + 1) n
+Solution  A is the correct choice. We have
+(a + b + c)n = [a + (b + c)]n
+= an + nC1 an – 1 (b + c)1 + nC2 an – 2 (b + c)2
++ ... + nCn
+ (b + c)n
+Further, expanding each term of R.H.S., we note that
+First term consist of 1 term.
+Second term on simplification gives 2 terms.
+Third term on expansion gives 3 terms.
+Similarly, fourth term on expansion gives 4 terms and so on.
+The total number of terms = 1 + 2 + 3 + ... + (n + 1)
+= (
+1) (
+2)
+2
++
++
+n
+n
+Example 21  The ratio of the coefficient of x15 to the term independent of x in
+15
+2
+2
+x
+x
+ 
+ 
++
+ 
+  
+ is
+(A)
+12:32
+(B)
+1:32
+(C)
+32:12
+(D)
+32:1
+Solution  (B) is the correct choice. Let Tr + 1 be the general term of
+15
+2
+2
+x
+x
+ 
++
+  
+, so,
+Tr + 1 = 15Cr (x2)15 – r
+2
+r
+x  
+= 15Cr (2)r x30 – 3r
+... (1)
+Now, for the coefficient of term containing x15,
+30 – 3r = 15,     i.e.,    r = 5
+Therefore, 15C5 (2)5 is the coefficient of x15 (from (1))
+To find the term independent of x, put 30 – 3r = 0
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+2025-26
+
+142   EXEMPLAR PROBLEMS – MATHEMATICS
+Thus 15C10 210 is the term independent of x (from (1))
+Now the ratio is 
+15
+5
+5
+15
+10
+5
+10
+C 2
+1
+1
+32
+C 2
+2
+=
+=
+Example 22  If z = 
+5
+5
+3
+3
+2
+2
+2
+2
+i
+i
+ 
+ 
+ 
++
++
+−
+ 
+ 
+ 
+ 
+ 
+ 
+, then
+(A)
+Re (z) = 0
+(B)
+Im (z) = 0
+(C)
+Re (z) > 0, Im (z) > 0
+(D)
+Re (z) > 0, Im (z) < 0
+Solution B is the correct choice. On simplification, we get
+z = 
+2
+3
+2
+4
+5
+5
+5
+0
+2
+4
+3
+3
+3
+2
+C
+C
+C
+2
+2
+2
+2
+2
+i
+i
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+  
+ 
+ 
++
++
+ 
+ 
+ 
+  
+ 
+ 
+  
+ 
+ 
+ 
+ 
+  
+ 
+ 
+  
+ 
+ 
+ 
+Since i2 = –1 and i4 = 1,  z will not contain any i and hence Im (z) = 0.
+8.3   EXERCISE
+Short Answer Type
+1.
+Find the term independent of x, x ≠ 0, in the expansion of
+5
+2
+3
+1
+2
+3
+x
+x
+1
+
+
+−
+
+
+
+
+.
+2.
+If the term free from x in the expansion of
+10
+2
+k
+x
+x
+ 
+−
+  
+ is 405, find the value
+of k.
+3.
+Find the coefficient of x in the expansion of (1 – 3x + 7x2) (1 – x)16.
+4.
+Find the term independent of x in the expansion of,
+15
+2
+2
+3x
+x
+ 
+ 
+−
+ 
+ 
+ 
+ 
+.
+5.
+Find the middle term (terms) in the expansion of
+(i)
+10
+x
+a
+a
+x
+ 
+ 
+−
+ 
+ 
+ 
+ 
+(ii)
+9
+3
+3
+6
+x
+x
+ 
+ 
+−
+ 
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        
+
+
+
+
+        
+
+
+
+
+
+
+
+
+2025-26
+
+BINOMIAL THEOREM    143
+6.
+Find the coefficient of x15 in the expansion of (x – x2)10.
+7.
+Find the coefficient of 
+17
+1
+x
+ in the expansion of
+15
+4
+3
+1
+x
+x
+ 
+−
+  
+.
+8.
+Find the sixth term of the expansion (
+)
+1
+1
+3
+2
+n
+y
+x
++
+, if the binomial coefficient of
+the third term from the end is 45.
+[Hint: Binomial coefficient of third term from the end = Binomial coefficient of
+third term from beginning = nC2.]
+9.
+Find the value of r, if the coefficients of (2r + 4)th and (r – 2)th terms in the
+expansion of (1 + x)18 are equal.
+10.
+If the coefficient of second, third and fourth terms in the expansion of (1 + x)2n
+are in A.P. Show that 2n2 – 9n + 7 = 0.
+11.
+Find the coefficient of x4 in the expansion of  (1 + x + x2 + x3)11.
+Long Answer Type
+12.
+If p is a real number and if the middle term in the expansion of
+8
+2
+2
+p
+ 
+ 
++
+ 
+ 
+ 
+ 
+ is
+1120, find p.
+13.
+Show that the middle term in the expansion of
+2
+1
+
+
+−
+
+
+
+
+n
+x
+x
+is
+1
+3
+5
+... (2
+1)
+( 2)n
+n
+n
+×
+×
+×
+−
+× −
+.
+14.
+Find n in the binomial 
+3
+3
+1
+2
+3
+n
+ 
+ 
++
+ 
+ 
+ 
+ 
+ if the ratio of 7th term from the beginning to
+the 7th term from the end is 1
+6 .
+15.
+In the expansion of (x + a)n if the sum of odd terms is denoted by O and the sum of
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+2025-26
+
+144   EXEMPLAR PROBLEMS – MATHEMATICS
+even term by E.
+Then prove that
+(i)
+O2 – E2 = (x2 – a2)n
+(ii)
+4OE = (x + a)2n – (x – a)2n
+16.
+If xp occurs in the expansion of
+2
+2
+1
+n
+x
+x
+ 
+ 
++
+ 
+ 
+ 
+ 
+, prove that its coefficient is
+2
+4
+2
+3
+3
+−
++
+n
+n
+p
+n
+p .
+17.
+Find the term independent of x in the expansion of (1 + x + 2x3)
+9
+2
+3
+1
+2
+3
+x
+x
+ 
+ 
+−
+ 
+ 
+ 
+ 
+.
+Objective Type Questions
+Choose the correct answer from the given options in each of the Exercises 18 to 24
+(M.C.Q.).
+18.
+The total number of terms in the expansion of (x + a)100 + (x – a)100 after
+simplification is
+(A)
+50
+(B)
+202
+(C)
+51
+(D)
+none of these
+19.
+Given the integers r > 1, n > 2, and coefficients of (3r)th and  (r + 2)nd terms in
+the binomial expansion of (1 + x)2n are equal, then
+(A)
+n = 2r
+(B)
+n = 3r
+(C)
+n = 2r + 1
+(D)
+none of these
+20.
+The two successive terms in the expansion of (1 + x)24 whose coefficients are in
+the ratio 1:4 are
+(A)
+3rd and 4th (B)
+4th and 5th
+(C)
+5th and 6th
+(D)
+6th and 7th
+[Hint: 
+24
+24
+1
+C
+1
+1
+1
+4
+24
+4
+C
+r
+r
+r
+r
++
++
+=
+ 
+−
+⇒4r + 4 = 24 – 4 ⇒
+4
+r =
+]
+21.
+The coefficient of xn in the expansion of (1 + x)2n and (1 + x)2n – 1 are in the ratio.
+(A)
+1 : 2
+(B)
+1 : 3
+(C)
+3 : 1
+(D)
+2 : 1
+[Hint : 2nCn : 2n – 1Cn
+ ]
+22.
+If the coefficients of 2nd, 3rd and the 4th terms in the expansion of (1 + x)n are in
+A.P., then value of n is
+(A)
+2
+(B)
+7
+(c)
+11
+(D)
+14
+[Hint: 2 nC2 = nC1 + nC3 ⇒ n2 – 9n + 14 = 0 ⇒ n = 2 or 7]
+
+
+
+
+
+
+                
+
+
+
+
+2025-26
+
+BINOMIAL THEOREM    145
+23.
+If A and B are coefficient of xn in the expansions of (1 + x)2n and (1 + x)2n – 1
+respectively, then A
+B equals
+(A)
+1
+(B)
+2
+(C)
+1
+2
+(D)
+1
+n
+[Hint:  
+2
+2
+1
+C
+A
+2
+B
+C
+n
+n
+n
+n
+−
+=
+=
+]
+24.
+If the middle term of
+10
+1
+sin
+x
+x
+x
+ 
+ 
++
+ 
+ 
+ 
+ 
+ is equal to 
+7
+7 8 , then value of x is
+(A)
+2nπ + 6
+π
+(B)
+nπ + 6
+π
+(C)
+nπ + (–1)n
+6
+π
+(D)
+nπ + (–1)n
+3
+π
+[Hint:  T6 = 10
+5
+5
+5
+5
+1
+63
+C
+sin
+8
+⋅
+=
+x
+x
+x
+⇒sin5 x =
+5
+1
+1
+2
+2
+ 
+⇒ x = nπ + (–1)n 6
+π
+]
+Fill in the blanks in Exercises 25 to 33.
+25.
+The largest coefficient in the expansion of (1 + x)30 is  _________________ .
+26.
+The number of terms in the expansion of (x + y + z)n _________________ .
+[Hint: (x + y + z)n = [x + (y + z)]n]
+27.
+In the expansion of
+16
+2
+2
+1
+x
+x
+ 
+ 
+−
+ 
+ 
+ 
+ 
+, the value of constant term is
+_________________ .
+28.
+If the seventh terms from the beginning and the end in the expansion of
+3
+3
+1
+2
+3
+n
+ 
+ 
++
+ 
+ 
+ 
+ 
+ are equal, then n equals _________________ .
+[Hint : T7 = T n – 7 + 2 ⇒
+(
+)
+6
+6
+1
+3
+6
+1
+3
+1
+C
+2
+3
+−
+
+
+
+
+
+
+
+
+n
+n
+ = 
+(
+)
+6
+6
+1
+3
+6
+1
+3
+1
+C
+2
+3
+−
+−
+
+
+
+
+
+
+
+
+n
+n
+n
+⇒sin x =
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+2025-26
+
+146   EXEMPLAR PROBLEMS – MATHEMATICS
+⇒( )
+12
+12
+1
+1
+3
+3
+1
+2
+3
+n
+n
+−
+−
+ 
+ 
+= 
+ 
+ 
+ 
+⇒only problem when n – 12 = 0 ⇒ n = 12].
+29.
+The coefficient of a– 6 b4 in the expansion of
+10
+1
+2
+3
+b
+a
+ 
+ 
+−
+ 
+ 
+ 
+ 
+ is _________.
+[Hint :  
+4
+10
+6
+4
+5
+4
+1
+2
+1120
+T
+C
+3
+27
+b
+b
+a
+b
+a
+−
+−
+ 
+ 
+ 
+=
+=
+ 
+ 
+ 
+ 
+ 
+ 
+]
+30.
+Middle term in the expansion of (a3 + ba)28 is _________ .
+31.
+The ratio of the coefficients of xp and xq in the expansion of (1 + x)p + q is _________
+[Hint: p + qCp = p + qCq]
+32.
+The position of the term independent of x in the expansion of
+10
+2
+3
+3
+2
+x
+x
+ 
++
+  
+ is
+_________ .
+33.
+If 2515 is divided by 13, the reminder is _________ .
+State which of the statement in Exercises 34 to 40 is True or False.
+34.
+The sum of the series
+10
+20
+0
+Cr
+r= 
+is 
+20
+19
+10
+C
+2
+2
++
+35.
+The expression 79 + 97 is divisible by 64.
+Hint: 79 + 97 = (1 + 8)7 – (1 – 8)9
+36.
+The number of terms in the expansion of [(2x + y3)4]7 is 8
+37.
+The sum of coefficients of the two middle terms in the expansion of (1 + x)2n – 1
+is equal to 2n – 1Cn.
+38.
+The last two digits of the numbers 3400 are 01.
+39.
+If the expansion of
+2
+2
+1
+n
+x
+x
+ 
+ 
+−
+ 
+  
+ contains a term independent of x, then n is a
+multiple of 2.
+40.
+Number of terms in the expansion of (a + b)n where n ∈ N is one less than the
+power n.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+∑
+2025-26

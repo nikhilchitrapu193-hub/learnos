@@ -1,0 +1,3557 @@
+3.1 Overview
+3.1.1 The word ‘trigonometry’ is derived from the Greek words ‘trigon’ and ‘metron’
+which means measuring the sides of a triangle. An angle is the amount of rotation of a
+revolving line with respect to a fixed line. If the rotation is in clockwise direction the
+angle is negative and it is positive if the rotation is in the anti-clockwise direction.
+Usually we follow two types of conventions for measuring angles, i.e., (i) Sexagesimal
+system (ii) Circular system.
+In sexagesimal system, the unit of measurement is degree. If the rotation from the
+initial to terminal side is 1 th
+360
+of a revolution, the angle is said to have a measure of
+1°. The classifications in this system are as follows:
+1° = 60′
+1′ = 60″
+In circular system of measurement, the unit of measurement is radian. One radian is
+the angle subtended, at the centre of a circle, by an arc equal in length to the radius of the
+circle. The length s of an arc PQ of a circle of radius r is given by s = rθ, where θ is the
+angle subtended by the arc PQ at the centre of the circle measured in terms of radians.
+3.1.2  Relation between degree and radian
+The circumference of a circle always bears a constant ratio to its diameter. This constant
+ratio is a number denoted by π which is taken approximately as 22
+7 for all practical
+purpose. The relationship between degree and radian measurements is
+as follows:
+2 right angle = 180° = π radians
+1 radian = 180°
+π
+ = 57°16′ (approx)
+1° = 180
+π radian = 0.01746 radians (approx)
+Chapter 3
+TRIGONOMETRIC FUNCTIONS
+2025-26
+
+3.1.3 Trigonometric functions
+Trigonometric ratios are defined for acute angles as the ratio of the sides of a right
+angled triangle. The extension of trigonometric ratios to any angle in terms of radian
+measure (real numbers) are called trigonometric functions. The signs of trigonometric
+functions in different quadrants have been given in the following table:
+I
+II
+III
+IV
+sin x
++
++
+–
+–
+cos x
++
+–
+–
++
+tan x
++
+–
++
+–
+cosec x
++
++
+–
+–
+sec x
++
+–
+–
++
+cot x
++
+–
++
+–
+3.1.4
+Domain and range of trigonometric functions
+Functions
+Domain
+Range
+sine
+R
+[–1, 1]
+cosine
+R
+[–1, 1]
+tan
+R – {(2n + 1) 
+2 : n ∈ Z}
+R
+cot
+R – {nπ : n ∈ Z}
+R
+sec
+R – {(2n + 1) 
+2 : n ∈ Z}
+R – (–1, 1)
+cosec
+R – {nπ : n ∈ Z}
+R – (–1, 1)
+3.1.5
+Sine, cosine and tangent of some angles less than 90°
+0°
+15°
+18°
+30°
+36°
+45°
+60°
+90°
+sine
+0
+6
+2
+4
+−
+5
+1
+4
+−
+1
+2
+10
+2 5
+4
+−
+1
+2
+3
+2
+1
+TRIGONOMETRIC FUNCTIONS    35
+2025-26
+
+36    EXEMPLAR PROBLEMS – MATHEMATICS
+cosine
+1
+6
+2
+4
++
+10
+2 5
+4
++
+3
+2
+5
+1
+4
++
+1
+2
+1
+2
+0
+tan
+0
+2
+3
+−
+25 10 5
+5
+−
+1
+3
+5
+2 5
+−
+1
+3
+3.1.6 Allied or related angles  The angles 
+2
+nπ ± θ are called allied or related angles
+and θ ± n × 360° are called coterminal angles. For general reduction, we have the
+following rules. The value of any trigonometric function for (
+)
+2
+nπ ± θ is numerically
+equal to
+(a)
+the value of the same function if n is an even integer with algebaric sign of the
+function as per the quadrant in which angles lie.
+(b)
+corresponding cofunction of θ if n is an odd integer with algebraic sign of the
+function for the quadrant in which it lies. Here sine and cosine; tan and cot; sec
+and cosec are cofunctions of each other.
+3.1.7 Functions of negative angles  Let θ be any angle. Then
+sin (–θ) = – sin θ,  cos (–θ) = cos θ
+tan (–θ) = – tan θ,  cot (–θ) = – cot θ
+sec (–θ) = sec θ, cosec (–θ) = – cosec θ
+3.1.8
+Some formulae regarding compound angles
+An angle made up of the sum or differences of two or more angles is called a
+compound angle. The basic results in this direction are called trigonometric identies
+as given below:
+(i)
+sin (A + B) = sin A cos B + cos A sin B
+(ii)
+sin (A – B) = sin A cos B – cos A sin B
+(iii)
+cos (A + B) = cos A cos B – sin A sin B
+(iv)
+cos (A – B) = cos A cos B + sin A sin B
+(v)
+tan (A + B) = tanA
+tanB
+1
+tanA tanB
++
+−
+(vi)
+tan (A – B) =
+tan A
+tan B
+1
+tan A tan B
+−
++
+not
+defined
+2025-26
+
+TRIGONOMETRIC FUNCTIONS    37
+(vii)
+cot (A + B) = cot A cot B 1
+cot A
+cot B
+−
++
+(viii)
+cot (A – B) = cot A cot B 1
+cot B
+cot A
++
+−
+(ix)
+sin 2A = 2 sin A cos A =
+2
+2 tanA
+1
+tan A
++
+(x)
+cos 2A = cos2 A – sin2 A = 1 – 2 sin2 A = 2 cos2 A – 1 =
+2
+2
+1 – tan A
+1+ tan A
+(xi)
+tan 2A =
+2
+2 tan A
+1 – tan A
+(xii)
+sin 3A = 3sin A – 4sin3 A
+(xiii)
+cos 3A = 4cos3 A – 3cos A
+(xiv)
+tan 3A =
+3
+2
+3 tanA – tan A
+1 – 3tan A
+(xv)
+cos A + cos B = 
+A + B
+A – B
+2 cos
+cos
+2
+2
+(xvi)
+cos A – cos B = 
+A + B
+B – A
+2sin
+sin
+2
+2
+(xvii)
+sin A + sin B = 
+A
+B
+A
+B
+2sin
+cos
+2
+2
++
+−
+(xviii)
+sin A – sin B = 
+A
+B
+A
+B
+2cos
+sin
+2
+2
++
+−
+(xix)
+2sin A cos B = sin (A + B) + sin (A – B)
+(xx)
+2cos A sin B = sin (A + B) – sin (A – B)
+(xxi)
+2cos A cos B = cos (A + B) + cos (A – B)
+(xxii)
+2sin A sin B = cos (A – B) – cos (A + B)
+(xxiii)
+A
+if 
+ lies in quadrants I or II
+A
+1
+cosA
+2
+sin
+A
+2
+2
+– if
+ lies in III or IV quadrants
+2
+ +
+ 
+−
+= ±
+ 
+ 
+  
+
+
+
+
+
+2025-26
+
+38    EXEMPLAR PROBLEMS – MATHEMATICS
+(xxiv)
+A
+if 
+ lies in I or IV quadrants
+A
+1
+cosA
+2
+cos
+A
+2
+2
+– if
+ lies in II or III quadrants
+2
++
+
++
+= ±
+
+
+
+(xxv)
+A
+if 
+ lies in I or III quadrants
+A
+1
+cosA
+2
+tan
+A
+2
+1
+cosA
+– if
+ lies in II or IV quadrants
+2
++
+
+−
+= ±
+
++
+
+
+Trigonometric functions of an angle of 18°
+Let θ = 18°. Then 2θ = 90° – 3θ
+Therefore,
+sin 2θ = sin (90° – 3θ) = cos 3θ
+or
+sin 2θ = 4cos3 θ – 3cos θ
+Since,
+cos θ ≠0, we get
+2sin θ = 4cos2 θ – 3 = 1 – 4sin2 θ    or    4sin2 θ + 2sin θ – 1 = 0.
+Hence,
+sin θ = 
+2
+4
+16
+1
+5
+8
+4
+−±
++
+−±
+=
+Since,
+θ = 18°, sin θ > 0, therefore, sin 18° =
+5
+1
+4
+−
+Also,
+cos18° = 
+2
+6
+2 5
+10
+2 5
+1 sin 18
+1
+16
+4
+−
++
+−
+° =
+−
+=
+Now, we can easily find cos 36° and sin 36° as follows:
+cos 36° = 1 – 2sin2 18° = 
+6
+2 5
+1
+8
+−
+−
+ = 2
+2 5
+5
+1
+8
+4
++
++
+=
+Hence,
+cos 36° = 
+5
+1
+4
++
+Also,
+sin 36° = 
+2
+6
+2 5
+1
+cos 36
+1
+16
++
+−
+° =
+−
+=
+4
+10
+2 5
+−
+3.1.9 Trigonometric equations
+Equations involving trigonometric functions of a variables are called trigonometric
+equations. Equations are called identities, if they are satisfied by all values of the
+2025-26
+
+TRIGONOMETRIC FUNCTIONS    39
+unknown angles for which the functions are defined. The solutions of a trigonometric
+equations for which 0 ≤ θ < 2 π are called principal solutions. The expression
+involving integer n which gives all solutions of a trigonometric equation is called the
+general solution.
+General Solution of Trigonometric Equations
+(i)
+If sin θ = sin α for some angle α, then
+θ = nπ + (–1)nα for n ∈ Z, gives general solution of the given equation
+(ii)
+If cos θ = cos α for some angle α, then
+θ = 2 nπ ± α, n ∈ Z, gives general solution of the given equation
+(iii)
+If tan θ = tan α or cot θ = cot α, then
+θ = nπ + α, n ∈ Z, gives general solution for both equations
+(iv)
+The general value of θ satisfying any of the equations sin2 θ = sin2 α, cos2θ =
+cos2 α and
+tan2 θ = tan2 α is given by θ = nπ ± α
+(v)
+The general value of θ satisfying equations sin θ = sin α and cos θ = cos α
+simultaneously is given by θ = 2nπ + α, n ∈ Z.
+(vi)
+To find the solution of an equation of the form a cosθ + b sinθ = c, we put
+a = r cosα and b = r sinα, so that r2 = a2 + b2 and tan α = b
+a .
+Thus we find
+a cosθ + b sinθ = c changed into the form r (cos θ cos α + sin θ sin α) = c
+or
+r cos (θ – α) = c and hence cos (θ – α) = c
+r . This gives the solution of  the given
+equation.
+Maximum and Minimum values of the expression  Acos θ + B sin θ are 
+2
+2
+A
+B
++
+and 
+2
+2
+–
+A
+B
++
+ respectively, where A and B are constants.
+3.2  Solved Examples
+Short Answer Type
+Example 1  A circular wire of radius 3 cm is cut and bent so as to lie along the
+circumference of a hoop whose radius is 48 cm. Find the angle in degrees which is
+subtended at the centre of hoop.
+2025-26
+
+40    EXEMPLAR PROBLEMS – MATHEMATICS
+Solution  Given that circular wire is of radius 3 cm, so when it is cut then its
+length = 2π × 3 = 6π cm. Again, it is being placed along a circular hoop of radius 48 cm.
+Here, s = 6π cm is the length of arc and r = 48 cm is the radius of the circle. Therefore,
+the angle θ, in radian, subtended by the arc at the centre of the circle is given by
+θ =
+Arc
+6
+22.5
+Radius
+48
+8
+π
+π
+=
+=
+=
+°.
+Example 2  If A = cos2θ + sin4θ for all values of θ, then prove that 3
+4 ≤ A ≤ 1.
+Solution We have  A =cos2 θ + sin4 θ = cos2 θ + sin2 θ sin2 θ ≤ cos2 θ + sin2 θ
+Therefore,
+A ≤1
+Also,
+A = cos2 θ + sin4 θ = (1 – sin2 θ) + sin4 θ
+=
+2
+2
+1
+1
+sin
+1
+2
+4
+
+
+
+
+θ −
++
+−
+
+
+
+
+
+	
+
+	 = 
+2
+2
+1
+3
+3
+sin
+2
+4
+4
+
+
+θ −
++
+≥
+
+
+
+	
+Hence, 3
+A
+1
+4 ≤
+≤.
+Example 3  Find the value of 
+3 cosec 20° – sec 20°
+Solution  We have
+3 cosec 20° – sec 20° =
+3
+1
+sin 20
+cos 20
+−
+°
+°
+=
+3cos 20 – sin 20
+sin 20 cos 20
+°
+°
+°
+°
+ = 
+3
+1
+cos 20 –
+sin 20
+2
+2
+4
+2sin 20 cos 20
+
+
+°
+°
+
+
+
+
+
+
+°
+°
+
+	
+=
+sin60 cos 20 – cos60 sin 20
+4
+sin 40
+°
+°
+°
+°
+
+
+
+
+°
+
+(Why?)
+=
+sin (60 – 20 )
+4
+sin 40
+°
+°
+
+
+
+
+°
+
+	
+ = 4
+(Why?)
+2025-26
+
+TRIGONOMETRIC FUNCTIONS    41
+Example 4  If θ lies in the second quadrant, then show that
+1 sin
+1
+sin
+2sec
+1
+sin
+1 sin
+−
+θ
++
+θ
++
+= −
+θ
++
+θ
+−
+θ
+Solution  We have
+1 sin
+1
+sin
+1
+sin
+1 sin
+−
+θ
++
+θ
++
++
+θ
+−
+θ =
+2
+2
+1 sin
+1
+sin
+1 sin
+1
+sin
+−
+θ
++
+θ
++
+−
+θ
+−
+θ
+= 
+2
+2
+cos θ
+=
+2
+| cos
+|
+θ
+(Since 
+2
+α
+= |α| for every real number α)
+Given that θ lies in the second quadrant so |cos θ| = – cos θ (since cos θ < 0).
+Hence, the required value of the expression is 
+2
+cos
+−
+θ = –2 secθ
+Example 5  Find the value of tan 9° – tan 27° – tan 63° + tan 81°
+Solution  We have tan 9° – tan 27° – tan 63° + tan 81°
+= tan 9° + tan 81° – tan 27° – tan 63°
+= tan 9° + tan (90° – 9°) – tan 27° – tan (90° – 27°)
+= tan 9° + cot 9° – (tan 27° + cot 27°)
+(1)
+Also
+tan 9° + cot 9° = 
+1
+2
+sin 9 cos9
+sin18
+=
+°
+°
+°
+(Why?)    (2)
+Similarly,
+tan 27° + cot 27° = 
+1
+sin 27 cos 27
+°
+° = 
+2
+2
+sin54
+cos36
+=
+°
+° (Why?)   (3)
+Using (2) and (3) in (1), we get
+tan 9° – tan 27° – tan 63° + tan 81° = 
+2
+2
+2
+4
+2
+4
+–
+–
+4
+sin18
+cos36
+5
+1
+5
+1
+×
+×
+=
+=
+°
+°
+−
++
+Example 6  Prove that sec8
+1
+tan8
+sec4
+1
+tan2
+θ −
+θ
+=
+θ −
+θ
+Solution  We have
+sec8
+1
+sec4
+1
+θ −
+θ − = (1
+cos8 ) cos4
+cos8
+(1– cos4 )
+−
+θ
+θ
+θ
+θ
+=
+2
+2sin 4
+cos4
+2
+cos8
+2sin 2
+θ
+θ
+θ
+θ
+(Why?)
+2025-26
+
+42    EXEMPLAR PROBLEMS – MATHEMATICS
+=
+sin 4
+(2 sin 4
+cos4 )
+2
+2 cos8
+sin 2
+θ
+θ
+θ
+θ
+θ
+=
+2
+sin 4
+sin8
+2 cos8
+sin 2
+θ
+θ
+θ
+θ
+(Why?)
+=
+2
+2sin2
+cos2
+sin8
+2 cos8
+sin 2
+θ
+θ
+θ
+θ
+θ
+= tan8
+tan2
+θ
+θ
+(Why?)
+Example 7  Solve the equation sin θ + sin 3θ + sin 5θ = 0
+Solution  We have sin θ + sin 3θ + sin 5θ = 0
+or
+(sin θ + sin 5θ) + sin 3θ = 0
+or
+2 sin 3θ cos 2θ + sin 3θ = 0
+(Why?)
+or
+sin 3θ (2 cos 2θ + 1) = 0
+or
+sin 3θ = 0 or cos 2θ = – 1
+2
+When sin 3θ = 0, then 3θ = nπ or θ = 3
+nπ
+When cos 2θ = – 1
+2 = cos 
+2
+3
+π
+, then 2θ = 2nπ ± 2
+3
+π    or    θ = nπ ± 3
+π
+which gives θ = (3n + 1) 3
+π or θ = (3n – 1) 3
+π
+All these values of θ are contained in θ = 3
+nπ , n ∈ Z. Hence,  the required solution set
+is given by {θ : θ = 3
+nπ , n ∈ Z}
+Example 8  Solve 2 tan2 x + sec2 x = 2 for 0 ≤ x ≤ 2π
+Solution  Here,
+2 tan2 x + sec2 x = 2
+which gives tan x = ± 
+1
+3
+2025-26
+
+TRIGONOMETRIC FUNCTIONS    43
+If we take tan x = 
+1
+3 , then x = 
+7
+or
+6
+6
+π
+π
+(Why?)
+Again, if we take tan x = 
+1
+5
+11
+, then
+or
+6
+6
+3
+x
+−
+π
+π
+=
+(Why?)
+Therefore, the possible solutions of above equations are
+x = 6
+π , 5
+6
+π , 7
+6
+π and 11
+6
+π where 0 ≤ x ≤ 2π
+Long Answer Type
+Example 9  Find the value of 
+3
+5
+7
+1
+cos
+1
+cos
+1
+cos
+1
+cos
+8
+8
+8
+8
+π
+π
+π
+π
++
++
++
++
+
+ 
+ 
+ 
+
+
+ 
+ 
+ 
+
+
+	 
+	 
+	
+Solution  Write 
+3
+5
+7
+1
+cos
+1
+cos
+1
+cos
+1
+cos
+8
+8
+8
+8
+π
+π
+π
+π
++
++
++
++
+
+ 
+ 
+ 
+
+
+ 
+ 
+ 
+
+
+	 
+	 
+	
+=
+3
+3
+1
+cos
+1
+cos
+1
+cos
+1
+cos
+8
+8
+8
+8
+π
+π
+π
+π
++
++
++
+π −
++
+π −
+
+ 
+
+
+ 
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+ 
+
+
+	
+
+	
+
+	
+
+	 
+	
+=
+2
+2 3
+1
+cos
+1
+cos
+8
+8
+π
+π
+−
+−
+
+ 
+
+
+ 
+
+
+	
+(Why?)
+=
+2
+2 3
+sin
+sin
+8
+8
+π
+π
+=
+1
+3
+1
+cos
+1
+cos
+4
+4
+4
+π
+π
+−
+−
+
+ 
+
+
+ 
+
+
+	
+(Why?)
+=
+1 1
+cos
+1
+cos
+4
+4
+4
+π
+π
+−
++
+
+ 
+
+
+ 
+
+
+	
+(Why?)
+=
+2
+1 1
+cos
+4
+4
+π
+−
+
+
+
+
+
+	 =
+1
+1
+1
+1
+4
+2
+8
+−
+=
+
+
+
+	
+Example 10  If x cos θ = y cos (θ + 
+2
+3
+π
+) = z cos ( θ + 
+4
+3
+π
+), then find the value of
+xy + yz + zx.
+2025-26
+
+44    EXEMPLAR PROBLEMS – MATHEMATICS
+Solution  Note that xy + yz + zx = xyz 
+1
+1
+1
+x
+y
+z
++
++
+
+
+
+
+
+.
+If we put x cos θ = y cos (θ + 
+2
+3
+π
+) = z cos 
+4
+3
+π
+θ +
+
+
+
+
+
+	
+ = k (say).
+Then
+x = cos
+k
+θ , y = 
+2
+cos
+3
+k
+π
+θ +
+
+
+
+
+
+ and z = 
+4
+cos
+3
+k
+π
+θ +
+
+
+
+
+
+so that
+1
+1
+1
+x
+y
+z
++
++
+= 1
+2
+4
+cos
+cos
+cos
+3
+3
+k
+π
+π
+θ +
+θ +
++
+θ +
+
+
+
+
+
+
+
+
+
+
+
+
+
+	
+
+
+=
+1
+2
+2
+[cos
+cos
+cos
+sin
+sin
+3
+3
+k
+π
+π
+θ +
+θ
+−
+θ
++ 
+4
+4
+cos
+cos
+sin
+sin
+3
+3
+π
+π
+θ
+−
+θ
+]
+= 1
+1
+3
+[cos
+cos
+(
+)
+2
+2
+k
+−
+θ +
+θ
+−
+1
+3
+sin
+cos
+sin ]
+2
+2
+θ −
+θ +
+θ (Why?)
+=
+1
+0
+0
+k
+×
+=
+Hence,
+xy + yz + zx = 0
+Example 11  If α and β are the solutions of the equation a tan θ + b sec θ = c,
+then show that tan (α + β) = 
+2
+2
+2ac
+a
+c
+−
+.
+Solution  Given that atanθ + bsecθ = c    or    asinθ + b = c cos θ
+Using the identities,
+sin θ =
+2
+2
+2
+2 tan
+1
+tan
+2
+2
+and cos
+1
+tan
+1
+tan
+2
+2
+θ
+θ
+−
+θ =
+θ
+θ
++
++
+2025-26
+
+TRIGONOMETRIC FUNCTIONS    45
+We have,
+2
+2
+2
+2tan
+1
+tan
+2
+2
+1
+tan
+1
+tan
+2
+2
+a
+c
+b
+θ
+θ
+
+
+
+
+−
+
+
+
+
+
+	
+
+	
++
+=
+θ
+θ
++
++
+or
+(b + c) 
+2
+tan
+2
+θ
++ 2a tan
+2
+θ
++ b – c = 0
+Above equation is quadratic in tan
+2
+θ and hence tan
+2
+α and tan
+2
+β are the roots of this
+equation (Why?). Therefore, tan
+2
+α + tan
+2
+β = 
+2a
+b
+c
+−
++
+ and tan
+2
+α tan
+2
+β = 
+b
+c
+b
+c
+−
++
+ (Why?)
+Using the identity
+tan
+2
+2
+α
+β
++
+
+
+
+
+
+	 =
+tan
+tan
+2
+2
+1
+tan
+tan
+2
+2
+α
+β
++
+α
+β
+−
+We have,
+tan
+2
+2
+α
+β
+
+
++
+
+
+
+	 =
+2
+1
+a
+b
+c
+b
+c
+b
+c
+−
++
+−
+−
++
+ = 
+2
+2
+a
+a
+c
+c
+−
+−
+=
+... (1)
+Again, using another identity
+tan 2 
+2
+α + β
+ 
+ 
+ 
+ 
+ 
+  =
+2
+2tan
+2
+1
+tan
+2
+α + β
+α + β
+−
+,
+We have
+(
+)
+tan α + β =
+2
+2
+2
+1
+a
+c
+a
+c
+
+
+−
+
+
+
+	
+−
+ = 
+2
+2
+2ac
+a
+c
+−
+[From (1)]
+Alternatively, given that a tanθ + b secθ = c
+
+
+
+
+
+2025-26
+
+46    EXEMPLAR PROBLEMS – MATHEMATICS
+⇒
+(a tanθ – c)2 = b2(1 + tan2θ)
+⇒
+a2 tan2θ – 2ac tanθ + c2 = b2 + b2 tan2θ
+⇒
+(a2 –  b2) tan2θ – 2ac tanθ + c2 – b2 = 0
+... (1)
+Since α and β are the roots of the equation (1), so
+tanα + tanβ =
+2
+2
+2ac
+a
+b
+−
+  and  tanα tanβ =
+2
+2
+2
+2
+c
+b
+a
+b
+−
+−
+Therefore,
+tan (α + β) = tan
+tan
+1
+tan
+tan
+α +
+β
+−
+α
+β
+=
+2
+2
+2
+2
+2
+2
+2ac
+a
+b
+c
+b
+a
+b
+−
+−
+−
+ = 
+2
+2
+2ac
+a
+c
+−
+Example 12 Show that 2 sin2 β + 4 cos (α + β) sin α sin β + cos 2 (α + β) = cos 2α
+Solution  LHS = 2 sin2 β + 4 cos (α + β) sin α sin β + cos 2(α + β)
+= 2 sin2 β + 4 (cos α cos β – sin α sin β) sin α sin β
++ (cos 2α cos 2β – sin 2α sin 2β)
+= 2 sin2 β + 4 sin α cos α sin β cos β – 4 sin2 α sin2 β
++ cos 2α cos 2β – sin 2α sin 2β
+= 2 sin2 β + sin 2α sin 2β – 4 sin2 α sin2 β + cos 2α cos 2β – sin
+2α sin 2β
+= (1 – cos 2β) – (2 sin2 α) (2 sin2 β) + cos 2α cos 2β
+(Why?)
+= (1 – cos 2β) – (1 – cos 2α) (1 – cos 2β) + cos 2α cos 2β
+= cos 2α
+(Why?)
+Example 13 If angle θ is divided into two parts such that the tangent of one part is k
+times the tangent of other, and φ is their difference, then show that
+sin θ = 
+1
+1
+k
+k
++
+− sin φ
+Solution  Let θ = α + β. Then tan α = k tan β
+2025-26
+
+TRIGONOMETRIC FUNCTIONS    47
+or
+tan
+tan
+α
+β = 1
+k
+Applying componendo and dividendo, we have
+tan
+tan
+tan
+tan
+α +
+β
+α −
+β = 
+1
+1
+k
+k
++
+−
+or
+sin
+cos
+cos
+sin
+sin
+cos
+cos
+sin
+α
+β +
+α
+β
+α
+β −
+α
+β = 
+1
+1
+k
+k
++
+−
+(Why?)
+i.e.,
+sin (
+)
+sin (
+)
+α + β
+α −β = 
+1
+1
+k
+k
++
+−
+(Why?)
+Given that α – β = φ and α + β = θ. Therefore,
+sin
+sin
+θ
+φ = 
+1
+1
+k +
+k –    or    sin θ = 
+1
+1
+k
+k
++
+− sin φ
+Example 14 Solve 
+ cos θ + sin θ = 
+2
+Solution  Divide the given equation by 2 to get
+3
+1
+1
+cos
+sin
+2
+2
+2
+θ +
+θ =
+   or   cos
+cos
+sin
+sin
+cos
+6
+6
+4
+π
+π
+π
+θ +
+θ =
+or
+cos
+cos
+or cos
+cos
+6
+4
+6
+4
+π
+π
+π
+π
+
+
+
+
+−θ =
+θ −
+=
+
+
+
+
+
+	
+
+	
+(Why?)
+Thus, the solution are given by, i.e.,  θ = 2mπ ± 
+π
+π
++
+
+
+Hence, the solution are
+θ = 2mπ + 4
+6
+π
+π
++
+and   2mπ – 4
+6
+π
+π
++
+,  i.e.,
+θ = 2mπ +
+5
+12
+π
+  and  θ = 2mπ – 12
+π
+Objective Type Questions
+Choose the correct answer from the given four options against each of the Examples
+15 to 19
+Example 15  If tan θ = 
+4
+3
+−
+, then sinθ is
+2025-26
+
+48    EXEMPLAR PROBLEMS – MATHEMATICS
+(A)
+4
+5
+−
+ but not 
+4
+5
+(B)
+4
+5
+−
+ or 4
+5
+(C)
+4
+5 but not 
+4
+5
+−
+(D)
+None of these
+Solution  Correct choice is B. Since tan θ = 
+4
+3
+−
+is negative, θ lies either in second
+quadrant or in fourth quadrant. Thus sin θ = 
+4
+5 if θ lies in the second quadrant or
+sin θ = 
+4
+5
+−
+, if θ lies in the fourth quadrant.
+Example 16  If sin θ and cos θ are the roots of the equation ax2 – bx + c = 0, then a,
+b and c satisfy the relation.
+(A)
+a2 + b2 + 2ac = 0
+(B)
+a2 – b2 + 2ac = 0
+(C)
+a2 + c2 + 2ab = 0
+(D)
+a2 – b2 – 2ac = 0
+Solution The correct choice is (B). Given that sin θ and cos θ are the roots of the
+equation ax2 – bx + c = 0, so sin θ + cos θ = 
+b
+a and sin θ cos θ = 
+c
+a            (Why?)
+Using the identity (sinθ + cos θ)2 = sin2θ + cos2θ + 2 sin θ cos θ, we have
+2
+2
+2
+1
+b
+c
+a
+a
+= +
+ or a2 – b2 + 2ac = 0
+Example 17  The greatest value of sin x cos x is
+(A)
+1
+(B)
+2
+(C)
+2
+(D)
+1
+2
+Solution (D) is the correct choice, since
+sinx  cosx =
+1
+2 sin 2x ≤ 
+1
+2 , since |sin 2x | ≤ 1.
+Eaxmple 18  The value of sin 20° sin 40° sin 60° sin 80° is
+(A)
+3
+16
+−
+(B)
+5
+16
+(C)
+3
+16
+(D)
+1
+16
+2025-26
+
+TRIGONOMETRIC FUNCTIONS    49
+Solution Correct choice is (C). Indeed sin 20° sin 40° sin 60° sin 80°.
+3
+2
+=
+sin 20° sin (60° – 20°) sin (60° + 20°) (since sin 60° =
+3
+2 )
+3
+2
+=
+sin 20° [sin2 60° – sin2 20°]
+(Why?)
+3
+2
+=
+sin 20° [
+3
+4 – sin2 20°]
+3
+1
+2
+4
+=
+×
+ [3sin 20° – 4sin3 20°]
+3
+1
+2
+4
+=
+×
+ (sin 60°)
+(Why?)
+3
+1
+3
+2
+4
+2
+=
+×
+×
+ = 
+3
+16
+Example 19  The value of cos 5
+π
+ cos 
+2
+5
+π
+ cos 
+4
+5
+π
+ cos 
+8
+5
+π
+ is
+(A)
+1
+16
+(B)
+0
+(C)
+1
+8
+−
+(D)
+1
+16
+−
+Solution (D) is the correct answer. We have
+cos 5
+π
+ cos 
+2
+5
+π
+ cos 
+4
+5
+π
+ cos
+8
+5
+π
+1
+2
+4
+8
+2sin
+cos
+cos
+cos
+cos
+5
+5
+5
+5
+5
+2sin
+5
+π
+π
+π
+π
+π
+=
+π
+1
+2
+2
+4
+8
+sin
+cos
+cos
+cos
+5
+5
+5
+5
+2sin
+5
+π
+π
+π
+π
+=
+π
+(Why?)
+1
+4
+4
+8
+sin
+cos
+cos
+5
+5
+5
+4sin
+5
+π
+π
+π
+=
+π
+(Why?)
+2025-26
+
+50    EXEMPLAR PROBLEMS – MATHEMATICS
+1
+8
+8
+sin
+cos
+5
+5
+8sin
+5
+π
+π
+=
+π
+(Why?)
+16
+sin
+5
+16sin
+5
+π
+=
+π
+sin 3
+5
+16sin
+5
+π
+π+
+=
+π
+
+
+
+
+
+sin
+5
+16sin
+5
+π
+−
+=
+π
+(Why?)
+= 
+1
+16
+−
+Fill in the blank :
+Example 20  If 3 tan (θ – 15°) = tan (θ + 15°), 0° < θ <  90°, then θ = _________
+Solution Given that 3 tan (θ – 15°) = tan (θ + 15°)  which can be rewritten as
+tan(
+15°) 
+3
+tan(
+15°)
+1
+θ+
+=
+θ−
+.
+Applying componendo and Dividendo; we get 
+tan (
+15°) + tan (
+–15°) 
+2
+tan (
+15°)
+tan (
+–15°)
+θ+
+θ
+=
+θ+
+−
+θ
+sin (
+15°) cos(
+15°) +sin (
+15°) cos(
+15°)
+2
+sin (
+15°) cos(
+15°)
+sin (
+15°) cos(
+15°)
+θ+
+θ−
+θ−
+θ+
+
+=
+θ+
+θ−
+−
+θ−
+θ+
+sin 2
+2
+sin 30
+θ
+
+=
+°
+   i.e.,   sin 2θ = 1
+(Why?)
+giving  
+4
+π
+θ =
+State whether the following statement is True or False. Justify your answer
+Example 21  “The inequality 2sinθ + 2cosθ ≥
+1
+1
+2
+2
+−
+holds for all real values of θ”
+2025-26
+
+TRIGONOMETRIC FUNCTIONS    51
+Solution  True. Since 2sinθ and 2cosθ are positive real numbers, so A.M. (Arithmetic
+Mean) of these two numbers is greater or equal to their G.M. (Geometric Mean) and
+hence
+cos
+sin
+cos
+cos
+sin
+sin+
+2
++ 2
+2
+×2
+=
+2
+2
+≥
+1
+1
+1
+sin
+cos
+sin
+cos
+2
+2
+2
+2
+2
+2
+
+
+θ+
+θ
+θ+
+θ
+
+
+
+	
+≥
+=
+1 sin 4
+2
+2
+π
+
+
++θ
+
+
+
+	
+≥
+Since,
+–1 ≤ sin 4
+π
+
+
++θ
+
+
+
+	 ≤ 1, we have
+1
+sin
+cos
+2
+2
+2
+2
+2
+−
+θ
+θ
++
+≥
+⇒
+1
+1
+sin
+cos
+2
+2
+2
+2
+−
+θ
+θ
++
+≥
+Match each item given under the column C1 to its correct answer given under column C2
+Example 22
+C1
+C2
+(a)
+1 cos
+sin
+x
+x
+−
+(i)
+2
+cot
+2
+x
+(b)
+1 cos
+1 cos
+x
+x
++
+−
+(ii)
+cot
+2
+x
+(c)
+1 cos
+sin
+x
+x
++
+(iii)
+cos
+sin
+x
+x
++
+(d)
+1 sin 2x
++
+(iv)
+tan
+2
+x
+Solution
+(a)
+1 cos
+sin
+x
+x
+−
+ = 
+2
+2sin
+2
+tan
+2
+2sin
+cos
+2
+2
+x
+x
+x
+x =
+.
+Hence (a) matches with (iv) denoted by (a) ↔ (iv)
+2025-26
+
+52    EXEMPLAR PROBLEMS – MATHEMATICS
+(b)
+1 cos
+1 cos
+x
+x
++
+−
+ = 
+2
+2
+2
+2sin 2
+cot 2
+2sin 2
+x
+x
+x =
+. Hence (b) matches with (i) i.e., (b) ↔ (i)
+(c)
+1 cos
+sin
+x
+x
++
+ = 
+2
+2cos
+2
+cot
+2
+2sin
+cos
+2
+2
+x
+x
+x
+x =
+.
+Hence (c) matches with (ii) i.e., (c) ↔ (ii)
+(d)
+1 sin 2 x
++
+ =
+2
+2
+sin
+cos
+2sin
+cos
+x
+x
+x
+x
++
++
+=
+2
+(sin
+cos )
+x
+x
++
+= (
+)
+sin
+cos
+x
+x
++
+.  Hence (d) matches with (iii), i.e., (d) ↔ (iii)
+3.3 EXERCISE
+Short Answer Type
+1.
+Prove that tan A
+sec A –1
+1 sin A
+tan A
+sec A 1
+cos A
++
++
+=
+−
++
+2.
+If
+2sin
+1 cos
+sin
+y
+α
+=
++
+α +
+α
+, then prove that 1 cos
+sin
+1 sin
+−
+α +
+α
++
+α
+ is also equal to y.
+1 cos
+sin
+1 cos
+sin
+1 cos
+sin
+:Express
+.
+1 sin
+1 sin
+1
+cos
+sin
+−
+α +
+α
+−
+α +
+α
++
+α +
+α
+=
++
+α
++
+α
++
+α +
+α
+
+
+
+
+
+
+Hint
+3.
+If m sin θ = n sin (θ + 2α), then prove that tan (θ + α) cot α =
+m
+n
+m
+n
++
+−
+[Hint: Express sin (
+2 )
+sin
+m
+n
+θ+ α =
+θ
+ and apply componendo and dividendo]
+4.
+If cos (α + β) = 
+4
+5 and sin (α – β) = 
+5
+13 , where α lie between 0 and 4
+π
+, find the
+value of tan2α [Hint: Express tan 2 α as tan (α + β + α – β]
+2025-26
+
+TRIGONOMETRIC FUNCTIONS    53
+5.
+If tan x = b
+a , then find the value of 
+a
+b
+a
+b
+a
+b
+a
+b
++
+−
++
+−
++
+6.
+Prove that cosθ cos 2
+θ
+– cos3θ 
+9
+cos
+2
+θ = sin 7θ sin 8θ.
+[Hint: Express L.H.S. = 
+1
+2 [2cosθ cos 2
+θ
+– 2 cos3θ 
+9
+cos
+2
+θ ]
+7.
+If  a cos θ + b sin θ = m and a sin θ – b cos θ = n, then show that a2 + b2 = m2 + n2
+8.
+Find the value of tan 22°30′ .
+[Hint: Let θ = 45°, use 
+sin
+2sin
+cos
+sin
+2
+2
+2
+tan
+2
+1
+cos
+2
+cos
+2cos
+2
+2
+θ
+θ
+θ
+θ
+θ
+=
+=
+=
+θ
+θ
++
+θ ]
+9.
+Prove that sin 4A = 4sinA cos3A – 4 cosA sin3A.
+10.
+If tanθ + sinθ = m and tanθ – sinθ = n, then prove that m2 – n2 = 4sinθ tanθ
+[Hint: m + n = 2tanθ, m – n = 2 sinθ, then use m2 – n2 = (m + n) (m – n)]
+11.
+If tan (A + B) = p, tan (A – B) = q, then show that tan 2 A = 1
+p
+q
+pq
++
+−
+[Hint: Use 2A = (A + B) + (A – B)]
+12.
+If cosα + cosβ = 0 = sinα + sinβ, then prove that cos 2α + cos 2β = – 2cos (α + β).
+[Hint: (cosα + cosβ)2 – (sinα + sinβ)2 = 0]
+13.
+If sin (
+)
+sin (
+)
+x
+y
+a
+b
+x
+y
+a
+b
++
++
+=
+−
+−
+, then show that tan
+tan
+x
+a
+y
+b
+=
+[Hint: Use Componendo and
+Dividendo].
+14.
+If tanθ =
+sin
+cos
+sin
+cos
+α −
+α
+α +
+α , then show that sinα + cosα = 
+2 cosθ.
+[Hint: Express tanθ = tan (α – 4
+π
+) 
+θ = α – 4
+π
+]
+15.
+If sinθ + cosθ = 1, then find the general value of θ.
+16.
+Find the most general value of θ satisfying the equation tanθ = –1 and
+cosθ = 
+1
+2 .
+2025-26
+
+54    EXEMPLAR PROBLEMS – MATHEMATICS
+17.
+If cotθ + tanθ = 2 cosecθ, then find the general value of θ.
+18.
+If 2sin2θ = 3cosθ, where 0 ≤ θ ≤ 2π, then find the value of θ.
+19.
+If secx cos5x + 1 = 0, where 0 < x ≤2
+π , then find the value of x.
+Long Answer Type
+20.
+If sin (θ + α) = a and sin (θ + β) = b, then prove that cos 2(α – β) – 4ab cos (α – β) =
+1 – 2a2 – 2b2                   [Hint: Express cos (α – β) = cos ((θ + α) – (θ + β))]
+21.
+If cos (θ + φ) = m cos (θ – φ), then prove that 
+1
+tan
+cot
+1
+m
+m
+−
+θ=
+φ
++
+.
+[Hint: Express cos(
+)
+cos(
+)
+1
+m
+θ+ φ =
+θ −φ
+ and apply Componendo and Dividendo]
+22.
+Find the value of the expression
+3 [sin4 (
+3
+2
+π −α ) + sin4  (3π + α)] – 2 {sin6 ( 2
+π
++ α) + sin6 (5π – α)]
+23.
+If a cos 2θ + b sin 2θ = c has α and β as its roots, then prove that
+tanα + tan β = 
+2b
+a
+c
++
+.
+[Hint: Use the identities cos 2θ = 
+2
+2
+1 tan
+1 tan
+−
+θ
++
+θ and sin 2θ = 
+2
+2tan
+1 tan
+θ
++
+θ ].
+24.
+If x = sec φ – tan φ and y = cosec φ + cot φ then show that xy + x – y + 1 = 0
+[Hint: Find xy + 1 and then show that x – y = – (xy + 1)]
+25.
+If θ lies in the first quadrant and cosθ = 
+8
+17 , then find the value of
+cos (30° + θ) + cos (45° – θ) + cos (120° – θ).
+26.
+Find the value of the expression 
+4
+4
+4
+4
+3
+5
+7
+cos
+cos
+cos
+cos
+8
+8
+8
+8
+π
+π
+π
+π
++
++
++
+[Hint: Simplify the expression to 2 (
+4
+4 3
+cos
+cos
+8
+8
+π
+π
++
+)
+2
+2
+2
+2
+2
+3
+3
+2
+cos
+cos
+2cos
+cos
+8
+8
+8
+8
+
+
+π
+π
+π
+π
+
+
+=
++
+−
+
+
+
+
+
+	
+
+
+
+
+2025-26
+
+TRIGONOMETRIC FUNCTIONS    55
+27.
+Find the general solution of the equation 5cos2θ + 7sin2θ – 6 = 0
+28.
+Find the general solution of the equation
+sinx – 3sin2x + sin3x = cosx – 3cos2x + cos3x
+29.
+Find the general solution of the equation (
+3 – 1) cosθ + ( 
+3 + 1) sinθ = 2
+[Hint: Put 
+3 – 1=  r sinα, 
+3 + 1 = r cosα which gives tanα = tan (
+4
+π –
+6
+π )
+ 
+α = 12
+π
+]
+Objective Type Questions
+Choose the correct answer from the given four options in the Exercises 30 to 59 (M.C.Q.).
+30.
+If sin θ + cosec θ = 2, then sin2 θ + cosec2 θ is equal to
+(A)
+1
+(B)
+4
+(C)
+2
+(D)
+None of these
+31.
+If f (x) = cos2 x + sec2 x, then
+(A)
+f (x) < 1
+(B)
+f (x) = 1
+(C)
+2 < f (x) < 1
+(D)
+f(x) ≥ 2
+[Hint:   A.M ≥ G.M.]
+32.
+If tan θ = 
+1
+2 and tan φ = 
+1
+3 , then the value of θ + φ is
+(A)
+6
+π
+(B)
+π
+(C)
+0
+(D)
+4
+π
+33.
+Which of the following is not correct?
+(A)
+sin θ = –
+1
+5
+(B)
+cos θ = 1
+(C)
+sec θ =
+1
+2
+(D)
+tan θ = 20
+34.
+The value of tan 1° tan 2° tan 3° ... tan 89° is
+(A)
+0
+(B)
+1
+(C)
+1
+2
+(D)
+Not defined
+⇒
+2025-26
+
+56    EXEMPLAR PROBLEMS – MATHEMATICS
+35.
+The value of
+2
+2
+1
+tan 15
+1
+tan 15
+−
+°
++
+°
+ is
+(A)
+1
+(B)
+3
+(C)
+3
+2
+(D)
+2
+36.
+The value of cos 1° cos 2° cos 3° ... cos 179° is
+(A)
+1
+2
+(B)
+0
+(C)
+1
+(D)
+–1
+37.
+If tan θ = 3 and θ lies in third quadrant, then the value of sin θ is
+(A)
+1
+10
+(B)
+1
+10
+−
+(C)
+3
+10
+−
+(D)
+3
+10
+38.
+The value of tan 75° – cot 75° is equal to
+(A)
+2 3
+(B)
+2
+3
++
+(C)
+2
+3
+−
+(D)
+1
+39.
+Which of the following is correct?
+(A)
+sin1° > sin 1
+(B)
+sin 1° < sin 1
+(C)
+sin 1° = sin 1
+(D)
+sin 1° = 18
+π
+° sin 1
+[Hint: 1 radian = 180
+57 30
+° =
+°
+′
+π
+ approx]
+40.
+If tan α =
+1
+m
+m + , tan β = 
+1
+2
+1
+m +
+, then α + β is equal to
+(A)
+2
+π
+(B)
+3
+π
+(C)
+6
+π
+(D)
+4
+π
+41.
+The minimum value of 3 cosx + 4 sinx + 8 is
+(A)
+5
+(B)
+9
+(C)
+7
+(D)
+3
+42.
+The value of tan 3A – tan 2A – tan A is equal to
+(A)
+tan 3A tan 2A tan A
+(B)
+– tan 3A tan 2A tan A
+(C)
+tan A tan 2A – tan 2A tan 3A – tan 3A tan A
+(D)
+None of these
+2025-26
+
+TRIGONOMETRIC FUNCTIONS    57
+43.
+The value of sin (45° + θ) – cos (45° – θ) is
+(A)
+2 cosθ
+(B)
+2 sinθ
+(C)
+1
+(D)
+0
+44.
+The value of cot
+cot
+4
+4
+π
+π
+
+
+
+
++ θ
+−θ
+
+
+
+
+
+	
+
+	 is
+(A)
+–1
+(B)
+0
+(C)
+1
+(D)
+Not defined
+45.
+cos 2θ cos 2φ + sin2 (θ – φ) – sin2 (θ + φ) is equal to
+(A)
+sin 2(θ + φ)
+(B)
+cos 2(θ + φ)
+(C)
+sin 2(θ – φ)
+(D)
+cos 2(θ – φ)
+[Hint: Use sin2 A – sin2 B = sin (A + B) sin (A – B)]
+46.
+The value of cos 12° + cos 84° + cos 156° + cos 132° is
+(A)
+1
+2
+(B)
+1
+(C)
+1
+–
+2
+(D)
+1
+8
+47.
+If tan A =
+1
+2 , tan B = 
+1
+3 , then tan (2A + B) is equal to
+(A)
+1
+(B)
+2
+(C)
+3
+(D)
+4
+48.
+The value of 
+13
+sin
+sin
+10
+10
+π
+π is
+(A)
+1
+2
+(B)
+1
+2
+−
+(C)
+1
+4
+−
+(D)
+1
+[Hint:   Use sin 18° = 
+5
+1
+4
+− and cos 36° = 
+5
+1
+4
++
+]
+49.
+The value of sin 50° – sin 70° + sin 10° is equal to
+(A)
+1
+(B)
+0
+(C)
+1
+2
+(D)
+2
+50.
+If sin θ + cos θ = 1, then the value of sin 2θ is equal to
+(A)
+1
+(B)
+1
+2
+(C)
+0
+(D)
+–1
+2025-26
+
+58    EXEMPLAR PROBLEMS – MATHEMATICS
+51.
+If α + β = 4
+π
+, then the value of (1 + tan α) (1 + tan β) is
+(A)
+1
+(B)
+2
+(C)
+– 2
+(D)
+Not defined
+52.
+If sin θ =
+4
+5
+−
+ and θ lies in third quadrant then the value of cos 2
+θ
+ is
+(A)
+1
+5
+(B)
+1
+–
+10
+(C)
+1
+–
+5
+(D)
+1
+10
+53.
+Number of solutions of the equation tan x + sec x = 2 cosx lying in the interval
+[0, 2π] is
+(A)
+0
+(B)
+1
+(C)
+2
+(D)
+3
+54.
+The value of 
+2
+5
+sin
+sin
+sin
+sin
+18
+9
+9
+18
+π
+π
+π
+π
++
++
++
+ is given by
+(A)
+7
+4
+sin
+sin
+18
+9
+π
+π
++
+(B)
+1
+(C)
+3
+cos
+cos
+6
+7
+π
+π
++
+(D)
+cos
+sin
+9
+9
+π
+π
++
+55.
+If A lies in the second quadrant and 3 tan A + 4 = 0, then the value of
+2 cotA  –  5 cos A + sin A is equal to
+(A)
+53
+10
+−
+(B)
+23
+10
+(C)
+37
+10
+(D)
+7
+10
+56.
+The value of cos2 48° – sin2 12° is
+(A)
+5
+1
+8
++
+(B)
+5
+1
+8
+−
+(C)
+5
+1
+5
++
+(D)
+5
+1
+2 2
++
+[Hint:  Use cos2 A – sin2 B = cos (A + B) cos (A – B)]
+2025-26
+
+TRIGONOMETRIC FUNCTIONS    59
+57.
+If tan α =
+1
+7 , tan β = 
+1
+3 , then cos 2α is equal to
+(A)
+sin 2β
+(B)
+sin 4β
+(C)
+sin 3β
+(D)
+cos 2β
+58.
+If tan θ = a
+b , then b cos 2θ  + a sin 2θ  is equal to
+(A)
+a
+(B)
+b
+(C)
+a
+b
+(D)
+None
+59.
+If for real values of x, cos θ =
+1
+x
+x
++
+, then
+(A)
+θ is an acute angle
+(B)
+θ is right angle
+(C)
+θ is an obtuse angle
+(D)
+No value of θ is possible
+Fill in the blanks in Exercises 60 to 67 :
+60.
+The value of sin 50
+sin130
+°
+°
+ is _______ .
+61.
+If k = 
+5
+7
+sin
+sin
+sin
+18
+18
+18
+π
+π
+π
+
+
+
+
+
+
+
+
+
+
+
+
+
+	
+
+	
+, then the numerical value of k is  _______.
+62.
+If tan A =
+1
+cos B
+sin B
+−
+, then tan 2A = _______.
+63.
+If sin x + cos x = a, then
+(i)
+sin6 x + cos6 x =  _______
+(ii)
+| sin x – cos x | = _______.
+64.
+In a triangle ABC with ∠C = 90° the equation whose roots are tan A and tan B
+is _______.
+[Hint: A + B = 90° ⇒ tan A tan B = 1 and tan A + tan B = 
+2
+sin 2A ]
+65.
+3 (sin x – cos x)4 + 6 (sin x + cos x)2 + 4 (sin6 x + cos6 x) = _______.
+66.
+Given x > 0, the values of f(x) = – 3 cos
+2
+3
+x
+x
++
++
+ lie in the interval _______.
+2025-26
+
+60    EXEMPLAR PROBLEMS – MATHEMATICS
+67.
+The maximum distance of a point on the graph of the function y = 3 sin x + cos x
+from x-axis is _______.
+In each of the Exercises 68 to 75, state whether the statements is True or False? Also
+give justification.
+68.
+If tan A =
+1 – cos B
+sin B
+, then tan 2A = tan B
+69.
+The equality sin A + sin 2A + sin 3A = 3 holds for some real value of A.
+70.
+sin 10° is greater than cos 10°.
+71.
+2
+4
+8
+16
+1
+cos
+cos
+cos
+cos
+15
+15
+15
+15
+16
+π
+π
+π
+π =
+72.
+One value of θ which satisfies the equation sin4 θ – 2sin2 θ – 1 lies between 0
+and 2π.
+73.
+If cosec x = 1 + cot x then x = 2nπ, 2nπ + 2
+π
+74.
+If tan θ + tan 2θ + 
+3 tan θ tan 2θ = 
+3 , then
+3
+9
+nπ
+π
+θ =
++
+75.
+If tan (π cosθ) = cot (π sinθ), then cos
+– 4
+π
+
+
+θ
+
+
+
+	
+ = 
+1
+2 2
+±
+76.
+In the following match each item given under the column C1 to its correct answer
+given under the column C2 :
+(a)
+sin (x + y) sin (x – y)
+(i)
+cos2 x – sin2 y
+(b)
+cos (x + y) cos (x – y)
+(ii)
+1
+tan
+1
+tan
+−
+θ
++
+θ
+(c)
+cot 
+4
+π
+
+
++ θ
+
+
+
+	
+(iii)
+1
+tan
+1
+tan
++
+θ
+−
+θ
+(d)
+tan 
+
+4
+π
+
+
++
+
+
+
+	
+(iv)
+sin2 x – sin2 y
+2025-26

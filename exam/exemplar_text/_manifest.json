@@ -1,0 +1,730 @@
+[
+  {
+    "class": 6,
+    "file": "feep101",
+    "is_answer_key": false,
+    "chars": 26494,
+    "pages": 20
+  },
+  {
+    "class": 6,
+    "file": "feep102",
+    "is_answer_key": false,
+    "chars": 14573,
+    "pages": 20
+  },
+  {
+    "class": 6,
+    "file": "feep103",
+    "is_answer_key": false,
+    "chars": 14232,
+    "pages": 12
+  },
+  {
+    "class": 6,
+    "file": "feep104",
+    "is_answer_key": false,
+    "chars": 16429,
+    "pages": 16
+  },
+  {
+    "class": 6,
+    "file": "feep105",
+    "is_answer_key": false,
+    "chars": 18350,
+    "pages": 20
+  },
+  {
+    "class": 6,
+    "file": "feep106",
+    "is_answer_key": false,
+    "chars": 16837,
+    "pages": 16
+  },
+  {
+    "class": 6,
+    "file": "feep107",
+    "is_answer_key": false,
+    "chars": 14340,
+    "pages": 12
+  },
+  {
+    "class": 6,
+    "file": "feep108",
+    "is_answer_key": false,
+    "chars": 15486,
+    "pages": 16
+  },
+  {
+    "class": 6,
+    "file": "feep109",
+    "is_answer_key": false,
+    "chars": 16657,
+    "pages": 16
+  },
+  {
+    "class": 6,
+    "file": "feep1an",
+    "is_answer_key": true,
+    "chars": 16430,
+    "pages": 18
+  },
+  {
+    "class": 7,
+    "file": "gemp101",
+    "is_answer_key": false,
+    "chars": 32027,
+    "pages": 25
+  },
+  {
+    "class": 7,
+    "file": "gemp102",
+    "is_answer_key": false,
+    "chars": 29176,
+    "pages": 29
+  },
+  {
+    "class": 7,
+    "file": "gemp103",
+    "is_answer_key": false,
+    "chars": 36078,
+    "pages": 35
+  },
+  {
+    "class": 7,
+    "file": "gemp104",
+    "is_answer_key": false,
+    "chars": 24815,
+    "pages": 22
+  },
+  {
+    "class": 7,
+    "file": "gemp105",
+    "is_answer_key": false,
+    "chars": 27493,
+    "pages": 33
+  },
+  {
+    "class": 7,
+    "file": "gemp106",
+    "is_answer_key": false,
+    "chars": 30432,
+    "pages": 36
+  },
+  {
+    "class": 7,
+    "file": "gemp107",
+    "is_answer_key": false,
+    "chars": 48062,
+    "pages": 43
+  },
+  {
+    "class": 7,
+    "file": "gemp108",
+    "is_answer_key": false,
+    "chars": 21484,
+    "pages": 25
+  },
+  {
+    "class": 7,
+    "file": "gemp109",
+    "is_answer_key": false,
+    "chars": 36866,
+    "pages": 48
+  },
+  {
+    "class": 7,
+    "file": "gemp110",
+    "is_answer_key": false,
+    "chars": 27229,
+    "pages": 27
+  },
+  {
+    "class": 7,
+    "file": "gemp111",
+    "is_answer_key": false,
+    "chars": 24051,
+    "pages": 23
+  },
+  {
+    "class": 7,
+    "file": "gemp112",
+    "is_answer_key": false,
+    "chars": 25546,
+    "pages": 30
+  },
+  {
+    "class": 7,
+    "file": "gemp1a1",
+    "is_answer_key": false,
+    "chars": 34791,
+    "pages": 46
+  },
+  {
+    "class": 8,
+    "file": "heep201",
+    "is_answer_key": false,
+    "chars": 32948,
+    "pages": 32
+  },
+  {
+    "class": 8,
+    "file": "heep202",
+    "is_answer_key": false,
+    "chars": 39860,
+    "pages": 40
+  },
+  {
+    "class": 8,
+    "file": "heep203",
+    "is_answer_key": false,
+    "chars": 33427,
+    "pages": 32
+  },
+  {
+    "class": 8,
+    "file": "heep204",
+    "is_answer_key": false,
+    "chars": 25633,
+    "pages": 24
+  },
+  {
+    "class": 8,
+    "file": "heep205",
+    "is_answer_key": false,
+    "chars": 42806,
+    "pages": 42
+  },
+  {
+    "class": 8,
+    "file": "heep206",
+    "is_answer_key": false,
+    "chars": 33693,
+    "pages": 42
+  },
+  {
+    "class": 8,
+    "file": "heep207",
+    "is_answer_key": false,
+    "chars": 33449,
+    "pages": 32
+  },
+  {
+    "class": 8,
+    "file": "heep208",
+    "is_answer_key": false,
+    "chars": 35389,
+    "pages": 36
+  },
+  {
+    "class": 8,
+    "file": "heep209",
+    "is_answer_key": false,
+    "chars": 36203,
+    "pages": 28
+  },
+  {
+    "class": 8,
+    "file": "heep210",
+    "is_answer_key": false,
+    "chars": 31743,
+    "pages": 28
+  },
+  {
+    "class": 8,
+    "file": "heep211",
+    "is_answer_key": false,
+    "chars": 30861,
+    "pages": 28
+  },
+  {
+    "class": 8,
+    "file": "heep212",
+    "is_answer_key": false,
+    "chars": 32850,
+    "pages": 40
+  },
+  {
+    "class": 8,
+    "file": "heep213",
+    "is_answer_key": false,
+    "chars": 12848,
+    "pages": 16
+  },
+  {
+    "class": 8,
+    "file": "heep2an",
+    "is_answer_key": true,
+    "chars": 50134,
+    "pages": 62
+  },
+  {
+    "class": 9,
+    "file": "ieep201",
+    "is_answer_key": false,
+    "chars": 10656,
+    "pages": 12
+  },
+  {
+    "class": 9,
+    "file": "ieep202",
+    "is_answer_key": false,
+    "chars": 11794,
+    "pages": 11
+  },
+  {
+    "class": 9,
+    "file": "ieep203",
+    "is_answer_key": false,
+    "chars": 9994,
+    "pages": 9
+  },
+  {
+    "class": 9,
+    "file": "ieep204",
+    "is_answer_key": false,
+    "chars": 14693,
+    "pages": 10
+  },
+  {
+    "class": 9,
+    "file": "ieep205",
+    "is_answer_key": false,
+    "chars": 16089,
+    "pages": 11
+  },
+  {
+    "class": 9,
+    "file": "ieep206",
+    "is_answer_key": false,
+    "chars": 8232,
+    "pages": 9
+  },
+  {
+    "class": 9,
+    "file": "ieep207",
+    "is_answer_key": false,
+    "chars": 12426,
+    "pages": 9
+  },
+  {
+    "class": 9,
+    "file": "ieep208",
+    "is_answer_key": false,
+    "chars": 14819,
+    "pages": 12
+  },
+  {
+    "class": 9,
+    "file": "ieep209",
+    "is_answer_key": false,
+    "chars": 11043,
+    "pages": 13
+  },
+  {
+    "class": 9,
+    "file": "ieep210",
+    "is_answer_key": false,
+    "chars": 11485,
+    "pages": 11
+  },
+  {
+    "class": 9,
+    "file": "ieep211",
+    "is_answer_key": false,
+    "chars": 4189,
+    "pages": 4
+  },
+  {
+    "class": 9,
+    "file": "ieep212",
+    "is_answer_key": false,
+    "chars": 9381,
+    "pages": 9
+  },
+  {
+    "class": 9,
+    "file": "ieep213",
+    "is_answer_key": false,
+    "chars": 10346,
+    "pages": 8
+  },
+  {
+    "class": 9,
+    "file": "ieep214",
+    "is_answer_key": false,
+    "chars": 24042,
+    "pages": 21
+  },
+  {
+    "class": 9,
+    "file": "ieep215",
+    "is_answer_key": false,
+    "chars": 12761,
+    "pages": 15
+  },
+  {
+    "class": 9,
+    "file": "ieep216",
+    "is_answer_key": false,
+    "chars": 12426,
+    "pages": 17
+  },
+  {
+    "class": 9,
+    "file": "ieep2an",
+    "is_answer_key": true,
+    "chars": 18227,
+    "pages": 19
+  },
+  {
+    "class": 10,
+    "file": "jeep201",
+    "is_answer_key": false,
+    "chars": 9681,
+    "pages": 7
+  },
+  {
+    "class": 10,
+    "file": "jeep202",
+    "is_answer_key": false,
+    "chars": 8602,
+    "pages": 8
+  },
+  {
+    "class": 10,
+    "file": "jeep203",
+    "is_answer_key": false,
+    "chars": 22021,
+    "pages": 19
+  },
+  {
+    "class": 10,
+    "file": "jeep204",
+    "is_answer_key": false,
+    "chars": 10418,
+    "pages": 9
+  },
+  {
+    "class": 10,
+    "file": "jeep205",
+    "is_answer_key": false,
+    "chars": 16545,
+    "pages": 15
+  },
+  {
+    "class": 10,
+    "file": "jeep206",
+    "is_answer_key": false,
+    "chars": 15190,
+    "pages": 18
+  },
+  {
+    "class": 10,
+    "file": "jeep207",
+    "is_answer_key": false,
+    "chars": 13929,
+    "pages": 10
+  },
+  {
+    "class": 10,
+    "file": "jeep208",
+    "is_answer_key": false,
+    "chars": 14280,
+    "pages": 14
+  },
+  {
+    "class": 10,
+    "file": "jeep209",
+    "is_answer_key": false,
+    "chars": 10824,
+    "pages": 12
+  },
+  {
+    "class": 10,
+    "file": "jeep210",
+    "is_answer_key": false,
+    "chars": 7285,
+    "pages": 6
+  },
+  {
+    "class": 10,
+    "file": "jeep211",
+    "is_answer_key": false,
+    "chars": 16810,
+    "pages": 17
+  },
+  {
+    "class": 10,
+    "file": "jeep212",
+    "is_answer_key": false,
+    "chars": 23311,
+    "pages": 17
+  },
+  {
+    "class": 10,
+    "file": "jeep213",
+    "is_answer_key": false,
+    "chars": 26635,
+    "pages": 22
+  },
+  {
+    "class": 10,
+    "file": "jeep214",
+    "is_answer_key": false,
+    "chars": 15826,
+    "pages": 16
+  },
+  {
+    "class": 10,
+    "file": "jeep215",
+    "is_answer_key": false,
+    "chars": 15185,
+    "pages": 18
+  },
+  {
+    "class": 10,
+    "file": "jeep2an",
+    "is_answer_key": true,
+    "chars": 18010,
+    "pages": 20
+  },
+  {
+    "class": 11,
+    "file": "keep201",
+    "is_answer_key": false,
+    "chars": 24011,
+    "pages": 18
+  },
+  {
+    "class": 11,
+    "file": "keep202",
+    "is_answer_key": false,
+    "chars": 18570,
+    "pages": 15
+  },
+  {
+    "class": 11,
+    "file": "keep203",
+    "is_answer_key": false,
+    "chars": 28681,
+    "pages": 27
+  },
+  {
+    "class": 11,
+    "file": "keep204",
+    "is_answer_key": false,
+    "chars": 15452,
+    "pages": 12
+  },
+  {
+    "class": 11,
+    "file": "keep205",
+    "is_answer_key": false,
+    "chars": 31625,
+    "pages": 25
+  },
+  {
+    "class": 11,
+    "file": "keep206",
+    "is_answer_key": false,
+    "chars": 17880,
+    "pages": 16
+  },
+  {
+    "class": 11,
+    "file": "keep207",
+    "is_answer_key": false,
+    "chars": 28087,
+    "pages": 15
+  },
+  {
+    "class": 11,
+    "file": "keep208",
+    "is_answer_key": false,
+    "chars": 21057,
+    "pages": 18
+  },
+  {
+    "class": 11,
+    "file": "keep209",
+    "is_answer_key": false,
+    "chars": 23347,
+    "pages": 18
+  },
+  {
+    "class": 11,
+    "file": "keep210",
+    "is_answer_key": false,
+    "chars": 28694,
+    "pages": 21
+  },
+  {
+    "class": 11,
+    "file": "keep211",
+    "is_answer_key": false,
+    "chars": 28954,
+    "pages": 22
+  },
+  {
+    "class": 11,
+    "file": "keep212",
+    "is_answer_key": false,
+    "chars": 27981,
+    "pages": 17
+  },
+  {
+    "class": 11,
+    "file": "keep213",
+    "is_answer_key": false,
+    "chars": 18113,
+    "pages": 21
+  },
+  {
+    "class": 11,
+    "file": "keep214",
+    "is_answer_key": false,
+    "chars": 35671,
+    "pages": 24
+  },
+  {
+    "class": 11,
+    "file": "keep215",
+    "is_answer_key": false,
+    "chars": 15484,
+    "pages": 14
+  },
+  {
+    "class": 11,
+    "file": "keep216",
+    "is_answer_key": false,
+    "chars": 30791,
+    "pages": 19
+  },
+  {
+    "class": 11,
+    "file": "keep217",
+    "is_answer_key": false,
+    "chars": 18098,
+    "pages": 18
+  },
+  {
+    "class": 11,
+    "file": "keep218",
+    "is_answer_key": false,
+    "chars": 12091,
+    "pages": 14
+  },
+  {
+    "class": 12,
+    "file": "leep201",
+    "is_answer_key": false,
+    "chars": 24725,
+    "pages": 17
+  },
+  {
+    "class": 12,
+    "file": "leep202",
+    "is_answer_key": false,
+    "chars": 21559,
+    "pages": 24
+  },
+  {
+    "class": 12,
+    "file": "leep203",
+    "is_answer_key": false,
+    "chars": 24606,
+    "pages": 23
+  },
+  {
+    "class": 12,
+    "file": "leep204",
+    "is_answer_key": false,
+    "chars": 18440,
+    "pages": 21
+  },
+  {
+    "class": 12,
+    "file": "leep205",
+    "is_answer_key": false,
+    "chars": 31426,
+    "pages": 31
+  },
+  {
+    "class": 12,
+    "file": "leep206",
+    "is_answer_key": false,
+    "chars": 28010,
+    "pages": 26
+  },
+  {
+    "class": 12,
+    "file": "leep207",
+    "is_answer_key": false,
+    "chars": 19112,
+    "pages": 27
+  },
+  {
+    "class": 12,
+    "file": "leep208",
+    "is_answer_key": false,
+    "chars": 10005,
+    "pages": 9
+  },
+  {
+    "class": 12,
+    "file": "leep209",
+    "is_answer_key": false,
+    "chars": 26857,
+    "pages": 25
+  },
+  {
+    "class": 12,
+    "file": "leep210",
+    "is_answer_key": false,
+    "chars": 17766,
+    "pages": 16
+  },
+  {
+    "class": 12,
+    "file": "leep211",
+    "is_answer_key": false,
+    "chars": 24857,
+    "pages": 21
+  },
+  {
+    "class": 12,
+    "file": "leep212",
+    "is_answer_key": false,
+    "chars": 19290,
+    "pages": 17
+  },
+  {
+    "class": 12,
+    "file": "leep213",
+    "is_answer_key": false,
+    "chars": 34104,
+    "pages": 29
+  },
+  {
+    "class": 12,
+    "file": "leep214",
+    "is_answer_key": false,
+    "chars": 22056,
+    "pages": 30
+  },
+  {
+    "class": 12,
+    "file": "leep215",
+    "is_answer_key": false,
+    "chars": 16638,
+    "pages": 23
+  },
+  {
+    "class": 12,
+    "file": "leep216",
+    "is_answer_key": false,
+    "chars": 15935,
+    "pages": 19
+  }
+]

@@ -1,0 +1,4594 @@
+7.1 Overview
+7.1.1
+Let d
+dx F (x) = f (x). Then, we write
+( )
+f
+dx
+x
+∫
+= F (x) + C. These integrals are
+called indefinite integrals or general integrals, C is called a constant of integration. All
+these integrals differ by a constant.
+7.1.2
+If two functions differ by a constant, they have the same derivative.
+7.1.3
+Geometrically, the statement
+( )
+f
+dx
+x
+∫
+= F (x) + C = y (say) represents a
+family of curves. The different values of C correspond to different members of this
+family and these members can be obtained by shifting any one of the curves parallel to
+itself. Further, the tangents to the curves at the points of intersection of a line x = a with
+the curves are parallel.
+7.1.4
+Some properties of indefinite integrals
+(i)
+The process of differentiation and integration are inverse of each other,
+i.e.,
+( )
+( )
+d
+f
+dx
+f
+x
+x
+dx
+=
+∫
+ and
+( )
+( )
+'
+C
+f
+dx
+f
+x
+x
+=
++
+∫
+, where C is any
+arbitrary constant.
+(ii)
+Two indefinite integrals with the same derivative lead to the same family of
+curves and so they are equivalent. So if f and g are two functions such that
+( )
+( )
+d
+d
+f
+dx
+g x dx
+x
+dx
+dx
+=
+∫
+∫
+, then
+( )
+f
+dx
+x
+∫
+ and
+( )
+g
+dx
+x
+∫
+are equivalent.
+(iii)
+The integral of the sum of two functions equals the sum of the integrals of
+the functions i.e.,
+( )
+( )
+(
+) dx
+f
+g
+x
+x
++
+∫
+=
+( )
+f
+dx
+x
+∫
+ +
+( )
+g
+dx
+x
+∫
+.
+Chapter 7
+INTEGRALS
+
+144    MATHEMATICS
+(iv)
+A constant factor may be written either before or after the integral sign, i.e.,
+( )
+a f
+dx
+x
+∫
+=
+( )
+a
+f
+dx
+x
+∫
+, where ‘a’ is a constant.
+(v)
+Properties (iii) and (iv) can be generalised to a finite number of functions
+f1, f2, ..., fn and the real numbers, k1, k2, ..., kn giving
+( )
+( )
+( )
+(
+)
+1
+1
+2
+2
+... ,
+n
+n
+k f
+k f
+k f
+dx
+x
+x
+x
++
++
++
+∫
+=
+( )
+( )
+( )
+1
+1
+2
+2
+...
+n
+n
+k
+f
+dx
+k
+f
+dx
+k
+f
+dx
+x
+x
+x
++
++
++
+∫
+∫
+∫
+7.1.5
+Methods of integration
+There are some methods or techniques for finding  the integral where we can not
+directly select the antiderivative of function f by reducing them into standard forms.
+Some of these methods are based on
+1.
+Integration by substitution
+2.
+Integration using partial fractions
+3.
+Integration by parts.
+7.1.6
+Definite integral
+The definite integral is denoted by
+( )
+b
+a
+f
+dx
+x
+∫
+, where a is the lower limit of the integral
+and b is the upper limit of the integral. The definite integral is evaluated in the following
+two ways:
+(i)
+The definite integral as the limit of the sum
+(ii)
+( )
+b
+a
+f
+dx
+x
+∫
+= F(b) – F(a), if F is an antiderivative of f (x).
+7.1.7
+The definite integral as the limit of the sum
+The definite integral
+( )
+b
+a
+f
+dx
+x
+∫
+is the area bounded by the curve y = f (x), the ordi-
+nates x = a, x = b and the x-axis and given by
+( )
+b
+a
+f
+dx
+x
+∫
+= (b – a)
+(
+)
+(
+)
+(
+)
+1
+lim
+( )
+...
+–1
+n
+f a
+f
+f a
+h
+a
+h
+n
+n
+→∞
++
++
+
+
++
++
+
+
+
+INTEGRALS    145
+or
+( )
+b
+a
+f
+dx
+x
+∫
+=
+(
+)
+(
+)
+(
+)
+0
+lim
+( )
+...
+–1
+h
+h f a
+f
+f a
+h
+a
+h
+n
+→
++
++
++
+
+
++
++
+
+ ,
+where h =
+–
+0
+b
+a
+n
+→
+as n →∞ .
+7.1.8
+Fundamental Theorem of Calculus
+(i)
+Area function : The function A (x) denotes the area function and is given
+by A (x) =
+( )
+x
+a
+f
+dx
+x
+∫
+.
+(ii)
+First Fundamental Theorem of integral Calculus
+Let f be a continuous function on the closed interval [a, b] and let A (x) be
+the area function . Then A′ (x) = f (x) for all x ∈ [a, b] .
+(iii)
+Second Fundamental Theorem of Integral Calculus
+Let f be continuous function defined on the closed interval [a, b] and F be
+an antiderivative of f.
+( )
+b
+a
+f
+dx
+x
+∫
+=
+( )
+[
+]
+F
+b
+a
+x
+= F(b) – F(a).
+7.1.9
+Some properties of Definite Integrals
+P0 :
+( )
+b
+a
+f
+dx
+x
+∫
+=
+( )
+b
+a
+f
+dt
+t
+∫
+P1 :
+( )
+b
+a
+f
+dx
+x
+∫
+= –
+( )
+a
+b
+f
+dx
+x
+∫
+, in particular,
+( )
+a
+a
+f
+dx
+x
+∫
+= 0
+P2 :
+( )
+b
+a
+f
+dx
+x
+∫
+=
+( )
+( )
+c
+b
+a
+c
+f
+dx
+f
+dx
+x
+x
++
+∫
+∫
+
+146    MATHEMATICS
+P3 :
+( )
+b
+a
+f
+dx
+x
+∫
+ =
+(
+)
+–
+b
+a
+f
+dx
+a
+b
+x
++
+∫
+P4 :
+( )
+0
+a
+f
+dx
+x
+∫
+ =
+(
+)
+0
+–
+a
+f
+dx
+a
+x
+∫
+P5 :
+( )
+2
+0
+a
+f
+dx
+x
+∫
+ =
+( )
+(
+)
+0
+0
+2 –
+a
+a
+f
+dx
+f
+dx
+x
+a
+x
++
+∫
+∫
+P6 :
+( )
+2
+0
+a
+f
+dx
+x
+∫
+ =
+( )
+0
+2
+,if
+(2
+)
+( )
+0, if
+(2
+)
+( ).
+a
+f
+dx
+f
+a
+x
+f x
+x
+f
+a
+x
+f x
+
+−
+=
+
+
+−
+=−
+
+∫
+,
+P7 :  (i)
+( )
+–
+a
+a
+f
+dx
+x
+∫
+ =
+( )
+0
+2
+a
+f
+dx
+x
+∫
+, if f is an even function i.e., f (–x) = f (x)
+(ii)
+( )
+–
+a
+a
+f
+dx
+x
+∫
+= 0, if f is an odd function i.e., f (–x) = –f (x)
+7.2   Solved Examples
+Short Answer (S.A.)
+Example 1 Integrate
+3
+2
+2
+2
+–
+3c
+a
+b
+x
+x
+x
+
+
++
+
+
+
+ w.r.t. x
+Solution
+3
+2
+2
+2
+–
+3c
+a
+b
+x
+dx
+x
+x
+
+
++
+
+
+
+
+∫
+=
+( )
+2
+–1
+–2
+3
+2
+2
+–
+3
+a
+dx
+bx
+dx
+c x dx
+x
++
+∫
+∫
+∫
+= 4a
+5
+3
+9
+C
+5
+b
+cx
+x
+x
++
++
++
+ .
+
+INTEGRALS    147
+Example 2 Evaluate
+2
+2
+2
+3ax
+dx
+b
+c x
++
+∫
+Solution Let v = b2 + c2x2 , then dv  = 2c2 xdx
+Therefore,
+2
+2
+2
+3ax
+dx
+b
+c x
++
+∫
+ =
+2
+3
+2
+a
+dv
+c
+v
+∫
+                      =
+2
+2
+2
+2
+3
+log
+C
+2
+a
+b
+c x
+c
++
++
+.
+Example 3 Verify the following using the concept of integration as an antiderivative.
+3
+2
+3
+–
+– log
+1
+C
+1
+2
+3
+x dx
+x
+x
+x
+x
+x
+=
++
++
++
++
+∫
+Solution
+2
+3
+–
+– log
+1
+C
+2
+3
+d
+x
+x
+x
+x
+dx
+
+
++
++
++
+
+
+
+
+= 1 –
+2
+2
+3
+1
+–
+2
+3
+1
+x
+x
+x
++
++
+= 1 – x + x2 –
+1
+1
+x +
+ =
+3
+1
+x
+x + .
+Thus
+2
+3
+3
+–
+– log
++ 1
+C
+2
+3
+1
+x
+x
+x
+x
+x
+dx
+x
+
+
++
++
+=
+
+
++
+
+∫
+Example 4  Evaluate
+1
+1–
+x dx
+x
++
+∫
+,
+1.
+x ≠
+Solution Let
+1
+I =
+1–
+x dx
+x
++
+∫
+ =
+2
+1
+1–
+dx
+x
+∫
+ +
+2
+1–
+xdx
+x
+∫
+ =
+–1
+1
+sin
+I
+x +
+,
+
+148    MATHEMATICS
+where I1 = 
+2
+1–
+xdx
+x
+ 
+.
+Put 1 – x2  =  t2 ⇒ –2x dx = 2t dt. Therefore
+   1I = – dt
+ 
+ = – t + C = 
+2
+– 1–
+C
+x +
+Hence          I = sin–1x 
+2
+– 1–
+C
+x +
+.
+Example 5  Evaluate 
+(
+)(
+)
+, β
+–
+–
+dx
+x
+x
+>
+∫
+α
+α
+β
+Solution Put x – α = t2. Then 
+– x
+β
+ = 
+(
+)
+2
+– t
+β
+α
++
+= 
+2
+–
+–
+t
+β
+α = 
+2
+–
+–
+t
+α
+β
++
+and dx = 2tdt.   Now
+(
+)
+2
+2
+2
+I =
+–
+–
+t dt
+t
+t
+∫
+β
+α
+ 
+(
+)
+2
+2
+= 
+β –
+–
+α
+dt
+t
+∫
+2
+2
+2
+–
+dt
+k
+t
+= 
+, where 
+2
+–
+k
+β
+α
+=
+= 
+–1
+–1
+–
+2sin
+C 2sin
+C
+–
+t
+x
+k +
+=
++
+α
+β
+α
+.
+Example 6 Evaluate 
+8
+4
+tan
+sec
+x
+xdx
+∫
+Solution I = 
+8
+4
+tan
+sec
+x
+xdx
+∫
+= 
+(
+)
+8
+2
+2
+tan
+sec
+sec
+x
+x
+xdx
+∫
+= 
+(
+)
+8
+2
+2
+tan
+tan
+1 sec
+x
+x
+xdx
++
+∫
+
+INTEGRALS    149
+=
+10
+2
+8
+2
+tan
+sec
+tan
+sec
+x
+xdx
+x
+xdx
++
+∫
+∫
+=
+11
+9
+tan
+tan
+C
+11
+9
+x
+x
++
++
+.
+Example 7 Find
+3
+4
+2
+3
+2
+x
+dx
+x
+x
++
++
+∫
+Solution Put x2 = t. Then 2x dx = dt.
+Now
+I =
+3
+4
+2
+2
+1
+2
+3
+2
+3
+2
+x dx
+t dt
+x
+x
+t
+t
+=
++
++
++
++
+∫
+∫
+Consider
+2
+A
+B
+1
+2
+3
+2
+t
+t
+t
+t
+t
+=
++
++
++
++
++
+Comparing coefficient, we get A = –1, B = 2.
+Then
+I =
+1 2
+–
+2
+2
+1
+dt
+dt
+t
+t
+
+
+
+
++
++
+
+
+∫
+∫
+   = 1 2log
+2
+log
+1
+2
+t
+t
+
+
++
+−
++
+
+
+   =
+2
+2
+2
+log
+C
+1
+x
+x
++
++
++
+Example 8 Find
+2
+2
+2sin
+5cos
+dx
+x
+x
++
+∫
+Solution Dividing numerator and denominator by cos2x, we have
+I =
+2
+2
+sec
+2tan
+5
+xdx
+x +
+∫
+
+150    MATHEMATICS
+Put  tanx = t so that sec2x dx = dt. Then
+I =
+2
+2
+2
+1
+2
+2
+5
+5
+2
+dt
+dt
+t
+t
+=
++
+
+
++ 
+
+
+
+∫
+∫
+=
+–1
+1
+2
+2
+tan
+C
+2
+5
+5
+t
+
++
+
+
+
+
+
+
+=
+–1
+1
+2 tan
+tan
+C
+10
+5
+x
+
++
+
+
+
+
+
+
+.
+Example 9 Evaluate
+(
+)
+2
+–1
+7 – 5
+x
+dx
+∫
+as a limit of sums.
+Solution Here a =  –1 , b = 2, and h = 2
+1
+n
++
+,  i.e, nh = 3 and f (x) = 7x – 5.
+Now,  we have
+(
+)
+(
+)
+(
+)
+(
+)
+(
+)
+2
+0
+–1
+7 –5
+lim
+–1
+(–1
+)
+–1
+2
+...
+–1
+–1
+h
+x
+dx
+h f
+f
+h
+f
+h
+f
+n
+h
+→
+
+
+=
++
++
++
++
++
++
++
+
+
+∫
+Note that
+f (–1) = –7 – 5 = –12
+f (–1 + h) = –7 + 7h – 5 = –12 + 7h
+f (–1 + (n –1) h) = 7 (n – 1) h – 12.
+Therefore,
+(
+)
+(
+)
+(
+)
+2
+0
+–1
+7 –5
+lim
+–12
+(7 – 12)
+(14 –12)
+... (7
+–1
+–12) .
+h
+x
+dx
+h
+h
+h
+n
+h
+→
+=
+
++
++
++
++
+
+
+
+∫
+=
+(
+)
+0
+lim
+7
+1
+2
+...
+–1
+–12
+h
+h
+h
+n
+n
+→
+
+
+
++
++
++
+
+
+
+
+
+
+INTEGRALS    151
+=
+(
+)
+0
+–1
+lim
+7
+– .12
+2
+h
+n
+n
+h
+h
+n
+→
+
+
+
+
+
+ =
+(
+)(
+)
+0
+7
+lim
+–
+–12
+2
+h
+nh
+nh
+h
+nh
+→
+
+
+
+
+
+
+=
+( )(
+)
+7 3 3 – 0 –12
+3
+2
+×
+ = 7 9
+–9
+– 36
+2
+2
+×
+=
+.
+Example 10  Evaluate
+7
+2
+7
+7
+0
+tan
+cot
+tan
+x
+dx
+x
+x
+π
++
+∫
+Solution We have
+I =
+7
+2
+7
+7
+0
+tan
+cot
+tan
+x
+dx
+x
+x
+π
++
+∫
+...(1)
+=
+7
+2
+7
+7
+0
+tan
+–
+2
+cot
+–
+tan
+–
+2
+2
+x
+dx
+x
+x
+π
+π
+
+
+
+
+
+
+π
+π
+
+
+
+
++
+
+
+
+
+
+
+
+
+∫
+by (P4)
+( )
+π
+7
+2
+7
+7
+0
+cot
+cot
+tan
+x dx
+x dx
+x
+=
++
+∫
+...(2)
+Adding (1) and (2), we get
+π
+7
+7
+2
+7
+7
+0
+tan
+cot
+2I
+tan
+cot
+x
+x dx
+x
+x
+
+
++
+=
+
+
++
+
+
+∫
+π
+2
+0
+dx
+= ∫
+which gives
+π
+I
+4
+=
+.
+
+152    MATHEMATICS
+Example 11 Find
+8
+2
+10 –
+10 –
+x
+dx
+x
+x
++
+∫
+Solution We have
+I =
+8
+2
+10 –
+10 –
+x
+dx
+x
+x
++
+∫
+...(1)
+  =
+(
+)
+8
+2
+10 – (10 – )
+10 –
+10 – 10 –
+x
+dx
+x
+x
++
+∫
+by (P3)
+⇒
+8
+2
+I =
+10 –
+x
+dx
+x
+x
++
+∫
+(2)
+Adding (1) and (2), we get
+8
+2
+2I
+1
+8– 2 6
+dx
+=
+=
+=
+∫
+Hence
+I = 3
+Example 12 Find
+4
+0
+1 sin 2x dx
+π
++
+∫
+Solution We have
+I =
+(
+)
+4
+4
+2
+0
+0
+1 sin 2
+sin
+cos
+x dx
+x
+x
+dx
+π
+π
++
+=
++
+∫
+∫
+=
+(
+)
+4
+0
+sin
+cos
+x
+x dx
+π
++
+∫
+
+INTEGRALS    153
+= (
+) 4
+0
+cos
+sin
+x
+x
+π
+−
++
+I = 1.
+Example 13  Find
+2
+–1
+tan
+x
+x dx
+∫
+.
+Solution
+2
+–1
+I = 
+tan
+x
+x dx
+∫
+  =
+3
+–1
+2
+2
+1
+tan
+ 
+–
+.
+1
+3
+x
+x
+x dx
+dx
+x
++
+∫
+∫
+  =
+3
+–1
+2
+1
+tan
+–
+3
+3
+1
+x
+x
+x
+x
+dx
+x
+
+
+−
+
+
++
+
+
+∫
+  =
+3
+2
+–1
+2
+1
+tan
+–
+log 1
+C
+3
+6
+6
+x
+x
+x
+x
++
++
++
+.
+Example 14 Find
+2
+10 – 4
+4
+x
+x dx
++
+∫
+Solution  We have
+2
+I = 
+10– 4
+4
+x
+x dx
++
+∫
+(
+)
+( )
+2
+2
+= 
+2 –1
+3
+x
+dx
++
+∫
+Put t = 2x – 1, then dt = 2dx.
+Therefore,
+( )
+2
+2
+1
+I = 
+3
+2
+t
+dt
++
+∫
+2
+2
+1
+9
+9
+= 
+log
+9
+C
+2
+2
+4
+t
+t
+t
+t
++
++
++
++
++
+(
+)
+(
+)
+(
+)
+(
+)
+2
+2
+1
+9
+= 
+2 –1
+2 –1
+9
+log 2 –1
+2 –1
+9
+C
+4
+4
+x
+x
+x
+x
++
++
++
++
++
+.
+
+154    MATHEMATICS
+Long Answer (L.A.)
+Example 15  Evaluate  
+2
+4
+2
+2
+x dx
+x
+x
++
+−
+∫
+.
+Solution  Let x2 = t. Then
+2
+4
+2
+2
+A
+B
+(
+2) (
+1)
+2
+1
+2
+2
+x
+t
+t
+t
+t
+t
+t
+x
+x
+t
+t
+=
+=
+=
++
++
+−
++
+−
++
+−
++ −
+So
+t = A (t – 1) + B (t + 2)
+Comparing coefficients, we get 
+2
+1
+A
+, B
+3
+3
+=
+=
+.
+So
+2
+4
+2
+2
+2
+2
+1
+1
+1
+3
+3
+2
+2
+1
+x
+x
+x
+x
+x
+=
++
++
+−
++
+−
+Therefore,
+2
+4
+2
+2
+2
+2
+1
+1
+3
+3
+2
+2
+1
+x
+dx
+dx
+dx
+x
+x
+x
+x
+=
++
++
+−
++
+−
+∫
+∫
+∫
+= 
+–1
+2 1
+1
+1
+tan
+log
+C
+3
+6
+1
+2
+2
+x
+x
+x
+−
++
++
++
+Example16  Evaluate   
+x
+x
+x
+dx
+3 +
+∫
+4
+9
+
+Solution  We have
+I = 
+3x
+x
+x
+dx
++
+∫
+4
+9
+
+  = 
+3x
+x
+dx
+xdx
+x
+4
+4
+9
+9
+
+
+∫
++
+  = I1+ I2 .
+
+INTEGRALS    155
+Now
+3
+1
+4
+I =
+– 9
+x
+x∫
+Put
+t = x4 – 9 so that  4x3 dx = dt. Therefore
+1
+1
+I = 4
+dt
+t∫
+1
+1
+= 
+log
+C
+4
+t +
+ =
+4
+1
+1 log
+– 9
+C
+4
+x
++
+Again,
+2
+4
+I =
+– 9
+xdx
+x∫
+.
+Put
+x2 = u so that 2x dx = du. Then
+I2
+( )
+2
+2
+1
+= 2
+– 3
+du
+u∫
+2
+1
+– 3
+= 
+log
+C
+2
+6
+3
+u
+u
++
+×
++
+2
+2
+2
+1
+– 3
+= 
+log
+C
+12
+3
+x
+x
++
++
+.
+Thus
+I = I1 + I2
+2
+4
+2
+1
+1
+– 3
+= 
+log
+– 9
+log 
++ C
+4
+12
+3
+x
+x
+x
++
++
+.
+Example 17 Show that
+2
+2
+0
+sin
+1 log( 2
+1)
+sin
+cos
+2
+x
+x
+x
+
+=
++
++
+∫
+Solution We have
+ I =
+2
+2
+0
+sin
+sin
+cos
+x
+dx
+x
+x
+
++
+∫
+
+156    MATHEMATICS
+    =
+2
+2
+0
+π
+sin
+–
+2
+π
+π
+sin
+cos
+–
+–
+2
+2
+x
+dx
+x
+x
+
+
+
+
+
+
+
+
+
+
+
++
+
+
+
+
+
+
+
+
+∫
+(by P4)
+⇒
+ I =
+π
+2
+2
+0
+cos
+sin
+cos
+x
+dx
+x
+x
++
+∫
+Thus, we get
+2I =
+π
+2
+0
+1
+π
+2
+cos
+– 4
+dx
+x
+
+
+
+
+
+
+∫
+      =
+π
+2
+0
+1
+π
+sec
+– 4
+2
+dx
+x
+
+
+
+
+
+
+∫
+=
+2
+0
+1
+π
+π
+log sec
+tan
+–
+–
+4
+4
+2
+x
+x
+
+
+
+
+
+
+
+
++
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+     =
+1
+π
+π
+π
+π
+log
+– logsec
+tan
+sec
+tan
+–
+4
+4
+4
+4
+2
+
+
+
+
+
+
+
+
++
++
+−
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+=
+(
+)
+(
+)
+1
+log
+–log
+2
+1
+2
+1
+2
+
+
+−
++
+
+     =
+1
+2
+1
+log
+2
+2 –1
++
+  =
+(
+)
+2
+1
+2
+1
+log
+2
+1
+
+
++
+
+
+
+   =
+(
+)
+2 log
+2
+1
+2
++
+Hence
+ I =
+(
+)
+1 log
+2
+1
+2
++
+.
+Example 18
+ Find
+(
+)
+1
+2
+–1
+0
+tan
+x
+dx
+x
+∫
+
+INTEGRALS    157
+Solution       I =
+(
+)
+1
+2
+–1
+0
+tan
+x
+dx
+x
+∫
+.
+Integrating by parts, we have
+I =
+(
+)
+2
+1
+2
+–1
+0
+tan
+2
+x
+x
+
+
+
+–
+1
+–1
+2
+2
+0
+1
+tan
+.2
+2
+1
+x
+x
+dx
+x
++
+∫
+ =
+1
+2
+2
+–1
+2
+0
+π –
+.tan
+32
+1
+x
+xdx
+x
++
+∫
+ =
+2
+π
+32 – I1 , where I1 =
+1
+2
+–1
+2
+0
+tan
+1
+x
+xdx
+x
++
+∫
+Now
+         I1 =
+1
+2
+2
+0
+1–1
+1
+x
+x
++
++
+∫
+ tan–1x dx
+       =
+1
+1
+–1
+–1
+2
+0
+0
+1
+tan
+–
+tan
+1
+xdx
+xdx
+x
++
+∫
+∫
+       = I2 –
+(
+)
+(
+)
+1
+2
+–1
+0
+1
+tan
+2
+x
+= I2 –
+2
+π
+32
+Here
+    I2 =
+1
+–1
+0
+tan
+xdx
+∫
+   = (
+)
+1
+1
+–1
+0
+2
+0
+–
+tan
+1
+x
+dx
+x
+x
+x
++
+∫
+       =
+(
+)
+1
+2
+0
+π
+1
+–
+log 1
+4
+2
+x
++
+   = π
+1
+–
+log2
+4
+2
+.
+Thus
+  I1 =
+2
+π
+1
+π
+–
+log2
+4
+2
+32
+−
+
+158    MATHEMATICS
+Therefore,      I  =
+2
+2
+π
+π
+1
+π
+–
+log2
+32
+4
+2
+32
++
++
+  =
+2
+π
+π
+1
+–
+log2
+16
+4
+2
++
+=
+2
+π – 4π
+log
+2
+16
++
+.
+Example 19 Evaluate
+2
+–1
+( )
+f x dx
+∫
+, where f (x) = |x + 1| + |x| + |x – 1|.
+Solution
+We can redefine f
+as
+( )
+2 – ,
+if
+–1
+0
+2,
+if
+0
+1
+3 ,
+if
+1
+2
+x
+x
+f
+x
+x
+x
+x
+x
+<
+≤
+
+
+=
++
+<
+≤
+
+
+<
+≤
+
+Therefore,
+( )
+(
+)
+(
+)
+2
+0
+1
+2
+–1
+–1
+0
+1
+3
+2 –
+2
+f
+dx
+dx
+dx
+xdx
+x
+x
+x
+=
++
++
++
+∫
+∫
+∫
+∫
+(by P2)
+   =
+0
+1
+2
+2
+2
+2
+–1
+0
+1
+3
+2 –
+2
+2
+2
+2
+x
+x
+x
+x
+x
+
+
+
+
+
+
++
++
++
+
+
+
+
+
+
+
+
+
+
+
+
+      =
+1
+1
+4
+1
+0 –
+3
+–2 –
+2
+–
+2
+2
+2
+2
+
+
+
+
+
+
++
++
++
+
+
+
+
+
+
+
+
+
+
+
+   = 5
+5
+9
+19
+2
+2
+2
+2
++
++
+=
+.
+Objective Type Questions
+Choose the correct answer from the given four options in each of the  Examples from
+20 to 30.
+Example 20
+(
+)
+cos –sin
+xe
+dx
+x
+x
+∫
+is equal to
+(A)
+cos
+C
+xe
+x +
+(B)
+sin
+C
+xe
+x +
+(C) –
+cos
+C
+xe
+x +
+(D) –
+sin
+C
+xe
+x +
+
+INTEGRALS    159
+Solution (A) is the correct answer since
+( )
+( )
+( )
+'
+C
+x
+x
+e
+dx
+e f
+f
+f
+x
+x
+x
+=
++
+
+
++
+
+
+∫
+. Here
+f (x) = cosx, f(x) = – sin x.
+Example 21
+2
+2
+sin
+cos
+dx
+x
+x
+∫
+is equal to
+(A) tanx + cotx + C
+(
+B
+)
+ 
+(
+t
+a
+n x + cotx)2 + C
+(C)  tanx – cotx + C
+(D) (tanx – cotx)2 + C
+Solution (C) is the correct answer, since
+I =
+2
+2
+sin
+cos
+dx
+x
+x
+∫
+ =
+(
+)
+2
+2
+2
+2
+sin
+cos
+sin
+cos
+dx
+x
+x
+x
+x
++
+∫
+  =
+2
+2
+sec
+cosec
+xdx
+xdx
++
+∫
+∫
+= tanx – cotx + C
+Example 22 If
+–
+–
+3
+–5
+4
+5
+x
+x
+x
+x
+e
+e
+dx
+e
+e
++
+∫
+= ax + b log |4ex + 5e–x| + C, then
+(A)
+–1
+7
+,
+8
+8
+a
+b
+=
+=
+(B)
+1
+7
+,
+8
+8
+a
+b
+=
+=
+(C)
+–1
+–7
+,
+8
+8
+a
+b
+=
+=
+(D)
+1
+–7
+,
+8
+8
+a
+b
+=
+=
+Solution (C) is the correct answer, since differentiating both sides, we have
+–
+–
+3
+–5
+4
+5
+x
+x
+x
+x
+e
+e
+e
+e
++
+= a + b (
+)
+–
+–
+4
+–5
+4
+5
+x
+x
+x
+x
+e
+e
+e
+e
++
+ ,
+giving  3ex – 5e–x = a (4ex + 5e–x) + b (4ex – 5e–x). Comparing coefficients on both
+sides, we get 3 = 4a + 4b and –5 = 5a – 5b. This verifies
+–1
+7
+,
+8
+8
+a
+b
+=
+=
+.
+
+160    MATHEMATICS
+Example 23
+( )
+b c
+a c
+f
+dx
+x
++
++∫
+is equal to
+(A)
+(
+)
+–
+b
+a
+f
+dx
+x
+c
+∫
+(B)
+(
+)
+b
+a
+f
+dx
+x
+c
++
+∫
+(C)
+( )
+b
+a
+f
+dx
+x
+∫
+(D)
+( )
+–
+–
+b c
+a c
+f
+dx
+x
+∫
+Solution (B) is the correct answer, since by putting x = t + c, we get
+I =
+(
+)
+b
+a
+f
+dt
+c
+t
++
+∫
+=
+(
+)
+b
+a
+f
+dx
+x
+c
++
+∫
+.
+Example 24 If f  and g  are continuous functions in [0, 1] satisfying f (x) = f (a – x)
+and g (x) + g (a – x) = a, then
+( )
+( )
+0
+.
+a
+f
+g
+dx
+x
+x
+∫
+is equal to
+(A) 2
+a
+(B) 2
+a
+( )
+0
+a
+f
+dx
+x
+∫
+(C)
+( )
+0
+a
+f
+dx
+x
+∫
+(D) a
+( )
+0
+a
+f
+dx
+x
+∫
+Solution B is the correct answer. Since I =
+( )
+( )
+0
+.
+a
+f
+g
+dx
+x
+x
+∫
+=
+(
+)
+(
+)
+0
+–
+–
+a
+f
+g
+dx
+a
+x
+a
+x
+∫
+=
+( )
+( )
+(
+)
+0
+–
+a
+f
+dx
+a
+g
+x
+x
+∫
+=
+( )
+0
+a
+a
+f
+dx
+x
+∫
+ –
+( )
+( )
+0
+.
+a
+f
+g
+dx
+x
+x
+∫
+ =
+( )
+0
+a
+a
+f
+dx
+x
+∫
+ – I
+
+INTEGRALS    161
+or     I =
+( )
+0
+2
+a
+a
+f
+dx
+x
+∫
+.
+Example 25 If x =
+2
+0
+1
+9
+y
+dt
+t
++
+∫
+and
+2
+2
+d y
+dx
+ = ay, then a is equal to
+(A) 3
+(B) 6
+(C) 9
+(D) 1
+Solution  (C) is the correct answer, since x =
+2
+0
+1
+9
+y
+dt
+t
++
+∫
+⇒
+2
+1
+1
+9
+dx
+dy
+y
+=
++
+which gives 
+2
+2
+d y
+dx
+=
+2
+18
+2 1
+9
+y
+y
++
+. dy
+dx = 9y.
+Example 26
+1
+3
+2
+–1
+1
+2
+1
+x
+x
+dx
+x
+x
++
++
++
++
+∫
+is equal to
+(A) log 2
+(B) 2 log 2
+(C) 1 log2
+2
+(D) 4 log 2
+Solution (B) is the correct answer, since I =
+1
+3
+2
+–1
+1
+2
+1
+x
+x
+dx
+x
+x
++
++
++
++
+∫
+=
+1
+1
+3
+2
+2
+–1
+–1
+1
+2
+1
+2
+1
+x
+x
+dx
+x
+x
+x
+x
++
++
++
++
++
++
+∫
+∫
+  =   0 + 2
+(
+)
+1
+2
+0
+1
+1
+x
+dx
+x
++
++
+∫
+[odd function + even function]
+= 2
+(
+)
+1
+1
+2
+0
+0
+1
+1
+2
+1
+1
+x
+dx
+dx
+x
+x
++
+=
++
++
+∫
+∫
+        =
+1
+0
+2 log
+1
+x +
+ = 2 log 2.
+
+162    MATHEMATICS
+Example 27
+If
+1
+0 1
+te
+dt
+t
++
+∫
+= a, then
+(
+)
+1
+2
+0 1
+te
+dt
+t
++
+∫
+is equal to
+(A) a – 1 + 2
+e
+(B) a + 1 – 2
+e
+(C) a – 1 – 2
+e
+(D) a + 1 + 2
+e
+Solution (B) is the correct answer, since I =
+1
+0 1
+te
+dt
+t
++
+∫
+   =
+(
+)
+1
+1
+2
+0
+0
+1
+1
+1
+t
+t
+e
+dt
+e
+t
+t
++
++
++
+∫
+= a (given)
+Therefore,
+(
+)
+1
+2
+0 1
+te
+t
++
+∫
+= a – 2
+e + 1.
+Example 28
+2
+–2
+cos
+dx
+x
+x
+π
+∫
+is equal to
+(A) 8
+π
+(B) 4
+π
+(C) 2
+π
+(D) 1
+π
+Solution (A) is the correct answer, since I =
+2
+–2
+cos
+dx
+x
+x
+π
+∫
+  =
+2
+0
+2
+cos
+dx
+x
+x
+π
+∫
+= 2
+1
+3
+2
+2
+2
+1
+3
+0
+2
+2
+cos
+cos
+cos
+dx
+dx
+dx
+x
+x
+x
+x
+x
+x
+
+
+
+
++
++
+π
+π
+π
+
+
+
+
+
+
+∫
+∫
+∫
+  =
+8
+π .
+Fill in the blanks in each of the Examples 29 to 32.
+Example 29
+6
+8
+sin
+cos
+x dx
+x
+∫
+= _______.
+
+INTEGRALS    163
+Solution
+7
+tan
+C
+7
+x +
+Example 30
+( )
+–
+a
+a
+f
+dx
+x
+∫
+= 0  if f is an _______ function.
+Solution Odd.
+Example 31
+( )
+2
+0
+a
+f
+dx
+x
+∫
+ =
+( )
+0
+2
+a
+f
+dx
+x
+∫
+, if f (2a – x) = _______.
+Solution f (x).
+Example 32
+2
+0
+sin
+sin
+cos
+n
+n
+n
+xdx
+x
+x
+π
++
+∫
+= _______.
+Solution 4
+π .
+7.3 EXERCISE
+Short Answer (S.A.)
+Verify the following :
+1.
+2 –1
+2
+3
+x
+dx
+x +
+∫
+ = x – log |(2x + 3)2| + C
+2.
+2
+2
+3
+3
+x
+dx
+x
+x
++
++
+∫
+ = log |x2 + 3x| + C
+Evaluate the following:
+3.
+(
+)
+2
+2
+1
+dx
+x
+x
++
++
+∫
+4.
+6log
+5log
+4log
+3log
+–
+–
+x
+x
+x
+x
+e
+e
+dx
+e
+e
+∫
+
+164    MATHEMATICS
+5.
+(
+)
+1
+cos
+sin
+x dx
+x
+x
++
++
+∫
+6.
+1
+cos
+dx
+x
++
+∫
+7.
+2
+4
+tan
+sec
+x
+xdx
+∫
+8.
+sin
+cos
+1
+sin 2
+x
+x dx
+x
++
++
+∫
+9.
+1
+sin xdx
++
+∫
+10.
+1
+x
+dx
+x +
+∫
+(Hint : Put
+x = z)
+11.
+–
+a
+x
+a
+x
++
+∫
+12.
+1
+2
+3
+4
+1
+x
+dx
+x
++
+∫
+(Hint : Put x = z4)
+13.
+2
+4
+1
+x dx
+x
++
+∫
+14.
+2
+16 – 9
+dx
+x
+∫
+15.
+2
+3 –2
+dt
+t
+t
+∫
+16.
+2
+3 –1
+9
+x
+dx
+x +
+∫
+17.
+2
+5 – 2x
+x dx
++
+∫
+18.
+4 –1
+x
+dx
+x∫
+19.
+2
+4
+1–
+x
+dx
+x
+∫
+ put x2 = t
+20.
+2
+2
+–
+ax
+x dx
+∫
+21.
+(
+)
+–1
+3
+2
+2
+sin
+1–
+x dx
+x
+∫
+22.
+(
+)
+cos5
+cos4
+1– 2cos3
+x
+x dx
+x
++
+∫
+23.
+6
+6
+2
+2
+sin
+cos
+sin
+cos
+x
+x dx
+x
+x
++
+∫
+
+INTEGRALS    165
+24.
+3
+3
+–
+x
+dx
+a
+x
+∫
+25.
+cos
+– cos2
+1– cos
+x
+x dx
+x
+∫
+26.
+4 –1
+dx
+x x
+∫
+(Hint : Put x2 = sec θ)
+Evaluate the following as limit of sums:
+27.
+(
+)
+2
+2
+0
+3 dx
+x +
+∫
+28.
+2
+0
+xe dx
+∫
+Evaluate the following:
+29.
+1
+–
+0
+x
+x
+dx
+e
+e
++
+∫
+30.
+π
+2
+2
+2
+0
+tan
+1
+tan
+xdx
+m
+x
++
+∫
+31.
+(
+)
+2
+1
+–1 (2
+)
+dx
+x
+x
+−
+∫
+32.
+1
+2
+0
+1
+xdx
+x
++
+∫
+33.
+2
+0
+sin cos
+x
+x
+xdx
+
+∫
+34.
+1
+2
+2
+2
+0 (1
+) 1
+dx
+x
+x
++
+−
+∫
+(Hint: let x = sinθ)
+Long Answer (L.A.)
+35.
+2
+4
+2
+–
+–12
+x dx
+x
+x
+∫
+36.
+2
+2
+2
+2
+2
+(
+)(
+)
+x dx
+x
+a
+x
+b
++
++
+∫
+37.
+π
+0 1
+sin
+x
+x
++
+∫
+38.
+(
+)(
+)(
+)
+2 –1
+–1
+2
+– 3
+x
+dx
+x
+x
+x
++
+∫
+
+166    MATHEMATICS
+39.
+–1
+2
+tan
+2
+1
+1
+x
+x
+x
+e
+dx
+x
+
+
++ +
+
+
++
+
+
+∫
+40.
+–1
+sin
+x
+dx
+a
+x
++
+∫
+(Hint: Put x = a tan2θ)
+41.
+2
+5
+2
+3
+1 cos
+(1 cos )
+x
+x
+π
+π
++
+−
+∫
+42.
+3
+3
+cos
+x
+e
+x dx
+−
+∫
+43.
+tan x dx
+∫
+(Hint: Put tanx = t2)
+44.
+2
+2
+2
+2
+2
+2
+0 (
+cos
+sin
+)
+dx
+a
+x b
+x
+π
++
+∫
+(Hint: Divide Numerator and Denominator by cos4x)
+45.
+1
+0
+log(1 2 )
+x
+x dx
++
+∫
+46.
+0
+logsin
+x
+xdx
+π
+∫
+47.
+4
+4
+log(sin
+cos )
+x
+x dx
+π
+π
+−
++
+∫
+Objective Type Questions
+Choose the correct option from given four options in each of the Exercises from 48 to 63.
+48.
+cos2 – cos2θ
+cos
+– cosθ
+x
+dx
+x
+∫
+is equal to
+(A) 2(sinx + xcosθ) + C
+(B) 2(sinx – xcosθ) + C
+(C) 2(sinx + 2xcosθ) + C
+(D) 2(sinx – 2x cosθ) + C
+
+INTEGRALS    167
+49.
+(
+)
+(
+)
+sin
+sin
+–
+–
+dx
+x
+a
+x
+b
+∫
+ is equal to
+(A) sin (b – a) log sin( – )
+sin( – )
+x
+b
+x
+a + C       (B) cosec (b – a) log sin( – )
+sin( – )
+x
+a
+x
+b + C
+(C) cosec (b – a) log sin( – )
+sin( – )
+x
+b
+x
+a + C     (D) sin (b – a) log sin( – )
+sin( – )
+x
+a
+x
+b + C
+50.
+–1
+tan
+x dx
+∫
+is equal to
+(A) (x + 1)
+–1
+tan
+–
+C
+x
+x +
+(B)
+–1
+tan
+–
+C
+x
+x
+x +
+(C)
+–1
+–
+tan
+C
+x
+x
+x +
+(D)
+(
+)
+–1
+–
+tan
+C
+1
+x
+x
+x
++
++
+51.
+2
+2
+1–
+1
+x
+x
+e
+dx
+x
+
+
+
+
++
+
+
+∫
+is equal to
+(A)
+2
+C
+1
+xe
+x +
++
+(B)
+2
+–
+C
+1
+xe
+x +
++
+(C) (
+)
+2
+2
+C
+1
+xe
+x
++
++
+(D) (
+)
+2
+2
+–
+C
+1
+xe
+x
++
++
+52.
+(
+)
+9
+6
+2
+4
+1
+x
+x +
+∫
+dx is equal to
+(A)
+–5
+2
+1
+1
+C
+4
+5x
+x
+
+
++
++
+
+
+
+
+(B)
+–5
+2
+1
+1
+C
+4
+5
+x
+
+
++
++
+
+
+
+
+(C)
+(
+)–5
+1
+C
+1
+4
+10x
++
++
+(D)
+–5
+2
+1
+1
+C
+4
+10 x
+
+
++
++
+
+
+
+
+
+168    MATHEMATICS
+53.
+If
+(
+)(
+)
+2
+2
+1
+dx
+x
+x
++
++
+∫
+= a log |1 + x2| + b tan–1x + 1
+5 log |x + 2| + C, then
+(A) a = –1
+10 , b = –2
+5
+(B) a = 1
+10 , b = – 2
+5
+(C) a = –1
+10 , b = 2
+5
+(D) a = 1
+10 , b = 2
+5
+54.
+3
+1
+x
+x +
+∫
+is equal to
+(A)
+2
+3
+– log
+C
+1–
+2
+3
+x
+x
+x
+x
++
++
++
+(B)
+2
+3
+–
+– log
+C
+1–
+2
+3
+x
+x
+x
+x
++
++
+(C)
+2
+3
+–
+–
+– log
+C
+1
+2
+3
+x
+x
+x
+x +
++
+(D)
+2
+3
+–
+– log
+C
+1
+2
+3
+x
+x
+x
+x
++
++
++
+55.
+sin
+1
+cos
+x
+x dx
+x
++
++
+∫
+ is equal to
+(A) log
+C
+1
+cos x +
++
+(B) log
+C
+sin
+x
+x +
++
+(C)
+– tan
+C
+2
+x
+x
++
+(D)
+.tan
+C
+2
+x
+x
++
+56.
+If
+3
+3
+2
+2
+2
+2
+(1
+)
+1
+C,
+1
+=
++
++
++
++
++
+∫
+x dx
+a
+x
+b
+x
+x
+then
+(A) a = 1
+3 ,
+b = 1
+(B) a = –1
+3 ,
+b = 1
+(C) a = –1
+3 ,
+b = –1
+(D) a = 1
+3 ,
+b = –1
+
+INTEGRALS    169
+57.
+π
+4
+–π
+4
+d
+1 + cos2
+x
+x
+∫
+ is equal to
+(A) 1
+(B) 2
+(C) 3
+(D) 4
+58.
+π
+2
+0
+1– sin 2xdx
+∫
+ is equal to
+(A) 2 2
+(B) 2 (
+)
+2
+1
++
+(C) 2
+       (D)
+(
+)
+2
+2 –1
+59.
+π
+2
+sin
+0
+cos
+x
+xe
+dx
+∫
+is equal to _______.
+60.
+(
+)
+2
+3
+4
+x
+x
+e dx
+x
++
++
+∫
+ = ________.
+Fill in the blanks in each of the following Exercise 60 to 63.
+61.
+If
+2
+0
+1
+1
+4
+a
+dx
+x
++
+∫
+ = π
+8 , then a = ________.
+62.
+2
+sin
+3 4cos
+x
+dx
+x
++
+∫
+ = ________.
+63.
+The value of
+π
+−π∫
+sin3x cos2x dx is _______.

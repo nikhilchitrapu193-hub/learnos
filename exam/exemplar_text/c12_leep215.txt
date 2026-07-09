@@ -1,0 +1,3516 @@
+The weightage of marks over different dimensions of the question paper shall
+be as follows:
+(A)Weightage to different topics/content units
+S.No.
+Topic
+Marks
+1.
+Relations and functions
+10
+2.
+Algebra
+13
+3.
+Calculus
+44
+4.
+Vectors and three-dimensional geometry
+17
+5.
+Linear programming
+06
+6.
+Probability
+10
+Total
+          100
+(B)
+Weightage to different forms of questions:
+S.No. Form of Questions
+Marks for
+     Total No. of     Total
+each Question      Questions
+      Marks
+1.   MCQ/Objective type/VSA
+      01
+10
+        10
+2.   Short Answer Questions
+      04
+12
+        48
+3.   Long Answer Questions
+      06
+07
+        42
+Total
+29
+       100
+(C)
+Scheme of Option
+There is no overall choice. However, an internal choice in four questions of
+four marks each and two questions of  six marks each has been provided.
+Blue Print
+Units/Type of Question
+MCQ/VSA
+S.A.
+L.A.
+Total
+Relations and functions
+2(2)
+8 (2)
+–
+10 (4)
+Algebra
+3 (3)
+4 (1)
+6 (1)
+13 (5)
+Calculus
+2 (2)
+24(6)
+18(3)
+44 (11)
+Vectors and 3-dimensional
+geometry
+3 (3)
+8 (2)
+6 (1)
+17 (6)
+Linear programming
+–
+–
+6 (1)
+6 (1)
+Probability
+–
+4 (1)
+6 (1)
+10 (2)
+Total
+10 (10)
+48 (12)
+42 (7)
+100 (29)
+MATHEMATICS – CLASS XII
+Time : 3 Hours
+Max. Marks : 100
+DESIGN OF THE QUESTION
+PAPER
+Set-II
+
+DESIGN OF THE QUESTION PAPER  SET-II    337
+Section–A
+Choose the correct answer from the given four options in each of the Questions 1 to 3.
+1.
+If ∗ is a binary operation given by ∗: R × R →R, a ∗b = a + b2, then –2∗5 is
+(A) –52
+(B)
+23
+(C)
+64
+(D)
+13
+2.
+If sin–1: [–1, 1] →
+3
+,
+π
+π
+
+
+
+
+2
+2
+
+is a function, then value of  sin–1
+1
+2
+
+
+−
+
+
+
+ is
+(A)
+6
+−π
+(B)
+6
+−π
+(C)
+5
+6
+π
+(D)
+7
+6
+π
+3.
+Given that
+9
+6
+3
+0
+
+
+
+
+
+=
+2
+3
+1
+0
+
+
+
+
+
+
+3
+0
+1
+2
+
+
+
+
+
+ . Applying elementary row transformation
+R1 → R1–2 R2 on both sides, we get
+(A)
+3
+6
+3
+0
+
+
+
+
+
+ =
+2
+3
+1
+0
+
+
+
+
+
+
+1
+4
+1
+2
+−
+
+
+
+
+
+
+(B)
+3
+6
+3
+0
+
+
+
+
+
+ =
+0
+3
+1
+0
+
+
+
+
+
+
+3
+0
+1
+2
+
+
+
+
+
+
+(C)
+3
+6
+3
+0
+−
+
+
+
+
+
+ =
+2
+3
+1
+0
+
+
+
+
+
+
+3
+0
+3
+2
+
+
+
+
+−
+
+
+(D)
+3
+6
+3
+0
+−
+
+
+
+
+
+ =
+4
+3
+1
+0
+−
+
+
+
+
+
+
+3
+0
+1
+2
+
+
+
+
+
+
+4.
+If A is a square matrix of order 3 and |A| = 5, then what is the value of  |Adj. A|?
+5.
+If A and B are square matrices of order 3 such that |A| = –1 and |B| = 4, then
+what is the value of |3(AB)|?
+6.
+The degree of the differential equation
+3
+1
+d y
+d x
+
+
+
+
++
+
+
+
+
+
+
+
+
+
+=
+2
+2
+2
+d y
+d x
+
+
+
+
+
+ is_______.
+Fill in the blanks in each of the Questions 7 and 8:
+7.
+The integrating factor for solving the linear differential equation
+d y
+x
+x
+d
+ – y = x2
+is_______.
+
+338    MATHEMATICS
+8.
+The value of
+2
+ˆ
+ˆ
+i – j is_______.
+9.
+What is the distance between the planes 3x + 4y –7 = 0 and 6x + 8y + 6 = 0?
+10.
+If a is a unit vector and 
+
+(x –  a). (x+a)
+
+= 99, then what is the value of | x|?
+Section–B
+11.
+Let n be a fixed positive integer and R be the relation in Z defined as a R b if
+and only if a – b is divisible by n, ∀a, b ∈ Z. Show that R is an equivalence
+relation.
+12.
+Prove that cot–17 + cot–18 + cot–118 = cot–13.
+OR
+Solve the equation
+1
+1
+1 2
+tan (2
+)
+tan (2
+)
+tan
+,
+3
+3
+3
+x
+x
+x
+−
+−
+−
++
++
+−
+=
+−
+>
+>
+.
+13.
+Solve for x,
+2
+6
+1
+6
+1
+2
+0
+1
+2
+6
+x
+x
+x
+x
+x
+x
+x
+x
+x
++
++
+−
++
+−
++
+=
+−
++
++
+OR
+If A =
+1
+2
+3
+4
+
+
+
+
+
+ and B =
+1
+1
+2
+3
+2
+–3
+−
+
+
+
+
+
+, verify that (AB)′ = B′ A′ .
+14.
+Determine the value of k so that the function:
+f (x) =
+.cos 2 ,
+π
+π
+4
+if
+4
+5,
+π
+if
+4
+k
+x
+x
+x
+x
+
+
+−
+
+≠
+
+
+
+=
+
+is continuous at x =
+π
+4 .
+
+DESIGN OF THE QUESTION PAPER  SET-II    339
+15.
+If y =
+1
+cos
+a
+x
+e
+−, show that (1 – x2)
+2
+2
+d y
+d x
+–
+2
+–
+0
+dy
+x
+a y
+dx
+=
+.
+16.
+Find the equation of the tangent to the curve x = sin3t, y = cos2t at t = π
+4 .
+Find the intervals in which the function f  (x)  = sin4 x + cos4 x, 0 < x < π
+2
+, is
+strictly increasing or strictly decreasing.
+17.
+Evaluate
+π
+4
+3
+6
+0
+sin
+cos
+x
+xdx
+∫
+18.
+Evaluate
+2
+3
+1
+2
+2
+3
+x
+dx
+x
+x
++
+−
++
+∫
+OR
+Evaluate
+2
+.(log )
+x
+x
+dx
+∫
+19.
+Find a particular solution of the differential equation
+2y
+x
+y
+e
+dx + (y – 2 x
+x
+y
+e ) dy = 0, given that x = 0 when y =1.
+20.
+If
+ˆ
+ˆ
+ˆ
+ˆ
+ˆ
+ˆ
+ˆ
+ˆ
+ˆ
+2
+2
+,
+2
+3
+and
+2
+4 ,
+a
+i
+j
+k b
+i
+j
+k
+c
+i
+j
+k
+=
+−
++
+= +
+−
+=
+−
++
+
+
+
+ then find the projection
+of
+along
+b
+c
+a
++
+
+
+.
+21.
+Determine the vector equation of a line passing through (1, 2, –4) and
+perpendicular to the two lines
+ˆ
+ˆ
+ˆ
+ˆ
+ˆ
+ˆ
+(8
+16
+10 )
+(3
+16
+7 )
+r
+i
+j
+k
+i
+j
+k
+
+=
+−
++
++
+−
++
+
+ and
+ˆ
+ˆ
+ˆ
+ˆ
+ˆ
+ˆ
+(15
+29
+5 )
+(3
+8
+5 )
+i
+j
+k
+i
+j
+k
++
++
++
++
+−
+
+.
+22.
+There are three coins. One is a biased coin that comes up with tail 60% of the
+times, the second is also a biased coin that comes up heads 75% of the times
+and the third is an unbiased coin. One of the three coins is chosen at random and
+tossed, it showed heads. What is the probability that it was the unbiased coin?
+
+340    MATHEMATICS
+SECTION–C
+23.
+Find A–1, where A =
+4
+1
+3
+2
+1
+1
+3
+1
+2
+
+
+
+
+
+
+
+
+−
+
+
+. Hence solve the following system of
+equations 4 x + 2 y + 3 z = 2,  x + y + z = 1, 3 x + y – 2 z = 5,
+OR
+Using elementary transformations, find A–1, where
+A =
+1
+2
+2
+1
+3
+0
+0
+2
+1
+−
+
+
+
+
+−
+
+
+
+
+−
+
+
+24.
+Show that the semi-vertical angle of the cone of maximum volume and of given
+slant height is
+1
+tan
+2
+−
+.
+25.
+Evaluate
+3
+2
+1 (3
+2
+5)
+x
+x
+dx
++
++
+∫
+ by the method of limit of sum.
+26.
+Find the area of the triangle formed by positive x-axis, and the normal and
+tangent to the circle x2 + y2 = 4 at (1,
+3 ), using integration.
+27.
+Find the equation of the plane through the intersection of the planes
+x + 3 y + 6 = 0 and 3 x – y – 4z = 0 and whose perpendicular distance from origin
+is unity.
+OR
+Find the distance of the point (3, 4, 5) from the plane x + y + z = 2 measured
+parallel to the line 2 x = y = z.
+28.
+Four defective bulbs are accidently mixed with six good ones. If it is not possible
+to just look at a bulb and tell whether or not it is defective, find the probability
+distribution of the number of defective bulbs, if four bulbs are drawn at random
+from this lot.
+
+DESIGN OF THE QUESTION PAPER  SET-II    341
+29.
+A furniture firm manufactures chairs and tables, each requiring the use of three
+machines A, B and C. Production of one chair requires 2 hours on machine A, 1
+hour on machine B and 1 hour on machine C. Each table requires 1 hour each
+on machine A and B and 3 hours on machine C. The profit obtained by selling
+one chair is Rs 30 while by selling one table the profit is Rs 60. The total time
+available per week on machine A is 70 hours, on machine B is 40 hours and on
+machine C is 90 hours. How many chairs and tables should be made per week
+so as to maximise profit? Formulate the problems as a L.P.P. and solve it
+graphically.
+
+342    MATHEMATICS
+Marking Scheme
+Section-A
+1. (B)
+2. (D)
+3. (B)
+4. 25
+5. –108
+6. 2
+7. 1
+x
+Marks
+8. 2
+9. 2 Units
+10. 10
+1 × 10 = 10
+Sections-B
+11.
+(i)  Since a R a, ∀a ∈ Z, and because 0 is divisible by n, therefore
+1
+    R is reflexive.
+(ii) a R b ⇒a – b is divisible by n, then b – a, is divisible by n, so b R a.
+    Hence  R is symmetric.
+1
+(iii) Let a R b and b R c, for a,b,c, ∈Z. Then a – b = n p, b – c = n q,
+   for some p, q ∈Z
+Therefore,
+a – c = n (p + q) and so a R c.
+1
+Hence R is reflexive and so equivalence relation.
+1
+12.
+LHS = tan–1 1
+7 + tan–1 1
+8 + tan–1 1
+18
+1
+= tan–1
+1
+1
+7
+8
+1 1
+1
+.
+7 8
++
+−
++ tan–1 1
+18 =
+–1 15
+tan
+55
+
+
+
+
+
+ + tan–1 1
+18
+1
+= tan–1 3
+11+ tan–1 1
+18 = tan–1
+3
+1
+11
+18
+3
+1
+1
+11 18
++
+−
+= tan–1 65
+195
+1
+= tan–1 1
+3 = cot–13 = RHS
+1
+OR
+
+DESIGN OF THE QUESTION PAPER  SET-II    343
+Since
+tan–1 (2 + x) + tan–1 (2 – x) =  tan–1 2
+3
+Therefore,
+ tan–1 (2
+)
+(2
+)
+1
+(2
+) (2
+)
++
++
+−
+−
++
+−
+x
+x
+x
+x = tan–1 2
+3
+1½
+Thus
+2
+4
+2
+3
+3
+x
+=
+−
+1½
+⇒
+x2 = 9 ⇒x = ± 3
+1
+13.
+Given,
+2
+6
+1
+6
+1
+2
+0
+1
+2
+6
+x
+x
+x
+x
+x
+x
+x
+x
+x
++
++
+−
++
+−
++
+=
+−
++
++
+Using
+2
+2
+1
+3
+3
+1
+R
+R
+R
+R
+R
+R
+→
+−
+→
+−
+, we get
+2
+6
+1
+4
+7
+3
+0
+3
+4
+7
+x
+x
+x
++
++
+−
+−
+=
+−
+−
+1½
+Using
+2
+2
+1
+3
+3
+1
+C
+C
+C
+C
+C
+C
+→
+−
+→
+−
+, we get
+2
+4
+3
+4
+11
+1
+0
+3
+1
+10
+x +
+−
+−
+−
+=
+−
+−
+1½
+Therefore, (x + 2) (–111) – 4 (37) –3 (–37) = 0
+which on solving gives x = – 7
+3
+1
+OR
+AB =
+1
+2
+3
+4
+
+
+
+
+
+
+1
+1
+2
+3
+2
+3
+−
+
+
+
+
+−
+
+ =
+7
+3
+4
+15
+5
+6
+−
+
+
+
+
+−
+
+
+1
+
+344    MATHEMATICS
+Therefore,
+            LHS = (AB)′ =
+7
+15
+3
+5
+4
+6
+
+
+
+
+
+
+
+
+−
+−
+
+
+1
+RHS = B′ A′ =
+1
+3
+1
+2
+2
+3
+
+
+
+
+−
+
+
+
+
+−
+
+
+1
+3
+2
+4
+
+
+
+
+
+ =
+7
+15
+3
+5
+4
+6
+
+
+
+
+
+
+
+
+−
+−
+
+
+ and hence LHS = RHS
+          1+1
+14.
+Since f  is continous at x = 4
+π , we have
+4
+lim
+x
+π
+→
+f (x) = 5.
+Now
+4
+lim
+( )
+x
+f x
+π
+→
+=
+π
+0
+4
+cos2(
+)
+.cos2
+4
+lim
+lim
+π
+4
+π
+4(
+)
+4
+y
+x
+k
+y
+k
+x
+x
+y
+→
+→
+π −
+=
+π
+−
+−
+−
+, where
+,
+4
+π −
+=
+x
+y
+1
+=
+.cos(
+2 )
+lim
+lim ( sin2 )
+2
+0
+0
+π
+π
+4
+2. 2
+2
+k
+y
+k
+y
+k
+y
+y
+y
+y
+π −
+=
+=
+→
+→
+−
++
+1
+Therefore, 
+5
+10.
+2
+k
+k
+=
+⇒
+=
+1
+15.
+y =
+1
+1
+cos
+cos
+2
+(
+)
+1
+a
+x
+a
+x
+d y
+a
+e
+e
+d x
+x
+−
+−
+−
+⇒
+=
+−
+½
+Therefore,
+2
+1
+.......(1)
+dy
+x
+a y
+dx
+−
+= −
+½
+Differentiating again w.r.t. x, we get
+
+DESIGN OF THE QUESTION PAPER  SET-II    345
+2
+2
+2
+2
+1
+1
+−
+−
+= −
+−
+d y
+x
+dy
+ady
+x
+dx
+dx
+dx
+x
+1½
+2
+2
+2
+2
+(1
+)
+1
+⇒
+−
+−
+= −
+−
+d y
+dy
+dy
+x
+x
+a
+x
+dx
+dx
+dx
+½
+= – a (– ay)
+[from 1]
+½
+Hence
+2
+2
+2
+2
+(1
+)
+0
+d y
+dy
+x
+x
+a y
+dx
+dx
+−
+−
+−
+=
+.
+½
+16.
+3cos3 ,
+2sin2
+dx
+dy
+t
+t
+dt
+dt
+= +
+= −
+1
+π
+4
+π
+2sin
+2sin 2
+2
+2 2
+2
+Therefore,
+,and
+π
+1
+3cos3
+3
+3cos3
+3.(
+)
+4
+2
+t
+dy
+t
+dy
+dx
+t
+dx
+=
+−
+−
+
+
+= −
+=
+=
+=
+
+
+
+
+−
+1
+Also x = sin3t = sin 3 4
+π =
+1
+2 and y = cos2t = cos 2
+π
+= 0.
+Therefore,
+Point is
+1 ,0
+2
+
+
+
+
+
+
+1
+Hence, equation of tangent is y – 0 = 2 2
+3
+1
+2
+x
+
+
+−
+
+
+
+
+2 2
+3
+2 0
+x
+y
+−
+−
+=
+1
+   OR
+
+346    MATHEMATICS
+f ′(x) = 4 sin3x  cosx – 4 cos3x sinx
+      = – 4 sinx cosx (cos2x – sin2x)
+        = – sin 4x . Therefore,
+1
+f ′ (x) = 0 ⇒ 4x = nπ ⇒ x= n 4
+π
+ Now, for 0 < x < 4
+π ,
+1
+ f ′ (x) < 0
+Therefore, f  is strictly decreasing in ( 0, 4
+π )
+1½
+Similarly, we can show that f  is strictly increasing in ( 4
+π , 2
+π )
+½
+17.
+I =
+4
+3
+6
+0 sin
+cos
+x 
+x dx
+π
+∫
+4
+2
+6
+0 sin
+1– sin
+) cos
+π
+= ∫
+x (
+x
+xdx
+1
+    =
+1
+4
+2
+2
+0
+(1
+)
+t
+t
+d t
+−
+∫
+, where sin x = t
+1
+1
+1
+5
+7
+2
+4
+6
+2
+0
+0
+(
+)
+5
+7
+t
+t
+t
+t
+dt
+
+
+=
+−
+=
+−
+
+
+
+
+∫
+1
+=
+5
+7
+1 1
+1 1
+1
+1
+1
+23
+5 2
+7 2
+32 5
+28
+4480
+
+
+
+
+
+
+−
+=
+−
+=
+
+
+
+
+
+
+
+
+
+
+
+
+1
+
+DESIGN OF THE QUESTION PAPER  SET-II    347
+18.
+I =
+2
+2
+3
+5
+(4
+2)
+3
+1
+4
+2
+2
+2
+3
+2
+2
+3
+x
+x
+dx
+dx
+x
+x
+x
+x
+−
++
++
+=
+−
++
+−
++
+∫
+∫
+1
+2
+2
+3
+4
+2
+5
+1
+3
+4
+2
+2
+3
+4
+2
+x
+dx
+dx
+x
+x
+x
+x
+−
+=
++
+−
++
+−
++
+∫
+∫
+2
+2
+2
+3
+5
+log | 2
+2
+3|
+4
+4
+1
+5
+2
+2
+dx
+x
+x
+x
+=
+−
++
++
+
+
+
+
+−
++ 
+
+
+
+
+
+
+
+∫
+1
+1
+2
+2
+1
+3
+5
+2
+2
+1
+log | 2
+2
+3|
+tan
+4
+4
+5
+5
+x
+x
+x
+c
+−
+−
+=
+−
++
++
++
+1
+1
+2
+2
+1
+3
+5
+2
+1
+log | 2
+2
+3|
+tan
+4
+2
+5
+x
+x
+x
+c
+−
+−
+=
+−
++
++
++
+OR
+2
+2
+I
+(log ) .
+(log )
+x
+x
+dx
+x
+x dx
+=
+=
+∫
+∫
+2
+2
+2
+1
+(log )
+2log
+2
+2
+x
+x
+x
+x
+dx
+x
+=
+−∫
+1
+2
+2
+(log )
+log .
+2
+x
+x
+x x dx
+=
+−∫
+1
+2
+2
+2
+2
+2
+1
+(log )
+log .
+.
+2
+2
+2
+x
+x
+x
+x
+x
+dx
+x
+
+
+=
+−
+−
+
+
+
+
+∫
+1
+1
+2
+
+348    MATHEMATICS
+2
+2
+2
+2
+(log )
+log
+2
+2
+4
+x
+x
+x
+x
+x
+c
+=
+−
++
++
+1
+19.
+Given differential equation can be written as
+2
+2 .
+x
+y
+x
+y
+dx
+xe
+y
+dy
+y e
+−
+=
+1
+2
+Putting
+x
+d x
+d v
+v
+x
+vy
+v
+y
+y
+d y
+d y
+=
+⇒
+=
+⇒
+=
++
+1
+2
+2
+2
+1
+Therefore,
+2
+2
+v
+v
+v
+v
+dv
+v ye
+y
+ve
+v
+y dy
+ye
+e
+−
+−
+ 
++
+=
+=
+1
+2
+2
+1
+2
+v
+v
+dv
+ve
+y
+v
+dy
+e
+−
+=
+−
+1
+Hence 2
+v
+dy
+e dv
+y
+= −
+2
+log |
+|
+ve
+y
+c
+⇒ 
+= −
++
+1
+or 2
+log |
+|
+x
+y
+e
+y
+c
+= −
++
+when x = 0,   y = 1
+⇒ C = 2
+Therefore, the particular solution is 2
+log |
+|
+2
+x
+y
+e
+y
+= −
++
+1
+2
+
+DESIGN OF THE QUESTION PAPER  SET-II    349
+20.
+ˆ
+ˆ
+ˆ
+ˆ
+ˆ
+ˆ
+ˆ
+ˆ
+ˆ
+(
+2
+3 )
+(2
+4 ) 3
+b
+c
+i
+j
+k
+i
+j
+k
+i
+j
+k
++
+=
++
+−
++
+−
++
+=
++
++
+
+
+1
+ˆ
+ˆ
+ˆ
+2
+2
+a
+i
+j
+k
+=
+−
++
+
+Projection of (
+)
++
+
+
+b
+c along
+(
+).
+|
+|
+b
+c a
+a
+a
++
+=
+
+
+
+
+is
+1
+6
+2
+1
+5
+3
+4
+4
+1
+−
++
+=
++
++
+ units
+1+1
+21.
+A vector perpendicular to the two lines is given as
+ˆ
+ˆ
+ˆ
+ˆ
+ˆ
+ˆ
+ˆ
+ˆ
+ˆ
+(3
+16
+7 )
+(3
+8
+5 )
+3
+16
+7
+3
+8
+5
+i
+j
+k
+i
+j
+k
+i
+j
+k
+−
++
+×
++
+−
+=
+−
+−
+1 1
+2
+ˆ
+ˆ
+ˆ
+ˆ
+ˆ
+ˆ
+24
+36
+72
+or 12(2
+3
+6 )
+i
+j
+k
+i
+j
+k
+=
++
++
++
++
+ 1
+Therefore, Equation of required line is
+ˆ
+ˆ
+ˆ
+ˆ
+ˆ
+ˆ
+(
+2
+4
+)
+(2
+3
+6 )
+r
+i
+j
+k
+i
+j
+k
+=
++
+−
++
++
++
+
+
+1 1
+2
+22.
+Let E1: selection of first (biased) coin
+E2: selection of second (biased) coin
+E3: selection of third (unbiased) coin
+P(E1) = P(E2) = P(E3) = 1
+3
+1
+2
+Let A  denote the event of getting a head
+
+350    MATHEMATICS
+Therefore,
+1
+A
+P E
+
+
+
+
+
+ = 40
+100 ,
+2
+A
+75
+P E
+100
+
+=
+
+
+
+
+,
+3
+A
+P E
+
+
+
+
+
+ = 1
+2       1 1
+2
+3
+E
+P
+A
+
+
+
+
+
+ =
+3
+3
+1
+2
+3
+1
+2
+3
+A
+P(E )P E
+A
+A
+A
+P(E )P
+P(E )P
+P(E )P
+E
+E
+E
+
+
+
+
+
+
+
+
+
+
+
+
++
++
+
+
+
+
+
+
+
+
+
+
+
+
+1
+2
+=
+1
+1
+.
+10
+3
+2
+1
+40
+1
+75
+1
+1
+33
+.
+.
+.
+3 100
+3 100
+3
+2
+=
++
++
+1 1
+2
+SECTION–C
+23. |A| = 4 (–3) –1 (–7) + 3 (–1) = –12 + 7 – 3 = –8
+1
+A11 = –3
+A12 = 7
+   A13 = –1
+1 1
+2
+A21 = 5
+A22 = –17   A23 = –1
+A31 = –2
+A32 = 2
+  A33 =  2
+Therefore, A–1 = –
+1
+8
+3
+5
+2
+7
+17
+2
+1
+1
+2
+−
+−
+
+
+
+
+−
+
+
+
+
+−
+−
+
+
+1
+2
+Given equations can be written as
+4
+2
+3
+1
+1
+1
+3
+1
+2
+
+
+
+
+
+
+
+
+−
+
+
+x
+y
+z
+
+
+
+
+
+
+
+
+
+
+=
+2
+1
+5
+
+
+
+
+
+
+DESIGN OF THE QUESTION PAPER  SET-II    351
+–1
+A . X
+B
+X
+(A
+)B
+⇒
+′
+=
+⇒
+=
+′
+1
+1
+(A ) B
+−
+=
+′
+3
+7
+1
+2
+1
+5
+17
+1
+1
+8
+2
+2
+2
+5
+x
+y
+z
+−
+−
+
+
+
+
+−
+
+
+
+
+⇒
+=
+−
+−
+
+
+
+
+
+
+
+
+−
+
+
+
+
+1
+2
+6
+7
+– 5
+4
+1
+3
+–
+10
+17
+5
+12
+8
+2
+4
+2
+10
+8
+1
+
+
+
+
+−
++
+=
+−
+
+
+
+
+
+
+
+
+=
+−
+−=
+−
+=
+
+
+
+
+
+
+
+
+−
++
++
+=
+
+
+−
+
+
+
+
+
+
+1 1
+2
+1
+3
+Therefore,
+,
+, z
+1
+2
+2
+ 
+=
+=
+= −
+x
+y
+1
+2
+OR
+Writing
+1
+2
+2
+1
+0
+0
+A
+1
+3
+0
+0
+1
+0
+A
+0
+2
+1
+0
+0
+1
+−
+
+
+
+
+
+
+
+
+=
+−
+=
+
+
+
+
+
+
+
+
+−
+
+
+
+
+1
+2
+2
+2
+1
+1
+2
+2
+1
+0
+0
+R
+R
+R
+0
+5
+2
+1
+1
+0
+A
+0
+2
+1
+0
+0
+1
+−
+
+
+
+
+
+
+
+
+→
++
+⇒
+−
+=
+
+
+
+
+
+
+
+
+−
+
+
+
+
+1
+2
+2
+3
+1
+2
+2
+1
+0
+0
+R
+R
+2R
+0
+1
+0
+1
+1
+2
+A
+0
+2
+1
+0
+0
+1
+−
+
+
+
+
+
+
+
+
+→
++
+⇒
+=
+
+
+
+
+
+
+
+
+−
+
+
+
+
+1
+
+352    MATHEMATICS
+3
+3
+2
+1
+2
+2
+1
+0
+0
+R
+R
+2R
+0
+1
+0
+1
+1
+2
+0
+0
+1
+2
+2
+5
+−
+
+
+
+
+
+
+
+
+→
++
+⇒
+=
+
+
+
+
+
+
+
+
+
+
+
+
+  1
+1
+1
+3
+1
+2
+0
+5
+4
+10
+R
+R
+2R
+0
+1
+0
+1
+1
+2
+A
+0
+0
+1
+2
+2
+5
+
+
+
+
+
+
+
+
+→
++
+⇒
+=
+
+
+
+
+
+
+
+
+
+
+
+
+             1
+1
+1
+2
+1
+0
+0
+3
+2
+6
+R
+R
+2R
+0
+1
+0
+1
+1
+2
+A
+0
+0
+1
+2
+2
+5
+
+
+
+
+
+
+
+
+→
+−
+⇒
+=
+
+
+
+
+
+
+
+
+
+
+
+
+             1
+1
+3
+2
+6
+A
+1
+1
+2
+2
+2
+5
+−
+
+
+
+
+⇒
+= 
+
+
+
+
+
+1
+2
+24. Volume v = v =
+2
+1
+3 r h
+π
+1
+2
+l2 = h2 + r2
+1
+2
+v = 1
+3π (l2 – h2) h = 1
+3π (l2h – h3)
+2
+2
+(
+3
+) 0
+3
+dv
+l
+h
+dh
+π
+=
+−
+=
+1
+l =
+3h , r  =
+2h
+tan α =
+2
+r
+h =
+1 1
+2
+1 1
+2
+
+DESIGN OF THE QUESTION PAPER  SET-II    353
+α = tan–1
+2
+2
+2
+2
+0
+d v
+h
+dh
+=−π <
+1
+Therefore,
+v is maximum
+25.
+3
+3
+2
+1
+1
+I
+(3
+2
+5)
+( )
+x
+x
+dx
+f x dx
+=
++
++
+=
+∫
+∫
+[
+]
+lim
+(1)
+(1
+)
+(1
+2 )
+.......
+(1
+(
+1) )
+h
+o h f
+f
+h
+f
+h
+f
+n
+h
+→
+=
++
++
++
++
++
++
++
+−
+...... (i)
+1
+where
+3 1
+2
+h
+n
+n
+−
+=
+=
+Now
+(1)
+3
+2
+5
+10
+f
+= +
++
+=
+2
+2
+(1
+)
+3
+3
+6
+2
+2
+5
+10
+8
+3
+f
+h
+h
+h
+h
+h
+h
++
+=
++
++
++
++
++
+=
++
++
+2
+2
+2
+(1
+2 )
+3 12
+12
+2
+4
+5
+10
+8.2.
+3.2 .
+f
+h
+h
+h
+h
+h
+h
++
+= +
++
++
++
++
+=
++
++
+1 1
+2
+(1
+(
+1) )
+f
+n
+h
++
+−
+2
+2
+10
+8(
+1)
+3(
+1) .
+n
+h
+n
+h
+=
++
+−
++
+−
+I =
+2
+(
+1)
+(
+1)(2
+1)
+lim
+10
+8
+3
+2
+6
+n
+n n
+n n
+n
+h
+n
+h
+h
+→∞
+−
+−
+−
+
+
++
++
+
+
+
+
+1 1
+2
+=
+2
+2
+16
+(
+1)
+12
+(
+1)(2
+1)
+lim
+10
+2
+6
+n
+n n
+n n
+n
+n
+n
+n
+n
+→∞
+−
+−
+−
+
+
++
++
+
+
+
+
+
+354    MATHEMATICS
+=
+2
+2
+lim
+10
+8(
+1)
+(
+1) (2
+1)
+n
+n
+n
+n
+n
+n
+n
+→∞
+
+
++
+−
+−
+−
+
+
+
+
+1
+2
+=
+1
+1
+1
+lim 2 10 8(1
+) 2(1
+) (2
+)
+n
+n
+n
+n
+→∞
+
+
++
+−
++
+−
+−
+
+
+
+
+1
+=  2 [10 + 8 + 4] = 44
+1
+2
+26.
+Equation of tangent to x2+ y2= 4 at (1, 3) is
+4
+3
+4. Therefore,
+3
+x
+x
+y
+y
+−
++
+=
+=
+1
+Equation of normal
+3
+y
+x
+=
+1
+Therefore, required area =
+1
+4
+0
+1
+4
+3
+3
+−
++
+∫
+∫
+x
+xd x
+d x
+1
+1
+4
+2
+2
+0
+1
+1
+3
+4
+2
+2
+3
+x
+x
+x
+
+
+
+
+=
++
+−
+
+
+
+
+
+
+
+
+1
+3
+1
+7
+3
+3 3
+8
+2 3
+2
+2
+2
+2
+3
+
+
+=
++
+−
+=
++
+=
+
+
+
+
+ sq. units
+2
+27.
+Equation of required plane is
+(x + 3y + 6) + λ (3x – y – 4z) = 0
+          1 1
+2
+⇒
+ (1 + 3 λ) x + (3 – λ) y – 4 λ z + 6 = 0
+1
+2
+
+DESIGN OF THE QUESTION PAPER  SET-II    355
+Perpendicular distance to the plane from origin is
+Therefore,
+2
+2
+2
+6
+1
+(1
+3 )
+(3
+)
+( 4 )
+=
++
++
+−
++ −
+
+
+
+1 1
+2
+or
+36 = 1+ 9 λ2 + 6 λ+ 9 + λ2 – 6 λ+ 16 λ2
+or
+26 λ2 = 26 ⇒λ= ±1
+Equations of required planes are
+4 x + 2y – 4 z + 6 = 0 and –2x + 4y + 4z + 6 = 0
+1 1
+2
+or 2x + y – 2z + 3 = 0 and x – 2 y – 2z – 3 = 0
+1
+OR
+Equaiton of line is  2x = y = z  i.e. 1
+1
+1
+2
+x
+y
+z
+=
+=
+or
+1
+2
+2
+x
+y
+z
+=
+=
+1
+1
+
+356    MATHEMATICS
+Equation of line P Q is
+3
+4
+5
+1
+2
+2
+x
+y
+z
+
+−
+−
+−
+=
+=
+=
+1
+Q (
++ 3,  2 + 4, 2 + 5)
+
+
+
+
+lies on plane. Therefore,
+3
+2
+4
+2
+5
+2
+0
+
+
+
++
++
++
++
++
+−
+=
+         1 1
+2
+or
+5
+10 gives  
+2
+= −
+= −
+
+
+which gives the coordinates of Q(1, 0, 1)
+Therefore, PQ
+4
+16
+16
+6 units
+=
++
++
+=
+        1 1
+2
+28.
+Let x denotes the number of defective bulbs
+6
+4
+10
+4
+C
+6.5 .4.3
+1
+P(X
+0)
+C
+10.9. 8.7
+14
+=
+=
+=
+=
+1
+6
+4
+3
+1
+10
+4
+C
+C
+6.5.4.4.
+8
+P(X
+1)
+4
+C
+10.9.8.7
+21
+=
+=
+=
+=
+1
+6
+6
+2
+2
+10
+4
+C
+C
+6.5.4.3
+3
+P(X
+2)
+.6
+C
+10.9. 8.7
+7
+=
+=
+=
+=
+1
+6
+6
+1
+3
+10
+4
+C
+C
+6.4.3.2
+4
+P(X
+3)
+.4
+C
+10.9. 8.7
+35
+=
+=
+=
+=
+1
+4
+4
+10
+4
+C
+4.3.2.1
+1
+P (X
+4)
+C
+10.9.8.7
+210
+=
+=
+=
+=
+1
+Therefore, distribution is
+
+DESIGN OF THE QUESTION PAPER  SET-II    357
+X
+:
+0
+1
+2
+3
+4
+1
+P ( X ) :
+1
+14
+8
+21
+3
+7
+4
+35
+1
+210
+29.
+Let number of chairs to be made per week be x and tables be y
+Thus we have to maximise P = 30 x + 60 y
+Subject to
+2 x + y ≤ 70
+x + y ≤ 40
+2
+x + 3y ≤ 90
+x ≥ 0y ≥ 0
+Vertices of feasible region are
+2
+A (0,30),  B (15, 25),  C (30,10),  D (35, 0)
+1
+2
+P (at A) = 30 (60) = 1800
+P (at B) = 30 (15 + 50) = 1950
+
+358    MATHEMATICS
+P (at C) = 30 (30 + 20) = 1500
+          1 1
+2
+P (at D) = 30 (35) = 1050
+ P is Maximum for 15 chairs and 25 tables.

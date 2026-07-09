@@ -1,0 +1,1896 @@
+UNIT 2
+FRACTIONS AND DECIMALS
+FRACTIONS AND DECIMALS
+FRACTIONS AND DECIMALS
+FRACTIONS AND DECIMALS
+FRACTIONS AND DECIMALS
+(A) Main Concepts and Results
+• A fraction is either a proper fraction or an improper fraction.
+• A proper fraction is a number representing a part of a whole. This
+whole may be a single object or a group of objects. An improper
+fraction is a number in which numerator is greater than denominator.
+• A mixed fraction is a combination of a natural number and a proper
+fraction.
+• Two fractions are multiplied by multiplying their numerators and
+denominators separately and writing the product as
+product of numerators
+product of denominators .  For example, 
+×
+×
+=
+=
+×
+2
+3
+2 3
+6 .
+5
+4
+5 4
+20
+• A fraction acts as an operator ‘of ’. For example, 1
+3 of 3 is 1
+3 × 3 = 1.
+• The product of two proper fractions is less than each of the fractions,
+For example, 1
+1
+1
+2
+3
+6
+×
+=
+ and 1
+6 is less than both 1
+2 and 1
+3 .
+• The product of a proper and an improper fraction is less than the
+improper fraction and greater than the proper fraction. For example,
+1
+3
+2
+2
+×
+ = 3
+4 and 3
+4 is less than 3
+2 but greater than 1
+2 .
+• The product of two improper fractions is greater than the two fractions.
+For example, 3
+7
+2
+4
+×
+ = 21
+8 and 21
+8 is greater than both  3
+2 and 7
+4 .
+15-04-2018
+
+FRACTIONS AND DECIMALS  27
+UNIT 2
+• The reciprocal of a non-zero fraction is obtained by interchanging
+its numerator and denominator. For example, reciprocal of 3
+2
+is
+2
+3 .
+• While dividing a whole number by a fraction, we multiply the whole
+number with the reciprocal of that fraction. For example, 3 ÷ 1
+2 = 3 × 2
+1 .
+• While dividing a fraction by a natural number, we multiply the fraction
+by the reciprocal of the natural number. For example, 1
+4 ÷ 2 = 1
+4 × 1
+2 .
+• While dividing one fraction by another fraction, we multiply the first
+fraction by the reciprocal of the other. For example, 1
+2 ÷ 1
+3 = 1
+2 × 3
+1 .
+• While multiplying two decimal numbers, first multiply them as whole
+numbers. Count the number of digits to the right of the decimal
+point in both the decimal numbers. Add the number of digits
+counted. Put the decimal point in the product by counting the
+number of digits equal to sum obtained from its rightmost place. For
+example, 1.2 × 1.24 = 1.488.
+• To multiply a decimal number by 10, 100 or 1000, we move the
+decimal point in the number to the right by as many places as many
+zeros (0) are the right of one. For example, 1.33 × 10 = 13.3.
+• To divide a decimal number by a natural number, we first take the
+decimal number as natural number and divide by the given natural
+number. Then place the decimal point in the quotient as in the decimal
+number. For example, 1.2
+4 = 0.3
+• To divide a decimal number by 10, 100 or 1000, shift the decimal
+point in the decimal number to the left by as many places as there
+are zeros over 1, to get the quotient. For example, 1.34
+100 = 0.0134
+• While dividing one decimal number by another, first shift the decimal
+points to the right by equal number of places in both, to convert the
+divisor to a natural number and then divide. For example
+1.44
+1.2 = 14.4
+12 = 1.2.
+15-04-2018
+
+28    EXEMPLAR PROBLEMS
+MATHEMATICS
+(B) Solved Examples
+In Examples 1 to 11, there are four options, out of which one is correct.
+Write the correct one.
+Example 1:
+Savita is dividing 
+3
+1 4 kg of sweets equally among her
+seven friends. How much does each friend receive?
+(a) 3
+4 kg
+(b) 1
+4 kg
+(c) 1
+2 kg
+(d)
+3
+28 kg
+Solution:
+Correct answer is (b)
+Example 2:
+If 3
+4 of a number is 12, the number is
+(a) 9
+(b) 16
+(c) 18
+(d) 32
+Solution:
+Correct answer is (b)
+Example 3:
+Product of fractions 2
+7 and 5
+9 is
+(a)
+2
+5
+7
+9
+×
++
+(b) 2
+5
+2
+9
++
++
+(c) 2
+9
+5
+7
+×
+×
+(d)
+2
+5
+7
+9
+×
+×
+Solution:
+Correct answer is (d)
+Example 4:
+Given that 0 < p < q < r < s and p, q, r, s are integers,
+which of the following is the smallest?
+(a) p q
+r
+s
++
++
+(b)
+p s
+q r
++
++
+(c)
+q s
+p r
++
++
+(d)
+r
+s
+p
+q
++
++
+Solution:
+Correct answer is (a)
+Example 5:
+The next number of the pattern
+60, 30, 15, _______ is
+(a) 10
+(b) 5
+(c) 15
+4
+(d)
+15
+2
+Solution:
+Correct answer is (d)
+15-04-2018
+
+FRACTIONS AND DECIMALS  29
+UNIT 2
+Example 6:
+The decimal expression for 8 rupees 8 paise (in Rupees) is
+(a) 8.8
+(b) 8.08
+(c) 8.008
+(d) 88.0
+Solution:
+Correct answer is (b)
+Example 7:
+Each side of a regular hexagon is 3.5cm long. The
+perimeter of the given polygon is
+(a) 17.5cm
+(b) 21cm
+(c) 18.3cm
+(d) 20cm
+Solution:
+Correct answer is (b)
+Example 8:
+2.5 ÷ 1000 is equal to
+(a) 0.025
+(b) 0.0025
+(c) 0.2500
+(d) 25000
+Solution :
+Correct answer is (b)
+Example 9:
+Which of the following has the smallest value?
+(a) 0.0002
+(b)
+2
+1000
+(c)
+2
+(0.2)
+2
+(d)
+2
+0.01
+100 ÷
+Solution:
+Correct answer is (a)
+Example 10:
+Which of the following has the largest value?
+(a)
+32
+0.05
+(b) 0.320
+50
+(c)
+3.2
+0.05
+(d)
+3.2
+50
+Solution:
+Correct answer is (a)
+Example 11:
+The largest of the following is
+(a) 0.0001
+(b)
+1
+1000
+(c) (0.100)2
+(d)
+1
+0.1
+10 ÷
+Solution:
+Correct answer is (d)
+In Examples 12 to 19, fill in the blanks to make the statement true.
+Example 12:
+A fraction acts as an operator___________
+Solution:
+of
+15-04-2018
+
+30    EXEMPLAR PROBLEMS
+MATHEMATICS
+Example 13:
+Fraction which is reciprocal of 2
+3 is _________.
+Solution:
+3
+2
+Example 14:
+Product of a proper and improper fraction is ____________
+the improper fraction.
+Solution:
+less than.
+Example 15:
+The two non-zero fractions whose product is 1, are called
+the ________ of each other.
+Solution:
+Reciprocal
+Example 16:
+5 rupees 5 paise =  ` ________.
+Solution:
+5.05
+Example 17:
+45mm  = _________ m.
+Solution:
+0.045
+Example 18:
+2.4 × 1000 = _________.
+Solution:
+2400
+Example 19:
+To divide a decimal number by 100,  we shift the decimal
+point in the number to the ________ by ______ places.
+Solution:
+left, two
+In Examples 20 to 23 state whether the statements are True or
+False.
+Example 20:
+Reciprocal of an improper fraction is an improper
+fraction.
+Solution:
+False
+Example 21:
+2
+1
+2
+2
+2
+5
+5
+÷
+=
+Solution:
+False 
+
+÷
+=
+×
+=
+
+
+
+
+2
+1
+12
+5
+12
+because 2
+2
+5
+5
+5
+11
+11
+15-04-2018
+
+FRACTIONS AND DECIMALS  31
+UNIT 2
+Example 22:
+0.04 ÷ 0.2 = 0.2
+Solution:
+True
+Example 23:
+0.2 × 0.3 = 0.6
+Solution:
+False [as 0.2 × 0.3 = 0.06]
+Example 24:
+Find 2
+3 of 6 using circles with shaded parts.
+Fig. 2.1
+Solution:  From the following figure, try to find out 2
+3 of 6.
+There are 12 shaded parts out of 18 parts which can be taken as shown
+below (Fig. 2.2), which means 4 wholes. Thus 2
+3 of 6 is 4.
+Fig. 2.2
+Example 25:
+Find the value of
+1
+1
+1
+2
+11
+5
+4
+3
+7
+13
+9
++
++
+
+
+
+
+
+
+Solution:
+Given expression =
+ 
+1
+1
+1
+30
+50
+5
+7
+13
+9
++
++
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+= 7
+13
+9
+30
+50
+5
++
++
+15-04-2018
+
+32    EXEMPLAR PROBLEMS
+MATHEMATICS
+= 
+35
+39
+270
+35
+39
+270
+172
+150
+150
+150
+150
+75
++
++
++
++
+=
+=
+Example 26:
+There is a 3 × 3 × 3 cube which
+consists of twenty seven 1 × 1 × 1
+cubes (see Fig. 2.3). It is
+‘tunneled’ by removing cubes
+from the coloured squares.
+Find:
+(i) Fraction of number of small
+cubes removed to the number
+of small cubes left in given cube.
+(ii) Fraction of the number of small cubes removed to
+the total number of small cubes.
+(iii) What part is (ii) of (i)?
+Solution: (i)
+Number of small cubes removed = 1 + 1 + 1 + 1 + 1 +1 +
+1 = 7
+So, required fraction = 7
+20
+(ii)
+Required fraction = 7
+27
+(iii)
+Required part is 7
+7
+7
+20
+20
+27
+20
+27
+7
+27
+÷
+=
+×
+=
+Example 27:
+Ramu finishes 1
+3
+ part of a work in 1 hour. How much
+part of the work will be finished in 
+1
+2 5
+hours?
+Solution:
+The part of the work finished by Ramu in 1 hour = 1
+3
+So, the part of the work finished by Ramu in 
+1
+2 5 hours
+= 
+1
+2 5 ×1
+3 =11
+5 ×1
+3 = 11 1
+5
+3
+×
+×
+ = 11
+15
+Ramu will finish 11
+15 part of the work in 
+1
+2 5 hours.
+Fig. 2.3
+15-04-2018
+
+FRACTIONS AND DECIMALS  33
+UNIT 2
+Example 28:
+How many 2
+3 kg pieces can be cut from a cake of weight
+4 kg?
+Solution:
+Observe the following figure representing 4 cakes each
+of 1 kg and try to give the answer.
+Fig. 2.4
+In the above figure we look for ‘how many 2
+3 s are there
+in these 4 cakes?’
+That is,  4 ÷ 2
+3 = 4 × 3
+2 = 6
+Alternate Method
+This can be observed also in the following way.
+We get the answer as 6.
+Example 29:
+Harmeet purchased 3.5kg of potatoes at the rate of `13.75
+per kg. How much money should she pay in nearest
+rupees?
+Solution:
+Cost of 1 kg of potatoes = ` 13.75.
+Cost of 3.5 kg of potatoes = ` 13.75 × 3.5
+13.75
+     ×3.5
+   6 8 7 5
+ 4 1 2 5 ×
+ 4 8.1 2 5
+So, cost of 3.5 kg of potatoes = ` 48, to the nearest rupees.
+15-04-2018
+
+34    EXEMPLAR PROBLEMS
+MATHEMATICS
+Example 30:
+Kavita had a piece of rope of length 9.5 m. She needed
+some small pieces of rope of length 1.9 m each. How
+many pieces of the required  length will she get out of
+this rope?
+Solution :
+The length of the rope = 9.5m
+The length of a small piece of rope = 1.9m
+Number of small pieces = 9.5 m ÷  1.9m
+   = 9.5
+1.9 = 9.5 10
+1.9 10
+×
+×
+   = 95
+19  = 5
+So, she will get 5 small pieces of rope.
+Example 31:
+Three boys earned a total of ` 235.50. What was the
+average amount earned per boy?
+Solution :
+Three boys earned = ` 235.50
+The average amount earned per boy = ` 
+235.50
+3
+The average amount earned per boy is ` 78.50.
+Example 32:
+Find the product of
+(i) 1
+2 and 5
+8
+(ii) 1
+3 and 7
+5
+     (iii) 4
+3 and 5
+2
+Solution : (i)
+1
+2 × 5
+8  = 1 5
+2
+8
+×
+×
+ = 5
+16
+(ii)
+ 1
+3 × 7
+5 = 1 7
+3
+5
+×
+×
+ = 7
+15
+15-04-2018
+
+FRACTIONS AND DECIMALS  35
+UNIT 2
+(iii)
+4
+3 × 5
+2 = 4
+5
+3
+2
+×
+×
+ = 20
+6 = 10
+3
+Example 33:
+Observe the 3 products given in Example 32 and now
+give the answers of the following questions.
+(i)
+Does interchanging the fractions in the example,
+1
+5
+2
+8
+×
+, affect the answer?
+(ii)
+Is the value of the fraction in the product greater
+or less than the value of either fraction?
+Solution : (i) By interchanging  1
+2 × 5
+8 we get 5
+8 × 1
+2
+5
+8 × 1
+2 = 5 1
+8
+2
+×
+×
+ = 5
+16 which is same as the product we get
+in Example 32 by multiplying 1
+2 and 5
+8 . This means
+that interchanging the fractions does not affect the answer.
+(ii) By observing the 3 products given in the solution of
+Example 32, we come to know that the value of the
+fractions in the products are as follows
+(a)
+The product of two fractions whose value is less
+than 1 i.e. the proper fractions is less than each of
+the fractions that are multiplied.
+(b)
+The product of a proper and an improper fraction
+is less than the improper fractions and greater than
+the proper fraction.
+(c)
+The product of two improper fractions is greater
+than each of the two fractions.
+Example 34 : Reshma uses 3
+4 m of cloth to stitch a shirt. How many
+shirts can she make with 
+1
+2 4 m cloth?
+Solution :
+Study the following figures :
+Let  represent 1
+4 m
+15-04-2018
+
+36    EXEMPLAR PROBLEMS
+MATHEMATICS
+Then,
+ = 9 fourths
+3 fourths = 3
+In fact, we calculate that “how many 3
+4 are in 
+1
+2 4 ?”
+And it is calculated as,
+1
+24 ÷ 3
+4 = 9
+4 ÷ 3
+4 = 9
+4 × 4
+3 = 9
+4
+4
+3
+×
+×
+ = 9
+3 = 3
+Thus, 3 shirts can be made with 
+1
+2 4 m of cloth.
+MATHEMATICS IN MUSIC
+Example 35 : If the fraction of the frequencies of two notes have a
+common factor between the numerator and denominator,
+the two notes are harmonious. Use the graphic below to
+find the fraction of frequency of notes D and B.
+Frequency Chart
+Fig. 2.5
+15-04-2018
+
+FRACTIONS AND DECIMALS  37
+UNIT 2
+Application on Problem Solving Strategy
+Khilona said that we have gone about 120km or 2
+3
+of the way to the camp site. So, how much farther
+do we have to go?
+Solution :  
+   Understand and Explore the Problem
+•
+What do you know?
+•
+We know that 120km is about 2
+3 of the total distance.
+   Plan a Strategy
+•
+Draw a diagram showing the distance that Khilona has
+already gone and the fractional part that it represents.
+   Solve
+•
+If 2
+3 of the distance is 120km, then 1
+3 of the distance
+would be 1
+2 of 120km i.e. 60km.
+Solution:
+Fraction of frequencies of notes D and B is
+= 
+=
+Frequency of note D
+297
+Frequency of note B 
+495 = 3×3×3×11
+3×3×5×11
+So, the fraction of the frequencies of notes D and B is 3
+5 .
+Clearly, the notes D and B are harmonies. Find other
+pairs of notes which are harmonious.
+Example 36
+15-04-2018
+
+38    EXEMPLAR PROBLEMS
+MATHEMATICS
+The total distance is (120 + 60) km or 180km.
+     Revise :
+Since 2
+3 of the total distance, denoted by x, equals
+120km, so the equation 
+=
+2
+120
+3
+x
+represents this
+problem. By solving we get x = 180 km. Thus the
+solution is checked.
+(C) EXERCISE
+In questions 1 to 20, out of four options, only one is correct. Write
+the correct answer.
+1. 2
+5 × 5 1
+5 is equal to:
+(a)
+26
+25
+(b)
+52
+25
+(c)
+2
+5
+(d) 6
+2.
+3
+3
+3 4
+4
+÷
+ is equal to:
+(a)
+3
+(b)
+4
+(c)
+5
+(d)
+45
+16
+3.
+A ribbon of length 
+1
+5 4 m is cut into small pieces each of length 3
+4 m.
+Number of pieces will be:
+(a)
+5
+(b)
+6
+(c)
+7
+(d) 8
+Think and Discuss
+1. If 1
+3 of the total distance is 120 km, then how far is the camp site?
+2. Apply both strategies i.e. by drawing and by using equation, to solve other
+problems and discuss with your friends that which method is easy.
+15-04-2018
+
+FRACTIONS AND DECIMALS  39
+UNIT 2
+4. The ascending arrangement of 2 6 13
+,
+,
+3 7 21 is:
+(a)
+6 2 13
+,
+,
+7 3 21
+(b)
+13 2 6
+,
+,
+21 3 7
+(c)
+6 13 2
+,
+,
+7 21 3
+(d)
+2 6 13
+,
+,
+3 7 21
+5. Reciprocal of the fraction 2
+3 is:
+(a)
+2
+(b)
+3
+(c)
+2
+3
+(d)
+3
+2
+6. The product of 11
+13 and 4 is:
+(a)
+5
+313
+(b)
+3
+513
+(c)
+3
+13 5
+(d)
+5
+13 3
+7. The product of 3 and 
+2
+4 5 is:
+(a)
+2
+17 5
+(b)
+24
+5
+(c)
+1
+13 5
+(d)
+1
+513
+8. Pictorial representation of 3 × 2
+3 is:
+(a)
+(b)
+(c)
+(d)
+9.
+1
+4
+5
+5
+÷
+ equal to:
+(a)
+4
+5
+(b)
+1
+5
+(c)
+5
+4
+(d)
+1
+4
+10. The product of 0.03 × 0.9 is:
+(a)
+2.7
+(b)
+0.27
+(c)
+0.027
+(d) 0.0027
+11.
+5
+6
+7 ÷
+ is equal to:
+(a)
+30
+7
+(b)
+5
+42
+(c)
+30
+42
+(d)
+6
+7
+15-04-2018
+
+40    EXEMPLAR PROBLEMS
+MATHEMATICS
+12.
+1
+9
+5 6
+2
+÷
+ is equal to
+(a)
+31
+6
+(b)
+1
+27
+(c)
+1
+5 27
+(d)
+31
+27
+13.
+Which of the following represents 1
+3 of 1
+6 ?
+(a)
+1
+3 + 1
+6
+(b)
+1
+3 – 1
+6
+(c)
+1
+3 × 1
+6
+(d)
+1
+3 ÷ 1
+6
+14.
+3
+7 of  2
+5 is equal to
+(a)
+5
+12
+(b)
+5
+35
+(c)
+1
+35
+(d)
+6
+35
+15.
+One packet of biscuits requires 
+1
+2 2 cups of flour and 
+2
+13 cups of
+sugar. Estimated total quantity of both ingredients used in 10 such
+packets of biscuits will be
+(a)
+less than 30 cups
+(b) between 30 cups and 40 cups
+(c)
+between 40 cups and 50 cups
+(d) above 50 cups
+V o c a b u l a r y
+• Equivalent
+Fraction
+• Fraction
+• Improper
+Fraction
+• Mixed Number
+• Proper
+Fraction
+1.
+A number that consists of a whole number
+and a fraction is called a/an ___________?
+2.
+An____________________ is a number that
+represents a part of a whole.
+3.
+A fraction whose numerical (abrolute) value
+is greater than 1 is called a/an ______________,
+and a fraction whose numerical value is
+between 0 and 1 is called a/an _____________
+4.
+_____________ mean the same value.
+15-04-2018
+
+FRACTIONS AND DECIMALS  41
+UNIT 2
+16. The product of 7  and 
+3
+6 4 is
+(a)
+1
+42 4
+(b)
+1
+47 4
+(c)
+3
+42 4
+(d)
+3
+47 4
+17. On dividing 7 by 2
+5 , the result is
+(a)
+14
+2
+(b)
+35
+4
+(c)
+14
+5
+(d)
+35
+2
+18.
+2
+2 3 ÷ 5  is equal to
+(a)
+8
+15
+(b)
+40
+3
+(c)
+40
+5
+(d)
+8
+3
+19.
+4
+5 of 5 kg apples were used on Monday. The next day 1
+3 of what was
+left was used. Weight (in kg) of apples left now is
+(a)
+2
+7
+(b)
+1
+14
+(c)
+2
+3
+(d)
+4
+21
+20. The picture
+interprets
+(a)
+1
+3
+4 ÷
+(b)
+1
+3
+4
+×
+(c)
+3
+3
+4 ×
+(d)
+1
+3
+4
+÷
+In Questions 21 to 44, fill in the blanks to make the statements true.
+21. Rani ate 2
+7 part of a cake while her brother Ravi ate 4
+5 of the
+remaining. Part of the cake left is __________
+22. The reciprocal of 3
+7 is ___________
+23.
+2
+3 of 27 is ___________
+15-04-2018
+
+42    EXEMPLAR PROBLEMS
+MATHEMATICS
+24.
+4
+5 of 45 is ______
+25.
+4 × 6 1
+3 is equal to _______
+26.
+1
+2 of 
+2
+4 7 is _______
+27.
+1
+9 of 6
+5 is ______
+28.
+The lowest form of the product 
+3
+7
+2 7
+9
+×
+ is ________
+29.
+4
+4
+5 ÷
+ is equal to _______
+30.
+2
+5 of 25 is ________
+31.
+1
+5
+5
+6
+÷
+ = 1
+6
+_____
+5
+5
+32.
+3.2 × 10 = _______
+33.
+25.4 × 1000 = _______
+34.
+93.5 × 100 = _______
+35.
+4.7 ÷ 10 = ______
+36.
+4.7 ÷ 100 = _____
+37.
+4.7 ÷ 1000 = ______
+38.
+The product of two proper fractions is _______ than each of the
+fractions that are multiplied.
+39.
+While dividing a fraction by another fraction, we _________ the first
+fraction by the _______ of the other fraction.
+40.
+8.4 ÷ ______ = 2.1
+Think and Discuss
+1. Explain whether you need to find a common denominator to compare
+2
+3 and −1
+2 .
+2. Describe the steps you would use to compare 0.235 and 0.239.
+15-04-2018
+
+FRACTIONS AND DECIMALS  43
+UNIT 2
+41. 52.7 ÷ _______ = 0.527
+42. 0.5 _____ 0.7 = 0.35
+43. 2 ____ 5
+3 = 10
+3
+44. 2.001 ÷ 0.003 = __________
+In each of the Questions 45 to 54, state whether the statement is True
+or False.
+45. The reciprocal of a proper fraction is a proper fraction.
+46. The reciprocal of an improper fraction is an improper fraction.
+47. Product of two fractions  = Product of their denominators
+Product of their numerators
+48. The product of two improper fractions is less than both the fractions.
+49. A reciprocal of a fraction is obtained by inverting it upside down.
+50. To multiply a decimal number by 1000, we move the decimal point
+in the number to the right by three places.
+51. To divide a decimal number by 100, we move the decimal point in
+the number to the left by two places.
+52. 1 is the only number which is its own reciprocal.
+53.
+2
+3 of 8 is same as 2
+3 ÷ 8.
+54. The reciprocal of 4
+7 is 4
+7 .
+55. If 5 is added to both the numerator and the denominator of the
+fraction 5
+9 , will the value of the fraction be changed? If so, will the
+value increase or decrease?
+56. What happens to the value of a fraction if the denominator of the
+fraction is decreased while numerator is kept unchanged?
+57. Which letter comes 2
+5 of the way among A and J?
+15-04-2018
+
+44    EXEMPLAR PROBLEMS
+MATHEMATICS
+58.
+If 2
+3 of a number is 10, then what is 1.75 times of that number?
+59.
+In a class of 40 students, 1
+5 of the total number of students like to
+eat rice only, 2
+5 of the total number of students like to eat chapati
+only and the remaining students like to eat both. What fraction of
+the total number of students like to eat both?
+60.
+Renu completed 2
+3 part of her home work in 2 hours. How much
+part of her home work had she completed  in  1
+1 4 hours?
+61.
+Reemu read 1
+5 th pages of a book. If she reads further 40 pages, she
+would have read 7
+10 th pages of the book. How many pages are left to
+be read?
+62.
+Write the number in the box 
+ such that
+3
+7 ×  
+ =  15
+98
+63.
+Will the quotient 
+1
+7 6 ÷ 
+2
+3 3 be a fraction greater than 1.5 or less
+than 1.5? Explain.
+64.
+Describe two methods to compare 13
+17 and 0.82. Which do you think
+is easier and why?
+Think and Discuss
+1. Give an example of an addition problem that involves connecting an
+improper fraction in the final step.
+2. Explain why 
++
+7
+7
+9
+9 does not equal 
+14
+18 .
+15-04-2018
+
+FRACTIONS AND DECIMALS  45
+UNIT 2
+65. Health: The directions for a pain reliever recommend that an adult
+of 60 kg and over take 4 tablets every 4 hours as needed, and an
+adult who weighs between 40 and 50 kg take only 
+1
+2 2 tablets every
+4 hours as needed. Each tablet weighs 4
+25 gram.
+(a) If a 72 kg adult takes 4 tablets, how many grams of pain reliever
+is he or she receivings?
+(b) How many grams of pain reliever is the recommended dose for
+an adult weighing 46 kg?
+66. Animals: The label on a bottle of pet vitamins lists dosage guidelines.
+What dosage would you give to each of these animals?
+(a)
+a 18 kg adult dog
+(b) a 6 kg cat
+(c)
+a 18 kg pregnant dog
+67. How many 1
+16 kg boxes of chocolates can be
+made with 1
+12 kg chocolates?
+68. Anvi is making bookmarker like the one shown
+in Fig. 2.6. How many bookmarker can she make
+from a 15 m long ribbon?
+Fig. 2.6
+Do Good Pet Vitamins
+• Adult dogs:
+1
+2 tsp (tea spoon full) per 9kg body weight
+• Puppies, pregnant dogs, or nursing dogs:
+1
+2 tsp per 4.5kg body weight
+• Cats:
+1
+4 tsp per 1kg body weight
+15-04-2018
+
+46    EXEMPLAR PROBLEMS
+MATHEMATICS
+69.
+A rule for finding the approximate length of diagonal of a square is
+to multiply the length of a side of the square by 1.414. Find the
+length of the diagonal when :
+(a)
+The length of a side of the square is 8.3 cm.
+(b)
+The length of a side of the square is exactly 7.875 cm.
+70.
+The largest square that can be drawn in a circle has a side whose
+length is 0.707 times the diameter of the circle. By this rule, find the
+length of the side of such a square when the diameter of the circle is
+(a)
+14.35 cm
+(b)
+8.63 cm
+71.
+To find the distance around a circular disc, multiply the diameter of
+the disc by 3.14. What is the distance around the disc when :
+(a)
+the diameter is 18.7 cm?
+(b) the radius is 6.45 cm?
+72.
+What is the cost of 27.5 m of cloth at ` 53.50 per metre?
+73.
+In a hurdle race, Nidhi is over hurdle B and 2
+6 of the way through
+the race, as shown in Fig. 2.7.
+Fig. 2.7
+Then, answer the following:
+(a)
+Where will Nidhi be, when she is 4
+6 of the way through the
+race?
+(b)
+Where will Nidhi be when she is 5
+6 of the way through the race?
+(c)
+Give two fractions to tell what part of the race Nidhi has finished
+when she is over hurdle C.
+74.
+Diameter of Earth is 12756000m. In 1996, a new planet was
+discovered whose diameter is 5
+86 of the diameter of Earth. Find the
+diameter of this planet in km.
+75.
+What is the product of 5
+129 and its reciprocal?
+15-04-2018
+
+FRACTIONS AND DECIMALS  47
+UNIT 2
+76. Simplify: 
+1
+1
+2 2
+5
+1
+1
+2 2
+5
++
+÷
+77. Simplify: 
+1
+1
+4
+5
+3
+3
+1
+8
+5
++
+−
+×
+78. Divide 3
+10 by 
+1
+3
+ of 
+4
+5
+
+
+
+
+
+
+79.
+1
+8 of a number equals 2
+5 ÷ 1
+20 .  What is the number?
+80. Heena’s father paid an electric bill of ` 385.70 out of a 500 rupee
+note. How much change should he have received?
+81. The normal body temperature is 98.6°F. When Savitri was ill her
+temperature rose to 103.1°F. How many degrees above normal was
+that?
+82. Meteorology: One measure of average global temperature shows how
+each year varies from a base measure. The table shows results for
+several years.
+Year
+1958
+1964
+1965
+1978
+2002
+Difference from Base
+0.10°C
+–0.17°C
+–0.10°C
+ 
+0
+1
+C
+50
+
+
+
+
+
+
+0.54°C
+See the table and answer the following:
+(a)
+Order the five years from coldest to warmest.
+(b) In 1946, the average temperature varied by –0.030C from the base
+measure. Between which two years should 1946 fall when the years
+are ordered from coldest to warmest?
+Think and Discuss
+1. Name the number of decimal places in the product of 5.625 and 2.75.
+2. Give an example of two fractions whose product is an integer due to
+common factors.
+15-04-2018
+
+48    EXEMPLAR PROBLEMS
+MATHEMATICS
+Science Application
+83.
+In her science class, Jyoti learned that the atomic weight of Helium is
+4.0030; of Hydrogen is 1.0080; and of Oxygen is 16.0000. Find the
+difference between the atomic weights of:
+(a)
+Oxygen and Hydrogen
+(b) Oxygen and Helium
+(c)
+Helium and Hydrogen
+84.
+Measurement made in science lab must be as accurate as possible.
+Ravi measured the length of an iron rod and said it was 19.34 cm
+long; Kamal said 19.25 cm; and Tabish said 19.27 cm. The correct
+length was 19.33 cm. How much of error was made by each of the
+boys?
+85.
+When 0.02964 is divided by 0.004, what will be the quotient?
+86.
+What number divided by 520 gives the same quotient as 85 divided
+by 0.625?
+87.
+A floor is 4.5 m long and 3.6 m wide. A 6 cm square tile costs
+` 23.25. What will be the cost to cover the floor with these tiles?
+88.
+Sunita and Rehana want to make dresses for their dolls. Sunita has
+3
+4 m of cloth, and she gave 1
+3 of it to Rehana. How much did Rehana
+have?
+89.
+A flower garden is 22.50 m long. Sheela wants to make a border
+along one side using bricks that are 0.25 m long. How many bricks
+will be needed?
+90.
+How much cloth will be used in making 6 shirts, if each required
+1
+2 4 m of cloth, allowing 1
+8 m for waste in cutting and finishing in
+each shirt?
+91.
+A picture hall has seats for 820 persons. At a recent film show, one
+usher guessed it was 3
+4 full, another that it was 2
+3 full. The ticket
+office reported 648 sales. Which usher (first or second) made the
+better guess?
+92.
+For the celebrating children’s students of Class VII bought sweets
+for ` 740.25 and cold drink for ` 70. If 35 students contributed
+equally what amount was contributed by each student?
+93.
+The time taken by Rohan in five different races to run a distance of
+500 m was 3.20 minutes, 3.37 minutes, 3.29 minutes, 3.17 minutes
+and 3.32 minutes. Find the average time taken by him in the races.
+15-04-2018
+
+FRACTIONS AND DECIMALS  49
+UNIT 2
+94. A public sewer line is being installed along 
+1
+80 4 m of road. The
+supervisor says that the labourers will be able to complete 7.5 m in
+one day. How long will the project take to complete?
+95. The weight of an object on moon is 1
+6 its weight on Earth. If an
+object weighs 
+3
+5 5 kg on Earth, how much would it weigh on the
+moon?
+96. In a survey, 200
+students were asked
+what influenced them
+most to buy their latest
+CD. The results are
+shown in the circle
+graph.
+(a)
+How many
+students said
+radio  influenced
+them most?
+(b) How many more
+students were
+influenced by
+radio than by a
+music video
+channel?
+(c)
+How many said a
+friend or relative influenced them or they heard the CD in a
+shop?
+15-04-2018
+
+50    EXEMPLAR PROBLEMS
+MATHEMATICS
+97.
+In the morning, a milkman filled 
+1
+5 2 L of milk in his can. He sold to
+Renu, Kamla and Renuka  3
+4 L each; to Shadma he sold 7
+8 L; and to
+Jassi he gave 1
+12 L. How much milk is left in the can?
+98.
+Anuradha can do a piece of work in 6 hours. What part of the work
+can she do in 1 hour, in 5 hours, in 6 hours?
+99.
+What portion of a ‘saree’ can Rehana paint in 1 hour if it requires 5
+hours to paint the whole saree? In 
+3
+4 5 hours? In 
+1
+3 2 hours?
+100. Rama has 
+1
+6 4 kg of cotton wool for making pillows. If one pillow
+takes 1
+14 kg, how many pillows can she make?
+101. It takes 
+1
+2 3 m of cloth to make a shirt. How many shirts can Radhika
+make from a piece of cloth 
+1
+9 3 m long?
+102. Ravi can walk 
+1
+3 3 km in one hour. How long will it take him to walk
+to his office which is 10 km from his home?
+103. Raj travels 360 km on three fifths of his petrol tank. How far would
+he travel at the same rate with a full tank of petrol?
+104. Kajol has ` 75. This is 3
+8 of the amount she earned. How much did
+she earn?
+Think and Discuss
+1.
+Explain how you can be sure that a fraction is simplified.
+2.
+Give the sign of a fraction in which the numerator is negative and the
+denominator is negative.
+15-04-2018
+
+FRACTIONS AND DECIMALS  51
+UNIT 2
+105. It takes 17 full specific type of trees to make one tonne of paper. If
+there are 221 such trees in a forest, then (i) what fraction of forest
+will be used to make;
+(a) 5 tonnes of paper.
+(b) 10 tonnes of paper.
+(ii) To save 7
+13 part of the forest how much of paper we have to save.
+106. Simplify and write the result in decimal form :
+      
+2
+1
+2
+1
+1
+3
+1
+2
+9
+5
+3
+
+
+
+
+
+
+÷
++
+÷
++
+÷
+
+
+
+
+
+
+
+
+
+
+
+
+107. Some pictures (a) to (f) are given below. Tell which of them show:
+(1) 
+1
+2
+4
+×
+(2) 
+3
+2
+7
+×
+(3) 
+1
+2
+3
+×
+(4) 1
+4
+4 ×
+(5) 
+2
+3
+9
+×
+(6) 1
+3
+4 ×
+(a)
+(b)
+(c)
+(d)
+(e)
+(f)
+15-04-2018
+
+52    EXEMPLAR PROBLEMS
+MATHEMATICS
+108. Evaluate : (0.3) × (0.3) – (0.2) × (0.2)
+109. Evaluate 0.6
+0.16
+0.3
+0.4
++
+110. Find the value of : (0.2
+0.14) + (0.5
+0.91)
+(0.1 0.2)
+×
+×
+×
+111. A square and an equilateral triangle have a
+side in common. If side of triangle is 4
+3 cm
+long, find the perimeter of figure formed
+(Fig. 2.8).
+112. Rita has bought a carpet of size 4 m ×
+2
+6 3 m. But her room size is
+1
+3 3 m × 
+1
+5 3 m. What fraction of area should be cut off to fit wall to
+wall carpet into the room?
+113. Family photograph has length 
+2
+14 5 cm and breadth 
+2
+10 5 cm. It has
+border of uniform width 
+3
+2 5 cm. Find the area of framed photograph.
+114. Cost of a burger is ` 
+3
+20 4 and of Macpuff is ` 
+1
+15 2 . Find the cost of
+4 burgers and 14 macpuffs.
+115. A hill, 
+1
+1013 m in height, has 1
+4 th of its height under water. What is
+the height of the hill visible above the water?
+116. Sports: Reaction time measures how quickly a runner reacts to the
+starter pistol. In the 100 m dash at the 2004 Olympic Games, Lauryn
+Williams had a reaction time of 0.214 second. Her total race time,
+including reaction time, was 11.03 seconds. How long did it take
+her to run the actual distance?
+Fig. 2.8
+15-04-2018
+
+FRACTIONS AND DECIMALS  53
+UNIT 2
+Questions
+Greater than 1
+Less than 1
+÷
+2
+1
+3
+2
+÷
+2
+2
+3
+1
+÷ 1
+6
+4
+÷
+1
+1
+5
+2
+÷
+1
+1
+4
+3
+3
+2
+×
+2
+1
+8
+3
+2
+117. State whether the answer is greater than 1 or less than 1. Put a ‘ü’
+mark in appropriate box.
+118. There are four containers that are arranged in the ascending order
+of their heights. If the height of the smallest container given in the
+figure is expressed as 
+=
+x
+7
+10.5
+25
+cm. Find the height of the largest
+container.
+In Questions 119 to 122, replace ‘?’ with appropriate fraction.
+119.
+120.
+15-04-2018
+
+54    EXEMPLAR PROBLEMS
+MATHEMATICS
+121.
+122.
+What is the Error in each of question 123 to 125?
+123. A student compared 
+1
+– 4 and –0.3. He changed 
+1
+– 4 to the decimal
+–0.25 and wrote, “Since 0.3 is greater than 0.25, –0.3 is greater than
+–0.25”. What was the student’s error?
+124. A student multiplied two mixed fractions in the following manner:
+4
+1
+1
+2
+3
+6
+7
+4
+7
+×
+=
+. What error the student has done?
+125. In the pattern 
++
++
++
+1
+1
+1
+.....
+3
+4
+5
+ which fraction makes the sum greater
+than 1 (first time)? Explain.
+(D) Applications
+Game 1:
+Shade
+(i)
+1
+3 of the circles in box (a)
+(ii)
+2
+5 of the triangles in box (b)
+(iii)
+1
+5 of the squares in box (c)
+15-04-2018

@@ -1,0 +1,2953 @@
+9.1 Overview
+(i)
+An equation involving derivative (derivatives) of the dependent variable with
+respect to independent variable (variables) is called a differential equation.
+(ii)
+A differential equation involving derivatives of the dependent variable with
+respect to only one independent variable is called an ordinary differential
+equation and a differential equation involving derivatives with respect to more
+than one independent variables is called a partial differential equation.
+(iii)
+Order of a differential equation is the order of the highest order derivative
+occurring in the differential equation.
+(iv)
+Degree of a differential equation is defined if it is a polynomial equation in its
+derivatives.
+(v)
+Degree (when defined) of a differential equation is the highest power (positive
+integer only) of the highest order derivative in it.
+(vi)
+A relation between involved variables, which satisfy the given differential
+equation is called its solution. The solution which contains as many arbitrary
+constants as the order of the differential equation is called the general solution
+and the solution free from arbitrary constants is called particular solution.
+(vii)
+To form a differential equation from a given function, we differentiate the
+function successively as many times as the number of arbitrary constants in the
+given function and then eliminate the arbitrary constants.
+(viii)  The order of a differential equation representing a family of curves is same as
+the number of arbitrary constants present in the equation corresponding to the
+family of curves.
+(ix)   ‘Variable separable method’ is used to solve such an equation in which variables
+can be separated completely, i.e., terms containing x should remain with dx and
+terms containing y should remain with dy.
+Chapter 9
+DIFFERENTIAL EQUATIONS
+
+180    MATHEMATICS
+(x)    A function F (x, y) is said to be a homogeneous function of degree n if
+F (λx, λy )= λn  F (x, y) for some non-zero constant λ.
+(xi)   A differential equation which can be expressed in the form dy
+dx = F (x, y) or
+dx
+dy = G (x, y), where F (x, y) and G (x, y) are homogeneous functions of degree
+zero, is called a homogeneous differential equation.
+(xii)  To solve a homogeneous differential equation of the type dy
+dx = F (x, y), we make
+substitution y = vx and to solve a homogeneous differential equation of the type
+dx
+dy = G (x, y), we make substitution x = vy.
+ (xiii) A differential equation of the form dy
+dx + Py = Q, where P and Q are constants or
+functions of x only is known as a first order linear differential equation. Solution
+of such a differential equation is given by y (I.F.) =
+(
+)
+Q
+I.F. dx
+×
+∫
++ C, where
+I.F. (Integrating Factor) =
+Pdx
+e∫
+.
+(xiv)  Another form of first order linear differential equation is
+dx
+dy + P1x = Q1, where
+P1 and Q1 are constants or functions of y only. Solution of such a differential
+equation is given by x (I.F.) =
+(
+)
+1
+Q × I.F. dy
+∫
++ C, where I.F. =
+1P dy
+e∫
+.
+9.2 Solved Examples
+Short Answer (S.A.)
+Example 1 Find the differential equation of the family of curves y = Ae2x + B.e–2x.
+Solution y = Ae2x + B.e–2x
+
+DIFFERENTIAL EQUATIONS 181
+dy
+dx = 2Ae2x – 2 B.e–2x and
+2
+2
+d y
+dx
+ = 4Ae2x + 4Be–2x
+Thus
+2
+2
+d y
+dx
+ = 4y i.e.,
+2
+2
+d y
+dx
+– 4y = 0.
+Example 2 Find the general solution of the differential equation dy
+dx = y
+x .
+Solution
+dy
+dx = y
+x
+⇒
+dy
+y = dx
+x
+⇒
+dy
+y
+∫
+=
+dx
+x
+∫
+⇒ logy = logx + logc ⇒ y = cx
+Example 3 Given that dy
+dx = yex and x = 0, y = e. Find the value of y when x = 1.
+Solution dy
+dx = yex ⇒ 
+dy
+y
+∫
+   =
+xe dx
+∫
+     ⇒
+logy = ex + c
+Substituting x = 0 and y = e,we get loge = e0+ c, i.e., c = 0 (loge = 1)
+Therefore, log y = ex.
+Now, substituting x = 1 in the above, we get log y = e ⇒ y = ee.
+Example 4 Solve the differential equation dy
+dx + y
+x = x2.
+Solution The equation is of the type
++P = Q
+dy
+y
+dx
+, which is a linear differential
+equation.
+Now  I.F. =
+1 dx
+x∫
+= elogx = x.
+Therefore, solution of the given differential equation is
+
+182    MATHEMATICS
+y.x =
+2
+x x dx
+∫
+, i.e. yx =
+4
+4
+x
+c
++
+Hence y =
+3
+4
+x
+c
+x
++
+.
+Example 5 Find the differential equation of the family of lines through the origin.
+Solution Let y = mx be the family of lines through origin. Therefore, dy
+dx = m
+Eliminating m, we get y = dy
+dx . x or x dy
+dx – y = 0.
+Example 6 Find the differential equation of all non-horizontal lines in a plane.
+Solution The general equation of all non-horizontal lines in a plane is
+ax + by = c, where a ≠0.
+Therefore,
+dx
+a
+b
+dy +
+= 0.
+Again, differentiating both sides w.r.t. y, we get
+2
+2
+d x
+a
+dy = 0 ⇒
+2
+2
+d x
+dy = 0.
+Example 7 Find the equation of a curve whose tangent at any point on it, different
+from origin, has slope
+y
+y
+x
++
+.
+Solution Given dy
+y
+y
+dx
+x
+=
++
+=
+1
+1
+y
+x
+
+
++
+
+
+
+
+⇒ 
+1
+1
+dy
+dx
+y
+x
+
+
+=
++
+
+
+
+
+Integrating both sides, we get
+logy = x + logx + c ⇒
+log
+y
+x
+
+
+
+
+
+= x + c
+
+DIFFERENTIAL EQUATIONS 183
+⇒ y
+x = ex + c= ex.ec ⇒
+y
+x = k . ex
+⇒ y = kx . ex.
+Long Answer (L.A.)
+Example 8 Find the equation of a curve passing through the point (1, 1) if the
+perpendicular distance of the origin from the normal at any point P(x, y) of the curve
+is equal to the distance of P from the x – axis.
+Solution Let the equation of normal at P(x, y) be Y – y =
+(
+)
+–
+X –
+dx
+x
+dy
+,i.e.,
+Y + X dx
+dy –
+dx
+y
+x dy
+
+
++
+
+
+
+ = 0
+...(1)
+Therefore, the length of perpendicular from origin to (1) is
+2
+1
+dx
+y
+x dy
+dx
+dy
++
+
+
++ 
+
+
+
+...(2)
+Also distance between P and x-axis is |y|. Thus, we get
+2
+1
+dx
+y
+x dy
+dx
+dy
++
+
+
++ 
+
+
+
+= |y|
+⇒ 
+2
+dx
+y
+x dy
+
+
++
+
+
+
+
+=
+2
+2 1
+dx
+y
+dy
+
+
+
+
+
+
++ 
+
+
+
+
+
+
+
+ ⇒ 
+(
+)
+2
+2
+–
+2
+0
+dx
+dx x
+y
+xy
+dy
+dy
+
+
++
+=
+
+
+
+
+ ⇒ 
+0
+dx
+dy =
+or
+dx
+dy =
+2
+2
+2
+–
+xy
+y
+x
+
+184    MATHEMATICS
+Case I:
+dx
+dy = 0 ⇒   dx = 0
+Integrating both sides, we get x = k, Substituting x = 1, we get k = 1.
+Therefore, x = 1 is the equation of curve (not possible, so rejected).
+Case II:
+dx
+dy =
+2
+2
+2
+2
+2
+2
+x y
+dy
+y
+x
+dx
+xy
+y
+x
+−
+⇒
+=
+−
+. Substituting y = vx, we get
+2
+2
+2
+2
+2
+dv
+v x
+x
+v
+x dx
+vx
+−
++
+=
+⇒
+2
+1
+.
+2
+dv
+v
+x
+v
+dx
+v
+−
+=
+−
+=
+2
+(1
+)
+2
+v
+v
+−
++
+⇒
+2
+2
+1
+v
+dx
+dv
+x
+v
+−
+=
++
+Integrating both sides, we get
+log (1 + v2) = – logx + logc
+⇒log (1 + v2) (x) = log c ⇒ (1 + v2) x = c
+⇒
+x2 + y2 = cx.  Substituting x = 1,
+y = 1,
+we get c = 2.
+Therefore,
+x2 + y2 – 2x = 0 is the required equation.
+Example 9 Find the equation of a curve passing through
+1, 4
+π
+
+
+
+
+
+if the slope of the
+tangent to the curve at any point P (x, y) is
+2
+cos
+y
+y
+x
+x
+−
+.
+Solution According to the given condition
+2
+cos
+dy
+y
+y
+dx
+x
+x
+=
+−
+... (i)
+This is a homogeneous differential equation. Substituting y = vx, we get
+v + x dv
+dx = v  – cos2v
+⇒
+dv
+x dx = – cos2v
+
+DIFFERENTIAL EQUATIONS 185
+⇒
+sec2v dv =
+dx
+x
+−
+⇒
+tanv = – logx + c
+⇒
+tan
+log
+y
+x c
+x +
+=
+...(ii)
+ Substituting x = 1, y = 4
+π , we get. c = 1. Thus, we get
+tan
+y
+x
+
+
+
+
+
+ + log x = 1, which is the required equation.
+Example 10 Solve
+2 dy
+x
+xy
+dx −
+ =  1 + cos
+y
+x
+
+
+
+
+
+, x ≠ 0 and x = 1, y = 2
+π
+Solution Given equation can be written as
+2 dy
+x
+xy
+dx −
+ =  2cos2
+2
+y
+x
+
+
+
+
+
+, x ≠ 0.
+⇒
+2
+2
+1
+2cos
+2
+dy
+x
+xy
+dx
+y
+x
+−
+=
+
+
+
+
+
+
+⇒  
+2
+2
+sec
+2
+1
+2
+y
+dy
+x
+x
+xy
+dx
+
+
+
+
+
+
+
+−
+=
+
+
+
+
+Dividing both sides by x3 , we get
+2
+2
+3
+sec
+1
+2
+2
+y
+dy
+x
+y
+x
+dx
+x
+x
+
+
+
+−
+
+
+
+
+
+=
+
+
+
+
+
+
+⇒
+3
+1
+tan 2
+d
+y
+dx
+x
+x
+
+
+
+
+=
+
+
+
+
+
+
+
+
+Integrating both sides, we get
+2
+1
+tan 2
+2
+y
+k
+x
+x
+−
+
+=
++
+
+
+
+
+.
+
+186    MATHEMATICS
+Substituting x = 1, y = 2
+π , we get
+k = 3
+2 ,  therefore,
+2
+1
+3
+tan 2
+2
+2
+y
+x
+x
+
+= −
++
+
+
+
+
+ is the required solution.
+Example 11 State the type of the differential equation for the equation.
+xdy – ydx =
+2
+2
+x
+y
++
+dx and solve it.
+Solution Given equation can be written as xdy = (
+)
+2
+2
+x
+y
+y dx
++
++
+, i.e.,
+2
+2
+x
+y
+y
+dy
+dx
+x
++
++
+=
+... (1)
+Clearly RHS of (1) is a homogeneous function of degree zero. Therefore, the given
+equation is a homogeneous differential equation. Substituting y = vx, we get from (1)
+2
+2
+2
+x
+v x
+vx
+dv
+v
+x dx
+x
++
++
++
+=
+i.e.
+2
+1
+dv
+v
+x
+v
+v
+dx
++
+=
++
++
+2
+1
+dv
+x
+v
+dx =
++
+⇒
+2
+1
+dv
+dx
+x
+v
+=
++
+... (2)
+Integrating both sides of (2), we get
+log (v +
+2
+1 v
++
+) = logx + logc ⇒  v +
+2
+1 v
++
+ = cx
+⇒    y
+x +
+2
+2
+1
+y
+x
++
+ = cx
+⇒   y +
+2
+2
+x
+y
++
+ = cx2
+
+DIFFERENTIAL EQUATIONS 187
+Objective Type Questions
+Choose the correct answer from the given four options in each of theExamples 12 to 21.
+Example 12 The degree of the differential equation
+2
+3
+2
+2
+1
+dy
+d y
+dx
+dx
+
+
+
+
++
+= 
+
+
+
+
+
+
+
+ is
+(A) 1
+(B) 2
+(C) 3
+(D) 4
+Solution The correct answer is (B).
+Example 13 The degree of the differential equation
+2
+2
+2
+2
+2
+2
+3
+log
+d y
+dy
+d y
+x
+dx
+dx
+dx
+
+
+
+
++
+=
+
+
+
+
+
+
+
+
+is
+(A) 1
+(B) 2
+(C) 3
+(D) not defined
+Solution Correct answer is (D). The given differential equation is not a polynomial
+equation in terms of its derivatives, so its degree is not defined.
+Example 14 The order and degree of the differential equation
+2
+2
+2
+2
+1
+dy
+d y
+dx
+dx
+
+
+
+
++
+=
+
+
+
+
+
+
+
+
+
+
+respectively, are
+(A) 1, 2
+(B) 2, 2
+(C) 2, 1
+ (D) 4, 2
+Solution Correct answer is (C).
+Example 15 The order of the differential equation of all circles of given radius ais:
+(A) 1
+(B) 2
+(C) 3
+(D) 4
+Solution Correct answer is (B). Let the equation of given family be
+(x – h)2 + (y – k)2 = a2. It has two orbitrary constants h and k. Threrefore, the order of
+the given differential equation will be 2.
+Example 16The solution of the differential equation 2 .
+–
+dy
+x
+y
+dx
+= 3 represents a family of
+(A) straight lines  (B) circles
+(C) parabolas
+(D) ellipses
+
+188    MATHEMATICS
+Solution Correct answer is (C). Given equation can be written as
+2
+3
+dy
+dx
+y
+x
+=
++
+ ⇒ 2log (y + 3) = logx + logc
+⇒
+(y + 3)2 = cx which represents the family of parabolas
+Example 17 The integrating factor of the differential equation
+dy
+dx (x log x) + y = 2logx is
+(A) ex
+(B) log x
+(C) log (log x)
+(D) x
+Solution Correct answer is (B). Given equation can be written as
+2
+log
+dy
+y
+dx
+x
+x
+x
++
+=
+.
+Therefore,
+I.F. =
+1
+log
+dx
+x
+x
+e
+∫
+  = elog (logx)    =  log x.
+Example 18 A solution of the differential equation
+2
+0
+dy
+dy
+x
+y
+dx
+dx
+
+−
++
+=
+
+
+
+
+is
+(A) y = 2
+(B) y = 2x
+(C) y = 2x – 4
+(D) y = 2x2 – 4
+Solution Correct answer is (C).
+Example 19 Which of the following is not a homogeneous function of x and y.
+(A) x2 + 2xy
+(B) 2x – y
+(C)
+2
+cos
+y
+y
+x
+x
+
++
+
+
+
+
+ (D) sinx – cosy
+Solution Correct answer is (D).
+Example 20 Solution of the differential equation
+0
+dx
+dy
+x
+y
++
+=
+ is
+(A)
+1
+1
+c
+x
+y
++
+=
+(B) logx . logy = c
+(C) xy = c
+(D) x + y = c
+Solution Correct answer  is (C). From the given equation, we get logx + logy = logc
+giving xy = c.
+
+DIFFERENTIAL EQUATIONS 189
+Example 21 The solution of the differential equation
+2
+2
+dy
+x
+y
+x
+dx +
+=
+ is
+(A)
+2
+2
+4
+x
+c
+y
+x
++
+=
+(B)
+2
+4
+x
+y
+c
+=
++
+ (C)
+4
+2
+x
+c
+y
+x
++
+=
+(D)
+4
+2
+4
+x
+c
+y
+x
++
+=
+Solution Correct answer is (D). I.F. =
+2
+2
+2log
+log
+2
+dx
+x
+x
+x
+e
+e
+e
+x
+∫
+=
+=
+=
+. Therefore, the solution
+is y . x2 =
+4
+2 .
+4
+x
+x
+xdx
+k
+=
++
+∫
+, i.e., y =
+4
+2
+4
+x
+c
+x
++
+.
+Example 22 Fill in the blanks of the following:
+(i)
+Order of the differential equation representing the family of parabolas
+y2 = 4ax is __________ .
+(ii)
+The degree of the differential equation
+2
+3
+2
+2
+0
+dy
+d y
+dx
+dx
+
+
+
++
+=
+
+
+
+
+
+
+
+
+ is  ________ .
+(iii)
+The number of arbitrary constants in a particular solution of the differential
+equation tan x dx + tan y dy = 0 is __________ .
+(iv)
+F (x, y) =
+2
+2
+x
+y
+y
+x
++
++
+ is a homogeneous function of degree__________ .
+(v)
+ An appropriate substitution to solve the differential equation
+dx
+dy =
+2
+2
+log
+log
+x
+x
+x
+y
+x
+xy
+y
+
+−
+
+
+
+
+
+
+
+
+
+
+ is__________ .
+(vi)
+Integrating factor of the differential equation
+dy
+x
+y
+dx −
+ = sinx is __________ .
+(vii)
+The general solution of the differential equation
+x y
+dy
+e
+dx
+−
+=
+ is __________ .
+
+190    MATHEMATICS
+(viii)
+The general solution of the differential equation
+1
+dy
+y
+dx
+x
++
+= is  __________ .
+(ix)
+The differential equation representing the family of curves y = A sinx + B
+cosx is  __________ .
+(x)
+2
+1(
+0)
+x
+e
+y
+dx
+x
+dy
+x
+x
+−
+
+
+−
+=
+≠
+
+
+
+
+when written in the form
+P
+Q
+dy
+y
+dx +
+=
+, then
+P =   __________ .
+Solution
+(i)
+One; a is the only arbitrary constant.
+(ii)
+Two; since the degree of the highest order derivative is two.
+(iii)
+Zero; any particular solution of a differential equation has no arbitrary constant.
+(iv)
+Zero.
+(v)
+x = vy.
+(vi)
+1
+x ; given differential equation can be written as
+sin
+dy
+y
+x
+dx
+x
+x
+−
+=
+ and therefore
+I.F. =
+1dx
+x
+e
+−∫
+ = e–logx= 1
+x .
+(vii)
+ey = ex + c from given equation, we have eydy = exdx.
+(viii)
+xy =
+2
+2
+x
+c
++ ; I.F. =
+1dx
+x
+e∫
+ = elogx = x and the solution is y . x =
+.1
+x
+dx
+∫
+=
+2
+C
+2
+x +
+.
+(ix)
+2
+2
+0;
+d y
+y
+dx
++
+=
+Differentiating the given function w.r.t. x successively, we get
+dy
+dx = Acosx – Bsinx
+and 
+2
+2
+d y
+dx
+ = –Asinx – Bcosx
+⇒
+2
+2
+d y
+dx
+ + y = 0 is the differential equation.
+(x)
+1
+x ; the given equation can be written as
+
+DIFFERENTIAL EQUATIONS 191
+dy
+dx =
+–2 x
+e
+y
+x
+x
+−
+i.e.
+dy
+dx +
+y
+x =
+–2 x
+e
+x
+This is a differential equation of the type dy
+dx + Py = Q.
+Example 23 State whether the following statements are True or False.
+(i)
+Order of the differential equation representing the family of ellipses having
+centre at origin and foci on x-axis is two.
+(ii)
+Degree of the differential equation
+2
+2
+1 d y
+dx
++
+= x + dy
+dx is not defined.
+(iii)
+5
+dy
+y
+dx +
+=
+ is a differential equation of the type
+P
+Q
+dy
+y
+dx +
+=
+ but it can be solved
+using variable separable method also.
+(iv)
+F(x, y) =
+cos
+cos
+y
+y
+x
+x
+y
+x
+x
+
++
+
+
+
+
+
+
+
+
+
+
+ is not a homogeneous function.
+(v)
+F(x, y) =
+2
+2
+x
+y
+x
+y
++
+−
+ is a homogeneous function of degree 1.
+(vi)
+Integrating factor of the differential equation
+cos
+dy
+y
+x
+dx −
+=
+ is ex.
+(vii)
+The general solution of the differential equation x(1 + y2)dx + y (1 + x2)dy = 0
+is (1 + x2) (1 + y2) = k.
+(viii)
+The general solution of the differential equation
+sec
+dy
+y
+x
+dx +
+= tanx is
+y (secx – tanx) = secx – tanx + x + k.
+(ix)
+x + y = tan–1y is a solution of the differential equation y2
+2
+1 0
+dy
+y
+dx +
++ =
+
+192    MATHEMATICS
+(x)
+y = x is a particular solution of the differential equation
+2
+2
+2
+d y
+dy
+x
+xy
+x
+dx
+dx
+−
++
+= .
+Solution
+(i)
+True, since the equation representing the given family is
+2
+2
+2
+2
+1
+x
+y
+a
+b
++
+= , which
+has two arbitrary constants.
+(ii)
+True, because it is not a polynomial equation in its derivatives.
+(iii)
+True
+(iv)
+True, because f ( λx, λy) = λ° f (x, y).
+(v)
+True, because f ( λx, λy) = λ1 f (x, y).
+(vi)
+False, because I.F =
+1
+–
+dx
+x
+e
+e
+−∫
+=
+.
+(vii)
+True, because given equation can be written as
+2
+2
+2
+2
+1
+1
+x
+y
+dx
+dy
+x
+y
+−
+=
++
++
+⇒
+log (1 + x2) = – log (1 + y2) + log k
+⇒
+(1 + x2) (1 + y2) = k
+(viii)
+False, since I.F. =
+sec
+log(sec
+tan )
+xdx
+x
+x
+e
+e
++
+∫
+=
+=  secx + tanx, the solution is,
+y (secx + tanx) =
+(sec
+tan )tan
+x
+x
+xdx
++
+∫
+=
+(
+)
+2
+sec tan  + sec
+1
+x
+x
+x
+dx
+−
+∫
+ =
+secx + tanx – x +k
+(ix)
+True, x + y = tan–1y ⇒
+2
+1
+1
+1
+dy
+dy
+dx
+dx
+y
++
+=
++
+⇒ 
+2
+1
+–1
+1
+1
+dy
+dx
+y
+
+=
+
+
++
+
+
+, i.e.,
+2
+2
+(1
+)
+dy
+y
+dx
+y
+−
++
+=
+ which satisfies the given equation.
+
+DIFFERENTIAL EQUATIONS 193
+(x)
+False, because y = x does not satisfy the given differential equation.
+9.3 EXERCISE
+Short Answer (S.A.)
+1.
+Find the solution of
+2y x
+dy
+dx
+−
+=
+.
+2.
+Find the differential equation of all non vertical lines in a plane.
+3.
+Given that
+2y
+dy
+e
+dx
+−
+=
+ and y = 0 when x = 5.
+Find the value of x when y = 3.
+4.
+Solve the differential equation (x2 – 1) dy
+dx + 2xy =
+2
+1
+1
+x −.
+5.
+Solve the differential equation
+2
+dy
+xy
+y
+dx +
+=
+6.
+Find the general solution of
+mx
+dy
+ay
+e
+dx +
+=
+7.
+Solve the differential equation
+1
+x y
+dy
+e
+dx
++
++ =
+8.
+Solve: ydx – xdy = x2ydx.
+9.
+Solve the differential equation dy
+dx = 1 + x + y2 + xy2, when y = 0, x = 0.
+10.
+Find the general solution of (x + 2y3) dy
+dx = y.
+11.
+If y(x) is a solution of
+2 sin
+1
+x
+dy
+y
+dx
+
+
++
+
+
++
+
+
+= – cosx and y (0) = 1, then find the value
+of
+2
+y π
+
+
+
+
+
+.
+12.
+If y(t) is a solution of (1 + t) dy
+dt – ty = 1 and y (0) = – 1, then show that
+y (1) = – 1
+2 .
+
+194    MATHEMATICS
+13.
+Form the differential equation having y = (sin–1x)2 + Acos–1x + B, where A and B
+are arbitrary constants, as its general solution.
+14.
+Form the differential equation of all circles which pass through origin and whose
+centres lie on y-axis.
+15.
+Find the equation of a curve passing through origin and satisfying the differential
+equation
+2
+2
+(1
+)
+2
+4
+dy
+x
+xy
+x
+dx
++
++
+=
+.
+16.
+Solve : x2 dy
+dx = x2 + xy + y2.
+17.
+Find the general solution of the differential equation (1 + y2) + (x – etan–1y) dy
+dx = 0.
+18.
+Find the general solution of y2dx + (x2 – xy + y2) dy = 0.
+19.
+Solve : (x + y) (dx – dy) = dx + dy.[Hint: Substitute x + y = z after seperating dx
+and dy]
+20.
+Solve : 2 (y + 3) – xy dy
+dx = 0, given that y (1) = – 2.
+21.
+Solve the differential equation dy = cosx (2 – y cosecx) dx given that y = 2 when
+2
+x
+π
+=
+.
+22.
+Form the differential equation by eliminating A and B in Ax2 + By2 = 1.
+23.
+Solve the differential equation (1 + y2) tan–1x dx + 2y (1 + x2) dy = 0.
+24.
+Find the differential equation of system of concentric circles with centre (1, 2).
+Long  Answer (L.A.)
+25.
+Solve :
+(
+)
+d
+y
+xy
+dx
++
+ = x (sinx + logx)
+26.
+Find the general solution of (1 + tany) (dx – dy) + 2xdy = 0.
+27.
+Solve : dy
+dx = cos(x + y) + sin (x + y).[Hint: Substitute x + y = z]
+28.
+Find the general solution of
+3
+sin 2
+dy
+y
+x
+dx −
+=
+.
+29.
+Find the equation of a curve passing through (2, 1) if the slope of the tangent to
+the curve at any point (x, y) is
+2
+2
+2
+x
+y
+xy
++
+.
+
+DIFFERENTIAL EQUATIONS 195
+30.
+Find the equation of the curve through the point (1, 0) if the slope of the tangent
+to the curve at any point (x, y) is
+2
+1
+y
+x
+x
+−
++
+.
+31.
+Find the equation of a curve passing through origin if the slope of the tangent to
+the curve at any point (x, y) is equal to the square of the difference of the abcissa
+and ordinate of the point.
+32.
+Find the equation of a curve passing through the point (1, 1). If the tangent
+drawn at any point P (x, y) on the curve meets the co-ordinate axes at A and B
+such that P is the mid-point of AB.
+33.
+Solve :
+dy
+x
+y
+dx =
+ (log y – log x + 1)
+Objective Type
+Choose the correct answer from the given four options in each of the Exercises from
+34 to 75 (M.C.Q)
+34.
+The degree of the differential equation
+2
+2
+2
+2
+sin
+is:
+d y
+dy
+dy
+x
+dx
+dx
+dx
+
+
+
+
+
+
++
+=
+
+
+
+
+
+
+
+
+
+
+
+
+(A) 1
+(B) 2
+(C) 3
+(D) not defined
+35.
+The degree of the differential equation
+3
+2
+2
+2
+2
+1
+is
+dy
+d y
+dx
+dx
+
+
+
+
++
+=
+
+
+
+
+
+
+
+
+
+
+(A) 4
+(B) 3
+2
+(C) not defined
+(D) 2
+36.
+The order and degree of the differential equation
+1
+1
+2
+4
+5
+2
++
+0
+d y
+dy
+x
+dx
+dx
+
+
++
+=
+
+
+
+
+,
+respectively, are
+(A) 2 and not defined
+(B) 2 and 2
+(C) 2 and 3
+ (D) 3 and 3
+37.
+If y = e–x (Acosx + Bsinx), then y is a solution of
+(A)
+2
+2
+2
+0
+d y
+dy
+dx
+dx
++
+=
+(B)
+2
+2
+2
+2
+0
+d y
+dy
+y
+dx
+dx
+−
++
+=
+(C)
+2
+2
+2
+2
+0
+d y
+dy
+y
+dx
+dx
++
++
+=
+(D)
+2
+2
+2
+0
+d y
+y
+dx
++
+=
+
+196    MATHEMATICS
+38.
+The differential equation for y = Acos αx + Bsin αx, where A and B are arbitrary
+constants is
+(A)
+2
+2
+2
+0
+d y
+y
+dx
+−α
+=
+(B)
+2
+2
+2
+0
+d y
+y
+dx
++α
+=
+(C)
+2
+2
+0
+d y
+y
+dx
++α =
+(D)
+2
+2
+0
+d y
+y
+dx
+−α =
+39.
+Solution of differential equation xdy – ydx = 0 represents :
+(A) a rectangular hyperbola
+(B) parabola whose vertex is at origin
+(C) straight line passing through origin
+(D) a circle whose centre is at origin
+40.
+Integrating factor of the differential equation cosx dy
+dx + ysinx = 1 is :
+(A) cosx
+(B) tanx
+(C) secx
+(D) sinx
+41.
+Solution of the differential equation tany sec2x dx + tanx sec2ydy = 0 is :
+(A) tanx + tany = k
+(B)  tanx – tany = k
+(C)
+tan
+tan
+x
+k
+y =
+(D)  tanx . tany = k
+42.
+Family y = Ax + A3 of curves is represented by the differential equation of degree
+:
+(A) 1
+(B) 2
+(C) 3
+ (D) 4
+43.
+Integrating factor of xdy
+dx – y = x4 – 3x is :
+(A) x
+(B) logx
+(C) 1
+x
+(D) – x
+44.
+Solution of
+1
+dy
+y
+dx −
+= , y (0) = 1 is given by
+(A) xy
+ = – ex
+(B) xy = – e–x (C) xy = – 1
+(D) y  = 2 ex – 1
+
+DIFFERENTIAL EQUATIONS 197
+45.
+The number of solutions of
+1
+1
+dy
+y
+dx
+x
++
+=
+− when y (1) = 2 is :
+(A) none
+(B) one
+(C) two
+(D) infinite
+46.
+Which of the following is a second order differential equation?
+(A) (y′)2 + x = y2
+(B) y′y′ + y = sinx
+(C) y′′ + (y′)2 + y = 0
+(D) y′ = y2
+47.
+Integrating factor of the differential equation (1 – x2)
+1
+dy
+xy
+dx −
+= is
+(A) – x
+(B)
+2
+1
+x
+x
++
+(C)
+2
+1
+x
+−
+    (D) 1
+2 log (1 – x2)
+48.
+tan–1x + tan–1y = c is the general solution of the differential equation:
+(A)
+2
+2
+1
+1
+dy
+y
+dx
+x
++
+=
++
+(B)
+2
+2
+1
+1
+dy
+x
+dx
+y
++
+=
++
+(C) (1 + x2) dy + (1 + y2) dx = 0
+(D) (1 + x2) dx + (1 + y2) dy = 0
+49.
+The differential equation y dy
+dx + x = c represents :
+(A) Family of hyperbolas
+(B) Family of parabolas
+(C) Family of ellipses
+(D) Family of circles
+50.
+The general solution of ex cosy dx – exsiny dy = 0 is :
+(A) ex cosy = k
+(B) ex siny = k
+(C) ex = k cosy
+(D) ex = k siny
+51.
+The degree of the differential equation
+3
+2
+5
+2
+6
+0
+d y
+dy
+y
+dx
+dx
+
+
++
++
+=
+
+
+
+
+ is :
+(A) 1
+(B) 2
+(C) 3
+(D) 5
+52.
+The solution of
+– , (0)
+0
+x
+dy
+y
+e
+y
+dx +
+=
+=
+is :
+(A) y = ex (x – 1)
+(B) y = xe–x
+(C) y = xe–x + 1
+(D) y = (x + 1)e–x
+
+198    MATHEMATICS
+53.
+Integrating factor of the differential equation
+tan –sec
+0
+dy
+y
+x
+x
+dx +
+= is:
+(A) cosx
+(B) secx
+(C) ecosx
+(D) esecx
+54.
+The solution of the differential equation
+2
+2
+1
+1
+dy
+y
+dx
+x
++
+=
++
+is:
+(A) y = tan–1x
+(B) y – x = k (1 + xy)
+(C) x = tan–1y
+(D) tan (xy) = k
+55.
+The integrating factor of the differential equation
+1
+dy
+y
+y
+dx
+x
++
++
+=
+is:
+(A)
+x
+x
+e
+(B)
+xe
+x
+(C) xex
+(D) ex
+56.
+y = aemx+ be–mx satisfies which of the following differential equation?
+(A)
+0
+dy
+my
+dx +
+=
+(B)
+0
+dy
+my
+dx −
+=
+(C)
+2
+2
+2
+0
+d y
+m y
+dx
+−
+=
+(D)
+2
+2
+2
+0
+d y
+m y
+dx
++
+=
+57.
+The solution of the differential equation cosx siny dx + sinx cosy dy = 0 is :
+(A)
+sin
+sin
+x
+c
+y =
+(B) sinx siny = c
+(C) sinx + siny = c
+(D) cosx cosy = c
+58.
+The solution of
+dy
+x dx + y = ex is:
+(A) y =
+xe
+k
+x
+x
++
+(B) y = xex + cx
+(C) y = xex + k
+(D) x =
+y
+e
+k
+y
+y
++
+
+DIFFERENTIAL EQUATIONS 199
+59.
+The differential equation of the family of curves x2 + y2 – 2ay = 0, where a is
+arbitrary constant, is:
+(A) (x2 – y2) dy
+dx = 2xy
+(B) 2 (x2 + y2) dy
+dx = xy
+(C) 2 (x2 – y2) dy
+dx = xy
+(D) (x2 + y2) dy
+dx = 2xy
+60.
+Family y = Ax + A3 of curves will correspond to a differential equation of order
+(A) 3
+(B) 2
+(C) 1
+(D) not defined
+61.
+The general solution of dy
+dx = 2x
+2
+x
+y
+e
+− is :
+(A)
+2x
+y
+e
+−= c
+(B) e–y +
+2xe
+= c
+(C) ey=
+2
+xe
++ c
+(D)
+2
+xe
++ y = c
+62.
+The curve for which the slope of the tangent at any point is equal to the ratio of
+the abcissa to the ordinate of the point is :
+(A) an ellipse
+(B) parabola
+(C) circle
+(D) rectangular hyperbola
+63.
+The general solution of the differential equation
+2
+2
+x
+dy
+e
+dx =
++ xy is :
+(A)
+2
+2
+x
+y
+ce
+−
+=
+(B)
+2
+2
+x
+y
+ce
+=
+(C)
+2
+2
+(
+)
+x
+y
+x c e
+=
++
+(D)
+2
+2
+(
+)
+x
+y
+c
+x e
+=
+−
+64.
+The solution of the equation (2y – 1) dx – (2x + 3)dy = 0 is :
+(A)
+2
+1
+2
+3
+x
+k
+y
+−=
++
+(B)
+2
+1
+2
+3
+y
+k
+x
++
+=
+−
+(C)
+2
+3
+2
+1
+x
+k
+y
++ =
+−
+(D)
+2
+1
+2
+1
+x
+k
+y
+−=
+−
+
+200    MATHEMATICS
+65.
+The differential equation for which y = acosx + bsinx is a solution, is :
+(A)
+2
+2
+d y
+dx
++ y = 0
+(B)
+2
+2
+d y
+dx
+– y = 0
+(C)
+2
+2
+d y
+dx
++ (a + b) y = 0
+(D)
+2
+2
+d y
+dx
++ (a – b) y = 0
+66.
+The solution of dy
+dx + y = e–x, y (0) = 0 is :
+(A) y = e–x (x – 1)
+(B) y = xex
+(C) y = xe–x  + 1
+(D) y = xe–x
+67.
+The order and degree of the differential equation
+2
+4
+3
+2
+4
+3
+2
+3
+2
+d y
+d y
+dy
+y
+dx
+dx
+dx
+
+
+
+
+−
++
+=
+
+
+
+
+
+
+
+
+are :
+(A) 1, 4
+(B) 3, 4
+(C) 2, 4
+(D) 3, 2
+68.
+The order and degree of the differential equation
+2
+2
+2
+1
+dy
+d y
+dx
+dx
+
+
+
+
++
+=
+
+
+
+
+
+
+
+
+
+
+are :
+(A) 2, 3
+2
+(B) 2, 3
+(C) 2, 1
+(D) 3, 4
+69.
+The differential equation of the family of curves y2 = 4a (x + a) is :
+(A)
+2
+4 dy
+dy
+y
+x
+dx
+dx
+
+
+=
++
+
+
+
+
+(B) 2
+4
+dy
+y
+a
+dx =
+(C)
+2
+2
+2
+0
+d y
+dy
+y
+dx
+dx
+
+
++
+=
+
+
+
+
+(D)
+2
+2
+–
+dy
+dy
+x
+y
+y
+dx
+dx
+
+
++ 
+
+
+
+70.
+Which of the following is the general solution of
+2
+2
+2
+0
+d y
+dy
+y
+dx
+dx
+−
++
+=
+?
+(A) y = (Ax + B)ex
+(B) y = (Ax + B)e–x
+(C) y = Aex + Be–x
+(D) y = Acosx + Bsinx
+
+DIFFERENTIAL EQUATIONS 201
+71.
+General solution of
+tan
+sec
+dy
+y
+x
+x
+dx +
+=
+ is :
+(A) y secx = tanx + c
+(B) y tanx = secx + c
+(C) tanx = y tanx + c
+(D) x secx = tany + c
+72.
+Solution of the differential equation
+sin
+dy
+y
+x
+dx
+x
++
+=
+ is :
+(A) x (y + cosx) = sinx + c
+(B) x (y – cosx) = sinx + c
+(C) xy cosx  = sinx + c
+(D) x (y + cosx)  = cosx + c
+73.
+The general solution of the differential equation (ex + 1) ydy = (y + 1) exdx is:
+(A) (y + 1) = k (ex + 1)
+(B) y + 1 = ex + 1 + k
+(C) y = log {k (y + 1) (ex + 1)}
+(D)
+1
+log
+1
+xe
+y
+k
+y
+
+
++
+=
++
+
+
++
+
+
+74.
+The solution of the differential equation dy
+dx = ex–y + x2 e–y is :
+(A) y = ex–y – x2 e–y + c
+(B) ey – ex =
+3
+3
+x + c
+(C) ex + ey =
+3
+3
+x + c
+(D) ex – ey =
+3
+3
+x + c
+75.
+The solution of the differential equation
+2
+2 2
+2
+1
+1
+(1
+)
+dy
+xy
+dx
+x
+x
++
+=
++
++
+is :
+(A) y (1 + x2) = c + tan–1x
+(B)
+2
+1
+y
+x
++
+= c + tan–1x
+(C) y log (1 + x2) = c + tan–1x
+(D) y (1 + x2) = c + sin–1x
+76.
+Fill in the blanks of the following (i to xi)
+(i)
+The degree of the differential equation
+2
+2
+0
+dy
+dx
+d y
+e
+dx
++
+=
+ is _________.
+(ii)
+The degree of the differential equation
+2
+1
+dy
+x
+dx
+
+
++
+=
+
+
+
+
+ is _________.
+
+202    MATHEMATICS
+ (iii)
+The number of arbitrary constants in the general solution of a differential
+equation of order three is _________.
+(iv)
+1
+log
+dy
+y
+dx
+x
+x
+x
++
+=
+ is an equation of the type _________.
+(v)
+General solution of the differential equation of the type 
+1
+1
+P
+Q
+dx
+x
+dy +
+=
+is given by _________.
+(vi)
+The solution of the differential equation 
+2
+2
+xdy
+y
+x
+dx +
+=
+ is _________.
+(vii)
+The solution of (1 + x2) dy
+dx +2xy – 4x2 = 0 is _________.
+(viii)
+The solution of the differential equation ydx + (x + xy)dy = 0 is ______.
+(ix)
+General solution of  dy
+y
+dx +
+= sinx is  _________.
+(x)
+The solution of differential equation coty dx = xdy is   _________.
+(xi)
+The integrating factor of 
+1
+dy
+y
+y
+dx
+x
++
++
+=
+ is  _________.
+77.
+State True or False for the following:
+(i)
+Integrating factor of the differential of the form 
+1
+1
+Q
+dx
+p x
+dy +
+=
+is given
+by 
+1p dy
+e∫
+.
+(ii)
+Solution of the differential equation of the type 
+1
+1
+Q
+dx
+p x
+dy +
+=
+ is given
+by x.I.F. = 
+1
+(I.F)
+Q dy
+×
+.
+(iii)
+Correct substitution for the solution of the differential equation of the
+type 
+( , )
+dy
+f x y
+dx =
+, where f (x, y) is a homogeneous function of zero
+degree is y = vx.
+
+DIFFERENTIAL EQUATIONS 203
+(iv)
+Correct substitution for the solution of the differential equation of the
+type
+( , )
+dx
+g x y
+dy =
+where g (x, y) is a homogeneous function of the
+degree zero is x = vy.
+(v)
+Number of arbitrary constants in the particular solution of a differential
+equation of order two is two.
+(vi)
+The differential equation representing the family of circles
+x2+ (y – a)2 = a2 will be of order two.
+(vii)
+The solution of
+1
+3
+dy
+y
+dx
+x
+
+
+=
+
+
+ is
+2
+3
+y –
+2
+3
+x = c.
+(viii)
+Differential equation representing the family of curves
+y = ex (Acosx + Bsinx) is
+2
+2 – 2
+2
+0
+d y
+dy
+y
+dx
+dx
++
+=
+(ix)
+The solution of the differential equation
+2
+dy
+x
+y
+dx
+x
++
+=
+ is x + y = kx2.
+(x)
+Solution of
+tan
+xdy
+y
+y
+x
+dx
+x
+=
++
+is sin
+y
+cx
+x
+
+=
+
+
+
+
+(xi)
+The differential equation of all non horizontal lines in a plane is
+2
+2
+0
+d x
+dy
+= .

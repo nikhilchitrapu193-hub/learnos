@@ -1,0 +1,2096 @@
+UNIT 8
+RATIONAL NUMBERS
+RATIONAL NUMBERS
+RATIONAL NUMBERS
+RATIONAL NUMBERS
+RATIONAL NUMBERS
+(A) Main Concepts and Results
+• A number that can be expressed in the form p
+q
+, where p and q are
+integers and 
+0
+q ≠
+, is called a rational number.
+• All integers and fractions are rational numbers.
+• If the numerator and denominator of a rational number are multiplied
+or divided by a non-zero integer, we get a rational number which is
+said to be equivalent to the given rational number.
+• Rational numbers are classified as positive, zero or negative rational
+numbers. When the numerator and denominator both are positive
+integers or both are negative integers, it is a positive rational number.
+When either the numerator or the denominator is a negative integer,
+it is a negative rational number.
+• The number 0 is neither a positive nor a negative rational number.
+• There are unlimited number of rational numbers between two rational
+numbers.
+• A rational number is said to be in the standard form, if its
+denominator is a positive integer and the numerator and
+denominator have no common factor other than 1.
+• Two rational numbers with the same denominator can be added by
+adding their numerators, keeping with the same denominator.
+• Two rational numbers with different denominators are added by first
+taking the LCM of the two denominators and then converting both
+the rational numbers to their equivalent forms having the LCM as
+the denominator and adding them as above.
+15-04-2018
+
+RATIONAL NUMBERS  233
+UNIT 8
+• While subtracting two rational numbers, we add the additive inverse
+of the rational number to be subtracted to the other rational number.
+• Product of rational numbers = Product of numerators
+Product of denominators
+• The reciprocal of a non-zero rational number p
+q
+ is q
+p
+.
+• To divide one rational number by the other non-zero rational number,
+we multiply the first rational number by the reciprocal of the other.
+(B) Solved Examples
+In Examples 1 to 4, there are four options, out of which one is correct.
+Choose the correct one.
+Example 1:
+Which of the following rational numbers is equivalent
+to 2
+3 ?
+(a) 3
+2
+(b) 4
+9
+(c) 4
+6
+(d)
+9
+4
+Solution:
+Correct answer is (c).
+Example 2:
+Which of the following rational numbers is in standard
+form?
+(a) 20
+30
+(b) 10
+4
+(c) 1
+2
+(d)
+1
+–3
+Solution:
+Correct answer is (c).
+Example 3:
+The sum of 
+3
+2
+−
+ and 1
+2 is
+(a) –1
+(b) –2
+(c) 4
+(d) 3
+Solution:
+Correct answer is (a).
+Example 4:
+The value of 
+4
+–1
+–
+3
+3
+−
+ is
+(a) – 2
+(b) – 3
+(c) 2
+(d) –1
+Solution:
+Correct answer is (d).
+15-04-2018
+
+MATHEMATICS
+234    EXEMPLAR PROBLEMS
+In Examples 5 and 6, fill in the blanks to make the statements true.
+Example 5:
+There are _______ number of rational numbers between
+two rational numbers.
+Solution:
+Unlimited
+Example 6:
+The rational number _________ is neither positive nor
+negative.
+Solution:
+0 (Zero).
+In Examples 7 to 9, state whether the statements are True or False.
+Example 7:
+In any rational number p
+q
+, denominator is always a non-
+zero integer.
+Solution:
+True.
+You need to be actively involved as you work through each lesson in your
+textbook. To begin with, find the lesson’s objective given as main concepts
+and results.
+Reading Strategy: Read a Lesson for Understanding
+Lesson Features
+15-04-2018
+
+RATIONAL NUMBERS  235
+UNIT 8
+Example 8:
+“To reduce the rational number to its standard form, we
+divide its numerator and denominator by their HCF”.
+Solution:
+True.
+Example 9:
+“All rational numbers are integers”.
+Solution:
+False.
+Example 10:
+List three rational numbers between 4
+5 and 5
+6 .
+Solution:
+We convert the rational numbers 4
+5 and 5
+6 into rational
+numbers with the same denominators.
+4
+4
+6
+5
+5
+6
+=
+×
+ 
+24
+30
+=
+;
+               5
+5
+5
+6
+6
+5
+=
+×
+25
+30
+=
+• Divided by
+• Quotient
+• Divided into
+• Added to
+• Plus
+• Sum
+• More than
+• Subtracted from
+• Minus
+• Difference
+• Less than
+• Decreased by
+• Multiplied by
+• Times
+• Product
+• Groups of
+Solve
+• Choose an Operation
+To decide whether to add, subtract, multiply, or divide to solve a problem,
+you need to determine the action taking place in the problem.
+15-04-2018
+
+MATHEMATICS
+236    EXEMPLAR PROBLEMS
+So,
+24
+30 
+24
+4
+30
+4
+=
+×
+and        25
+30 
+25
+4
+30
+4
+=
+×
+        
+96
+120
+=
+   
+100
+120
+=
+or
+Here,
+96
+120 < 97
+120 < 98
+120 < 99
+120 <100
+120 . So, the required numbers
+are 97 ,
+120
+98
+99
+and
+120
+120
+Alternate solution  A rational number between
+4
+5
+and
+is
+5
+6
+1
+49
+4
+5
+2
+60
+5
+6
+
+
+=
+=
++
+
+
+
+
+another rational number
+1
+97
+4
+49
+2
+120
+5
+60
+
+
+=
+=
++
+
+
+
+
+one more rational number
+−
+ 
+ 
++ −
+ 
+ 
+ 
+ 
+7
+3
+8
+8
+15-04-2018
+
+RATIONAL NUMBERS  237
+UNIT 8
+1
+99
+33
+49
+5
+2
+120
+40
+60
+6
+
+
+=
+=
+=
++
+
+
+
+
+Therefore, three rational numbers between 4
+5
+and
+5
+6 are
+49
+97
+33
+,
+and
+60 120
+40
+Note: There can be many set of answers.
+ADDING AND SUBTRACTING WITH LIKE DENOMINATORS
+Words
+Numbers
+Formula
+To add or subtract
+rational numbers with
+the same denominator,
+add or subtract the
+numerators and keep
+the same denominator.
+1
+4
+1 (– 4)
+5
+5
+5
+−
++
+
+
++
+=
+
+
+
+
+               
+3
+3
+,or
+5
+5
+−
+−
+=
++
++
+=
+a
+b
+a
+b
+d
+d
+d
+Example11:
+Which of the following pairs represent equivalent rational
+numbers ?
+(i) 7
+28
+and
+12
+48
+(ii) 
+–2
+–16
+and
+–3
+24
+Solution:
+(i)
+7
+28
+and
+12
+48
+Now, first rational number is 7
+12 and it is already in the
+standard form because there is no common factor in
+7 and 12 other than 1.
+So, 7
+12 is in its standard form
+(a)
+Now, Consider 28
+48
+28 = 2 × 2 × 7
+48 = 2 × 2 × 2 × 2 × 3
+HCF = 2 × 2 = 4
+15-04-2018
+
+MATHEMATICS
+238    EXEMPLAR PROBLEMS
+Now, to reduce the rational numbers to its standard form,
+we divide the numerator and denominator by their HCF.
+First we take HCF of 28 and 48:
+Now, 
+÷
+=
+=
+÷
+28
+28
+4
+7
+48
+48
+4
+12
+ (b)
+From (a) and (b), we can say that the rational numbers
+7
+12 and 28
+48 are equivalent.
+(ii) 
+–2
+–16
+and
+–3
+24
+First we multiply the numerator and denominator of –2
+–3
+by (–1), we get
+–2
+(–2)
+(–1)
+2
+–3
+(–3)
+(–1)
+3
+×
+=
+=
+×
+ (a)
+Now it is in its standard form.
+Now, Consider 16
+24
+HCF of 16 and 24 is 2 × 2 × 2 = 8
+16 = 2 × 2 × 2 × 2
+24 = 2 × 2 × 2 × 3
+HCF = 2 × 2 × 2 = 8
+So, –16
+–16
+8
+–2
+24
+24
+8
+3
+÷
+=
+=
+÷
+ (b)
+From (a) and (b), we can say that the rational numbers
+–2
+–16
+and
+–3
+24 are not equivalent.
+Combining numbers or putting numbers together
+Taking away or finding out how far apart two numbers are
+Combining groups
+Splitting things into equal groups or finding how many
+equal groups you can make
+Action
+Operation
+Addition
+Subtraction
+Multiplication
+Division
+15-04-2018
+
+RATIONAL NUMBERS  239
+UNIT 8
+Example 12:
+Write four more rational numbers to complete the
+pattern:
+–1 –2
+–3
+,
+,
+3
+6
+9 , ______, ______, _______, _______.
+Solution:
+By observing the above pattern, we find that
+denominator is multiple of 3. So we will increase this
+pattern in this way.
+–2
+–1
+2
+–3
+–1
+3
+,
+6
+3
+2
+9
+3
+3
+×
+×
+=
+=
+×
+×
+, 
+–4
+–1
+4
+12
+3
+4
+×
+=
+×
+–1
+1
+–1 ,
+3
+1
+3
+×
+=
+×
+,
+–1
+4
+–4
+3
+4
+12
+×
+=
+×
+Thus, we observe a pattern in these numbers.
+So, the other numbers would be
+–1
+5
+–5
+–1
+6
+–6
+–1
+7
+–7
+,
+,
+3
+5
+15
+3
+6
+18
+3
+7
+21
+×
+×
+×
+=
+=
+=
+×
+×
+×
+ and 
+–1 × 8
+– 8
+=
+3 × 8
+24
+Example 13:
+Find the sum of 
+5
+– 4 6
+ and 
+3
+– 7 4
+.
+Solution:
+5
+3
+4
+7
+6
+4
+
+
+−
++ −
+
+
+
+
+= – 29
+6
++
+– 31
+4
+
+
+
+
+
+ = – 29
+6
+ + –31
+4
+DIVIDING RATIONAL NUMBERS IN FRACTION FORM
+Words
+Numbers
+Algebra
+To divide by a
+fraction, multiply by
+the reciprocal
+÷
+=
+×
+=
+1
+4
+1
+5
+5
+7
+5
+7
+4
+28
+a
+c
+a
+d
+ad
+b
+d
+b
+c
+bc
+÷
+=
+×
+=
+15-04-2018
+
+MATHEMATICS
+240    EXEMPLAR PROBLEMS
+= –29
+2
+–31
+3
+12
+12
+×
+×
++
+. [Since LCM of 6 and 4 is 12].
+–29
+2 – 31
+3
+12
+×
+×
+=
+–58 – 93
+12
+=
+–151
+12
+=
+So, the required sum is 
+–151
+12 .
+Example 14:
+Find the product of 
+3
+6
+–2
+ and 5
+4
+7 .
+Solution:
+3
+6
+–11
+41
+–2
+5
+4
+7
+4
+7
+×
+=
+×
+Now, product of two rational numbers
+= Product of numerators
+Product of denominators
+So, 
+3
+6
+–2
+5
+4
+7
+×
+= 
+×
+–11
+41
+4
+7
+ = –11
+41
+4
+7
+×
+×
+ = – 451
+28
+Think and Discuss
+1. Give an example of two denominators with no common factors.
+2. Tell if 
+
+
+−
+−−
+
+
+
+
+1
+3
+2
+2
+5
+16
+ is positive or negative. Explain.
+3. Explain how to add 
+2
+1
+2
+9
+5
+2
++
+, without first writing them as improper
+fractions.
+15-04-2018
+
+RATIONAL NUMBERS  241
+UNIT 8
+Example 15: Match column I to column II in the following:
+Column I
+           Column II
+(i)
+3
+3
+4
+4
+÷
+(a) –1
+(ii)
+1
+4
+2
+3
+÷
+(b) 
+–2
+3
+(iii)
+2
+(–1)
+3 ÷
+(c) 
+3
+2
+(iv)
+3
+1
+4
+2
+÷
+(d) 
+3
+8
+(v)
+–5
+5
+7
+7
+
+
+÷ 
+
+
+
+(e) 1
+Solution:
+(i)
+↔(e),   (ii) ↔(d),     (iii) ↔(b),    (iv)  ↔(c),  (v) ↔(a)
+Application on Problem Solving Strategy
+Example 16
+Find the reciprocal of 2
+5
+÷ –
+11
+55 .
+Solution :  
+   Understand and Explore the Problem
+•
+What are you trying to find?
+The reciprocal of the given number.
+   Plan a Strategy
+•
+You know the division of rational numbers and the meaning
+of reciprocal. Apply this knowledge to find the reciprocal.
+Think and Discuss
+1. Explain how you can be sure that a fraction is simplified.
+2. Give the sign of a rational number in which the numerator is negative
+and the denominator is negative.
+15-04-2018
+
+MATHEMATICS
+242    EXEMPLAR PROBLEMS
+(C) Exercise
+In each of the following questions 1 to 12, there are four options, out
+of which, only one is correct. Write the correct one.
+1.
+A rational number is  defined as a number that can be expressed in
+the form 
+p
+q , where p and  q are integers and
+(a)
+q = 0
+(b)
+q = 1
+(c)
+q ≠ 1
+(d) q ≠ 0
+   Solve
+•
+Given  expression = 
+−
+÷
+2
+5
+11
+55 = 2
+11 ×
+55
+–
+5
+5 = – 2
+•
+Now find out the reciprocal of – 2
+The reciprocal of – 2 is 
+1
+2
+−
+.
+    Revise
+•
+Multiply – 2 and 
+1
+2
+−
+ and check whether you get 1 or not.
+– 2 × 
+1
+2
+−
+ = 1
+Hence, our answer is correct, since we know that the product
+of a rational number with its reciprocal is always 1.
+Think and Discuss
+1. Can you find the reciprocal of 
+2
+5
+×
+11
+55 ?
+2. Can you compare this reciprocal with the orignal number?
+15-04-2018
+
+RATIONAL NUMBERS  243
+UNIT 8
+2. Which of the following rational numbers is positive?
+(a)
+–8
+7
+(b)  19
+–13
+(c)  –3
+–4
+(d) –21
+13
+3. Which of the following rational numbers is negative?
+(a)
+–3
+–
+7
+
+
+
+
+
+
+(b)
+–5
+–8
+(c)
+9
+8
+(d) 
+3
+–7
+4. In the standard form of a rational number, the common factor of
+numerator and denominator is always:
+(a)
+0
+(b)
+1
+(c)
+– 2
+(d) 2
+5. Which of the following rational numbers is equal to its reciprocal?
+(a)
+1
+(b)
+2
+(c)
+1
+2
+(d) 0
+6. The reciproal of 1
+2 is
+(a)
+3
+(b)
+2
+(c)
+– 1
+(d) 0
+7.
+The standard form of 
+–48
+60 is
+(a)
+48
+60
+(b)
+–60
+48
+(c)
+4
+5
+−
+(d) 
+4
+5
+−
+−
+Number
+Reciprocal
+Product
+3
+4
+4
+3
+
+=
+
+
+
+
+3
+4
+1
+4
+3
+−5
+12
+12
+5
+−
+5
+12
+–
+1
+12
+5
+
+
+−
+=
+
+
+
+
+1
+6
+1
+6
+1
+6
+
+=
+
+
+
+
+6
+15-04-2018
+
+MATHEMATICS
+244    EXEMPLAR PROBLEMS
+8.
+Which of the following is equivalent to 4
+5 ?
+(a)
+5
+4
+(b)
+16
+25
+(c)
+16
+20
+(d) 15
+25
+9.
+How many rational numbers are there between two rational
+numbers?
+(a)
+1
+(b)
+0
+(c)
+unlimited
+(d) 100
+10.
+In the standard form of a rational number, the denominator is
+always a
+(a)
+0
+(b)  negative integer
+(c)
+positive integer
+(d)  1
+11.
+To reduce a rational number to its standard form, we divide its
+numerator and denominator by their
+(a)
+LCM
+(b)
+HCF
+(c)
+product
+(d) multiple
+12.
+Which is greater number in the following:
+(a)
+–1
+2
+(b)
+0
+(c)
+1
+2
+(d) – 2
+RULES FOR MULTIPYING TWO RATIONAL NUMBERS
+If the signs of the factors are the same, the product is positive.
+(+) . (+) = (+) or (–) . (–) = (+)
+If the signs of the factors are different, the product is negative
+(+) . (–) = (–) or (–) . (+) = (–)
+In Questions 13 to 46, fill in the blanks to make the statements true.
+13.
+3
+–8
+ is a ______ rational number.
+14.
+1 is a ______ rational number.
+15-04-2018
+
+RATIONAL NUMBERS  245
+UNIT 8
+15. The standard form of –8
+–36 is ______.
+16. The standard form of 18
+–24
+ is ______.
+17. On a number line, –1
+2
+ is to the ______ of zero (0).
+18. On a number line, 4
+3
+  is to the ______ of zero (0).
+19.
+1
+– 2
+ is ______ than 1
+5
+.
+20.
+3
+– 5
+ is ______ than 0.
+21.
+–16
+24
+ and 
+20
+–16
+represent ______ rational numbers.
+22.
+–27
+45
+ and –3
+5
+ represent ______ rational numbers.
+23. Additive inverse of 2
+3
+ is ______.
+24.
+–3
+2
+5
+5
++
+= ______.
+25.
+–5
+–1
+6
+6
++
+= ______.
+26.
+–2
+3
+3
+4
+
+
+× 
+
+
+
+ = ______.
+27.
+–3
+–5
+5
+3
+
+
+× 
+
+
+
+ =______.
+28.
+=
+–6
+7
+42
+29.
+=
+1
+6
+2
+30.
+–2
+7
+–
+9
+9
+= _______.
+15-04-2018
+
+MATHEMATICS
+246    EXEMPLAR PROBLEMS
+In questions 31 to 35, fill in the boxes with the correct symbol >,< or =.
+31.
+7
+8
+– 8
+9
+
+32.
+3
+–5
+7
+6
+
+33.
+5
+8
+6
+4
+
+34.
+–9
+4
+7
+–7
+
+35.
+8
+2
+8
+2
+
+36.
+The reciprocal of ______ does not exist.
+37.
+The reciprocal of 1 is ______.
+38.
+–7
+–3
+3
+7
+
+
+÷ 
+
+
+
+= ______.
+39.
+–5
+0
+6
+
+
+÷ 
+
+
+
+ = ______.
+40.
+–5
+0
+6
+
+
+× 
+
+
+ = ______.
+41.
+______ × –2
+1
+5
+
+=
+
+
+
+
+.
+42.
+The standard form of rational number –1 is ______.
+43.
+If m is a common divisor of a and b, then a
+b = ____
+a
+m
+÷
+44.
+If p and q are positive integers, then p
+q is a ______ rational number
+and –
+p
+q is a ______ rational number.
+45.
+Two rational numbers are said to be equivalent or equal, if they have
+the same ______ form.
+46.
+If p
+q is a rational number, then q cannot be ______.
+15-04-2018
+
+RATIONAL NUMBERS  247
+UNIT 8
+State whether the statements given in question 47 to 65 are True or
+False.
+47. Every natural number is a rational number but every rational number
+need not be a natural number.
+48. Zero is a rational number.
+49. Every integer is a rational number but every rational number need
+not be an integer.
+50. Every negative integer is not a negative rational number.
+51. If p
+q is a rational number and m is a non-zero integer, then
+p
+q = p
+m
+q
+m
+×
+×
+52. If p
+q is a rational number and m is  a non-zero common divisor of
+p and q, then p
+q = p
+m
+q
+m
+÷
+÷
+.
+53. In a rational number, denominator always has to be a non-zero inte-
+ger.
+54. If p
+q is a rational number and m is a non-zero integer, then p
+m
+q
+m
+×
+×
+ is
+a rational number not equivalent to p
+q .
+55. Sum of two rational numbers is always a rational number.
+56. All decimal numbers are also rational numbers.
+57. The quotient of two rationals is always a rational number.
+58. Every fraction is a rational number.
+59. Two rationals with different numerators can never be equal.
+60. 8 can be written as a rational number with any integer as denomi-
+nator.
+61.
+4
+6
+ is equivalent to 2
+3 .
+62. The rational number –3
+4
+ lies to the right of zero on the number line.
+63. The rational numbers –12
+–5
+and –7
+17
+are on the opposite sides of zero
+on the number line.
+15-04-2018
+
+MATHEMATICS
+248    EXEMPLAR PROBLEMS
+64.
+Every rational number is a whole number.
+65.
+Zero is the smallest rational number.
+66.
+Match the following:
+Column I
+Column II
+(i)
+a
+a
+b
+b
+÷
+(a)  –a
+b
+(ii)
+a
+c
+b
+d
+÷
+(b)  –1
+(iii)
+(–1)
+a
+b ÷
+(c)  1
+(iv)
+–
+a
+a
+b
+b
+÷
+(d)  bc
+ad
+(v)
+b
+d
+a
+c
+
+
+÷ 
+
+
+
+(e)  ad
+bc
+67.
+Write each of the following rational numbers with positive denomi-
+nators: 5
+–8 , 15
+–28 , –17
+–13 .
+68.
+Express 3
+4
+ as a rational number with denominator:
+(i)
+36
+(ii)  – 80
+69.
+Reduce each of the following rational numbers in its lowest form:
+(i) – 60
+72
+(ii) 
+91
+– 364
+70.
+Express each of the following rational numbers in its standard form:
+(i) –12
+– 30
+(ii) 14
+– 49
+(iii) –15
+35
+(iv) 299
+–161
+71.
+Are the rational numbers –8
+28
+ and 32
+–112
+ equivalent? Give reason.
+72.
+Arrange the rational numbers –7
+5
+2
+–1 –3
+,
+,
+,
+,
+10 –8 –3
+4
+5
+  in ascending order.
+73.
+Represent the following rational numbers on a number line:
+3 –7 22
+,
+,
+8
+3
+–6
+.
+15-04-2018
+
+RATIONAL NUMBERS  249
+UNIT 8
+74. If  –5
+7 = 28
+x , find the value of x.
+75. Give three rational numbers equivalent to:
+(i)
+–3
+4
+(ii)
+7
+11
+76. Write the next three rational numbers to complete the pattern:
+(i)
+4
+5
+−
+, 8
+–10 , 12
+–15 , 16
+–20 , ______, ______,______.
+(ii)
+–8 –16 –24 –32
+,
+,
+,
+7
+14
+21
+28
+, ______, ______, ______.
+77. List four rational numbers between 5
+7 and 7
+8 .
+78. Find the sum of
+(i)
+8
+13 and 3
+11
+(ii)
+7
+3 and –4
+3
+79. Solve:
+(i)
+29
+30
+–
+4
+7
+(ii)
+5
+–8
+–
+13
+26
+80. Find the product of:
+(i)
+–4
+5 and –5
+12
+ (ii)
+–22
+11 and –21
+11
+81. Simplify:
+(i)
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+13
+–14
+13
+–7
+34
+–13
+×
++
+×
++
+×
+11
+5
+11
+5
+5
+11
+        (ii)  6
+3
+1
+3
+×
+–
+×
+5
+7
+5
+7
+82. Simplify:
+(i)
+3
+21
+7
+–55
+
+
+÷ 
+
+
+
+(ii)
+1
+1
+– 2
+
+
+÷ 
+
+
+
+83. Which is greater in the following?
+(i)
+3 7
+,
+4 8
+(ii)  
+5
+1
+–3
+,3
+7
+9
+84. Write a rational number in which the numerator is less than
+‘–7 × 11’ and the denominator is greater than ‘12 + 4’.
+85. If x = 1
+10 and y = –3
+8 , then
+evaluate x + y, x – y, x × y and x ÷ y.
+15-04-2018
+
+MATHEMATICS
+250    EXEMPLAR PROBLEMS
+86.
+Find the reciprocal of the following:
+(i)
+1
+1
+1
+6
+2
+4
+2
+
+
+
+
++
+×
+×
+
+
+
+
+
+
+
+
+(ii) 20
+4
+51
+91
+×
+(iii) 3
+–4
+13
+65
+÷
+(iv) 
+12
+2
+–
+–5
+–3
+15
+9
+
+
+
+
+×
+×
+
+
+
+
+
+
+
+
+87.
+Complete the following table by finding the sums:
+1
+4
+5
+9
+11
+6
+2
+3
+5
+39
+4
+44
+1
+3
+−
++
+−
+−
+−
+−
+88.
+Write each of the following numbers in the form 
+p
+q , where p and q
+are integers:
+(a)
+six-eighths
+(b) three and half
+(c)
+opposite of 1
+(d) one-fourth
+(e)
+zero
+(f)
+opposite of three-fifths
+89.
+If p = m × t and q = n × t, then p
+q =
+90.
+Given that 
+p
+q and r
+s are two rational numbers with different
+denominators and both of them are in standard form. To compare
+these rational numbers we say that:
+(a)
+<
+, if p × s < r × q
+15-04-2018
+
+RATIONAL NUMBERS  251
+UNIT 8
+(b)
+p
+q = r
+s , if ________  =   _______
+(c)
+>
+, if p × s > r × q
+91. In each of the following cases, write the rational number whose
+numerator and denominator are respectively as under:
+(a)
+5 – 39 and 54 – 6
+(b) (–4) × 6 and 8 ÷ 2
+(c)
+35 ÷ (–7) and 35 –18
+(d) 25 + 15 and 81 ÷ 40
+92. Write the following as rational numbers in their standard forms:
+(a)
+35%
+(b) 1.2
+(c) 
+3
+–6 7
+(d) 240 ÷ (– 840)
+(e)  115 ÷ 207
+93. Find a rational number exactly halfway between:
+(a) 1
+1
+and
+3
+3
+−
+(b) 1
+1
+and
+6
+9
+(c) 
+5
+7
+and
+13
+9
+−
+−
+ (d) 1
+1
+and
+15
+12
+94. Taking 
+4
+5
+7
+,
+and
+,find :
+9
+12
+18
+x
+y
+z
+−
+=
+=
+=
+(a)
+the rational number which when added to x gives y.
+(b) the rational number which subtracted from y gives z.
+(c)
+the rational number which when added to z gives us x.
+(d) the rational number which when multiplied by y to get x.
+(e)
+the reciprocal of x + y.
+(f)
+the sum of reciprocals of x and y.
+(g)
+(x ÷ y) × z
+(h) (x – y) + z
+(i)
+x + (y + z)
+(j)
+x ÷ (y ÷ z)
+(k) x – (y + z)
+95. What should be added to –1
+2 to obtain the nearest natural number?
+96. What should be subtracted from –2
+3 to obtain the nearest integer?
+97. What should be multiplied with –5
+8 to obtain the nearest integer?
+98. What should be divided by 1
+2 to obtain the greatest negative integer?
+15-04-2018
+
+MATHEMATICS
+252    EXEMPLAR PROBLEMS
+99.
+From a rope 68 m long, pieces of equal size are cut. If length of one
+piece is 
+1
+4 4 m, find the number of such pieces.
+100. If 12 shirts of equal size can be prepared from 27m cloth, what is
+length of cloth required for each shirt?
+101. Insert 3 equivalent rational numbers between
+(i) –1
+1
+and
+2
+5
+(ii) 0 and –10
+102. Put the (√), wherever applicable
+Number
+Natural
+Whole
+Integer
+Fraction
+Rational
+Number
+Number
+Number
+(a) – 114
+(b) 19
+27
+(c) 623
+1
+(d) 
+3
+–19 4
+(e) 73
+71
+(f) 0
+103.
+‘a’ and ‘b’ are two different numbers taken from the numbers 1 – 50.
+What is the largest value that a
+b
+a
+b
+−
++
+ can have? What is the largest
+value that a
+b
+a
+b
++
+−
+ can have?
+104.
+150 students are studying English, Maths or both. 62 per cent of
+the students are studying English and 68 per cent are studying
+Maths. How many students are studying both?
+15-04-2018
+
+RATIONAL NUMBERS  253
+UNIT 8
+105. A body floats 2
+9 of its volume above the surface. What is the ratio of
+the body submerged volume to its exposed volume? Re-write it as a
+rational number.
+Find the odd one out of the following and give reason.
+106. (a)
+4
+3
+3
+4
+×
+(b)
+3
+2
+2
+3
+−
+−
+×
+(c)
+1
+2
+2
+×
+(d)
+1
+3
+3
+1
+−×
+107. (a)
+4
+9
+−
+(b)
+16
+36
+−
+(c)
+−
+−
+20
+45
+(d)
+28
+63
+−
+108. (a)
+4
+3
+−
+(b)
+7
+6
+−
+(c)
+10
+3
+−
+(d)
+−8
+7
+109.
+(a)
+−3
+7
+(b)
+9
+15
+−
+(c)
+24
+20
++
+(d)
+35
+25
++
+110. What’s the Error? Chhaya simplified a rational number in this
+manner 25
+5
+30
+6
+−
+−
+=
+−
+. What error did the student make?
+15-04-2018
+
+MATHEMATICS
+254    EXEMPLAR PROBLEMS
+(D) Applications
+1.
+Moving from start to finish by going from smaller to bigger rational
+numbers.
+Start
+  
+2.
+Replace ‘*’ by inserting an appropriate rational number between the
+given rational numbers.
+15-04-2018
+
+RATIONAL NUMBERS  255
+UNIT 8
+3. Three monkeys are climbing upstairs. They can only move ahead if
+they eat a banana with the common factor of their numerator and
+denominator on it. Which of the three monkeys will be able to reach
+till the end?
+4. Crossword Puzzle
+Solve the given crossword and then fill up the given boxes. Clues are given
+below for across as well as downward filling. Also, for across and down
+clues. clue number is written at the corner of boxes. Answers of clues have
+to be filled in their respective boxes.
+Down 1:
+2
+5
+and
+3
+4
+−
+ are 
+ numbers.
+Down 2:
+The  
+ inverse of 
+is
+a
+a
+f
+f
+−
+.
+Down 3:
+The addition and multiplication of whole numbers, integers
+and rational numbers is 
+Down 4:
+Since, 1
+0 is not defined, hence 0 has no 
+ .
+15-04-2018
+
+MATHEMATICS
+256    EXEMPLAR PROBLEMS
+Down 5:
+Reciprocal is also known as multiplicative 
+.
+Down 6 :
+The number line extends 
+ on both the sides.
+Down 7:
+The 
+ of two integers may not lead to the formation
+of another integer.
+Down 8:
+The multiplication of a number by its reciprocal gives 
+.
+Across 1:
+There are 
+ rational numbers between two integers.
+Across 2:
+The multiplication of rational numbers is 
+commutative and 
+.
+Across 3:
+The addition and 
+ of two whole numbers lead to
+the formation of another whole number.
+Across 4:
+All the positive integers excluding 0 are known as
+ numbers.
+Across 5:
+For any rational number a; a ÷ 0 is 
+.
+Across 6:
+Rational numbers can be represented on a 
+ line.
+15-04-2018

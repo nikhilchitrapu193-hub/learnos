@@ -1,0 +1,3529 @@
+5.1 Overview
+We know that the square of a real number is always non-negative e.g. (4)2 = 16 and
+(– 4)2 = 16. Therefore, square root of 16 is ± 4. What about the square root of a
+negative number? It is clear that a negative number can not have a real square root. So
+we need to extend the system of real numbers to a system in which we can find out the
+square roots of negative numbers. Euler (1707 - 1783) was the first mathematician to
+introduce the symbol i (iota) for positive square root of – 1 i.e., i = 
+1
+−.
+5.1.1  Imaginary numbers
+Square root of a negative number is called an imaginary number., for example,
+9
+1 9
+−=
+−
+ = i3,
+7
+1 7
+7
+−
+=
+−
+=i
+5.1.2 Integral powers of i
+i = 
+1
+−, i 2 = – 1, i 3 = i 2 i  = – i , i 4 = (i 2)2 = (–1)2 = 1.
+To compute in for n > 4, we divide n by 4 and write it in the form n = 4m + r, where m is
+quotient and r is remainder (0 ≤ r ≤ 4)
+Hence
+in = i4m+r = (i4)m . (i)r = (1)m (i)r = ir
+For example,
+(i)39 = i 4 × 9 + 3 = (i4)9 . (i)3 = i3 = – i
+and
+(i)–435 = i – (4 × 108 + 3) = (i)– (4 × 108) . (i)– 3
+=
+4 108
+3
+4
+1
+1
+.
+( )
+( )
+( )
+=
+=
+i
+i
+i
+i
+i
+(i)
+If a and b are positive real numbers, then
+1
+1
+−×
+−
+=
+−
+×
+−
+=
+×
+= −
+a
+b
+a
+b
+i a
+i
+b
+ab
+(ii)
+.
+a
+b
+ab
+=
+ if a and b are positive or at least one of them is negative or
+zero. However, 
+a
+b
+ab
+≠
+if a and b, both are negative.
+Chapter 5
+COMPLEX NUMBERS AND
+QUADRATIC EQUATIONS
+2025-26
+
+74   EXEMPLAR PROBLEMS – MATHEMATICS
+5.1.3 Complex numbers
+(a)
+A number which can be written in the form a + ib, where a, b are real numbers
+and i = 
+1
+− is called a complex number.
+(b)
+If z = a + ib is the complex number, then a and b are called real and imaginary
+parts, respectively, of the complex number and written as Re (z) = a, Im (z) = b.
+(c)
+Order relations “greater than” and “less than” are not defined for complex
+numbers.
+(d)
+If the imaginary part of a complex number is zero, then the complex number is
+known as purely real number and if real part is zero, then it is called
+purely imaginary number, for example, 2 is a purely real number because its
+imaginary part is zero and 3i is a purely imaginary number because its real part
+is zero.
+5.1.4 Algebra of complex numbers
+(a)
+Two complex numbers z1 = a + ib and z2 = c + id are said to be equal if
+a = c and b = d.
+(b)
+Let z1 = a + ib and z2 = c + id be two complex numbers then
+z1 + z2 = (a + c) + i (b + d).
+5.1.5 Addition of complex numbers satisfies the following properties
+1.
+As the sum of two complex numbers is again a complex number, the set of
+complex numbers is closed with respect to addition.
+2.
+Addition of complex numbers is commutative, i.e., z1 + z2 =  z2 + z1
+3.
+Addition of complex numbers is associative, i.e., (z1 + z2) + z3 =  z1 + (z2 + z3)
+4.
+For any complex number z = x + i y, there exist 0, i.e., (0 + 0i) complex number
+such that z + 0 = 0 + z = z, known as identity element for addition.
+5.
+For any complex number z = x + iy, there always exists a number – z = – a – ib
+such that z + (– z) = (– z) + z = 0 and is known as the additive inverse of z.
+5.1.6 Multiplication of complex numbers
+Let z1 = a + ib and z2 = c + id, be two complex numbers. Then
+z1 . z2 = (a + ib) (c + id) = (ac – bd) + i (ad + bc)
+1.
+As the product of two complex numbers is a complex number, the set of complex
+numbers is closed with respect to multiplication.
+2.
+Multiplication of complex numbers is commutative, i.e., z1.z2 = z2.z1
+3.
+Multiplication of complex numbers is associative, i.e., (z1.z2) . z3 = z1 . (z2.z3)
+2025-26
+
+COMPLEX NUMBERS AND QUADRATIC EQUATIONS    75
+4.
+For any complex number z = x + iy, there exists a complex number 1, i.e., (1 + 0i)
+such that
+z . 1 = 1 . z = z, known as identity element for multiplication.
+5.
+For any non zero complex number z = x + i y, there exists a complex number 1
+z
+such that 
+1
+1
+1
+⋅
+=
+⋅
+=
+z
+z
+z
+z
+, i.e., multiplicative inverse of a + ib = 
+2
+2
+1
+−
+=
++
++
+a ib
+a ib
+a
+b .
+6.
+For any three complex numbers z1, z2 and z3 ,
+z1 . (z2 + z3) = z1 . z2 + z1 . z3
+and
+(z1 + z2) . z3 = z1 . z3 + z2 . z3
+i.e., for complex numbers multiplication is distributive over addition.
+5.1.7 Let z1 = a + ib and z2( ≠ 0) = c + id. Then
+z1 ÷  z2 = 
+1
+2
+z
+z =
++
++
+a ib
+c id =
+2
+2
+2
+2
+(
+)
+(
+)
++
+−
++
++
++
+ac bd
+bc ad
+i
+c
+d
+c
+d
+5.1.8 Conjugate of a complex number
+Let z = a + ib be a complex number. Then a complex number obtained by changing the
+sign of imaginary part of the complex number is called the conjugate of z and it is denoted
+by z , i.e., z = a – ib.
+Note that additive inverse of z is – a – ib but conjugate of z is a – ib.
+We have :
+1.
+( )=
+z
+z
+2.
+z + z = 2 Re (z) , z – z = 2 i Im(z)
+3.
+z = z , if z is purely real.
+4.
+z + z = 0 ⇔  z is purely imaginary
+5.
+z . z = {Re (z)}2 + {Im (z)}2 .
+6.
+1
+2
+1
+2
+1
+2
+1
+2
+(
+)
+, (
+)
+–
++
+=
++
+−
+=
+z
+z
+z
+z
+z
+z
+z
+z
+7.
+1
+1
+1
+2
+1
+2
+2
+2
+2
+( )
+(
+.
+)
+( ) (
+),
+(
+0)
+(
+)
+z
+z
+z z
+z
+z
+z
+z
+z
+ 
+=
+=
+≠
+  
+5.1.9  Modulus of a complex number
+Let z = a + ib be a complex number. Then the positive square root of the sum of square
+of real part and square of imaginary part is called modulus (absolute value) of z and it
+is denoted by z i.e.,
+2
+2
+=
++
+z
+a
+b
+
+
+
+
+
+
+2025-26
+
+76   EXEMPLAR PROBLEMS – MATHEMATICS
+In the set of complex numbers z1 > z2 or z1 < z2 are meaningless but
+1
+2
+1
+2
+or
+>
+<
+z
+z
+z
+z
+are meaningful because 
+1z and 
+2z
+are real numbers.
+5.1.10 Properties of modulus of a complex number
+1.
+z = 0  ⇔  z = 0 i.e., Re (z) = 0 and Im (z) = 0
+2.
+z = z = −z
+3.
+– z  ≤  Re (z) ≤z and  – z ≤Im (z) ≤z
+4.
+z z =
+2
+z , 
+2
+2 =
+z
+z
+5.
+1
+1
+1
+2
+1
+2
+2
+2
+2
+.
+,
+(
+0)
+=
+=
+≠
+z
+z
+z z
+z
+z
+z
+z
+z
+6.
+2
+2
+2
+1
+2
+1
+2
+1
+2
+2Re (
+)
++
+=
++
++
+z
+z
+z
+z
+z z
+7.
+2
+2
+2
+1
+2
+1
+2
+1
+2
+2Re (
+)
+−
+=
++
+−
+z
+z
+z
+z
+z z
+8.
+1
+2
+1
+2
++
+≤
++
+z
+z
+z
+z
+9.
+1
+2
+1
+2
+−
+≥
+−
+z
+z
+z
+z
+10.
+2
+2
+2
+2
+2
+2
+1
+2
+1
+2
+1
+2
+(
+) (
+)
+−
++
++
+=
++
++
+az
+bz
+bz
+az
+a
+b
+z
+z
+In particular:
+2
+2
+2
+2
+1
+2
+1
+2
+1
+2
+2 (
+)
+−
++
++
+=
++
+z
+z
+z
+z
+z
+z
+11.
+As stated earlier multiplicative inverse (reciprocal) of a complex number
+z = a + ib (≠ 0) is
+1
+z =
+2
+2
+−
++
+a ib
+a
+b = 
+2
+z
+z
+5.2  Argand Plane
+A complex number z = a + ib can be represented by a unique point P (a, b) in the
+cartesian plane referred to a pair of rectangular axes. The complex number 0 + 0i
+represent the origin 0 ( 0, 0). A purely real number a,  i.e., (a + 0i) is represented by the
+point (a, 0) on x - axis. Therefore,  x-axis is called real axis. A purely imaginary number
+2025-26
+
+COMPLEX NUMBERS AND QUADRATIC EQUATIONS    77
+ib, i.e., (0 + ib) is represented by the point (0, b) on y-axis. Therefore, y-axis is called
+imaginary axis.
+Similarly, the representation of complex numbers as points in the plane is known as
+Argand diagram. The plane representing complex numbers as points is called complex
+plane or Argand plane or Gaussian plane.
+If two complex numbers z1 and z2 be represented by the points P and Q in the complex
+plane, then
+1
+2
+−
+z
+z
+ = PQ
+5.2.1 Polar form of a complex number
+Let P be a point representing a non-zero complex number z = a + ib in the
+Argand plane. If OP makes an angle θ with the positive direction of x-axis,
+then z = r (cosθ + isinθ) is called the polar form of the complex number, where
+r = z = 
+2
+2
++
+a
+b and tanθ = b
+a . Here θ is called argument or amplitude of z and we
+write it as arg (z) = θ.
+The unique value of θ such that – π ≤ θ ≤ π is called the principal argument.
+arg (z1 . z2) = arg (z1) + arg (z2)
+arg 
+1
+2
+
+
+
+
+
+
+z
+z
+ = arg (z1) – arg (z2)
+5.2.2  Solution of a quadratic equation
+The equations ax2 + bx + c = 0, where a, b and c are numbers (real or complex, a ≠ 0)
+is called the general quadratic equation in variable x. The values of the variable satisfying
+the given equation are called roots of the equation.
+The quadratic equation ax2 + bx + c = 0 with real coefficients has two roots given
+by – +
+D
+– –
+D
+and
+2
+2
+b
+b
+a
+a
+, where D = b2 – 4ac, called the discriminant of  the equation.
+A Notes
+1.
+When D = 0, roots of the quadratic equation are real and equal. When D > 0,
+roots are real and unequal.
+Further, if a, b, c ∈ Q and D is a perfect square, then the roots of the equation
+are rational and unequal, and if a, b, c ∈Q and D is not a perfect square, then
+the roots are irrational and occur in pair.
+2025-26
+
+78   EXEMPLAR PROBLEMS – MATHEMATICS
+When D < 0, roots of the quadratic equation are non real (or complex).
+2.
+Let α, β be the roots of the quadratic equation ax2 + bx + c = 0, then sum of
+the roots
+(α + β) =
+b
+a
+−
+ and the product of the roots ( α . β) = c
+a .
+3.
+Let S and P be the sum of roots and product of roots, respectively, of a quadratic
+equation. Then the quadratic equation is given by x2 – Sx + P = 0.
+5.2  Solved Exmaples
+Short Answer Type
+Example 1 Evaluate : (1 + i)6 + (1 – i)3
+Solution (1 + i)6 = {(1 + i)2}3 = (1 + i2 + 2i)3 = (1 – 1 + 2i)3 = 8 i3 = – 8i
+and
+(1 – i)3 = 1 – i3 – 3i + 3i2 = 1 +  i – 3i – 3 = – 2 – 2i
+Therefore,
+(1 + i)6 + (1 – i)3 = – 8i – 2 – 2i = – 2 – 10i
+Example 2 If 
+1
+3
+(
+)
++
+x iy
+ = a + ib, where x, y, a, b ∈ R, show that 
+−
+x
+y
+a
+b = – 2 (a2 + b2)
+Solution 
+1
+3
+(
+)
++
+x iy
+ =  a + ib
+⇒
+x + iy = (a + ib)3
+i.e.,
+x + iy = a3 + i3 b3 + 3iab (a + ib)
+= a3 – ib3 + i3a2b – 3ab2
+= a3 – 3ab2  + i  (3a2b –  b3)
+⇒
+x =  a3  – 3ab2 and y = 3a2b – b3
+Thus
+x
+a = a2  – 3b2 and y
+b =  3a2 – b2
+So,
+x
+y
+a
+b
+−
+= a2 – 3b2 – 3a2 + b2  = – 2 a2 – 2b2 = – 2 (a2 + b2).
+Example 3 Solve the equation z2 = z , where z = x + iy
+Solution z2 = z    ⇒   x2 –  y2  + i2xy =  x – iy
+Therefore,   x2 –  y2  =  x       ... (1)       and       2xy = – y       ... (2)
+2025-26
+
+COMPLEX NUMBERS AND QUADRATIC EQUATIONS    79
+From  (2), we have  y = 0 or x = 
+1
+2
+−
+When y = 0, from (1), we get x2 – x = 0,   i.e., x = 0 or x = 1.
+When x = 
+1
+2
+−
+, from (1), we get y2 = 1
+1
+4
+2
++
+or  y2 = 3
+4 ,  i.e.,  y = 
+3
+2
+±
+.
+Hence, the solutions of the given equation are
+0 + i0, 1 + i0, 
+1
+2
+−
++ i
+3
+2 , 
+1
+3
+2
+2
+i
+−
+−
+.
+Example 4  If the imaginary part of 2
+1
+1
++
++
+z
+iz
+ is – 2, then show that the locus of the point
+representing z in the argand plane is a straight line.
+Solution  Let z = x + iy . Then
+2
+1
+1
++
++
+z
+iz
+ = 2(
+) 1
+(2
+1)
+2
+(
+) 1
+(1
+)
++
++
++
++
+=
++
++
+−
++
+x iy
+x
+i y
+i x iy
+y
+ix
+= {(2
+1)
+2 }
+{(1
+)
+}
+{(1
+)
+}
+{(1
+)
+}
++
++
+−
+−
+×
+−
++
+−
+−
+x
+i y
+y
+ix
+y
+ix
+y
+ix
+=
+2
+2
+2
+2
+(2
+1
+)
+(2
+2
+2
+)
+1
+2
++ −
++
+−
+−
+−
++
+−
++
+x
+y
+i
+y
+y
+x
+x
+y
+y
+x
+Thus
+2
+2
+2
+2
+2
+1
+2
+2
+2
+Im
+1
+1
+2
+
+
++
+−
+−
+−
+=
+
+
++
++
+−
++
+
+
+z
+y
+y
+x
+x
+iz
+y
+y
+x
+But
+Im 2
+1
+1
+
+
++
+
+
++
+
+
+z
+iz
+=  – 2
+(Given)
+So
+2
+2
+2
+2
+2
+2
+2
+2
+1
+2
+−
+−
+−
+=−
++
+−
++
+y
+y
+x
+x
+y
+y
+x
+⇒
+2y – 2y2 – 2x2 – x = – 2 – 2y2 + 4y – 2x2
+i.e.,
+x + 2y – 2 = 0, which is the equation of a line.
+Example 5  If 
+2
+2 1
+1
+−
+=
++
+z
+z
+, then show that z lies on imaginary axis.
+Solution  Let z = x + iy. Then  | z2 – 1 | = | z |2
+ + 1
+2025-26
+
+80   EXEMPLAR PROBLEMS – MATHEMATICS
+⇒
+2
+2
+2 1
+2
+1
+−
+−+
+=
++
++
+x
+y
+i xy
+x
+iy
+⇒
+(x2 – y2 –1)2 + 4x2y2 = (x2 + y2 + 1)2
+⇒
+4x2 = 0
+i.e.,
+   x = 0
+Hence z lies on y-axis.
+Example 6  Let z1 and z2 be two complex numbers such that
+1
+2
+0
++
+=
+z
+i z
+ and
+arg (z1 z2) = π. Then find arg (z1).
+Solution  Given that 
+1
+2
+0
++
+=
+z
+i z
+⇒
+z1 = i z2 ,  i.e.,  z2 = – i z1
+Thus
+arg (z1 z2) = arg z1 + arg (– i z1) = π
+⇒
+arg 
+2
+1
+(–
+)
+i z
+= π
+⇒
+arg (– i )  + arg 
+2
+1
+(
+)
+z
+ = π
+⇒
+arg (– i )  + 2 arg (z1) = π
+⇒
+2
+−π + 2 arg (z1) = π
+⇒
+arg (z1) = 3
+4
+π
+Example 7  Let z1 and z2 be two complex numbers such that
+1
+2
+1
+2
++
+=
++
+z
+z
+z
+z .
+Then show that arg (z1) – arg (z2) = 0.
+Solution  Let z1 = r1 (cosθ1 + i sin θ1) and z2 = r2 (cosθ2 + i sin θ2)
+where
+r1 =
+1z , arg 
+1
+(
+)
+z
+= θ1, r2 = 
+2z , arg (z2) = θ2.
+We have,
+1
+2
++
+z
+z
+ =
+1
+2
++
+z
+z
+=
+1
+1
+2
+2
+2
+2
+1
+2
+(cos
+cos
+)
+(cos
+sin
+)
+θ +
+θ
++
+θ +
+θ
+=
++
+r
+r
+r
+r
+=
+2
+2
+2
+1
+2
+1 2
+1
+2
+1
+2
+2
+cos(
+) (
+)
++
++
+θ −θ
+=
++
+r
+r
+r r
+r
+r
+ ⇒cos (θ1 – θ2 ) =1
+⇒θ1 – θ2 i.e. arg z1 = arg z2
+Example 8  If z1, z2, z3 are complex numbers such that
+1
+2
+3
+1
+2
+3
+1
+1
+1
+1
+=
+=
+=
++
++
+=
+z
+z
+z
+z
+z
+z
+, then find the value of 
+1
+2
+3
++
++
+z
+z
+z .
+Solution  
+1
+2
+3
+1
+=
+=
+=
+z
+z
+z
+2025-26
+
+COMPLEX NUMBERS AND QUADRATIC EQUATIONS    81
+⇒
+2
+2
+2
+1
+2
+3
+1
+=
+=
+=
+z
+z
+z
+⇒
+1
+1
+2
+2
+3
+3
+1
+=
+=
+=
+z z
+z z
+z z
+⇒
+1
+2
+3
+1
+2
+3
+1
+1
+1
+,
+,
+=
+=
+=
+z
+z
+z
+z
+z
+z
+Given that
+1
+2
+3
+1
+1
+1
+1
++
++
+=
+z
+z
+z
+⇒
+1
+2
+3
+1
++
++
+=
+z
+z
+z
+, i.e.,
+1
+2
+3
+1
++
++
+=
+z
+z
+z
+⇒
+1
+2
+3
+1
++
++
+=
+z
+z
+z
+Example 9  If a complex number z lies in the interior or on the boundary of a circle of
+radius 3 units and centre (– 4, 0), find the greatest and least values of 
+1
++
+z
+.
+Solution  Distance of the point representing z from the centre of the circle is
+( 4
+0)
+4
+−−+
+=
++
+z
+i
+z
+.
+According to given condition 
+4
+3
++
+≤
+z
+.
+Now 
+1
+4 – 3
+4
+3
++
+=
++
+≤
++
++ −
+z
+z
+z
+3 3 6
+≤+ =
+Therefore, greatest value of |z + 1| is 6.
+Since least value of the modulus of a complex number is zero, the least value of
+1
+0
++
+=
+z
+.
+Example 10  Locate the points for which 3
+4
+<
+<
+z
+Solution  
+4
+<
+
+z
+ x2 + y2 < 16 which is the interior of circle with centre at origin and
+radius 4 units, and 
+3
+>
+
+z
+ x2 + y2 > 9 which is exterior of circle with centre at origin
+and radius 3 units. Hence 3 < z < 4 is the portion between two circles x2 + y2 = 9 and
+x2 + y2 = 16.
+Example 11  Find the value of 2x4 + 5x3 + 7x2 – x + 41, when x = – 2 –
+3 i
+Solution  x + 2 = –
+3 i  ⇒  x2 + 4x + 7 = 0
+Therefore
+2x4 + 5x3 + 7x2 – x + 41 = (x2 + 4x + 7) (2x2 – 3x + 5) + 6
+= 0 × (2x2 – 3x + 5) + 6 = 6.
+2025-26
+
+82   EXEMPLAR PROBLEMS – MATHEMATICS
+Example 12  Find the value of P such that the difference of the roots of the equation
+x2 – Px + 8 = 0 is 2.
+Solution  Let α, β be the roots of the equation x2 – Px + 8 = 0
+Therefore
+α + β = P and  α . β = 8.
+Now
+α – β = ±
+
+   
+α
+β
+αβ
+Therefore
+2 = 
+
+
+	
+±
+−
+⇒
+P2 – 32 = 4, i.e., P = ± 6.
+Example 13  Find the value of a such that the sum of the squares of the roots of the
+equation x2 – (a – 2) x – (a + 1) = 0 is least.
+Solution  Let α, β be the roots of the equation
+Therefore,
+α + β = a – 2 and  αβ = – ( a + 1)
+Now
+α2 + β2 = (α + β)2 – 2αβ
+= (a – 2)2 + 2 (a + 1)
+= (a – 1)2 + 5
+Therefore,
+α2 + β2 will be minimum if (a – 1)2 = 0, i.e., a = 1.
+Long Answer Type
+Example 14  Find the value of k if for the complex numbers z1 and z2,
+2
+2
+1 2
+1
+2
+1−
+−
+−
+z z
+z
+z
+=
+2
+2
+1
+2
+(1
+)(1
+)
+−
+−
+k
+z
+z
+Solution
+L.H.S. =
+2
+2
+1 2
+1
+2
+1−
+−
+−
+z z
+z
+z
+=
+1 2
+1 2
+1
+2
+1
+2
+(1
+) (1
+)
+(
+) (
+)
+−
+−
+−
+−
+−
+z z
+z z
+z
+z
+z
+z
+=
+1 2
+1
+2
+1
+2
+1
+2
+(1
+) (1
+)
+(
+)(
+)
+−
+−
+−
+−
+−
+z z
+z z
+z
+z
+z
+z
+= 1 + z1 
+1
+2
+2
+1 1
+2
+2
+−
+−
+z z z
+z z
+z z
+=
+2
+2
+2
+2
+1
+2
+1
+2
+1+
+⋅
+−
+−
+z
+z
+z
+z
+=
+2
+2
+1
+2
+(1
+) (1
+)
+−
+−
+z
+z
+R.H.S. = k (1 –  
+2
+2
+1
+2
+) (1
+)
+z
+z
+−
+⇒
+k = 1
+2025-26
+
+COMPLEX NUMBERS AND QUADRATIC EQUATIONS    83
+Hence, equating LHS and RHS, we get k = 1.
+Example 15  If z1 and z2 both satisfy z + 
+2
+1
+z
+z
+=
+−
+arg (z1 – z2) = 4
+π , then find
+Im (z1 + z2).
+Solution  Let z = x + iy, z1 = x1 + iy1 and z2 = x2 + iy2.
+Then
+z + z = 2
+1
+−
+z
+⇒
+(x + iy) + (x – iy) = 2 
+1
+−+
+x
+iy
+⇒
+2x = 1 + y2
+... (1)
+Since z1 and z2 both satisfy (1), we have
+2x1 = 1 + y1
+2 ... and 2x2 = 1 + y2
+2
+⇒
+2 (x1 – x2) = (y1 + y2) (y1 – y2)
+⇒
+2  = (y1 + y2) 
+1
+2
+1
+2
+
+
+−
+
+
+−
+
+
+y
+y
+x
+x
+... (2)
+Again
+z1 – z2 = (x1 – x2) + i (y1 – y2)
+Therefore,
+tan θ = 
+1
+2
+1
+2
+−
+−
+y
+y
+x
+x , where θ = arg (z1 – z2)
+⇒
+1
+2
+1
+2
+tan 4
+−
+π =
+−
+y
+y
+x
+x
+since
+4
+π
+
+
+θ=
+
+
+
+
+i.e.,
+1
+2
+1
+2
+1
+−
+=
+−
+y
+y
+x
+x
+From (2), we get 2 = y1 + y2,  i.e., Im (z1 + z2) = 2
+Objective Type Questions
+Example 16  Fill in the blanks:
+(i)
+The real value of ‘a’ for which 3i3 – 2ai2 + (1 – a)i + 5 is real is ________.
+(ii)
+If
+2
+z =
+ and arg (z) = 4
+π , then z = ________.
+(iii)
+The locus of z satisfying arg (z) =
+3
+π is _______.
+(iv)
+The value of 
+4 –3
+(
+1)
+−−
+n
+, where n ∈ N, is ______.
+2025-26
+
+84   EXEMPLAR PROBLEMS – MATHEMATICS
+(v)
+The conjugate of  the complex number 1
+1
+−
++
+i
+i
+ is _____.
+(vi)
+If a complex number lies in the third quadrant, then its conjugate lies in
+the ______.
+(vii)
+If (2 + i) (2 + 2i) (2 + 3i) ... (2 + ni) = x + iy, then 5.8.13 ... (4 + n2) = ______.
+Solution
+(i)
+3i3 – 2ai2 + (1 – a)i + 5 = –3i + 2a + 5 + (1 – a)i
+= 2a + 5 + (– a – 2) i, which is real if – a – 2 = 0 i.e. a = – 2.
+(ii)
+z =
+1
+1
+cos
+sin
+2
+2 (1
+)
+4
+4
+2
+2
+π
+π
+
+
+
+
++
+=
++
+=
++
+
+
+
+
+
+
+
+
+z
+i
+i
+i
+(iii)
+Let z = x + iy.  Then its polar form is z = r (cos θ + i sin θ), where tan θ= y
+x
+ and
+θ is arg (z). Given that
+3
+π
+θ=
+. Thus.
+ tan 3
+π = y
+x
+3
+
+=
+y
+x , where x > 0, y > 0.
+Hence, locus of  z is the part of  
+3
+=
+y
+x in the first quadrant except origin.
+(iv)
+Here 
+4 –3
+4
+3
+4
+3
+3
+1
+(–
+1)
+(
+)
+(
+)
+(
+)
+(
+)
+−
+−
+−
+= −
+= −
+−
+=
+−
+n
+n
+n
+i
+i
+i
+i
+= 
+3
+2
+1
+1
+=
+=
+= −
+−
+i
+i
+i
+i
+i
+(v)
+2
+2
+1
+1
+1
+1
+2
+1 1 2
+1
+1
+1
+1 1
+1
+−
+−
+−
++
+−
+−−
+=
+×
+=
+=
+= −
++
++
+−
++
+−
+i
+i
+i
+i
+i
+i
+i
+i
+i
+i
+i
+Hence, conjugate of 1
+1
+−
++
+i
+i
+is i.
+(vi)
+Conjugate of a complex number is the image of the complex number about the
+x-axis. Therefore, if a number lies in the third quadrant, then its image lies in
+the second quadrant.
+(vii)
+Given that  (2 + i) (2 + 2i) (2 + 3i) ... (2 + ni) = x + iy
+... (1)
+⇒
+(
+)
+(2
+) (2
+2 ) (2 3 )...(2
+)
+(
+)
++
++
++
++
+=
++
+=
+−
+i
+i
+i
+ni
+x
+iy
+x iy
+i.e.,
+(2 – i) (2 – 2i) (2 – 3i) ... (2 – ni) = x – iy
+... (2)
+2025-26
+
+COMPLEX NUMBERS AND QUADRATIC EQUATIONS    85
+Multiplying (1) and (2), we get 5.8.13 ... (4 + n2) = x2 + y2.
+Example 17  State true or false for the following:
+(i)
+Multiplication of a non-zero complex number by i rotates it through a right
+angle in the anti- clockwise direction.
+(ii)
+The complex number cosθ + i sinθ can be zero for some θ.
+(iii)
+If a complex number coincides with its conjugate, then the number must lie on
+imaginary axis.
+(iv)
+The argument of the complex number z = (1 +i
+3 ) (1 + i) (cos θ + i sin θ) is
+7
+12
+π + θ
+(v)
+The points representing the complex number z for which
+1
+1
++
+<
+−
+z
+z
+lies in
+the interior of a circle.
+(vi)
+If three complex numbers z1, z2 and z3 are in A.P., then they lie on a circle in
+the complex plane.
+(vii)
+If n is a positive integer, then the value of in  + (i)n+1 + (i)n+2  +  (i)n+3 is 0.
+Solution
+(i)
+True. Let z = 2 + 3i be complex number represented by OP. Then iz = –3 + 2i,
+represented by OQ, where if OP is rotated in the anticlockwise direction through
+a right angle, it coincides with OQ.
+(ii)
+False.  Because cosθ + isinθ = 0 ⇒ cosθ = 0 and sinθ = 0. But there is no
+value of θ for which cosθ and sinθ both are zero.
+(iii)
+False, because x + iy = x – iy ⇒ y = 0 ⇒ number lies on x-axis.
+(iv)
+True, arg (z) = arg (1 + i
+3 ) + arg (1 + i) + arg (cosθ + isinθ)
+7
+3
+4
+12
+π
+π
+π
++
++θ=
++ θ
+(v)
+False, because
+1
+1
++
++
+<
++
+−
+x iy
+x iy
+⇒
+(x + 1)2 + y2 < (x – 1)2 + y2
+  which gives 4x < 0.
+(vi)
+False, because if  z1, z2 and z3 are in A.P., then
+1
+3
+2
+2
++
+= z
+z
+z
+⇒ z2 is the midpoint
+of z1 and z3, which implies that the points  z1, z2, z3 are collinear.
+(vii)
+True, because in + (i)n+1 + (i)n+2 + (i)n+3
+= in (1 + i +  i2 + i3) = in (1 + i – 1 – i)
+= in (0) = 0
+2025-26
+
+86   EXEMPLAR PROBLEMS – MATHEMATICS
+Example 18 Match the statements of column A and B.
+Column A
+Column B
+(a)
+The value of 1+i2 + i4 + i6 + ... i20 is
+(i)
+purely imaginary complex number
+(b)
+The value of i–1097 is
+(ii)
+purely real complex number
+(c)
+Conjugate of 1+i lies in
+(iii)
+second quadrant
+(d)
+1 2
+1
++
+−
+i
+i lies in
+(iv)
+Fourth quadrant
+(e)
+If a, b, c ∈ R and b2 – 4ac < 0,
+(v)
+may not occur in conjugate pairs
+then the roots of the equation
+ax2 + bx + c = 0 are non real
+(complex) and
+(f)
+If a, b, c ∈ R and b2 – 4ac > 0,
+(vi)
+may occur in conjugate pairs
+and b2 – 4ac is a perfect
+square, then the roots of the
+equation ax2 + bx + c = 0
+Solution
+(a)
+⇔ (ii), because 1 + i2 + i4 + i6 + ... + i20
+= 1 – 1 + 1 – 1 + ... + 1 = 1 (which is purely a real complex number)
+(b)
+⇔ (i), because i–1097 =
+1097
+4 274 1
+1
+1
+( )
+×
++
+=
+i
+i
+ =  
+4 274
+2
+1
+1
+{( ) }
+( )
+=
+=
+= −
+i
+i
+i
+i
+i
+i
+which is purely imaginary complex number.
+(c)
+⇔ (iv), conjugate of 1 + i is 1 – i, which is represented by the point (1, –1) in
+the fourth quadrant.
+(d)
+⇔ (iii), because 1 2
+1 2
+1
+1 3
+1
+3
+1
+1
+1
+2
+2
+2
++
++
++
+−+
+=
+×
+=
+= −
++
+−
+−
++
+i
+i
+i
+i
+i
+i
+i
+i
+, which is
+represented by the point 
+1 3
+,
+2 2
+
+
+−
+
+
+
+
+ in the second quadrant.
+(e)
+⇔ (vi), If  b2 – 4ac < 0 = D < 0, i.e., square root of D is a imaginary
+number, therefore, roots are 
+ImaginaryNumber
+2
+−±
+= b
+x
+a
+, i.e., roots are in
+conjugate pairs.
+2025-26
+
+COMPLEX NUMBERS AND QUADRATIC EQUATIONS    87
+(f)
+⇔          (v), Consider the equation x2 – (5 + 
+2 ) x + 5 
+2 = 0, where a = 1,
+b = – (5 + 
+2 ), c = 5
+2 , clearly a, b, c ∈  R.
+Now D = b2 – 4ac = {– (5 + 
+2 )}2 – 4.1.5
+2 = (5 – 
+2 )2.
+Therefore 
+5
+2
+5
+2
+5,
+2
+2
++
+±
+−
+=
+=
+x
+ which do not form a conjugate pair.
+Example 19 What is the value of 
+4
+1
+4
+1
+2
++
+−
+−
+n
+n
+i
+i
+?
+Solution  i, because 
+4
+1
+4
+1
+4
+4
+2
+2
++
+−
+−
+−
+−
+=
+n
+n
+n
+n
+i
+i
+i
+i i
+i i
+ = 
+2
+1
+1
+2
+2
+2
+2
+−
+−
+−
+=
+=
+=
+i
+i
+i
+i
+i
+i
+Example 20  What is the smallest positive integer n, for which (1 + i)2n = (1 – i)2n?
+Solution  n = 2, because (1 + i)2n = (1 – i)2n = 
+2
+1
+1
+1
+
+
++
+=
+
+
+−
+
+
+n
+i
+i
+⇒
+(i)2n = 1 which is possible if n = 2
+(∴i4 = 1)
+Example 21  What is the reciprocal of 3 + 
+7 i
+Solution  Reciprocal of z = 
+2
+z
+z
+Therefore, reciprocal of 3 + 
+7 i = 3
+7
+3
+7
+–
+16
+16
+16
+−
+=
+i
+i
+Example 22  If z1 = 
+3 + i
+3 and z2 = 
+3 + i , then find the quadrant in which
+1
+2
+
+
+
+
+
+
+z
+z
+ lies.
+Solution  
+1
+2
+z
+z = 
+3
+3
+3
+3
+3
+3
+4
+4
+3
+
+ 
+
++
++
+−
+=
++
+
+ 
+
+
+ 
+
++
+
+ 
+
+i
+i
+i
+which is represented by a point in first quadrant.
+2025-26
+
+88   EXEMPLAR PROBLEMS – MATHEMATICS
+Example 23  What is the conjugate of 
+5 12
+5 12
+5 12
+5 12
++
++
+−
++
+−
+−
+i
+i
+i
+i ?
+Solution  Let
+z =
+5 12
+5 12
+5 12
+5 12
+5 12
+5 12
+5 12
+5 12
++
++
+−
++
++
+−
+×
++
+−
+−
++
++
+−
+i
+i
+i
+i
+i
+i
+i
+i
+= 5 12
+5 12
+2 25 144
+5 12
+5 12
++
++ −
++
++
++
+−+
+i
+i
+i
+i
+= 3
+2i = 3
+2
+−
+i = 0
+3
+2
+−
+i
+Therefore, the conjugate of z = 0 + 
+3
+2 i
+Example 24  What is the principal value of amplitude of 1 – i ?
+Solution  Let θ be the principle value of amplitude of 1 – i. Since
+tan θ = – 1 ⇒ tan θ = tan
+4
+4
+π
+π
+
+
+−
+ θ = −
+
+
+
+
+Example 25  What is the polar form of the complex number (i25)3?
+Solution z = (i25)3 = (i)75 = i4×18+3
+ = (i4)18 (i)3
+= i3 = – i = 0 – i
+Polar form of z = r (cos θ + i sinθ)
+= 1 cos
+sin
+2
+2
+
+	
+π
+π
+
+
+
+
+−
++
+−
+
+
+
+
+
+
+
+
+
+
+
+
+i
+= cos 2
+π – i sin 2
+π
+Example 26  What is the locus of z, if amplitude of z – 2 – 3i is 4
+π ?
+Solution  Let z = x + iy. Then  z – 2 – 3i = (x – 2) + i (y – 3)
+Let θ be the amplitude of z – 2 – 3i. Then 
+3
+tan
+2
+−
+θ =
+−
+y
+x
+⇒
+3
+tan
+since
+4
+2
+4
+π
+−
+π
+
+
+=
+θ =
+
+
+−
+
+
+y
+x
+2025-26
+
+COMPLEX NUMBERS AND QUADRATIC EQUATIONS    89
+⇒
+3
+1
+2
+y
+x
+−
+=
+−
+i.e. x – y + 1 = 0
+Hence, the locus of z is a straight line.
+Example 27  If 1 – i, is a root of the equation x2 + ax + b = 0, where a, b ∈ R, then
+find the values of a and b.
+Solution  Sum of roots 1
+−a = (1 – i) + (1 + i) ⇒ a = – 2.
+(since non real complex roots occur in conjugate pairs)
+Product of roots, 
+(1
+) (1
+)
+1 =
+−
++
+b
+i
+i ⇒ b = 2
+Choose the correct options out of given four options in each of the Examples from 28
+to 33 (M.C.Q.).
+Example 28  1 + i2 + i4 + i6 + ... + i2n is
+(A)
+positive
+(B)
+negative
+(C)
+0
+(D)
+can not be evaluated
+Solution  (D), 1 + i2 + i4 + i6 + ... + i2n  =  1 – 1 + 1 – 1 + ... (–1)n
+which can not be evaluated unless n is known.
+Example 29  If the complex number z = x + iy satisfies the condition 
+1
+1
++
+=
+z
+, then
+z lies on
+(A)
+x-axis
+(B)
+circle with centre (1, 0) and radius 1
+(C)
+circle with centre (–1, 0) and radius 1
+(D)
+y-axis
+Solution  (C), 
+1 1
++ =
+z
+ ⇒(
+1)
+1
++
++
+=
+x
+iy
+⇒
+(x +1)2 + y2 = 1
+which is a circle with centre (–1, 0) and radius 1.
+Example 30 The area of the triangle on the complex plane formed by the complex
+numbers z, – iz and z + iz is:
+(A)
+2
+z
+(B)
+2
+z
+(C)
+2
+2
+z
+(D)
+none of these
+2025-26
+
+90   EXEMPLAR PROBLEMS – MATHEMATICS
+Solution (C), Let z = x + iy. Then – iz = y – ix. Therefore,
+z + iz = (x – y) + i (x + y)
+Required area of the triangle = 
+2
+2
+1 (
+)
+2
++
+x
+y
+ = 
+2
+2
+z
+Example 31  The equation 
+1
+1
++ −
+=
+−+
+z
+i
+z
+i represents a
+(A)
+straight line
+(B)
+circle
+(C)
+parabola
+(D)
+hyperbola
+Solution  (A), 
+1
+1
++ −
+=
+−+
+z
+i
+z
+i
+⇒
+( 1
+)
+(1
+)
+−−+
+=
+−
+−
+z
+i
+z
+i
+⇒
+PA = PB, where A denotes the point (–1, 1), B denotes the point (1, –1) and P
+denotes the point (x, y)
+⇒
+z lies on the perpendicular bisector of the line joining A and B and perpendicular
+bisector is a straight line.
+Example 32 Number of solutions of the equation z2 + 
+2
+z
+= 0 is
+(A)
+1
+(B)
+2
+(C)
+3
+(D)
+infinitely many
+Solution  (D), z2 + 
+2
+z
+= 0, z ≠  0
+⇒
+x2 – y2 + i2xy + x2 + y2 = 0
+⇒
+2x2 + i2xy = 0
+ 2x (x + iy) = 0
+⇒
+x = 0   or  x + iy = 0 (not possible)
+Therefore, x = 0 and z ≠0
+So y can have any real value. Hence infinitely many solutions.
+Example 33  The amplitude of sin
+(1 cos
+)
+5
+5
+π
+π
++
+−
+i
+is
+(A)
+2
+5
+π
+(B)
+5
+π
+(C)
+15
+π
+(D)
+10
+π
+Solution  (D), Here r cos θ = sin 
+5
+π
+
+
+
+
+
+
+and r sin θ = 1 – cos 5
+π
+2025-26
+
+COMPLEX NUMBERS AND QUADRATIC EQUATIONS    91
+Therefore,
+tan θ = 
+2
+2sin
+1 cos
+10
+5
+sin
+2sin
+.cos
+5
+10
+10
+π
+
+
+π
+−
+
+
+
+
+=
+π
+π
+π
+
+
+
+
+
+
+
+
+
+
+
+
+⇒
+tan
+tan
+i.e.,
+10
+10
+π
+π
+
+
+θ =
+θ=
+
+
+
+
+5.3 EXERCISE
+Short Answer Type
+1.
+For a positive integer n, find the value of (1 – i)n 
+1
+1
+
+
+−
+
+
+
+
+n
+i
+2.
+Evaluate
+13
+1
+1
+(
+)
++
+=
++
+
+n
+n
+n
+i
+i
+, where n∈N .
+3.
+If 
+3
+3
+1+
+1
+1-
+1
+
+
+
+
+−
+−
+
+
+
+
++
+
+
+
+
+i
+i
+i
+i
+=  x + iy, then find (x, y).
+4.
+If
+2
+(1
+)
+2
++
+−
+i
+i
+= x + iy, then find the value of x + y.
+5.
+If  
+100
+1
+1
+
+
+−
+
+
++
+
+
+i
+i
+= a + ib, then find (a, b).
+6.
+If a = cos θ + i sinθ, find the value of 1
+1
++
+−
+a
+a
+.
+7.
+If (1 + i) z = (1 – i) z , then show that z = – i z .
+8.
+If z = x + iy , then show that z z + 2 (z + z ) + b = 0, where b ∈ R, represents
+a circle.
+9.
+If the real part of
+2
+1
++
+−
+z
+z
+ is 4, then show that the locus of the point representing
+z in the complex plane is a circle.
+10.
+Show that the complex number z, satisfying the condition arg 
+1
+1
+
+
+−
+
+
++
+
+
+z
+z
+= 4
+π lies
+on a circle.
+11.
+Solve the equation z = z + 1 + 2i.
+2025-26
+
+92   EXEMPLAR PROBLEMS – MATHEMATICS
+Long Answer Type
+12.
+If 
+1
++
+z
+= z + 2 (1 + i), then find z.
+13.
+If arg (z – 1) = arg (z + 3i), then find x – 1 : y. where z = x + iy
+14.
+Show that
+2
+3
+−
+−
+z
+z
+ = 2 represents a circle. Find its centre and radius.
+15.
+If
+1
+1
+−
++
+z
+z
+ is a purely imaginary number (z ≠ – 1), then find the value of z .
+16.
+z1 and z2 are two complex numbers such that
+1
+2
+=
+z
+z
+and arg (z1) + arg (z2) =
+π, then show that z1 =
+2
+−z .
+17.
+If
+1z = 1 (z1 ≠ –1) and
+1
+2
+1
+1
+1
+−
+=
++
+z
+z
+z
+, then show that the real part of z2 is zero.
+18.
+If z1, z2 and z3, z4 are two pairs of conjugate complex numbers, then find
+arg 
+1
+4
+
+
+
+
+
+
+z
+z
++ arg 
+2
+3
+
+
+
+
+
+
+z
+z
+.
+19.
+If
+1
+2
+=
+z
+z
+ = ... = 
+1
+=
+nz
+, then
+show that 
+1
+2
+3
+1
+2
+3
+1
+1
+1
+1
+...
+...
++
++
++
++
+=
++
++
++
++
+n
+n
+z
+z
+z
+z
+z
+z
+z
+z
+.
+20.
+If for complex numbers z1 and z2, arg (z1) – arg (z2) = 0, then show that
+1
+2
+1
+2
+−
+=
+−
+z
+z
+z
+z
+21.
+Solve the system of equations Re (z2) = 0,
+2
+=
+z
+.
+22.
+Find the complex number satisfying the equation z +
+2 |(z + 1)|  + i = 0.
+23.
+Write the complex number
+1
+cos
+sin
+3
+3
+−
+=
+π
+π
++
+i
+z
+i
+ in polar form.
+24.
+If z and w are two complex numbers such that
+1
+=
+zw
+and arg (z) – arg (w) =
+2
+π , then show that z w = – i.
+2025-26
+
+COMPLEX NUMBERS AND QUADRATIC EQUATIONS    93
+Objective Type Questions
+25.
+Fill in the blanks of the following
+(i)
+For any two complex numbers z1, z2 and any real numbers a, b,
+2
+2
+1
+2
+1
+2
+−
++
++
+az
+bz
+bz
+az
+= .....
+(ii)
+The value of
+25
+9
+−
+×
+−is .....................
+(iii)
+The number
+3
+3
+(1
+)
+1
+−
+−
+i
+i
+is equal to ...............
+(iv)
+The sum of the series i + i2 + i3 + ... upto 1000 terms is ..........
+(v)
+Multiplicative inverse of 1 + i is ................
+(vi)
+If z1 and z2 are complex numbers such that z1 + z2 is a real number,
+then z2 = ....
+(vii)
+arg (z) + arg z (
+0)
+z ≠
+ is ...............
+(viii)
+If
+4
+3
++
+≤
+z
+, then the greatest and least values of
+1
+z +
+ are ..... and .....
+(ix)
+If
+2
+2
+6
+−
+π
+=
++
+z
+z
+, then the locus of z is ............
+(x)
+If z = 4 and arg (z) = 5
+6
+π , then z = ............
+26.
+State True or False for the following :
+(i)
+The order relation is defined on the set of complex numbers.
+(ii)
+Multiplication of a non zero complex number by – i rotates the point about
+origin through a right angle in the anti-clockwise direction.
+(iii)
+For any complex number z the minimum value of
+1
+z
+z
++
+−
+ is 1.
+(iv)
+The locus represented by
+1
+z
+z
+i
+−=
+−
+ is a line perpendicular to the join of
+(1, 0) and (0, 1).
+(v)
+If z is a complex number such that 
+0
+z ≠
+and Re (z) = 0, then Im (z2) = 0.
+(vi)
+The inequality
+4
+2
+−
+<
+−
+z
+z
+ represents the region given by x > 3.
+2025-26
+
+94   EXEMPLAR PROBLEMS – MATHEMATICS
+(vii)
+Let z1 and z2 be two complex numbers such that
+1
+2
+1
+2
++
+=
++
+z
+z
+z
+z
+, then
+arg (z1 – z2) = 0.
+(viii)
+2 is not a complex number.
+27.
+Match the statements of Column A and Column B.
+Column A
+Column B
+(a)
+The polar form of  i +
+3 is
+(i)
+Perpendicular bisector of segment
+joining (– 2, 0) and (2, 0)
+(b)
+The amplitude of –1 +
+3
+−
+ is
+(ii)
+On or outside the circle having centre
+at (0, – 4) and radius 3.
+(c)
+If 
+2
+2
++
+=
+−
+z
+z
+, then
+(iii)
+2
+3
+π
+locus of z is
+(d)
+If 
+2
+2
++
+=
+−
+z
+i
+z
+i , then
+(iv)
+Perpendicular bisector of segment
+locus of z is
+joining (0, – 2) and (0, 2).
+(e)
+Region represented by
+(v)
+2 cos
+sin
+6
+6
+π
+π
+
+
++
+
+
+
+
+i
+4
+3
++
+≥
+z
+i
+ is
+(f)
+Region represented by
+(vi)
+On or inside the circle having centre
+4
+3
++
+≤
+z
+ is
+(– 4, 0) and radius 3 units.
+(g)
+Conjugate of 1 2
+1
++
+−
+i
+i
+lies in
+(vii)
+First quadrant
+(h)
+Reciprocal of 1 – i lies in
+(viii)
+Third quadrant
+28.
+What is the conjugate of
+2
+2
+(1 2 )
+−
+−
+i
+i
+?
+29.
+If
+1
+2
+=
+z
+z
+, is it necessary that z1 = z2?
+30.
+If
+2
+2
+(
+1)
+2
++
+−
+a
+a i
+= x + iy, what is the value of x2 + y2?
+2025-26
+
+COMPLEX NUMBERS AND QUADRATIC EQUATIONS    95
+31.
+Find z if
+4
+z =
+and arg (z) = 5
+6
+π .
+32.
+Find 
+(2
+)
+(1
+) (3
+)
++
++
++
+i
+i
+i
+33.
+Find principal argument of (1 + i
+3 )2 .
+34.
+Where does z lie, if
+5
+1
+5
+−
+=
++
+z
+i
+z
+i
+.
+Choose the correct answer from the given four options indicated against each of the
+Exercises from 35 to 50 (M.C.Q)
+35.
+sinx + i cos 2x and cos x – i sin 2x are conjugate to each other for:
+(A)
+x = nπ
+(B)
+x = 
+1
+2 2
+π
+
+
++
+
+
+
+
+n
+(C)
+x = 0
+(D)
+No value of x
+36.
+The real value of α for which the expression 1
+sin
+1 2 sin
+−
+α
++
+α
+i
+i
+ is purely real is :
+(A)
+(
+)1 2
+π
++
+n
+(B)
+(2n + 1) 2
+π
+(C)
+nπ
+(D)
+None of these, where n ∈N
+37.
+If z = x + iy lies in the third quadrant, then z
+z also lies in the third quadrant if
+(A)
+x > y > 0
+(B)
+x < y < 0
+(C)
+y < x < 0
+(D)
+y > x > 0
+38.
+The value of (z + 3) ( z + 3) is equivalent to
+(A)
+2
+3
++
+z
+(B)
+3
+−
+z
+(C)
+z2 + 3
+(D)
+None of these
+39.
+If 1
+1
+
+
++
+
+
+−
+
+
+x
+i
+i
+ = 1, then
+(A)
+x = 2n+1
+(B)
+x = 4n
+(C)
+x = 2n
+(D)
+x = 4n + 1,  where n ∈N
+2025-26
+
+96   EXEMPLAR PROBLEMS – MATHEMATICS
+40.
+A real value of x satisfies the equation 
+3 4
+3 4
+
+
+−
+= α −β
+
+
++
+
+
+ix
+i
+ix
+( ,
+)
+α β ∈R
+if α2 + β2 =
+(A)
+1
+(B)
+– 1
+(C)
+2
+(D)
+– 2
+41.
+Which of the following is correct for any two complex numbers z1 and z2?
+(A)
+1 2
+1
+2
+=
+z z
+z
+z
+(B)
+arg (z1z2) = arg (z1). arg (z2)
+(C)
+1
+2
+1
+2
++
+=
++
+z
+z
+z
+z
+(D)
+1
+2
+1
+2
++
+≥
+−
+z
+z
+z
+z
+42.
+The point represented by the complex number 2 – i is rotated about origin through
+an angle 2
+π in the clockwise direction, the new position of point is:
+(A)
+1 + 2i
+(B)
+–1 – 2i
+(C)
+2 + i
+(D)
+–1 + 2 i
+43.
+Let x, y ∈ R, then x + iy is a non real complex number if:
+(A)
+x = 0
+(B)
+y = 0
+(C)
+x ≠0
+(D)
+y ≠0
+44.
+If a + ib = c + id, then
+(A)
+a2 + c2 = 0
+(B)
+b2 + c2 = 0
+(C)
+b2 + d2 = 0
+(D)
+a2 + b2 = c2 + d2
+45.
+The complex number z which satisfies the condition
+1
++
+=
+−
+i
+z
+i
+z
+ lies on
+(A)
+circle x2 + y2 = 1
+(B)
+the x-axis
+(C)
+the y-axis
+(D)
+the line x + y = 1.
+46.
+If z is a complex number, then
+(A)
+2
+2 >
+z
+z
+(B)
+2
+2 =
+z
+z
+(C)
+2
+2 <
+z
+z
+(D)
+2
+2 ≥
+z
+z
+47.
+1
+2
+1
+2
++
+=
++
+z
+z
+z
+z
+ is possible if
+(A)
+z2 =
+1z
+(B)
+z2 =
+1
+1
+z
+(C)
+arg (z1) = arg (z2)
+(D)
+1
+2
+=
+z
+z
+2025-26
+
+COMPLEX NUMBERS AND QUADRATIC EQUATIONS    97
+48.
+The real value of θ for which the expression 
+
+
+  
+
+
++
+θ
+−
+θ
+ is a real number is:
+(A)
+4
+π
+π+
+n
+(B)
+( 1) 4
+π
+π+ −
+n
+n
+(C)
+2
+2
+π
+π±
+n
+(D)
+none of these.
+49.
+The value of arg (x) when x < 0 is:
+(A)
+0
+(B)
+
+2
+(C)
+π
+(D)
+none of these
+50.
+If f (z) =
+2
+7
+1
+−
+−
+z
+z , where z = 1 + 2i, then 
+( )
+f z is
+(A)
+2
+z
+(B)
+z
+(C)
+2 z
+(D)
+none of these.
+2025-26

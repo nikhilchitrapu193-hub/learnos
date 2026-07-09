@@ -1,0 +1,898 @@
+8.1 Overview
+This chapter deals with a specific application of integrals to find the area under simple
+curves, area between lines and arcs of circles, parabolas and ellipses, and finding the
+area bounded by the above said curves.
+8.1.1 The area of the region bounded by the curve y = f (x), x-axis and the lines
+x = a and x = b (b > a) is given by the formula:
+Area = ∫
+b
+a
+ydx =
+( )
+∫
+b
+a
+f x dx
+8.1.2 The area of the region bounded by the curve x = (y), y-axis and the lines
+y = c, y = d is given by the formula:
+Area
+=
+( )
+d
+d
+c
+c
+xdy
+y dy
+
+=
+∫
+∫
+8.1.3 The area of the region enclosed between two curves y = f (x), y = g (x) and the
+lines x = a, x = b is given by the formula.
+Area =
+[
+]
+( )–
+( )
+b
+a
+f x
+g x dx
+∫
+, where f (x) ≥ g (x) in [a, b]
+8.1.4 If f (x) ≥ g (x) in [a, c] and f (x) ≤g (x) in [c, b], a < c < b, then
+Area =
+[
+]
+(
+)
+( )–
+( )
+( ) –
+( )
+c
+b
+a
+c
+f x
+g x dx
+g x
+f x dx
++
+∫
+∫
+8.2 Solved Examples
+Short Answer  (S.A.)
+Example 1 Find the area of the curve
+y = sin x between 0 and π.
+Solution We have
+Area OAB =
+ =
+0
+–cos x
+
+     = cos0 – cosπ = 2 sq units.
+Chapter 8
+APPLICATION OF INTEGRALS
+
+APPLICATION OF INTEGRALS 171
+Example 2 Find the area of the region bounded by the curve ay2 = x3, the y-axis and
+the lines y = a and y = 2a.
+Solution  We have
+Area BMNC =
+2
+2
+1
+2
+3
+3
+a
+a
+a
+a
+xdy
+a y dy
+=
+∫
+∫
+=
+1
+2
+5
+3
+3
+3
+5
+a
+a
+a
+y
+    =
+(
+)
+1
+5
+5
+3
+3
+3
+3
+2
+–
+5
+a
+a
+a
+    =
+( )
+1
+5
+5
+3
+3
+3
+3
+2
+– 1
+5 a a
+=
+2
+2
+3
+3
+2.2 – 1
+5 a
+ sq units.
+Example 3 Find the area of the region
+bounded by the parabola y2 = 2x and the
+straight line x – y = 4.
+Solution The intersecting points of the given
+curves are obtained by solving the equations
+x – y = 4 and y2 = 2x for x and y.
+We have y2 = 8 + 2y i.e., (y – 4) (y + 2) = 0
+which gives y = 4, –2 and
+x = 8, 2.
+Thus, the points of intersection are (8,
+4), (2, –2). Hence
+Area  =
+4
+2
+–2
+1
+4
+– 2
+
+
++
+
+
+
+
+∫
+y
+y
+dy
+=
+4
+2
+3
+–2
+1
+4
+–
+2
+6
+y
+y
+y
++
+=  18 sq units.
+Example 4 Find the area of the region
+bounded by the parabolas y2 = 6x and
+x2 = 6y.
+
+172    MATHEMATICS
+Solution The intersecting points of the given parabolas are obtained by solving these
+equations for x and y, which are 0(0, 0) and (6, 6). Hence
+Area OABC =
+6
+2
+0
+6 – 6
+x
+x
+dx
+
+
+
+
+
+
+∫
+ =
+6
+3
+3
+2
+0
+2 6
+–
+3
+18
+x
+x
+=
+3
+3
+2
+(6)
+(6)
+2 6
+–
+3
+18
+ = 12 sq units.
+Example 5  Find the area enclosed by the curve x = 3 cost, y = 2 sint.
+Solution Eliminating t as follows:
+x = 3 cost, y = 2 sint ⇒
+cos
+3 =
+x
+t ,
+sin
+2
+y
+t
+=
+, we obtain
+2
+2
+9
+4
+x
+y
++
+= 1,
+which is the equation of an ellipse.
+From Fig. 8.5, we get
+the required area = 4
+3
+2
+0
+2
+9–
+3
+x
+∫
+dx
+=
+3
+2
+–1
+0
+8
+9
+9–
+sin
+3
+2
+2
+3
+x
+x
+x
+
+
++
+
+
+
+  = 6 π sq units.
+Long  Answer (L.A.)
+Example 6 Find the area of the region included between the parabola y =
+2
+3
+4
+x and the
+line 3x – 2y + 12 = 0.
+Solution Solving the equations of the given curves y =
+2
+3
+4
+x and 3x – 2y + 12 = 0,
+we get
+3x2 – 6x – 24 = 0
+⇒    (x – 4) (x + 2) = 0
+
+APPLICATION OF INTEGRALS 173
+⇒ x = 4, x = –2  which give
+y = 12, y = 3
+From Fig.8.6, the required area = area
+of ABC
+ =
+4
+–2
+12 3
+2
+x dx
++
+
+
+
+
+
+
+∫
+–
+4
+2
+–2
+3
+4
+x dx
+∫
+=
+4
+2
+–2
+3
+6
+4
+
+
++
+
+
+
+
+x
+x
+–
+4
+3
+2
+3
+12
+−
+x
+= 27 sq units.
+Example 7 Find the area of the
+region bounded by the curves x = at2
+and y = 2at between the ordinate
+coresponding to t = 1 and t = 2.
+Solution Given that x = at2 ...(i),
+y = 2at ...(ii) ⇒ t = 2
+y
+a putting the
+value of t in (i), we get y2 = 4ax
+Putting t = 1 and t = 2 in (i), we get
+x = a, and x = 4a
+Required area = 2 area of ABCD =
+2
+4a
+a
+ydx
+∫
+= 2 × 2
+4a
+a
+ax dx
+∫
+ =
+ =
+2
+56
+3 a sq units.
+Example 8 Find the area of the region above the x-axis, included between the parabola
+y2 = ax and the circle x2 + y2 = 2ax.
+Solution Solving the given equations of curves, we have
+x2 + ax = 2ax
+or x = 0, x = a, which give
+    y = 0.
+y = ± a
+
+174    MATHEMATICS
+From Fig. 8.8
+area ODAB =
+(
+)
+2
+0
+2
+–
+–
+∫
+a
+ax
+x
+ax dx
+Let x = 2a sin2θ. Then dx = 4a
+sinθ cosθ dθ and
+x = 0, ⇒θ = 0, x = a ⇒θ = 4
+ .
+Again,
+2
+0
+2
+–
+a
+ax
+x dx
+∫
+= (
+) (
+)
+4
+0
+2 sinθcos
+sin cos
+a
+a
+d
+θ
+4
+θ
+θ
+θ
+∫
+
+= a2 (
+)
+4
+4
+0
+0
+sin 4
+1–cos4
+–
+4
+d
+a2
+θ
+
+
+θ
+θ =
+θ
+
+
+
+
+∫
+
+
+ =
+4
+a2 .
+Further more,
+0
+a
+ax dx
+∫
+ =
+3
+2
+0
+2
+3
+a
+a
+x
+
+
+
+
+
+=
+2
+2
+3 a
+Thus the required area =
+2
+2
+π
+2
+–
+4
+3
+a
+a   = a2
+2
+–
+4
+3
+
+
+
+
+
+
+sq units.
+Example 9 Find the area of a minor segment of the circle x2 + y2 = a2 cut off by the
+line x = 2
+a .
+Solution Solving the equation x2 + y2 = a2 and x = 2
+a , we obtain their points of
+intersection which are
+,
+3
+2
+2
+a
+a
+
+
+
+
+
+and
+3
+, –
+2
+2
+a
+a
+
+
+
+
+
+.
+
+APPLICATION OF INTEGRALS 175
+Hence, from Fig. 8.9, we get
+Required Area = 2 Area of OAB = 2
+2
+2
+2
+–
+a
+a
+a
+x dx
+∫
+= 2
+2
+2
+2
+–1
+2
+–
+sin
+2
+2
+
+
++
+
+
+
+
+a
+a
+x
+a
+x
+a
+x
+a
+= 2
+2
+2
+π
+3
+π
+.
+–
+.
+–
+.
+2
+2
+4
+2
+2 6
+
+
+
+
+
+
+a
+a
+a
+a
+`=
+(
+)
+2
+6π –3 3 – 2π
+12
+a
+=
+(
+)
+2
+4π –3 3
+12
+a
+sq units.
+Objective Type Questions
+Choose the correct answer from the given four options in each of the Examples 10 to 12.
+Example 10 The area enclosed by the circle x2 + y2= 2 is equal to
+(A) 4π sq units
+(B) 2 2π sq units
+(C) 4π2 sq units
+(D) 2π sq units
+Solution Correct answer is (D); since Area =
+2
+2
+0
+4
+2 – x
+∫
+ = 4
+2
+2
+–1
+0
+2 –
+sin
+2
+2
+x
+x
+x
+
+
++
+
+
+
+
+ = 2π sq. units.
+Example 11 The area enclosed by the ellipse
+2
+2
+2
+2
+x
+y
+a
+b
++
+ = 1 is equal to
+(A) π2ab
+(B) πab
+(C) πa2b
+(D) πab2
+Solution Correct answer is  (B); since Area = 4
+2
+2
+0
+–
+a b
+a
+x dx
+a∫
+
+176    MATHEMATICS
+    =
+2
+2
+2
+–1
+0
+4
+–
+sin
+2
+2
+a
+b x
+a
+x
+a
+x
+a
+a
+
+
++
+
+
+
+= πab.
+Example 12 The area of the region bounded by the curve y = x2 and the line y = 16
+(A) 32
+3 `
+(B) 256
+3
+(C) 64
+3
+(D)
+128
+3
+Solution Correct answer is (B); since Area  = 2
+16
+0
+ydy
+∫
+Fill in the blanks in each of the Examples 13 and 14.
+Example 13 The area of the region bounded by the curve x = y2, y-axis and the line
+y = 3 and y = 4 is  _______.
+Solution
+37
+3 sq. units
+Example 14 The area of the region bounded by the curve y = x2 + x, x-axis and the
+line x = 2 and x = 5 is equal to ________.
+Solution 297
+6 sq. units
+8.3 EXERCISES
+Short Answer (S.A.)
+ 1. Find the area of the region bounded by the curves y2 = 9x, y = 3x.
+ 2. Find the area of the region bounded by the parabola y2 = 2px, x2 = 2py.
+ 3. Find the area of the region bounded by the curve y = x3 and y = x + 6 and x = 0.
+ 4. Find the area of the region bounded by the curve y2 = 4x, x2 = 4y.
+ 5. Find the area of the region included between y2 = 9x and y = x
+ 6. Find the area of the region enclosed by the parabola x2 = y and the line y = x + 2
+ 7. Find the area of region bounded by the line x = 2 and the parabola y2 = 8x
+ 8. Sketch the region {(x, 0) : y =
+2
+4 – x } and x-axis. Find the area of the region
+using integration.
+ 9. Calcualte the area under the curve y = 2
+x included between the lines x = 0
+and x = 1.
+10. Using integration, find the area of the region bounded by the line 2y = 5x + 7, x-
+axis and the lines x = 2 and x = 8.
+
+APPLICATION OF INTEGRALS 177
+11.
+Draw a rough sketch of the curve y =
+–1
+x
+ in the interval [1, 5]. Find the
+area under the curve and between the lines x = 1 and x = 5.
+12.
+Determine the area under the curve y =
+2
+2
+–
+a
+x included between the lines x
+= 0 and x = a.
+13.
+Find the area of the region bounded by y =
+x and y = x.
+14.
+Find the area enclosed by the curve y = –x2and the straight lilne x + y + 2 = 0.
+15.
+Find the area bounded by the curve y =
+x , x = 2y + 3 in the first quadrant
+and x-axis.
+Long Answer (L.A.)
+16.
+Find the area of the region bounded by the curve y2 = 2x and x2 + y2 = 4x.
+17.
+Find the area bounded by the curve y = sinx between x = 0 and x = 2π.
+
+Find the area of region bounded by the triangle whose vertices are (–1, 1), (0,
+5) and (3, 2), using integration.
+19.
+Draw a rough sketch of the region{(x, y) : y2 ≤ 6ax and x2 + y2 ≤ 16a2}. Also find
+the area of the region sketched using method of integration.
+20.
+Compute the area bounded by the lines x + 2y = 2, y – x = 1 and 2x + y = 7.
+21.
+Find the area bounded by the lines y = 4x + 5, y = 5 – x and 4y = x + 5.
+22.
+Find the area bounded by the curve y = 2cosx and the x-axis from
+x = 0 to x = 2π
+.
+23.
+Draw a rough sketch of the given curve y = 1 + |x +1|, x = –3, x = 3, y = 0 and
+find the area of the region bounded by them, using integration.
+Objective Type Questions
+Choose the correct answer from the given four options in each of the Exercises
+24 to 34.
+24.
+The area of the region bounded by the y-axis, y = cosx and y = sinx, 0 ≤x ≤ π
+2 is
+(A)
+2 sq units
+(B) (
+2
+1
++ ) sq units
+(C) (
+2 –1) sq units
+(D) ( 2 2 –1) sq units
+25.
+The area of the region bounded by the curve x2 = 4y and the straight line
+x = 4y – 2 is
+(A) 3
+8 sq units
+(B) 5
+8 sq units
+(C) 7
+8 sq units
+(D) 9
+8 sq units
+26.
+The area of the region bounded by the curve
+2
+16
+y
+x
+=
+−
+ and x-axis is
+(A) 8 sq units
+(B) 20πsq units  (C) 16π sq units
+(D) 256π sq units
+
+178    MATHEMATICS
+27.
+Area of the region in the first quadrant enclosed by the x-axis, the line y = x
+and the circle x2 + y2 = 32 is
+(A) 16π sq units
+(B) 4π sq units (C) 32π sq units    (D) 24 sq units
+28.
+Area of the region bounded by the curve y = cosx between x = 0 and x = π is
+(A) 2 sq units
+(B) 4 sq units
+(C) 3 sq units
+(D) 1 sq units
+29.
+The area of the region bounded by parabola y2 = x and the straight line 2y = x is
+(A) 4
+3 sq units
+(B) 1 sq units
+(C) 2
+3 sq units (D) 1
+3 sq units
+30.
+The area of the region bounded by the curve y = sinx between the ordinates
+x = 0, x = π
+2 and the x-axis is
+(A) 2 sq units
+(B) 4 sq units
+(C) 3 sq units
+(D) 1 sq units
+31.
+The area of the region bounded by the ellipse
+2
+2
+25
+16
+x
+y
++
+= 1 is
+(A) 20π sq units
+(B) 20π2 sq units
+(C) 16π2 sq units
+(D) 25 π sq units
+32.
+The area of the region bounded by the circle x2 + y2 = 1 is
+(A) 2π sq units
+(B) π sq units
+(C) 3π sq units (D) 4π sq units
+33.
+The area of the region bounded by the curve y = x + 1 and the lines x = 2 and x = 3 is
+(A) 7
+2 sq units
+(B) 9
+2 sq units (C) 11
+2 sq units (D) 13
+2 sq units
+34.
+The area of the region bounded by the curve x = 2y + 3 and the y lines.
+y = 1 and y = –1 is
+(A) 4 sq units
+(B) 3
+2 sq units
+(C) 6 sq units
+(D) 8 sq units

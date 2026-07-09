@@ -1,0 +1,2709 @@
+4.1
+Overview
+To every square matrix A = [aij] of order n, we can associate a number (real or complex)
+called determinant of the matrix A, written as det A, where aijis the (i, j)th element of A.
+If A
+a
+b
+c
+d
+
+
+= 
+
+
+
+, then determinant of A, denoted by |A| (or det A), is given by
+|A|
+a
+b
+c
+d
+=
+= ad – bc.
+Remarks
+(i)
+Only square matrices have determinants.
+(ii)
+For a matrix A, A is read as determinant of A and not, as modulus of A.
+4.1.1 Determinant of a matrix of order one
+Let A = [a] be the matrix of order 1, then determinant of A is defined to be equal to a.
+4.1.2 Determinant of a matrix of order two
+Let A = [aij] =
+a
+b
+c
+d
+
+
+
+
+
+ be a matrix of order 2. Then the determinant of A is defined
+as: det (A) = |A| = ad – bc.
+4.1.3
+Determinant of a matrix of order three
+The determinant of a matrix of order three can be determined by expressing it in terms
+of second order determinants which is known as expansion of a determinant along a
+row (or a column). There are six ways of expanding a determinant of order 3
+corresponding to each of three rows (R1, R2 and R3) and three columns (C1, C2 and
+C3) and each way gives the same value.
+Chapter 4
+DETERMINANTS
+
+66    MATHEMATICS
+Consider the determinant of a square matrix A = [aij]3×3, i.e.,
+11
+12
+13
+21
+22
+23
+31
+32
+33
+A
+a
+a
+a
+a
+a
+a
+a
+a
+a
+=
+Expanding |A| along C1, we get
+|A| = a11 (–1)1+1
+22
+23
+32
+33
+a
+a
+a
+a
+ + a21 (–1)2+1
+12
+13
+32
+33
+a
+a
+a
+a
++ a31 (–1)3+1
+12
+13
+22
+23
+a
+a
+a
+a
+= a11(a22 a33 – a23 a32) – a21 (a12 a33 – a13 a32) + a31 (a12 a23 – a13 a22)
+Remark  In general, if A = kB, where A and B are square matrices of order n, then
+|A| = kn |B|, n = 1, 2, 3.
+4.1.4 Properties of Determinants
+For any square matrix A, |A| satisfies the following properties.
+(i)
+|A′| = |A|, where  A′ = transpose of matrix A.
+(ii)
+If we interchange any two rows (or columns), then sign of the determinant
+changes.
+(iii)
+If any two rows or any two columns in a determinant are identical (or
+proportional), then the value of the determinant is zero.
+(iv)
+Multiplying a determinant by k means multiplying the elements of only one row
+(or one column) by k.
+(v)
+If we multiply each element of a row (or a column) of a determinant by constant
+k, then value of the determinant is multiplied by k.
+(vi)
+If elements of a row (or a column) in a determinant can be expressed as the
+sum of two or more elements, then the given determinant can be expressed as
+the sum of two or more determinants.
+
+DETERMINANTS    67
+(vii)
+If to each element of a row (or a column) of a determinant the equimultiples of
+corresponding elements of other rows (columns) are added, then value of
+determinant remains same.
+Notes:
+(i)
+If all the elements of a row (or column) are zeros, then the value of the determinant
+is zero.
+(ii)
+If value of determinant ‘∆’ becomes zero by substituting x = α, then x – α is a
+factor of ‘∆’.
+(iii)
+If all the elements of a determinant above or below the main diagonal consists of
+zeros, then the value of the determinant is equal to the product of diagonal
+elements.
+4.1.5 Area of a triangle
+Area of a triangle with vertices (x1, y1), (x2, y2) and (x3, y3) is given by
+1
+1
+2
+2
+3
+3
+1
+1
+1
+2
+1
+x
+y
+x
+y
+x
+y
+∆=
+.
+4.1.6 Minors and co-factors
+(i)
+Minor of an element aij of the determinant of matrix A is the determinant obtained
+by deleting ith row and jth column, and it is denoted by Mij.
+(ii)
+Co-factor of an element aij  is given by Aij = (–1)i+j Mij.
+(iii)
+Value of determinant of a matrix A is obtained by the sum of products of elements
+of a row (or a column) with corresponding co-factors. For example
+|A| = a11 A11 + a12 A12 + a13 A13.
+(iv)
+If elements of a row (or column) are multiplied with co-factors of elements of
+any other row (or column), then their sum is zero. For example,
+a11 A21 + a12 A22 + a13 A23 = 0.
+4.1.7 Adjoint and inverse of a matrix
+ (i)
+The adjoint of a square matrix A = [aij]n×n is defined as the transpose of the matrix
+
+68    MATHEMATICS
+[aij]n×n, where Aij is the co-factor of the element aij. It is denoted by adj A.
+If
+11
+12
+13
+21
+22
+23
+31
+32
+33
+A
+,
+a
+a
+a
+a
+a
+a
+a
+a
+a
+=
+ then adj
+11
+21
+31
+12
+22
+32
+13
+23
+33
+A
+A
+A
+A
+A
+A
+A
+,
+A
+A
+A
+=
+where Aij is co-factor ofaij.
+(ii)
+A (adj A) = (adj A) A = |A| I, where A is square matrix of order n.
+(iii)
+A square matrix A is said to be singular or non-singular according as |A| = 0 or
+|A| ≠ 0, respectively.
+(iv)
+If A is a square matrix of order n, then |adj A| = |A|n–1.
+ (v)      If A and B are non-singular matrices of the same order, then AB and BA are
+also nonsingular matrices of the same order.
+(vi)
+The determinant of the product of matrices is equal to product of their respective
+determinants, that is, |AB| = |A| |B|.
+(vii)
+If AB = BA = I, where A and B are square matrices, then B is called inverse of
+A and is written as B = A–1. Also  B–1 =  (A–1)–1 = A.
+(viii) A square matrix A is invertible if and only if A is non-singular matrix.
+(ix)
+If A is an invertible matrix, then  A–1 =
+1
+| A | (adj A)
+4.1.8 System of linear equations
+(i)
+Consider the equations:
+a1x + b1 y + c1 z = d1
+a2x + b2 y + c2 z = d2
+a3x + b3 y + c3 z = d3,
+In matrix form, these equations can be written as A X = B, where
+A =
+1
+1
+1
+1
+2
+2
+2
+2
+3
+3
+3
+3
+, X
+and B
+a
+b
+c
+x
+d
+a
+b
+c
+y
+d
+a
+b
+c
+z
+d
+
+
+
+
+
+
+
+
+
+
+=
+=
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+(ii)
+Unique solution of equation AX = B is given by X = A–1B, where |A| ≠ 0.
+
+DETERMINANTS    69
+(iii)
+A system of equations is consistent or inconsistent according as its solution
+exists or not.
+(iv)
+For a square matrix A in matrix equation AX = B
+(a)
+If |A| ≠ 0, then there exists unique solution.
+(b)
+If |A| = 0 and (adj A) B ≠ 0, then there exists no solution.
+(c)
+If |A| = 0 and (adj A) B = 0, then system may or may not be consistent.
+4.2
+Solved Examples
+Short Answer (S.A.)
+Example 1 If
+2
+5
+6
+5
+8
+8
+3
+x
+x =
+ , then find x.
+Solution We have
+2
+5
+6
+5
+8
+8
+3
+x
+x =
+. This gives
+2x2 – 40 = 18 – 40
+⇒x2   = 9 ⇒    x  = ± 3.
+Example 2 If
+2
+2
+1
+2
+1
+1
+1
+1
+1
+,
+1
+x
+x
+y
+y
+yz
+zx
+xy
+x
+y
+z
+z
+z
+∆=
+∆=
+ , then prove that ∆ + ∆1 = 0.
+Solution We have
+1
+1
+1
+1
+yz
+zx
+xy
+x
+y
+z
+∆=
+Interchanging rows and columns, we get
+1
+1
+1
+1
+yz
+x
+zx
+y
+xy
+z
+∆=
+2
+2
+2
+1
+x
+xyz
+x
+y
+xyz
+y
+xyz
+z
+xyz
+z
+=
+
+70    MATHEMATICS
+=
+2
+2
+2
+1
+1
+1
+x
+x
+xyz y
+y
+xyz
+z
+z
+Interchanging C1 and C2
+=
+2
+2
+2
+1
+(–1) 1
+–
+1
+x
+x
+y
+y
+z
+z
+=
+∆
+⇒
+∆1 + ∆  =  0
+Example 3 Without expanding, show that
+2
+2
+2
+2
+cosec
+cot
+1
+cot
+cosec
+1
+42
+40
+2
+θ
+θ
+∆=
+θ
+θ
+−
+= 0.
+Solution Applying C1 →C1 – C2 – C3, we have
+2
+2
+2
+2
+2
+2
+cosec
+– cot
+–1
+cot
+1
+cot
+– cosec
+1
+cosec
+1
+0
+40
+2
+θ
+θ
+θ
+∆=
+θ
+θ +
+θ
+−
+= 
+2
+2
+0
+cot
+1
+0
+cosec
+1
+0
+0
+40
+2
+θ
+θ
+−=
+Example 4 Show that
+x
+p
+q
+p
+x
+q
+q
+q
+x
+∆=
+ = (x – p) (x2 + px – 2q2)
+Solution Applying C1 →C1 – C2, we have
+0
+x
+p
+p
+q
+p
+x
+x
+q
+q
+x
+−
+∆=
+−
+1
+(
+)
+1
+0
+p
+q
+x
+p
+x
+q
+q
+x
+=
+−
+−
+
+DETERMINANTS    71
+0
+2
+(
+)
+1
+0
+p
+x
+q
+x
+p
+x
+q
+q
+x
++
+=
+−
+−
+  Applying R1 → R1 + R2
+Expanding along C1, we have
+2
+2
+(
+)(
+2
+)
+x
+p
+px
+x
+q
+∆=
+−
++
+−
+=
+2
+2
+(
+)(
+2
+)
+x
+p
+x
+px
+q
+−
++
+−
+Example 5 If
+0
+0
+0
+b
+a
+c
+a
+a
+b
+c b
+a
+c
+b c
+−
+−
+∆=
+−
+−
+−
+−
+, then show that ∆is equal to zero.
+Solution Interchanging rows and columns, we get
+0
+0
+0
+a b
+a
+c
+b
+a
+b c
+c
+a
+c b
+−
+−
+∆=
+−
+−
+−
+−
+Taking ‘–1’ common from R1, R2 and R3, we get
+3
+0
+(–1)
+0
+–
+0
+b
+a
+c
+a
+a
+b
+c b
+a
+c
+b
+c
+−
+−
+∆=
+−
+−
+=
+∆
+−
+−
+⇒
+2 ∆  = 0
+or
+∆  = 0
+Example 6 Prove that (A–1)′ = (A′)–1, where A is an invertible matrix.
+Solution Since A is an invertible matrix, so it is non-singular.
+We know that |A| = |A′|. But  |A| ≠ 0. So |A′| ≠ 0    i.e. A′ is invertible matrix.
+Now we know that AA–1 = A–1 A = I.
+Taking transpose on both sides, we get (A–1)′  A′ = A′ (A–1)′ = (I)′  = I
+Hence (A–1)′ is inverse of  A′,  i.e., (A′)–1 = (A–1)′
+Long Answer (L.A.)
+Example 7 If x = – 4 is a root of
+2
+3
+1
+1
+3
+2
+x
+x
+x
+∆=
+= 0, then find the other two roots.
+
+72    MATHEMATICS
+Solution   Applying R1 →(R1 + R2 + R3), we get
+4
+4
+4
+1
+1
+3
+2
+x
+x
+x
+x
+x
++
++
++
+.
+Taking (x + 4) common from R1, we get
+1
+1
+1
+(
+4) 1
+1
+3
+2
+x
+x
+x
+∆=
++
+Applying C2 → C2 – C1, C3 → C3 – C1, we get
+1
+0
+0
+(
+4) 1
+1
+0
+3
+1
+3
+x
+x
+x
+∆=
++
+−
+−
+−
+.
+Expanding along  R1,
+∆=  (x + 4) [(x – 1) (x – 3) – 0].  Thus, ∆= 0 implies
+x = – 4, 1, 3
+Example 8 In a triangle ABC, if
+2
+2
+2
+1
+1
+1
+1
+sin A
+1
+sin B
+1
+sinC
+0
+sinA+sin A
+sinB+sin B
+sinC+sin C
++
++
++
+=
+ ,
+then prove that ∆ABC is an isoceles triangle.
+Solution Let ∆ =
+2
+2
+2
+1
+1
+1
+1
+sin A
+1
+sin B
+1
+sinC
+sinA+sin A
+sinB+sin B
+sinC+sin C
++
++
++
+
+DETERMINANTS    73
+            =
+2
+2
+2
+1
+1
+1
+1
+sin A
+1
+sin B
+1
+sinC
+cos A
+cos B
+cos C
++
++
++
+−
+−
+−
+  R3 → R3 –  R2
+=
+2
+2
+2
+2
+2
+1
+0
+0
+1
+sin A
+sin B
+sin A
+sinC
+sin B
+cos A
+cos A
+cos B
+cos B
+cos C
++
+−
+−
+−
+−
+−
+. (C3 → C3 – C2 and C2 → C2 – C1)
+Expanding along R1, we get
+∆ = (sinB – sinA) (sin2C – sin2B) – (sinC – sin B) (sin2B – sin2A)
+= (sinB – sinA) (sinC – sinB) (sinC – sin A) = 0
+⇒
+either sinB – sinA = 0  or  sinC – sinB or sinC – sinA = 0
+⇒
+A = B or B = C or C = A
+i.e. triangle ABC is isoceles.
+Example 9 Show that if the determinant
+3
+2
+sin3
+7
+8
+cos2
+0
+11
+14
+2
+−
+θ
+∆= −
+θ =
+−
+, then sinθ = 0 or 1
+2 .
+Solution Applying R2 →R2 + 4R1 and R3 →R3 + 7R1, we get
+3
+2
+sin3
+5
+0
+cos2
+4sin3
+0
+10
+0
+2+7sin3
+−
+θ
+θ+
+θ =
+θ
+or
+          2 [5 (2 + 7 sin3θ) – 10 (cos2θ + 4sin3θ)] = 0
+or
+2 + 7sin3θ – 2cos2θ – 8sin3θ = 0
+or
+2 – 2cos 2θ  – sin 3θ  = 0
+sinθ  (4sin2θ  + 4sinθ  – 3) = 0
+
+74    MATHEMATICS
+or
+sinθ = 0 or (2sinθ – 1) = 0 or (2sinθ + 3) = 0
+or
+sinθ = 0 or sinθ = 1
+2 (Why ?).
+Objective Type Questions
+Choose the correct answer from the given four options in each of the Example 10and 11.
+Example 10 Let
+2
+2
+1
+2
+A
+1
+A
+B
+C
+B
+1 and
+C
+1
+x
+x
+y
+y
+x
+y
+z
+zy
+zx
+xy
+z
+z
+∆=
+∆=
+,  then
+(A)
+∆1 = – ∆
+(B)
+∆≠∆1
+(C)
+∆  – ∆1 = 0
+(D)
+None of these
+Solution (C) is the correct answer since
+1
+A
+B
+C
+x
+y
+z
+zy
+zx
+xy
+∆=
+A
+B
+C
+x
+yz
+y
+zx
+z
+xy
+=
+=
+2
+2
+2
+A
+1
+B
+C
+x
+x
+xyz
+y
+y
+xyz
+xyz
+z
+z
+xyz
+=
+2
+2
+2
+A
+1
+B
+1
+Cz
+1
+x
+x
+xyz
+y
+y
+xyz
+z
+  = ∆
+Example 11 If x, y ∈R, then the determinant
+cos
+sin
+1
+sin
+cos
+1
+cos(
+)
+sin(
+)
+0
+x
+x
+x
+x
+x
+y
+x
+y
+−
+∆=
++
+−
++
+ lies
+in the interval
+(A)
+2, 2
+
+
+−
+
+
+(B) [–1, 1]
+(C)
+2,1
+
+
+−
+
+
+(D)
+1,
+2,
+
+
+−−
+
+
+Solution The correct choice is A. Indeed applying R3→ R3 – cosyR1 + sinyR2, we get
+
+DETERMINANTS    75
+cos
+sin
+1
+sin
+cos
+1
+0
+0
+sin
+cos
+x
+x
+x
+x
+y
+y
+−
+∆=
+−
+.
+Expanding along R3, we have
+∆= (siny – cosy) (cos2x + sin2x)
+= (siny – cosy) =
+1
+1
+2
+sin
+cos
+2
+2
+y
+y
+
+
+−
+
+
+
+
+    =
+2 cos
+sin
+sin
+cos
+4
+4
+y
+y
+π
+π
+
+
+−
+
+
+
+    =
+2 sin (y – 4
+π )
+Hence –
+2
+≤ ∆ ≤ 
+2 .
+Fill in the blanks in each of the Examples 12 to 14.
+Example 12 If A, B, C are the angles of a triangle, then
+2
+2
+2
+sin A
+cotA
+1
+sin B
+cotB
+1
+................
+sin C
+cotC
+1
+∆=
+=
+Solution Answer is 0. Apply R2 → R2 – R1, R3 → R3 – R1.
+Example 13 The determinant
+23
+3
+5
+5
+15
+46
+5
+10
+3
+115
+15
+5
++
+∆=
++
++
+is equal to ...............
+Solution Answer is 0.Taking
+5 common from C2 and C3 and applying
+C1 → C3 –
+3 C2, we get the desired  result.
+Example 14
+ The value of the determinant
+
+76    MATHEMATICS
+2
+2
+2
+2
+2
+2
+2
+sin 23
+sin 67
+cos180
+sin 67
+sin 23
+cos 180
+..........
+cos180
+sin 23
+sin 67
+°
+°
+°
+∆= −
+°
+−
+°
+° =
+°
+°
+°
+Solution ∆ = 0. Apply C1 → C1 + C2 + C3.
+State whether the statements in the Examples 15 to 18 is True or False.
+Example 15
+ The determinant
+cos(
+)
+sin(
+)
+cos2
+sin
+cos
+sin
+cos
+sin
+cos
+x
+y
+x
+y
+y
+x
+x
+y
+x
+x
+y
++
+−
++
+∆=
+−
+is independent of x only.
+Solution True. Apply R1 → R1 + sinyR2 + cosy R3, and expand
+Example 16
+The value of
+2
+4
+1
+1
+1
+2
+4
+2
+2
+2
+1
+1
+1
+C
+C
+C
+C
+C
+C
+n
+n
+n
+n
+n
+n
++
++
++
++
+ is 8.
+Solution True
+Example 17
+If
+5
+2
+A
+2
+3
+1
+1
+x
+y
+z
+
+
+
+
+= 
+
+
+
+
+
+, xyz  = 80, 3x + 2y + 10z = 20, then
+A adj.
+81
+0
+0
+A
+0
+81
+0
+0
+0
+81
+
+
+
+
+= 
+
+
+
+
+
+ .
+Solution : False.
+
+DETERMINANTS    77
+Example 18 If
+–1
+1
+5
+4
+2
+2
+0
+1
+3
+1
+3
+A
+1
+2
+, A
+3
+2
+2
+2
+3
+1
+1
+1
+2
+2
+x
+y
+
+
+−
+
+
+
+
+
+
+
+
+
+
+=
+=
+−
+−
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+then x = 1, y = – 1.
+Solution True
+4.3 EXERCISE
+Short  Answer (S.A.)
+Using the properties of determinants in Exercises 1 to 6, evaluate:
+1.
+2
+1
+1
+1
+1
+x
+x
+x
+x
+x
+−+
+−
++
++
+2.
+a
+x
+y
+z
+x
+a
+y
+z
+x
+y
+a
+z
++
++
++
+3.
+2
+2
+2
+2
+2
+2
+0
+0
+0
+xy
+xz
+x y
+yz
+x z
+zy
+4.
+3
+3
+3
+x
+x
+y
+x
+z
+x
+y
+y
+z
+y
+x
+z
+y
+z
+z
+−+
+−+
+−
+−
+−
+−
+5.
+4
+4
+4
+x
+x
+x
+x
+x
+x
+x
+x
+x
++
++
++
+6.
+2
+2
+2
+2
+2
+2
+a
+b
+c
+a
+a
+b
+b
+c
+a
+b
+c
+c
+c
+a
+b
+−
+−
+−
+−
+−
+−
+Using the proprties of determinants in Exercises 7 to 9, prove that:
+7.
+2
+2
+2
+2
+2
+2
+0
+y z
+yz
+y
+z
+z x
+zx
+z
+x
+x y
+xy
+x
+y
++
++
+=
++
+8.
+4
+y
+z
+z
+y
+z
+z
+x
+x
+xyz
+y
+x
+x
+y
++
++
+=
++
+
+78    MATHEMATICS
+9.
+2
+3
+2
+2
+1 1
+2
+1
+2
+1
+(
+1)
+3
+3
+1
+a
+a
+a
+a
+a
+a
++
++
++
++
+=
+−
+10.
+If A + B + C = 0, then prove that
+1
+cosC
+cosB
+cosC
+1
+cosA
+0
+cosB
+cosA
+1
+=
+11.
+If the co-ordinates of the vertices of an equilateral triangle with sides of length
+‘a’ are (x1, y1), (x2, y2), (x3, y3), then
+2
+1
+1
+4
+2
+2
+3
+3
+1
+3
+1
+4
+1
+x
+y
+a
+x
+y
+x
+y
+=
+.
+12.
+Find the value of θ satisfying
+1
+1
+sin3
+4
+3
+cos2
+0
+7
+7
+2
+θ
+
+
+
+
+−
+θ =
+
+
+
+
+−
+−
+
+
+.
+13.
+If
+4
+4
+4
+4
+4
+4
+0
+4
+4
+4
+x
+x
+x
+x
+x
+x
+x
+x
+x
+−
++
++
+
+
+
+
++
+−
++
+=
+
+
+
+
++
++
+−
+
+
+, then find values of x.
+14.
+If a1, a2, a3, ..., ar are in G.P., then prove that the determinant
+1
+5
+9
+7
+11
+15
+11
+17
+21
+r
+r
+r
+r
+r
+r
+r
+r
+r
+a
+a
+a
+a
+a
+a
+a
+a
+a
++
++
++
++
++
++
++
++
++
+ is independent of r.
+15.
+Show that the points (a + 5, a – 4), (a – 2, a + 3) and (a, a) do not lie on a
+straight line for any value of a.
+16.
+Show that the ∆ABC is an isosceles triangle if the determinant
+
+DETERMINANTS    79
+2
+2
+2
+1
+1
+1
+1
+cosA
+1
+cosB
+1
+cosC
+0
+cos A
+cosA
+cos B
+cosB
+cos C cosC
+
+
+
+
+∆=
++
++
++
+=
+
+
+
+
++
++
++
+
+
+.
+17.
+Find A–1 if
+0
+1
+1
+A
+1
+0
+1
+1
+1
+0
+
+
+
+
+= 
+
+
+
+
+
+ and show that
+2
+–1
+A
+3I
+A
+2
+−
+=
+.
+Long Answer  (L.A.)
+18.
+If
+1
+2
+0
+A
+2
+1
+2
+0
+1
+1
+
+
+
+
+= −
+−
+−
+
+
+
+
+−
+
+
+, find A–1.
+Using 
+A–1, 
+solve 
+the 
+system 
+of 
+linear 
+equations
+x – 2y = 10 , 2x – y – z = 8 , –2y + z = 7.
+19.
+Using 
+matrix 
+method, 
+solve 
+the 
+system 
+of 
+equations
+3x + 2y – 2z = 3, x + 2y + 3z = 6, 2x – y + z = 2 .
+20.
+Given
+2
+2
+4
+1
+1
+0
+A
+4
+2
+4 , B
+2
+3
+4
+2
+1
+5
+0
+1
+2
+−
+−
+
+
+
+
+
+
+
+
+= −
+−
+=
+
+
+
+
+
+
+
+
+−
+
+
+
+
+, find BA and use this to solve the
+system of equations y + 2z = 7, x – y = 3,  2x + 3y + 4z = 17.
+21.
+If a + b + c ≠ 0 and
+0
+a
+b
+c
+b
+c
+a
+c
+a
+b
+=
+, then prove that a = b = c.
+22.
+Prove that
+2
+2
+2
+2
+2
+2
+2
+2
+2
+bc
+a
+ca
+b
+ab
+c
+ca
+b
+ab
+c
+bc
+a
+ab
+c
+bc
+a
+ca
+b
+−
+−
+−
+−
+−
+−
+−
+−
+−
+is divisible by a + b + c and find the
+quotient.
+
+80    MATHEMATICS
+23.
+If x + y + z = 0, prove that
+xa
+yb
+zc
+a
+b
+c
+yc
+za
+xb
+xyz c
+a
+b
+zb
+xc
+ya
+b
+c
+a
+=
+Objective Type Questions (M.C.Q.)
+Choose the correct answer from given four options in each of the  Exercises from 24 to 37.
+24.
+If
+2
+5
+6
+2
+8
+7
+3
+x
+x
+−
+=
+, then value of x is
+(A)
+3
+(B)
+± 3
+(C)
+± 6
+(D)
+6
+25.
+The value of determinant
+a
+b
+b
+c
+a
+b
+a
+c
+a
+b
+c
+a
+a
+b
+c
+−
++
+−
++
+−
++
+(A)
+a3 + b3 + c3
+(B)
+3 bc
+(C)
+a3 + b3 + c3 – 3abc
+(D)
+none of these
+26.
+The area of a triangle with vertices (–3, 0), (3, 0) and (0, k) is 9 sq. units. The
+value of k will be
+(A)
+9
+(B)
+3
+(C)
+– 9
+(D)
+6
+27.
+The determinant
+2
+2
+2
+2
+b
+ab
+b
+c
+bc
+ac
+ab
+a
+a
+b
+b
+ab
+bc
+ac
+c
+a
+ab
+a
+−
+−
+−
+−
+−
+−
+−
+−
+−
+ equals
+(A)
+abc (b–c) (c – a) (a – b)
+(B) (b–c) (c – a) (a – b)
+(C)
+(a + b + c) (b – c) (c – a) (a – b)
+(D) None of these
+
+DETERMINANTS    81
+28.
+The number of distinct real roots of
+sin
+cos
+cos
+cos
+sin
+cos
+0
+cos
+cos
+sin
+x
+x
+x
+x
+x
+x
+x
+x
+x
+=
+ in the interval
+4
+4
+x
+π
+π
+−
+≤≤
+ is
+(A)
+0
+(B)
+2
+(C)
+1
+(D)
+3
+29.
+If A, B and C are angles of a triangle, then the determinant
+1
+cosC
+cosB
+cosC
+1
+cosA
+cosB
+cosA
+1
+−
+−
+−
+ is equal to
+(A)
+0
+(B)
+– 1
+(C)
+1
+(D)
+None of these
+30.
+Let f (t) =
+cos
+1
+2sin
+2
+sin
+t
+t
+t
+t
+t
+t
+t
+t
+, then
+2
+0
+( )
+lim
+t
+f t
+t
+→
+ is equal to
+(A)
+0
+(B)
+– 1
+(C)
+2
+(D)
+3
+31.
+The maximum value of
+1
+1
+1
+1
+1
+sin
+1
+1
+cos
+1
+1
+∆=
++
+θ
++
+θ
+ is (θ  is real number)
+(A)
+1
+2
+(B)
+3
+2
+(C)
+2
+(D)
+2 3
+4
+
+82    MATHEMATICS
+32.
+If f (x) =
+0
+0
+0
+x
+a
+x
+b
+x
+a
+x
+c
+x b
+x
+c
+−
+−
++
+−
++
++
+ , then
+(A)
+f (a) = 0
+(B)
+f (b) = 0
+(C)
+f (0) = 0
+(D)
+f (1) = 0
+33.
+If A =
+2
+3
+0
+2
+5
+1
+1
+3
+λ
+−
+
+
+
+
+
+
+
+
+
+
+ , then A–1 exists if
+(A)
+λ = 2
+(B)
+λ ≠ 2
+(C)
+λ ≠– 2
+(D)
+None of these
+34.
+If A and B are invertible matrices, then which of the following is not correct?
+(A)
+adj A = |A|. A–1
+(B)
+det(A)–1 = [det (A)]–1
+(C)
+(AB)–1 = B–1 A–1
+(D)
+(A + B)–1 = B–1 + A–1
+35.
+If x, y, z are all different from zero and
+1
+1
+1
+1
+1
+1
+0
+1
+1
+1
+x
+y
+z
++
++
+=
++
+, then value of
+x–1 + y–1 + z–1 is
+(A)
+x y z
+(B)
+x–1 y–1 z–1
+(C)
+– x  – y  – z
+(D)
+–1
+36.
+The value of the determinant
+2
+2
+2
+x
+x
+y
+x
+y
+x
+y
+x
+x
+y
+x
+y
+x
+y
+x
++
++
++
++
++
++
+ is
+(A)
+9x2 (x + y)
+(B)
+9y2 (x + y)
+(C)
+3y2 (x + y)
+(D)
+7x2 (x + y)
+
+DETERMINANTS    83
+37.      There are two values of a which makes determinant, ∆ =
+1
+–2
+5
+2
+1
+0
+4
+2
+a
+a
+−= 86, then
+sum of these number is
+(A)
+4
+(B)
+5
+(C)
+– 4
+(D)
+9
+Fill in the blanks
+38.
+If A is a matrix of order 3 × 3, then |3A| = _______ .
+39.
+If A is invertible matrix of order 3 × 3, then |A–1 |  _______ .
+40.
+If x, y, z ∈ R, then the value of determinant
+(
+)
+(
+)
+(
+)
+(
+)
+(
+)
+(
+)
+2
+2
+–
+–
+2
+2
+–
+–
+2
+2
+–
+–
+2
+2
+2
+2
+1
+3
+3
+3
+3
+1
+4
+4
+4
+4
+1
+x
+x
+x
+x
+x
+x
+x
+x
+x
+x
+x
+x
++
+−
++
+−
++
+−
+ is
+equal to  _______.
+41.
+If cos2θ = 0, then
+2
+0
+cos
+sin
+cos
+sin
+0
+_________.
+sin
+0
+cos
+θ
+θ
+θ
+θ
+=
+θ
+θ
+42.
+If A is a matrix of order 3 × 3, then (A2)–1  = ________.
+43.
+If A is a matrix of order 3 × 3, then number of minors in determinant of A are
+________.
+44.
+The sum of the products of elements of any row with the co-factors of
+corresponding elements is equal to _________.
+45.
+If x = – 9 is a root of
+3
+7
+2
+2
+7
+6
+x
+x
+x
+ = 0, then other two roots are __________.
+46.
+0
+0
+0
+xyz
+x
+z
+y
+x
+y
+z
+z
+x
+z
+y
+−
+−
+−
+−
+−
+  = __________.
+
+84    MATHEMATICS
+47.
+If
+f (x)  =
+17
+19
+23
+23
+29
+34
+41
+43
+47
+(1
+)
+(1
+)
+(1
+)
+(1
+)
+(1
+)
+(1
+)
+(1
+)
+(1
+)
+(1
+)
+x
+x
+x
+x
+x
+x
+x
+x
+x
++
++
++
++
++
++
++
++
++
+ = A + Bx + Cx2 + ..., then
+A =  ________.
+State True or False for the statements of the following Exercises:
+48.
+(
+)
+–1
+3
+A
+ = (
+)
+3
+1
+A−
+, where A is a square matrix and |A| ≠ 0.
+49.
+(aA)–1 =
+–1
+1 A
+a
+, where a is any real number and A is a square matrix.
+50.
+|A–1| ≠ |A|–1 , where A is non-singular matrix.
+51.
+If A and B are matrices of order 3 and |A| = 5, |B| = 3, then
+|3AB|  = 27 × 5 × 3 = 405.
+52.
+If the value of a third order determinant is 12, then the value of the determinant
+formed by replacing each element by its co-factor will be 144.
+53.
+1
+2
+2
+3
+0
+3
+4
+x
+x
+x
+a
+x
+x
+x
+b
+x
+x
+x
+c
++
++
++
++
++
++
+=
++
++
++
+, where a, b, c are in A.P.
+54.
+|adj. A| = |A|2 , where A is a square matrix of order two.
+55.
+The determinant
+sin A
+cosA
+sin A+cosB
+sin B
+cosA
+sin B+cosB
+sinC
+cosA
+sinC+cosB
+is equal to zero.
+56.
+If the determinant
++
+x
+a
+p
+u
+l
+f
+y
+b
+q
+v
+m
+g
+z
+c
+r
+w
+n
+h
++
++
++
++
++
++
++
++
+ splits into exactly K determinants of
+order 3, each element of which contains only one term, then the value of K is 8.
+
+DETERMINANTS    85
+57.
+Let
+16
+a
+p
+x
+b
+q
+y
+c
+r
+z
+∆=
+=
+,  then
+1
+32
+p
+x
+a
+x
+a
+p
+q
+y
+b
+y
+b
+q
+r
+z
+c
+z
+c
+r
++
++
++
+∆=
++
++
++
+=
++
++
++
+.
+58.
+The maximum value of
+1
+1
+1
+1
+1
+(1 sin )
+1
+is 2
+1
+1
+1 cos
++
+θ
++
+θ
+.

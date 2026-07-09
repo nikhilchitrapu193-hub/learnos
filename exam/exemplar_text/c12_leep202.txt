@@ -1,0 +1,3828 @@
+Chapter 2
+INVERSE TRIGONOMETRIC
+FUNCTIONS
+2.1 Overview
+2.1.1 Inverse function
+Inverse of a function ‘f ’ exists, if the function is one-one and onto, i.e, bijective.
+Since trigonometric functions are many-one over their domains, we restrict their
+domains and co-domains in order to make them one-one and onto and then find
+their inverse. The domains and ranges (principal value branches) of inverse
+trigonometric functions are given below:
+Functions
+Domain
+Range (Principal value
+branches)
+y = sin–1x
+[–1,1]
+–π π
+,
+2
+2
+
+
+
+
+
+
+y = cos–1x
+[–1,1]
+[0,π]
+y = cosec–1x
+R– (–1,1)
+–π π
+,
+–{0}
+2
+2
+
+
+
+
+
+
+y = sec–1x
+R– (–1,1)
+[0,π] –
+π
+2
+
+
+
+y = tan–1x
+R
+–π π
+,
+2
+2
+
+
+
+
+
+
+y = cot–1x
+R
+(0,π)
+Notes:
+ (i)
+The symbol sin–1x should not be confused with (sinx)–1. Infact sin–1x is an
+angle, the value of whose sine is x, similarly for other trigonometric functions.
+(ii)
+The smallest numerical value, either positive or negative, of θ is called the
+principal value of the function.
+
+INVERSE TRIGONOMETRIC FUNCTIONS    19
+(iii)
+Whenever no branch of an inverse trigonometric function is mentioned, we mean
+the principal value branch. The value of the inverse trigonometic function which
+lies in the range of principal branch is its principal value.
+2.1.2
+Graph of an inverse trigonometric function
+The graph of an inverse trigonometric function can be obtained from the graph of
+original function by interchanging x-axis and y-axis, i.e, if (a, b) is a point on the graph
+of trigonometric function, then (b, a) becomes the corresponding point on the graph of
+its inverse trigonometric function.
+It can be shown that the graph of an inverse function can be obtained from the
+corresponding graph of original function as a mirror image (i.e., reflection) along the
+line y = x.
+2.1.3
+Properties of inverse trigonometric functions
+1.
+sin–1 (sin x) = x
+:
+–
+,
+2
+2
+x
+
+
+
+∈
+
+
+
+cos–1(cos x) = x
+:
+[0, ]
+x
+
+∈
+tan–1(tan x) = x
+:
+–π π
+,
+2
+2
+x
+
+
+∈
+
+
+
+cot–1(cot x) = x
+:
+(
+)
+0,π
+x∈
+sec–1(sec x) = x
+:
+π
+[0,π] –
+2
+x
+
+∈
+
+
+cosec–1(cosec x) = x :
+–π π
+,
+–{0}
+2
+2
+x
+
+
+∈
+
+
+
+2.
+sin (sin–1 x) = x
+:
+x ∈[–1,1]
+cos (cos–1 x) = x
+:
+x ∈[–1,1]
+tan (tan–1 x) = x
+:
+x ∈R
+cot (cot–1 x) = x
+:
+x ∈R
+sec (sec–1 x) = x
+:
+x ∈R – (–1,1)
+cosec (cosec–1 x) = x :
+x ∈R – (–1,1)
+3.
+–1
+–1
+1
+sin
+cosec x
+x
+=
+
+
+  :
+x ∈R – (–1,1)
+–1
+–1
+1
+cos
+sec x
+x
+=
+
+
+     :
+x ∈R – (–1,1)
+
+20    MATHEMATICS
+–1
+–1
+1
+tan
+cot x
+x
+=
+
+
+             :
+x > 0
+= – π + cot–1x
+:
+x < 0
+4.
+sin–1 (–x) = –sin–1x
+:
+x ∈[–1,1]
+cos–1 (–x) = π−cos–1x
+:
+x ∈[–1,1]
+tan–1 (–x) = –tan–1x
+:
+x ∈R
+cot–1 (–x) = π–cot–1x
+:
+x ∈R
+sec–1 (–x) = π–sec–1x
+:
+x ∈R –(–1,1)
+cosec–1 (–x) = –cosec–1x
+:
+x ∈R –(–1,1)
+5.
+sin–1x + cos–1x = π
+2
+:
+x ∈[–1,1]
+tan–1x + cot–1x = π
+2
+:
+x ∈R
+sec–1x + cosec–1x = π
+2
+:
+x ∈R–[–1,1]
+6.
+tan–1x + tan–1y = tan–1 1–
+x
+y
+xy
+
+
++
+
+
+
+: xy < 1
+tan–1x – tan–1y = tan–1
+;
+–1
+1
+x
+y
+xy
+xy
+
+
+−
+>
+
+
++
+
+
+7.
+2tan–1x = sin–1
+2
+2
+1
+x
+x
++
+          :
+ –1 ≤ x ≤ 1
+2tan–1x = cos–1
+2
+2
+1–
+1
+x
+x
++
+         :
+x ≥ 0
+2tan–1x = tan–1
+2
+2
+1–
+x
+x         :
+ –1 < x < 1
+2.2 Solved Examples
+Short Answer (S.A.)
+Example 1 Find the principal value of cos–1x, for x =
+3
+2 .
+
+INVERSE TRIGONOMETRIC FUNCTIONS    21
+Solution If cos–1
+3
+2
+
+
+
+
+
+= θ , then cos θ =
+3
+2 .
+Since we are considering principal branch, θ ∈ [0, π]. Also, since
+3
+2 > 0, θ being in
+the first quadrant, hence cos–1
+3
+2
+
+
+
+
+
+ = π
+6 .
+Example 2 Evaluate tan–1
+–π
+sin
+2
+
+
+
+
+
+
+
+
+
+
+
+.
+Solution tan–1
+–π
+sin
+2
+
+
+
+
+
+
+
+
+
+
+
+= tan–1
+π
+sin 2
+
+
+
+
+−
+
+
+
+
+
+
+
+= tan–1(–1) =
+π
+4
+−
+.
+Example 3 Find the value of cos–1
+13π
+cos 6
+
+
+
+
+
+.
+Solution   cos–1
+13π
+cos 6
+
+
+
+
+
+=  cos–1
+cos(2
+)
+6
+π
+
+
+π+
+
+
+
+ = 
+–1
+π
+cos
+cos 6
+
+
+
+
+
+
+                                          = 6
+π .
+Example 4 Find the value of tan–1
+9π
+tan 8
+
+
+
+
+
+.
+Solution   tan–1
+9π
+tan 8
+
+
+
+
+
+ = tan–1 tan
+8
+π
+
+
+π +
+
+
+
+
+                                         =
+–1
+tan
+tan
+8
+
+
+π
+
+
+
+
+
+
+
+
+
+ =
+π
+8
+Example 5 Evaluate  tan (tan–1(– 4)).
+Solution  Since tan (tan–1x) = x, ∀ x ∈ R,  tan (tan–1(– 4) = – 4.
+Example 6 Evaluate:  tan–1
+3 – sec–1 (–2) .
+
+22    MATHEMATICS
+Solution  tan–1
+3 – sec–1 (– 2)  = tan–1
+3 – [π – sec–12]
+                                  =
+–1 1
+2
+cos
+3
+2
+3
+3
+3
+π
+π
+π
+π
+
+
+−π+
+=−
++
+=−
+
+
+
+
+.
+Example 7  Evaluate:
+–1
+–1
+3
+sin
+cos sin
+2
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.
+Solution
+–1
+–1
+–1
+3
+π
+sin
+cos sin
+sin
+cos
+2
+3
+
+
+
+
+
+
+
+
+=
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ =
+–1 1
+π
+sin
+2
+6
+=
+
+
+.
+Example 8 Prove that  tan(cot–1x) = cot (tan–1x). State with reason whether the
+equality is valid for all values of x.
+Solution Let cot–1x = θ. Then cot θ = x
+or,
+π
+tan
+– θ =
+2
+x
+
+
+
+
+
+
+⇒
+–1
+π
+tan
+– θ
+2
+x =
+So
+–1
+–1
+–1
+π
+π
+tan(cot
+)
+tanθ
+cot
+– θ
+cot
+cot
+cot(tan
+)
+2
+2
+x
+x
+x
+
+
+
+
+=
+=
+=
+−
+=
+
+
+
+
+
+
+
+
+The equality is valid for all values of x since tan–1x and cot–1x are true for x ∈ R.
+Example 9 Find the value of sec
+–1
+tan
+2
+y
+
+
+
+
+
+.
+Solution Let
+–1
+tan
+=θ
+2
+y
+, where
+π π
+θ
+,
+2 2
+
+
+∈−
+
+
+
+. So, tanθ = 2
+y ,
+which gives
+2
+4
+secθ=
+2
+y
++
+.
+Therefore,
+2
+–1
+4
+sec tan
+=secθ=
+2
+2
+y
+y
++
+
+
+
+
+
+
+.
+Example 10 Find value of tan (cos–1x)  and hence evaluate tan
+–1 8
+cos 17
+
+
+
+
+
+.
+Solution Let cos–1x = θ, then cos θ = x, where θ ∈ [0,π]
+
+INVERSE TRIGONOMETRIC FUNCTIONS    23
+Therefore,       tan(cos–1x) =
+2
+2
+1–cos θ
+1–
+tanθ
+=
+.
+cosθ
+x
+x
+=
+Hence
+2
+–1
+8
+1– 17
+8
+15
+tan cos
+ =
+8
+17
+8
+17
+
+
+
+
+
+
+
+
+=
+
+
+
+
+.
+Example 11
+Find the value of
+–1
+–5
+sin 2cot
+12
+
+
+
+
+
+
+
+
+
+
+
+
+Solution  Let cot–1
+–5
+12
+
+
+
+
+
+ = y .  Then  cot y =
+5
+12
+−.
+Now
+–1
+–5
+sin 2cot
+12
+
+
+
+
+
+
+
+
+
+
+
+= sin 2y
+= 2siny cosy    =
+12
+–5
+2 13
+13
+
+
+
+
+
+
+
+
+
+π
+since cot
+0, so
+,π
+2
+y
+y
+
+
+
+
+<
+∈
+
+
+
+
+
+
+
+–120
+169
+=
+Example 12  Evaluate
+–1
+–1
+1
+4
+cos sin
+sec
+4
+3
+
+
++
+
+
+
+
+Solution
+–1
+–1
+1
+4
+cos sin
+sec
+4
+3
+
+
++
+
+
+
+ =
+–1
+–1
+1
+3
+cos sin
+cos
+4
+4
+
+
++
+
+
+
+
+=
+–1
+–1
+–1
+–1
+1
+3
+1
+3
+cos sin
+cos cos
+– sin sin
+sin cos
+4
+4
+4
+4
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+=
+2
+2
+3
+1
+1
+3
+1–
+–
+1–
+4
+4
+4
+4
+
+
+
+
+
+
+=
+3
+15
+1
+7
+3 15 –
+7
+–
+4
+4
+4 4
+16
+=
+.
+
+24    MATHEMATICS
+Long Answer (L.A.)
+Example 13 Prove that 2sin–1 3
+5 – tan–1 17
+31 = 4
+π
+Solution Let sin–1 3
+5 = θ, then sinθ = 3
+5 ,  where θ ∈
+,
+2
+2
+−π π
+
+
+
+
+
+
+Thus   tan θ = 3
+4 ,  which gives θ  =  tan–1 3
+4 .
+Therefore,
+   2sin–1 3
+5 –  tan–1 17
+31
+= 2θ – tan–1 17
+31   = 2 tan–1 3
+4 –  tan–1 17
+31
+=
+–1
+–1
+3
+2.
+17
+4
+tan
+– tan
+9
+31
+1–16
+
+
+
+
+
+
+
+
+
+
+ = tan–1
+–1
+24
+17
+tan
+7
+31
+−
+=
+–1
+24
+17
+7
+31
+tan
+24 17
+1
+.
+7 31
+
+
+−
+
+
+
+
+
+
++
+
+
+ = 4
+π
+Example 14 Prove that
+cot–17 + cot–18 + cot–118 = cot–13
+Solution We  have
+    cot–17 + cot–18 + cot–118
+= tan–1 1
+7 + tan–1 1
+8 + tan–1 1
+18         (since cot–1 x = tan–1 1
+x , if x > 0)
+=
+–1
+–1
+1
+1
+1
+7
+8
+tan
+tan
+1
+1
+18
+1 7
+8
+
+
++
+
+
++
+
+
+
+
+−
+×
+
+
+           (since x . y = 1 1
+.
+7 8 < 1)
+
+INVERSE TRIGONOMETRIC FUNCTIONS    25
+=
+–1
+–1
+3
+1
+tan
+tan
+11
+18
++
+ =
+–1
+3
+1
+11 18
+tan
+3
+1
+1 11 18
+
+
++
+
+
+
+
+
+
+−
+×
+
+
+         (since xy < 1)
+=
+–1 65
+tan
+195
+=
+–1 1
+tan
+3   = cot–1 3
+Example 15 Which is greater, tan 1 or tan–1 1?
+Solution From Fig. 2.1, we note that tan x is an increasing function in the interval
+,
+2
+2
+−π π
+
+
+
+
+
+, since 1 > 4
+π ⇒ tan 1 > tan 4
+π . This gives
+tan 1 > 1
+⇒
+tan 1 > 1 > 4
+π
+⇒
+tan 1 > 1 > tan–1 (1).
+Example 16 Find the value of
+–1
+–1
+2
+sin
+2tan
+cos(tan
+3)
+3
+
++
+
+
+
+
+.
+Solution Let tan–1 2
+3 = x and tan–1
+3 = y so that tan x = 2
+3 and tan y =
+3 .
+Therefore,
+–1
+–1
+2
+sin
+2tan
+cos(tan
+3)
+3
+
++
+
+
+
+
+=  sin (2x) + cos y
+=
+2
+2
+2tan
+1
+1
+tan
+1 tan
+x
+x
+y
++
++
++
+  =
+(
+)
+2
+2
+2.
+1
+3
+4
+1
+1
+3
+9
++
++
++
+= 12
+1
+37
+13
+2
+26
++
+=
+.
+
+26    MATHEMATICS
+Example 17 Solve for x
+–1
+–1
+1
+1
+tan
+tan
+,
+0
+1
+2
+x
+x x
+x
+
+
+−
+=
+>
+
+
++
+
+
+Solution
+From given equation, we have
+–1
+–1
+1
+2tan
+tan
+1
+x
+x
+x
+
+
+−
+=
+
+
++
+
+
+⇒
+–1
+–1
+–1
+2 tan
+1 tan
+tan
+x
+x
+
+
+−
+=
+
+
+⇒
+–1
+2
+3tan
+4
+x
+π
+
+=
+
+
+
+
+⇒
+–1
+tan
+6
+x
+π =
+⇒
+1
+3
+x=
+Example 18  Find the values of x which satisfy the equation
+sin–1 x + sin–1 (1 – x) = cos–1 x.
+Solution   From the given equation, we have
+sin (sin–1 x + sin–1 (1 – x)) = sin (cos–1x)
+⇒sin (sin–1 x) cos (sin–1 (1 – x)) + cos (sin–1 x) sin (sin–1 (1 – x) ) = sin (cos–1 x)
+⇒
+2
+2
+2
+1–(1– )
+(1
+)
+1
+1
+x
+x
+x
+x
+x
++
+−
+−
+=
+−
+⇒
+2
+2
+2 –
+1
+(1
+1)
+0
+x
+x
+x
+x
+x
++
+−
+−−
+=
+⇒(
+)
+2
+2
+2 –
+1
+0
+x
+x
+x
+x
+−
+−
+=
+⇒x = 0
+or
+2x – x2 = 1 – x2
+⇒x = 0
+or
+x = 1
+2 .
+Example 19 Solve the equation sin–16x + sin–1 6
+3 x =
+2
+π
+−
+Solution From the given equation, we have sin–1 6x =
+–1
+sin
+6 3
+2
+x
+π
+−
+−
+
+INVERSE TRIGONOMETRIC FUNCTIONS    27
+⇒
+sin (sin–1 6x) = sin
+–1
+sin
+6 3
+2
+x
+π
+
+
+−
+−
+
+
+
+
+⇒
+6x = – cos (sin–1 6 3 x)
+⇒
+6x = –
+2
+1 108x
+−
+. Squaring, we get
+36x2 = 1 – 108x2
+⇒
+144x2 = 1
+⇒x = ± 1
+12
+Note that  x = – 1
+12 is the only root of the equation as x = 1
+12 does not satisfy it.
+Example 20
+Show that
+2 tan–1
+–1 sin
+cos
+tan
+.tan
+tan
+2
+4
+2
+cos
+sin
+
+
+α
+π
+β
+α
+β
+
+
+−
+=
+
+
+
+
+α+
+β
+
+
+
+
+Solution L.H.S. =
+–1
+2
+2
+2tan
+.tan
+2
+4
+2
+tan
+1 tan
+tan
+2
+4
+2
+α
+π
+β
+
+
+−
+
+
+
+
+α
+π
+β
+
+
+−
+−
+
+
+
+
+–1
+–1
+2
+2
+since 2tan
+tan
+1
+x
+x
+x
+
+
+=
+
+
+−
+
+
+=
+–1
+2
+2
+1 tan 2
+2tan 2 1 tan 2
+tan
+1 tan 2
+1 tan 2
+1 tan 2
+β
+−
+α
+β
++
+β
+
+
+−
+
+
+α
+−
+
+
+β
+
+
++
+
+
+=
+2
+–1
+2
+2
+2
+2tan
+. 1 tan
+2
+2
+tan
+1
+tan
+tan
+1 tan
+2
+2
+2
+α
+β
+
+
+−
+
+
+
+
+β
+α
+β
+
+
+
+
++
+−
+−
+
+
+
+
+
+
+
+
+
+28    MATHEMATICS
+=
+2
+–1
+2
+2
+2
+2tan
+1 tan
+2
+2
+tan
+1
+tan
+1 tan
+2tan
+1 tan
+2
+2
+2
+2
+α
+β
+
+
+−
+
+
+
+
+β
+α
+β
+α
+
+
+
+
+
++
+−
++
++
+
+
+
+
+
+
+
+
+
+
+=
+2
+2
+2
+–1
+2
+2
+2
+2tan
+1 tan
+2
+2
+1 tan
+1 tan
+2
+2
+tan
+1 tan
+2tan
+2
+2
+1 tan
+1 tan
+2
+2
+α
+β
+−
+α
+β
++
++
+α
+β
+−
++
+α
+β
++
++
+=
+–1
+sin
+cos
+tan
+cos
+sin
+
+
+α
+β
+
+
+α+
+β
+
+
+= R.H.S.
+Objective type questions
+Choose the correct answer from the given four options in each of the Examples 21 to 41.
+Example 21 Which of the following corresponds to the principal value branch of tan–1?
+(A)
+,
+2
+2
+π π
+
+
+−
+
+
+
+
+(B)
+,
+2 2
+π π
+
+
+−
+
+
+
+
+(C)
+,
+2
+2
+π π
+
+
+−
+
+
+
+– {0}
+(D)
+(0, π)
+Solution (A) is the correct answer.
+Example 22 The principal value branch of sec–1 is
+(A)
+{ }
+,
+0
+2
+2
+π π
+
+
+−
+−
+
+
+
+
+(B) [
+]
+0,
+2
+π
+
+π −
+
+(C)
+(0, π)
+(D)
+,
+2
+2
+π π
+
+
+−
+
+
+
+
+
+INVERSE TRIGONOMETRIC FUNCTIONS    29
+Solution (B) is the correct answer.
+Example 23 One branch of cos–1 other than the principal value branch  corresponds to
+(A)
+3
+,
+2
+2
+π
+π
+
+
+
+
+
+
+(B) [
+]
+3
+, 2
+2
+π
+
+
+π
+π −
+
+
+
+(C)
+(0, π)
+(D)
+[2π, 3π]
+Solution (D) is the correct answer.
+Example 24 The value of
+–1
+43
+sin
+cos
+5
+
+
+π
+
+
+
+
+
+
+
+
+
+ is
+(A)
+3
+5
+π
+(B)
+7
+5
+−π
+(C)
+10
+π
+(D)
+– 10
+π
+Solution (D) is the correct answer.
+–1
+–1
+40
+3
+3
+sin
+cos
+sin
+cos 8
+5
+5
+π+ π
+π
+
+
+
+
+=
+π+
+
+
+
+
+
+
+
+
+=
+–1
+–1
+3
+3
+sin
+cos
+sin
+sin
+5
+2
+5
+
+
+π
+π
+π
+
+
+
+
+=
+−
+
+
+
+
+
+
+
+
+
+
+
+
+=
+–1
+sin
+sin
+10
+10
+
+
+π
+π
+
+
+−
+= −
+
+
+
+
+
+
+
+
+.
+Example 25 The principal value of the expression cos–1 [cos (– 680°)] is
+(A)
+2
+9
+π
+(B)
+2
+9
+−π
+(C)
+34
+9
+π
+(D)
+9
+π
+Solution (A) is the correct answer. cos–1 (cos (680°)) = cos–1 [cos (720° – 40°)]
+= cos–1 [cos (– 40°)] = cos–1 [cos (40°)] = 40° = 2
+9
+π .
+Example 26 The value of cot (sin–1x) is
+(A)
+2
+1 x
+x
++
+(B)
+2
+1
+x
+x
++
+
+30    MATHEMATICS
+(C)
+1
+x
+(D)
+2
+1 x
+x
+−
+.
+Solution (D) is the correct answer. Let sin–1 x = θ, then sinθ = x
+⇒
+cosec θ = 1
+x
+⇒
+cosec2θ =
+2
+1
+x
+⇒
+1 + cot2 θ =
+2
+1
+x
+⇒cotθ =
+2
+1 x
+x
+−
+.
+Example 27 If tan–1x = 10
+π for some x∈R, then the value of cot–1x is
+(A)
+5
+π
+(B)
+2
+5
+π
+(C)
+3
+5
+π
+(D)
+4
+5
+π
+Solution (B) is the correct answer. We know tan–1x + cot–1x = 2
+π . Therefore
+cot–1x = 2
+π – 10
+π
+⇒  cot–1x =
+2
+π – 10
+π =
+2
+5
+π .
+Example 28 The domain of sin–1 2x is
+(A)
+[0, 1]
+(B)
+[– 1, 1]
+(C)
+1 1
+,
+2 2
+
+
+−
+
+
+
+
+(D)
+[–2, 2]
+Solution (C) is the correct answer. Let sin–12x = θ  so that 2x = sin θ.
+Now – 1 ≤ sin θ ≤ 1,  i.e.,– 1 ≤ 2x ≤ 1 which gives
+1
+1
+2
+2
+x
+−
+≤
+≤
+.
+Example 29 The principal value of sin–1
+3
+2
+
+
+−
+
+
+
+
+
+ is
+
+INVERSE TRIGONOMETRIC FUNCTIONS    31
+(A)
+2
+3
+π
+−
+(B)
+3
+π
+−
+(C)
+4
+3
+π
+(D)
+5
+3
+π .
+Solution (B) is the correct answer.
+–1
+–1
+–1
+3
+sin
+sin
+–sin
+–sin
+sin
+–
+2
+3
+3
+3
+
+
+−
+π
+π
+π
+
+
+
+
+=
+=
+=
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.
+Example 30 The greatest and least values of (sin–1x)2 + (cos–1x)2 are respectively
+(A)
+2
+2
+5
+and
+4
+8
+π
+π
+(B)
+and
+2
+2
+π
+−π
+(C)
+2
+2
+and
+4
+4
+π
+−π
+(D)
+2
+and0
+4
+π
+.
+Solution (A) is the correct answer. We have
+(sin–1x)2 + (cos–1x)2 = (sin–1x + cos–1x)2 – 2 sin–1x  cos–1 x
+=
+2
+–1
+–1
+2sin
+sin
+4
+2
+x
+x
+π
+π
+
+
+−
+−
+
+
+
+
+=
+(
+)
+2
+2
+–1
+–1
+sin
+2 sin
+4
+x
+x
+π −π
++
+=
+(
+)
+2
+2
+–1
+–1
+2
+sin
+sin
+2
+8
+x
+x
+
+
+π
+π
+−
++
+
+
+
+
+=
+2
+2
+–1
+2
+sin
+4
+16
+x
+
+
+π
+π
+
+
+−
++
+
+
+
+
+
+
+
+
+
+
+.
+Thus, the least value is
+2
+2
+2
+i.e.
+16
+8
+
+
+π
+π
+
+
+
+
+ and  the Greatest value is
+2
+2
+2
+2
+4
+16
+
+
+−π
+π
+π
+
+
+−
++
+
+
+
+
+
+
+
+
+
+
+,
+i.e.
+2
+5
+4
+π .
+Example 31 Let θ = sin–1 (sin (– 600°), then value of θ is
+
+32    MATHEMATICS
+(A)
+3
+π
+(B)
+2
+π
+(C)
+2
+3
+π
+(D)
+2
+3
+−π .
+Solution (A) is the correct answer.
+–1
+–1
+10
+sin
+sin
+600
+sin
+sin
+180
+3
+π
+−
+π
+
+
+
+
+−
+×
+=
+
+
+
+
+
+
+
+
+      =
+–1
+2
+sin
+sin 4
+3
+
+
+π
+
+
+−
+π−
+
+
+
+
+
+
+
+ =
+–1
+2
+sin
+sin 3
+π
+
+
+
+
+
+
+      =
+–1
+–1
+sin
+sin
+sin
+sin
+3
+3
+3
+
+
+π
+π
+π
+
+
+
+
+π−
+=
+=
+
+
+
+
+
+
+
+
+
+
+
+
+.
+Example 32 The domain of the function y = sin–1 (– x2) is
+(A)
+[0, 1]
+(B)
+(0, 1)
+(C)
+[–1, 1]
+(D)
+φ
+Solution (C) is the correct answer.  y = sin–1 (– x2)
+⇒   siny = – x2
+i.e. – 1 ≤ – x2 ≤ 1
+ (since – 1 ≤ sin y ≤ 1)
+⇒   1 ≥  x2 ≥ – 1
+⇒   0 ≤  x2 ≤  1
+⇒
+1 . .
+1
+1
+x
+i e
+x
+≤
+−
+≤
+≤
+Example 33 The domain of y = cos–1 (x2 – 4) is
+(A)
+[3, 5]
+(B)
+[0, π]
+(C)
+5,
+3
+5,
+3
+
+
+
+
+−
+−
+∩−
+
+
+
+
+(D)
+5,
+3
+3,
+5
+
+
+
+
+−
+−
+∪
+
+
+
+
+Solution (D) is the correct answer.  y = cos–1 (x2 – 4 ) ⇒   cosy = x2 – 4
+i.e. – 1 ≤x2 – 4 ≤ 1
+ (since – 1 ≤ cos y ≤ 1)
+⇒   3 ≤  x2 ≤ 5
+⇒
+3
+5
+x
+≤
+≤
+⇒
+5,
+3
+3,
+5
+x 
+
+
+
+∈−
+−
+∪
+
+
+
+
+Example 34 The domain of the function defined by f (x) =  sin–1x + cosx is
+
+INVERSE TRIGONOMETRIC FUNCTIONS    33
+(A)
+[–1, 1]
+(B)
+[–1, π + 1]
+(C)
+(
+)
+–
+,
+∞∞
+(D)
+φ
+Solution (A) is the correct answer. The domain of cos is R and the domain of sin–1 is
+[–1, 1]. Therefore, the domain of cosx + sin–1x is R 
+[
+]
+–1,1
+∩
+, i.e., [–1, 1].
+Example 35 The value of sin (2 sin–1 (.6)) is
+(A)
+.48
+(B)
+.96
+(C)
+1.2
+(D)
+sin 1.2
+Solution  (B) is the correct answer. Let sin–1 (.6) = θ, i.e., sin θ = .6.
+Now sin (2θ) = 2 sinθ cosθ = 2 (.6) (.8) = .96.
+Example 36 If sin–1 x + sin–1 y = 2
+π , then value of cos–1 x + cos–1 y is
+(A)
+2
+π
+(B)
+π
+(C)
+0
+(D)
+2
+3
+π
+Solution  (A) is the correct answer. Given that  sin–1 x + sin–1 y = 2
+π .
+Therefore,    
+–1
+–1
+–cos
+–cos
+2
+2
+2
+x
+y
+π
+π
+π
+
+
+
+
++
+=
+
+
+
+
+
+
+
+
+⇒
+cos–1x + cos–1y  =  2
+π .
+Example 37 The value of tan 
+–1
+–1
+3
+1
+cos
+tan
+5
+4
+
+
++
+
+
+
+ is
+(A)
+19
+8
+(B)
+8
+19
+(C)
+19
+12
+(D)
+3
+4
+Solution  (A) is the correct answer. tan 
+–1
+–1
+3
+1
+cos
+tan
+5
+4
+
+
++
+
+
+
+ = tan 
+–1
+–1
+4
+1
+tan
+tan
+3
+4
+
+
++
+
+
+
+
+
+34    MATHEMATICS
+= tan tan –1
+–1
+4
+1
+19
+19
+3
+4
+tan tan
+4
+1
+8
+8
+1 3
+4
+
+
++
+
+
+
+
+=
+=
+
+
+
+
+
+
+
+
+−
+×
+
+
+.
+Example 38 The value of the expression sin [cot–1 (cos (tan–1 1))] is
+(A)
+0
+(B)
+1
+(C)
+1
+3
+(D)
+2
+3 .
+Solution (D) is the correct answer.
+sin [cot–1 (cos 4
+π )] = sin [cot–1
+1
+2 ]=
+–1
+2
+2
+sin sin
+3
+3
+
+=
+
+
+
+
+Example 39 The equation tan–1x – cot–1x = tan–1
+1
+3
+
+
+
+
+
+has
+(A)
+no solution
+(B)
+unique solution
+(C)
+infinite number of solutions
+(D)
+two solutions
+Solution (B) is the correct answer. We have
+tan–1x – cot–1x =
+6
+π and tan–1x + cot–1x =
+2
+π
+Adding them, we get 2tan–1x = 2
+3
+π
+               ⇒
+tan–1x =
+3
+π  i.e.,
+3
+x=
+.
+Example 40 If
+2
+α≤
+sin–1x + cos–1x ≤β, then
+(A)
+,
+2
+2
+−π
+π
+α=
+β=
+(B)
+0,
+α=
+β=π
+(C)
+3
+,
+2
+2
+−π
+π
+α=
+β=
+(D)
+0,
+2
+α=
+β= π
+
+INVERSE TRIGONOMETRIC FUNCTIONS    35
+Solution (B) is the correct answer. We have
+2
+−π
+≤ sin–1 x ≤2
+π
+⇒
+2
+−π + 2
+π
+≤ sin–1x + 2
+π
+≤
+2
+π + 2
+π
+⇒
+0 ≤ sin–1x +  (sin–1x + cos–1x) ≤π
+⇒
+0 ≤ 2sin–1x +  cos–1x ≤π
+Example 41 The value of tan2 (sec–12) + cot2 (cosec–13) is
+(A)
+5
+(B)
+11
+(C)
+13
+(D)
+15
+Solution (B) is the correct answer.
+tan2 (sec–12) + cot2 (cosec–13) = sec2 (sec–12) – 1 + cosec2 (cosec–13) – 1
+= 22 × 1 + 32 – 2 = 11.
+2.3 EXERCISE
+Short Answer (S.A.)
+1.
+Find the value of
+–1
+–1
+5π
+13π
+tan
+tan
+cos
+cos
+6
+6
+
+
+
+
++
+
+
+
+
+
+
+
+.
+2.
+Evaluate
+–1
+– 3
+cos cos
+2
+6
+
+
+
+
++
+
+
+
+
+
+
+
+
+
+
+.
+3.
+Prove that
+–1
+cot
+– 2cot
+3
+7
+4
+
+
+=
+
+
+
+
+.
+4.
+Find the value of
+–1
+–1
+–1
+1
+1
+–
+tan
+–
+cot
+tan
+sin
+2
+3
+3
+
+
+
+
+
+
+
+
+
++
++
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.
+5.
+Find the value of tan–1
+2π
+tan 3
+
+
+
+
+
+.
+6.
+Show that  2tan–1 (–3) = –
+2
+
+ +
+–1
+–4
+tan
+3
+
+
+
+
+
+.
+
+36    MATHEMATICS
+7.
+Find the real solutions of the equation
+(
+)
+–1
+–1
+2
+π
+tan
+1
+sin
+1
+2
+x x
+x
+x
++
++
++
++ =
+.
+8.
+Find the value of the expression sin
+(
+)
+–1
+–1
+1
+2tan
+cos tan
+2 2
+3
+
++
+
+
+
+
+.
+9.
+If 2 tan–1 (cos θ) = tan–1 (2 cosec θ), then show that θ = π
+4 ,
+where n is any integer.
+10.
+Show that
+–1
+–1
+1
+1
+cos 2tan
+sin 4tan
+7
+3
+
+
+
+
+=
+
+
+
+
+
+
+
+.
+11.
+Solve the following equation
+(
+)
+–1
+–1 3
+cos tan
+sin cot
+4
+x
+
+
+=
+
+
+
+
+.
+Long Answer (L.A.)
+12.
+Prove that
+2
+2
+–1
+–1
+2
+2
+2
+1
+1–
+1
+tan
+cos
+4
+2
+1
+– 1–
+x
+x
+x
+x
+x
+
+
+
++
++
+=
++
+
+
++
+
+
+13.
+Find the simplified form of
+–1 3
+4
+cos
+cos
+sin
+5
+5
+x
+x
+
+
++
+
+
+
+, where x ∈
+–3 ,
+4
+4
+
+
+
+
+
+
+.
+14.
+Prove that
+–1
+–1
+–1
+8
+3
+77
+sin
+sin
+sin
+17
+5
+85
++
+=
+.
+15.
+Show that
+–1
+–1
+–1
+5
+3
+63
+sin
+cos
+tan
+13
+5
+16
++
+=
+.
+16.
+Prove that
+–1
+–1
+1
+1
+2
+1
+tan
+tan
+sin
+4
+9
+5
+−
++
+=
+.
+17.
+Find the value of
+–1
+–1
+1
+1
+4tan
+– tan
+5
+239 .
+
+INVERSE TRIGONOMETRIC FUNCTIONS    37
+18.
+Show that
+–1
+1
+3
+4 –
+7
+tan
+sin
+2
+4
+3
+
+=
+
+
+
+
+ and justify why the other value 4
+7
+3
++
+is ignored?
+19.
+If a1, a2, a3,...,an is an arithmetic progression with common difference d, then
+evaluate the following expression.
+–1
+–1
+–1
+–1
+1
+2
+2
+3
+3
+4
+–1
+tan tan
+tan
+tan
+...
+tan
+1
+1
+1
+1
+n
+n
+d
+d
+d
+d
+a a
+a a
+a a
+a
+a
+
+
+
+
+
+
+
+
+
++
++
++
++
+
+
+
+
+
+
+
+
+
+
++
++
++
++
+
+
+
+
+
+
+
+
+
+
+.
+Objective Type Questions
+Choose the correct answers from the given four options in each of the Exercises from
+20 to 37 (M.C.Q.).
+20.
+Which of the following is the principal value branch of cos–1x?
+(A)
+–π π
+,
+2
+2
+
+
+
+
+
+
+(B)
+(0, π)
+(C)
+[0, π]
+(D)
+(0, π) –
+π
+2
+
+
+
+21.
+Which of the following is the principal value branch of cosec–1x?
+(A)
+–π π
+,
+2
+2
+
+
+
+
+
+
+(B)
+[0, π] –
+π
+2
+
+
+
+(C)
+–π π
+,
+2
+2
+
+
+
+
+
+
+(D)
+–π π
+,
+2
+2
+
+
+
+
+
+ – {0}
+22.
+If 3tan–1 x + cot–1 x = π, then x equals
+(A)
+0
+(B)
+1
+(C)
+–1
+(D)
+1
+2 .
+23.
+The value of sin–1
+33
+cos
+5
+
+
+
+
+
+
+
+
+
+
+
+
+ is
+(A)
+3π
+5
+(B)
+–7
+5
+π
+(C)
+10
+π
+(D)
+–
+10
+π
+
+38    MATHEMATICS
+24.
+The domain of the function cos–1 (2x – 1) is
+(A)
+[0, 1]
+(B)
+[–1, 1]
+(C)
+( –1, 1)
+(D)
+[0, π]
+25.
+The domain of the function defined by f (x) = sin–1
+–1
+x
+ is
+(A)
+[1, 2]
+(B)
+[–1, 1]
+(C)
+[0, 1]
+(D)
+none of these
+26.
+If cos
+–1
+–1
+2
+sin
+cos
+0
+5
+x
+
+
++
+=
+
+
+
+
+, then x is equal to
+(A)
+1
+5
+(B)
+2
+5
+(C)
+0
+(D)
+1
+27.
+The value of sin (2 tan–1 (.75)) is equal to
+(A)
+.75
+(B)
+1.5
+(C)
+.96
+(D)
+sin 1.5
+28.
+The value of
+–1
+3
+cos
+cos 2
+
+
+
+
+
+
+  is equal to
+(A)
+2
+π
+(B)
+3
+2
+π
+(C)
+5
+2
+π
+(D)
+7
+2
+π
+29.
+The value of the expression   2 sec–1 2 + sin–1
+1
+2
+
+
+ is
+(A)
+π
+6
+(B)
+5π
+6
+(C)
+7π
+6
+(D)
+1
+30.
+If tan–1 x + tan–1y = 4π
+5 , then cot–1 x + cot–1 y equals
+(A)
+π
+5
+(B)
+2π
+5
+(C)
+3
+5
+
+(D)
+π
+31.
+If sin–1
+2
+–1
+–1
+2
+2
+2
+2
+1–
+2
+cos
+tan
+1
+1
+1–
+a
+a
+x
+a
+a
+x
+
+
+
+
+
+
++
+=
+
+
+
+
+
+
++
++
+
+
+
+
+
+
+, where a, x ∈ ]0, 1, then
+the value of x is
+(A)
+0
+(B)
+2
+a
+(C)
+a
+(D)
+2
+2
+1–
+a
+a
+
+INVERSE TRIGONOMETRIC FUNCTIONS    39
+32.
+The value of cot
+–1
+7
+cos
+25
+
+
+
+
+
+
+
+
+
+
+
+ is
+(A)
+25
+24
+(B)
+25
+7
+(C)
+24
+25
+(D)
+7
+24
+33.
+The value of the expression tan
+–1
+1
+2
+cos
+2
+5
+
+
+
+
+
+ is
+(A)
+2
+5
++
+(B)
+5 – 2
+(C)
+5
+2
+2
++
+(D)
+5
+2
++
+1–cos
+Hint :tan 2
+1 cos
+
+
+θ
+θ
+=
+
+
++
+θ
+
+
+34.
+If | x | ≤  1, then 2 tan–1 x + sin–1
+2
+2
+1
+x
+x
+
+
+
+
++
+
+ is equal to
+(A)
+4 tan–1 x
+(B)
+0
+(C)
+2
+
+(D)
+π
+35.
+If  cos–1 α + cos–1 β + cos–1 γ = 3π, then α (β + γ) + β (γ + α) + γ (α + β)
+equals
+(A)
+0
+(B)
+1
+(C)
+6
+(D)
+12
+36.
+The 
+number 
+of 
+real 
+solutions 
+of 
+the 
+equation
+–1
+1 cos2
+2 cos
+(cos )in
+,
+2
+x
+x
+π
+
+
++
+=
+π
+
+
+
+ is
+(A)
+0
+(B)
+1
+(C)
+2
+(D)
+Infinite
+37.
+If cos–1x > sin–1x, then
+(A)
+1
+1
+2
+x
+< ≤
+(B)
+1
+0
+2
+x
+≤
+<
+(C)
+1
+1
+2
+x
+−≤<
+(D)
+x > 0
+
+40    MATHEMATICS
+Fill in the blanks in each of the Exercises 38 to 48.
+38.
+The principal value of cos–1
+1
+– 2
+
+
+
+
+
+ is__________.
+39.
+The value of sin–1
+3
+sin 5
+π
+
+
+
+
+
+ is__________.
+40.
+If cos (tan–1 x + cot–1
+3 ) = 0, then value of x is__________.
+41.
+The set of values of sec–1
+1
+2
+
+
+
+
+
+ is__________.
+42.
+The principal value of tan–1
+3 is__________.
+43.
+The value of cos–1
+14
+cos 3
+π
+
+
+
+
+
+ is__________.
+44.
+The value of cos (sin–1 x + cos–1 x), |x| ≤ 1 is______ .
+45.
+The value of expression tan
+–1
+–1
+sin
+cos
+2
+x
+x
+
+
++
+
+
+
+
+,when x =
+3
+2 is_________.
+46.
+If y = 2 tan–1 x + sin–1
+2
+2
+1
+x
+x
+
+
+
+
++
+
+ for all x, then____< y <____.
+47.
+The result tan–1x – tan–1y = tan–1
+1
+x
+y
+xy
+
+
+−
+
+
++
+
+ is true when value of xy is _____
+48.
+The value of cot–1 (–x) for all x ∈R in terms of cot–1x is _______.
+State True or False for the statement in each of the Exercises 49 to 55.
+49.
+All trigonometric functions have inverse over their respective domains.
+50.
+The value of the expression (cos–1 x)2 is equal to sec2 x.
+51.
+The domain of trigonometric functions can be restricted to any one of their
+branch (not necessarily principal value) in order to obtain their inverse functions.
+52.
+The least numerical value, either positive or negative of angleθ is called principal
+value of the inverse trigonometric function.
+53.
+The graph of inverse trigonometric function can be obtained from the graph of
+their corresponding trigonometric function by interchanging x and y axes.
+
+INVERSE TRIGONOMETRIC FUNCTIONS    41
+54.
+The minimum value of n for which tan–1
+,
+4
+n
+n
+π
+>
+∈
+π
+N , is valid is 5.
+55.
+The principal value of sin–1
+–1 1
+cos sin
+2
+
+
+
+
+
+
+
+
+
+
+
+ is 3
+π .

@@ -1,0 +1,1116 @@
+16.1 Overview
+Probability is defined as a quantitative measure of uncertainty – a numerical value that
+conveys the strength of our belief in the occurrence of an event. The probability of an
+event is always a number between 0 and 1 both 0 and 1 inclusive. If an event’s probability
+is nearer to 1, the higher is the likelihood that the event will occur; the closer the event’s
+probability to 0, the smaller is the likelihood that the event will occur. If the event
+cannot occur, its probability is 0. If it must occur (i.e., its occurrence is certain), its
+probability is 1.
+16.1.1  Random experiment  An experiment is random means that the experiment
+has more than one possible outcome and it is not possible to predict with certainty
+which outcome that will be. For instance, in an experiment of  tossing an ordinary coin,
+it can be predicted with certainty that the coin will land either heads up or tails up, but
+it is not known for sure whether heads or tails will occur. If a die is thrown once, any of
+the six numbers, i.e., 1, 2, 3, 4, 5, 6 may turn up, not sure which number will come up.
+(i)
+Outcome  A possible result of a random experiment is called its outcome for
+example if the experiment consists of tossing a coin twice, some of the outcomes
+are HH, HT etc.
+(ii)
+Sample Space  A sample space is the set of all possible outcomes of an
+experiment. In fact, it is the universal set S pertinent to a given experiment.
+The sample space for the experiment of tossing a coin twice is given by
+S =  {HH, HT, TH, TT}
+The sample space for the experiment of drawing a card out of a deck is the set of all
+cards in the deck.
+16.1.2  Event  An event is a subset of a sample space S. For example, the event of
+drawing an ace from a deck is
+A = {Ace of Heart, Ace of Club, Ace of Diamond, Ace of Spade}
+16.1.3  Types of events
+(i)
+Impossible and Sure Events The empty set φ and the sample space S describe
+events. In fact φ is called an impossible event and S, i.e., the whole sample
+space is called a sure event.
+Chapter 16
+PROBABILITY
+2025-26
+
+(ii)
+Simple or Elementary Event If an event E has only one sample point of a
+sample space, i.e., a single outcome of an experiment, it is called a simple or
+elementary event. The sample space of the experiment of tossing two coins is
+given by
+S = {HH, HT, TH, TT}
+The event E1 = {HH} containing a single outcome HH of the sample space S is
+a simple or elementary event. If one card is drawn from a well shuffled deck,
+any particular card drawn like ‘queen of Hearts’ is an elementary event.
+(iii)
+Compound Event  If an event has more than one sample point it is called a
+compound event, for example, S = {HH, HT} is a compound event.
+(iv)
+Complementary event  Given an event A, the complement of A is the event
+consisting of all sample space outcomes that do not correspond to the occurrence
+of A.
+The complement of A is denoted by A′ or A . It is also called the event ‘not A’. Further
+P( A ) denotes the probability that A will not occur.
+A′ = A = S – A = {w : w ∈ S and w ∉A}
+16.1.4  Event ‘A or B’  If A and B are two events associated with same sample space,
+then the event ‘A or B’ is same as the event A ∪ B and contains all those elements
+which are either in A or in B or in both. Further more, P (A∪B) denotes the probability
+that A or B (or both) will occur.
+16.1.5  Event ‘A and  B’   If A and B are two events associated with a sample space,
+then the event ‘A and B’ is same as the event A ∩ B and contains all those elements which
+are common to both A and B. Further more, P (A ∩ B) denotes the probability that both
+A and B will simultaneously occur.
+16.1.6  The Event ‘A but not B’ (Difference A – B)  An event A – B is the set of all
+those elements of the same space S which are in A but not in B, i.e., A – B = A ∩ B′.
+16.1.7  Mutually exclusive  Two events A and B of a sample space S are mutually
+exclusive if the occurrence of any one of them excludes the occurrence of the other
+event. Hence, the two events A and B cannot occur simultaneously, and thus P(A∩B) = 0.
+Remark  Simple or elementary events of a sample space are always mutually exclusive.
+For example, the elementary events {1}, {2}, {3}, {4}, {5} or {6} of the experiment of
+throwing a dice are mutually exclusive.
+Consider the experiment of throwing a die once.
+The events E = getting a even number and  F = getting an odd number are mutually
+exclusive events because E ∩ F = φ.
+PROBABILITY    285
+2025-26
+
+286    EXEMPLAR PROBLEMS – MATHEMATICS
+Note For a given sample space, there may be two or more mutually exclusive events.
+16.1.8  Exhaustive events  If E1, E2, ..., En are n events of a sample space S and if
+E1 ∪ E2 ∪ E3 ∪ ... ∪ En =
+1
+E
+S
+n
+i
+i=
+=
+ 
+then E1, E2, ..., En are called exhaustive events.
+In other words, events E1, E2, ..., En of a sample space S are said to be exhaustive if
+atleast one of them necessarily occur whenever the experiment is performed.
+Consider the example of rolling a die. We have S = {1, 2, 3, 4, 5, 6}. Define the two
+events
+A : ‘a number less than or equal to 4 appears.’
+B : ‘a number greater than or equal to 4 appears.’
+Now
+A : {1, 2, 3, 4}, B = {4, 5, 6}
+A ∪ B = {1, 2, 3, 4, 5, 6} = S
+Such events A and B are called exhaustive events.
+16.1.9  Mutually exclusive and exhaustive events  If E1, E2, ..., En are n events of
+a sample space S and if Ei ∩ Ej = φ for every i ≠  j, i.e., Ei and Ej are pairwise disjoint
+and 
+1
+E
+S
+n
+i
+i=
+=
+, then the events E1, E2, ... , En are called mutually exclusive and exhaustive
+events.
+Consider the example of rolling a die.
+We have
+S = {1, 2, 3, 4, 5, 6}
+Let us define the three events as
+A = a number which is a perfect square
+B = a prime number
+C = a number which is greater than or equal to 6
+Now A = {1, 4}, B = {2, 3, 5}, C = {6}
+Note that A  ∪ B  ∪ C = {1, 2, 3, 4, 5, 6} = S. Therefore, A, B and C are exhaustive
+events.
+Also A ∩ B = B ∩ C = C ∩ A = φ
+Hence, the events are pairwise disjoint and thus mutually exclusive.
+Classical approach is useful, when all the outcomes of the experiment are equally
+likely. We can use logic to assign probabilities. To understand the classical method
+consider the experiment of tossing a fair coin. Here, there are two equally likely
+∪
+∪
+2025-26
+
+PROBABILITY    287
+outcomes - head (H) and tail (T). When the elementary outcomes are taken as equally
+likely, we have a uniform probablity model. If there are k elementary outcomes in S,
+each is assigned the probability of 1
+k . Therefore, logic suggests that the probability of
+observing a head, denoted by P (H), is 1
+2 = 0.5, and that the probability of observing a
+tail,denoted P (T), is also 1
+2 = 5. Notice that each probability is between 0 and 1.
+Further H and T are all the outcomes of the experiment and P (H) + P (T) = 1.
+16.1.10  Classical definition If all of the outcomes of a sample space are equally
+likely, then the probability that an event will occur is equal to the ratio :
+The number of outcomes favourable to the event
+The total number of outcomes of the sample space 
+Suppose that an event E can happen in h ways out of a total of n possible equally likely
+ways.
+Then the classical probability of occurrence of the event is denoted by
+P (E) = h
+n
+The probability of non occurrence of the event E is denoted by
+P (not E) = 
+1
+1 P(E)
+n
+h
+h
+n
+n
+−
+= −
+= −
+Thus
+P (E) + P (not E) = 1
+The event ‘not E’ is denoted by E or E′ (complement of E)
+Therefore
+P ( E ) = 1 – P (E)
+16.1.11  Axiomatic approach to probability  Let S be the sample space of a random
+experiment. The probability P is a real valued function whose domain is the power set
+of S, i.e., P (S) and range is the interval [0, 1] i.e. P : P (S) → [0, 1] satisfying the
+following axioms.
+(i)
+For any event E, P (E) ≥ 0.
+(ii)
+P (S) = 1
+(iii)
+If E and F are mutually exclusive events, then P (E ∪ F) = P (E) + P (F).
+2025-26
+
+288    EXEMPLAR PROBLEMS – MATHEMATICS
+It follows from (iii) that P ( φ ) = 0.
+Let S be a sample space containing elementary outcomes w1, w2, ..., wn,
+i.e., S = {w1, w2, ..., wn}
+It follows from the axiomatic definition of probability that
+(i)
+0 ≤ P (wi) ≤ 1 for each wi ∈ S
+(ii)
+P (wi) + P (w2) + ... + P (wn) = 1
+(iii)
+P (A) = 
+P(
+)
+iw
+ 
+ for any event A containing elementary events wi.
+For example, if a fair coin is tossed once
+P (H) = P (T) = 1
+2 satisfies the three axioms of probability.
+Now suppose the coin is not fair and has double the chances of falling heads up as
+compared to the tails, then P (H) = 2
+3 and P (T) = 1
+3 .
+This assignment of probabilities are also valid for H and T as these satisfy the axiomatic
+definitions.
+16.1.12  Probabilities of equally likely outcomes  Let a sample space of an experiment
+be S = {w1, w2, ..., wn} and suppose that all the outcomes are equally likely to occur i.e.,
+the chance of occurrence of each simple event must be the same
+i.e.,
+P (wi) = p for all wi ∈ S, where 0 ≤ p ≤ 1
+Since
+1
+P(
+)
+1
+n
+i
+i
+w
+=
+=
+ 
+i.e.,
+p + p + p + ... + p (n times) = 1
+⇒
+n p = 1,
+i.e.      p = 1
+n
+Let S be the sample space and E be an event, such that n (S) = n and n (E) = m. If each
+outcome is equally likely, then it follows that
+P (E) = m
+n = Numberof outcomesfavourabletoE
+Totalnumber of possibleoutcomes
+16.1.13  Addition rule of probability  If A and B are any two events in a sample
+∑
+∑
+2025-26
+
+PROBABILITY    289
+space S, then the probability that atleast one of the events A or B will occur is given by
+P (A ∪ B) = P (A) + P (B) – P (A ∩ B)
+Similarly, for three events A, B and C, we have
+P (A ∪ B ∪ C) = P (A) + P (B) + P (C) – P (A ∩ B) – P (A ∩ C) – P (B ∩ C) +
+P (A ∩ B ∩ C)
+16.1.14   Addition rule for mutually exclusive events  If A and B are disjoint sets,
+then
+P (A ∪ B) = P(A) + P (B) [since P(A ∩ B) = P(φ) = 0, where A and B are disjoint].
+The addition rule for mutually exclusive events can be extended to more than two
+events.
+16.2  Solved Examples
+Short Answer Type (S.A.)
+Example 1  An ordinary deck of cards contains 52 cards divided into four suits. The
+red suits are diamonds and hearts and black suits are clubs and spades. The cards J, Q,
+and K are called face cards. Suppose we pick one card from the deck at random.
+(a)
+What is the sample space of the experiment?
+(b)
+What is the event that the chosen card is a black face card?
+Solution
+(a)
+The outcomes in the sample space S are 52 cards in the deck.
+(b)
+Let E be the event that a black face card is chosen. The outcomes in E are Jack,
+Queen, King or spades or clubs. Symbolically
+E = {J, Q, K, of spades and clubs}  or  E = {J♣, Q♣, K♣, J♠, Q♠, K♠}
+Example 2  Suppose that each child born is equally likely to be a boy or a girl. Consider
+a family with exactly three children.
+(a)
+List the eight elements in the sample space whose outcomes are all possible
+genders of the three children.
+(b)
+Write each of the following events as a set and find its probability :
+(i) The event that exactly one child is a girl.
+(ii) The event that at least two children are girls
+(iii) The event that no child is a girl
+Solution
+(a)
+All possible genders are expressed as :
+S = {BBB, BBG, BGB, BGG, GBB,GBG, GGB, GGG}
+2025-26
+
+290    EXEMPLAR PROBLEMS – MATHEMATICS
+(b)
+(i)Let A denote the event : ‘exactly one child is a girl’
+A = {BBG, BGB, GBB}
+P (A) = 3
+8
+(ii)
+Let B denote the event that at least two children are girls.
+B = {GGB, GBG, BGG, GGG}, P (B) = 4
+8 .
+(iii)
+Let C denote the event : ‘no child is a girl’.
+C = {BBB}
+∴
+P (C) = 1
+8
+Example 3
+(a)
+How many two-digit positive integers are multiples of 3?
+(b)
+What is the probability that a randomly chosen two-digit positive integer is a
+multiple of 3?
+Solution
+(a)
+2 digit positive integers which are multiples of 3 are 12, 15, 18, ... , 99. Thus,
+there are 30 such integers.
+(b)
+2-digit positive integers are 10, 11, 12, ... , 99. Thus, there are 90 such numbers.
+Since out of these, 30 numbers are multiple of 3, therefore, the probability that a
+randomly chosen positive 2-digit integer is a multiple of  3, is 30
+1
+90
+3
+=
+.
+Example 4  A typical PIN (personal identification number) is a sequence of any four
+symbols chosen from the 26 letters in the alphabet and the ten digits. If all PINs are
+equally likely, what is the probability that a randomly chosen PIN contains a repeated
+symbol?
+Solution  A PIN is a sequence of four symbols selected from 36 (26 letters + 10 digits)
+symbols.
+By the fundamental principle of counting, there are 36 × 36 × 36 × 36 = 364 = 1,679,616
+PINs in all. When repetition is not allowed the multiplication rule can be applied to
+conclude that there are
+36 × 35 × 34 × 33 = 1,413,720 different PINs
+2025-26
+
+PROBABILITY    291
+The number of PINs that contain at least one repeated symbol
+= 1,679,616 – 1,413,720 = 2,65,896
+Thus, the probability that a randomly chosen PIN contains a repeated symbol is
+265,896
+1,679,616 = .1583
+Example 5  An experiment has four possible outcomes A, B, C and D, that are mutually
+exclusive. Explain why the following assignments of probabilities are not permissible:
+(a)
+P(A) = .12,
+P (B) = .63,
+P (C) = 0.45,
+P (D) = – 0.20
+(b)
+P(A) =
+9
+120 ,
+P (B) =  45
+120
+P (C) =  27
+120
+P (D) =  46
+120
+Solution
+(a)
+Since P(D) = – 0.20, this is not possible as 0 ≤ P (A) ≤ 1 for any event A.
+(b)
+P(S) = P (A ∪ B ∪ C ∪ D) =
+9
+120 + 45
+120 + 27
+120 + 46
+120 = 127 1
+120 ≠.
+This violates the condition that P (S) = 1.
+Example 6  Probability that a truck stopped at a roadblock will have faulty brakes or
+badly worn tires are 0.23 and 0.24, respectively. Also, the probability is 0.38 that a
+truck stopped at the roadblock will have faulty brakes and/or badly working tires. What
+is the probability that a truck stopped at this roadblock will have faulty breaks as well
+as badly worn tires?
+Solution  Let B be the event that a truck stopped at the roadblock will have faulty
+brakes and T be the event that it will have badly worn tires. We have P (B) = 0.23,
+P (T) = 0.24 and P (B∪T) = 0.38
+and
+P (B ∪ T) = P (B) + P (T) – P (B ∩ T)
+So
+0.38 = 0.23 + 0.24 – P (B ∩ T)
+⇒
+P (B ∩ T) = 0.23 + 0.24 – 0.38 = 0.09
+Example 7  If a person visits his dentist, suppose the probability that he will have his
+teeth cleaned is 0.48, the probability that he will have a cavity filled is 0.25, the probability
+that he will have a tooth extracted is 0.20, the probability that he will have a teeth
+cleaned and a cavity filled is 0.09, the probability that he will have his teeth cleaned and
+a tooth extracted is 0.12, the probability that he will have a cavity filled and a tooth
+extracted is 0.07, and the probability that he will have his teeth cleaned, a cavity filled,
+and a tooth extracted is 0.03. What is the probability that a person visiting his dentist
+2025-26
+
+292    EXEMPLAR PROBLEMS – MATHEMATICS
+will have atleast one of these things done to him?
+Solution  Let C be the event that the person will have his teeth cleaned and F and E be
+the event of getting cavity filled or tooth extracted, respectively. We are given
+P(C) = 0.48, P (F) = 0.25,
+P (E) = .20,
+P (C ∩ F) = .09,
+P (C ∩ E) = 0.12, P (E ∩ F) = 0.07   and
+P (C ∩ F ∩ Ε) = 0.03
+Now,
+P ( C ∪ F ∪ E) = P (C) + P (F) + P (E)
+– P (C ∩ F) – P (C ∩ E) – P (F ∩ E)
++ P (C ∩ F ∩ E)
+= 0.48 + 0.25 + 0.20 – 0.09 – 0.12 – 0.07 + 0.03
+= 0.68
+Long Answer Type
+Example 8 An urn contains twenty white slips of paper numbered from 1 through 20,
+ten red slips of paper numbered from 1 through 10, forty yellow slips of paper numbered
+from 1 through 40, and ten blue slips of paper numbered from 1 through 10. If these 80
+slips of paper are thoroughly shuffled so that each slip has the same probability of being
+drawn. Find the probabilities of drawing a slip of paper that is
+(a)
+blue or white
+(b)
+numbered 1, 2, 3, 4 or 5
+(c)
+red or yellow and numbered 1, 2, 3 or 4
+(d)
+numbered 5, 15, 25, or 35;
+(e)
+white and numbered higher than 12 or yellow and numbered higher than 26.
+Solution
+(a)
+P (Blue or White) = P (Blue) + P (White)
+(Why?)
+= 10
+20
+30
+3
+80
+80
+80
+8
++
+=
+=
+(b)
+P (numbered 1, 2, 3, 4 or 5)
+= P (1 of any colour) + P (2 of any colour)
++ P (3 of any colour) + P (4 of any colour) + P (5 of any colour)
+=  4
+4
+4
+4
+4
+80
+80
+80
+80
+80
++
++
++
++
+ =  20
+2
+1
+80
+8
+4
+=
+=
+(c)
+P (Red or yellow and numbered 1, 2, 3 or 4)
+= P (Red numbered 1, 2, 3 or 4) + P (yellow numbered 1, 2, 3 or 4)
+2025-26
+
+PROBABILITY    293
+= 4
+4
+8
+1
+80
+80
+80
+10
++
+=
+=
+(d)
+P (numbered 5, 15, 25 or 35)
+= P (5) + P (15) + P (25) + P (35)
+= P (5 of White, Red, Yellow, Blue) + P (15 of White, Yellow) + P (25 of Yellow)
++ P (35 of Yellow)
+=  4
+2
+1
+1
+8
+1
+80
+80
+80
+80
+80
+10
++
++
++
+=
+=
+(e)
+P (White and numbered higher than 12 or Yellow and numbered higher than 26)
+= P (White and numbered higher than 12)
++ P (Yellow and numbered higher than 26)
+=  8
+14
+22
+11
+80
+80
+80
+40
++
+=
+=
+Objective Type Questions
+Choose the correct answer from given four options in each of the Examples 9 to 15
+(M.C.Q.).
+Example 9  In a leap year the probability of having 53 Sundays or 53 Mondays is
+(A)
+2
+7
+(B) 3
+7
+(C) 4
+7
+(D) 5
+7
+Solution  (B) is the correct answer. Since a leap year has 366 days and hence 52
+weeks and 2 days. The 2 days can be SM, MT, TW, WTh, ThF, FSt, StS.
+Therefore,
+P (53 Sundays or 53 Mondays) = 3
+7 .
+Example 10  Three digit numbers are formed using the digits 0, 2, 4, 6, 8. A number is
+chosen at random out of these numbers. What is the probability that this number has
+the same digits?
+(A)
+1
+16
+(B) 16
+25
+(C)
+1
+645
+(D)
+1
+25
+Solution (D) is the correct answer. Since a 3-digit number cannot start with digit 0, the
+hundredth place can have any of the 4 digits. Now, the tens and units place can have all
+the 5 digits. Therefore, the total possible 3-digit numbers are 4 × 5 × 5, i.e., 100.
+2025-26
+
+294    EXEMPLAR PROBLEMS – MATHEMATICS
+The total possible 3 digit numbers having all digits same = 4
+Hence, P (3-digit number with same digits) = 4
+1
+100
+25
+=
+.
+Example 11  Three squares of chess board are selected at random. The probability of
+getting 2 squares of one colour and other of a different colour is
+(A)
+16
+21
+(B)
+8
+21
+(C)
+3
+32
+(D) 3
+8
+Solution (A) is the correct answer.  In a chess board, there are 64 squares of which
+32 are white and 32 are black. Since 2 of one colour and 1 of other can be 2W, 1B, or
+1W, 2B, the number of ways is (32C2 × 32C1) × 2 and  also, the number of ways of
+choosing any 3 boxes is 64C3.
+Hence,  the required probability = 
+32
+32
+2
+1
+64
+3
+C
+C
+2
+16
+21
+C
+×
+×
+=
+.
+Example 12  If A and B are any two events having P (A ∪ B) = 1
+2 and  P ( A ) = 2
+3 ,
+then the probability of A ∩ B is
+(A)
+1
+2
+(B) 2
+3
+(C) 1
+6
+(D)
+1
+3
+Solution (C) is the correct answer. We have  P(A ∪ B) = 1
+2
+⇒
+P (A ∪ (B – A)) = 1
+2
+⇒
+P (A) +  P (B – A) = 1
+2 (since A and B – A are mutually exclusive)
+⇒
+1 – P ( A ) +  P (B – A) = 1
+2
+⇒
+1 – 2
+3 + P (B – A) = 1
+2
+2025-26
+
+PROBABILITY    295
+⇒
+P (B – A) = 1
+6
+⇒
+P (A ∩  B) = 1
+6
+(since A ∩ B ≡ B – A)
+Example 13  Three of the six vertices of a regular hexagon are chosen at random.
+What is the probability that the triangle with these vertices is equilateral?
+(A)
+3
+10
+(B)
+3
+20
+(C)
+1
+20
+(D)
+1
+10
+Solution  (D) is the correct answer.
+Fig. 16.1
+ABCDEF is a regular hexagon. Total number of triangles 6C3 = 20. (Since no three
+points are collinear). Of these only ∆ ACE; ∆ BDF are equilateral triangles.
+Therefore, required probability = 2
+1
+20
+10
+=
+.
+Example 14  If A, B, C are three mutually exclusive and exhaustive events of an
+experiment such that
+3P(A) = 2P(B) = P(C), then P(A) is equal to
+(A)
+1
+11
+(B)
+2
+11
+(C)
+5
+11
+(D)
+6
+11
+Solution  (B) is the correct answer. Let 3P (A) = 2P(B) = P(C) = p which gives p (A)
+=  3
+p , P(B) = 2
+p and P(C) = p
+Now since A, B, C are mutually exclusive and exhaustive events, we have
+P(A) + P(B) + P(C) = 1
+A
+B
+F
+E
+C
+D
+2025-26
+
+296    EXEMPLAR PROBLEMS – MATHEMATICS
+⇒
+1
+3
+2
+p
+p
+p
++
++
+=
+⇒
+p = 6
+11
+Hence, P (A) = 3
+p = 2
+11
+Example 15 One mapping (function) is selected at random from all the mappings of
+the set A = {1, 2, 3, ..., n} into itself. The probability that the mapping selected is one to
+one is
+(A)
+1
+n
+n
+(B)
+1
+n
+(C)
+1
+1
+n
+n
+n −
+−
+(D)
+none of these
+Solution  (C) is the correct answer. Total number of mappings from a set A having n
+elements onto itself is nn
+Now, for one to one mapping the first element in A can have any of the n images in A;
+the 2nd element in A can have any of the remaining (n – 1) images, counting like this,
+the nth element in A can have only 1 image.
+Therefore, the total number of one to one mappings is n .
+Hence the required probability is 
+1
+1
+n
+n
+n
+n n
+n
+nn −
+−
+=
+=
+1
+1
+n
+n
+n −
+−
+.
+16.3  EXERCISE
+Short Answer Type
+1.
+If the letters of the word ALGORITHM are arranged at random in a row what
+is the probability the letters GOR must remain together as a unit?
+2.
+Six new employees, two of whom are married to each other, are to be assigned
+six desks that are lined up in a row. If the assignment of employees to desks is
+made randomly, what is the probability that the married couple will have
+nonadjacent desks?
+[Hint: First find the probability that the couple has adjacent desks, and then
+subtract it from 1.]
+3.
+Suppose an integer from 1 through 1000 is chosen at random, find the probability
+that the integer is a multiple of 2 or a multiple of 9.
+4.
+An experiment consists of rolling a die until a 2 appears.
+(i) How many elements of the sample space correspond to the event that the 2
+appears on the kth roll of the die?
+2025-26
+
+PROBABILITY    297
+(ii) How many elements of the sample space correspond to the event that the 2
+appears not later than the kth roll of the die?
+[Hint:(a) First (k – 1) rolls have 5 outcomes each and kth rolls should result in 1
+outcomes. (b)1 + 5 + 52 + ... + 5k–1.]
+5.
+A die is loaded in such a way that each odd number is twice as likely to occur as
+each even number. Find P(G), where G is the event that a number greater than
+3 occurs on a single roll of the die.
+6.
+In a large metropolitan area, the probabilities are .87, .36, .30 that a family
+(randomly chosen for a sample survey) owns a colour television set, a black and
+white television set, or both kinds of sets. What is the probability that a family
+owns either anyone or both kinds of sets?
+7.
+If A and B are mutually exclusive events, P (A) = 0.35 and P (B) = 0.45, find
+(a)
+P (A′)
+(b)
+P (B′)
+(c)
+P (A ∪ B)
+(d)
+P (A ∩ B)
+(e)
+P (A ∩ B′) (f)
+P (A′ ∩ B′)
+8.
+A team of medical students doing their internship have to assist during surgeries
+at a city hospital. The probabilities of surgeries rated as very complex, complex,
+routine, simple or very simple are respectively, 0.15, 0.20, 0.31, 0.26, .08. Find
+the probabilities that a particular surgery will be rated
+(a) complex or very complex;
+(b) neither very complex nor very simple;
+(c) routine or complex
+(d) routine or simple
+9.
+Four candidates A, B, C, D have applied for the assignment to coach a school
+cricket team. If A is twice as likely to be selected as B, and B and C are given
+about the same chance of being selected, while C is twice as likely to be selected
+as D, what are the probabilities that
+(a) C will be selected?
+(b) A will not be selected?
+10.
+One of the four persons John, Rita, Aslam or Gurpreet will be promoted next
+month. Consequently the sample space consists of four elementary outcomes
+S = {John promoted, Rita promoted, Aslam promoted, Gurpreet promoted}
+You are told that the chances of John’s promotion is same as that of Gurpreet,
+Rita’s chances of promotion are twice as likely as Johns. Aslam’s chances are
+four times that of John.
+(a) DetermineP (John promoted)
+2025-26
+
+298    EXEMPLAR PROBLEMS – MATHEMATICS
+P (Rita promoted)
+P (Aslam promoted)
+P (Gurpreet promoted)
+(b) If A = {John promoted or Gurpreet promoted}, find P (A).
+11.
+The accompanying Venn diagram shows three events, A, B, and C, and also the
+probabilities of the various intersections (for instance, P (A  ∩ B) = .07). Determine
+(a)
+P (A)
+(b)
+P (B ∩ C )
+(c)
+P (A ∪ B)
+(d)
+P (A ∩ B )
+(e)
+P (B ∩ C)
+(f)
+Probability of exactly one
+of the three occurs.
+Long Answer Type
+12.
+One urn contains two black balls (labelled B1 and B2) and one white ball. A
+second urn contains one black ball and two white balls (labelled W1 and W2).
+Suppose the following experiment is performed. One of the two urns is chosen
+at random. Next a ball is randomly chosen from the urn. Then a second ball is
+chosen at random from the same urn without replacing the first ball.
+(a) Write the sample space showing all possible outcomes
+(b) What is the probability that two black balls are chosen?
+(c) What is the probability that two balls of opposite colour are chosen?
+13.
+A bag contains 8 red and 5 white balls. Three balls are drawn at random. Find the
+Probability that
+(a) All the three balls are white
+(b) All the three balls are red
+(c) One ball is red and two balls are white
+14.
+If the letters of the word ASSASSINATION are arranged at random. Find the
+Probability that
+(a) Four S’s come consecutively in the word
+(b) Two I’s and two N’s come together
+(c) All A’s are not coming together
+(d) No two A’s are coming together.
+2025-26
+
+PROBABILITY    299
+15.
+A card is drawn from a deck of 52 cards. Find the probability of getting a king or
+a heart or a red card.
+16.
+A sample space consists of 9 elementary outcomes e1, e2, ..., e9 whose probabilities
+are
+P(e1) = P(e2) = .08, P(e3) = P(e4) = P(e5) = .1
+P(e6) = P(e7) = .2, P(e8) = P(e9) = .07
+SupposeA = {e1, e5, e8}, B = {e2, e5, e8, e9}
+(a) Calculate P (A), P (B), and P (A ∩ B)
+(b) Using the addition law of probability, calculate P (A ∪ B)
+(c) List the composition of the event A ∪ B, and calculate P (A ∪ B) by adding
+the probabilities of the elementary outcomes.
+(d) Calculate P ( B ) from P (B), also calculate P ( B ) directly from the elementary
+outcomes of B
+17.
+Determine the probability p, for each of the following events.
+(a) An odd number appears in a single toss of a fair die.
+(b) At least one head appears in two tosses of a fair coin.
+(c) A king, 9 of hearts, or 3 of spades appears in drawing a single card from a
+well shuffled ordinary deck of 52 cards.
+(d) The sum of 6 appears in a single toss of a pair of fair dice.
+Objective Type Questions
+Choose the correct answer out of four given options in each of the Exercises 18 to 29
+(M.C.Q.).
+18.
+In a non-leap year, the probability of having 53 tuesdays or 53 wednesdays is
+(A)
+1
+7
+(B) 2
+7
+(C) 3
+7
+(D) none of these
+19.
+Three numbers are chosen from 1 to 20. Find the probability that they are not
+consecutive
+(A)
+186
+190
+(B) 187
+190
+(C) 188
+190
+(D)
+20
+3
+18
+C
+20.
+While shuffling a pack of 52 playing cards, 2 are accidentally dropped. Find the
+probability that the missing cards to be of different colours
+2025-26
+
+300    EXEMPLAR PROBLEMS – MATHEMATICS
+(A)
+29
+52
+(B) 1
+2
+(C) 26
+51
+(D) 27
+51
+21.
+Seven persons are to be seated in a row. The probability that two particular
+persons sit next to each other is
+(A)
+1
+3
+(B) 1
+6
+(C) 2
+7
+(D) 1
+2
+22.
+Without repetition of the numbers, four digit numbers are formed with the numbers
+0, 2, 3, 5. The probability of such a number divisible by 5 is
+(A)
+1
+5
+(B) 4
+5
+(C)
+1
+30
+(D) 9
+5
+23.
+If A and B are mutually exclusive events, then
+(A)
+P (A) ≤ P  ( B )
+(B) P (A) ≥ P  ( B )
+(C)
+P (A) < P  ( B )
+(D) none of these
+24.
+If P (A ∪ B) = P (A ∩ B) for any two events A and B, then
+(A)
+P (A) = P (B)
+(B) P (A) > P (B)
+(C)
+P (A) < P (B)
+(D) none of these
+25.
+6 boys and 6 girls sit in a row at random. The probability that all the girls sit
+together is
+(A)
+1
+432
+(B)
+12
+431
+(C)
+1
+132
+(D) none of these
+26.
+A single letter is selected at random from the word ‘PROBABILITY’. The
+probability that it is a vowel is
+(A)
+1
+3
+(B)
+4
+11
+(C)
+2
+11
+(D)
+3
+11
+27.
+If  the probabilities for A to fail in an examination is 0.2 and that for B is 0.3, then
+the probability that either A or B fails is
+(A)
+> . 5
+(B)
+.5 (C)
+≤.5
+(D)
+0
+28.
+The probability that at least one of the events A and B occurs is 0.6. If A and B
+occur simultaneously with probability 0.2, then P ( A ) + P ( B ) is
+(A)
+0.4
+(B) 0.8
+(C) 1.2
+(D) 1.6
+2025-26
+
+PROBABILITY    301
+29.
+If M and N are any two events, the probability that at least one of them occurs
+is
+(A)
+P (M) + P (N) – 2 P (M ∩ N)
+(B) P (M) + P (N) – P (M ∩ N)
+(C)
+P (M) + P (N) + P (M ∩ N)
+(D) P (M) + P (N) + 2P (M ∩ N)
+State whether the statements are True or False in each of the Exercises 30 to 36.
+30.
+The probability that a person visiting a zoo will see the giraffee is 0.72, the
+probability that he will see the bears is 0.84 and the probability that he will see
+both is 0.52.
+31.
+The probability that a student will pass his examination is 0.73, the probability of
+the student getting a compartment is 0.13, and the probability that the student will
+either pass or get compartment is 0.96.
+32.
+The probabilities that a typist will make 0, 1, 2, 3, 4, 5 or more  mistakes in typing
+a report are, respectively, 0.12, 0.25, 0.36, 0.14, 0.08, 0.11.
+33.
+If A and B are two candidates seeking admission in an engineering College. The
+probability that A is selected is .5 and the probability that both A and B are
+selected is at most .3. Is it possible that the probability of B getting selected is
+0.7?
+34.
+The probability of intersection of two events A and B is always less than or equal
+to those favourable to the event A.
+35.
+The probability of an occurrence of event A is .7 and that of the occurrence of
+event B is .3 and the probability of occurrence of both is .4.
+36.
+The sum of probabilities of two students getting distinction in their final
+examinations is 1.2.
+Fill in the blanks in the Exercises 37 to 41.
+37.
+The probability that the home team will win an upcoming football game is 0.77,
+the probability that it will tie the game is 0.08, and the probability that it will lose
+the game is _____.
+38.
+If e1, e2, e3, e4 are the four elementary outcomes in a sample space and P(e1) =
+.1, P(e2) = .5, P (e3) = .1, then the probability of e4 is ______.
+39.
+Let S = {1, 2, 3, 4, 5, 6} and E = {1, 3, 5}, then E is _________.
+40.
+If A and B are two events associated with a random experiment such that P ( A)
+= 0.3, P (B) = 0.2 and P (A ∩ B) = 0.1, then the value of P (A ∩ B ) is _______.
+41.
+The probability of happening of an event A is 0.5 and that of B is 0.3. If A and B
+are mutually exclusive events, then the probability of neither A nor B is ________.
+2025-26
+
+302    EXEMPLAR PROBLEMS – MATHEMATICS
+42.
+Match the proposed probability under Column C1 with the appropriate written
+description under column C2 :
+C1
+C2
+Probability
+Written Description
+(a)
+0.95
+(i)
+An incorrect assignment
+(b)
+0.02
+(ii)
+No chance of  happening
+(c)
+– 0.3
+(iii)
+As much chance of  happening as not.
+(d)
+0.5
+(iv)
+Very likely to happen
+(e)
+0
+(v)
+Very little chance of happening
+43.
+Match the following
+(a) If  E1 and E2 are the two mutually
+(i) E1 ∩ E2 = E1
+exclusive events
+(b) If  E1 and E2 are the mutually
+(ii) (E1 – E2)  ∪ (E1 ∩ E2) = E1
+exclusive and exhaustive events
+(c) If  E1 and E2 have common
+(iii) E1 ∩ E2 = φ, E1 ∪ E2 = S
+outcomes, then
+(d) If  E1 and E2 are two events
+(iv) E1 ∩ E2 = φ
+such that E1 ⊂ E2
+2025-26

@@ -1,0 +1,4585 @@
+5.1
+Overview
+5.1.1 Continuity of a function at a point
+Let f  be a real function on a subset of the real numbers and let c be a point in the
+domain of f. Then f is continuous at c if
+lim
+( )
+( )
+x
+c f x
+f c
+→
+=
+More elaborately, if the left hand limit, right hand limit and the value of the function
+at x = c exist and are equal to each other, i.e.,
+lim
+( )
+( )
+lim
+( )
+x
+c
+x
+c
+f x
+f c
+f x
+−
++
+→
+→
+=
+=
+then f is said to be continuous at x = c.
+5.1.2 Continuity in an interval
+(i) f is said to be continuous in an open interval (a, b) if it is continuous at every
+point in this interval.
+(ii) f is said to be continuous in the closed interval [a, b] if
+
+f  is continuous in (a, b)
+
+lim
+x
+a+
+→
+ f (x) = f (a)
+
+–
+lim
+x
+b
+→
+ f (x) = f (b)
+Chapter 5
+CONTINUITY AND
+DIFFERENTIABILITY
+
+CONTINUITY AND DIFFERENTIABILITY    87
+5.1.3 Geometrical meaning of continuity
+(i) Function f  will be continuous at x = c if there is no break in the graph of the
+function at the point (
+)
+,
+( )
+c f c
+.
+(ii) In an interval, function is said to be continuous if there is no break in the
+graph of the function in the entire interval.
+5.1.4 Discontinuity
+The function f will be discontinuous at x = a in any of the following cases :
+(i)
+lim
+x
+a−
+→
+ f (x) and lim
+x
+a+
+→
+ f (x)  exist but are not equal.
+(ii)
+lim
+x
+a−
+→
+ f (x)  and lim
+x
+a+
+→
+ f (x)  exist and are equal but not equal to f (a).
+(iii) f (a) is not defined.
+5.1.5 Continuity of some of the common functions
+Function f (x)
+Interval in which
+f  is continuous
+1. The constant function, i.e. f (x)  = c
+2. The identity function, i.e. f (x)  = x
+R
+3. The polynomial  function, i.e.
+f (x)= a0 xn + a1 x n–1 + ... + an–1 x + an
+4. | x – a |
+(– ∞, ∞)
+5. x–n, n is a positive integer
+(– ∞, ∞) – {0}
+6. p (x) / q (x), where p (x) and q (x) are
+R – { x : q (x) = 0}
+polynomials in x
+7. sin x, cos x
+R
+8. tan x, sec x
+R– { (2 n + 1) π
+2 : n ∈Z}
+9. cot x, cosec x
+R– { (nπ : n ∈Z}
+
+88    MATHEMATICS
+10. ex
+R
+11. log x
+(0, ∞)
+12. The inversetrigonometric functions,
+In their respective
+i.e., sin–1x, cos–1x etc.
+domains
+5.1.6 Continuity of composite functions
+Let f and g be real valued functions such that (fog) is defined at a. If g is continuous
+at a and f is continuous at g (a), then (fog) is continuous at a.
+5.1.7 Differentiability
+The function defined by f ′ (x) =
+0
+(
+)
+( )
+lim
+h
+f x
+h
+f x
+h
+→
++
+−
+, wherever the limit exists, is
+defined to be the derivative of f at x. In other words, we say that a function f is
+differentiable at a point c in its domain if both
+0
+(
+)
+( )
+lim
+h
+f c
+h
+f c
+h
+−
+→
++
+−
+, called left hand
+derivative, denoted by Lf ′ (c), and
+0
+(
+)
+( )
+lim
+h
+f c
+h
+f c
+h
++
+→
++
+−
+, called right hand derivative,
+denoted by R f ′ (c), are finite and equal.
+(i) The function y = f (x) is said to be differentiable in an open interval (a, b) if
+it is differentiable at every point of (a, b)
+(ii) The function y = f (x) is said to be differentiable in the closed interval [a, b]
+if  R f ′(a) and L f ′ (b) exist and f ′ (x) exists for every point of (a, b).
+(iii) Every differentiable function is continuous, but the converse is not true
+5.1.8 Algebra of derivatives
+If u, v are functions of x, then
+(i)
+(
+)
+d u
+v
+d x
+±
+=
+±
+du
+dv
+dx
+dx
+(ii)
+(
+) =
++
+d
+dv
+du
+uv
+u
+v
+dx
+dx
+dx
+(iii)
+2
+du
+dv
+v
+u
+d
+u
+dx
+dx
+dx
+v
+v
+−
+
+=
+
+
+
+
+
+CONTINUITY AND DIFFERENTIABILITY    89
+5.1.9  Chain rule is a rule to differentiate composition of functions. Let f = vou. If
+t = u (x) and both dt
+dx and dv
+dt exist then
+.
+=
+df
+dv
+dt
+dx
+dt
+dx
+5.1.10  Following are some of the standard derivatives (in appropriate domains)
+1.
+–1
+2
+1
+(sin
+)
+1
+=
+−
+d
+x
+dx
+x
+2.
+–1
+2
+1
+(cos
+)
+1
+d
+x
+dx
+x
+−
+=
+−
+3.
+–1
+2
+1
+(tan
+)
+1
+= +
+d
+x
+dx
+x
+4.
+–1
+2
+1
+(cot
+)
+1
+d
+x
+dx
+x
+−
+= +
+5.
+–1
+2
+1
+(sec
+)
+,
+1
+1
+d
+x
+x
+dx
+x
+x
+=
+>
+−
+6.
+–1
+2
+1
+(cosec
+)
+,
+1
+1
+d
+x
+x
+dx
+x
+x
+−
+=
+>
+−
+5.1.11 Exponential and logarithmic functions
+(i) The exponential function with positive base b > 1 is the function
+y = f (x) = bx. Its domain is R, the set of all real numbers and range is the set
+of all positive real numbers. Exponential function with base 10 is called the
+common exponential function and with basee is called the natural exponential
+function.
+(ii) Let b > 1 be a real number. Then we say logarithm of a to base b is x if bx=a,
+Logarithm of a to the base b is denoted by logb a. If  the base b = 10, we say
+it is common logarithm and if b = e, then we say it is natural logarithms. logx
+denotes the logarithm function to base e. The domain of logarithm function
+is R+, the set of all positive real numbers and the range is the set of all real
+numbers.
+(iii) The properties of logarithmic  function to any base b > 1 are listed below:
+1. logb (xy) = logb x + logb y
+2. logb
+
+
+
+
+
+
+x
+y
+ = logb x – logb y
+
+90    MATHEMATICS
+3.  logb xn = n logb x
+4.
+log
+log
+log
+c
+b
+c
+x
+x
+b
+=
+ , where c > 1
+5.  logb x
+1
+log
+=
+x b
+6.  logb b = 1 and logb 1 = 0
+(iv) The derivative of ex w.r.t., x is ex , i.e.
+(
+)
+x
+x
+d e
+e
+dx
+=
+. The derivative of logx
+w.r.t., x is 1
+x ; i.e.
+1
+(log )
+d
+x
+dx
+x
+=
+.
+5.1.12
+Logarithmic differentiation is a powerful technique to differentiate functions
+of the form f (x) = (u (x))v(x), where both f and u need to be positive functions
+for this technique to make sense.
+5.1.13
+Differentiation of a function with respect to another function
+Let u = f (x) and v = g (x) be two functions of x, then to find derivative of  f (x)  w.r.t.
+to g (x), i.e., to find du
+dv , we use the formula
+du
+du
+dx
+dv
+dv
+dx
+=
+.
+5.1.14
+Second order derivative
+2
+2
+d
+dy
+d y
+dx
+dx
+dx
+
+=
+
+
+
+
+is called the second order derivative of y w.r.t. x. It is denoted by y′ or
+y2 , if y = f (x).
+5.1.15
+Rolle’s Theorem
+Let f : [a, b] →R be continuous on [a, b] and differentiable on (a, b), such that f (a)
+= f (b), where a and b are some real numbers. Then there exists at least one point c in
+(a, b) such that f ′ (c) = 0.
+
+CONTINUITY AND DIFFERENTIABILITY    91
+Geometrically Rolle’s theorem ensures that there is at least one point on the curve
+y = f (x) at which tangent is parallel to x-axis (abscissa of the point lying in (a, b)).
+5.1.16
+Mean Value Theorem (Lagrange)
+Let f : [a, b] →R be a continuous function on [a, b] and differentiable on (a, b). Then
+there exists at least one point c in (a, b) such that f ′ (c) =
+( )
+( )
+f b
+f a
+b
+a
+−
+−
+.
+Geometrically, Mean Value Theorem states that there exists at least one point c in
+(a, b) such that the tangent at the point (c, f (c)) is parallel to the secant joining the
+points (a, f (a) and (b, f (b)).
+5.2  Solved Examples
+Short Answer (S.A.)
+Example 1 Find the value of the constant k so that the function f  defined below is
+continuous at x = 0, where
+2
+1– cos4
+( )
+,
+0
+8
+,
+0
+x
+f x
+x
+x
+k
+x
+
+
+=
+≠
+
+
+
+=
+
+.
+Solution It is given that the function f is continuous at x = 0. Therefore,
+0
+lim
+x→f (x) = f (0)
+⇒
+2
+0
+1– cos4
+lim
+8
+x
+x
+k
+x
+→
+=
+⇒
+2
+2
+0
+2sin 2
+lim
+8
+x
+x
+k
+x
+→
+=
+⇒
+2
+0
+sin 2
+lim
+2
+x
+x
+k
+x
+→
+
+=
+
+
+
+
+⇒
+k = 1
+Thus, f is continuous at x = 0 if k = 1.
+Example 2 Discuss the continuity of the function f(x) = sin x . cos x.
+Solution Since sin x and cos x are continuous functions and product of two continuous
+function is a continuous function, therefore f(x) = sin x . cos x is a continuous function.
+
+92    MATHEMATICS
+Example 3 If
+3
+2
+2
+–16
+20 ,
+2
+( )
+( – 2)
+,
+2
+x
+x
+x
+x
+f x
+x
+k
+x
+
++
++
+≠
+
+= 
+
+=
+
+ is continuous at x = 2, find
+the value of k.
+Solution Given f (2) = k.
+Now,
+–
+3
+2
+2
+2
+2
+2
+–16
+20
+lim
+( )
+lim
+( )
+lim
+( – 2)
+x
+x
+x
+x
+x
+x
+f x
+f x
+x
++
+→
+→
+→
++
++
+=
+=
+=
+2
+2
+2
+2
+(
+5)( – 2)
+lim
+lim(
+5)
+7
+( – 2)
+x
+x
+x
+x
+x
+x
+→
+→
++
+=
++
+=
+As f is continuous at x = 2, we have
+2
+lim
+( )
+(2)
+x
+f x
+f
+→
+=
+⇒
+k = 7.
+Example 4 Show that the function f defined by
+1
+sin
+,
+0
+( )
+0,
+0
+x
+x
+f x
+x
+x
+
+≠
+
+= 
+
+=
+
+is continuous at x = 0.
+Solution Left hand limit at x = 0 is given by
+–
+–
+0
+0
+1
+lim
+( )
+lim
+sin
+x
+x
+f x
+x
+x
+→
+→
+=
+ =  0
+[since, –1 < sin 1
+x < 1]
+Similarly
+0
+0
+1
+lim
+( )
+lim
+sin
+0
+x
+x
+f x
+x
+x
++
++
+→
+→
+=
+=
+. Moreover f (0) = 0.
+Thus
+–
+0
+0
+lim
+( )
+lim
+( )
+(0)
+x
+x
+f x
+f x
+f
++
+→
+→
+=
+=
+. Hence f is continuous at x = 0
+Example 5 Given f(x) =
+1
+–1
+x
+. Find the points of discontinuity of the composite
+function y = f [f(x)].
+Solution We know that f (x) =
+1
+–1
+x
+ is discontinuous at x = 1
+Now, for
+1
+x ≠,
+
+CONTINUITY AND DIFFERENTIABILITY    93
+f (f (x))
+=
+1
+–1
+f
+x
+
+
+
+
+
+ =
+1
+–1
+1
+2 –
+–1
+–1
+x
+x
+x
+=
+,
+which is discontinuous at x = 2.
+Hence, the points of discontinuity are x = 1 and x = 2.
+Example 6 Let f(x) = x x , for all x ∈R. Discuss the derivability of f(x) at x = 0
+Solution We may rewrite f as
+2
+2
+, if
+0
+( )
+,if
+0
+x
+x
+f x
+x
+x
+
+≥
+
+= −
+<
+
+Now Lf ′ (0) =
+–
+–
+2
+0
+0
+0
+(0
+) –
+(0)
+–
+– 0
+lim
+lim
+lim
+0
+h
+h
+h
+f
+h
+f
+h
+h
+h
+h
+−
+→
+→
+→
++
+=
+=
+−
+=
+Now Rf ′ (0) =
+2
+0
+0
+0
+(0
+) –
+(0)
+– 0
+lim
+lim
+lim
+0
+h
+h
+h
+f
+h
+f
+h
+h
+h
+h
++
++
+−
+→
+→
+→
++
+=
+=
+=
+Since the left hand derivative and right hand derivative both are equal, hence f is
+differentiable at x = 0.
+Example 7 Differentiate
+tan
+x w.r.t. x
+Solution Let y =
+tan
+x . Using chain rule, we have
+1
+.
+(tan
+)
+2 tan
+dy
+d
+x
+dx
+dx
+x
+=
+=
+2
+1
+.sec
+(
+)
+2 tan
+d
+x
+x
+dx
+x
+=
+2
+1
+1
+(sec
+)
+2
+2 tan
+x
+x
+x
+
+
+
+
+
+
+=
+2
+(sec
+)
+4
+tan
+x
+x
+x .
+Example 8 If y = tan(x + y), find dy
+dx .
+Solution Given y = tan (x + y). differentiating both sides w.r.t. x, we have
+
+94    MATHEMATICS
+2
+sec (
+)
+(
+)
+dy
+d
+x
+y
+x
+y
+dx
+dx
+=
++
++
+= sec2 (x + y)
+1 dy
+dx
+
+
++
+
+
+
+
+or
+[1 – sec2 (x + y] dy
+dx = sec2 (x + y)
+Therefore,
+2
+2
+sec (
+)
+1 sec (
+)
+dy
+x
+y
+dx
+x
+y
++
+=
+−
++
+ = – cosec2 (x + y).
+Example 9 If ex + ey = ex+y, prove that
+y x
+dy
+e
+dx
+−
+=−
+.
+Solution Given that ex + ey = ex+y. Differentiating both sides w.r.t. x, we have
+ex + ey dy
+dx = ex+y 1 dy
+dx
+
+
++
+
+
+
+
+or
+(ey – ex+y) dy
+dx = ex+y – ex,
+which implies that
+–
+–
+x
+y
+x
+x
+y
+x
+y
+x
+y
+x
+y
+y
+x
+y
+dy
+e
+e
+e
+e
+e
+e
+dx
+e
+e
+e
+e
+e
++
+−
++
++
+−
+=
+=
+=
+−
+−
+−
+.
+Example 10 Find dy
+dx , if y = tan–1
+3
+2
+3
+1
+1
+,
+1
+3
+3
+3
+x
+x
+x
+x
+
+
+−
+−
+<
+<
+
+
+−
+
+
+.
+Solution Put x = tanθ , where
+6
+6
+−π
+π
+< θ <
+.
+Therefore,
+y = tan–1
+3
+2
+3tan
+tan
+1 3tan
+
+
+θ−
+θ
+
+
+−
+θ
+
+
+= tan–1 (tan3θ )
+= 3θ
+(because
+3
+2
+2
+−π
+π
+< θ<
+)
+= 3tan–1x
+
+CONTINUITY AND DIFFERENTIABILITY    95
+Hence,
+dy
+dx =
+2
+3
+1 x
++
+.
+Example 11 If y = sin–1{
+}
+2
+1
+1
+x
+x
+x
+x
+−
+−
+−
+and 0 < x < 1, then find dy
+dx .
+Solution We have y = sin–1{
+}
+2
+1
+1
+x
+x
+x
+x
+−
+−
+−
+, where 0 < x < 1.
+Put
+x = sinA and
+x = sinB
+Therefore, y = sin–1{
+}
+2
+2
+sinA 1
+sin B
+sinB 1
+sin A
+−
+−
+−
+ = sin–1{
+}
+sin AcosB
+sin BcosA
+−
+= sin–1{
+}
+sin(A
+B)
+−
+= A – B
+Thus
+y = sin–1 x –  sin–1
+x
+Differentiating w.r.t. x, we get
+( )
+(
+)
+2
+2
+1
+1
+.
+1
+1
+dy
+d
+x
+dx
+dx
+x
+x
+=
+−
+−
+−
+=
+2
+1
+1
+2
+1
+1
+x
+x
+x
+−
+−
+−
+.
+Example 12 If x = a sec3θ and y = a tan3θ , find dy
+dx at
+3
+π
+θ=
+.
+Solution We have x = a sec3θ and y = a tan3θ .
+Differentiating w.r.t. θ , we get
+2
+3
+3 sec
+(sec ) 3 sec
+tan
+dx
+d
+a
+a
+d
+d
+=
+θ
+θ =
+θ
+θ
+θ
+θ
+and
+2
+2
+2
+3 tan
+(tan ) 3 tan
+sec
+dy
+d
+a
+a
+d
+d
+=
+θ
+θ =
+θ
+θ
+θ
+θ
+.
+Thus
+2
+2
+3
+3 tan
+sec
+tan
+sin
+sec
+3 sec
+tan
+dy
+dy
+a
+d
+dx
+dx
+a
+d
+θ
+θ
+θ
+θ
+=
+=
+=
+=
+θ
+θ
+θ
+θ
+θ
+.
+
+96    MATHEMATICS
+Hence,
+3
+3
+sin 3
+2
+at
+dy
+dx
+π
+θ=
+π
+
+
+=
+=
+
+
+
+
+.
+Example 13 If xy = ex–y, prove that dy
+dx =
+2
+log
+(1 log )
+x
+x
++
+.
+Solution We have xy = ex–y . Taking logarithm on both sides, we get
+y log x = x – y
+⇒
+y (1 + log x) = x
+i.e.
+y = 1 log
+x
+x
++
+Differentiating both sides w.r.t. x, we get
+2
+2
+1
+(1 log ).1
+log
+(1 log )
+(1 log )
+x
+x
+dy
+x
+x
+dx
+x
+x
+
++
+−
+
+=
+=
++
++
+.
+Example 14 If y = tanx + secx, prove that
+2
+2
+d y
+dx
+ =
+2
+cos
+(1 sin )
+x
+x
+−
+.
+Solution We have y = tanx + secx.  Differentiating w.r.t. x, we get
+dy
+dx = sec2x + secx tanx
+=
+2
+2
+1
+sin
+cos
+cos
+x
+x
+x
++
+  =
+2
+1 sin
+cos
+x
+x
++
+=
+1 sin
+(1 sin )(1 sin )
+x
+x
+x
++
++
+−
+.
+thus dy
+dx =
+1
+1–sin x .
+Now, differentiating again w.r.t. x, we get
+2
+2
+d y
+dx
+ =
+(
+)
+2
+2
+– –cos
+cos
+(1–sin )
+(1–sin )
+x
+x
+x
+x
+=
+Example 15 If f (x) = |cos x|, find f ′
+3
+4
+π
+
+
+
+
+
+.
+
+CONTINUITY AND DIFFERENTIABILITY    97
+Solution When 2
+π < x < π, cosx < 0 so that |cos x| = – cos x, i.e., f (x) = – cos x
+⇒ f ′ ( x) = sin x.
+Hence, f ′
+3
+4
+π
+
+
+
+
+
+= sin
+3
+4
+π
+
+
+
+
+
+ =
+1
+2
+Example 16 If f (x) = |cos x – sinx|, find f ′
+6
+π
+
+
+
+
+
+.
+Solution When 0 < x < 4
+π , cos x > sin x, so that cos x – sin x > 0, i.e.,
+f (x) = cos x – sin x
+⇒ f ′ ( x) = – sin x – cos x
+Hence f ′
+6
+π
+
+
+
+
+
+= – sin 6
+π – cos 6
+π =
+1 (1
+3)
+2
+−
++
+.
+Example 17 Verify Rolle’s theorem for the function, f (x) = sin 2x in
+0, 2
+π
+
+
+
+
+
+.
+Solution Consider f (x) = sin 2x in
+0, 2
+π
+
+
+
+
+
+. Note that:
+(i)
+The function f  is continuous in
+0, 2
+π
+
+
+
+
+
+, as f  is a sine function, which is
+always continuous.
+(ii)
+f ′ (x) = 2cos 2x, exists in
+0, 2
+π
+
+
+
+
+
+, hence f   is derivable in
+0, 2
+π
+
+
+
+
+
+.
+(iii)
+f (0) = sin0 = 0 and f
+2
+π
+
+
+
+
+
+ = sinπ = 0 ⇒ f (0) = f
+2
+π
+
+
+
+
+
+.
+Conditions of Rolle’s theorem are satisfied. Hence there exists at least one c ∈
+0, 2
+π
+
+
+
+
+
+
+such that f ′(c) = 0. Thus
+2 cos 2c = 0
+⇒   2c = 2
+π
+⇒    c = 4
+π .
+
+98    MATHEMATICS
+Example 18 Verify mean value theorem for the function f (x) = (x – 3) (x – 6) (x – 9)
+in [3, 5].
+Solution (i) Function f  is continuous in [3, 5] as product of polynomial functions is a
+polynomial, which is continuous.
+(ii) f ′(x) = 3x2 – 36x + 99 exists in (3, 5) and hence derivable in (3, 5).
+Thus conditions of mean value theorem are satisfied. Hence, there exists at least one
+c ∈ (3, 5) such that
+(5)
+(3)
+( )
+5 3
+f
+f
+f
+c
+−
+=
+′
+−
+⇒3c2 – 36c + 99 = 8 0
+2
+−
+ = 4
+⇒ c =
+13
+6
+3
+±
+.
+Hence
+13
+6
+3
+c=
+−
+ (since other value is not permissible).
+Long  Answer (L.A.)
+Example 19 If f (x) =
+2 cos
+1,
+cot
+1
+4
+x
+x
+x
+−
+π
+≠
+−
+find the value of f
+4
+π
+
+
+
+
+
+ so that f (x) becomes continuous at x = 4
+π .
+Solution Given, f (x) =
+2 cos
+1,
+cot
+1
+4
+x
+x
+x
+−
+π
+≠
+−
+Therefore,
+4
+4
+2 cos
+1
+lim
+( )
+lim
+cot
+1
+x
+x
+x
+f x
+x
+π
+π
+→
+→
+−
+=
+−
+=
+(
+)
+4
+2 cos
+1 sin
+lim
+cos
+sin
+x
+x
+x
+x
+x
+π
+→
+−
+−
+=
+(
+)
+(
+)
+(
+)
+(
+)
+(
+)
+(
+)
+4
+2 cos
+1
+2 cos
+1
+cos
+sin
+lim
+.
+.
+.sin
+cos
+sin
+cos
+sin
+2 cos
+1
+x
+x
+x
+x
+x
+x
+x
+x
+x
+x
+x
+π
+→
+−
++
++
+−
++
++
+
+CONTINUITY AND DIFFERENTIABILITY    99
+=
+(
+)
+2
+2
+2
+4
+2cos
+1
+cos
+sin
+lim
+.
+. sin
+cos
+sin
+2 cos
+1
+x
+x
+x
+x
+x
+x
+x
+x
+π
+→
+−
++
+−
++
+=
+(
+)
+4
+cos2
+cos
+sin
+lim
+.
+. sin
+cos2
+2 cos
+1
+x
+x
+x
+x
+x
+x
+x
+π
+→
+
+
++
+
+
+
+
++
+
+
+=
+(
+)
+4
+cos
+sin
+lim
+sin
+2 cos
+1
+x
+x
+x
+x
+x
+π
+→
++
++
+=
+1
+1
+1
+1
+2
+2
+2
+1
+2
+2.
+1
+2
+
+
++
+
+
+
+=
++
+Thus,
+4
+1
+lim
+( )
+2
+x
+f x
+π
+→
+=
+If we define
+1
+4
+2
+f
+π
+
+=
+
+
+
+
+, then f (x) will become continuous at
+4
+x
+π
+=
+. Hence for f to be
+continuous at
+4
+x
+π
+=
+,
+1
+4
+2
+f
+π
+
+=
+
+
+
+
+.
+Example 20 Show that the function f given by
+1
+1
+1,
+0
+( )
+1
+0,
+0
+x
+x
+e
+if x
+f x
+e
+if x
+
+−
+
+≠
+
+=
++
+
+
+=
+
+ is discontinuous at x = 0.
+Solution The left hand limit of f  at x = 0 is given by
+1
+1
+0
+0
+1
+0 1
+lim
+( )
+lim
+1
+0 1
+1
+x
+x
+x
+x
+e
+f x
+e
+−
+−
+→
+→
+−
+−
+=
+=
+= −
++
++
+.
+
+100    MATHEMATICS
+Similarly,
+1
+1
+0
+0
+1
+lim
+( )
+lim
+1
+x
+x
+x
+x
+e
+f x
+e
++
++
+→
+→
+−
+=
++
+=
+1
+0
+1
+1
+1
+lim
+1
+1
+x
+x
+x
+e
+e
++
+→
+−
++
+  =
+1
+1
+0
+1
+1 0
+lim
+1
+1 0
+1
+x
+x
+x
+e
+e
++
+−
+−
+→
+−
+−
+=
+=
++
++
+Thus
+0
+0
+0
+lim
+( ) lim
+( ),therefore, lim
+( )
+x
+x
+x
+f x
+f x
+f x
+−
++
+→
+→
+→
+≠
+ does not exist. Hence f is discontinuous
+at x = 0.
+Example 21 Let
+2
+1 cos4 ,
+0
+,
+0
+( )
+,
+0
+16
+4
+x if x
+x
+a
+if x
+f x
+x
+if x
+x
+−
+
+<
+
+
+=
+= 
+
+>
+
++
+−
+
+For what value of a, f is continuous at x = 0?
+Solution Here f (0) = a  Left hand limit of f at 0 is
+2
+0
+0
+1 cos4
+lim
+( )
+lim
+x
+x
+x
+f x
+x
+−
+−
+→
+→
+−
+=
+2
+2
+0
+2sin 2
+lim
+x
+x
+x
+−
+→
+=
+2
+2
+0
+sin 2
+lim 8
+2
+x
+x
+x
+−
+→
+
+
+=
+
+
+
+= 8 (1)2 = 8.
+and right hand limit of f at 0 is
+0
+0
+lim
+( )
+lim
+16
+4
+x
+x
+x
+f x
+x
++
++
+→
+→
+=
++
+−
+        =
+0
+( 16
+4)
+lim
+( 16
+4)( 16
+4)
+x
+x
+x
+x
+x
++
+→
++
++
++
++
++
+−
+
+CONTINUITY AND DIFFERENTIABILITY    101
+        =
+(
+)
+0
+0
+( 16
+4)
+lim
+lim
+16
+4
+8
+16
+16
+x
+x
+x
+x
+x
+x
++
++
+→
+→
++
++
+=
++
++
+=
++
+−
+Thus,
+0
+0
+lim
+( )
+lim
+( ) 8
+x
+x
+f x
+f x
++
+−
+→
+→
+=
+= . Hence f is continuous at x = 0 only if a = 8.
+Example 22 Examine the differentiability of the function f defined by
+2
+3, if
+3
+2
+( )
+1 , if
+2
+0
+2 , if 0
+1
+x
+x
+f x
+x
+x
+x
+x
++
+−
+≤
+<−
+
+
+=
++
+−
+≤
+<
+
+
++
+≤
+≤
+
+Solution The only doubtful points for differentiability of f (x) are x = – 2 and x = 0.
+Differentiability at x = – 2.
+Now L f ′ (–2) =
+0
+(–2
+)
+(–2)
+lim
+h
+f
+h
+f
+h
+−
+→
++
+−
+=
+0
+0
+0
+2(–2
+) 3
+(–2 1)
+2
+lim
+lim
+lim 2 2
+h
+h
+h
+h
+h
+h
+h
+−
+−
+−
+→
+→
+→
++
++ −
++
+=
+=
+=
+.
+and  R f ′ (–2) =
+0
+(–2
+)
+(–2)
+lim
+h
+f
+h
+f
+h
++
+→
++
+−
+=
+0
+–2
+1 ( 2 1)
+lim
+h
+h
+h
+−
+→
++ + −−+
+=
+0
+0
+1 (–1)
+lim
+lim
+1
+h
+h
+h
+h
+h
+h
+−
++
+→
+→
+−−
+=
+=
+Thus R f ′ (–2) ≠ L f ′ (–2). Therefore f is not differentiable at x = – 2.
+Similarly, for differentiability at x = 0, we have
+L (f ′(0)=
+0
+(0
+)
+(0)
+lim
+h
+f
+h
+f
+h
+−
+→
++
+−
+=
+0
+0
+1 (0
+2)
+lim
+h
+h
+h
+−
+→
++
++ −
++
+=
+0
+0
+1
+1
+lim
+lim 1
+h
+h
+h
+h
+h
+−
+−
+→
+→
+−
+
+
+=
+−
+
+
+
+
+which does not exist. Hence f is not differentiable at x = 0.
+
+102    MATHEMATICS
+Example 23 Differentiate tan-1
+2
+1
+x
+x
+
+
+−
+
+
+
+with respect to cos-1 (
+)
+2
+2
+1
+x
+x
+−
+, where
+1 ,1
+2
+x
+
+
+∈
+
+
+.
+Solution Let u = tan-1
+2
+1
+x
+x
+
+
+−
+
+
+
+and v = cos-1 (
+)
+2
+2
+1
+x
+x
+−
+.
+We want to find
+du
+du
+dx
+dv
+dv
+dx
+=
+Now u = tan-1
+2
+1
+x
+x
+
+
+−
+
+
+
+.  Put x = sinθ.
+4
+2
+π
+π
+
+
+<θ<
+
+
+
+.
+Then u = tan-1
+2
+1
+sin
+sin
+
+
+−
+θ
+
+
+θ
+
+  = tan-1 (cot θ)
+= tan-1
+tan 2
+2
+
+
+π
+π
+
+
+−θ
+=
+−θ
+
+
+
+
+
+
+
+
+–1
+sin
+2
+x
+π
+=
+−
+Hence
+2
+1
+1
+du
+dx
+x
+−
+=
+−
+.
+Now
+v = cos–1 (2x
+2
+1 x
+−
+)
+ = 2
+π – sin–1 (2x
+2
+1 x
+−
+)
+= 2
+π – sin–1 (2sinθ
+2
+–1
+1 sin
+)
+sin
+(sin 2 )
+2
+π
+−
+θ =
+−
+θ
+ = 2
+π – sin–1 {sin (π – 2θ)}   [since 2
+π < 2 θ < π]
+
+CONTINUITY AND DIFFERENTIABILITY    103
+=
+(
+2 )
+2
+2
+2
+π
+−π
+−π−θ =
++ θ
+⇒
+v =
+2
+−π + 2sin–1x
+⇒
+2
+2
+1
+dv
+dx
+x
+=
+−
+.
+Hence
+2
+2
+1
+1
+1
+2
+2
+1
+du
+du
+x
+dx
+dv
+dv
+dx
+x
+−
+−
+−
+=
+=
+=
+−
+.
+Objective Type Questions
+Choose the correct answer from the given four options in each of the Examples 24 to 35.
+Example 24 The function f (x) =
+sin
+cos ,if
+0
+, if
+0
+x
+x
+x
+x
+k
+x
+
++
+≠
+
+
+=
+
+is continuous at x = 0, then the value of k is
+(A)
+3
+(B)
+ 2
+(C)
+1
+(D)
+1.5
+Solution (B) is the Correct answer.
+Example 25 The function f (x) = [x], where [x] denotes the greatest integer function,
+is continuous at
+(A)
+4
+(B)
+– 2
+(C)
+1
+(D)
+1.5
+Solution (D) is the correct answer. The greatest integer function[x] is discontinuous
+at all integral values of x. Thus D is the correct answer.
+Example 26 The number of points at which the function f (x) =
+1
+–[ ]
+x
+x  is not
+continuous is
+(A)
+1
+(B)
+2
+(C)
+3
+(D)
+none of these
+
+104    MATHEMATICS
+Solution (D) is the correct answer.  As x – [x] = 0, when x is an integer so f (x) is
+discontinuous for all x ∈Z.
+Example 27 The function given by f (x) = tanx is discontinuous on the set
+(A)
+{
+}
+:
+n
+n
+π
+∈Z
+(B)
+{
+}
+2
+:
+n
+n
+π
+∈Z
+(C)
+(2
+1)
+:
+2
+n
+n
+π
+
+
++
+∈
+
+
+
+
+Z
+(D)
+:
+2
+n
+n
+π
+
+
+∈
+
+
+
+
+Z
+Solution C is the correct answer.
+Example 28 Let f (x)= |cosx|. Then,
+(A)
+f  is everywhere differentiable.
+(B)
+f  is everywhere continuous but not differentiable at n = nπ, n ∈Z .
+(C)
+f  is everywhere continuous but not differentiable at x = (2n + 1) 2
+π ,
+n∈Z .
+(D)
+none of these.
+Solution C is the correct answer.
+Example 29 The function f (x) = |x| + |x – 1| is
+(A)
+continuous at x = 0 as well as at x = 1.
+(B)
+continuous at x = 1 but not  at x = 0.
+(C)
+discontinuous at x = 0 as well as at x = 1.
+(D)
+continuous at x = 0 but not at x = 1.
+Solution Correct answer is A.
+Example 30 The value of k which makes the function defined by
+1
+sin
+,
+if
+0
+( )
+,
+if
+0
+x
+f x
+x
+k
+x
+
+≠
+
+= 
+
+=
+
+ , continuous at x = 0 is
+(A)
+8
+(B)
+1
+(C)
+–1
+(D)
+none of these
+Solution (D) is the correct answer. Indeed
+0
+1
+lim sin
+x
+x
+→
+does not exist.
+Example 31 The set of points where the functions f given by f (x) = |x – 3| cosx is
+differentiable is
+
+CONTINUITY AND DIFFERENTIABILITY    105
+(A)
+R
+(B)
+R – {3}
+(C)
+(0, ∞)
+(D)
+none of these
+Solution B is the correct answer.
+Example 32 Differential coefficient of sec (tan–1x) w.r.t. x is
+(A)
+2
+1
+x
+x
++
+(B)
+2
+1
+x
+x
++
+(C)
+2
+1
+x
+x
++
+(D)
+2
+1
+1 x
++
+Solution (A) is the correct answer.
+Example 33
+If u =
+–1
+2
+2
+sin
+1
+x
+x
+
+
+
+
++
+
+and v =
+–1
+2
+2
+tan
+1
+x
+x
+
+
+
+
+−
+
+, then du
+dv is
+(A)
+1
+2
+(B)
+x
+(C)
+2
+2
+1–
+1
+x
+x
++
+(D)
+1
+Solution (D) is the correct answer.
+Example 34 The value of c in Rolle’s Theorem for the function f (x) = ex sinx,
+[0, ]
+x∈
+π is
+(A)
+6
+π
+(B)
+4
+π
+(C)
+2
+π
+(D)
+3
+4
+π
+Solution (D) is the correct answer.
+Example 35 The value of c in Mean value theorem for the function f (x) = x (x – 2),
+x ∈ [1, 2] is
+(A)
+3
+2
+(B)
+2
+3
+(C)
+1
+2
+(D)
+3
+2
+Solution (A) is the correct answer.
+Example 36 Match the following
+COLUMN-I
+COLUMN-II
+(A)
+If a function
+sin3 ,
+0
+( )
+,
+if
+0
+2
+x if x
+x
+f x
+k
+x
+
+≠
+
+= 
+
+=
+
+(a) |x|
+is continuous at x = 0, then k is equal to
+
+106    MATHEMATICS
+(B)
+Every continuous function is differentiable
+(b) True
+(C)
+An example of a function which is continuous
+(c) 6
+everywhere but not differentiable at exactly one point
+(D)
+The identity function i.e. f (x) = x
+R
+x
+∀∈
+is a
+(d) False
+continuous function
+Solution A → c, B → d,
+ C → a, D →b
+Fill in the blanks in each of the Examples 37 to 41.
+Example 37 The number of points at which the function
+f (x) =
+1
+log |
+|
+x is
+discontinuous is ________.
+Solution The given function is discontinuous at x = 0, ± 1 and hence the number of
+points of discontinuity is 3.
+Example 38 If
+1if
+1
+( )
+2if
+1
+ax
+x
+f x
+x
+x
++
+≥
+
+=+
+<
+
+is continuous, then a should be equal to _______.
+Solution a = 2
+Example 39 The derivative of log10x w.r.t. x is ________.
+Solution (
+)
+10
+1
+log
+e
+x .
+Example 40 If
+–1
+1
+sec
+1
+x
+y
+x
+
+
++
+=
+
+
+
+
+−
+
+
+ +
+–1
+–1
+sin
+1
+x
+x
+
+
+
+
+
+
++
+
+, then dy
+dx is equal to ______.
+Solution 0.
+Example 41 The deriative of sin x w.r.t. cos x is ________.
+Solution – cot x
+State whether the statements are True or False in each of the Exercises 42 to 46.
+Example 42 For continuity, at x = a, each of lim
+( )
+x
+a f x
++
+→
+and
+–
+lim
+( )
+x
+a f x
+→
+ is equal to f (a).
+Solution True.
+Example 43 y = |x – 1| is a continuous function.
+Solution True.
+Example 44 A continuous function can have some points where limit does not exist.
+Solution False.
+Example 45 |sinx| is a differentiable function for every value of x.
+
+CONTINUITY AND DIFFERENTIABILITY    107
+Solution False.
+Example 46 cos |x| is differentiable everywhere.
+Solution True.
+5.3 EXERCISE
+Short Answer (S.A.)
+1.
+Examine the continuity of the function
+f (x) = x3 + 2x2 – 1 at x = 1
+Find which of  the functions in Exercises 2 to 10 is continuous or discontinuous
+at the indicated points:
+2.
+2
+3
+5, if
+2
+( )
+, if
+2
+x
+x
+f x
+x
+x
++
+≥
+
+=
+<
+
+3.
+2
+1
+cos 2
+,
+0
+( )
+5,
+0
+x
+if x
+x
+f
+x
+if x
+−
+
+≠
+
+= 
+
+=
+
+at
+2
+x=
+at
+0
+x=
+4.
+2
+2
+3
+2 ,
+2
+( )
+2
+5,
+2
+x
+x
+if x
+f x
+x
+if x
+
+−
+−
+≠
+
+=
+−
+
+
+=
+
+5.
+4 ,
+4
+( )
+2(
+4)
+0,
+4
+x
+if x
+f x
+x
+if x
+
+−
+≠
+
+=
+−
+
+
+=
+
+at
+2
+x=
+at x = 4
+6.
+1
+cos
+,
+0
+( )
+0,
+0
+x
+if x
+f x
+x
+if x
+
+≠
+
+=
+
+=
+
+              7.
+1
+sin
+,
+0
+( )
+0,
+x
+a
+if x
+x
+a
+f x
+if x
+a
+
+−
+≠
+
+−
+= 
+
+=
+
+at x = 0
+at x = a
+8.
+1
+1 ,
+0
+( )
+1
+0,
+0
+x
+x
+e
+if x
+f x
+e
+if x
+
+
+≠
+
+= +
+
+
+=
+
+      9.
+2
+2
+,
+0
+1
+2
+( )
+3
+2
+3
+,
+1
+2
+2
+x
+if
+x
+f x
+x
+x
+if
+x
+
+≤
+≤
+
+= 
+
+−
++
+< ≤
+
+at x = 0
+          at x = 1
+10.
+( )
+1
+f x
+x
+x
+=
++
+− at x = 1
+
+108    MATHEMATICS
+Find the value of k in each of the Exercises 11 to 14 so that the function f is continuous
+at the indicated point:
+11.
+3
+8,
+5
+( )
+at
+5
+2
+,
+5
+x
+if x
+f x
+x
+k
+if x
+−
+≤
+
+=
+=
+
+>
+
+    12.
+2
+2
+16 ,
+2
+( )
+at
+2
+4
+16
+,
+2
+x
+x
+if x
+f x
+x
+k
+if x
++
+
+−
+≠
+
+=
+=
+−
+
+
+=
+
+13.
+1
+1
+,
+1
+0
+( )
+2
+1
+,
+0
+1
+1
+kx
+kx if
+x
+x
+f x
+x
+if
+x
+x
+
++
+−
+−
+−≤
+<
+
+= 
++
+
+≤
+≤
+
+−
+
+at x = 0
+14.
+1 cos
+,
+0
+sin
+( )
+1
+,
+0
+2
+kx
+if x
+x
+x
+f x
+if x
+−
+
+≠
+
+=
+
+=
+
+at x = 0
+15. Prove that the function f defined by
+2 ,
+0
+2
+( )
+,
+0
+x
+x
+x
+x
+f x
+k
+x
+
+≠
+
++
+=
+
+=
+
+remains discontinuous at x = 0, regardless the choice of k.
+16.
+Find the values of a and b such that the function f  defined by
+4
+, if
+4
+4
+( )
+, if
+4
+4
+, if
+4
+4
+x
+a
+x
+x
+f x
+a b
+x
+x
+b
+x
+x
+−
+
++
+<
+
+−
+
+=
++
+=
+
+
+−
+
++
+>
+−
+
+is a continuous function at x = 4.
+17.
+Given the function f (x) =
+1
+2
+x+
+. Find the points of discontinuity of the composite
+function y = f (f (x)).
+
+CONTINUITY AND DIFFERENTIABILITY    109
+18.
+Find all points of discontinuity of the function
+2
+1
+( )
+2
+f t
+t
+t
+=
++ −
+, where
+1
+1
+t
+x
+=
+−.
+19.
+Show that the function f (x) = sin
+cos
+x
+x
++
+ is continuous at x = π.
+Examine the differentiability of f, where f is defined by
+20.
+f (x) =
+[ ],
+,
+0
+2
+(
+1) ,
+2
+3
+x x
+if
+x
+x
+x
+if
+x
+≤<
+
+
+−
+≤<
+
+at x = 2.
+21.
+f (x) =
+2
+1
+sin
+,
+0
+0
+,
+0
+x
+if x
+x
+if
+x
+
+≠
+
+
+=
+
+at x = 0.
+22.
+f (x) =
+1
+,
+2
+5
+,
+2
+x
+if x
+x
+if
+x
++
+≤
+
+−
+>
+
+at x = 2.
+23.
+Show that f (x) =
+5
+x−
+is continuous but not differentiable at x = 5.
+24.
+A function f : R →R satisfies the equation f ( x + y) = f (x) f (y) for all x, y ∈R,
+f (x) ≠ 0. Suppose that the function is differentiable at x = 0 and f ′ (0) = 2.
+Prove that f ′(x) = 2 f (x).
+Differentiate each of the following w.r.t. x (Exercises 25 to 43) :
+25.
+2
+cos
+2
+x
+26.
+8
+8x
+x
+27.
+(
+)
+2
+log x
+x
+a
++
++
+28.
+(
+)
+5
+log log log x
+
+
+
+
+29.
+2
+sin
+cos
+x
+x
++
+30.
+2
+sin (
+)
+n ax
+bx
+c
++
++
+31.
+(
+)
+cos tan
+1
+x+
+32.
+sinx2 + sin2x + sin2(x2)  33.
+–1
+1
+sin
+1
+x
+
+
+
+
+
+
++
+
+
+34.
+(
+)
+cos
+sin
+x
+x
+35.
+sinmx . cosnx
+36.
+(x + 1)2 (x + 2)3 (x + 3)4
+
+110    MATHEMATICS
+37.
+–1 sin
+cos
+cos
+, 4
+4
+2
+x
+x
+x
++
+−π
+π
+
+
+<
+<
+
+
+
+
+38.
+–1
+1
+cos
+tan
+,
+1
+cos
+4
+4
+x
+x
+x
+
+
+−
+π
+π
+−
+< <
+
+
+
+
++
+
+
+39.
+–1
+tan
+(sec
+tan ),
+2
+2
+x
+x
+x
+π
+π
++
+−
+<
+<
+40.
+–1
+cos
+sin
+tan
+,
+and
+tan
+–1
+cos
+sin
+2
+2
+a
+x b
+x
+a
+x
+x
+b
+x
+a
+x
+b
+
+
+−
+π
+π
+−
+< <
+>
+
+
++
+
+
+41.
+–1
+3
+1
+1
+sec
+, 0
+4
+3
+2
+x
+x
+x
+
+
+< <
+
+
+−
+
+
+42.
+2
+3
+–1
+3
+2
+3
+1
+1
+tan
+,
+3
+3
+3
+a x
+x
+x
+a
+a
+ax
+
+
+−
+−<
+<
+
+
+−
+
+
+43.
+2
+2
+–1
+2
+2
+1
+1
+tan
+, 1
+1,
+0
+1
+1
+x
+x
+x
+x
+x
+x
+
+
++
++
+−
+
+−< <
+≠
+
+
++
+−
+−
+
+
+Find dy
+dx of each of the functions expressed in parametric form in Exercises from 44 to 48.
+44.
+x = t + 1
+t , y = t – 1
+t
+45.
+x = eθ
+1
+1
+, y e−θ
+
+
+
+
+θ+
+=
+θ−
+
+
+
+
+θ
+θ
+
+
+
+
+46.
+x = 3cosθ – 2cos3θ, y = 3sinθ – 2sin3θ.
+47.
+2
+2
+2
+2
+sin
+, tan
+1
+1
+t
+t
+x
+y
+t
+t
+=
+=
++
+−
+.
+48.
+2
+1 log
+3 2log
+,t
+t
+x
+y
+t
+t
++
++
+=
+=
+.
+49.
+If x = ecos2t and y = esin2t, prove that
+log
+log
+dy
+y
+x
+dx
+x
+y
+−
+=
+.
+50.
+If x = asin2t (1 + cos2t) and y = b cos2t (1–cos2t), show that
+at
+4
+t
+dy
+b
+dx
+a
+π
+=
+
+
+=
+
+
+
+
+.
+51.
+If x = 3sint – sin 3t, y = 3cost – cos 3t, find dy
+dx at t = 3
+π .
+
+CONTINUITY AND DIFFERENTIABILITY    111
+52.
+Differentiate sin
+x
+x w.r.t. sinx.
+53.
+Differentiate tan–1
+2
+1
+1
+x
+x
+
+
++
+−
+
+
+
+
+
+
+ w.r.t. tan–1 x when x ≠ 0.
+Find dy
+dx whenx and y are connected by the relation given in each of the Exercises 54 to 57.
+54.
+sin (xy) +
+x
+y = x2 – y
+55.
+sec (x + y) = xy
+56.
+tan–1 (x2 + y2) = a
+57.
+(x2 + y2)2 = xy
+58.
+If ax2 + 2hxy + by2 + 2gx + 2fy + c = 0, then show that
+.
+1
+dy dx
+dx dy = .
+59.
+If
+x
+y
+x e
+=
+, prove that
+log
+dy
+x
+y
+dx
+x
+x
+−
+=
+.
+60.
+If
+x
+y x
+y
+e −
+=
+, prove that
+(
+)
+2
+1 log
+log
+y
+dy
+dx
+y
++
+=
+.
+61.
+If
+(cos ).....
+(cos )
+(cos )
+x
+x
+y
+x
+∞
+=
+,show that
+2 tan
+logcos
+1
+dy
+y
+x
+dx
+y
+x
+=
+−.
+62.
+If x sin (a + y) + sin a cos (a + y) = 0, prove that
+2
+sin (
+)
+sin
+dy
+a
+y
+dx
+a
++
+=
+.
+63.
+If
+2
+1 x
+−
++
+2
+1 y
+−
+= a (x – y), prove that
+2
+2
+1
+1
+dy
+y
+dx
+x
+−
+=
+−
+.
+64.
+If y = tan–1x, find
+2
+2
+d y
+dx
+in terms of y alone.
+
+112    MATHEMATICS
+Verify the Rolle’s theorem for each of the functions in Exercises 65 to 69.
+65.
+f (x) = x (x – 1)2 in [0, 1].
+66.
+f (x) = sin4x + cos4x in
+0, 2
+π
+
+
+
+
+
+.
+67.
+f (x) = log (x2 + 2) – log3 in [–1, 1].
+68.
+f (x) = x (x + 3)e–x/2 in [–3, 0].
+69.
+f (x) =
+2
+4
+x
+−
+ in [– 2, 2].
+70.
+Discuss the applicability of Rolle’s theorem on the function given by
+2
+1,
+0
+1
+( )
+3
+,
+1
+2
+x
+if
+x
+f x
+x if
+x
+
++
+≤
+≤
+= −
+≤
+≤
+
+.
+71.
+Find the points on the curve y = (cosx – 1) in [0, 2π], where the tangent is
+parallel to x-axis.
+72.
+Using Rolle’s theorem, find the point on the curve y = x (x – 4), x ∈ [0, 4], where
+the tangent is parallel to x-axis.
+Verify mean value theorem for each of the functions given Exercises 73 to 76.
+73.
+f (x) =
+1
+4
+1
+x− in [1, 4].
+74.
+f (x) = x3 – 2x2 – x + 3 in [0, 1].
+75.
+f (x) = sinx – sin2x in [0, π].
+76.
+f (x) =
+2
+25
+x
+−
+ in [1, 5].
+77.
+Find a point on the curve y = (x – 3)2, where the tangent is parallel to the chord
+joining the points (3, 0) and (4, 1).
+78.
+Using mean value theorem, prove that there is a point on the curve y = 2x2 – 5x + 3
+between the points A(1, 0) and B (2, 1), where tangent is parallel to the chord AB.
+Also, find that point.
+Long Answer (L.A.)
+79.
+Find the values of p and q so that
+
+CONTINUITY AND DIFFERENTIABILITY    113
+2
+3
+,
+1
+( )
+2
+,
+1
+x
+x
+p if x
+f x
+qx
+if x
+
++
++
+≤
+
+=
++
+>
+
+is differentiable at x = 1.
+80.
+If xm.yn = (x + y)m+n, prove that
+(i)
+dy
+y
+dx
+x
+=
+ and  (ii)
+2
+2
+0
+d y
+dx
+= .
+81.
+If x = sint and y = sin pt, prove that (1–x2)
+2
+2
+d y
+dx
+ – x
+2
+0
+dy
+p y
+dx +
+= .
+82.
+Find dy
+dx , if y = xtanx +
+2
+1
+2
+x + .
+Objective Type Questions
+Choose the correct answers from the given four options in each of the Exercises 83 to 96.
+83.
+If f (x) = 2x and g (x) =
+2
+1
+2
+x + , then which of the following can be a discontinuous
+function
+(A) f (x) + g (x)
+                (B) f (x) – g (x)
+(C)
+f (x) . g (x)
+(D)
+( )
+( )
+g x
+f x
+84.
+The function f (x) =
+2
+3
+4
+4
+x
+x
+x
+−
+−
+is
+(A)
+discontinuous at only one point
+(B)
+discontinuous at exactly two points
+(C)
+discontinuous at exactly three points
+(D)
+none of these
+85.
+The set of points where the functionf given byf (x) = 2
+1
+x− sinx is differentiable is
+(A)
+R
+(B)
+R –
+1
+2
+
+
+
+
+114    MATHEMATICS
+(C)
+(0,
+)
+∞
+(D)
+none of these
+86.
+The function f (x) = cot x is discontinuous on the set
+(A)
+{
+}
+:
+x
+n
+n
+= π
+∈Z
+(B)
+{
+}
+2
+:
+x
+n
+n
+=
+π
+∈Z
+(C)
+(
+)
+2
+1
+;
+2
+x
+n
+n
+π
+
+
+=
++
+∈
+
+
+
+
+Z
+(iv)
+;
+2
+n
+x
+n
+π
+
+
+=
+∈
+
+
+
+
+Z
+87.
+The function f (x) =
+x
+e is
+(A)
+continuous everywhere but not differentiable at x = 0
+(B)
+continuous and differentiable everywhere
+(C)
+not continuous at x = 0
+(D)
+none of these.
+88.
+If f (x) =
+2
+1
+sin
+x
+x , where x ≠ 0, then the value of the function f at x = 0, so that
+the function is continuous at x = 0, is
+(A)
+0
+(B)
+– 1
+(C)
+1
+(D)
+none of these
+89.
+If
+1
+,
+2
+ ( ) =
+sin
+,
+2
+mx
+if x
+f x
+x
+n if x
+π
+
++
+≤
+
+π
+
++
+>
+
+ , is continuous at x = 2
+π , then
+(A) m = 1, n = 0
+                (B)  m = 2
+nπ + 1
+(C)
+n =
+2
+mπ
+(D)
+m = n = 2
+π
+90.
+Let f (x) = |sin x|. Then
+(A) f  is everywhere differentiable
+(B) f  is everywhere continuous but not differentiable at x = nπ, n ∈Z.
+(C) f  is everywhere continuous but not differentiable at x = (2n + 1) 2
+π ,
+      n ∈Z.
+(D) none of these
+91.
+If y = log
+2
+2
+1
+1
+x
+x
+
+
+−
+
+
++
+
+
+, then dy
+dx is equal to
+
+CONTINUITY AND DIFFERENTIABILITY    115
+(A)
+3
+4
+4
+1
+x
+x
+−
+(B)
+4
+4
+1
+x
+x
+−
+−
+(C)
+4
+1
+4
+x
+−
+(D)
+3
+4
+4
+1
+x
+x
+−
+−
+92.    If y =
+sin x
+y
++
+, then dy
+dx is equal to
+(A)
+cos
+2
+1
+x
+y−
+(B)
+cos
+1
+2
+x
+y
+−
+(C)
+sin
+1
+2
+x
+y
+−
+(D)
+sin
+2
+1
+x
+y−
+93.
+The derivative of cos–1 (2x2 – 1) w.r.t. cos–1x is
+(A)
+2
+(B)
+2
+1
+2 1 x
+−
+−
+(C)
+2
+x
+(D)
+1 – x2
+94.
+If x = t2, y = t3, then
+2
+2
+d y
+dx
+ is
+(A)
+3
+2
+(B)
+3
+4t
+(C)
+3
+2t
+(D)
+3
+4
+95.
+The value of c in Rolle’s theorem for the function f (x) = x3 – 3x in the interval
+[0,
+3 ] is
+(A) 1
+               (B)  – 1
+
+116    MATHEMATICS
+(C)
+3
+2
+(D)
+1
+3
+96.
+For the function f (x) = x + 1
+x , x ∈ [1, 3], the value of c for mean value theorem is
+(A) 1
+                 (B)
+3
+         (C)  2
+                         (D) none of these
+Fill in the blanks in each of the Exercises 97 to 101:
+97.
+An example of a function which is continuous everywhere but fails to be
+differentiable exactly at  two points is __________ .
+98.
+Derivative of x2 w.r.t. x3 is _________.
+99.
+If f (x) = |cosx|, then f ′ 4
+π
+
+
+
+
+
+ = _______ .
+100. If f (x) = |cosx – sinx | , then f ′
+3
+π
+
+
+
+
+
+ = _______.
+101. For the curve
+1
+x
+y
++
+= ,
+1 1
+at
+,
+4 4
+dy
+dx
+
+
+
+
+
+ is __________.
+State True or False for the statements in each of the Exercises 102 to 106.
+102. Rolle’s theorem is applicable for the function f (x) = |x – 1| in [0, 2].
+103. If f is continuous on its domain D, then | f | is also continuous on D.
+104. The composition of two continuous function is a continuous function.
+105. Trigonometric and inverse - trigonometric functions are differentiable in their
+respective domain.
+106. If f  . g  is continuous at x = a, then f and g are separately continuous at x = a.

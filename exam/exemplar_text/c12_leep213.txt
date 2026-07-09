@@ -1,0 +1,2139 @@
+13.1
+Overview
+13.1.1 Conditional Probability
+If E and F are two events associated with the same sample space of a random
+experiment, then the conditional probability of the event E under the condition that the
+event F has occurred, written as P (E | F), is given by
+P(E
+F)
+P(E | F)
+,
+P(F)
+0
+P(F)
+∩
+=
+≠
+13.1.2 Properties of Conditional Probability
+Let  E and F be events associated with the sample space S of an experiment. Then:
+(i) P (S | F) = P (F | F) = 1
+(ii) P [(A ∪ B) | F] = P (A | F) + P (B | F) – P [(A ∩ B | F)],
+     where A and B are any two events associated with S.
+(iii) P (E′ | F) = 1 – P (E | F)
+13.1.3 Multiplication Theorem on Probability
+Let  E and F be two events associated with a sample space of an experiment. Then
+   P (E ∩ F) = P (E) P (F | E), P (E) ≠ 0
+= P (F) P (E | F), P (F) ≠ 0
+If E, F and G are three events associated with a sample space, then
+   P (E ∩ F ∩ G) = P (E) P (F | E) P (G | E ∩ F)
+Chapter 13
+PROBABILITY
+
+PROBABILITY    259
+13.1.4 Independent Events
+Let  E and F be two events associated with a sample space S. If the probability of
+occurrence of one of them is not affected by the occurrence of the other, then we say
+that the two events are independent. Thus, two events E and F will be independent, if
+(a)
+P (F | E) = P (F), provided P (E) ≠ 0
+(b)
+P (E | F) = P (E), provided P (F) ≠ 0
+Using the multiplication theorem on probability, we have
+(c)
+P (E ∩ F) = P (E) P (F)
+Three events A, B and C are said to be mutually independent if all the following
+conditions hold:
+P (A ∩ B) = P (A) P (B)
+P (A ∩ C) = P (A) P (C)
+P (B ∩ C) = P (B) P (C)
+and
+P (A ∩ B ∩ C) = P (A) P (B) P (C)
+13.1.5 Partition of a Sample Space
+A set of events E1, E2,...., En is said to represent a partition of a sample space S if
+(a)
+Ei ∩ Ej = φ, i ≠j; i, j = 1, 2, 3,......, n
+(b)
+Ei ∪ E2∪ ... ∪ En = S, and
+(c)
+Each Ei ≠ φ, i. e, P (Ei) > 0 for all i = 1, 2, ..., n
+13.1.6 Theorem of Total Probability
+Let {E1, E, ..., En} be a partition of the sample space S. Let A be any event associated
+with S, then
+P (A) =
+1
+P(E )P(A | E )
+n
+j
+j
+j=∑
+
+260    MATHEMATICS
+13.1.7 Bayes’ Theorem
+If E1, E2,..., En are mutually exclusive and exhaustive events associated with a sample
+space, and A is any event of non zero probability, then
+1
+P(E )P(A | E )
+P(E | A)
+P(E )P(A | E )
+i
+i
+i
+n
+i
+i
+i=
+=
+∑
+13.1.8 Random Variable and its Probability Distribution
+A random variable is a real valued function whose domain is the sample space of a
+random experiment.
+      The probability distribution of a random variable X is the system of numbers
+X      :         x1
+     x2
+...
+xn
+P(X) :         p1
+     p2
+...
+p n
+where pi > 0, i =1, 2,..., n,
+1
+ = 1
+n
+i
+i
+p
+=∑
+.
+13.1.9 Mean and Variance of a Random Variable
+Let X be a random variable assuming values x1, x2,...., xn with probabilities
+p1, p2, ..., pn, respectively such that pi ≥ 0,
+1
+ = 1
+n
+i
+i
+p
+=∑
+. Mean of X, denoted by µ [or
+expected value of X denoted by E (X)] is defined as
+1
+μ = E (X)=
+n
+i
+i
+i
+x p
+=∑
+and variance, denoted by σ2, is defined as
+2
+2
+2
+2
+i
+i
+1
+1
+ = 
+(
+ – ) 
+ = 
+ 
+ –
+n
+n
+i
+i
+i
+i
+x
+p
+x p
+
+
+
+=
+=
+∑
+∑
+
+PROBABILITY    261
+or equivalently
+σ2 = E (X – )2
+Standard deviation of the random variable X is defined as
+2
+i
+1
+ = variance (X) = 
+( – )
+n
+i
+i
+x
+p
+
+
+=∑
+13.1.10 Bernoulli Trials
+Trials of a random experiment are called Bernoulli trials, if they satisfy the following
+conditions:
+(i)
+There should be a finite number of trials
+(ii)
+The trials should be independent
+(iii)
+Each trial has exactly two outcomes: success or failure
+(iv)
+The probability of success (or failure) remains the same in each trial.
+13.1.11 Binomial Distribution
+A random variable X taking values 0, 1, 2, ..., n is said to have a binomial distribution
+with parameters n and p, if its probability distibution is given by
+P (X = r) = ncr pr qn–r,
+where q = 1 – p and r = 0, 1, 2, ..., n.
+13.2 Solved Examples
+Short Answer (S. A.)
+E
+x
+a
+m
+p
+l
+e
+ 
+1 A and B are two candidates seeking admission in a college. The probability
+that A is selected is 0.7 and the probability that exactly one of them is selected is 0.6.
+Find the probability that B is selected.
+Solution Let p be the probability that B gets selected.
+P (Exactly one of A, B is selected) = 0.6 (given)
+⇒
+P (A is selected, B is not selected; B is selected, A is not selected) = 0.6
+⇒
+P (A∩B′) + P (A′∩B) = 0.6
+
+262    MATHEMATICS
+⇒
+P (A) P (B′) + P (A′) P (B) = 0.6
+⇒
+(0.7) (1 – p) + (0.3) p = 0.6
+⇒
+p  = 0.25
+Thus the probability that B gets selected is 0.25.
+Example 2 The probability of  simultaneous occurrence of at least one of  two events
+A and B is p. If the probability that exactly one of A, B occurs is q, then prove that
+P (A′) + P (B′) = 2 – 2p + q.
+Solution Since P (exactly one of A, B occurs) = q (given), we get
+P (A∪B) – P ( A∩B) = q
+⇒
+p – P (A∩B) = q
+⇒
+P (A∩B) = p – q
+⇒
+1 – P (A′∪B′) = p – q
+⇒
+P (A′∪B′) = 1 – p + q
+⇒     P (A′) + P (B′) – P (A′∩B′) = 1 – p + q
+⇒
+P (A′) + P (B′) = (1 – p + q) + P (A′ ∩ B′)
+       = (1 – p + q) + (1 – P (A ∪B))
+       = (1 – p + q) + (1 – p)
+       = 2 – 2p + q.
+Example 3  10% of the bulbs produced in a factory are of red colour and 2% are red
+and defective. If one bulb is picked up at random, determine the probability of its being
+defective if it is red.
+Solution Let A and B be the events that the bulb is red and defective, respectively.
+10
+1
+P (A) = 
+ =
+100
+10,
+2
+1
+P (A
+B) = 
+ =
+100
+50
+∩
+
+PROBABILITY    263
+P (A
+B)
+1
+10
+1
+P (B | A) = 
+ =
+P (A)
+50
+1
+5
+∩
+×
+=
+Thus the probability of the picked up bulb of its being defective, if it is red, is 1
+5 .
+Example 4 Two dice are thrown together. Let A be the event ‘getting 6 on the first
+die’ and B be the event ‘getting 2 on the second die’. Are the events A and B
+independent?
+Solution:
+A = {(6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)}
+B = {(1, 2), (2, 2), (3, 2), (4, 2), (5, 2), (6, 2)}
+A ∩ B = {(6, 2)}
+6
+1
+P(A)
+36
+6
+=
+=
+,
+1
+P(B)
+6
+=
+,
+1
+P(A
+B)
+36
+∩
+=
+Events A and B will be independent if
+P (A ∩ B) = P (A) P (B)
+i.e.,
+(
+)
+( ) ( )
+1
+1
+1
+1
+LHS=P A
+B
+, RHS = P A P B
+36
+6
+6
+36
+∩
+=
+=
+×
+=
+Hence, A and B are independent.
+Example 5 A committee of 4 students is selected at random from a group consisting 8
+boys and 4 girls. Given that there is at least one girl on the committee, calculate the
+probability that there are exactly 2 girls on the committee.
+Solution Let A denote the event that at least one girl will be chosen, and B the event
+that exactly 2 girls will be chosen. We require P (B | A).
+SinceA denotes the event that at least one girl will be chosen, A′ denotes that no girl
+is chosen, i.e., 4 boys are chosen. Then
+8
+4
+12
+4
+C
+70
+14
+P(A )
+C
+495
+99
+′ =
+=
+=
+
+264    MATHEMATICS
+14
+85
+P(A) 1– 99
+99
+⇒
+=
+=
+Now    P (A ∩ B) = P (2 boys and 2 girls) =
+8
+4
+2
+2
+12
+4
+C . C
+C
+6 28
+56
+495
+165
+×
+=
+=
+Thus P (B | A)
+P(A 
+ B)
+56
+99
+168
+P(A)
+165 85
+425
+∩
+=
+=
+×
+=
+Example 6 Three machines E1, E2, E3 in a certain factory produce 50%, 25% and
+25%, respectively, of the total daily output of electric tubes. It is known that 4% of the
+tubes produced one each of machines E1 and E2 are defective, and that 5% of those
+produced on E3 are defective. If one tube is picked up at random from a day’s production,
+calculate the probability that it is defective.
+Solution: Let D be the event that the picked up tube is defective
+Let A1, A2 and A3be the events that the tube is produced on machines E1, E2 and E3,
+respectively .
+P (D) = P (A1) P (D | A1) + P (A2) P (D | A2) + P (A3) P (D | A3)       (1)
+P (A1) = 50
+100 = 1
+2 , P (A2) = 1
+4 , P (A3) = 1
+4
+Also
+P (D | A1) = P (D | A2) =
+4
+100 = 1
+25
+P (D | A3) =
+5
+100 = 1
+20 .
+Putting these values in (1), we get
+P (D) = 1
+2 × 1
+25 + 1
+4 ×
+1
+25 + 1
+4 × 1
+20
+    = 1
+50 +
+1
+100 + 1
+80 = 17
+400 = .0425
+
+PROBABILITY    265
+Example 7 Find the probability that in 10 throws of a fair die a score which is a
+multiple of 3 will be obtained in at least 8 of the throws.
+Solution Here success is a score which is a multiple of 3 i.e., 3 or 6.
+Therefore,
+p (3 or 6) = 2
+1
+6
+3
+=
+The probability of r successes in 10 throws is given by
+P (r) = 10Cr
+10–
+1
+2
+3
+3
+r
+r
+
+
+
+
+
+
+Now
+P (at least 8 successes) = P (8) + P (9) + P (10)
+8
+2
+9
+1
+10
+10
+10
+10
+8
+9
+10
+1
+2
+1
+2
+1
+C
+C
+C
+3
+3
+3
+3
+3
+
+
+
+
+
+
+
+
+=
++
++
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+          =
+10
+1
+3
+[45 × 4 + 10 × 2 + 1]  =
+10
+201
+3
+.
+Example 8 A discrete random variable X has the following probability distribution:
+X        1    2    3       4
+5        6     7
+P (X) C   2C 2C   3C   C2
+2C2   7C2 + C
+Find the value of C. Also find the mean of the distribution.
+Solution
+Since Σ pi = 1, we have
+C + 2C + 2C + 3C + C2 + 2C2 + 7C2 + C = 1
+i.e.,
+10C2 + 9C – 1 = 0
+i.e.
+(10C – 1) (C + 1) = 0
+⇒
+C = 1
+10 ,
+C = –1
+Therefore, the permissible value of C = 1
+10 (Why?)
+
+266    MATHEMATICS
+Mean =
+1
+n
+i
+i
+i
+x p
+=∑
+ =
+7
+1
+i
+i
+i
+x p
+=∑
+2
+2
+2
+1
+2
+2
+3
+1
+1
+1
+1
+1
+2
+3
+4
+5
+6
+2
+7 7
+10
+10
+10
+10
+10
+10
+10
+10
+= ×
++ ×
++ ×
++ ×
++
++ ×
++
++
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+1
+4
+6
+12
+5
+12
+49
+7
+10
+10
+10
+10
+100
+100
+100
+10
+=
++
++
++
++
++
++
++
+           = 3.66.
+Long  Answer (L.A.)
+Example 9 Four balls are to be drawn without replacement from a box containing
+8 red and 4 white balls. If X denotes the number of red ball drawn, find the probability
+distribution of X.
+Solution Since 4 balls have to be drawn, therefore, X can take the values 0, 1, 2, 3, 4.
+P (X = 0) = P (no red ball) = P (4 white balls)
+4
+4
+1 2
+4
+C
+1
+C
+4 9 5
+=
+=
+P (X = 1) = P (1 red ball and 3 white balls)
+8
+4
+1
+3
+12
+4
+C
+C
+32
+C
+495
+×
+=
+=
+P (X = 2) = P (2 red balls and 2 white balls)
+8
+4
+2
+2
+12
+4
+C
+C
+168
+C
+495
+×
+=
+=
+P (X = 3) = P (3 red balls and 1 white ball)
+8
+4
+3
+1
+12
+4
+C
+C
+224
+C
+495
+×
+=
+=
+
+PROBABILITY    267
+P (X = 4) = P (4 red balls)
+8
+4
+1 2
+4
+C
+7 0
+C
+4 9 5
+=
+=
+.
+Thus the following is the required probability distribution of X
+X
+  0
+  1
+  2
+  3
+  4
+P (X)
+1
+495
+32
+495
+168
+495
+224
+495
+70
+495
+Example 10 Determine variance and standard deviation of the number of heads in
+three tosses of a coin.
+Solution Let X denote the number of heads tossed. So, X can take the values 0, 1, 2,
+3. When a coin is tossed three times, we get
+Sample space S = {HHH, HHT, HTH, HTT, THH, THT, TTH, TTT}
+P (X = 0) = P (no head) = P (TTT) = 1
+8
+P (X = 1) = P (one head) = P (HTT, THT, TTH) = 3
+8
+P (X = 2) = P (two heads) = P (HHT, HTH, THH) = 3
+8
+P (X = 3) = P (three heads) = P (HHH) = 1
+8
+Thus the probability distribution of X is:
+X
+0
+1
+2
+3
+P (X)
+1
+8
+3
+8
+3
+8
+1
+8
+Variance of X = σ2 = Σ x2
+i pi – µ2,
+(1)
+where µ is the mean of X given by
+µ = Σ xi pi =
+1
+3
+3
+1
+0
+1
+2
+3
+8
+8
+8
+8
+×
++ ×
++
+×
++
+×
+
+268    MATHEMATICS
+      = 3
+2
+(2)
+Now
+Σ x2
+i pi =
+2
+2
+2
+2
+1
+3
+3
+1
+0
+1
+2
+3
+3
+8
+8
+8
+8
+×
++
+×
++
+×
++
+×
+=
+(3)
+From (1), (2) and (3), we get
+σ2 =
+2
+3
+3
+3– 2
+4
+=
+
+
+Standard deviation
+2
+3
+3
+4
+2
+
+=
+=
+=
+.
+Example 11 Refer to Example 6. Calculate the probability that the defective tube was
+produced on machine E1.
+Solution Now, we have to find P (A1/ D).
+P (A1 / D) =
+1
+1
+1
+P(A
+D)
+P(A )P(D / A )
+P(D)
+P(D)
+∩
+=
+=
+1
+1
+8
+2
+25
+17
+17
+400
+×
+=
+.
+Example 12 A car manufacturing factory has two plants, X and Y. Plant X manufactures
+70% of cars and plant Y manufactures 30%. 80% of the cars at plant X and 90% of the
+cars at plant Y are rated of standard quality. A car is chosen at random and is found to
+be of standard quality. What is the probability that it has come from plant X?
+Solution Let E be the event that the car is of standard quality. Let B1 and B2 be the
+events that the car is manufactured in plants X and Y,  respectively. Now
+P (B1) = 70
+7
+100
+10
+=
+, P (B2) = 30
+3
+100
+10
+=
+P (E | B1) = Probability that a standard quality car is manufactured in plant
+
+PROBABILITY    269
+= 80
+8
+100
+10
+=
+P (E | B2) = 90
+9
+100
+10
+=
+P (B1 | E) = Probability that a standard quality car has come from plant X
+1
+1
+1
+1
+2
+2
+P (B ) × P (E | B )
+P (B ) . P (E | B ) + P (B ) . P (E | B )
+=
+7
+8
+56
+10 10
+7
+8
+3
+9
+83
+10 10
+10 10
+×
+=
+=
+×
++
+×
+Hence the required probability is 56
+83 .
+Objective Type Questions
+Choose the correct answer from the given four options in each of the Examples 13 to 17.
+Example 13 Let A and B be two events. If P (A) = 0.2, P (B) = 0.4, P (A∪B) = 0.6,
+then P (A | B) is equal to
+(A)  0.8
+(B)  0.5
+(C)  0.3
+(D)  0
+Solution The correct answer is (D). From the given data P (A) + P (B) = P (A∪B).
+This shows that P (A∩B) = 0. Thus P (A | B) =
+P (A
+B)
+P (B)
+∩
+ = 0.
+Example 14 Let A and B be two events such that P (A) = 0.6, P (B) = 0.2, and
+P (A | B) = 0.5.
+Then P (A′ | B′) equals
+(A)
+1
+10
+(B)
+3
+10
+(C) 3
+8
+(D) 6
+7
+Solution The correct answer is (C). P (A∩B) = P (A | B) P (B)
+ = 0.5 × 0.2 = 0.1
+
+270    MATHEMATICS
+P (A′ | B′) =
+(
+)
+1– P A
+B
+P (A
+B )
+P[(A
+B )]
+P (B )
+P(B )
+1– P(B)
+∪
+′
+′
+′
+∩
+∪
+=
+=
+′
+′
+=
+1– P(A) – P(B)+P(A
+B)
+1– 0.2
+∩
+ = 3
+8 .
+Example 15 If A and B are independent events such that 0 < P (A) < 1 and
+0 < P (B) < 1, then which of the following is not correct?
+(A)  A and B are mutually exclusive
+(B)  A and B′ are independent
+(C)  A′ and B are independent
+(D)  A′ and B′ are independent
+Solution The correct answer is (A).
+Example 16 Let X be a discrete random variable. The probability distribution of X is
+given below:
+X        30     10
+       – 10
+P (X)
+1
+5
+3
+10
+1
+2
+Then E (X) is equal to
+(A) 6
+(B) 4
+(C) 3
+(D) – 5
+Solution The correct answer is (B).
+E (X) =
+1
+3
+1
+30
+10
+–10
+4
+5
+10
+2
+× +
+×
+×
+=
+.
+Example 17 Let X be a discrete random variable assuming values x1, x2, ..., xn with
+probabilities p1, p2, ..., pn, respectively. Then variance of X is given by
+(A) E (X2)
+(B)  E (X2) + E (X)
+(C) E (X2) – [E (X)]2
+(D)
+2
+2
+E (X ) – [E (X)]
+SolutionThe correct answer is (C).
+Fill in the blanks in Examples 18 and 19
+Example 18 If  A and B are independent events such that P (A) = p, P (B) = 2p and
+P (Exactly one of  A, B) = 5
+9 , then p = __________
+
+PROBABILITY    271
+Solution p = 1
+5
+,
+3 12
+(
+)(
+)
+(
+)
+2
+5
+1–
+2
+1– 2
+3 –4
+9
+p
+p
+p
+p
+p
+p
+
+
++
+=
+=
+
+
+
+
+Example 19 If  A and B′ are independent events then P (A′∪B) = 1 – ________
+Solution P (A′∪B) = 1 – P (A∩B′) = 1 – P (A) P (B′)
+(since A and B′ are independent).
+State whether each of the statement in Examples 20 to 22 is True or False
+Example 20 Let A and B be two independent events. Then P (A∩B) = P (A) + P (B)
+Solution False, because P (A∩B) = P (A) . P(B) when events A and B are independent.
+Example 21 Three events A, B and C are said to be independent if P (A∩B∩C) =
+P (A) P (B) P (C).
+Solution False. Reason is that A, B, C will be independent if they are pairwise
+independent and P (A∩B∩C) = P (A) P (B) P (C).
+Example 22 One of the condition of Bernoulli trials is that the trials are independent
+of each other.
+Solution:True.
+13.3 EXERCISE
+Short Answer (S.A.)
+1.
+For a loaded die, the probabilities of outcomes are given as under:
+P(1) = P(2) = 0.2, P(3) = P(5) = P(6) = 0.1 and P(4) = 0.3.
+The die is thrown two times. Let A and B be the events, ‘same number each
+time’, and ‘a total score is 10 or more’, respectively. Determine whether or not
+A and B are independent.
+2.
+Refer to Exercise 1 above. If the die were fair, determine whether or not the
+events A and B are independent.
+3.
+The probability that at least one of the two events A and B occurs is 0.6. If A and
+B occur simultaneously with probability 0.3, evaluate P( A ) + P( B ).
+4.
+A bag contains 5 red marbles and 3 black marbles. Three marbles are drawn one
+by one without replacement. What is the probability that at least one of the three
+marbles drawn be black, if the first marble is red?
+
+272    MATHEMATICS
+5.
+Two dice are thrown together and the total score is noted. The events E, F and
+G are ‘a total of 4’, ‘a total of 9 or more’, and ‘a total divisible by 5’, respectively.
+Calculate P(E), P(F) and P(G) and decide which pairs of events, if any, are
+independent.
+6.
+Explain why the experiment of tossing a coin three times is said to have binomial
+distribution.
+7.
+A and B are two events such that P(A) = 1
+2 , P(B) = 1
+3 and P(A ∩B)= 1
+4 .
+Find :
+(i) P(A|B)
+(ii) P(B|A)
+(iii) P(A'|B)
+(iv) P(A'|B')
+8.
+Three events A, B and C have probabilities 2
+5 , 1
+3 and 1
+2 ,  respectively. Given
+that P(A∩C) = 1
+5 and P(B∩C) = 1
+4 , find the values of P(C | B) and P(A'∩C').
+9.
+Let E1 and E2 be two independent events such that p(E1) = p1 and P(E2) = p2.
+Describe in words of the events whose probabilities are:
+(i) p1 p2
+(ii) (1–p1) p2
+(iii) 1–(1–p1)(1–p2)    (iv) p1 + p2 – 2p1p2
+10.
+A discrete random variable X has the probability distribution given as below:
+X
+0.5
+1
+1.5
+2
+P(X)
+k
+k 2
+2k2
+k
+(i)
+Find the value of k
+(ii)
+Determine the mean of the distribution.
+11.
+Prove that
+(i)
+P(A) = P(A ∩B) + P(A ∩B )
+(ii)
+P(A ∪B) = P(A ∩B) + P(A ∩B ) + P( A ∩B)
+12.
+If X is the number of tails in three tosses of a coin, determine the standard
+deviation of X.
+13.
+In a dice game, a player pays a stake of Re1 for each throw of a die. She
+receives Rs 5 if the die shows a 3, Rs 2 if the die shows a 1 or 6, and nothing
+
+PROBABILITY    273
+otherwise. What is the player’s expected profit per throw over a long series of
+throws?
+14.
+Three dice are thrown at the sametime. Find the probability of getting three
+two’s, if it is known that the sum of the numbers on the dice was six.
+15.
+Suppose 10,000 tickets are sold in a lottery each for Re 1. First prize is of
+Rs 3000 and the second prize is of Rs. 2000. There are three third prizes of Rs.
+500 each. If you buy one ticket, what is your expectation.
+16.
+A bag contains 4 white and 5 black balls. Another bag contains 9 white and 7
+black balls. A ball is transferred from the first bag to the second and then a ball
+is drawn at random from the second bag. Find the probability that the ball drawn
+is white.
+17.
+Bag I contains 3 black and 2 white balls, Bag II contains 2 black and 4 white
+balls. A bag and a ball is selected at random. Determine the probability of selecting
+a black ball.
+18.
+A box has 5 blue and 4 red balls. One ball is drawn at random and not replaced.
+Its colour is also not noted. Then another ball is drawn at random. What is the
+probability of second ball being blue?
+19.
+Four cards are successively drawn without replacement from a deck of 52 playing
+cards. What is the probability that all the four cards are  kings?
+20.
+A die is thrown 5 times. Find the probability that an odd number will come up
+exactly three times.
+21.
+Ten coins are tossed. What is the probability of getting at least 8 heads?
+22.
+The probability of a man hitting a target is 0.25. He shoots 7 times. What is the
+probability of his hitting at least twice?
+23.
+A lot of 100 watches is known to have 10 defective watches. If 8 watches are
+selected (one by one with replacement) at random, what is the probability that
+there will be at least one defective watch?
+
+274    MATHEMATICS
+24.
+Consider the probability distribution of a random variable X:
+X
+0
+1
+2
+3
+4
+P(X)
+0.1
+0.25
+0.3
+0.2
+0.15
+Calculate (i)
+X
+V
+2
+
+
+
+
+
+   (ii) Variance of X.
+25.
+The probability distribution of a random variable X is given below:
+X
+0
+1
+2
+3
+P(X)
+k
+2
+k
+4
+k
+8
+k
+(i)
+Determine the value of k.
+(ii)
+Determine P(X ≤ 2) and P(X > 2)
+(iii)
+Find P(X ≤ 2) + P (X > 2).
+26.
+For the following probability distribution determine standard deviation of the
+random variable X.
+X
+2
+3
+4
+P(X)
+0.2
+0.5
+0.3
+27.
+A biased die is such that P(4) = 1
+10 and other scores being equally likely. The die
+is tossed twice. If X is the ‘number of fours seen’, find the variance of the
+random variable X.
+28.
+A die is thrown three times. Let X be ‘the number of twos seen’. Find the
+expectation of X.
+29.
+Two biased dice are thrown together. For the first die P(6) = 1
+2 , the other scores
+being equally likely while for the second die, P(1) = 2
+5 and the other scores are
+
+PROBABILITY    275
+equally likely. Find the probability distribution of ‘the number of ones seen’.
+30.
+Two probability distributions of the discrete random variable X and Y are given
+below.
+X         0         1          2  3
+Y           0         1     2
+3
+P(X)
+1
+5
+2
+5
+1
+5
+1
+5
+P(Y)
+1
+5
+3
+10
+2
+5
+1
+10
+Prove that E(Y2) = 2 E(X).
+31.
+A factory produces bulbs. The probability that any one bulb is defective is 1
+50
+and they are packed in boxes of 10. From a single box, find the probability
+that
+(i) none of the bulbs is defective
+(ii) exactly two bulbs are defective
+(iii) more than 8 bulbs work properly
+32.
+Suppose you have two coins which appear identical in your pocket. You know
+that one is fair and one is 2-headed. If you take one out, toss it and get a head,
+what is the probability that it was a fair coin?
+33.
+Suppose that 6% of the people with blood group O are left handed and 10% of
+those with other blood groups are left handed 30% of the people have blood
+group O. If a left handed person is selected at random, what is the probability
+that he/she will have blood group O?
+34.
+Two natural numbers r, s are drawn one at a time, without replacement from
+the set S={
+}
+1, 2, 3, ...., n
+. Find P[
+]
+|
+r
+p s
+p
+≤
+≤
+, where p∈S.
+35.
+Find the probability distribution of the maximum of the two scores obtained
+when a die is thrown twice. Determine also the mean of the distribution.
+36.
+The random variable X can take only the values 0, 1, 2. Given that P(X = 0) =
+P (X = 1) = p and that E(X2) = E[X], find the value of p.
+
+276    MATHEMATICS
+37.
+Find the variance of the distribution:
+x
+0
+1
+2
+3
+4
+5
+P(x)
+1
+6
+5
+18
+2
+9
+1
+6
+1
+9
+1
+18
+38.
+A and B throw a pair of dice alternately. A wins the game if he gets a total of
+6 and B wins if she gets a total of 7. It A starts the game, find the probability of
+winning the game by A in third throw of the pair of dice.
+39.
+Two dice are tossed. Find whether the following two events A and B are
+independent:
+A = {
+}
+( , ) : + =11
+x y
+x y
+ B = {
+}
+( , ) :  
+5
+x y
+x ≠
+where (x, y) denotes a typical sample point.
+40.
+An urn contains m white and n black balls. A ball is drawn at random and is put
+back into the urn along with k additional balls of the same colour as that of the
+ball drawn. A ball is again drawn at random. Show that the probability of
+drawing a white ball now does not depend on k.
+Long Answer (L.A.)
+41.
+Three bags contain a number of red and white balls as follows:
+Bag 1 : 3 red balls, Bag 2 : 2 red balls and 1 white ball
+Bag 3 : 3 white balls.
+The probability that bag i will be chosen and a ball is selected from it is 6
+i ,
+i = 1, 2, 3. What is the probability that
+(i) a red ball will be selected? (ii) a white ball is selected?
+42.
+Refer to Question 41 above. If a white ball is selected, what is the probability
+that it came from
+(i)
+Bag 2
+(ii)
+Bag 3
+43.
+A shopkeeper sells three types of flower seeds A1, A2 and A3. They are sold as
+a mixture where the proportions are 4:4:2 respectively. The germination rates
+of the three types of seeds are 45%, 60% and 35%. Calculate the probability
+(i)   of a randomly chosen seed to germinate
+
+PROBABILITY    277
+(ii)  that it will not germinate given that the seed is of type  A3,
+(iii) that it is of the type A2 given that a randomly chosen seed does not germinate.
+44.
+A letter is known to have come either from TATA NAGAR or from
+CALCUTTA. On the envelope, just two consecutive letter TA are visible. What
+is the probability that the letter came from TATA NAGAR.
+45.
+There are two bags, one of which contains 3 black and 4 white balls while the
+other contains 4 black and 3 white balls. A die is thrown. If it shows up 1 or 3,
+a ball is taken from the Ist bag; but it shows up any other number, a ball is
+chosen from the second bag. Find the probability of choosing a black ball.
+46.
+There are three urns containing 2 white and 3 black balls, 3 white and 2 black
+balls, and 4 white and 1 black balls, respectively. There is an equal probability
+of each urn being chosen. A ball is drawn at random from the chosen urn and it
+is found to be white. Find the probability that the ball drawn was from the
+second urn.
+47.
+By examining the chest X ray, the probability that TB is detected when a person
+is actually suffering is 0.99. The probability of an healthy person diagnosed  to
+have TB is 0.001. In a certain city, 1 in 1000 people suffers from TB. A person
+is selected at random and is diagnosed to have TB. What is the probability that
+he actually has TB?
+48.
+An item is manufactured by three machines A, B and C. Out of the total number
+of items manufactured during a specified period, 50% are manufactured on A,
+30% on B and 20% on C. 2% of the items produced on A and 2% of items
+produced on B  are defective, and 3% of these produced on C are defective. All
+the items are stored at one godown. One item is drawn at random and is found
+to be defective. What is the probability that it was manufactured on
+machine A?
+49.
+Let X be a discrete random variable whose probability distribution is defined as
+follows:
+(
+1)for
+1,2,3,4
+(X
+)
+2
+for
+5,6,7
+0
+otherwise
+k x
+x
+P
+x
+kx
+x
++
+=
+
+
+=
+=
+=
+
+
+
+278    MATHEMATICS
+where k is a constant. Calculate
+(i) the value of k
+(ii) E (X)
+(iii)
+Standard deviation of X.
+50.
+The probability distribution of  a discrete random variable X is given as under:
+  X
+1
+2
+4
+2A
+3A
+5A
+P(X)
+1
+2
+1
+5
+3
+25
+1
+10
+1
+25
+1
+25
+Calculate :
+(i)  The value of A if E(X) = 2.94
+(ii) Variance of X.
+51.
+The probability distribution of  a random variable x is given as under:
+P( X = x )
+=
+2 for
+1,2,3
+2
+for
+4,5,6
+0
+otherwise
+kx
+x
+kx
+x
+
+=
+
+=
+
+
+where k is a constant. Calculate
+(i)  E(X)
+(ii)  E (3X2)
+(iii)
+P(X ≥ 4)
+52.
+A bag contains (2n + 1) coins. It is known that n of these coins have a head on
+both sides where as the rest of the coins are fair. A coin is picked up at random
+from the bag and is tossed. If the probability that the toss results in a head is
+31
+42 , determine the value of n.
+53.
+Two cards are drawn successively without replacement from a well shuffled
+deck of cards. Find the mean and standard variation of the random variable X
+where X is the number of aces.
+54.
+A die is tossed twice. A ‘success’ is getting an even number on a toss. Find the
+variance of the number of successes.
+55.
+There are 5 cards numbered 1 to 5, one number on one card. Two cards are
+drawn at random without replacement. Let X denote the sum of the numbers on
+two cards drawn. Find the mean and variance of X.
+
+PROBABILITY    279
+Objective Type Questions
+Choose the correct answer from the given four options in each of the exercises from
+56 to 82.
+56.
+If P(A) = 4
+5 , and P(A ∩B) = 7
+10 , then P(B | A) is equal to
+(A) 1
+10
+(B) 1
+8
+(C) 7
+8
+(D) 17
+20
+57.
+If P(A ∩B) =
+7
+10 and P(B) = 17
+20 , then P (A | B) equals
+(A) 14
+17
+(B) 17
+20
+(C) 7
+8
+(D)
+1
+8
+58.
+If P(A) = 3
+10 , P (B) = 2
+5 and P(A∪B) = 3
+5 , then P (B | A)  + P (A | B) equals
+(A) 1
+4
+(B) 1
+3
+(C) 5
+12
+(D)
+7
+2
+59.
+If P(A) = 2
+5 , P(B) = 3
+10 and P (A ∩B) = 1
+5 , then P(A | B ).P(B'| A ')
+′
+′
+is equal
+to
+(A)
+5
+6
+(B) 5
+7
+(C) 25
+42
+(D)
+1
+60.
+If A and B are two events such that P(A) = 1
+2 , P(B) = 1
+3 , P(A/B)= 1
+4 , then
+P(A
+B )
+′
+′
+∩
+ equals
+(A)
+1
+12
+(B) 3
+4
+(C) 1
+4
+(D)
+3
+16
+
+280    MATHEMATICS
+61.
+If P(A) = 0.4, P(B) = 0.8 and P(B | A) = 0.6, then P(A ∪B) is equal to
+(A) 0.24
+(B) 0.3 (C) 0.48
+(D)
+0.96
+62.
+If A and B are two events and A ≠φ, B ≠φ, then
+(A)
+P(A | B) = P(A).P(B)        (B) P(A | B) =
+P(A
+B)
+P(B)
+∩
+(C)
+P(A | B).P(B | A)=1
+(D)
+P(A | B) = P(A) | P(B)
+63.
+A and B are events such that P(A) = 0.4, P(B) = 0.3 and P(A ∪B) = 0.5.
+Then P (B
+A)
+∩
+′
+equals
+(A) 2
+3
+(B) 1
+2
+(C) 3
+10
+(D) 1
+5
+64.
+You are given that A and B are two events such that P(B)= 3
+5 , P(A | B) = 1
+2 and
+P(A ∪B) = 4
+5 , then P(A) equals
+(A) 3
+10
+(B) 1
+5
+(C) 1
+2
+(D) 3
+5
+65.
+In Exercise 64 above, P(B | A′ ) is equal to
+(A) 1
+5
+(B) 3
+10
+(C) 1
+2
+(D) 3
+5
+66.
+If P(B) = 3
+5 , P(A | B) = 1
+2 and P(A∪B) = 4
+5 , then P(A∪B)′ + P( A′ ∪B) =
+(A) 1
+5
+(B) 4
+5
+(C) 1
+2
+(D) 1
+
+PROBABILITY    281
+67.
+Let P(A) = 7
+13 , P(B) = 9
+13 and P(A ∩B) = 4
+13 . Then P( A′ | B) is equal to
+(A) 6
+13
+(B) 4
+13
+(C) 4
+9
+(D) 5
+9
+68.
+If A and B are such events that P(A) > 0 and P(B) ≠1, then P( A′ | B′ )
+equals.
+(A)
+1 – P(A | B)
+(B) 1– P( A′ | B)
+(C)
+1–P(A
+B)
+P(B')
+∪
+(D) P( A′ ) | P( B′ )
+69.
+If A and B are two independent events with P(A) = 3
+5 and P(B) = 4
+9 , then
+P( A′ ∩B′ ) equals
+(A) 4
+15
+(B) 8
+45
+(C) 1
+3
+(D) 2
+9
+70.
+If two events are independent, then
+(A)
+they must be mutually exclusive
+(B)
+the sum of their probabilities must be equal to 1
+(C)
+(A) and (B) both are correct
+(D)
+None of the above is correct
+71.
+Let A and B be two events such that P(A) = 3
+8 , P(B) = 5
+8 and P(A ∪B) = 3
+4 .
+Then P(A | B).P( A′ | B) is equal to
+(A) 2
+5
+(B) 3
+8
+(C) 3
+20
+(D) 6
+25
+72.
+If the events A and B are independent, then P(A ∩B) is equal to
+
+282    MATHEMATICS
+(A)
+P (A) + P (B)
+(B) P(A) – P(B)
+(C)
+P (A) . P(B)
+(D) P(A) | P(B)
+73.
+Two events E and F are independent. If P(E) = 0.3, P(E ∪F) = 0.5, then
+P(E | F)–P(F | E) equals
+(A) 2
+7
+(B) 3
+35
+(C) 1
+70
+ (D) 1
+7
+74.
+A bag contains 5 red and 3 blue balls. If 3 balls are drawn at random without
+replacement the probability of getting exactly one red ball is
+(A) 45
+196
+(B) 135
+392
+(C) 15
+56
+(D) 15
+29
+75.
+Refer to Question 74 above. The probability that exactly two of the three balls
+were red, the first ball being red, is
+(A) 1
+3
+(B) 4
+7
+(C) 15
+28
+(D)
+5
+28
+76.
+Three persons, A, B and C, fire at a target in turn, starting with A. Their probability
+of hitting the target are 0.4, 0.3 and 0.2 respectively. The probability of two hits
+is
+(A) 0.024
+(B) 0.188
+(C) 0.336
+(D) 0.452
+77.
+Assume that in a family, each child is equally likely to be a boy or a girl. A family
+with three children is chosen at random. The probability that the eldest child is a
+girl given that the family has at least one girl is
+(A) 1
+2
+(B) 1
+3
+(C) 2
+3
+(D) 4
+7
+78.
+A die is thrown and a card is selected at random from a deck of 52 playing cards.
+The probability of getting an even number on the die and a spade card is
+(A) 1
+2
+(B) 1
+4
+(C) 1
+8
+(D) 3
+4
+
+PROBABILITY    283
+79.
+A box contains 3 orange balls, 3 green balls and 2 blue balls. Three balls are
+drawn at random from the box without replacement. The probability of drawing
+2 green balls and one blue ball is
+(A) 3
+28
+(B) 2
+21
+(C) 1
+28
+(D) 167
+168
+80.
+A flashlight has 8 batteries out of which 3 are dead. If two batteries are selected
+without replacement and tested, the probability that both are dead is
+(A) 33
+56
+(B) 9
+64
+(C) 1
+14
+(D) 3
+28
+81.
+Eight coins are tossed together. The probability of getting exactly 3 heads is
+(A)
+1
+256
+(B) 7
+32
+(C) 5
+32
+(D) 3
+32
+82.
+Two dice are thrown. If it is known that the sum of numbers on the dice was less
+than 6, the probability of getting a sum 3, is
+(A) 1
+18
+(B) 5
+18
+(C) 1
+5
+(D) 2
+5
+83.
+Which one is not a requirement of a binomial distribution?
+(A)  There are 2 outcomes for each trial
+(B)  There is a fixed number of trials
+(C)  The outcomes must be dependent on each other
+(D)  The probability of success must be the same for all the trials
+84.
+Two cards are drawn from a well shuffled deck of 52 playing cards with
+replacement. The probability, that both cards are queens, is
+(A) 1
+13 × 1
+13
+(B) 1
+13 + 1
+13
+(C) 1
+13 × 1
+17
+(D) 1
+13 × 4
+51
+85.
+The probability of guessing correctly at least 8 out of 10 answers on a true-false
+type examination is
+
+284    MATHEMATICS
+(A) 7
+64
+(B)
+7
+128
+(C)
+45
+1024
+(D) 7
+41
+86.
+The probability that a person is not a swimmer is 0.3. The probability that out of
+5 persons 4 are swimmers is
+(A) 5C4 (0.7)4 (0.3)
+(B) 5C1 (0.7) (0.3)4
+(C) 5C4 (0.7) (0.3)4
+(D) (0.7)4 (0.3)
+87.
+The probability distribution of a discrete random variable X is given below:
+X
+2
+3
+4
+5
+P(X)
+5
+k
+7
+k
+9
+k
+11
+k
+The value of k is
+(A) 8
+(B) 16
+(C) 32
+(D) 48
+88.
+For the following probability distribution:
+X
+– 4
+–3
+–2
+–1
+0
+P(X)
+0.1
+0.2
+0.3
+0.2
+0.2
+E(X) is equal to :
+(A) 0
+(B) –1
+(C) –2
+(D) –1.8
+89.
+For the following probability distribution
+X
+1
+2
+3
+4
+P (X)
+1
+10
+1
+5
+3
+10
+2
+5
+E(X2) is equal to
+(A) 3
+(B) 5
+(C) 7
+(D) 10
+90.
+Suppose a random variable X follows the binomial distribution with parametersn
+and p, where 0 < p < 1. If P(x = r) / P(x = n–r) is independent of n and r, then
+p equals
+
+PROBABILITY    285
+(A) 1
+2
+(B) 1
+3
+(C) 1
+5
+(D) 1
+7
+91.
+In a college, 30% students fail in physics, 25% fail in mathematics and 10% fail
+in both. One student is chosen at random. The probability that she fails in physics
+if she has failed in mathematics is
+(A) 1
+10
+(B) 2
+5
+(C) 9
+20
+(D) 1
+3
+92.
+A and B are two students. Their chances of solving a problem correctly are 1
+3
+and 1
+4 , respectively. If the probability of their making a common error is, 1
+20
+and they obtain the same answer, then the probability of their answer to be
+correct is
+(A) 1
+12
+(B) 1
+40
+(C) 13
+120
+(D) 10
+13
+93.
+A box has 100 pens of which 10 are defective. What is the probability that out of
+a sample of 5 pens drawn one by one with replacement at most one is defective?
+(A)
+5
+9
+10
+
+
+
+
+
+
+(B)
+4
+1
+9
+2 10
+
+
+
+
+
+
+(C)
+5
+1
+9
+2 10
+
+
+
+
+
+
+(D)
+5
+4
+9
+1
+9
+10
+2 10
+
+
+
+
++
+
+
+
+
+
+
+
+
+State True or False for the statements in each of the Exercises 94 to 103.
+94.
+Let P(A) > 0 and P(B) > 0. Then A and B can be both mutually exclusive and
+independent.
+95.
+If A and B are independent events, then A′ and B′ are also independent.
+96.
+If A and B are mutually exclusive events, then they will be independent also.
+97.
+Two independent events are always mutually exclusive.
+98.
+If A and B are two independent events then P(A and B) = P(A).P(B).
+
+286    MATHEMATICS
+99.
+Another name for the mean of a probability distribution is expected value.
+100. If A and B′ are independent events, then P(A' ∪B) = 1 – P (A) P(B')
+101. If A and B are independent, then
+P (exactly one of A, B occurs) =
+( )
+(
+)
+P(A)P(B )+P B P A
+′
+′
+102. If A and B are two events such that P(A) > 0 and P(A) + P(B) >1, then
+P(B | A) ≥
+P(B )
+1
+P(A)
+′
+−
+103. If A, B and C are three independent events such that P(A) = P(B) = P(C) =
+p, then
+P (At least two of A, B, C occur) =
+2
+3
+3
+2
+p
+p
+−
+Fill in the blanks in each of the following questions:
+104. If A and B are two events such that
+P (A | B) = p, P(A) = p, P(B) = 1
+3
+and
+P(A ∪B)= 5
+9 , then p = _____
+105. If A and B are such that
+P(A'∪B') = 2
+3 and P(A ∪B)= 5
+9 ,
+then P(A') + P(B') =   ..................
+106. If X follows binomial distribution with parameters n = 5, p and
+P (X = 2) = 9, P (X = 3), then p = ___________
+107. Let X be a random variable taking values x1, x2,..., xn with probabilities
+p1, p2, ..., pn, respectively. Then var (X) = ________
+108. Let A and B be two events. If P(A | B) = P(A), then A is ___________ of B.
