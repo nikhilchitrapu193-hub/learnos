@@ -274,3 +274,48 @@ export async function getConceptsForGrade(
     }))
   } catch { return [] }
 }
+
+// ---------------------------------------------------------------------------
+// getApprovedTeachingEntry() - fetches a pre-authored, human-approved teaching
+// entry for a concept from the teaching library. Returns null if none exists.
+// Only entries that are human_approved AND in the current syllabus are served,
+// so students never receive draft, rejected, or deleted-syllabus content.
+// This is the serving path that lets the tutor use canonical pre-authored
+// explanations instead of generating from scratch through the AI cascade.
+// ---------------------------------------------------------------------------
+export type TeachingEntry = {
+  concept_id: string
+  canonical_name: string
+  hook: string | null
+  ncert_definition: string
+  ncert_span: string
+  ncert_source: string
+  plain_explanation: string
+  worked_example: string
+  common_mistake: string | null
+  why_it_matters: string | null
+}
+
+export async function getApprovedTeachingEntry(
+  conceptId: string,
+): Promise<TeachingEntry | null> {
+  try {
+    if (!conceptId) return null
+    const supabase = getSupabaseAdmin()
+    const { data } = await supabase
+      .from('concept_teaching_entries')
+      .select(
+        'concept_id, canonical_name, hook, ncert_definition, ncert_span, ncert_source, ' +
+          'plain_explanation, worked_example, common_mistake, why_it_matters',
+      )
+      .eq('concept_id', conceptId)
+      .eq('review_status', 'human_approved')
+      .eq('in_current_syllabus', true)
+      .order('version', { ascending: false })
+      .limit(1)
+      .maybeSingle()
+    return (data as unknown as TeachingEntry) ?? null
+  } catch {
+    return null
+  }
+}

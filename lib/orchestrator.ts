@@ -20,6 +20,7 @@ import { runQuizDifficultyAgent, QuizConfig } from './quiz-difficulty-agent'
 import { runStudyPlanAgent, studyPlanTodayContext, StudyPlan } from './study-plan-agent'
 import {
   findConcept,
+  getApprovedTeachingEntry,
   getTreatment,
   getPrerequisites,
   getClaims,
@@ -210,7 +211,8 @@ async function buildGenomeContext(topic: string, projectId: string, grade?: numb
     const concept = await findConcept(topic)
     if (!concept) return ''
 
-    const [treatment, { simple: prereqs, andGroups }, misconceptions, masteryRows] = await Promise.all([
+    const [teachingEntry, treatment, { simple: prereqs, andGroups }, misconceptions, masteryRows] = await Promise.all([
+      concept.concept_id ? getApprovedTeachingEntry(concept.concept_id) : Promise.resolve(null),
       getTreatment(concept.id, grade),
       getPrerequisites(concept.id),
       getMisconceptions(topic),
@@ -219,6 +221,26 @@ async function buildGenomeContext(topic: string, projectId: string, grade?: numb
 
     const claims = treatment ? await getClaims(treatment.id) : []
     const parts: string[] = []
+
+    // Serving path: if a human-approved teaching entry exists for this concept,
+    // inject it as the authoritative, pre-authored lesson. The tutor should
+    // teach FROM this canonical content rather than generating from scratch --
+    // this is what keeps explanations consistent across every AI provider and
+    // removes the per-question dependency on the cascade for core curriculum.
+    if (teachingEntry) {
+      const te = teachingEntry
+      const teLines = [
+        `CANONICAL LESSON (pre-authored and expert-approved -- teach directly from this; do not contradict or re-derive it):`,
+        te.hook ? `  Hook: ${te.hook}` : '',
+        `  NCERT definition: ${te.ncert_definition}`,
+        `  Verbatim source: "${te.ncert_span}" -- ${te.ncert_source}`,
+        `  Explanation: ${te.plain_explanation}`,
+        `  Worked example: ${te.worked_example}`,
+        te.common_mistake ? `  Common mistake to flag: ${te.common_mistake}` : '',
+        te.why_it_matters ? `  Why it matters: ${te.why_it_matters}` : '',
+      ].filter(Boolean)
+      parts.push(teLines.join('\n'))
+    }
 
     if (treatment?.definition) parts.push(`NCERT DEFINITION (Grade ${treatment.grade ?? grade ?? '?'}): ${treatment.definition}`)
 
