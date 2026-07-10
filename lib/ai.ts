@@ -22,6 +22,8 @@ let geminiRateLimitUntil = 0
 let cerebrasRateLimitUntil = 0
 let groqRateLimitUntil = 0
 let sambanovaRateLimitUntil = 0
+let nvidiaRateLimitUntil = 0
+let mistralRateLimitUntil = 0
 
 export type ChatMessage = {
   role: 'user' | 'assistant' | 'system'
@@ -33,7 +35,7 @@ export type ChatMessage = {
 // every existing caller working unchanged (the param is optional).
 export type UserKeys = {
   groq?: string; sambanova?: string; cerebras?: string
-  gemini?: string; openrouter?: string
+  gemini?: string; openrouter?: string; mistral?: string
   // Embedding providers (used by gap-filler and ingestion via getUserKeys)
   jina?: string; voyage?: string; nvidia?: string; cohere?: string
 }
@@ -89,6 +91,70 @@ async function chatWithCerebras(messages: ChatMessage[], userKeys: UserKeys = {}
     const text = data.choices?.[0]?.message?.content || ''
     if (!text) throw new Error('Cerebras returned empty response')
     return { answer: text, provider: 'Cerebras Llama3.3-70B' }
+  } finally {
+    clearTimeout(timeout)
+  }
+}
+
+// NVIDIA NIM — OpenAI-compatible chat endpoint. Notable for having NO daily
+// token cap (rate-limited per-minute only), which makes it a resilient lane
+// when Groq/SambaNova exhaust their daily quotas. BYOK-aware via userKeys.nvidia.
+async function chatWithNvidia(messages: ChatMessage[], userKeys: UserKeys = {}): Promise<{ answer: string; provider: string }> {
+  const apiKey = userKeys.nvidia || process.env.NVIDIA_API_KEY
+  if (!apiKey) throw new Error('NVIDIA_API_KEY not set')
+
+  const controller = new AbortController()
+  const timeout = setTimeout(() => controller.abort(), 40000)
+  try {
+    const response = await fetch('https://integrate.api.nvidia.com/v1/chat/completions', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${apiKey}` },
+      body: JSON.stringify({
+        model: 'meta/llama-3.3-70b-instruct',
+        messages,
+        temperature: 0.7,
+        max_tokens: 2048,
+      }),
+      signal: controller.signal,
+    })
+    if (response.status === 429) { nvidiaRateLimitUntil = Date.now() + 60000; throw new Error('NVIDIA rate limited') }
+    if (!response.ok) throw new Error(`NVIDIA error: ${response.status}`)
+    const data = await response.json()
+    const text = data.choices?.[0]?.message?.content || ''
+    if (!text) throw new Error('NVIDIA returned empty response')
+    return { answer: text, provider: 'NVIDIA Llama3.3-70B' }
+  } finally {
+    clearTimeout(timeout)
+  }
+}
+
+// Mistral — OpenAI-compatible chat endpoint. Large free monthly ceiling
+// (~1B tokens/month on the free "Experiment" plan), so it rarely hits a daily
+// wall the way per-day-capped providers do. BYOK-aware via userKeys.mistral.
+async function chatWithMistral(messages: ChatMessage[], userKeys: UserKeys = {}): Promise<{ answer: string; provider: string }> {
+  const apiKey = userKeys.mistral || process.env.MISTRAL_API_KEY
+  if (!apiKey) throw new Error('MISTRAL_API_KEY not set')
+
+  const controller = new AbortController()
+  const timeout = setTimeout(() => controller.abort(), 40000)
+  try {
+    const response = await fetch('https://api.mistral.ai/v1/chat/completions', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${apiKey}` },
+      body: JSON.stringify({
+        model: 'mistral-large-latest',
+        messages,
+        temperature: 0.7,
+        max_tokens: 2048,
+      }),
+      signal: controller.signal,
+    })
+    if (response.status === 429) { mistralRateLimitUntil = Date.now() + 60000; throw new Error('Mistral rate limited') }
+    if (!response.ok) throw new Error(`Mistral error: ${response.status}`)
+    const data = await response.json()
+    const text = data.choices?.[0]?.message?.content || ''
+    if (!text) throw new Error('Mistral returned empty response')
+    return { answer: text, provider: 'Mistral Large' }
   } finally {
     clearTimeout(timeout)
   }
@@ -343,6 +409,8 @@ export async function chat(messages: ChatMessage[], userKeys: UserKeys = {}): Pr
   const hasGroq   = !!(userKeys.groq       || process.env.GROQ_API_KEY)
   const hasCereb  = !!(userKeys.cerebras   || process.env.CEREBRAS_API_KEY)
   const hasGemini = !!(userKeys.gemini     || process.env.GEMINI_API_KEY)
+  const hasNvidia = !!(userKeys.nvidia     || process.env.NVIDIA_API_KEY)
+  const hasMistral= !!(userKeys.mistral    || process.env.MISTRAL_API_KEY)
   const hasOpenR  = !!(userKeys.openrouter || process.env.OPENROUTER_API_KEY)
 
   if (Date.now() >= sambanovaRateLimitUntil && hasSamba) {
@@ -369,6 +437,20 @@ export async function chat(messages: ChatMessage[], userKeys: UserKeys = {}): Pr
     catch (err) { console.warn('WARN: Gemini failed:', err instanceof Error ? err.message : err) }
   } else if (Date.now() < geminiRateLimitUntil) {
     console.log('-- Skipping Gemini (rate limited)...')
+  }
+
+  if (Date.now() >= nvidiaRateLimitUntil && hasNvidia) {
+    try { console.log('>> Trying NVIDIA NIM...'); return await chatWithNvidia(messages, userKeys) }
+    catch (err) { console.warn('WARN: NVIDIA failed:', err instanceof Error ? err.message : err) }
+  } else if (Date.now() < nvidiaRateLimitUntil) {
+    console.log('-- Skipping NVIDIA (rate limited)...')
+  }
+
+  if (Date.now() >= mistralRateLimitUntil && hasMistral) {
+    try { console.log('>> Trying Mistral...'); return await chatWithMistral(messages, userKeys) }
+    catch (err) { console.warn('WARN: Mistral failed:', err instanceof Error ? err.message : err) }
+  } else if (Date.now() < mistralRateLimitUntil) {
+    console.log('-- Skipping Mistral (rate limited)...')
   }
 
   if (hasOpenR) {

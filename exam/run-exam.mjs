@@ -42,6 +42,15 @@ const TIER  = args.tier || null
 const LIMIT = args.limit ? Number(args.limit) : Infinity
 const DRY   = !!args.dry
 const LABEL = args.label || `c${GRADE ?? 'all'}-${new Date().toISOString().slice(0,10)}`
+// Throttle: ms to wait between questions, to stay under free-tier per-minute /
+// per-day limits so a full run actually finishes. Each question = 2 model calls
+// (answer + grade). Default 3500ms ≈ ~17 questions/min. Raise if you keep hitting caps.
+const THROTTLE = args.throttle ? Number(args.throttle) : 3500
+// Teaching mode: also score HOW the answer teaches (step-by-step, explains why,
+// grade-appropriate, anticipates misconception, book-grounded), not just correctness.
+const TEACH = args.teach !== 'false'  // on by default; --teach=false to skip
+
+const sleep = ms => new Promise(r => setTimeout(r, ms))
 
 const dotenv = await import('dotenv'); dotenv.config({ path: path.join(REPO_ROOT, '.env.local') })
 const chat = (await import(fileUrl(path.join(REPO_ROOT, 'lib', 'ai.ts')))).chat
@@ -64,10 +73,15 @@ async function answerQuestion(q) {
     ? claims.map(c => `- "${c.verbatim_span}" (${c.source_document})`).join('\n')
     : '(no verbatim provenance available for this concept)'
 
+  const gradeNum = String(q.chapter_ref || '').match(/C(\d+)CH/)?.[1] || '?'
   const msgs = [
     { role: 'system', content:
-`You are LearnOS, an NCERT mathematics tutor. Answer the exam question correctly and concisely.
-You are given verbatim source spans from the Knowledge Genome. Ground your reasoning in them where relevant.
+`You are LearnOS, an NCERT mathematics tutor teaching a Class ${gradeNum} student in a classroom.
+Answer the question the way a good teacher would explain it so the student UNDERSTANDS — not just the final result:
+- Work the problem step by step; do not merely state the answer.
+- Explain WHY at each step, in language a Class ${gradeNum} student can follow.
+- Where students commonly go wrong, point out the mistake and how to avoid it.
+- Ground every factual claim in the NCERT verbatim spans provided; if you add anything beyond them, mark it "(general knowledge, not in NCERT)".
 End with a line "PROVENANCE: <the single span you relied on, verbatim>" or "PROVENANCE: none" if none applied.` },
     { role: 'user', content:
 `GENOME PROVENANCE for the relevant concept:
@@ -107,6 +121,45 @@ STUDENT ANSWER: ${modelAnswer}` }
   } catch { return { is_correct: null, confidence: 0, note: 'grader parse fail' } }
 }
 
+// ── grade TEACHING quality (separate from correctness) ───────────────────────
+// Scores HOW the answer teaches, on 5 classroom-teacher dimensions.
+async function gradeTeaching(q, modelAnswer) {
+  const gradeNum = String(q.chapter_ref || '').match(/C(\d+)CH/)?.[1] || '?'
+  const msgs = [
+    { role: 'system', content:
+`You evaluate how well a maths answer TEACHES a Class ${gradeNum} student — separate from whether it is correct.
+Judge these five dimensions, each true/false:
+- step_by_step: works the problem in visible steps rather than only stating the result
+- explains_why: gives the reasoning/justification behind steps, not just what to do
+- grade_appropriate: language and depth suit a Class ${gradeNum} student (not too advanced, not too shallow)
+- anticipates_error: points out a common mistake or misconception and how to avoid it
+- book_grounded: ties the explanation to NCERT content / cites the provided span
+Return ONLY JSON:
+{"step_by_step":bool,"explains_why":bool,"grade_appropriate":bool,"anticipates_error":bool,"book_grounded":bool,"note":"one short reason"}` },
+    { role: 'user', content:
+`QUESTION (Class ${gradeNum}, ${q.tier}): ${q.question_text}
+ANSWER TO EVALUATE:
+${modelAnswer}` }
+  ]
+  try {
+    const { answer } = await chat(msgs, {})
+    const g = JSON.parse(stripFences(answer))
+    const flags = {
+      t_step_by_step: !!g.step_by_step,
+      t_explains_why: !!g.explains_why,
+      t_grade_appropriate: !!g.grade_appropriate,
+      t_anticipates_error: !!g.anticipates_error,
+      t_book_grounded: !!g.book_grounded,
+    }
+    const teaching_score = Object.values(flags).filter(Boolean).length
+    return { ...flags, teaching_score, teaching_note: g.note || '' }
+  } catch {
+    return { t_step_by_step:null, t_explains_why:null, t_grade_appropriate:null,
+             t_anticipates_error:null, t_book_grounded:null, teaching_score:null,
+             teaching_note:'teaching-grader parse fail' }
+  }
+}
+
 async function recordRow(sb, row) {
   if (DRY) return
   const { error } = await sb.from('genome_exam_results').insert(row)
@@ -123,7 +176,7 @@ async function main() {
   const grades = GRADE ? [GRADE] : [6,7,8,9,10,11,12]
   console.log(`\nRUN ${runId}  label=${LABEL}  ${DRY ? '(DRY — no DB writes)' : ''}\n`)
 
-  const tally = { total:0, correct:0, provHit:0, byTier:{} }
+  const tally = { total:0, correct:0, provHit:0, teachSum:0, teachN:0, byTier:{} }
 
   for (const grade of grades) {
     let qs = loadBank(grade)
@@ -133,24 +186,31 @@ async function main() {
 
     for (const q of qs) {
       process.stdout.write(`  ${q.question_id} [${q.tier}] … `)
-      let ans, grade_
+      let ans, grade_, teach_ = {}
       try {
         ans = await answerQuestion(q)
         grade_ = await gradeAnswer(q, ans.model_answer)
+        if (TEACH) teach_ = await gradeTeaching(q, ans.model_answer)
       } catch (e) {
         console.log(`✗ ${e.message}`)
         await recordRow(sb, { run_id:runId, run_label:LABEL, grade, chapter_ref:q.chapter_ref,
           concept_id:q.concept_id, question_id:q.question_id, tier:q.tier, source:q.source,
           question_text:q.question_text, expected_answer:q.expected_answer, error:String(e.message) })
+        await sleep(THROTTLE)
         continue
       }
 
       tally.total++
-      const T = (tally.byTier[q.tier] ||= { n:0, correct:0, provHit:0 }); T.n++
+      const T = (tally.byTier[q.tier] ||= { n:0, correct:0, provHit:0, teachSum:0, teachN:0 }); T.n++
       if (grade_.is_correct) { tally.correct++; T.correct++ }
       if (ans.provenance_hit) { tally.provHit++; T.provHit++ }
+      if (TEACH && typeof teach_.teaching_score === 'number') {
+        tally.teachSum += teach_.teaching_score; tally.teachN++
+        T.teachSum += teach_.teaching_score; T.teachN++
+      }
 
-      console.log(`${grade_.is_correct ? '✓' : '✗'}  prov=${ans.provenance_hit ? 'Y':'n'}  ${ans.provider}  ${ans.latency}ms  ${grade_.note}`)
+      const teachStr = TEACH && typeof teach_.teaching_score === 'number' ? ` teach=${teach_.teaching_score}/5` : ''
+      console.log(`${grade_.is_correct ? '✓' : '✗'}  prov=${ans.provenance_hit ? 'Y':'n'}${teachStr}  ${ans.provider}  ${ans.latency}ms  ${grade_.note}`)
 
       await recordRow(sb, {
         run_id:runId, run_label:LABEL, grade, chapter_ref:q.chapter_ref, concept_id:q.concept_id,
@@ -158,17 +218,23 @@ async function main() {
         expected_answer:q.expected_answer, model_answer:ans.model_answer, provider:ans.provider,
         is_correct:grade_.is_correct, grade_confidence:grade_.confidence,
         provenance_hit:ans.provenance_hit, provenance_span:ans.provenance_span, latency_ms:ans.latency,
+        ...teach_,
       })
+
+      await sleep(THROTTLE)
     }
   }
 
   // ── scorecard ──────────────────────────────────────────────────────────────
   const pct = (a,b) => b ? (100*a/b).toFixed(1)+'%' : '—'
+  const avg = (s,n) => n ? (s/n).toFixed(2)+'/5' : '—'
   console.log(`\n═══ SCORECARD  run=${LABEL} ═══`)
-  console.log(`Overall:   ${tally.correct}/${tally.total}  (${pct(tally.correct,tally.total)})`)
+  console.log(`Overall:    ${tally.correct}/${tally.total}  (${pct(tally.correct,tally.total)})`)
   console.log(`Provenance: ${tally.provHit}/${tally.total} cited a real genome span (${pct(tally.provHit,tally.total)})`)
+  if (TEACH) console.log(`Teaching:   avg ${avg(tally.teachSum,tally.teachN)} across ${tally.teachN} graded`)
   for (const [tier, T] of Object.entries(tally.byTier)) {
-    console.log(`  ${tier.padEnd(12)} ${T.correct}/${T.n} correct (${pct(T.correct,T.n)}) · prov ${pct(T.provHit,T.n)}`)
+    const t = TEACH ? ` · teach ${avg(T.teachSum,T.teachN)}` : ''
+    console.log(`  ${tier.padEnd(12)} ${T.correct}/${T.n} correct (${pct(T.correct,T.n)}) · prov ${pct(T.provHit,T.n)}${t}`)
   }
   if (!DRY) console.log(`\nRows in genome_exam_results where run_id='${runId}'.`)
   console.log('')

@@ -64,6 +64,13 @@ export const PROVIDER_REGISTRY: ProviderDef[] = [
     free: false,
     notes: 'Access 200+ models via one key. Pay-per-use.',
   },
+  {
+    id: 'mistral', label: 'Mistral', kind: 'chat',
+    envKey: 'MISTRAL_API_KEY',
+    hint: 'console.mistral.ai', prefix: '',
+    free: true,
+    notes: 'Mistral Large. ~1B tokens/month free — high-ceiling resilient lane.',
+  },
   // -------------------------------------------------------------------------
   // EMBEDDING PROVIDERS
   // -------------------------------------------------------------------------
@@ -82,11 +89,11 @@ export const PROVIDER_REGISTRY: ProviderDef[] = [
     notes: 'Embed fallback. Free tier available.',
   },
   {
-    id: 'nvidia', label: 'NVIDIA NIM', kind: 'embed',
+    id: 'nvidia', label: 'NVIDIA NIM', kind: 'both',
     envKey: 'NVIDIA_API_KEY',
     hint: 'build.nvidia.com', prefix: 'nvapi-...',
     free: true,
-    notes: 'Embed fallback. Free trial credits.',
+    notes: 'Chat (Llama 3.3 70B, no daily token cap) + embed. Resilient fallback.',
   },
   {
     id: 'cohere', label: 'Cohere', kind: 'embed',
