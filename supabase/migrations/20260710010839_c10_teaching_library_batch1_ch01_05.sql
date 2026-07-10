@@ -1,0 +1,1 @@
+-- Class 10 teaching library batch 1: Chapters 1-5 (15 entries). Applied via MCP.

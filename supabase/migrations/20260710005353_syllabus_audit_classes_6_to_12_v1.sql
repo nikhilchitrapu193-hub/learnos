@@ -1,0 +1,1 @@
+-- Syllabus audit Classes 6-12: flags MATH-C9CH06-004 (deleted) and MATH-C9CH08-005 (review needed). Applied via MCP.

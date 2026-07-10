@@ -1,0 +1,1 @@
+-- Class 10 teaching library batch 2: Chapters 6-9 (13 entries). Applied via MCP.
