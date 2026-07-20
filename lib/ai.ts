@@ -110,7 +110,7 @@ async function chatWithNvidia(messages: ChatMessage[], userKeys: UserKeys = {}):
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${apiKey}` },
       body: JSON.stringify({
-        model: 'meta/llama-3.3-70b-instruct',
+        model: 'meta/llama-3.1-8b-instruct',
         messages,
         temperature: 0.7,
         max_tokens: 2048,
@@ -122,7 +122,7 @@ async function chatWithNvidia(messages: ChatMessage[], userKeys: UserKeys = {}):
     const data = await response.json()
     const text = data.choices?.[0]?.message?.content || ''
     if (!text) throw new Error('NVIDIA returned empty response')
-    return { answer: text, provider: 'NVIDIA Llama3.3-70B' }
+    return { answer: text, provider: 'NVIDIA Llama3.1-8B' }
   } finally {
     clearTimeout(timeout)
   }
