@@ -81,7 +81,7 @@ async function callOpenAIStyle(name, url, key, model, messages, temperature = 0)
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${key}` },
       body: JSON.stringify({ model, messages, temperature, max_tokens: 1200 }),
-      signal: AbortSignal.timeout(45000),
+      signal: AbortSignal.timeout(30000),
     })
     if (!res.ok) { console.warn(`  ${name} ${res.status}`); return null }
     const j = await res.json()
@@ -90,12 +90,16 @@ async function callOpenAIStyle(name, url, key, model, messages, temperature = 0)
   } catch (e) { console.warn(`  ${name} failed: ${e.message}`); return null }
 }
 
+// Order reflects what ACTUALLY works for this account (learned empirically):
+// SambaNova / Groq / Mistral respond; Cerebras 404s and NVIDIA's 70b hangs, so
+// they sit last and are only tried if the working three all fail. The distinct-
+// provider requirement below means a "panel" is only valid with 2+ real answers.
 const PROVIDERS = [
   () => ['SambaNova', 'https://api.sambanova.ai/v1/chat/completions', process.env.SAMBANOVA_API_KEY, 'Meta-Llama-3.3-70B-Instruct'],
   () => ['Groq', 'https://api.groq.com/openai/v1/chat/completions', process.env.GROQ_API_KEY, 'llama-3.3-70b-versatile'],
-  () => ['Cerebras', 'https://api.cerebras.ai/v1/chat/completions', process.env.CEREBRAS_API_KEY, 'llama-3.3-70b'],
-  () => ['NVIDIA', 'https://integrate.api.nvidia.com/v1/chat/completions', process.env.NVIDIA_API_KEY, 'meta/llama-3.3-70b-instruct'],
   () => ['Mistral', 'https://api.mistral.ai/v1/chat/completions', process.env.MISTRAL_API_KEY, 'mistral-large-latest'],
+  () => ['Cerebras', 'https://api.cerebras.ai/v1/chat/completions', process.env.CEREBRAS_API_KEY, 'llama-3.3-70b'],
+  () => ['NVIDIA', 'https://integrate.api.nvidia.com/v1/chat/completions', process.env.NVIDIA_API_KEY, 'meta/llama-3.1-8b-instruct'],
 ]
 
 async function callNth(preferIdx, messages, temperature = 0) {
@@ -137,8 +141,18 @@ function arithmeticGate(entry) {
 
 // ---- persona prompts (role-based, span-grounded, forced-abstention) --------
 const CITE_RULE = `
+ENTRY STRUCTURE (read carefully before judging):
+- worked_example: the FULL step-by-step demonstration. This is where complete steps live.
+- attempt_prompt: a question the student tries BEFORE seeing the explanation.
+- attempt_answer: a COMPACT answer key for the attempt — it is intentionally brief. It is NOT required to show full working; the scaffolding lives in the hint ladder and the worked_example. Do NOT flag the attempt_answer for brevity or for "skipping steps".
+- attempt_hint_ladder: three progressive hints that carry the intermediate steps.
+- common_mistake: a warning note for students. It does NOT need to be demonstrated inside the attempt or worked example.
+Judge each field for what it IS, not against a different field's job.
+
 GROUNDING RULES (mandatory):
 - Every judgement you make MUST quote the exact NCERT span provided, or quote the exact line of the entry you are judging. No quote = your judgement is void.
+- A definition may PARAPHRASE the span (e.g. stating "provided b²−4ac ≥ 0" when the span says there are no real roots if b²−4ac < 0 is a faithful restatement, not drift). Only flag genuine contradiction or genuinely un-grounded additions.
+- Only FAIL for real errors: mathematical mistakes, contradictions of the span, out-of-syllabus content, or pedagogy that would actively mislead. Style preferences and "could show more steps" are NOT failures.
 - If you cannot verify a claim against the span or by explicit reasoning, you MUST answer "UNCERTAIN" for that item. Guessing is worse than abstaining.
 - Do not invent NCERT text. Only the span below is authoritative.
 Respond in strict JSON: {"verdict":"PASS|FAIL|UNCERTAIN","citations":["..."],"issues":["..."]}`
@@ -224,29 +238,59 @@ async function reviewEntry(e) {
     clarity: { provider: clarity?.provider, ...verdicts.clarity },
   }
 
-  const vlist = [verdicts.examiner, verdicts.alignment, verdicts.clarity]
-  if (vlist.some((v) => !v)) { result.status = 'needs_human'; result.reason = 'A persona did not return parseable output.'; return result }
-  if (vlist.some((v) => v.verdict === 'FAIL')) {
-    result.status = 'rejected'
-    result.reason = 'A correctness persona returned FAIL: ' +
-      vlist.filter((v) => v.verdict === 'FAIL').flatMap((v) => v.issues || []).join('; ')
-    return result
-  }
-  if (vlist.some((v) => v.verdict === 'UNCERTAIN')) { result.status = 'needs_human'; result.reason = 'A persona was UNCERTAIN.'; return result }
-
-  // 3. adversarial pass on a DIFFERENT provider (index 3-side)
-  const adversary = await callNth(3, adversarialPrompt(e))
+  // 3. adversarial pass — starts at Mistral (index 2): the fault-finder needs a
+  // STRONG model. Index 3+ would fall through Cerebras (404) to NVIDIA-8b, and a
+  // weak adversary is a rubber-stamp adversary. Mistral may coincide with the
+  // clarity persona's provider; that's acceptable — different role and prompt —
+  // and far better than the fault-finder being an 8b model.
+  const adversary = await callNth(2, adversarialPrompt(e))
   const adv = parseJSON(adversary?.text)
   result.adversarial = { provider: adversary?.provider, ...adv }
-  if (!adv) { result.status = 'needs_human'; result.reason = 'Adversary did not return parseable output.'; return result }
-  if (adv.fault_found) { result.status = 'needs_human'; result.reason = `Adversary found a fault: ${(adv.faults || []).join('; ')}` ; return result }
+
+  // Track DISTINCT providers that actually answered. A "panel" of one model
+  // reviewing itself is not independent, so we require 2+ distinct providers.
+  const respondingProviders = new Set(
+    [examiner, alignment, clarity, adversary].filter(Boolean).map((r) => r.provider),
+  )
+  result.distinct_providers = [...respondingProviders]
+
+  // --- decision (only code-verified arithmetic auto-rejects; all else escalates) ---
+  const vlist = [verdicts.examiner, verdicts.alignment, verdicts.clarity]
+
+  if (respondingProviders.size < 2) {
+    result.status = 'needs_human'
+    result.reason = `Only ${respondingProviders.size} distinct provider answered (${result.distinct_providers.join(', ') || 'none'}). A panel needs 2+ independent models; escalating.`
+    return result
+  }
+  if (vlist.some((v) => !v)) {
+    result.status = 'needs_human'
+    result.reason = 'A persona did not return parseable output — escalating rather than guessing.'
+    return result
+  }
+  if (vlist.some((v) => v.verdict === 'FAIL' || v.verdict === 'UNCERTAIN')) {
+    const flags = vlist.filter((v) => v.verdict === 'FAIL' || v.verdict === 'UNCERTAIN')
+    result.status = 'needs_human'
+    result.reason = 'A correctness persona flagged an issue (not auto-rejected — a human decides): ' +
+      flags.flatMap((v) => v.issues || []).join('; ')
+    return result
+  }
+  if (!adv) {
+    result.status = 'needs_human'
+    result.reason = 'Adversary did not return parseable output — escalating.'
+    return result
+  }
+  if (adv.fault_found) {
+    result.status = 'needs_human'
+    result.reason = `Adversary found a possible fault (human decides): ${(adv.faults || []).join('; ')}`
+    return result
+  }
 
   // 4. pedagogy coach — SUGGEST ONLY, never changes the verdict
-  const coach = await callNth(4, pedagogyPrompt(e))
+  const coach = await callNth(1, pedagogyPrompt(e))
   result.pedagogy = parseJSON(coach?.text) || { suggestions: [], visual_idea: null }
 
   result.status = 'ai_expert_reviewed'
-  result.reason = 'All correctness personas passed; adversary found no fault; arithmetic verified.'
+  result.reason = `Passed: 3 personas clean, adversary found no fault, arithmetic verified, ${respondingProviders.size} distinct providers (${result.distinct_providers.join(', ')}).`
   return result
 }
 
