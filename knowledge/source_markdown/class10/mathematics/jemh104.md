@@ -9,7 +9,7 @@
 
 #### **4.1 Introduction** 
 
-In Chapter 2, you have studied different types of polynomials. One type was the quadratic polynomial of the form _ax_<sup>2</sup> + _bx_ + _c_ , _a_  0. When we equate this polynomial to zero, we get a quadratic equation. Quadratic equations come up when we deal with many real-life situations. For instance, suppose a charity trust decides to build a prayer hall having a carpet area of 300 square metres with its length one metre more than twice its breadth. What should be the length and breadth of the hall? Suppose the breadth of the hall is _x_ metres. Then, its length should be (2 _x_ + 1) metres. We can depict **Fig. 4.1** this information pictorially as shown in Fig. 4.1. 
+In Chapter 2, you have studied different types of polynomials. One type was the quadratic polynomial of the form _ax_<sup>2</sup> + _bx_ + _c_ , _a_ ≠ 0. When we equate this polynomial to zero, we get a quadratic equation. Quadratic equations come up when we deal with many real-life situations. For instance, suppose a charity trust decides to build a prayer hall having a carpet area of 300 square metres with its length one metre more than twice its breadth. What should be the length and breadth of the hall? Suppose the breadth of the hall is _x_ metres. Then, its length should be (2 _x_ + 1) metres. We can depict **Fig. 4.1** this information pictorially as shown in Fig. 4.1. 
 
 Now, area of the hall = (2 _x_ + 1). _x_ m<sup>2</sup> = (2 _x_<sup>2</sup> + _x_ ) m<sup>2</sup> So, 2 _x_<sup>2</sup> + _x_ = 300 (Given) Therefore, 2 _x_<sup>2</sup> + _x_ – 300 = 0 
 
@@ -29,9 +29,9 @@ In this chapter, you will study quadratic equations, and various ways of finding
 
 #### **4.2 Quadratic Equations** 
 
-A quadratic equation in the variable _x_ is an equation of the form _ax_<sup>2</sup> + _bx_ + _c_ = 0, where _a_ , _b_ , _c_ are real numbers, _a_  0. For example, 2 _x_<sup>2</sup> + _x_ – 300 = 0 is a quadratic equation. Similarly, 2 _x_<sup>2</sup> – 3 _x_ + 1 = 0, 4 _x_ – 3 _x_<sup>2</sup> + 2 = 0 and 1 – _x_<sup>2</sup> + 300 = 0 are also quadratic equations. 
+A quadratic equation in the variable _x_ is an equation of the form _ax_<sup>2</sup> + _bx_ + _c_ = 0, where _a_ , _b_ , _c_ are real numbers, _a_ ≠ 0. For example, 2 _x_<sup>2</sup> + _x_ – 300 = 0 is a quadratic equation. Similarly, 2 _x_<sup>2</sup> – 3 _x_ + 1 = 0, 4 _x_ – 3 _x_<sup>2</sup> + 2 = 0 and 1 – _x_<sup>2</sup> + 300 = 0 are also quadratic equations. 
 
-In fact, any equation of the form _p_ ( _x_ ) = 0, where _p_ ( _x_ ) is a polynomial of degree 2, is a quadratic equation. But when we write the terms of _p_ ( _x_ ) in descending order of their degrees, then we get the standard form of the equation. That is, _ax_<sup>2</sup> + _bx_ + _c_ = 0, _a_  0 is called the **standard form of a quadratic equation** . 
+In fact, any equation of the form _p_ ( _x_ ) = 0, where _p_ ( _x_ ) is a polynomial of degree 2, is a quadratic equation. But when we write the terms of _p_ ( _x_ ) in descending order of their degrees, then we get the standard form of the equation. That is, _ax_<sup>2</sup> + _bx_ + _c_ = 0, _a_ ≠ 0 is called the **standard form of a quadratic equation** . 
 
 Quadratic equations arise in several situations in the world around us and in different fields of mathematics. Let us consider a few examples. 
 
@@ -147,7 +147,7 @@ MATHEMATICS
 
 Consider the quadratic equation 2 _x_<sup>2</sup> – 3 _x_ + 1 = 0. If we replace _x_ by 1 on the LHS of this equation, we get (2 × 1<sup>2</sup> ) – (3 × 1) + 1 = 0 = RHS of the equation. We say that 1 is a root of the quadratic equation 2 _x_<sup>2</sup> – 3 _x_ + 1 = 0. This also means that 1 is a zero of the quadratic polynomial 2 _x_<sup>2</sup> – 3 _x_ + 1. 
 
-In general, a real number  is called a root of the quadratic equation _ax_<sup>2</sup> + _bx_ + _c_ = 0, _a_  0 if _a_ <sup>2</sup> + _b_  + _c_ = 0. We also say that **_x_ =  is a solution of the quadratic equation** , or that ** satisfies the quadratic equation** . Note that **the zeroes of the quadratic polynomial** **_ax_**<sup>**2**</sup> **+** **_bx_ +** **_c_ and the roots of the quadratic equation** **_ax_**<sup>**2**</sup> **+** **_bx_ +** **_c_ = 0 are the same** . 
+In general, a real number α is called a root of the quadratic equation _ax_<sup>2</sup> + _bx_ + _c_ = 0, _a_ ≠ 0 if _a_ α<sup>2</sup> + _b_ α + _c_ = 0. We also say that **_x_ = α is a solution of the quadratic equation** , or that **α satisfies the quadratic equation** . Note that **the zeroes of the quadratic polynomial** **_ax_**<sup>**2**</sup> **+** **_bx_ +** **_c_ and the roots of the quadratic equation** **_ax_**<sup>**2**</sup> **+** **_bx_ +** **_c_ = 0 are the same** . 
 
 You have observed, in Chapter 2, that a quadratic polynomial can have at most two zeroes. So, any quadratic equation can have atmost two roots. 
 
@@ -161,9 +161,9 @@ So, 2 _x_<sup>2</sup> – 5 _x_ + 3 = 2 _x_<sup>2</sup> – 2 _x_ – 3 _x_ + 3 
 
 So, the values of _x_ for which 2 _x_<sup>2</sup> – 5 _x_ + 3 = 0 are the same for which (2 _x_ – 3)( _x_ – 1) = 0, i.e., either 2 _x_ – 3 = 0 or _x_ – 1 = 0. 
 
-3 Now, 2 _x_ – 3 = 0 gives _x_  and _x_ – 1 = 0 gives _x_ = 1. 2 
+3 Now, 2 _x_ – 3 = 0 gives _x_ = and _x_ – 1 = 0 gives _x_ = 1. 2 
 
-3 So, _x_  and _x_ = 1 are the solutions of the equation. 2 3 In other words, 1 and 2<sup>are the roots of the equation 2</sup><sup>_x_2 – 5</sup><sup>_x_+ 3 = 0.</sup> **Verify** that these are the roots of the given equation. 
+3 So, _x_ = and _x_ = 1 are the solutions of the equation. 2 3 In other words, 1 and 2<sup>are the roots of the equation 2</sup><sup>_x_2 – 5</sup><sup>_x_+ 3 = 0.</sup> **Verify** that these are the roots of the given equation. 
 
 Reprint 2026-27 
 
@@ -185,9 +185,9 @@ i.e.,
 
 2 Therefore, the roots of 6 _x_<sup>2</sup> – _x_ – 2 = 0 are and – 1. 3 2 
 
-2 1 We verify the roots, by checking that and  satisfy 6 _x_<sup>2</sup> – _x_ – 2 = 0. 3 2 
+2 1 We verify the roots, by checking that and − satisfy 6 _x_<sup>2</sup> – _x_ – 2 = 0. 3 2 
 
-**Example 5 :** Find the roots of the quadratic equation 3 _x_ 2  2 6 _x_  2  0 . 
+**Example 5 :** Find the roots of the quadratic equation 3 _x_ 2 − 2 6 _x_ + 2 = 0 . 
 
 
 
@@ -195,7 +195,7 @@ So, the roots of the equation are the values of _x_ for which
 
 
 
-> So, this root is repeated twice, one for each repeated factor 3 _x_  2 . 
+> So, this root is repeated twice, one for each repeated factor 3 _x_ − 2 . 
 
 
 
@@ -293,7 +293,7 @@ MATHEMATICS
 
 Now, AB = 13m, and since AB is a diameter, 
 
- APB = 90° (Why?) Therefore, AP<sup>2</sup> + PB<sup>2</sup> = AB<sup>2</sup> (By Pythagoras theorem) 
+∠ APB = 90° (Why?) Therefore, AP<sup>2</sup> + PB<sup>2</sup> = AB<sup>2</sup> (By Pythagoras theorem) 
 
 i.e., ( _x_ + 7)<sup>2</sup> + _x_<sup>2</sup> = 13<sup>2</sup> i.e., _x_<sup>2</sup> + 14 _x_ + 49 + _x_<sup>2</sup> = 169 i.e., 2 _x_<sup>2</sup> + 14 _x_ – 120 = 0 
 
@@ -357,15 +357,15 @@ QUADRATIC EQUATIONS
 
 In this chapter, you have studied the following points: 
 
-**1.** A quadratic equation in the variable _x_ is of the form _ax_<sup>2</sup> + _bx_ + _c_ = 0, where _a_ , _b_ , _c_ are real numbers and _a_  0. 
+**1.** A quadratic equation in the variable _x_ is of the form _ax_<sup>2</sup> + _bx_ + _c_ = 0, where _a_ , _b_ , _c_ are real numbers and _a_ ≠ 0. 
 
-**2.** A real number  is said to be a root of the quadratic equation _ax_<sup>2</sup> + _bx_ + _c_ = 0, if _a_ <sup>2</sup> + _b_  + _c_ = 0. The zeroes of the quadratic polynomial _ax_<sup>2</sup> + _bx_ + _c_ and the roots of the quadratic equation _ax_<sup>2</sup> + _bx_ + _c_ = 0 are the same. 
+**2.** A real number α is said to be a root of the quadratic equation _ax_<sup>2</sup> + _bx_ + _c_ = 0, if _a_ α<sup>2</sup> + _b_ α + _c_ = 0. The zeroes of the quadratic polynomial _ax_<sup>2</sup> + _bx_ + _c_ and the roots of the quadratic equation _ax_<sup>2</sup> + _bx_ + _c_ = 0 are the same. 
 
-**3.** If we can factorise _ax_<sup>2</sup> + _bx_ + _c_ , _a_  0, into a product of two linear factors, then the roots of the quadratic equation _ax_<sup>2</sup> + _bx_ + _c_ = 0 can be found by equating each factor to zero. 
+**3.** If we can factorise _ax_<sup>2</sup> + _bx_ + _c_ , _a_ ≠ 0, into a product of two linear factors, then the roots of the quadratic equation _ax_<sup>2</sup> + _bx_ + _c_ = 0 can be found by equating each factor to zero. 
 
 **4.** Quadratic formula: The roots of a quadratic equation _ax_<sup>2</sup> + _bx_ + _c_ = 0 are given by 
 
- _b b_ 2  4 _ac_ 2 _a_ , provided _b_<sup>2</sup> – 4 _ac_  0. 
+−± _b b_ 2 − 4 _ac_ 2 _a_ , provided _b_<sup>2</sup> – 4 _ac_ ≥ 0. 
 
 **5.** A quadratic equation _ax_<sup>2</sup> + _bx_ + _c_ = 0 has 
 

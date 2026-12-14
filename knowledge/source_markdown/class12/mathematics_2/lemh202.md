@@ -96,9 +96,9 @@ APPLICATION OF INTEGRALS         295
 
 **Solution** From Fig 8.7, the area of the region ABA′B′A bounded by the ellipse 
 
-- _area of theregion AOBA_ in _the first quadrantbounded_  
+- _area of theregion AOBA_ in _the first quadrantbounded_ ⎞ 
 
-- = 4  _bythecurve_ , _x_ − _axisand theordinates x_ = 0, _x_ = _a_  
+- = 4 ⎜⎝ _bythecurve_ , _x_ − _axisand theordinates x_ = 0, _x_ = _a_ ⎟⎠ 
 
 (as the ellipse is symmetrical about both _x_ -axis and _y_ -axis) 
 

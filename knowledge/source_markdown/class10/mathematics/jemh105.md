@@ -550,7 +550,7 @@ S = 100 + 99 + . . . + 3 + 2 + 1
 
 Adding these two, he got 
 
-2S = (100 + 1) + (99 + 2) + . . . + (3 + 98) + (2 + 99) + (1 + 100) = 101 + 101 + . . . + 101 + 101 (100 times) 100  101 So, S =  5050 , i.e., the sum = 5050. 2 
+2S = (100 + 1) + (99 + 2) + . . . + (3 + 98) + (2 + 99) + (1 + 100) = 101 + 101 + . . . + 101 + 101 (100 times) 100 × 101 So, S = = 5050 , i.e., the sum = 5050. 2 
 
 Reprint 2026-27 
 
@@ -794,7 +794,7 @@ Also find the sum of the first 15 terms in each case.
 
 **18.** A spiral is made up of successive semicircles, with centres alternately at A and B, starting with centre at A, of radii 0.5 cm, 1.0 cm, 1.5 cm, 2.0 cm, . . .  as shown in Fig. 5.4. What is the total length of such a spiral made up of thirteen consecutive 22 
 
-semicircles? (Take  = 7<sup>)</sup> 
+semicircles? (Take π = 7<sup>)</sup> 
 
 Reprint 2026-27 
 
@@ -850,7 +850,7 @@ ARITHMETIC PROGRESSIONS
 
 the length of the wood required for the rungs? 
 
-[ **Hint :** Number of rungs = 25025<sup></sup> 1<sup>]</sup> **Fig. 5.7** 
+[ **Hint :** Number of rungs = 25025<sup>+</sup> 1<sup>]</sup> **Fig. 5.7** 
 
 **4.** The houses of a row are numbered consecutively from 1 to 49. Show that there is a value of _x_ such that the sum of the numbers of the houses preceding the house numbered _x_ is equal to the sum of the numbers of the houses following it. Find this value of _x_ . 
 
@@ -860,7 +860,7 @@ the length of the wood required for the rungs?
 
 1 1 Each step has a rise of 4<sup>m and a tread of</sup> 2<sup>m. (see Fig. 5.8). Calculate the total volume</sup> of concrete required to build the terrace. 
 
-1 1 3 [ **Hint :** Volume of concrete required to build the first step =   50 m ] 4 2 
+1 1 3 [ **Hint :** Volume of concrete required to build the first step = × × 50 m ] 4 2 
 
 
 
@@ -896,7 +896,7 @@ The general form of an AP is _a_ , _a_ + _d_ , _a_ + 2 _d_ , _a_ + 3 _d_ , . . .
 
 ## **A NOTE TO THE READER** 
 
-_a_  _c_ If _a, b_ , _c_ are in AP, then _b_ = and _b_ is called the arithmetic 2 
+_a_ + _c_ If _a, b_ , _c_ are in AP, then _b_ = and _b_ is called the arithmetic 2 
 
 mean of _a_ and _c_ . 
 

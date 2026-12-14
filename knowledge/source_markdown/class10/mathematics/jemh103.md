@@ -210,7 +210,7 @@ MATHEMATICS
 
 In the previous section, we discussed how to solve a pair of linear equations graphically. The graphical method is not convenient in cases when the point representing the solution of the linear equations has non-integral coordinates like ( 3, 2 7 ) , 
 
- 4 1  , (–1.75, 3.3),    13 19 <sup>, etc. There is every possibility of making mistakes while reading</sup> such coordinates. Is there any alternative method of finding the solution? There are several algebraic methods, which we shall now discuss. 
+⎛ 4 1 ⎞ , (–1.75, 3.3), ⎜ ⎟ ⎝ 13 19 ⎠<sup>, etc. There is every possibility of making mistakes while reading</sup> such coordinates. Is there any alternative method of finding the solution? There are several algebraic methods, which we shall now discuss. 
 
 **3.3.1 Substitution Method :** We shall explain the method of substitution by taking some examples. 
 
@@ -327,7 +327,7 @@ Therefore, the equations do not have a common solution. So, the two rails will n
 
 
 <!-- Start of picture text -->
-(i) x  +  y  = 14 (ii) s  –  t  = 3<br>s t<br>x  –  y  = 4   6<br>3 2<br>(iii) 3 x  –  y  = 3 (iv) 0.2 x  + 0.3 y  = 1.3<br>9 x  – 3 y  = 9 0.4 x  + 0.5 y  = 2.3<br>(v) 2 x  3 y  0 (vi) 3 x  5 y  2<br>2 3<br>3 x  8 y  0 x  y  13<br>3 2 6<br><!-- End of picture text -->
+(i) x  +  y  = 14 (ii) s  –  t  = 3<br>s t<br>x  –  y  = 4 + = 6<br>3 2<br>(iii) 3 x  –  y  = 3 (iv) 0.2 x  + 0.3 y  = 1.3<br>9 x  – 3 y  = 9 0.4 x  + 0.5 y  = 2.3<br>(v) 2 x + 3 y = 0 (vi) 3 x − 5 y =− 2<br>2 3<br>3 x − 8 y = 0 x + y = 13<br>3 2 6<br><!-- End of picture text -->
 
 **2.** Solve 2 _x_ + 3 _y_ = 11 and 2 _x_ – 4 _y_ = – 24 and hence find the value of ‘ _m_ ’ for which _y_ = _mx_ + 3. 
 
@@ -519,11 +519,11 @@ The graph of a pair of linear equations in two variables is represented by two l
 
 **4.** If a pair of linear equations is given by _a_ 1 _x_ + _b_ 1 _y_ + _c_ 1 = 0 and _a_ 2 _x_ + _b_ 2 _y_ + _c_ 2 = 0, then the following situations can arise : 
 
-   - (i) _a_ <u>1</u>  _b_ <u>1</u> : In this case, the pair of linear equations is consistent. _a_ 2 _b_ 1 
+   - (i) _a_ <u>1</u> ≠ _b_ <u>1</u> : In this case, the pair of linear equations is consistent. _a_ 2 _b_ 1 
 
-   - (ii) _a_ <u>1</u>  _b_ <u>1</u>  _c_ <u>1</u> : In this case, the pair of linear equations is inconsistent. _a_ 2 _b_ 2 _c_ 2 
+   - (ii) _a_ <u>1</u> = _b_ <u>1</u> ≠ _c_ <u>1</u> : In this case, the pair of linear equations is inconsistent. _a_ 2 _b_ 2 _c_ 2 
 
-   - (iii) _a_ <u>1</u>  _b_ <u>1</u>  _c_ <u>1</u> : In this case, the pair of linear equations  is dependent and consistent. _a_ 2 _b_ 2 _c_ 2 
+   - (iii) _a_ <u>1</u> = _b_ <u>1</u> = _c_ <u>1</u> : In this case, the pair of linear equations  is dependent and consistent. _a_ 2 _b_ 2 _c_ 2 
 
 **5.** There are several situations which can be mathematically represented by two equations that are not linear to start with. But we alter them so that they are reduced to a pair of linear equations. 
 

@@ -790,7 +790,7 @@ Well before 1500 BCE, the Babylonians had found through actual measurement that 
 
 Around 1500 BCE, the ancient Egyptians came up with another such formula which resembles the one described above but is much more 
 
-2 8 _d_  accurate: _A_ ≈ <sup></sup> 9 <sup></sup> where _d_ is the diameter of the circle. Since _d_ = 2 _r_ , 
+2 8 _d_ ⎞ accurate: _A_ ≈ ⎝<sup>⎜⎛</sup> 9 ⎠<sup>⎟</sup> where _d_ is the diameter of the circle. Since _d_ = 2 _r_ , 
 
 
 
@@ -910,7 +910,7 @@ Related to a sector, there is a part of the circular region called a segment. A 
 
 - 7. A chord of a circle of radius _r_ subtends an angle of 60° at the centre of the circle. Show that the area of the corresponding minor 
 
-   - segment of the circle is equal to π _r_<sup>2</sup>  6<sup>1</sup> − 43  . 
+   - segment of the circle is equal to π _r_<sup>2</sup> ⎛⎜⎜⎝ 6<sup>1</sup> − 43 ⎞⎟⎟⎠ . 
 
 - 8. An equilateral triangle is inscribed in a circle of radius _r_ . Show that the ratio of the area of the triangle to the area of the circle is 3 3 
 

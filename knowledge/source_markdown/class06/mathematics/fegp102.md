@@ -929,7 +929,7 @@ It is important that students see the application of each mathematical concept i
 
 Vidya wants to draw a 30° angle and name it ∠TIN using a protractor. 
 
-In ****  will be the vertex, IT and IN will be the arms of the angle. Keeping one arm, say IN, as the reference (base), the other arm IT should take a turn of 30°. 
+In **∠**   will be the vertex, IT and IN will be the arms of the angle. Keeping one arm, say IN, as the reference (base), the other arm IT should take a turn of 30°. 
 
 **46** 
 

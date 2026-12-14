@@ -17,7 +17,7 @@ In Chapter 5, we have learnt how to find derivative of composite functions, inve
 
 _ds_ Recall that by the derivative _dt_<sup>, we mean the rate of change of distance</sup><sup>_s_with</sup> respect to the time _t_ . In a similar fashion, whenever one quantity _y_ varies with another _dy_ quantity _x_ , satisfying some rule _y_ = _f_ ( _x_ ) , then _dx_<sup>(or</sup><sup>_f_′(</sup><sup>_x_)) represents the rate of</sup> 
 
-_dy_  change of _y_ with respect to _x_ and _dx_ <sup></sup> _x_ = _x_ 0 (or _f_ ′( _x_ 0)) represents the  rate of change 
+_dy_ ⎤ change of _y_ with respect to _x_ and _dx_ ⎦<sup>⎥</sup> _x_ = _x_ 0 (or _f_ ′( _x_ 0)) represents the  rate of change 
 
 of _y_ with respect to _x_ at _x_ = _x_ 0 . 
 
@@ -184,10 +184,10 @@ Values left to origin
 |_x_|_f_(_x_) =_x_<sup>2</sup>|
 |---|---|
 |–2|4|
-|3<br>|9|
+|3<br>−|9|
 |2|4|
 |–1|1|
-|1<br>|1|
+|1<br>−|1|
 |2|4|
 |0|0|
 
@@ -403,9 +403,9 @@ Reprint 2026-27
 
 |Interval|Sign of<br>( )<br>_f_<br>_x_<br>′|Nature of function|
 |---|---|---|
-|0, 4<br>π<br><br><br><br><br>|> 0|_f_is increasing|
-|π<br>π<br>4<br>5<br>4<br>,<br><br><sup></sup><br><br><sup></sup>|< 0|_f_is decreasing|
-|5 ,2<br>4<br>π<br><br><br>π<br><br><br><br>|> 0|_f_is increasing|
+|0, 4<br>π<br>⎡<br>⎞<br>⎟<br>⎢⎣<br>⎠|> 0|_f_is increasing|
+|π<br>π<br>4<br>5<br>4<br>,<br>⎛<br>⎝<sup>⎜</sup><br>⎞<br>⎠<sup>⎟</sup>|< 0|_f_is decreasing|
+|5 ,2<br>4<br>π<br>⎛<br>⎤<br>π<br>⎜<br>⎥<br>⎝<br>⎦|> 0|_f_is increasing|
 
 
 
@@ -854,7 +854,7 @@ APPLICATION OF DERIVATIVES
 
 
 <!-- Start of picture text -->
-OA  = OC    (since ∆QEC ~ ∆AOC)<br>QE r − x<br>or<br>h  = r<br>h ( r − x )<br>or QE =<br>r<br>Let S be the curved surface area of the given<br>cylinder. Then<br>S  ≡ S( x ) =  2π xh ( r − x )  =  2π h ( rx − x 2 )<br>r r Fig 6.18<br>′S ( x ) = 2π h ( r − 2 x )<br>r<br>or <br>′′S ( x ) = −π4 h<br> r<br>Now S′( x ) = 0 gives  x  = r . Since S″( x ) < 0 for all  x ,  S′′ r  < 0 . So  x  = r  is a<br>2  2  2<br><!-- End of picture text -->
+OA  = OC    (since ∆QEC ~ ∆AOC)<br>QE r − x<br>or<br>h  = r<br>h ( r − x )<br>or QE =<br>r<br>Let S be the curved surface area of the given<br>cylinder. Then<br>S  ≡ S( x ) =  2π xh ( r − x )  =  2π h ( rx − x 2 )<br>r r Fig 6.18<br>⎧′S ( x ) = 2π h ( r − 2 x )<br>r<br>or ⎪⎪⎨<br>⎪′′S ( x ) = −π4 h<br>⎪⎩ r<br>Now S′( x ) = 0 gives  x  = r . Since S″( x ) < 0 for all  x ,  S′′⎛⎜ r ⎞⎟ < 0 . So  x  = r  is a<br>2 ⎝ 2 ⎠ 2<br><!-- End of picture text -->
 
 point of maxima of S. Hence, the radius of the cylinder of greatest curved surface area which can be inscribed in a given cone is half of that of the cone. 
 
@@ -1062,7 +1062,7 @@ given slant height is tan 2 .
 
 **26.** Show that semi-vertical angle of right circular cone of given surface area and 
 
-1<sup>1</sup>  maximum volume is sin<sup>−</sup> <sup></sup> 3 <sup>.</sup> 
+1<sup>1</sup> ⎞ maximum volume is sin<sup>−⎛</sup> ⎝<sup>⎜</sup> 3 ⎠<sup>⎟.</sup> 
 
 Reprint 2026-27 
 
@@ -1190,7 +1190,7 @@ Thus
 
 
 
- π  Hence _f_ is increasing function in  0,  .  4  
+⎛ π ⎞ Hence _f_ is increasing function in ⎜ 0, ⎟ . ⎝ 4 ⎠ 
 
 **Example 35** A circular disc of radius 3 cm is being heated. Due to expansion, its radius increases at the rate of 0.05 cm/s. Find the rate at which its area is increasing when radius is 3.2 cm. 
 
@@ -1234,9 +1234,9 @@ metre from each corner of the sheet and make a box from the remaining sheet, the
 
 
 
-_x_ **Example 37** Manufacturer can sell _x_ items at a price of rupees  5 −  each. The <sup></sup> 100 <sup></sup> 
+_x_ **Example 37** Manufacturer can sell _x_ items at a price of rupees ⎛ 5 − ⎞ each. The ⎝<sup>⎜</sup> 100 ⎠<sup>⎟</sup> 
 
-_x_   cost price of _x_ items is Rs + 500 <sup></sup> 5 <sup>. Find the number of items he should sell to earn</sup> maximum profit. 
+_x_ ⎛ ⎞ cost price of _x_ items is Rs + 500 ⎝<sup>⎜</sup> 5 ⎠<sup>⎟. Find the number of items he should sell to earn</sup> maximum profit. 
 
 Reprint 2026-27 
 

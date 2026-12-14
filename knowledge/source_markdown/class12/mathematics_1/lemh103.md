@@ -87,7 +87,7 @@ MATRICES         37
 
 We can also represent any point ( _x_ , _y_ ) in a plane by a matrix (column or row) as 
 
- _x_   _y_<sup>(or [</sup><sup>_x_,</sup><sup>_y_]). For example point P(0, 1) as a matrix representation may be given as</sup> 
+⎡⎤ _x_ ⎢⎥ ⎣⎦ _y_<sup>(or [</sup><sup>_x_,</sup><sup>_y_]). For example point P(0, 1) as a matrix representation may be given as</sup> 
 
 
 
@@ -618,7 +618,7 @@ MATRICES         55
 
 
 <!-- Start of picture text -->
-− −<br>(AB) (C) = −11 1518 12 02 −32 − 41 = −+11+ 3630 −+22 + 00 −−33 − 3630 − 44 ++1815<br>   <br>4 4 4 −7 <br>= 35 −2 −39 22<br> <br>31 2 −27 11<br> <br> 1 3  1 + 6 2 + 0 3 − 6 −+4 3<br>Now BC = −01 42 12 02 −32 −41 = −+01+ 84 −+02 + 00 −−03− 48 04 ++ 24<br>   <br>7 2 −3 −1 <br>= 4 0 −4 2 <br> <br>7 −2 −11 8 <br> <br>1 1 −1  7 2 −3 −1 <br>Therefore A(BC) = 2 0 3  4 0 −4 2 <br>3 −1 2  7 −2 −11 8 <br>  <br> 7 + 4 − 7 2 + 0 + 2 −−3 4 + 11 −+1 2 − 8 <br>= 14 + 0 + 21 4 + 0 − 6 −+6 0 − 33 −+2 0 + 24<br>21− 4 + 14 6 + 0 − 4 −+9 4 − 22 −−3 2 + 16 <br> <br><!-- End of picture text -->
+− −<br>(AB) (C) = ⎢⎢⎢−11 1518⎥⎥⎥ ⎣⎡⎢12 02 −32 − 41⎦⎤⎥ = ⎢⎢⎢−+11+ 3630 −+22 + 00 −−33 − 3630 − 44 ++1815⎥⎥⎥<br>⎣ ⎦ ⎣ ⎦<br>⎡4 4 4 −7 ⎤<br>= ⎢35 −2 −39 22⎥<br>⎢ ⎥<br>⎢31 2 −27 11⎥<br>⎣ ⎦<br>⎡ 1 3⎤ ⎡ 1 + 6 2 + 0 3 − 6 −+4 3⎤<br>Now BC = ⎢⎢⎢−01 42⎥⎥⎥ ⎡⎣⎢12 02 −32 −41⎥⎤⎦ = ⎢⎢⎢−+01+ 84 −+02 + 00 −−03− 48 04 ++ 24⎥⎥⎥<br>⎣ ⎦ ⎣ ⎦<br>⎡7 2 −3 −1 ⎤<br>= ⎢4 0 −4 2 ⎥<br>⎢ ⎥<br>⎢7 −2 −11 8 ⎥<br>⎣ ⎦<br>⎡1 1 −1 ⎤ ⎡7 2 −3 −1 ⎤<br>Therefore A(BC) = ⎢⎢2 0 3 ⎥⎥ ⎢⎢4 0 −4 2 ⎥⎥<br>⎢3 −1 2 ⎥ ⎢7 −2 −11 8 ⎥<br>⎣ ⎦⎣ ⎦<br>⎡ 7 + 4 − 7 2 + 0 + 2 −−3 4 + 11 −+1 2 − 8 ⎤<br>= ⎢⎢14 + 0 + 21 4 + 0 − 6 −+6 0 − 33 −+2 0 + 24⎥⎥<br>⎢21− 4 + 14 6 + 0 − 4 −+9 4 − 22 −−3 2 + 16 ⎥<br>⎣ ⎦<br><!-- End of picture text -->
 
 Reprint 2026-27 
 
@@ -629,7 +629,7 @@ Reprint 2026-27
 
 
 <!-- Start of picture text -->
- 0 7 8 <br>Solution Now,  A+B = −5 0 10<br> 8 − 6 0 <br> <br> 0 7 8  2   0 −14 + 24  10<br>So (A + B) C = −5 0 10−2  = −10 + 0 + 30  = 20<br> 8 − 6 0  3   16 +12 + 0  28<br>      <br> 0 6 7 2   0 −12 + 21   9 <br>Further AC = −6 0 8−2  = −12 + 0 + 24  = 12<br> 7 − 8 0 3   14 + 16 + 0  30<br>      <br>0 1 1 2  0 − 2 + 3  1 <br>1 0 2−2  = 2 + 0 + 6 =  8 <br>and BC =       <br>1 2 0 3  2 − 4 + 0 − 2 <br>      <br>9   1  10<br>So AC + BC = 12 +  8  = 20<br>30 −2  28<br>     <br>Clearly, (A + B) C = AC + BC<br>1 2 3<br>Example 18  If  A = 3 −2 1 , then show that A 3  – 23A – 40 I = O<br>4 2 1<br> <br>1 2 3 1 2 3 19 4 8<br><!-- End of picture text -->
+⎡ 0 7 8 ⎤<br>Solution Now,  A+B = ⎢⎢−5 0 10⎥⎥<br>⎢ 8 − 6 0 ⎥<br>⎣ ⎦<br>⎡ 0 7 8 ⎤⎡ 2 ⎤ ⎡ 0 −14 + 24 ⎤ ⎡10⎤<br>So (A + B) C = ⎢⎢−5 0 10⎥⎢⎥⎢−2 ⎥⎥ = ⎢⎢−10 + 0 + 30 ⎥⎥ = ⎢⎢20⎥⎥<br>⎢ 8 − 6 0 ⎥⎢ 3 ⎥ ⎢ 16 +12 + 0 ⎥ ⎢28⎥<br>⎣ ⎦⎣ ⎦ ⎣ ⎦ ⎣ ⎦<br>⎡ 0 6 7⎤⎡ 2 ⎤ ⎡ 0 −12 + 21 ⎤ ⎡ 9 ⎤<br>Further AC = ⎢⎢−6 0 8⎥⎢⎥⎢−2 ⎥⎥ = ⎢⎢−12 + 0 + 24 ⎥⎥ = ⎢⎢12⎥⎥<br>⎢ 7 − 8 0⎥⎢ 3 ⎥ ⎢ 14 + 16 + 0 ⎥ ⎢30⎥<br>⎣ ⎦⎣ ⎦ ⎣ ⎦ ⎣ ⎦<br>⎡0 1 1⎤⎡ 2 ⎤ ⎡0 − 2 + 3⎤ ⎡ 1 ⎤<br>⎢1 0 2⎥⎢−2 ⎥ = ⎢2 + 0 + 6⎥ = ⎢ 8 ⎥<br>and BC = ⎢ ⎥⎢ ⎥ ⎢ ⎥ ⎢ ⎥<br>⎢1 2 0⎥⎢ 3 ⎥ ⎢2 − 4 + 0⎥ ⎢− 2 ⎥<br>⎣ ⎦⎣ ⎦ ⎣ ⎦ ⎣ ⎦<br>⎡9 ⎤ ⎡ 1 ⎤ ⎡10⎤<br>So AC + BC = ⎢⎢12⎥⎥ + ⎢⎢ 8 ⎥⎥ = ⎢⎢20⎥⎥<br>⎢30⎥ ⎢−2 ⎥ ⎢28⎥<br>⎣ ⎦ ⎣ ⎦ ⎣ ⎦<br>Clearly, (A + B) C = AC + BC<br>⎡1 2 3⎤<br>Example 18  If  A = ⎢⎢3 −2 1⎥⎥ , then show that A 3  – 23A – 40 I = O<br>⎢4 2 1⎥<br>⎣ ⎦<br>1 2 3 1 2 3 19 4 8<br><!-- End of picture text -->
 
 Reprint 2026-27 
 
@@ -643,7 +643,7 @@ MATRICES         57
 
 The number of contacts of each type made in two cities X and Y is given by 
 
-Telephone Housecall Letter 1000 500 5000  →X B =  . Find the total amount spent by the group in the two 3000 1000 10,000→ Y 
+Telephone Housecall Letter ⎡1000 500 5000 ⎤ →X B = ⎢ . Find the total amount spent by the group in the two ⎣3000 1000 10,000⎥→⎦ Y 
 
 cities X and Y. 
 
@@ -678,7 +678,7 @@ Reprint 2026-27
 
 
 <!-- Start of picture text -->
-5 −12 1 2 15 −1<br>(i)    ≠   <br>6 73 4 3 46 7<br>1 2 3−1 1 0 −1 1 01 2 3<br>(ii) 0 1 0 0 −1 1 ≠  0 −1 10 1 0<br>1 1 0 2 3 4  2 3 41 1 0<br>     <br>2 0 1<br> <br>15. Find A 2  – 5A + 6I, if  A = 2 1 3<br>1 −1 0<br> <br>1 0 2<br> <br>16. If  A 0 2 1 , prove that A 3  – 6A 2  + 7A + 2I = 0<br>=  <br>2 0 3<br> <br>3 −2 1 0<br>17. If  A = 4 −2 and I= 0 1 , find  k  so that A 2  =  k A – 2I<br> 0 − tan α <br>2<br>18. If  A =    and I is the identity matrix of order 2, show that<br> α <br>tan 0<br> 2 <br>cos α −sin α<br>I + A = (I – A)   <br>sin α cos α<br>19. A trust fund has ` 30,000 that must be invested in two different types of bonds.<br><!-- End of picture text -->
+⎡5 −1⎤⎡2 1⎤ ⎡2 1⎤⎡5 −1⎤<br>(i) ⎢ ⎥⎢ ⎥ ≠ ⎢ ⎥⎢ ⎥<br>⎣6 7⎦⎣3 4⎦ ⎣3 4⎦⎣6 7⎦<br>⎡1 2 3⎤⎡−1 1 0⎤ ⎡−1 1 0⎤⎡1 2 3⎤<br>(ii) ⎢⎢0 1 0⎥⎢⎥⎢ 0 −1 1⎥⎥ ≠ ⎢⎢ 0 −1 1⎥⎢⎥⎢0 1 0⎥⎥<br>⎢1 1 0⎥⎢ 2 3 4⎥ ⎢ 2 3 4⎥⎢1 1 0⎥<br>⎣ ⎦⎣ ⎦ ⎣ ⎦⎣ ⎦<br>⎡2 0 1⎤<br>⎢ ⎥<br>15. Find A 2  – 5A + 6I, if  A = ⎢2 1 3⎥<br>⎢1 −1 0⎥<br>⎣ ⎦<br>⎡1 0 2⎤<br>⎢ ⎥<br>16. If  A 0 2 1 , prove that A 3  – 6A 2  + 7A + 2I = 0<br>= ⎢ ⎥<br>⎢2 0 3⎥<br>⎣ ⎦<br>⎡3 −2⎤ ⎡1 0⎤<br>17. If  A = ⎢⎣4 −2⎥⎦ and I= ⎢⎣0 1⎥⎦ , find  k  so that A 2  =  k A – 2I<br>⎡⎢ 0 − tan α ⎤⎥<br>2<br>18. If  A = ⎢ ⎥  and I is the identity matrix of order 2, show that<br>⎢ α ⎥<br>tan 0<br>⎢⎣ 2 ⎥⎦<br>⎡cos α −sin α⎤<br>I + A = (I – A)  ⎢ ⎥<br>⎣sin α cos α⎦<br>19. A trust fund has ` 30,000 that must be invested in two different types of bonds.<br><!-- End of picture text -->
 
 Reprint 2026-27 
 
@@ -729,7 +729,7 @@ Reprint 2026-27
 
 
 <!-- Start of picture text -->
-3 3 2 ′   ′ ′ 3 3 2<br>A =   ⇒ A =  3 2 ⇒ (A ) =   = A<br>4 2 0   2 0 4 2 0 <br>Thus (A′)′ = A<br>(ii) We have<br> 3 2 2 −1 2 5 3 −1 4<br>A =   3  ,  B =   ⇒ A + B =  <br>4 2 0 1 2 4  5 4 4 <br> 5 5<br> <br>Therefore (A + B)′ =  3 −1 4<br> 4 4<br> 3 4  2 1<br>Now A′ =  3 2 , B′ = −1 2 ,<br> 2 0  2 4<br>   <br> 5 5<br>So A′ + B′ =  3 −1 4<br> 4 4<br>Thus (A + B)′ = A′ + B′<br>(iii) We have<br> −1 2 2 k − k 2 k <br>k B  = k  2  =  <br>1 2 4   k 2 k 4 k <br>2 k k   2 1<br>′ − k 2 k  = k −1 2 = k B′<br><!-- End of picture text -->
+⎡3 3 2⎤ ′ ⎢ ⎥ ′ ′ ⎡3 3 2⎤<br>A = ⎢ ⎥ ⇒ A = ⎢ 3 2⎥ ⇒ (A ) = ⎢ ⎥ = A<br>⎣4 2 0 ⎦ ⎢⎣ 2 0⎥⎦ ⎣4 2 0 ⎦<br>Thus (A′)′ = A<br>(ii) We have<br>⎡ 3 2⎤ ⎡2 −1 2⎤ ⎡5 3 −1 4⎤<br>A =  ⎢ 3 ⎥ ,  B = ⎢ ⎥ ⇒ A + B = ⎢ ⎥<br>⎣4 2 0⎦ ⎣1 2 4 ⎦ ⎣5 4 4 ⎦<br>⎡ 5 5⎤<br>⎢ ⎥<br>Therefore (A + B)′ = ⎢ 3 −1 4⎥<br>⎢⎣ 4 4⎥⎦<br>⎡ 3 4⎤ ⎡ 2 1⎤<br>Now A′ = ⎢⎢ 3 2⎥⎥ , B′ = ⎢⎢−1 2⎥⎥ ,<br>⎢ 2 0⎥ ⎢ 2 4⎥<br>⎣ ⎦ ⎣ ⎦<br>⎡ 5 5⎤<br>So A′ + B′ = ⎢⎢ 3 −1 4⎥⎥<br>⎢⎣ 4 4⎥⎦<br>Thus (A + B)′ = A′ + B′<br>(iii) We have<br>⎡ −1 2⎤ ⎡2 k − k 2 k ⎤<br>k B  = k ⎢ 2 ⎥ = ⎢ ⎥<br>⎣1 2 4 ⎦ ⎣ k 2 k 4 k ⎦<br>⎡2 k k ⎤ ⎡ 2 1⎤<br>′ ⎢− k 2 k ⎥ = k ⎢−1 2⎥ = k B′<br><!-- End of picture text -->
 
 
 
@@ -909,7 +909,7 @@ Now
 
 Therefore, the result is true for _n_ = _k_ + 1. Thus by principle of mathematical induction, 
 
-we have A _n_ = −cossin _nn_ θθ cossin _nn_ θθ , holds for all natural numbers. 
+we have A _n_ = ⎢⎡⎣−cossin _nn_ θθ cossin _nn_ θθ⎤⎥⎦ , holds for all natural numbers. 
 
 **Example 24** If A and B are symmetric matrices of the same order, then show that AB is symmetric if and only if A and B commute, that is AB = BA. 
 

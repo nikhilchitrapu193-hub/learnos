@@ -25,7 +25,7 @@ _a_ <u>1</u> _b_ <u>1</u> ≠ or, _a_ 1 _b_ 2 – _a_ 2 _b_ 1 ≠ 0,  then the s
 
 **P.S. Laplace (1749-1827)** 
 
-which determines uniqueness of solution is associated with the matrix A =  _a_ 1 _b_ 1   _a_ 2 _b_ 2  
+which determines uniqueness of solution is associated with the matrix A = ⎢⎡ _a_ 1 _b_ 1 ⎤⎥ ⎣ _a_ 2 _b_ 2 ⎦ 
 
 and is called the determinant of A or det A. Determinants have wide applications in Engineering, Science, Economics, Social Science, etc. 
 
@@ -468,7 +468,7 @@ Reprint 2026-27
 
 92 MATHEMATICS 
 
- 2 3  **Example 15** Show that the matrix A = <sup></sup> 1 2 <sup>satisfies the equation A2 – 4A + I= O,</sup> where I is 2 × 2 identity matrix and O is 2 × 2 zero matrix. Using this equation, find A<sup>–1</sup> . 
+⎡ 2 3 ⎤ **Example 15** Show that the matrix A = ⎣<sup>⎢</sup> 1 2 ⎦<sup>⎥satisfies the equation A2 – 4A + I= O,</sup> where I is 2 × 2 identity matrix and O is 2 × 2 zero matrix. Using this equation, find A<sup>–1</sup> . 
 
 
 

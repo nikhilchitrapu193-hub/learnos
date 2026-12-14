@@ -88,7 +88,7 @@ Now, the number of possible outcomes = 3.
 
 (i) The number of outcomes favourable to the event Y = 1. 
 
-1 So, P(Y) = 3 1 1 Similarly, (ii) P(R) = 3<sup>and(iii)P(B) =</sup> 3<sup></sup> 
+1 So, P(Y) = 3 1 1 Similarly, (ii) P(R) = 3<sup>and(iii)P(B) =</sup> 3<sup>⋅</sup> 
 
 #### **Remarks :** 
 
@@ -128,7 +128,7 @@ From (i) and (ii) of Example 3, we also get
 
 
 
-where E is the event ‘getting a number >4’ and F is the event ‘getting a number  4’. 
+where E is the event ‘getting a number >4’ and F is the event ‘getting a number ≤ 4’. 
 
 Note that getting a number _not_ greater than 4 is same as getting a number less than or equal to 4, and vice versa. 
 
@@ -180,7 +180,7 @@ So, the probability of an event which is _sure_ (or _certain_ ) to occur is 1. S
 
 
 
-Now, let us take an example related to playing cards. Have you seen a deck of playing cards? It consists of 52 cards which are divided into 4 suits of 13 cards each— spades (  ), hearts (  ), diamonds (  ) and clubs (  ). Clubs and spades are of black colour, while hearts and diamonds are of red colour. The cards in each suit are ace, king, queen, jack, 10, 9, 8, 7, 6, 5, 4, 3 and 2. Kings, queens and jacks are called _face cards_ . 
+Now, let us take an example related to playing cards. Have you seen a deck of playing cards? It consists of 52 cards which are divided into 4 suits of 13 cards each— spades ( ↔ ), hearts (  ), diamonds (  ) and clubs (  ). Clubs and spades are of black colour, while hearts and diamonds are of red colour. The cards in each suit are ace, king, queen, jack, 10, 9, 8, 7, 6, 5, 4, 3 and 2. Kings, queens and jacks are called _face cards_ . 
 
 **Example 4 :** One card is drawn from a well-shuffled deck of 52 cards. Calculate the probability that the card will 
 
@@ -214,7 +214,7 @@ The number of possible outcomes = 52
 
 **Remark :** Note that F is nothing but E . Therefore, we can also calculate P(F) as 
 
-1 12 follows: P(F) = P( E ) = 1 – P(E) = 1    13 13 
+1 12 follows: P(F) = P( E ) = 1 – P(E) = 1 − = ⋅ 13 13 
 
 **Example 5 :** Two players, Sangeeta and Reshma, play a tennis match. It is known that the probability of Sangeeta winning the match is 0.62. What is the probability of Reshma winning the match? 
 
@@ -300,7 +300,7 @@ So, the number of outcomes favourable to E is 3.
 
 
 
-3 i.e., the probability that Harpreet gets at least one head is 4<sup></sup> 
+3 i.e., the probability that Harpreet gets at least one head is 4<sup>⋅</sup> 
 
 **Note :** You can also find P(E) as follows: 
 
@@ -332,7 +332,7 @@ Since all the outcomes are equally likely, we can argue that, of the total dista
 
 1 of 2, the distance favourable to the event E is 2<sup>.</sup> 
 
-1 So, P(E) = Distance favourable to the event E <u>2</u>  1 Total distance in which outcomes can lie<sup>=</sup> 2 4 
+1 So, P(E) = Distance favourable to the event E <u>2</u> = 1 Total distance in which outcomes can lie<sup>=</sup> 2 4 
 
 Can we now extend the idea of Example 10 for finding the probability as the ratio of the favourable area to the total area? 
 
@@ -354,7 +354,7 @@ MATHEMATICS
 
 Area of the lake = (2.5 × 3) km<sup>2</sup> = 7.5 km<sup>2</sup> 
 
-7.5  5  Therefore, P (helicopter crashed in the lake) =   40.5 405 27 
+7.5 7 5  Therefore, P (helicopter crashed in the lake) = = = 40.5 405 27 
 
 **Example 12 :** A carton consists of 100 shirts of which 88 are good, 8 have minor defects and 4 have major defects. Jimmy, a trader, will only accept the shirts which are good, but Sujatha, another trader, will only reject the shirts which have major defects. One shirt is drawn at random from the carton. What is the probability that 
 
@@ -366,7 +366,7 @@ Area of the lake = (2.5 × 3) km<sup>2</sup> = 7.5 km<sup>2</sup>
 
 (i) The number of outcomes favourable (i.e., acceptable) to Jimmy = 88 (Why?) 
 
-88 Therefore, P (shirt is acceptable to Jimmy) = 100<sup></sup> 0.88 
+88 Therefore, P (shirt is acceptable to Jimmy) = 100<sup>=</sup> 0.88 
 
 (ii) The number of outcomes favourable to Sujatha = 88 + 8 = 96 (Why?) 
 
@@ -564,7 +564,7 @@ PROBABILITY
 
    - (i) If two coins are tossed simultaneously there are three possible outcomes—two heads, two tails or one of each. Therefore, for each of these outcomes, the 1 
 
-   - probability is 3<sup></sup> 
+   - probability is 3<sup>⋅</sup> 
 
 (ii) If a die is thrown, there are two possible outcomes—an odd number or an even 1 number. Therefore, the probability of getting an odd number is 2<sup>.</sup> 
 
@@ -584,7 +584,7 @@ where we assume that the outcomes of the experiment are equally likely.
 
 **4.** The probability of an event E is a number P(E) such that 
 
-0  P (E)  1 
+0 ≤ P (E) ≤ 1 
 
 **5.** An event having only one outcome is called an elementary event. The sum of the probabilities of all the elementary events of an experiment is 1. 
 

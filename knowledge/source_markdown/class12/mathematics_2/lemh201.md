@@ -112,7 +112,7 @@ We already know the formulae for the derivatives of many important functions. Fr
 
 
 <!-- Start of picture text -->
-(i)   = xn  ; xn dx = + C ,  n ≠ –1<br>dx  n + 1  ∫ n + 1<br>Particularly, we note that<br>d<br>dx ( x ) = 1  ; ∫ dx = x + C<br>d<br>(ii) dx (sin x ) = cos x  ; ∫ cos x dx = sin x + C<br>d<br>(iii) dx ( – cos x ) = sin x  ; ∫ sin x dx = – cos x + C<br>(iv) dxd (tan x ) = sec2 x  ; ∫ sec2 x dx = tan x + C<br>(v) dxd ( – cot x ) = cosec2 x  ; ∫ cosec2 x dx = – cot x + C<br>d<br>(vi) dx (sec x ) = sec x tan x  ; ∫ sec x tan x dx = sec x + C<br>d<br>(vii) dx ( – cosec x ) = cosec x cot x  ; ∫ cosec x cot x dx = – cosec x + C<br>d – 1 1 dx – 1<br>sin x = = sin x + C<br>(viii) dx ( ) 1 – x 2  ; ∫ 1 – x 2<br>d – cos– 1 x = 1 dx = – cos – 1 x + C<br>(ix) dx ( ) 1 – x 2  ; ∫ 1 – x 2<br><!-- End of picture text -->
+(i) ⎜ ⎟ = xn  ; xn dx = + C ,  n ≠ –1<br>dx ⎝ n + 1 ⎠ ∫ n + 1<br>Particularly, we note that<br>d<br>dx ( x ) = 1  ; ∫ dx = x + C<br>d<br>(ii) dx (sin x ) = cos x  ; ∫ cos x dx = sin x + C<br>d<br>(iii) dx ( – cos x ) = sin x  ; ∫ sin x dx = – cos x + C<br>(iv) dxd (tan x ) = sec2 x  ; ∫ sec2 x dx = tan x + C<br>(v) dxd ( – cot x ) = cosec2 x  ; ∫ cosec2 x dx = – cot x + C<br>d<br>(vi) dx (sec x ) = sec x tan x  ; ∫ sec x tan x dx = sec x + C<br>d<br>(vii) dx ( – cosec x ) = cosec x cot x  ; ∫ cosec x cot x dx = – cosec x + C<br>d – 1 1 dx – 1<br>sin x = = sin x + C<br>(viii) dx ( ) 1 – x 2  ; ∫ 1 – x 2<br>d – cos– 1 x = 1 dx = – cos – 1 x + C<br>(ix) dx ( ) 1 – x 2  ; ∫ 1 – x 2<br><!-- End of picture text -->
 
 Reprint 2026-27 
 
@@ -578,7 +578,7 @@ Reprint 2026-27
 
 
 <!-- Start of picture text -->
-dx 1 dx<br>Thus ∫ 3 x 2 + 13 x −10  = 3 ∫  x + 13 2 −  17 2<br> 6   6 <br>13<br>Put  x + = t . Then  dx  =  dt .<br>6<br>dx 1 dt<br>Therefore, ∫ 3 x 2 +13 x −10  = 3 ∫ t 2 − 17 2<br> 6 <br>17<br>t –<br>1 6<br>= 17 log 17 + C1<br>3× 2 × t +<br>6 6<br>13 17<br>x + –<br>1 6 6<br>= 17 log 13 17 + C1<br>x + +<br>6 6<br>1 6 x − 4<br>= log + C1<br>17 6 x + 30<br>1 3 x − 2 1 1<br><!-- End of picture text -->
+dx 1 dx<br>Thus ∫ 3 x 2 + 13 x −10  = 3 ∫ ⎛⎜ x + 13 ⎞⎟2 − ⎛⎜ 17 ⎞⎟2<br>⎝ 6 ⎠ ⎝ 6 ⎠<br>13<br>Put  x + = t . Then  dx  =  dt .<br>6<br>dx 1 dt<br>Therefore, ∫ 3 x 2 +13 x −10  = 3 ∫ t 2 − ⎛⎜17 ⎟⎞2<br>⎝ 6 ⎠<br>17<br>t –<br>1 6<br>= 17 log 17 + C1<br>3× 2 × t +<br>6 6<br>13 17<br>x + –<br>1 6 6<br>= 17 log 13 17 + C1<br>x + +<br>6 6<br>1 6 x − 4<br>= log + C1<br>17 6 x + 30<br>1 3 x − 2 1 1<br><!-- End of picture text -->
 
 Reprint 2026-27 
 
@@ -1479,7 +1479,7 @@ Putting (2) in (1), we get
 
 
 
-**Example 39** Find ∫  cot _x_ + tan _x_  _dx_ **Solution** We have 
+**Example 39** Find ∫ ⎡⎣ cot _x_ + tan _x_ ⎤⎦ _dx_ **Solution** We have 
 
 
 

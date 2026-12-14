@@ -246,7 +246,7 @@ _The World of Numbers_ **49**
 
 
 <!-- Start of picture text -->
-2 4 5 10<br>(i)  and (ii)  and<br>3 6 4 8<br>(iii)  − 3 and − 6 (iv)  9<br>5 10 3 � and 3<br> 2. Find the sum:<br>2 3 7 5<br>(i)  + (ii)  +<br>5 10 12 8<br>4 3<br>(iii)  − +<br>7 14<br> 3. Find the difference:<br>5 1 11 3<br>(i)  − (ii)  −<br>6 4 8 4<br>7  2 <br>− −−<br>(iii)<br>9   3  <br> 4. Find the product:<br>2 3 7 5<br>(i)  × (ii)  ×<br>3 10 11 8<br>4 5<br>(iii)  − ×<br>7 14<br><!-- End of picture text -->
+2 4 5 10<br>(i)  and (ii)  and<br>3 6 4 8<br>(iii)  − 3 and − 6 (iv)  9<br>5 10 3 � and 3<br> 2. Find the sum:<br>2 3 7 5<br>(i)  + (ii)  +<br>5 10 12 8<br>4 3<br>(iii)  − +<br>7 14<br> 3. Find the difference:<br>5 1 11 3<br>(i)  − (ii)  −<br>6 4 8 4<br>7 ⎛ 2 ⎞<br>− −−<br>(iii)<br>9 ⎝ ⎜ 3 ⎠ ⎟<br> 4. Find the product:<br>2 3 7 5<br>(i)  × (ii)  ×<br>3 10 11 8<br>4 5<br>(iii)  − ×<br>7 14<br><!-- End of picture text -->
 
 
 
@@ -353,11 +353,11 @@ This means that there are infinitely many rational numbers between any two point
 
 _The World of Numbers_ 
 
-- 1  5  
+- 1 ⎞ 5 ⎞ 
 
 - − 
 
-- 3. Simplify the expression: <sup></sup> 4 <sup>+ </sup> <sup></sup> 12 <sup>.</sup> 
+- 3. Simplify the expression: ⎝<sup>⎜</sup> 4 ⎠<sup>⎟+ ⎛</sup> ⎝<sup>⎜</sup> 12 ⎠<sup>⎟.</sup> 
 
 - <u>3</u> 
 

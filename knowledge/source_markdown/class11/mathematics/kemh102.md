@@ -577,7 +577,7 @@ Reprint 2026-27
 
 
 
- _x_ 2 , 0 ≤ _x_ ≤ 2 The relation _g_ is defined by _g_ ( _x_ ) = 3 _x_ , 2 ≤ _x_ ≤ 10 Show that _f_ is a function and _g_ is not a function. 
+⎧⎪ _x_ 2 , 0 ≤ _x_ ≤ 2 The relation _g_ is defined by _g_ ( _x_ ) =⎨ ⎪⎩3 _x_ , 2 ≤ _x_ ≤ 10 Show that _f_ is a function and _g_ is not a function. 
 
 
 
@@ -667,7 +667,7 @@ Reprint 2026-27
 
    - ( _f_ . _g_ ) ( _x_ )    = _f_ ( _x_ ) . _g_ ( _x_ ), _x_ ∈ X 
 
-( _kf_ ) ( _x_ )     = _k_ ( _f_ ( _x_ ) ), _x_ ∈ X, where _k_ is a real number.  _<u>f f</u>_ <u>(</u> _x_ <u>)</u>  ( _x_ ) =<sup>∈X,</sup><sup>_g_(</sup><sup>_x_) ≠ 0</sup>  _g g_ ( _x_ )<sup>,</sup><sup>_x_</sup> 
+( _kf_ ) ( _x_ )     = _k_ ( _f_ ( _x_ ) ), _x_ ∈ X, where _k_ is a real number. ⎛⎞ _<u>f f</u>_ <u>(</u> _x_ <u>)</u> ⎜⎟ ( _x_ ) =<sup>∈X,</sup><sup>_g_(</sup><sup>_x_) ≠ 0</sup> ⎝⎠ _g g_ ( _x_ )<sup>,</sup><sup>_x_</sup> 
 
 ### **_Historical Note_** 
 

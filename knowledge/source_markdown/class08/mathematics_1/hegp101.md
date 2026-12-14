@@ -718,7 +718,7 @@ A Square and A Cube<br><!-- End of picture text -->
 
 - All perfect squares end with 0, 1, 4, 5, 6 or 9. Squares can only have an even number of zeros at the end. 
 
-- **Square root** is the inverse operation of square. Every perfect square has two integral square roots. The positive square root of a number is denoted by the symbol √ . For example, √ 9 = 3. 
+- **Square root** is the inverse operation of square. Every perfect square has two integral square roots. The positive square root of a number is denoted by the symbol √ . For example, √⎯ 9 = 3. 
 
 - A **number** obtained by multiplying a number by itself three times is called a **cube** . For example 1, 8, 27, ... ,etc., are cubes. 
 

@@ -828,7 +828,7 @@ Toshi ran longer distance
 
 - **Q.1. The area of a rectangular garden 25 m long is 300 sq m. What is the width of the garden?** 
 
-- Ans. Width of the garden = 300  25 = 12 m. 
+- Ans. Width of the garden = 300 ÷ 25 = 12 m. 
 
 - **Q.2. What is the cost of tiling a rectangular plot of land 500 m long and 200 m wide at the rate of Rs.8 per hundred sq. m?** 
 

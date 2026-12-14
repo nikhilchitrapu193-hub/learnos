@@ -1353,7 +1353,7 @@ Q3 . 𝟒 𝟔 = = = = Ans. 4 = 2 = 6 = 8 = 10 = …….
 
 3
 
-Ans. Each child gets 4 roti. Division fact:   3  4 = 3 4 Addition fact: 3 = 3 4 + 3 4 + 3 4 + Multiplication fact: 3 = 4 × 3
+Ans. Each child gets 4 roti. Division fact:   3 ÷ 4 = 3 4 Addition fact: 3 = 3 4 + 3 4 + 3 4 + Multiplication fact: 3 = 4 × 3
 
 4
 
@@ -1361,7 +1361,7 @@ Ans. Each child gets 4 roti. Division fact:   3  4 = 3 4 Addition fact: 3 = 3
 
 Ans. 2  Rotis  equally  shared  by  4  children.  Each  child roti.
 
-Division fact :2  4 = 2 4 = 1 2 Addition fact: 2 = 1 2 + 1 2 + 1 2 + 1 2 Multiplication fact: 2 = 4 × 1 2
+Division fact :2 ÷ 4 = 2 4 = 1 2 Addition fact: 2 = 1 2 + 1 2 + 1 2 + 1 2 Multiplication fact: 2 = 4 × 1 2
 
 - Q3. Anil was in a group where 2 cakes were divided equally among 5 children. How much cake would Anil get?
 

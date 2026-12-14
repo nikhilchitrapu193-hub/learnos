@@ -88,7 +88,7 @@ Total surface area of the toy = CSA of hemisphere + CSA of cone Now, let us cons
 
 **Example 1 :** Rasheed got a playing top ( _lattu_ ) as his birthday present, which surprisingly had no colour on it. He wanted to colour it with his crayons. The top is shaped like a cone surmounted by a hemisphere (see Fig 12.6). The entire top is 5 cm in height and the diameter of the top is 3.5 cm. Find the area he 
 
-22 has to colour. (Take  = 7<sup>)</sup> 
+22 has to colour. (Take π = 7<sup>)</sup> 
 
 **Fig. 12.6** 
 
@@ -124,7 +124,7 @@ This gives the surface area of the top as
 
 You may note that ‘total surface area of the top’ is _not_ the sum of the total surface areas of the cone and hemisphere. 
 
-**Example 2 :** The decorative block shown in Fig. 12.7 is made of two solids — a cube and a hemisphere. The base of the block is a cube with edge 5 cm, and the hemisphere fixed on the top has a diameter of 4.2 cm. Find the total surface area of the block. 22 (Take  = 7<sup>)</sup> 
+**Example 2 :** The decorative block shown in Fig. 12.7 is made of two solids — a cube and a hemisphere. The base of the block is a cube with edge 5 cm, and the hemisphere fixed on the top has a diameter of 4.2 cm. Find the total surface area of the block. 22 (Take π = 7<sup>)</sup> 
 
 
 
@@ -145,13 +145,13 @@ Reprint 2026-27
 
 SURFACE AREAS AND VOLUMES 
 
-**Example 3 :** A wooden toy rocket is in the shape of a cone mounted on a cylinder, as shown in Fig. 12.8. The height of the entire rocket is 26 cm, while the height of the conical part is 6 cm. The base of the conical portion has a diameter of 5 cm, while the base diameter of the cylindrical portion is 3 cm. If the conical portion is to be painted orange and the cylindrical portion yellow, find the area of the rocket painted with each of these colours. (Take  = 3.14) 
+**Example 3 :** A wooden toy rocket is in the shape of a cone mounted on a cylinder, as shown in Fig. 12.8. The height of the entire rocket is 26 cm, while the height of the conical part is 6 cm. The base of the conical portion has a diameter of 5 cm, while the base diameter of the cylindrical portion is 3 cm. If the conical portion is to be painted orange and the cylindrical portion yellow, find the area of the rocket painted with each of these colours. (Take π = 3.14) 
 
 
 
 
 
-**Solution :** Denote radius of cone by _r_ , slant height of cone by _l_ , height of cone by _h_ , radius   of cylinder by _r_ and height of cylinder by _h_ .  Then _r_ = 2.5 cm, _h_ = 6 cm, _r_ = 1.5 cm, _h_  = 26 – 6 = 20 cm and 
+**Solution :** Denote radius of cone by _r_ , slant height of cone by _l_ , height of cone by _h_ , radius ′ ′ of cylinder by _r_ and height of cylinder by _h_ . ′ Then _r_ = 2.5 cm, _h_ = 6 cm, _r_ = 1.5 cm, _h_ ′ = 26 – 6 = 20 cm and 
 
 
 
@@ -163,7 +163,7 @@ So, the area to be painted orange = CSA of the cone + base area of the cone – 
 
 Now, the area to be painted yellow = CSA of the cylinder 
 
-+ area of one base of the cylinder    = 2  _r h_ +  ( _r_ )<sup>2</sup>    =  _r_ (2 _h_ + _r_ ) = (3.14 × 1.5) (2 × 20 + 1.5) cm<sup>2</sup> = 4.71 × 41.5 cm<sup>2</sup> = 195.465 cm<sup>2</sup> 
++ area of one base of the cylinder ′ ′ ′ = 2 π _r h_ + π ( _r_ )<sup>2</sup> ′ ′ ′ = π _r_ (2 _h_ + _r_ ) = (3.14 × 1.5) (2 × 20 + 1.5) cm<sup>2</sup> = 4.71 × 41.5 cm<sup>2</sup> = 195.465 cm<sup>2</sup> 
 
 Reprint 2026-27 
 
@@ -175,7 +175,7 @@ MATHEMATICS
 
 in the shape of a cylinder with a hemispherical depression at one end (see Fig. 12.9). The height of the cylinder is 1.45 m and its radius is 30 cm. Find the 
 
-22 total surface area of the bird-bath. (Take  = 7<sup>)</sup> **Solution :** Let _h_ be height of the cylinder, and _r_ the common radius of the cylinder and hemisphere. Then, 
+22 total surface area of the bird-bath. (Take π = 7<sup>)</sup> **Solution :** Let _h_ be height of the cylinder, and _r_ the common radius of the cylinder and hemisphere. Then, 
 
 
 
@@ -196,7 +196,7 @@ the total surface area of the bird-bath = CSA of cylinder + CSA of hemisphere
 
 ### **EXERCISE 12.1** 
 
-22 Unless stated otherwise, take  = 7<sup></sup> 
+22 Unless stated otherwise, take π = 7<sup>⋅</sup> 
 
 **1.** 2 cubes each of volume 64 cm<sup>3</sup> are joined end to end. Find the surface area of the resulting cuboid. 
 
@@ -242,7 +242,7 @@ In the previous section, we have discussed how to find the surface area of solid
 
 **Fig. 12.12** 
 
-22 shed? (Take  = 7<sup>)</sup> 
+22 shed? (Take π = 7<sup>)</sup> 
 
 Reprint 2026-27 
 
@@ -262,11 +262,11 @@ Next, the total space occupied by the machinery = 300 m<sup>3</sup> And the tota
 
 = 1128.75 – (300.00 + 1.60) = 827.15 m<sup>3</sup> 
 
-**Example 6 :** A juice seller was serving his customers using glasses as shown in Fig. 12.13. The inner diameter of the cylindrical glass was 5 cm, but the bottom of the glass had a hemispherical raised portion which reduced the capacity of the glass. If the height of a glass was 10 cm, find the apparent capacity of the glass and its actual capacity. (Use  = 3.14.) **Fig. 12.13** 
+**Example 6 :** A juice seller was serving his customers using glasses as shown in Fig. 12.13. The inner diameter of the cylindrical glass was 5 cm, but the bottom of the glass had a hemispherical raised portion which reduced the capacity of the glass. If the height of a glass was 10 cm, find the apparent capacity of the glass and its actual capacity. (Use π = 3.14.) **Fig. 12.13** 
 
 **Solution :** Since the inner diameter of the glass = 5 cm and height = 10 cm, 
 
-the apparent capacity of the glass =  _r_<sup>2</sup> _h_ 
+the apparent capacity of the glass = π _r_<sup>2</sup> _h_ 
 
 = 3.14 × 2.5 × 2.5 × 10 cm<sup>3</sup> = 196.25 cm<sup>3</sup> 
 
@@ -284,7 +284,7 @@ Reprint 2026-27
 
 SURFACE AREAS AND VOLUMES 
 
-**Example 7 :** A solid toy is in the form of a hemisphere surmounted by a right circular cone. The height of the cone is 2 cm and the diameter of the base is 4 cm. Determine the volume of the toy.  If a right circular cylinder circumscribes the toy, find the difference of the volumes of the cylinder and the toy. (Take  = 3.14) 
+**Example 7 :** A solid toy is in the form of a hemisphere surmounted by a right circular cone. The height of the cone is 2 cm and the diameter of the base is 4 cm. Determine the volume of the toy.  If a right circular cylinder circumscribes the toy, find the difference of the volumes of the cylinder and the toy. (Take π = 3.14) 
 
 
 
@@ -309,11 +309,11 @@ Hence, the required difference of the two volumes = 25.12 cm<sup>3</sup> .
 
 ### **EXERCISE 12.2** 
 
-22 Unless stated otherwise, take  = 
+22 Unless stated otherwise, take π = 
 
 7<sup>.</sup> 
 
-- **** A solid is in the shape of a cone standing on a hemisphere with both their radii being equal to 1 cm and the height of the cone is equal to its radius.  Find the volume of the solid in terms of  . 
+- **.** A solid is in the shape of a cone standing on a hemisphere with both their radii being equal to 1 cm and the height of the cone is equal to its radius.  Find the volume of the solid in terms of π . 
 
 **2.** Rachel, an engineering student, was asked to make a model shaped like a cylinder with two cones attached at its two ends by using a thin aluminium sheet. The diameter of the model is 3 cm and its length is 12 cm.  If each cone has a height of 2 cm, find the volume of air contained in the model that Rachel made. (Assume the outer and inner dimensions of the model to be nearly the same.) 
 
@@ -339,11 +339,11 @@ MATHEMATICS
 
 **Fig. 12.16** 
 
-**6.** A solid iron pole consists of a cylinder of height 220 cm and base diameter 24 cm, which is surmounted by another cylinder of height 60 cm and radius 8 cm.  Find the mass of the pole, given that 1 cm<sup>3</sup> of iron has approximately 8g mass.  (Use  = 3.14) 
+**6.** A solid iron pole consists of a cylinder of height 220 cm and base diameter 24 cm, which is surmounted by another cylinder of height 60 cm and radius 8 cm.  Find the mass of the pole, given that 1 cm<sup>3</sup> of iron has approximately 8g mass.  (Use π  = 3.14) 
 
 **7.** A solid consisting of a right circular cone of height 120 cm and radius 60 cm standing on a hemisphere of radius 60 cm is placed upright in a right circular cylinder full of water such that it touches the bottom.  Find the volume of water left in the cylinder, if the radius of the cylinder is 60 cm and its height is 180 cm. 
 
-**8.** A spherical glass vessel has a cylindrical neck 8 cm long, 2 cm in diameter; the diameter of the spherical part is 8.5 cm. By measuring the amount of water it holds, a child finds its volume to be 345 cm<sup>3</sup> . Check whether she is correct, taking the above as the inside measurements, and  = 3.14. 
+**8.** A spherical glass vessel has a cylindrical neck 8 cm long, 2 cm in diameter; the diameter of the spherical part is 8.5 cm. By measuring the amount of water it holds, a child finds its volume to be 345 cm<sup>3</sup> . Check whether she is correct, taking the above as the inside measurements, and π = 3.14. 
 
 ### **12.4 Summary** 
 

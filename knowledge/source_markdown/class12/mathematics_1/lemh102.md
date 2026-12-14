@@ -46,11 +46,11 @@ and onto with range [– 1, 1]. Actually, sine function restricted to any of the
 
 therefore, define the inverse of sine function in each of these intervals. We denote the inverse of sine function by sin<sup>–1</sup> (arc sine function). Thus, sin<sup>–1</sup> is a function whose 
 
- −π3 −π   −π π  domain is [– 1, 1] and range could be any of the intervals  ,  ,  ,  or  2 2   2 2  
+⎡ −π3 −π ⎤ ⎡ −π π ⎤ domain is [– 1, 1] and range could be any of the intervals ⎢ , ⎥ , ⎢ , ⎥ or ⎣ 2 2 ⎦ ⎣ 2 2 ⎦ 
 
 
 
- −π π function sin<sup>–1</sup> . The branch with range  ,   2 2 <sup>is called the</sup><sup>_principal value branch,_</sup> _whereas other intervals as range give different branches of_ sin<sup>–1</sup> . When we refer to the function sin<sup>–1</sup> , we take it as the function whose domain is [–1, 1] and range is  −π π  −π π   ,  . We write  sin<sup>–1</sup> : [–1, 1] →  ,   2 2   2 2  
+⎡ −π π⎤ function sin<sup>–1</sup> . The branch with range ⎢ , ⎥ ⎣ 2 2 ⎦<sup>is called the</sup><sup>_principal value branch,_</sup> _whereas other intervals as range give different branches of_ sin<sup>–1</sup> . When we refer to the function sin<sup>–1</sup> , we take it as the function whose domain is [–1, 1] and range is ⎡ −π π⎤ ⎡ −π π ⎤ ⎢ , ⎥ . We write  sin<sup>–1</sup> : [–1, 1] → ⎢ , ⎥ ⎣ 2 2 ⎦ ⎣ 2 2 ⎦ 
 
 From the definition of the inverse functions, it follows that sin (sin<sup>–1</sup> _x_ ) = _x_ 
 
@@ -92,11 +92,11 @@ Fig 2.2 (i) Fig 2.2 (ii)<br><!-- End of picture text -->
 
 Let us now discuss cosec<sup>–1</sup> _x_ and sec<sup>–1</sup> _x_ as follows: 
 
-1 Since, cosec _x_ = sin _x_<sup>, the domain of the cosec function is the set {</sup><sup>_x_:</sup><sup>_x_∈</sup><sup>**R**and</sup> _x_ ≠ _n_ π, _n_ ∈ **Z** } and the range is the set { _y_ : _y_ ∈ **R** , _y_ ≥ 1 or _y_ ≤ –1} i.e., the set **R** – (–1, 1). It means that _y_ = cosec _x_ assumes all real values except –1 < _y_ < 1 and is not defined for integral multiple of π. If we restrict the domain of cosec function to − π , π     2 2 <sup>– {0}, then it is one to one and onto with its range as the set</sup><sup>**R**– (– 1, 1). Actually,</sup> 
+1 Since, cosec _x_ = sin _x_<sup>, the domain of the cosec function is the set {</sup><sup>_x_:</sup><sup>_x_∈</sup><sup>**R**and</sup> _x_ ≠ _n_ π, _n_ ∈ **Z** } and the range is the set { _y_ : _y_ ∈ **R** , _y_ ≥ 1 or _y_ ≤ –1} i.e., the set **R** – (–1, 1). It means that _y_ = cosec _x_ assumes all real values except –1 < _y_ < 1 and is not defined for integral multiple of π. If we restrict the domain of cosec function to ⎡− π , π ⎤ ⎢ ⎥ ⎣ 2 2 ⎦<sup>– {0}, then it is one to one and onto with its range as the set</sup><sup>**R**– (– 1, 1). Actually,</sup> 
 
 
 
- π , 3π −π{ } etc., is bijective and its range is the set of all real numbers **R** – (–1, 1).  2 2  
+⎢⎡ π , 3π ⎥⎤−π{ } etc., is bijective and its range is the set of all real numbers **R** – (–1, 1). ⎣ 2 2 ⎦ 
 
 Reprint 2026-27 
 
@@ -121,7 +121,7 @@ Reprint 2026-27
 
 INVERSE TRIGONOMETRIC FUNCTIONS     23 
 
-its range as the set **R** – (–1, 1). Actually, secant function  restricted to any of the −π π 3π intervals [–π, 0] – { }, [0, π] –  , [π, 2π] – { } etc., is bijective and its range 2 2 2 is **R** – {–1, 1}. Thus sec<sup>–1</sup> can be defined as a function whose domain is **R** – (–1, 1) and −π π 3π range could be any of the intervals [– π, 0] – { }, [0, π] – { }, [π, 2π] – { } etc. 2 2 2 Corresponding to each of these intervals, we get different branches of the function sec<sup>–1</sup> . 
+its range as the set **R** – (–1, 1). Actually, secant function  restricted to any of the −π ⎧⎫π 3π intervals [–π, 0] – { }, [0, π] – ⎨⎬ , [π, 2π] – { } etc., is bijective and its range 2 ⎩⎭2 2 is **R** – {–1, 1}. Thus sec<sup>–1</sup> can be defined as a function whose domain is **R** – (–1, 1) and −π π 3π range could be any of the intervals [– π, 0] – { }, [0, π] – { }, [π, 2π] – { } etc. 2 2 2 Corresponding to each of these intervals, we get different branches of the function sec<sup>–1</sup> . 
 
 π The branch with range [0, π] – { } is called the _principal value branch_ of the 2 function sec<sup>–1</sup> . We thus have 
 
@@ -142,7 +142,7 @@ Reprint 2026-27
 
 24 MATHEMATICS 
 
- −π π   ,  , then it is one-one and onto with its range as **R** . Actually, tangent function  2 2   −π3 −π   −π π   π 3π  restricted to any of the intervals  ,  ,  ,  ,  ,  etc., is bijective  2 2   2 2   2 2  and its range is **R** . Thus tan<sup>–1</sup> can be defined as a function whose domain is **R** and  −π3 −π   −π π   π 3π  range could be any of the intervals  ,   ,   ,   2 2 <sup>,</sup>  2 2 <sup>,</sup>  2 2 <sup>and so on. These</sup>  −π π  intervals give different branches of the function tan<sup>–1</sup> . The branch with range  ,   2 2  is called the _principal value branch_ of the function tan<sup>–1</sup> . We thus have  −π π  tan<sup>–1</sup> : **R** →  ,   2 2  
+⎛ −π π ⎞ ⎜ , ⎟ , then it is one-one and onto with its range as **R** . Actually, tangent function ⎝ 2 2 ⎠ ⎛ −π3 −π ⎞ ⎛ −π π ⎞ ⎛ π 3π ⎞ restricted to any of the intervals ⎜ , ⎟ , ⎜ , ⎟ , ⎜ , ⎟ etc., is bijective ⎝ 2 2 ⎠ ⎝ 2 2 ⎠ ⎝ 2 2 ⎠ and its range is **R** . Thus tan<sup>–1</sup> can be defined as a function whose domain is **R** and ⎛ −π3 −π ⎞ ⎛ −π π ⎞ ⎛ π 3π ⎞ range could be any of the intervals ⎜ , ⎟ ⎜ , ⎟ ⎜ , ⎟ ⎝ 2 2 ⎠<sup>,</sup> ⎝ 2 2 ⎠<sup>,</sup> ⎝ 2 2 ⎠<sup>and so on. These</sup> ⎛ −π π ⎞ intervals give different branches of the function tan<sup>–1</sup> . The branch with range ⎜ , ⎟ ⎝ 2 2 ⎠ is called the _principal value branch_ of the function tan<sup>–1</sup> . We thus have ⎛ −π π ⎞ tan<sup>–1</sup> : **R** → ⎜ , ⎟ ⎝ 2 2 ⎠ 
 
 The graphs of the function _y_ = tan _x_ and _y_ = tan<sup>–1</sup> _x_ are given in Fig 2.5 (i), (ii). 
 
@@ -167,12 +167,12 @@ Fig 2.6 (i) Fig 2.6 (ii)<br><!-- End of picture text -->
 
 The following table gives the inverse trigonometric function (principal value branches) along with their domains and ranges. 
 
-|sin<sup>–1</sup>|:|[–1, 1]|→|,<br>2 2<br>π π<br><br><br>−<br><br><br><br>|
+|sin<sup>–1</sup>|:|[–1, 1]|→|,<br>2 2<br>π π<br>⎡<br>⎤<br>−<br>⎢<br>⎥<br>⎣<br>⎦|
 |---|---|---|---|---|
 |cos<sup>–1</sup>|:|[–1, 1]|→|[0,π]|
-|cosec<sup>–1</sup>|:|**R**– (–1,1)|→|,<br>2 2<br>π π<br><br><br>−<br><br><br><br><sup>– {0}</sup>|
+|cosec<sup>–1</sup>|:|**R**– (–1,1)|→|,<br>2 2<br>π π<br>⎡<br>⎤<br>−<br>⎢<br>⎥<br>⎣<br>⎦<sup>– {0}</sup>|
 |sec<sup>–1</sup>|:|**R**– (–1, 1)|→|[0,π] –<br>~~{ }~~<br>2<br>π|
-|tan<sup>–1</sup>|:|**R**|→|,<br>2<br>2<br>−π π<br><br><br><br><br><br>|
+|tan<sup>–1</sup>|:|**R**|→|,<br>2<br>2<br>−π π<br>⎛<br>⎞<br>⎜<br>⎟<br>⎝<br>⎠|
 |cot<sup>–1</sup>|:|**R**|→|(0,π)|
 
 
@@ -323,11 +323,11 @@ Reprint 2026-27
 
 |**Functions**<br>**Domain**|**Range**<br>**(Principal Value Branches)**|
 |---|---|
-|_y_= sin<sup>–1</sup> _x_<br>[–1, 1]|,<br>2<br>2<br>−π π<br><br><br><br><br><br>|
+|_y_= sin<sup>–1</sup> _x_<br>[–1, 1]|,<br>2<br>2<br>−π π<br>⎡<br>⎤<br>⎢<br>⎥<br>⎣<br>⎦|
 |_y_= cos<sup>–1</sup> _x_<br>[–1, 1]|[0,π]|
-|_y_= cosec<sup>–1</sup> _x_<br>**R**– (–1,1)|,<br>2<br>2<br>−π π<br><br><br><br><br><br><br>– {0}|
+|_y_= cosec<sup>–1</sup> _x_<br>**R**– (–1,1)|,<br>2<br>2<br>−π π<br>⎡<br>⎤<br>⎢<br>⎥<br>⎣<br>⎦<br>– {0}|
 |_y_= sec<sup>–1</sup> _x_<br>**R**– (–1, 1)|[0,π] –<br>~~{ }~~<br>2<br>π|
-|_y_= tan<sup>–1</sup> _x_<br>**R**|,<br>2 2<br>π π<br><br><br>−<br><br><br><br>|
+|_y_= tan<sup>–1</sup> _x_<br>**R**|,<br>2 2<br>π π<br>⎛<br>⎞<br>−<br>⎜<br>⎟<br>⎝<br>⎠|
 |_y_= cot<sup>–1</sup> _x_<br>**R**|(0,π)|
 |® <sup>sin–1</sup><sup>_x_should not be confused with (sin </sup><sup>_x_</sup><br>similarly for other trigonometric functions.|<sup>)–1. In fact (sin</sup><sup>_x_)–1 =</sup><br>1<br>sin_x_<sup>and</sup>|
 

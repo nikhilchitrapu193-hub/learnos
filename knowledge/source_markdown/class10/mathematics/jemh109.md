@@ -57,7 +57,7 @@ Reprint 2026-27
 
 SOME APPLICATIONS OF TRIGONOMETRY 
 
-(ii) the angle of elevation,  BAC, of the top of the minar 
+(ii) the angle of elevation, ∠ BAC, of the top of the minar 
 
 (iii) the height AE of the student. 
 
@@ -65,9 +65,9 @@ Assuming that the above three conditions are known, how can we determine the hei
 
 In the figure, CD = CB + BD. Here, BD = AE, which is the height of the student. 
 
-To find BC, we will use trigonometric ratios of  BAC or  A. 
+To find BC, we will use trigonometric ratios of ∠ BAC or ∠ A. 
 
-In  ABC, the side BC is the opposite side in relation to the known  A. Now, which of the trigonometric ratios can we use? Which one of them has the two values that we have and the one we need to determine? Our search narrows down to using either tan A or cot A, as these ratios involve AB and BC. 
+In Δ ABC, the side BC is the opposite side in relation to the known ∠ A. Now, which of the trigonometric ratios can we use? Which one of them has the two values that we have and the one we need to determine? Our search narrows down to using either tan A or cot A, as these ratios involve AB and BC. 
 
 
 
@@ -75,7 +75,7 @@ Now let us explain the process, we have just discussed, by solving some problems
 
 **Example 1 :** A tower stands vertically on the ground. From a point on the ground, which is 15 m away from the foot of the tower, the angle of elevation of the top of the tower is found to be 60°. Find the height of the tower. 
 
-**Solution :** First let us draw a simple diagram to represent the problem (see Fig. 9.4). Here AB represents the tower, CB is the distance of the point from the tower and  ACB is the angle of elevation. We need to determine the height of the tower, i.e., AB. Also, ACB is a triangle, right-angled at B. 
+**Solution :** First let us draw a simple diagram to represent the problem (see Fig. 9.4). Here AB represents the tower, CB is the distance of the point from the tower and ∠ ACB is the angle of elevation. We need to determine the height of the tower, i.e., AB. Also, ACB is a triangle, right-angled at B. 
 
 To solve the problem, we choose the trigonometric ratio tan 60° (or cot 60°), as the ratio involves AB and BC. 
 
@@ -119,7 +119,7 @@ SOME APPLICATIONS OF TRIGONOMETRY
 
 **Example 3 :** An observer 1.5 m tall is 28.5 m away from a chimney. The angle of elevation of the top of the chimney from her eyes is 45°. What is the height of the chimney? 
 
-**Solution :** Here, AB is the chimney, CD the observer and  ADE the angle of elevation (see Fig. 9.6). In this case, ADE is a triangle, right-angled at E and we are required to find the height of the chimney. 
+**Solution :** Here, AB is the chimney, CD the observer and ∠ ADE the angle of elevation (see Fig. 9.6). In this case, ADE is a triangle, right-angled at E and we are required to find the height of the chimney. 
 
 We have AB =  AE + BE = AE + 1.5 
 
@@ -148,13 +148,13 @@ Reprint 2026-27
 
 MATHEMATICS 
 
-Since, we know the height of the building AB, we will first consider the right  PAB. 
+Since, we know the height of the building AB, we will first consider the right Δ PAB. 
 
 
 
 
 
-AB We have tan 30° = AP 1 10 i.e., 3<sup>=</sup> AP Therefore, AP = 10 3 **Fig. 9.7** i.e., the distance of the building from P is 10 3 m = 17.32 m. Next, let us suppose DB = _x_ m. Then AD = (10 + _x_ ) m. AD 10  _x_ Now, in right  PAD, tan 45° =  AP 10 3 10  _x_ Therefore, 1 = 10 3 i.e., _x_ = 10  3  1  = 7.32 
+AB We have tan 30° = AP 1 10 i.e., 3<sup>=</sup> AP Therefore, AP = 10 3 **Fig. 9.7** i.e., the distance of the building from P is 10 3 m = 17.32 m. Next, let us suppose DB = _x_ m. Then AD = (10 + _x_ ) m. AD 10 + _x_ Now, in right Δ PAD, tan 45° = = AP 10 3 10 + _x_ Therefore, 1 = 10 3 i.e., _x_ = 10 ( 3 − 1 ) = 7.32 
 
 
 
@@ -187,7 +187,7 @@ Now, we have two right triangles ABC and ABD.
 
 **Example 6 :** The angles of depression of the top and the bottom of an 8 m tall building from the top of a multi-storeyed building are 30° and 45°, respectively. Find the height of the multistoreyed building and the distance between the two buildings. 
 
-**Solution :** In Fig. 9.9, PC denotes the multistoryed building and AB denotes the 8 m tall building. We are interested to determine the height of the multi-storeyed building, i.e., PC and the distance between the two buildings, i.e., AC. Look at the figure carefully. Observe that PB is a transversal to the parallel lines PQ and BD. Therefore,  QPB and  PBD are alternate angles, and so are equal. So  PBD = 30°. Similarly,  PAC = 45°. In right  PBD, we have 
+**Solution :** In Fig. 9.9, PC denotes the multistoryed building and AB denotes the 8 m tall building. We are interested to determine the height of the multi-storeyed building, i.e., PC and the distance between the two buildings, i.e., AC. Look at the figure carefully. Observe that PB is a transversal to the parallel lines PQ and BD. Therefore, ∠ QPB and ∠ PBD are alternate angles, and so are equal. So ∠  PBD = 30°. Similarly, ∠ PAC = 45°. In right Δ PBD, we have 
 
 
 
@@ -202,7 +202,7 @@ MATHEMATICS
 
 
 
-In right  PAC, we have 
+In right Δ PAC, we have 
 
 
 
@@ -218,7 +218,7 @@ In right  PAC, we have
 
 **Fig. 9.10** 
 
-Now, AB = AD + DB In right  APD,  A = 30°. 
+Now, AB = AD + DB In right Δ APD, ∠ A = 30°. 
 
 PD So, tan 30° = AD 
 
@@ -232,11 +232,11 @@ i.e.,
 
 
 
-Also, in right  PBD,  B = 45°. So, BD = PD = 3 m. 
+Also, in right Δ PBD, ∠ B = 45°. So, BD = PD = 3 m. 
 
 
 
-> Therefore, the width of the river is 3  3  1  m . 
+> Therefore, the width of the river is 3 ( 3 + 1 ) m . 
 
 # **EXERCISE 9.1** 
 

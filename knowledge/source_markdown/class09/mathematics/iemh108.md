@@ -421,7 +421,7 @@ Let us evaluate the ratios of consecutive pairs of terms.
 
 **188** _Ganita Manjari_ | _Grade 9_ | _Part I_ 
 
-<u>3</u> given sequence is a GP with _n_ − 1 _a_ = 5 and _r_ = 4<sup>. The</sup><sup>_nth_term =</sup><sup>_a_×</sup><sup>_r_(</sup><sup>_n_–1)</sup>  3  = 5 ×   . Substitute _n_ = 1, 2, 3, … in this expression to check if you get  4  the terms of the given sequence. 
+<u>3</u> given sequence is a GP with _n_ − 1 _a_ = 5 and _r_ = 4<sup>. The</sup><sup>_nth_term =</sup><sup>_a_×</sup><sup>_r_(</sup><sup>_n_–1)</sup> ⎛ 3 ⎞ = 5 × ⎜ ⎟ . Substitute _n_ = 1, 2, 3, … in this expression to check if you get ⎝ 4 ⎠ the terms of the given sequence. 
 
 **Exercise:** Check whether the following sequences are geometric progressions and find their _n_<sup>_th_</sup> terms. 
 
@@ -478,11 +478,11 @@ The area of the black region at each stage also leads to a geometric progression
 |**Stage (**_n_**)**|0|1|2|3|4|5|…|_n_|
 |---|---|---|---|---|---|---|---|---|
 |**Number of black**<br>**triangles (**_tn_**)**|1 = 3<sup>0 </sup>|3 = 3<sup>1</sup>|9 = 3<sup>2 </sup>|27 = 3<sup>3 </sup>|81 = 3<sup>4 </sup>|243 = 3<sup>5</sup>|…|3<sup>_n_</sup>|
-|**Shaded area (****_sn_)**|1|3<br>4|3<br>4<br>2<br><br><sup></sup><br><br><sup></sup>|3<br>4<br>3<br><br><sup></sup><br><br><sup></sup>|3<br>4<br>4<br><br><sup></sup><br><br><sup></sup>|3<br>4<br>5<br><br><sup></sup><br><br><sup></sup>|…|3<br>4<br><br><sup></sup><br><br><sup></sup><br>_n_|
+|**Shaded area (****_sn_)**|1|3<br>4|3<br>4<br>2<br>⎛<br>⎝<sup>⎜</sup><br>⎞<br>⎠<sup>⎟</sup>|3<br>4<br>3<br>⎛<br>⎝<sup>⎜</sup><br>⎞<br>⎠<sup>⎟</sup>|3<br>4<br>4<br>⎛<br>⎝<sup>⎜</sup><br>⎞<br>⎠<sup>⎟</sup>|3<br>4<br>5<br>⎛<br>⎝<sup>⎜</sup><br>⎞<br>⎠<sup>⎟</sup>|…|3<br>4<br>⎛<br>⎝<sup>⎜</sup><br>⎞<br>⎠<sup>⎟</sup><br>_n_|
 
 
 
-The explicit formula for the number of black triangles and the _n_  3  area of the black region at any stage is given by _tn_ = 3<sup>_n_</sup> and _sn_ = <sup></sup> 4 <sup></sup> respectively. The recursive rules for the same are <u>3</u> _t_ 1 = 1, _tn_ = 3 × _tn_ -1  for _n_ ≥ 2 and _s_ 1 = 1, _sn_ = 4<sup>×</sup><sup>_sn_–1 for</sup><sup>_n_≥2.</sup> 
+The explicit formula for the number of black triangles and the _n_ ⎛ 3 ⎞ area of the black region at any stage is given by _tn_ = 3<sup>_n_</sup> and _sn_ = ⎝<sup>⎜</sup> 4 ⎠<sup>⎟</sup> respectively. The recursive rules for the same are <u>3</u> _t_ 1 = 1, _tn_ = 3 × _tn_ -1  for _n_ ≥ 2 and _s_ 1 = 1, _sn_ = 4<sup>×</sup><sup>_sn_–1 for</sup><sup>_n_≥2.</sup> 
 
 **Fractals** are shapes or patterns that repeat themselves at different scales. This means that if you zoom in on a small part of a fractal, it looks similar to the whole! Fractals are found throughout nature — like in the branching of trees, in vegetables, such as cauliflower or broccoli, in the shape of snowflakes, or in the patterns of coastlines. They can be created using simple rules but can form very complex and beautiful designs. Fractals help us understand patterns in nature, and also lead us to important concepts in mathematics. 
 

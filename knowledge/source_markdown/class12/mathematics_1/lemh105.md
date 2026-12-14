@@ -749,7 +749,7 @@ To make this result a bit more attractive, we carry out the following manipulati
 
 
 
-Also, since _y_ ∈  − π , π  1 − _x_ 2  2 2 <sup>, cos</sup><sup>_y_is positive and hence cos</sup><sup>_y_=</sup> Thus, for _x_ ∈ (– 1, 1), _dy_ 1 1 = = _dx_ cos _y_ 1 − _x_ 2 
+Also, since _y_ ∈ ⎛⎜ − π , π ⎞⎟ 1 − _x_ 2 ⎝ 2 2 ⎠<sup>, cos</sup><sup>_y_is positive and hence cos</sup><sup>_y_=</sup> Thus, for _x_ ∈ (– 1, 1), _dy_ 1 1 = = _dx_ cos _y_ 1 − _x_ 2 
 
 
 
@@ -1070,7 +1070,7 @@ Differentiate the functions given in Exercises 1 to 11 w.r.t. _x_ .
 
 
 <!-- Start of picture text -->
-( x −1) ( x − 2)<br>2.<br>( x − 3) ( x − 4) ( x − 5)<br>4. x x  – 2 sin  x<br>x  1 <br> 1  1+ x <br>6.  x +  + x<br> x <br>8. (sin  x ) x  + sin –1 x<br>10. xx cos x + xx 22 +−11<br><!-- End of picture text -->
+( x −1) ( x − 2)<br>2.<br>( x − 3) ( x − 4) ( x − 5)<br>4. x x  – 2 sin  x<br>x ⎛ 1 ⎞<br>⎛ 1 ⎞ ⎜⎝1+ x ⎠⎟<br>6. ⎜ x + ⎟ + x<br>⎝ x ⎠<br>8. (sin  x ) x  + sin –1 x<br>10. xx cos x + xx 22 +−11<br><!-- End of picture text -->
 
 - 1 
 
@@ -1113,7 +1113,7 @@ In order to find derivative of function in such form, we have by chain rule.
 
 
 <!-- Start of picture text -->
-⋅<br>dt  = dx dt<br>dy<br>dy dt  dx <br>or  whenever ≠ 0<br>dx  = dx  dt <br>dt<br>Thus ddxy  = gf ′′(( tt ))  as ddty = g ′( t ) and dxdt = f ′( t )   [provided  f ′( t ) ≠ 0]<br>dy<br>Example 31 Find  dx , if  x  =  a  cos θ,  y  =  a  sin θ.<br>Solution Given that<br>x  =  a  cos θ,  y  =  a  sin θ<br>dx dy<br>Therefore<br>d θ  = –  a  sin θ,  d θ  =  a  cos θ<br>dy<br>Hence dy d θ = a cosθ = − cot θ<br>dx  = dx − a sin θ<br>d θ<br>dy<br>Example 32  Find  , if  x  =  at 2 ,  y  = 2 at .<br>dx<br>Solution Given that  x  =  at 2 ,  y  = 2 at<br>dx dy<br>So<br>dt  = 2 at    and    dt = 2 a<br><!-- End of picture text -->
+⋅<br>dt  = dx dt<br>dy<br>dy dt ⎛ dx ⎞<br>or ⎜ whenever ≠ 0⎟<br>dx  = dx ⎝ dt ⎠<br>dt<br>Thus ddxy  = gf ′′(( tt )) ⎛⎜⎝ as ddty = g ′( t ) and dxdt = f ′( t ) ⎞⎠⎟  [provided  f ′( t ) ≠ 0]<br>dy<br>Example 31 Find  dx , if  x  =  a  cos θ,  y  =  a  sin θ.<br>Solution Given that<br>x  =  a  cos θ,  y  =  a  sin θ<br>dx dy<br>Therefore<br>d θ  = –  a  sin θ,  d θ  =  a  cos θ<br>dy<br>Hence dy d θ = a cosθ = − cot θ<br>dx  = dx − a sin θ<br>d θ<br>dy<br>Example 32  Find  , if  x  =  at 2 ,  y  = 2 at .<br>dx<br>Solution Given that  x  =  at 2 ,  y  = 2 at<br>dx dy<br>So<br>dt  = 2 at    and    dt = 2 a<br><!-- End of picture text -->
 
 Reprint 2026-27 
 
@@ -1159,7 +1159,7 @@ If _x_ and _y_ are connected parametrically by the equations given in Exercises 
 
 If _f_ ′( _x_ ) is differentiable, we may differentiate (1) again w.r.t. _x_ . Then, the left hand 
 
-_d_  _dy_  side becomes   _dx_  _dx_ <sup>which is called the</sup><sup>_second order derivative_of</sup><sup>_y_w.r.t.</sup><sup>_x_and</sup> _d_ 2 _<u>y</u>_ is denoted by _dx_ 2 . The second order derivative of _f_ ( _x_ ) is denoted by _f_ ″( _x_ ). It is also denoted by D<sup>2</sup> _y_ or _y_ ″ or _y_ 2 if _y_ = _f_ ( _x_ ). We remark that higher order derivatives may be defined similarly. 
+_d_ ⎛ _dy_ ⎞ side becomes ⎜ ⎟ _dx_ ⎝ _dx_ ⎠<sup>which is called the</sup><sup>_second order derivative_of</sup><sup>_y_w.r.t.</sup><sup>_x_and</sup> _d_ 2 _<u>y</u>_ is denoted by _dx_ 2 . The second order derivative of _f_ ( _x_ ) is denoted by _f_ ″( _x_ ). It is also denoted by D<sup>2</sup> _y_ or _y_ ″ or _y_ 2 if _y_ = _f_ ( _x_ ). We remark that higher order derivatives may be defined similarly. 
 
 Reprint 2026-27 
 
@@ -1281,7 +1281,7 @@ Reprint 2026-27
 
 
 
- _x_  Observe that we could cancel cos    2 <sup>in both numerator and denominator as it</sup> is not equal to zero. Thus _f_ ′( _x_ ) = 1. 2 
+⎛ _x_ ⎞ Observe that we could cancel cos ⎜ ⎟ ⎝ 2 ⎠<sup>in both numerator and denominator as it</sup> is not equal to zero. Thus _f_ ′( _x_ ) = 1. 2 
 
 
 

@@ -41,7 +41,7 @@ suggests a unit, viz. _one complete revolution_ from the position of the initial
 
 This is often convenient for large angles. For example, we can say that a rapidly spinning wheel is making an angle of say 15 revolution per second. We shall  describe two other units of measurement of an angle which are most commonly used, viz. degree measure and radian measure. 
 
-th  1  **3.2.1** **_Degree measure_** If a rotation from the initial side to terminal side is    360 <sup>of</sup> 
+th ⎛ 1 ⎞ **3.2.1** **_Degree measure_** If a rotation from the initial side to terminal side is ⎜ ⎟ ⎝ 360 ⎠<sup>of</sup> 
 
 a revolution, the angle is said to have a measure of one _degree_ , written as 1°.  A degree is divided into 60 minutes, and a minute is divided into 60 seconds . One sixtieth of a degree is called a _minute_ , written as 1′, and one sixtieth of a minute is called a _second_ , written as 1″. Thus, 1° = 60′, 1′ = 60″ 
 
@@ -702,7 +702,7 @@ TRIGONOMETRIC FUNCTIONS 69
 
 
 <!-- Start of picture text -->
-1  5 x 3 x 15 x 3 x  1  5 x 15 x <br>=  2   cos 2 + cos 2 − cos 2 − cos 2   =  2   cos 2 − cos 2  <br>1 −2sin  52 x + 152 x  sin  52 x − 152 x <br>=  2   2   2 <br>    <br> 5 x  5 x<br>=  − sin 5 x sin − sin 5 x sin  = R.H.S.<br>  2  = 2<br>π<br>Example 20   Find the value of tan<br>8 .<br>π π<br>Solution  Let  x  = . Then  2 x  = .<br>8 4<br>2 tan x<br>Now tan 2 x = 1 − tan 2 x<br>π<br>2tan<br>tan π = 8<br>or 4 1 − tan 2 π<br>8<br>π 2 y<br>Let   y  = tan  8 . Then 1 =  1− y 2<br>or          y 2  + 2 y  – 1 = 0<br>−±2 2 2<br>Therefore y  =  = −±1 2<br><!-- End of picture text -->
+1 ⎡ 5 x 3 x 15 x 3 x ⎤ 1 ⎡ 5 x 15 x ⎤<br>=  2 ⎣ ⎢ cos 2 + cos 2 − cos 2 − cos 2 ⎦ ⎥ =  2 ⎣ ⎢ cos 2 − cos 2 ⎦ ⎥<br>1 ⎡⎢⎢−2sin ⎧⎪⎨ 52 x + 152 x ⎫⎪⎬ sin ⎧⎪⎨ 52 x − 152 x ⎫⎪⎬⎤⎥⎥<br>=  2 ⎢ ⎪ 2 ⎪ ⎪ 2 ⎪⎥<br>⎢⎣ ⎩ ⎭ ⎩ ⎭⎥⎦<br>⎛ 5 x ⎞ 5 x<br>=  − sin 5 x sin − sin 5 x sin  = R.H.S.<br>⎝ ⎜ 2 ⎠ ⎟= 2<br>π<br>Example 20   Find the value of tan<br>8 .<br>π π<br>Solution  Let  x  = . Then  2 x  = .<br>8 4<br>2 tan x<br>Now tan 2 x = 1 − tan 2 x<br>π<br>2tan<br>tan π = 8<br>or 4 1 − tan 2 π<br>8<br>π 2 y<br>Let   y  = tan  8 . Then 1 =  1− y 2<br>or          y 2  + 2 y  – 1 = 0<br>−±2 2 2<br>Therefore y  =  = −±1 2<br><!-- End of picture text -->
 
 
 
@@ -786,7 +786,7 @@ TRIGONOMETRIC FUNCTIONS 73
 
 
 <!-- Start of picture text -->
-π<br>® sin ( − x ) = cos  x<br>2<br>® sin ( x  +  y ) = sin  x  cos  y  + cos  x  sin  y<br>® sin ( x  –  y ) = sin  x  cos  y  – cos  x  sin  y<br> π   π <br>® cos   + x  sin   + x <br> 2  = – sin  x  2   = cos  x<br>cos (π  –  x ) = – cos  x sin (π  –  x ) = sin  x<br>cos (π  +  x )  = – cos  x sin (π  +  x ) = – sin  x<br>cos (2π  –  x ) = cos  x sin  (2π  –  x ) = – sin  x<br>π<br>® If none of the angles  x ,  y  and ( x ± y ) is an odd multiple of<br>2 , then<br>tan x + tan y<br>tan ( x +  y ) =  1− tan x tan y<br>tan x − tan y<br>® tan ( x  –  y ) =<br>1+ tan x tan y<br>® If none of the angles  x ,  y  and ( x ± y ) is a multiple of π, then<br>cot cot  x y −1<br>cot ( x +  y ) =  cot  y + cot  x<br>cot x cot y +1<br>® cot ( x  –  y ) =  cot y − cot x<br>1 – tan 2 x<br>® cos 2 x = cos2  x  – sin2  x  = 2cos2  x  – 1 = 1 – 2 sin2 x  = 1 + tan 2 x<br>2 tan x<br>® sin 2 x  = 2 sin x  cos  x  = 1 + tan 2 x<br>2tan x<br>® tan 2 x  =  1 − tan 2 x<br>® sin 3 x  = 3sin x  – 4sin3 x<br>® cos 3 x = 4cos3 x  – 3cos x<br><!-- End of picture text -->
+π<br>® sin ( − x ) = cos  x<br>2<br>® sin ( x  +  y ) = sin  x  cos  y  + cos  x  sin  y<br>® sin ( x  –  y ) = sin  x  cos  y  – cos  x  sin  y<br>⎛ π ⎞ ⎛ π ⎞<br>® cos  ⎜ + x ⎟ sin  ⎜ + x ⎟<br>⎝ 2 ⎠ = – sin  x ⎝ 2 ⎠  = cos  x<br>cos (π  –  x ) = – cos  x sin (π  –  x ) = sin  x<br>cos (π  +  x )  = – cos  x sin (π  +  x ) = – sin  x<br>cos (2π  –  x ) = cos  x sin  (2π  –  x ) = – sin  x<br>π<br>® If none of the angles  x ,  y  and ( x ± y ) is an odd multiple of<br>2 , then<br>tan x + tan y<br>tan ( x +  y ) =  1− tan x tan y<br>tan x − tan y<br>® tan ( x  –  y ) =<br>1+ tan x tan y<br>® If none of the angles  x ,  y  and ( x ± y ) is a multiple of π, then<br>cot cot  x y −1<br>cot ( x +  y ) =  cot  y + cot  x<br>cot x cot y +1<br>® cot ( x  –  y ) =  cot y − cot x<br>1 – tan 2 x<br>® cos 2 x = cos2  x  – sin2  x  = 2cos2  x  – 1 = 1 – 2 sin2 x  = 1 + tan 2 x<br>2 tan x<br>® sin 2 x  = 2 sin x  cos  x  = 1 + tan 2 x<br>2tan x<br>® tan 2 x  =  1 − tan 2 x<br>® sin 3 x  = 3sin x  – 4sin3 x<br>® cos 3 x = 4cos3 x  – 3cos x<br><!-- End of picture text -->
 
 Reprint 2026-27 
 

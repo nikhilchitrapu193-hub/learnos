@@ -813,7 +813,7 @@ Now
 
 
 
-Also A ∩ E = A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C) [using distribution property of intersection of sets over the union]. Thus P(A ∩ E) = P(A ∩ B) + P (A ∩ C) – P (A ∩ B) ∩ (A ∩ C) 
+Also A ∩ E = A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C) [using distribution property of intersection of sets over the union]. Thus P(A ∩ E) = P(A ∩ B) + P (A ∩ C) – P ⎡⎣(A ∩ B) ∩ (A ∩ C)⎤⎦ 
 
 Reprint 2026-27 
 

@@ -47,7 +47,7 @@ Also, the median is obtained by first arranging the data in ascending or descend
 
 
 
-th  _n_   + 1  2 <sup>observations.</sup> 
+th ⎛ _n_ ⎞ ⎜ + 1⎟ ⎝ 2 ⎠<sup>observations.</sup> 
 
 We find that the mean and median of the runs scored by both the batsmen A and B are same i.e., 53. Can we say that the performance of two players is same? Clearly No, because the variability in the scores of batsman A is from 0 (minimum) to 117 (maximum). Whereas, the range of the runs scored by batsman B is from 46 to 60. Let us now plot the above scores as dots on a number line. We find the following diagrams: 
 
@@ -875,7 +875,7 @@ Substituting the values of _xi_ and _<u>x</u>_<sup>in (1), we get</sup>
 
 
 
-1 2 2 2 2 2 2 i.e. 8.24 = (3 4 _._ ) + (2 4 _._ ) + (1 6 _._ ) + _x_ + _y_ −×2 4 4 ( _. x_ + _y_ ) + 2 × (4 4 _._ )  5   or 41.20 = 11.56 + 5.76 + 2.56 + _x_<sup>2</sup> + _y_<sup>2</sup> –8.8 × 13 + 38.72 Therefore _x_<sup>2</sup> + _y_<sup>2</sup> = 97 ... (2) But from (1), we have _x_<sup>2</sup> + _y_<sup>2</sup> + 2 _xy_ = 169 ... (3) From (2) and (3), we have 2 _xy_ = 72 ... (4) Subtracting (4) from (2), we get 
+1 2 2 2 2 2 2 i.e. 8.24 = ⎡(3 4 _._ ) + (2 4 _._ ) + (1 6 _._ ) + _x_ + _y_ −×2 4 4 ( _. x_ + _y_ ) + 2 × (4 4 _._ ) ⎤ 5 ⎣ ⎦ or 41.20 = 11.56 + 5.76 + 2.56 + _x_<sup>2</sup> + _y_<sup>2</sup> –8.8 × 13 + 38.72 Therefore _x_<sup>2</sup> + _y_<sup>2</sup> = 97 ... (2) But from (1), we have _x_<sup>2</sup> + _y_<sup>2</sup> + 2 _xy_ = 169 ... (3) From (2) and (3), we have 2 _xy_ = 72 ... (4) Subtracting (4) from (2), we get 
 
 Reprint 2026-27 
 
@@ -912,7 +912,7 @@ STATISTICS            285
 
 
 <!-- Start of picture text -->
-We know that x = x i<br>n i =1<br>1 100 100<br>i.e. 40 = ∑ xi   or xi = 4000<br>100 i =1 ∑ i =1<br>i.e. Incorrect sum of observations = 4000<br>Thus the correct sum of observations = Incorrect sum – 50 + 40<br>= 4000 – 50 + 40 = 3990<br>correct sum 3990<br>Hence Correct mean  =  = = 39.9<br>100 100<br>2<br>Also Standard deviation σ  = 1 ∑ n xi 2 − 12 ∑ n xi <br>n i =1 n  i =1 <br>1 n 2 2<br>= ∑ xi − ( x )<br>n i =1<br>i.e. 5.1 =  1 × Incorrect ∑ n xi 2 − (40)2<br>100 i =1<br>1 n 2<br>or 26.01 =  × Incorrect ∑ xi – 1600<br>100 i =1<br>n<br>2<br>Therefore Incorrect xi = 100 (26.01 + 1600)  = 162601<br>∑ i =1<br>n n<br>2 2<br>Now Correct   xi = Incorrect  ∑ x i – (50)2 + (40)2<br>∑ i =1 i =1<br><!-- End of picture text -->
+We know that x = x i<br>n i =1<br>1 100 100<br>i.e. 40 = ∑ xi   or xi = 4000<br>100 i =1 ∑ i =1<br>i.e. Incorrect sum of observations = 4000<br>Thus the correct sum of observations = Incorrect sum – 50 + 40<br>= 4000 – 50 + 40 = 3990<br>correct sum 3990<br>Hence Correct mean  =  = = 39.9<br>100 100<br>2<br>Also Standard deviation σ  = 1 ∑ n xi 2 − 12 ⎛⎜∑ n xi ⎞⎟<br>n i =1 n ⎝ i =1 ⎠<br>1 n 2 2<br>= ∑ xi − ( x )<br>n i =1<br>i.e. 5.1 =  1 × Incorrect ∑ n xi 2 − (40)2<br>100 i =1<br>1 n 2<br>or 26.01 =  × Incorrect ∑ xi – 1600<br>100 i =1<br>n<br>2<br>Therefore Incorrect xi = 100 (26.01 + 1600)  = 162601<br>∑ i =1<br>n n<br>2 2<br>Now Correct   xi = Incorrect  ∑ x i – (50)2 + (40)2<br>∑ i =1 i =1<br><!-- End of picture text -->
 
 Reprint 2026-27 
 
@@ -963,7 +963,7 @@ M.D. ( _<u>x</u>_ ) = <u>∑</u> _fi xi_ _<u>x</u>_ , M.D. (M) = <u>∑</u> _fi 
 
 
 <!-- Start of picture text -->
-σ2 = 1 ∑ fi ( xi − x )2 , σ = 1 ∑ fi ( xi − x )2<br>N N<br>® Variance and standard deviation of a continuous frequency distribution<br>σ2 = 1 ∑ fi ( xi − x )2 , σ = 1 N∑ fi xi 2 − (∑ fi xi )2<br>N N<br>® Shortcut method to find variance and standard deviation.<br>2<br>σ2 = N h 2 N∑ fi yi 2 − (∑ fi yi )2  , σ = N h N∑ fi yi 2 − (∑ fi yi )2 ,<br>where  yi = xi − h A<br><!-- End of picture text -->
+σ2 = 1 ∑ fi ( xi − x )2 , σ = 1 ∑ fi ( xi − x )2<br>N N<br>® Variance and standard deviation of a continuous frequency distribution<br>σ2 = 1 ∑ fi ( xi − x )2 , σ = 1 N∑ fi xi 2 − (∑ fi xi )2<br>N N<br>® Shortcut method to find variance and standard deviation.<br>2<br>σ2 = N h 2 ⎡⎢⎣N∑ fi yi 2 − (∑ fi yi )2 ⎤⎥⎦ , σ = N h N∑ fi yi 2 − (∑ fi yi )2 ,<br>where  yi = xi − h A<br><!-- End of picture text -->
 
 ® **Variance and standard deviation of a continuous frequency distribution** 
 

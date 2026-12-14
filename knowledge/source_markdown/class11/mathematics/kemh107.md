@@ -178,7 +178,7 @@ In particular, for _x_ = 1, we get
 
 
 
-4  2 3  **Example 1** Expand  _x_ +   _x_ <sup>,</sup><sup>_x_≠ 0</sup> 
+4 ⎛ 2 3 ⎞ **Example 1** Expand ⎜ _x_ + ⎟ ⎝ _x_ ⎠<sup>,</sup><sup>_x_≠ 0</sup> 
 
 **Solution** By using binomial theorem, we have 
 

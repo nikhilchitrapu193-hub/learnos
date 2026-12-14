@@ -961,7 +961,7 @@ He gave the best exposition of the analytical geometry of his time. Monge (1781)
 
 and the condition of perpendicularity of two lines as _aa_ ′ + 1 = 0. S.F. Lacroix (1765–1843) was a prolific textbook writer, but his contributions to analytical geometry are found scattered. He gave the ‘two-point’ form of equation of a line as 
 
-′ _–_ <u>β β</u> _y –_ β = α′ _–_ α ( _x –_ α) <u>(β</u> _– a – b_ <u>)</u> and the length of the perpendicular from (α, β) on _y_ = _ax_ + _b_ as 2 . 1 + _a_ ′  _a – a_  His formula for finding angle between two lines was tan θ =  1 + _aa_ ′<sup>. It is, of</sup> 
+′ _–_ <u>β β</u> _y –_ β = α′ _–_ α ( _x –_ α) <u>(β</u> _– a – b_ <u>)</u> and the length of the perpendicular from (α, β) on _y_ = _ax_ + _b_ as 2 . 1 + _a_ ′ ⎛ _a – a_ ⎞ His formula for finding angle between two lines was tan θ = ⎜⎝ 1 + _aa_ ⎟′⎠<sup>. It is, of</sup> 
 
 course, surprising that one has to wait for more than 150 years after the invention of analytical geometry before finding such essential basic formula. In 1818, C. Lame, a civil engineer, gave _m_ E + _m_ ′E′ = 0 as the curve passing through the points of intersection of two loci E = 0 and E′ = 0. 
 

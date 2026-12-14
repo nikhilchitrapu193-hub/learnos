@@ -21,7 +21,7 @@ So, the mean _~~x~~_ of the data is given by
 
 
 
-Recall that we can write this in short form by using the Greek letter  (capital sigma) which means summation. That is, 
+Recall that we can write this in short form by using the Greek letter Σ (capital sigma) which means summation. That is, 
 
 Reprint 2026-27 
 
@@ -32,7 +32,7 @@ MATHEMATICS
 
 
 <!-- Start of picture text -->
-n<br> fi xi<br>i  1<br>x  = n<br> fi<br>i  1<br> fi xi<br>which, more briefly, is written as  x  =  , if it is understood that  i  varies from<br> fi<br>1 to  n .<br><!-- End of picture text -->
+n<br>∑ fi xi<br>i = 1<br>x  = n<br>∑ fi<br>i = 1<br>Σ fi xi<br>which, more briefly, is written as  x  =  , if it is understood that  i  varies from<br>Σ fi<br>1 to  n .<br><!-- End of picture text -->
 
 Let us apply this formula to find the mean in the following example. 
 
@@ -63,7 +63,7 @@ Let us apply this formula to find the mean in the following example.
 |88|2|176|
 |92|3|276|
 |95|1|95|
-|**Total**|_fi_= 30|_fixi_= 1779|
+|**Total**|Σ_fi_= 30|Σ_fixi_= 1779|
 
 
 
@@ -218,7 +218,7 @@ STATISTICS
 
 
 
-Now, substituting the values of _a_ , _h_ ,  _fiui_ and  _fi_ from Table 14.5,  we get 
+Now, substituting the values of _a_ , _h_ , Σ _fiui_ and Σ _fi_ from Table 14.5,  we get 
 
 
 
@@ -238,7 +238,7 @@ We note that :
 
 - The formula _~~x~~_ = _a_ + _h_ _~~u~~_ still holds if _a_ and _h_ are not as given above, but are 
 
-> <sup>_x_</sup> _<u>i</u>_  _a_ any non-zero numbers such that _ui_ = _h_ . 
+> <sup>_x_</sup> _<u>i</u>_ − _a_ any non-zero numbers such that _ui_ = _h_ . 
 
 Let us apply these methods in another example. 
 
@@ -274,7 +274,7 @@ MATHEMATICS
 
 
 
-Here we take _a_ = 50, _h_ = 10, then _di_ = _xi_ – 50 and _ui_  _xi_ 10  50 . 
+Here we take _a_ = 50, _h_ = 10, then _di_ = _xi_ – 50 and _ui_ = _xi_ 10 − 50 . 
 
 We now find _di_ and _ui_ and put them in Table 13.7. 
 
@@ -342,7 +342,7 @@ MATHEMATICS
 |250 - 350|2|300|100|5|10|
 |350 - 450|3|400|200|10|30|
 |**Total**|**45**||||**–106**|
-|So,<br>−<br>=<br>_u_|106<br>45<br><br>⋅<br>Therefore,<br>|_x_<sup>= 200</sup>|<sup>+</sup><br>106<br>20<br>45<br>−<br><br><br><br><br><br><br>=|200 – 47.11 =|152.89.|
+|So,<br>−<br>=<br>_u_|106<br>45<br><br>⋅<br>Therefore,<br>|_x_<sup>= 200</sup>|<sup>+</sup><br>106<br>20<br>45<br>−<br>⎛<br>⎞<br>⎜<br>⎟<br>⎝<br>⎠<br>=|200 – 47.11 =|152.89.|
 
 
 
@@ -682,7 +682,7 @@ MATHEMATICS
 
 As you have studied in Class IX, the median is a measure of central tendency which gives the value of the middle-most observation in the data. Recall that for finding the median of ungrouped data, we first arrange the data values of the observations in 
 
- _n_  1  ascending order. Then, if _n_ is odd, the median is the    2 <sup>th observation. And, if</sup><sup>_n_</sup> _n_  _n_  is even, then the median will be the average of the th and the   1  th observations. 2  2  
+⎛ _n_ + 1 ⎞ ascending order. Then, if _n_ is odd, the median is the ⎜ ⎟ ⎝ 2 ⎠<sup>th observation. And, if</sup><sup>_n_</sup> _n_ ⎛ _n_ ⎞ is even, then the median will be the average of the th and the ⎜ + 1 ⎟ th observations. 2 ⎝ 2 ⎠ 
 
 Suppose, we have to find the median of the following data, which gives the marks, out of 50, obtained by 100 students in a test : 
 
@@ -720,7 +720,7 @@ Here _n_ = 100, which is even. The median will be the average of the
 
 _n_ th and the 2 
 
- _n_    1  th observations, i.e., the 50th and 51st observations. To find these  2  
+⎛ _n_ ⎞ ⎜ + 1 ⎟ th observations, i.e., the 50th and 51st observations. To find these ⎝ 2 ⎠ 
 
 observations, we proceed as follows: 
 
@@ -872,7 +872,7 @@ STATISTICS
 
 a class interval. It is, therefore, necessary to find the value inside a class that divides the whole distribution into two halves. But which class should this be? 
 
-_n_ To find this class, we find the cumulative frequencies of all the classes and . 2 We now locate the class whose cumulative frequency is greater than (and nearest to) _n n_  This is called the _median class_ . In the distribution above, _n_ = 53. So, = 26.5. 2 2 Now 60 – 70 is the class whose cumulative frequency 29 is greater than (and nearest _n_ to) , i.e., 26.5. 2 
+_n_ To find this class, we find the cumulative frequencies of all the classes and . 2 We now locate the class whose cumulative frequency is greater than (and nearest to) _n n_ ⋅ This is called the _median class_ . In the distribution above, _n_ = 53. So, = 26.5. 2 2 Now 60 – 70 is the class whose cumulative frequency 29 is greater than (and nearest _n_ to) , i.e., 26.5. 2 
 
 Therefore, 60 – 70 is the **median class** . 
 
@@ -890,7 +890,7 @@ _f_ = frequency of median class,
 
 _h_ = class size (assuming class size to be equal). 
 
-_n_ Substituting the values  26.5, _l_ = 60, cf = 22, _f_ = 7, _h_ = 10 2 in the formula above, we get 
+_n_ Substituting the values = 26.5, _l_ = 60, cf = 22, _f_ = 7, _h_ = 10 2 in the formula above, we get 
 
 
 
@@ -1174,7 +1174,7 @@ where symbols have their usual meanings.
 
 
 <!-- Start of picture text -->
- n  cf <br>2<br>Median =  l     h ,<br> f <br> <br> <br><!-- End of picture text -->
+⎛⎜ n − cf ⎞⎟<br>2<br>Median =  l + ⎜ ⎟ × h ,<br>⎜ f ⎟<br>⎜ ⎟<br>⎝ ⎠<br><!-- End of picture text -->
 
 where symbols have their usual meanings. 
 

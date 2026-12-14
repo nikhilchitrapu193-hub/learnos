@@ -591,7 +591,7 @@ Therefore, F( _x_ , _y_ ) is a homogenous function of degree zero. So, the given
 
 
 
- _<u>y</u>_  R.H.S. of differential equation (2) is of the form _g_ <sup></sup> _x_ <sup>and so it is a homogeneous</sup> 
+⎛ _<u>y</u>_ ⎞ R.H.S. of differential equation (2) is of the form _g_ ⎝<sup>⎜</sup> _x_ ⎠<sup>⎟and so it is a homogeneous</sup> 
 
 function of degree zero. Therefore, equation (1) is a homogeneous differential equation. To solve it we make the substitution 
 
@@ -635,7 +635,7 @@ or
 
 which is the general solution of the differential equation (1) 
 
-**Example 11** Show that the differential equation _x_ cos _<u>y</u>_  _dy_ = _y_ cos _<u>y</u>_  + _x_ is  _x_  _dx_  _x_  homogeneous and solve it. **Solution** The given differential equation can be written as 
+**Example 11** Show that the differential equation _x_ cos⎛⎜ _<u>y</u>_ ⎟⎞ _dy_ = _y_ cos⎜⎛ _<u>y</u>_ ⎟⎞ + _x_ is ⎝ _x_ ⎠ _dx_ ⎝ _x_ ⎠ homogeneous and solve it. **Solution** The given differential equation can be written as 
 
 
 
@@ -689,7 +689,7 @@ _<u>y</u>_ Replacing _v_ by _x_<sup>, we get</sup>
 
 which is the general solution of the differential equation (1). 
 
-_x x_   **Example 12** Show that the differential equation 2 _y e y dx_ +  _y_ − 2 _x e y_  _dy_ = 0 is homogeneous and find its particular solution, given that, _x_ = 0 when _y_ = 1. **Solution** The given differential equation can be written as 
+_x x_ ⎛ ⎞ **Example 12** Show that the differential equation 2 _y e y dx_ + ⎜⎝ _y_ − 2 _x e y_ ⎟⎠ _dy_ = 0 is homogeneous and find its particular solution, given that, _x_ = 0 when _y_ = 1. **Solution** The given differential equation can be written as 
 
 
 
@@ -1115,7 +1115,7 @@ Differentiating both sides of equation (2) with respect to _x_ , we get
 
 = _eax_ [0 × sin _bx_ + 0cos _bx_ ] = _e_<sup>_ax_</sup> × 0 = 0  = R.H.S. Hence, the given function is a solution of the given differential equation. 
 
-**Example 20** Find the particular solution of the differential equation log  _dy_  = 3 _x_ + 4 _y_  _dx_  given that _y_ = 0 when _x_ = 0. 
+**Example 20** Find the particular solution of the differential equation log ⎛⎜ _dy_ ⎞⎟ = 3 _x_ + 4 _y_ ⎝ _dx_ ⎠ given that _y_ = 0 when _x_ = 0. 
 
 **Solution** The given differential equation can be written as 
 
@@ -1159,14 +1159,14 @@ Reprint 2026-27
 
 
 
-Clearly, equation (1) is a homogeneous differential equation of the form _dy_ = _g_  _<u>y</u>_  _dx_  _x_ <sup>.</sup> To solve it, we make the substitution 
+Clearly, equation (1) is a homogeneous differential equation of the form _dy_ = _g_ ⎛⎜ _<u>y</u>_ ⎟⎞ _dx_ ⎝ _x_ ⎠<sup>.</sup> To solve it, we make the substitution 
 
 
 
 
 
 <!-- Start of picture text -->
-dy dv<br>or v + x<br>dx  = dx<br>2<br>dv v cos v + v sin v<br>or v + x dx  = v sin v − cos v (using (1) and (2))<br>dv 2 v cos v<br>or x  =<br>dx v sin v − cos v<br> v sin v − cos v  2  dx<br>or   dv  =<br> v cos v  x<br> v sin v − cos v  1<br>Therefore ∫  v cos v  dv  = 2∫ x dx<br>1 1<br>or tan v dv − dv  = 2 dx<br>∫ ∫ v ∫ x<br>or log sec v − log | v |  = 2log | x | + log | C1 |<br>sec v<br>or log v x 2  = log |C1|<br>sec v<br>or 2 ... (3)<br>v x  = ± C1<br>y<br>Replacing  v  by<br>x  in equation (3), we get<br> y <br>sec <br> x <br> y  2  = C where, C = ± C1<br>  ( x )<br> x <br> <br><!-- End of picture text -->
+dy dv<br>or v + x<br>dx  = dx<br>2<br>dv v cos v + v sin v<br>or v + x dx  = v sin v − cos v (using (1) and (2))<br>dv 2 v cos v<br>or x  =<br>dx v sin v − cos v<br>⎛ v sin v − cos v ⎞ 2  dx<br>or ⎜ ⎟ dv  =<br>⎝ v cos v ⎠ x<br>⎛ v sin v − cos v ⎞ 1<br>Therefore ∫ ⎜⎝ v cos v ⎟⎠ dv  = 2∫ x dx<br>1 1<br>or tan v dv − dv  = 2 dx<br>∫ ∫ v ∫ x<br>or log sec v − log | v |  = 2log | x | + log | C1 |<br>sec v<br>or log v x 2  = log |C1|<br>sec v<br>or 2 ... (3)<br>v x  = ± C1<br>y<br>Replacing  v  by<br>x  in equation (3), we get<br>⎛ y ⎞<br>sec⎜ ⎟<br>⎝ x ⎠<br>⎛ y ⎞ 2  = C where, C = ± C1<br>⎜ ⎟ ( x )<br>⎝ x ⎠<br>⎛ ⎞<br><!-- End of picture text -->
 
 
 

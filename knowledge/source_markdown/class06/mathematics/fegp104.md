@@ -1016,7 +1016,7 @@ Reprint 2026-27
 
 - **Ans.** Hockey (frequency – 8). 
 
-- **Q.4. Pari wants to respond to the questions given below. Put a tick (**  **) for the questions where she needs to carry out data collection and put a cross** (⨉ **) for the questions where she doesn’t need to collect data. Discuss your answers in the classroom.** 
+- **Q.4. Pari wants to respond to the questions given below. Put a tick (** α **) for the questions where she needs to carry out data collection and put a cross** (⨉ **) for the questions where she doesn’t need to collect data. Discuss your answers in the classroom.** 
 
    - **a. What is the most popular TV show among her classmates?** 
 
@@ -1037,7 +1037,7 @@ Reprint 2026-27
 
 
 <!-- Start of picture text -->
-<br>Ans.  a.<br>⨉<br>b.<br><br>c.<br>⨉<br>d.<br><!-- End of picture text -->
+<br>Ans.  a.<br>⨉<br>b.<br>α<br>c.<br>⨉<br>d.<br><!-- End of picture text -->
 
 ###### **Page No. 76** 
 

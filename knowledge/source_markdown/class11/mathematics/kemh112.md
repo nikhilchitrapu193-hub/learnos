@@ -348,7 +348,7 @@ Since the left and right hand limits at 0 do not coincide,
 
 we say that the limit of the function at 0 does not exist. Graph of this function is given in the Fig12.6. Here, we remark that the value of the function at _x_ = 0 is well defined and is, indeed, equal to 0, but the limit of the function at _x_ = 0 is not even defined. 
 
-|**Illustration 1**<br>where|**0 **As a final|illustration, we find<br>( )<br>1<br>lim<br>_x_<br>_f x_<br>→<br>,<br>( )<br>2<br>1<br>0<br>1<br>_x_<br>_x_<br>_f x_<br>_x_<br>+<br>≠<br><br>= <br>=<br><br>**Table 12.12**|**Fig 12**|**.6**|
+|**Illustration 1**<br>where|**0 **As a final|illustration, we find<br>( )<br>1<br>lim<br>_x_<br>_f x_<br>→<br>,<br>( )<br>2<br>1<br>0<br>1<br>_x_<br>_x_<br>_f x_<br>_x_<br>+<br>≠<br>⎧<br>= ⎨<br>=<br>⎩<br>**Table 12.12**|**Fig 12**|**.6**|
 |---|---|---|---|---|
 |_x_|0.9|0.99<br>0.999<br>1.001|1.01|1.1|
 |_f_(_x_)|2.9|2.99<br>2.999<br>3.001|3.01|3.1|
@@ -991,7 +991,7 @@ Find the derivative of the following functions (it is to be understood that _a, 
 
 
 <!-- Start of picture text -->
-2. ( x + a ) 3. ( px  +  q )  rx + s  4. ( ax + b )( cx + d )2<br>1<br>ax + b 1+ 1<br>5. 6. x 7. 2<br>cx + d 1 ax + bx + c<br>1 −<br>x<br>8. 2 ax + b 9. px 2 + qx + r 10. a 4 − b 2 + cos x<br>px + qx + r ax + b x x<br>11. 4 x  − 2 12. ( ax + b ) n 13. ( ax + b ) n ( cx + d ) m<br>cos x<br>14. sin ( x + a ) 15. cosec  x  cot  x 16.<br>1+ sin x<br><!-- End of picture text -->
+2. ( x + a ) 3. ( px  +  q ) ⎛⎜⎝ rx + s ⎞⎠⎟ 4. ( ax + b )( cx + d )2<br>1<br>ax + b 1+ 1<br>5. 6. x 7. 2<br>cx + d 1 ax + bx + c<br>1 −<br>x<br>8. 2 ax + b 9. px 2 + qx + r 10. a 4 − b 2 + cos x<br>px + qx + r ax + b x x<br>11. 4 x  − 2 12. ( ax + b ) n 13. ( ax + b ) n ( cx + d ) m<br>cos x<br>14. sin ( x + a ) 15. cosec  x  cot  x 16.<br>1+ sin x<br><!-- End of picture text -->
 
 Reprint 2026-27 
 
@@ -1023,12 +1023,12 @@ Reprint 2026-27
 
 LIMITS AND DERIVATIVES            255 
 
-sin _x_ lim =1 _x_ →0 _x_ 1− cos _x_ lim =0 _x_ →0 _x_ ® The derivative of a function _f_ at _a_ is defined by ′ _<u>f</u>_ <u>(</u> _a_ + _h_ <u>)</u> − _<u>f</u>_ <u>(</u> _a_ <u>)</u> _f_ ( _a_ ) =limlim _h_ →00 _h_ ® Derivative of a function _f_ at any point _x_ is defined by ′ _dff_ <u>(</u> _x_ <u>)</u> _<u>f</u>_ <u>(</u> _x_ + _h_ <u>)</u> − _<u>f</u>_ <u>(</u> _x_ <u>)</u> _f_ ( _x_ ) = = lim _dx h_ →00 _h_ ® For functions _u_ and _v_ the following holds: ′ ′ ′ ( _u_ ± _v_ ) = _u_ ± _v_ ′ ′ ′ ( _uv_ ) = _u v_ + _uv_  _u_ =′′ _u v_ ′ − _uv_ ′   2 provided all are defined.  _v_  _v_ ®<sup>Following are some of the standard derivatives.</sup> _d n n_ −11 ( _x_ ) = _nx dx d_ (sin _x_ )=cos=coscos _x dx d_ (cos _x_ ) =− sin _x dx_ **_Historical Note_** 
+sin _x_ lim =1 _x_ →0 _x_ 1− cos _x_ lim =0 _x_ →0 _x_ ® The derivative of a function _f_ at _a_ is defined by ′ _<u>f</u>_ <u>(</u> _a_ + _h_ <u>)</u> − _<u>f</u>_ <u>(</u> _a_ <u>)</u> _f_ ( _a_ ) =limlim _h_ →00 _h_ ® Derivative of a function _f_ at any point _x_ is defined by ′ _dff_ <u>(</u> _x_ <u>)</u> _<u>f</u>_ <u>(</u> _x_ + _h_ <u>)</u> − _<u>f</u>_ <u>(</u> _x_ <u>)</u> _f_ ( _x_ ) = = lim _dx h_ →00 _h_ ® For functions _u_ and _v_ the following holds: ′ ′ ′ ( _u_ ± _v_ ) = _u_ ± _v_ ′ ′ ′ ( _uv_ ) = _u v_ + _uv_ ⎛ _u_ ⎞=′′ _u v_ ′ − _uv_ ′ ⎜ ⎟ 2 provided all are defined. ⎝ _v_ ⎠ _v_ ®<sup>Following are some of the standard derivatives.</sup> _d n n_ −11 ( _x_ ) = _nx dx d_ (sin _x_ )=cos=coscos _x dx d_ (cos _x_ ) =− sin _x dx_ **_Historical Note_** 
 
 
 
 <!-- Start of picture text -->
-f  at  a  is defined by<br>′ f ( a + h ) − f ( a )<br>f ( a ) =limlim<br>h →00 h<br>® Derivative of a function  f  at any point  x  is defined by<br>′ dff ( x ) f ( x + h ) − f ( x )<br>f ( x ) = = lim<br>dx h →00 h<br>® For functions  u  and  v  the following holds:<br>′ ′ ′<br>( u ± v ) = u ± v<br>′ ′ ′<br>( uv ) = u v + uv<br> u =′′ u v ′ − uv ′<br>  2  provided all are defined.<br> v  v<br>® Following are some of the standard derivatives.<br>d n n −11<br>( x ) = nx<br>dx<br>d<br>(sin x )=cos=coscos x<br>dx<br>d<br>(cos x ) =− sin x<br>dx<br>Historical Note<br>In the history of mathematics two names are prominent to share the credit for<br>inventing calculus, Issac Newton (1642 – 1727) and G.W. Leibnitz (1646 – 1717).<br>Both of them independently invented calculus around the seventeenth century.<br>After the advent of calculus many mathematicians contributed for further<br>development of calculus. The rigorous concept is mainly attributed to the great<br><!-- End of picture text -->
+f  at  a  is defined by<br>′ f ( a + h ) − f ( a )<br>f ( a ) =limlim<br>h →00 h<br>® Derivative of a function  f  at any point  x  is defined by<br>′ dff ( x ) f ( x + h ) − f ( x )<br>f ( x ) = = lim<br>dx h →00 h<br>® For functions  u  and  v  the following holds:<br>′ ′ ′<br>( u ± v ) = u ± v<br>′ ′ ′<br>( uv ) = u v + uv<br>⎛ u ⎞=′′ u v ′ − uv ′<br>⎜ ⎟ 2  provided all are defined.<br>⎝ v ⎠ v<br>® Following are some of the standard derivatives.<br>d n n −11<br>( x ) = nx<br>dx<br>d<br>(sin x )=cos=coscos x<br>dx<br>d<br>(cos x ) =− sin x<br>dx<br>Historical Note<br>In the history of mathematics two names are prominent to share the credit for<br>inventing calculus, Issac Newton (1642 – 1727) and G.W. Leibnitz (1646 – 1717).<br>Both of them independently invented calculus around the seventeenth century.<br>After the advent of calculus many mathematicians contributed for further<br>development of calculus. The rigorous concept is mainly attributed to the great<br><!-- End of picture text -->
 
 In the history of mathematics two names are prominent to share the credit for inventing calculus, Issac Newton (1642 – 1727) and G.W. Leibnitz (1646 – 1717). Both of them independently invented calculus around the seventeenth century. After the advent of calculus many mathematicians contributed for further development of calculus. The rigorous concept is mainly attributed to the great 
 

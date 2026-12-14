@@ -933,11 +933,11 @@ Reprint 2026-27
 
 ##### **<mark>Is it possible for all the eight angles to have different measurements? Why, why not?</mark>** 
 
-- **Ans:** No, because  1 =  3,  2 =  4,  5 =  7, and  6 =  8 (vertically opposite angles are equal). 
+- **Ans:** No, because ∠ 1 = ∠ 3, ∠ 2 = ∠ 4, ∠ 5 = ∠ 7, and ∠ 6 = ∠ 8 (vertically opposite angles are equal). 
 
 ##### **What about five different angles — 6, 5, 4, 3 and 2?** 
 
-**Ans:** No, because  2 =  4. 
+**Ans:** No, because ∠ 2 = ∠ 4. 
 
 ##### **<mark>Page No. 119</mark>** 
 
@@ -987,7 +987,7 @@ When we fold the paper, first we make line _t_ perpendicular to _l_ passing thro
 
 
 
-**Ans:**  a = 48°  b = 52°  c = 81°  d = 99°  e = 69°  f = 48°  g = 122°  h = 75°  i = 54°  j = 97° 
+**Ans:** ∠ a = 48° ∠ b = 52° ∠ c = 81° ∠ d = 99° ∠ e = 69° ∠ f = 48° ∠ g = 122° ∠ h = 75° ∠ i = 54° ∠ j = 97° 
 
 ##### **2. Find the angle represented by** **_a_ .** 
 
@@ -1001,25 +1001,25 @@ When we fold the paper, first we make line _t_ perpendicular to _l_ passing thro
 
 ##### **Ans:** 
 
-(i)  _x = 25_ °,  _y_ = 155° (ii)  _x_ = 25° 
+(i) ∠ _x = 25_ °, ∠ _y_ = 155° (ii) ∠ _x_ = 25° 
 
-##### **4. In Figure,**  **ABC = 45° and**  **IKJ = 78°. Find angles**  **GEH,**  **HEF,**  **FED.** 
-
-
-
-**Ans:**  GEH = 45°;  HEF = 57°;  FED = 78° 
-
-**5. In the Figure, AB is parallel to CD, and CD is parallel to EF. Also, EA is perpendicular to AB. If**  **BEF = 55°, find the values of** **_x_ and** **_y_ .** 
+##### **4. In Figure,** ∠ **ABC = 45° and** ∠ **IKJ = 78°. Find angles** ∠ **GEH,** ∠ **HEF,** ∠ **FED.** 
 
 
 
-**Ans:**  _x_ =  _y_ = 125° [Corresponding Angles] 
+**Ans:** ∠ GEH = 45°; ∠ HEF = 57°; ∠ FED = 78° 
 
-**6. What is the measure of angle**  **NOP in the given figure?** 
+**5. In the Figure, AB is parallel to CD, and CD is parallel to EF. Also, EA is perpendicular to AB. If** ∠ **BEF = 55°, find the values of** **_x_ and** **_y_ .** 
+
+
+
+**Ans:** ∠ _x_ = ∠ _y_ = 125° [Corresponding Angles] 
+
+**6. What is the measure of angle** ∠ **NOP in the given figure?** 
 
 
 
 **[Hint: Draw lines parallel to LM and PQ through points N and O]** 
 
-**Ans:**  NOP = 108° 
+**Ans:** ∠ NOP = 108° 
 

@@ -475,7 +475,7 @@ RELATIONS AND FUNCTIONS
 
 
 
- π  **Solution** Since for any two distinct elements _x_ 1 and _x_ 2 in 0,  , sin _x_ 1 ≠ sin _x_ 2 and  2  
+⎡ π ⎤ **Solution** Since for any two distinct elements _x_ 1 and _x_ 2 in ⎢0, ⎥ , sin _x_ 1 ≠ sin _x_ 2 and ⎣ 2 ⎦ 
 
 cos _x_ 1 ≠ cos _x_ 2, both _f_ and _g_ must be one-one. But ( _f_ + _g_ ) (0) = sin 0 + cos 0 = 1 and 
 

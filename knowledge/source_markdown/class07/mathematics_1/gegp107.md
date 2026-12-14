@@ -1295,13 +1295,13 @@ For example–
 
 - **Ans:** Consider ∆ABC, Draw line XY parallel to line BC so AB and AC become transversals. 
 
-Therefore  XAB =  B = 36° and  YAC =  C = 72° (Alternate Angles) 
+Therefore ∠ XAB = ∠ B = 36° and ∠ YAC = ∠ C = 72° (Alternate Angles) 
 
 On line XY — 
 
- XAB +  BAC +  YAC  = 180° 
+∠ XAB + ∠ BAC + ∠ YAC  = 180° 
 
-So,  BAC = 72° 
+So, ∠ BAC = 72° 
 
 ##### **(b) 150°, 15°** 
 
@@ -1329,11 +1329,11 @@ So,  BAC = 72°
 
 **3. Here is a triangle in which we know,** 
 
-   - **B =**  **C and**  **A = 50°. Can you find**  **B and**  **C?** 
+   - **B =** ∠ **C and** ∠ **A = 50°. Can you find** ∠ **B and** ∠ **C?** 
 
 
 
-**Ans:**  B =  C = 65° 
+**Ans:** ∠ B = ∠ C = 65° 
 
 7 
 

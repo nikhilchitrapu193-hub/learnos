@@ -40,11 +40,11 @@ To understand the existence of the tangent to a circle at a point, let us perfor
 
 **Activity 1 :** Take a circular wire and attach a straight wire AB at a point P of the circular wire so that it can rotate about the point P in a plane. Put the system on a table and gently rotate the wire AB about the point P to get different positions of the straight wire [see Fig. 10.3(i)]. 
 
-In various positions, the wire intersects the circular wire at P and at another point Q1 or Q2 or Q3, etc. In one position, you will see that it will intersect the circle at the point P only (see position A  B  of AB). This shows that a tangent exists at the point P of the circle. On rotating further, you can observe that in all other positions of AB, it will intersect the circle at P and at another point, say R1 or R2 or R3, etc. So, you can observe that **there is only one tangent at a point of the circle** . 
+In various positions, the wire intersects the circular wire at P and at another point Q1 or Q2 or Q3, etc. In one position, you will see that it will intersect the circle at the point P only (see position A ′ B ′ of AB). This shows that a tangent exists at the point P of the circle. On rotating further, you can observe that in all other positions of AB, it will intersect the circle at P and at another point, say R1 or R2 or R3, etc. So, you can observe that **there is only one tangent at a point of the circle** . 
 
 **Fig. 10.3** (i) 
 
-While doing activity above, you must have observed that as the position AB moves towards the position A  B  , the common point, say Q1, of the line AB and the circle gradually comes nearer and nearer to the common point P. Ultimately, it coincides with the point P in the position A  B  of A  B  . Again note, what happens if ‘AB’ is rotated rightwards about P? The common point R3 gradually comes nearer and nearer to P and ultimately coincides with P. So, what we see is: 
+While doing activity above, you must have observed that as the position AB moves towards the position A ′ B ′ , the common point, say Q1, of the line AB and the circle gradually comes nearer and nearer to the common point P. Ultimately, it coincides with the point P in the position A ′ B ′ of A ′′ B ′′ . Again note, what happens if ‘AB’ is rotated rightwards about P? The common point R3 gradually comes nearer and nearer to P and ultimately coincides with P. So, what we see is: 
 
 **The tangent to a circle is a special case of the secant, when the two end points of its corresponding chord coincide** . 
 
@@ -56,7 +56,7 @@ Reprint 2026-27
 
 MATHEMATICS 
 
-**Activity 2 :** On a paper, draw a circle and a secant PQ of the circle. Draw various lines parallel to the secant on both sides of it. You will find that after some steps, the length of the chord cut by the lines will gradually decrease, i.e., the two points of intersection of the line and the circle are coming closer and closer [see Fig. 10.3(ii)]. In one case, it becomes zero on one side of the secant and in another case, it becomes zero on the other side of the secant. See the positions P  Q  and P  Q  of the secant in Fig. 10.3 (ii). These are the tangents to the circle parallel to the given secant PQ. This also helps you to see that there cannot be more than two tangents parallel to a given secant. 
+**Activity 2 :** On a paper, draw a circle and a secant PQ of the circle. Draw various lines parallel to the secant on both sides of it. You will find that after some steps, the length of the chord cut by the lines will gradually decrease, i.e., the two points of intersection of the line and the circle are coming closer and closer [see Fig. 10.3(ii)]. In one case, it becomes zero on one side of the secant and in another case, it becomes zero on the other side of the secant. See the positions P ′ Q ′ and P ′′ Q ′′ of the secant in Fig. 10.3 (ii). These are the tangents to the circle parallel to the given secant PQ. This also helps you to see that there cannot be more than two tangents parallel to a given secant. 
 
 
 
@@ -205,15 +205,15 @@ Reprint 2026-27
 
 MATHEMATICS 
 
-Now AB is a chord of the circle C1 and OP  AB. Therefore, OP is the bisector of the chord AB, as the perpendicular from the centre bisects the chord, 
+Now AB is a chord of the circle C1 and OP ⊥ AB. Therefore, OP is the bisector of the chord AB, as the perpendicular from the centre bisects the chord, 
 
 i.e., AP = BP 
 
-**Example 2 :** Two tangents TP and TQ are drawn to a circle with centre O from an external point T. Prove that  PTQ = 2  OPQ. 
+**Example 2 :** Two tangents TP and TQ are drawn to a circle with centre O from an external point T. Prove that ∠ PTQ = 2 ∠ OPQ. 
 
 **Solution :** We are given a circle with centre O, an external point T and two tangents TP and TQ to the circle, where P, Q are the points of contact (see Fig. 10.9). We need to prove that 
 
- PTQ = 2  OPQ **Fig. 10.9** 
+∠ PTQ = 2 ∠ OPQ **Fig. 10.9** 
 
 Let 
 
@@ -227,7 +227,7 @@ This gives
 
 **Example 3 :** PQ is a chord of length 8 cm of a circle of radius 5 cm. The tangents at P and Q intersect at a point T (see Fig. 10.10). Find the length TP. 
 
-**Solution :** Join OT. Let it intersect PQ at the point R. Then  TPQ is isosceles and TO is the angle bisector of  PTQ. So, OT  PQ and therefore, OT bisects PQ which gives PR = RQ = 4 cm. 
+**Solution :** Join OT. Let it intersect PQ at the point R. Then Δ TPQ is isosceles and TO is the angle bisector of ∠ PTQ. So, OT ⊥ PQ and therefore, OT bisects PQ which gives PR = RQ = 4 cm. 
 
 
 
@@ -239,7 +239,7 @@ Reprint 2026-27
 
 CIRCLES 
 
-Now,  TPR +  RPO = 90° =  TPR +  PTR (Why?) So,  RPO =  PTR 
+Now, ∠ TPR + ∠ RPO = 90° = ∠ TPR + ∠ PTR (Why?) So, ∠ RPO = ∠ PTR 
 
 Therefore, right triangle TRP is similar to the right triangle PRO by AA similarity. 
 
@@ -267,11 +267,11 @@ In Q.1 to 3, choose the correct option and give justification.
 
    - (A) 7 cm (B) 12 cm (C) 15 cm (D) 24.5 cm 
 
-**2.** In Fig. 10.11, if TP and TQ are the two tangents to a circle with centre O so that  POQ = 110°, then  PTQ is equal to (A) 60° (B) 70° (C) 80° (D) 90° 
+**2.** In Fig. 10.11, if TP and TQ are the two tangents to a circle with centre O so that ∠ POQ = 110°, then ∠  PTQ is equal to (A) 60° (B) 70° (C) 80° (D) 90° 
 
 **Fig. 10.11** 
 
-**3.** If tangents PA and PB from a point P to a circle with centre O are inclined to each other at angle of 80°, then  POA is equal to (A) 50° (B) 60° (C) 70° (D) 80° 
+**3.** If tangents PA and PB from a point P to a circle with centre O are inclined to each other at angle of 80°, then ∠ POA is equal to (A) 50° (B) 60° (C) 70° (D) 80° 
 
 Reprint 2026-27 
 
@@ -299,7 +299,7 @@ AB + CD = AD + BC<br><!-- End of picture text -->
 <!-- Start of picture text -->
 Fig. 10.12 Fig. 10.13<br><!-- End of picture text -->
 
-**9.** In Fig. 10.13, XY and X  Y  are two parallel tangents to a circle with centre O and another tangent AB with point of contact C intersecting XY at A and X  Y  at B. Prove that  AOB = 90°. 
+**9.** In Fig. 10.13, XY and X ′ Y ′ are two parallel tangents to a circle with centre O and another tangent AB with point of contact C intersecting XY at A and X ′ Y ′ at B. Prove that ∠ AOB = 90°. 
 
 **10.** Prove that the angle between the two tangents drawn from an external point to a circle is supplementary to the angle subtended by the line-segment joining the points of contact at the centre. 
 

@@ -14,7 +14,7 @@ In Class IX, you began your exploration of the world of real numbers and encount
 
 Euclid’s division algorithm, as the name suggests, has to do with divisibility of integers. Stated simply, it says any positive integer _a_ can be divided by another positive integer _b_ in such a way that it leaves a remainder _r_ that is smaller than _b_ . Many of you probably recognise this as the usual long division process. Although this result is quite easy to state and understand, it has many applications related to the divisibility properties of integers. We touch upon a few of them, and use it mainly to compute the HCF of two positive integers. 
 
-The Fundamental Theorem of Arithmetic, on the other hand, has to do something with multiplication of positive integers. You already know that every composite number can be expressed as a product of primes in a unique way—this important fact is the Fundamental Theorem of Arithmetic. Again, while it is a result that is easy to state and understand, it has some very deep and significant applications in the field of mathematics. We use the Fundamental Theorem of Arithmetic for two main applications. First, we use it to prove the irrationality of many of the numbers you studied in Class IX, such as 2, 3 and 5 . Second, we apply this theorem to explore when exactly the decimal _<u>p</u>_ expansion of a rational number, say ( _q_  0) , is terminating and when it is non- _q_ terminating repeating. We do so by looking at the prime factorisation of the denominator _q_ of _qp_<sup>. You will see that the prime factorisation of</sup><sup>_q_will completely reveal the nature</sup> of the decimal expansion of _<u>p</u> q_<sup>.</sup> So let us begin our exploration. 
+The Fundamental Theorem of Arithmetic, on the other hand, has to do something with multiplication of positive integers. You already know that every composite number can be expressed as a product of primes in a unique way—this important fact is the Fundamental Theorem of Arithmetic. Again, while it is a result that is easy to state and understand, it has some very deep and significant applications in the field of mathematics. We use the Fundamental Theorem of Arithmetic for two main applications. First, we use it to prove the irrationality of many of the numbers you studied in Class IX, such as 2, 3 and 5 . Second, we apply this theorem to explore when exactly the decimal _<u>p</u>_ expansion of a rational number, say ( _q_ ≠ 0) , is terminating and when it is non- _q_ terminating repeating. We do so by looking at the prime factorisation of the denominator _q_ of _qp_<sup>. You will see that the prime factorisation of</sup><sup>_q_will completely reveal the nature</sup> of the decimal expansion of _<u>p</u> q_<sup>.</sup> So let us begin our exploration. 
 
 Reprint 2026-27 
 
@@ -66,7 +66,7 @@ Reprint 2026-27
 
 MATHEMATICS 
 
-In general, given a composite number _x_ , we factorise it as _x_ = _p_ 1 _p_ 2 ... _pn_ , where _p_ 1, _p_ 2,..., _pn_ are primes and written in ascending order, i.e., _p_ 1  _p_ 2  . . .  _pn._ If we combine the same primes, we will get powers of primes. For example, 32760 = 2 × 2 × 2 × 3 × 3 × 5 × 7 × 13 = 2<sup>3</sup> × 3<sup>2</sup> × 5 × 7 × 13 
+In general, given a composite number _x_ , we factorise it as _x_ = _p_ 1 _p_ 2 ... _pn_ , where _p_ 1, _p_ 2,..., _pn_ are primes and written in ascending order, i.e., _p_ 1 ≤ _p_ 2 ≤ . . . ≤ _pn._ If we combine the same primes, we will get powers of primes. For example, 32760 = 2 × 2 × 2 × 3 × 3 × 5 × 7 × 13 = 2<sup>3</sup> × 3<sup>2</sup> × 5 × 7 × 13 
 
 Once we have decided that the order will be ascending, then the way the number is factorised, is unique. 
 
@@ -118,7 +118,7 @@ So,
 
 LCM (6, 72, 120) = 2<sup>3</sup> × 3<sup>2</sup> × 5<sup>1</sup> = 360 
 
-**Remark :** Notice, 6 × 72 × 120  HCF (6, 72, 120) × LCM (6, 72, 120). So, the product of three numbers is not equal to the product of their HCF and LCM. 
+**Remark :** Notice, 6 × 72 × 120 ≠ HCF (6, 72, 120) × LCM (6, 72, 120). So, the product of three numbers is not equal to the product of their HCF and LCM. 
 
 ### **EXERCISE 1.1** 
 
@@ -190,7 +190,7 @@ REAL NUMBERS
 
 _r_ So, we can find integers _r_ and _s_ (¹ 0) such that 2<sup>=</sup> _s_<sup>.</sup> Suppose _r_ and _s_ have a common factor other than 1. Then, we divide by the common 
 
-_a_ factor to get 2  , where _a_ and _b_ are coprime. _b_ So, _b_ 2<sup>=</sup><sup>_a_.</sup> 
+_a_ factor to get 2 = , where _a_ and _b_ are coprime. _b_ So, _b_ 2<sup>=</sup><sup>_a_.</sup> 
 
 Squaring on both sides and rearranging, we get 2 _b_<sup>2</sup> = _a_<sup>2</sup> . Therefore, 2 divides _a_<sup>2</sup> . Now, by Theorem 1.2, it follows that 2 divides _a_ . 
 
@@ -208,11 +208,11 @@ So, we conclude that 2<sup>is irrational.</sup>
 
 **Solution :** Let us assume, to the contrary, that 3<sup>is rational.</sup> 
 
-_a_ That is, we can find integers _a_ and _b_ (¹ 0) such that 3<sup>=</sup> _b_<sup></sup> 
+_a_ That is, we can find integers _a_ and _b_ (¹ 0) such that 3<sup>=</sup> _b_<sup>⋅</sup> 
 
 Suppose _a_ and _b_ have a common factor other than 1, then we can divide by the common factor, and assume that _a_ and _b_ are coprime. 
 
-So, _b_ 3  _a_  
+So, _b_ 3 = _a_ ⋅ 
 
 Squaring on both sides, and rearranging, we get 3 _b_<sup>2</sup> = _a_<sup>2</sup> . 
 
@@ -250,9 +250,9 @@ We prove some particular cases here.
 
 **Solution :** Let us assume, to the contrary, that 5 – 3 is rational. 
 
-That is, we can find coprime _a_ and _b_ ( _b_  0) such that 5 
+That is, we can find coprime _a_ and _b_ ( _b_ ≠ 0) such that 5 
 
-_a_  3   _b_ 
+_a_ − 3 = ⋅ _b_ 
 
 
 
@@ -260,13 +260,13 @@ Since _a_ and _b_ are integers, we get 5 –<sup>_a_</sup> is rational, and so 3
 
 > This contradiction has arisen because of our incorrect assumption that 5 – 3 is rational. 
 
-So, we conclude that 5  3 is irrational. 
+So, we conclude that 5 − 3 is irrational. 
 
 **Example 7 :** Show that 3 2 is irrational. 
 
 **Solution :** Let us assume, to the contrary, that 3 2 is rational. 
 
-_a_ That is, we can find coprime _a_ and _b_ ( _b_  0) such that 3 2   _b_ 
+_a_ That is, we can find coprime _a_ and _b_ ( _b_ ≠ 0) such that 3 2 = ⋅ _b_ 
 
 
 
@@ -284,14 +284,14 @@ So, we conclude that 3 2 is irrational.
 
 **1.** Prove that 5<sup>is irrational.</sup> 
 
-**2.** Prove that 3  2 5 is irrational. 
+**2.** Prove that 3 + 2 5 is irrational. 
 
 **3.** Prove that the following are irrationals : 
 
 
 
 <!-- Start of picture text -->
-1<br>(i) (ii) 7 5 (iii) 6  2<br>2<br><!-- End of picture text -->
+1<br>(i) (ii) 7 5 (iii) 6 + 2<br>2<br><!-- End of picture text -->
 
 ### **1.4 Summary** 
 
@@ -309,9 +309,9 @@ Every composite number can be expressed (factorised) as a product of primes, and
 
 You have seen that : 
 
-HCF ( _p_ , _q_ , _r_ ) × LCM ( _p_ , _q_ , _r_ )  _p_ × _q_ × _r_ , where _p_ , _q_ , _r_ are positive integers (see Example 8). However, the following results hold good for three numbers _p_ , _q_ and _r_ : 
+HCF ( _p_ , _q_ , _r_ ) × LCM ( _p_ , _q_ , _r_ ) ≠ _p_ × _q_ × _r_ , where _p_ , _q_ , _r_ are positive integers (see Example 8). However, the following results hold good for three numbers _p_ , _q_ and _r_ : 
 
-_<u>p</u>_  _<u>q</u> r_ HCF( _<u>p</u>_ <u>,</u> _<u>q</u>_ <u>,</u> _r_ <u>)</u> LCM ( _p_ , _q_ , _r_ ) = HCF( _p_ , _q_ )  HCF( _q_ , _r_ )  HCF( _p_ , _r_ ) _<u>p</u>_  _<u>q</u> r_ LCM( _<u>p</u>_ <u>,</u> _<u>q</u>_ <u>,</u> _r_ <u>)</u> HCF ( _p_ , _q_ , _r_ ) = LCM( _p_ , _q_ )  LCM( _q_ , _r_ )  LCM( _p_ , _r_ ) 
+_<u>p</u>_ ⋅⋅⋅ _<u>q</u> r_ HCF( _<u>p</u>_ <u>,</u> _<u>q</u>_ <u>,</u> _r_ <u>)</u> LCM ( _p_ , _q_ , _r_ ) = HCF( _p_ , _q_ ) ⋅ HCF( _q_ , _r_ ) ⋅ HCF( _p_ , _r_ ) _<u>p</u>_ ⋅⋅⋅ _<u>q</u> r_ LCM( _<u>p</u>_ <u>,</u> _<u>q</u>_ <u>,</u> _r_ <u>)</u> HCF ( _p_ , _q_ , _r_ ) = LCM( _p_ , _q_ ) ⋅ LCM( _q_ , _r_ ) ⋅ LCM( _p_ , _r_ ) 
 
 Reprint 2026-27 
 

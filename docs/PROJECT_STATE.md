@@ -1,82 +1,122 @@
-# LearnOS — Project State (living document)
+# LearnOS - Project State (living document)
 
 > **Update this file at the end of every working session.** It is the single source of
 > continuity across chats, models, and tools. Last verified against the LIVE database
-> via Supabase MCP on **2026-07-07**.
+> via Supabase MCP and against GitHub `main` @ `37d4990` on **2026-12-14**.
+> Session history and chat-by-chat timeline: Claude project doc `SESSION_MAP.md`.
 
-## Build health (verified 2026-07-07, real runs)
+## Build health (verified 2026-12-14, real runs on a clean clone of main)
 
 | Check | Result |
 |---|---|
+| `npm ci` | OK |
 | `npx tsc --noEmit` | 0 errors |
-| `npm test` (vitest) | **121/121 passing** (mastery engine rebuilt 2026-07-07) — see Drift Register: 113/113 was achieved in a chat whose mastery-engine files were never committed |
-| Known runtime error | `posthog-node` imported by `lib/observability.ts` but absent from `package.json` -> "Module not found" on `/api/projects/[id]` (see AUDIT_2026-07-07 F5) |
+| `npm test` (vitest) | **121/121 passing**, 11 test files |
+| Known runtime warning | `@sentry/nextjs` is required by `lib/observability.ts` but is not in `package.json` -> "Module not found" in the dev log on `/api/projects/[id]` (request still returns 200). `posthog-node` IS now in `package.json`. |
+| Git | `main` clean and pushed. Only work outstanding since 2026-08-04 was `expert-review-panel.mjs` (edit) and `test-all-apis.mjs` (new), both pushed in `37d4990`. |
 
-## Live database truth (project wakgjnaquetspmfuscrl, verified 2026-07-07)
+## Live database truth (project wakgjnaquetspmfuscrl, verified 2026-12-14)
+
+The project had been auto-paused (INACTIVE) and was restored on 2026-12-14. All data intact.
+Supabase pauses idle free projects again after a period of inactivity.
 
 | Metric | Value |
 |---|---|
-| Genome concepts (`concept_id IS NOT NULL`) | 306 |
-| Treatments | 306 (g6: 99, g7: 58, g8: 59, g9: 38, g10: 52) |
-| Typed edges (`relationship_type NOT NULL`) | 261 |
-| Source claims | 288 (g6:81 g7:58 g8:59 g9:38 g10:52) — g8-10 BACKFILLED 2026-07-07; **g11:0 g12:0 cannot be backfilled (no spans), P0** |
-| `genome_mastery` table | EXISTS (migration `genome_mastery_hybrid_bkt`, 2026-07-06) |
-| Latest migrations | genome_mastery_hybrid_bkt, genome_v1_1_provenance_and_decision_reserves, expand_edge_type_constraint, add_concept_id_unique_constraint, knowledge_genome_v1_cross_domain, knowledge_genome_v1 |
+| Genome concepts | 476 (mathematics 458, science 8, social_science 10) |
+| Treatments | 476 |
+| Maths treatments by grade | g6 81, g7 58, g8 59, g9 38, g10 52, g11 112, g12 58 |
+| Source claims | 458 - one verbatim-span claim per maths treatment, **every grade 6-12 at 100%** |
+| Claims without provenance | science g6 (8) and social_science g6 (10): 0 claims |
+| Claim review status | unreviewed 456, verified 1, ambiguous 1 |
+| Typed edges | 447 (prerequisite 202, leads_to 144, has_component 42, is_type_of 34, sequential 25) |
+| Teaching entries | 47 (all Class 10, all in current syllabus, all with attempt-first fields) |
+| Teaching review status | **ai_expert_reviewed 26, ai_reviewed 21**, human_approved 0 |
+| Teaching `visual_svg` | 0 of 47 filled |
+| `teaching_human_feedback` | 0 rows |
+| `genome_mastery` | 0 rows (engine wired, never exercised by a real quiz) |
+| `exam_registry` / `concept_exam_relevance` | 9 exams / 0 relevance rows |
+| App data | 3 auth users, 5 projects, 4448 chunks, 1 topic_performance row; last app_logs entry 2026-07-01 |
+| Migrations recorded live | 52; latest `20260804001932_c10_run2_resolutions_and_requeue_v1` |
 
-## Extraction coverage (repo `knowledge/extracted/`)
+## Expert review panel - where it stopped
 
-| Class | Chapters extracted | Objects | Notes |
-|---|---|---|---|
-| 6 Maths | 10/10 | 81 | Gold standard: full pipeline, claims seeded |
-| 7 Maths | 15/15 | 58 | Seeded with claims; source markdown restored |
-| 8 Maths | 14/14 | 59 | Seeded WITHOUT claims; density ~4.2 obj/ch (vs 8.1 for C6) — likely under-extracted in-chat |
-| 9 Maths | **8/12** | 38 | iemh109-112 PDFs not converted; no claims |
-| 10 Maths | 14/14 | 52 | No claims; density ~3.7 obj/ch |
-| 11 Maths | 0/14 | — | Source markdown exists (kemh101-114); extraction not started |
-| 12 Maths | 0 | — | No source markdown yet |
-| 6 Science / Social Science | Ch1 each | — | Contract-v1 torture-test chapters |
+The panel HAS been run across all 47 Class 10 entries (two full runs, last write 2026-08-04).
 
-## Workstream status
+- 26 passed -> `ai_expert_reviewed`.
+- 21 still `ai_reviewed`. Recorded reason: only one provider answered (Mistral), and a
+  panel needs 2+ independent models, so the entries were left waiting, not rejected.
+- Pending ids: MATH-C10CH05-003, CH06-001/002/003, CH07-001, CH08-001/002, CH09-002/003,
+  CH10-001/002, CH11-001/002/003, CH12-002/003, CH13-002/003, CH14-001/003/004.
+- After run 1 the script was tightened (pushed in `37d4990`): panel limited to
+  SambaNova / Groq / Mistral (Cerebras 404s, NVIDIA 8B judged too weak to vote);
+  arithmetic gate now only flags `needs_human`, never auto-rejects.
+- CHECK: the recorded pass reason on the 26 lists NVIDIA among the providers. Confirm
+  whether those passes pre-date the strong-models-only rule and need a re-run.
 
-- **Knowledge Genome extraction:** active. Next in build order (Runbook Phase A):
-  finish Class 9 (4 chapters), backfill claims for 8-10, then Class 11 -> 12.
-- **Mastery engine:** DB table live; **`lib/mastery-engine.ts` + its tests are NOT in
-  the repo** (P0 — recover from the chat that built them, or rebuild against the locked
-  decisions in CLAUDE.md, then re-verify 113+ tests). Not wired into orchestrator/quiz.
-- **Genome read layer:** `lib/knowledge-genome.ts` exists but has ZERO importers —
-  orchestrator, quiz route, gap-analysis, study-planner all still run on the legacy
-  `knowledge-graph.ts` path. Wiring is the declared next integration step.
-- **Phase 5/6 (polish/launch):** not started — auth gates on all API routes, rate
-  limiting, streaming, Razorpay, deployment.
-- **Question Graph, curiosity-first pedagogy layer, govt-source ingestion pipeline
-  (NCERT/NIOS/NPTEL/SWAYAM/DIKSHA/...):** designed/researched, not built.
+## Extraction coverage (repo `knowledge/`)
+
+| Class | Source markdown | Extracted files | Live treatments | Notes |
+|---|---|---|---|---|
+| 6 Maths | yes | 11 | 81 | Gold standard |
+| 7 Maths | 15 | 15 | 58 | |
+| 8 Maths | 14 | 14 | 59 | Thin density (D5) |
+| 9 Maths | 8 | 8 | 38 | **4 chapters missing (iemh109-112); their PDFs are not on disk either** |
+| 10 Maths | 14 | 14 | 52 | Thin density (D5) |
+| 11 Maths | 14 | 14 | 112 | Re-extracted in contract format (meta/objects/edges); provenance repaired |
+| 12 Maths | 13 | 13 | 58 | Re-extracted in contract format; provenance repaired |
+| 6 Science / Social Science | Ch1 each | - | 8 / 10 | Torture-test chapters, no claims |
+
+Source PDFs (139 files) are gitignored on `main`; a copy is on branch
+`local-snapshot-2026-12-14`.
 
 ## Drift register (repo vs live DB vs chat history)
 
 | # | Drift | Status |
 |---|---|---|
-| D1 | mastery-engine.ts lost from chat | FIXED 2026-07-07 — REBUILT from locked decisions, 29 tests, wired into quiz route |
-| D2 | Classes 8-10 zero claims | FIXED 2026-07-07 — 149 claims backfilled via MCP (review_status unreviewed) |
-| D3 | `genome_mastery` DDL was missing from `supabase/genome_migration.sql` | FIXED 2026-07-07 (section 5 appended) |
-| D4 | Class 7 source markdown originally missing (in-chat extraction) | FIXED (files present) |
-| D5 | g8-10 density collapse | OPEN — claims backfilled; re-extraction optional (GAP_MANIFEST Gap 3) |
-| D6 | g11-12 seeded live (111 treatments) from list-format JSONs: no spans, no edges, no meta — third schema drift | OPEN — P0, re-run real pipeline (GAP_MANIFEST Gap 1/4) |
+| D1 | mastery-engine.ts lost from chat | FIXED 2026-07-07; in repo, imported by quiz route and orchestrator |
+| D2 | Classes 8-10 zero claims | FIXED 2026-07-07 (claims still `unreviewed`) |
+| D3 | `genome_mastery` DDL missing from genome_migration.sql | FIXED 2026-07-07 |
+| D4 | Class 7 source markdown missing | FIXED |
+| D5 | g8-10 density collapse | OPEN - re-extraction optional |
+| D6 | g11-12 seeded without provenance | **FIXED - verified 2026-12-14: 112/112 and 58/58 treatments have verbatim spans** |
+| D7 | 4 live migrations are not committed in `supabase/migrations/`: `20260726142640_c10_resolve_panel_needs_human_2entries_v1`, `20260726143747_c10_quadratic_formula_human_resolution_v2`, `20260727044306_c10_reset_false_rejections_and_requeue_v1`, `20260804001932_c10_run2_resolutions_and_requeue_v1` | **OPEN - violates rebuild-from-git** |
+| D8 | Serving gate mismatch: locked decision is to serve at `ai_expert_reviewed`, but `getApprovedTeachingEntry()` in `lib/knowledge-genome.ts` filters `review_status = 'human_approved'` and does not select the attempt-first fields. Result: 0 teaching entries reach students today. | **OPEN** |
+| D9 | `CLAUDE.md` lists a 6-provider cascade; `lib/ai.ts` also has NVIDIA (8B) and Mistral | OPEN - doc only |
+| D10 | `docs/STATE.md` (tracker written 2026-07-26) was never saved to the repo; this file supersedes it | CLOSED |
 
 ## Immediate next steps (priority order)
 
-1. Recover or rebuild `lib/mastery-engine.ts` + tests (D1)
-2. Backfill source claims for Classes 8-10, or re-run the real pipeline on them (D2/D5)
-3. Wire mastery engine + genome read layer into orchestrator and quiz route
-4. Add `posthog-node` as optional dep or guard the import (AUDIT F5)
-5. Finish Class 9 (iemh109-112), then Class 11 extraction
-6. Phase 5: auth gates on API routes, rate limiting, streaming
+1. Run `node knowledge/scripts/test-all-apis.mjs` - the keys in `.env.local` are 4+ months old.
+2. Re-run the panel on the 21 pending entries: `node knowledge/scripts/expert-review-panel.mjs --grade 10`.
+3. Commit the 4 missing migration files (D7).
+4. Decide and fix the serving gate (D8), including serving the attempt-first fields.
+5. Fill `visual_svg` for Class 10, or drop it from the pre-mass-authoring requirement.
+6. Class 9: download and convert iemh109-112, then extract and seed with claims.
+7. Author the remaining 411 teaching entries (Classes 6-9, 11-12).
+8. Claims review pass (456 unreviewed).
+9. Add `@sentry/nextjs` or guard the require.
+10. Phase 5/6: auth gates on all API routes, rate limiting, streaming, Razorpay, hosting
+    (Vercel Hobby is not allowed for commercial use), DPDP review.
+
+## Not started
+
+- Exam relevance mapping (`concept_exam_relevance` empty).
+- Doubt bank; custom MCP server for authoring.
+- Intelligence Layer / Orchestrator V2 (`INTELLIGENCE_LAYER_SPEC.md`) - tables exist, flow not built.
+- Science, Social Science, Physics, Chemistry, Biology extraction beyond the two test chapters.
 
 ## Session log
 
-- **2026-07-07 (session 3b)** — Generalized for all subjects/exams: applied `exam_registry_and_relevance` migration live (exam_registry + concept_exam_relevance, 9 exams seeded), appended Section 6 to genome_migration.sql, added knowledge/subjects.json registry (books/codes verified incl. NEP-era Curiosity/Ganita Prakash/Exploring Society), replaced GAP_MANIFEST_MATHS.md with all-subject GAP_MANIFEST.md, added docs/FILE_MAP.md.
-
-- **2026-07-07 (session 3)** — Rebuilt lib/mastery-engine.ts (hybrid KST x BKT) + 29 tests; wired into quiz PUT; backfilled 149 claims for g8-10 via MCP; discovered g11/12 seeded without provenance; wrote GAP_MANIFEST_MATHS.md + UIUX_BLUEPRINT.md; added backfill-claims.mjs. Validated: tsc 0 errors, vitest 121/121. NOTE: sessions 1-2 files were never pushed — push EVERYTHING this time.
-
-- **2026-07-07** — Full expert audit (Fable 5) against repo zip + live DB. Created
-  CLAUDE.md, AGENTS.md, docs/, .claude/skills/. Restored genome_mastery to
-  genome_migration.sql. Findings in `docs/AUDIT_2026-07-07.md`.
+- **2026-12-14** - Resume audit after a 4-month gap. Supabase restored from pause, data intact.
+  Pushed outstanding local work (`37d4990`). Pushed 146 gitignored files (139 source PDFs/images,
+  logs, build caches) to branch `local-snapshot-2026-12-14`; secrets, node_modules, .next,
+  docling-env and `knowledge.zip` (over 95 MB) were not pushed. Re-verified build (tsc 0,
+  vitest 121/121) and live DB. Closed D6 and D10, opened D7-D9. Attempt to move the repo to
+  `C:\Projects` abandoned (folder locked); repo stays at `C:\Users\chitr\learnos`.
+- **2026-07-20 to 2026-08-04** - NVIDIA switched to 8B model; expert panel built, run twice
+  across Class 10, script hardened; 4 resolution/requeue migrations applied live (see D7).
+- **2026-07-08 to 2026-07-19** - Cross-class edges, id normalisation, g11-12 re-extraction,
+  syllabus audit, Class 10 teaching library authored, governance revert, attempt-first schema
+  and retrofit, teaching_human_feedback.
+- **2026-07-07** - Mastery engine rebuilt and wired; g8-10 claims backfilled; exam registry;
+  subjects.json; CLAUDE.md, docs/, skills created; full audit (`docs/AUDIT_2026-07-07.md`).

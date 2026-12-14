@@ -242,14 +242,14 @@ Reprint 2026-27
 
 PERMUTATIONS AND COMBINATIONS       109 
 
-|1<br>2<br>2<br>1<br>RO T O<br>RO T O<br><br><br>R O T O|
+|1<br>2<br>2<br>1<br>RO T O<br>RO T O<br>⎤<br>⎥⎦<br>R O T O|
 |---|
-|1<br>2<br>2<br>1<br>T O R O<br>T O R O<br><br><br>T O R O|
-|1<br>2<br>2<br>1<br>RTO O<br>RTO O<br><br><br>R T O O|
-|1<br>2<br>2<br>1<br>T R O O<br>T R O O<br><br><br>T R O O<br>1<br>2<br>2<br>1<br>O O R T<br>O O T R<br><br><br>O O R T|
-|1<br>2<br>2<br>1<br>O R O T<br>O R O T<br><br><br>O R O T<br>1<br>2<br>2<br>1<br>O T O R<br>O T O R<br><br><br>O T O R|
-|1<br>2<br>2<br>1<br>O R T O<br>O R T O<br><br><br>O R T O|
-|1<br>2<br>2<br>1<br>O T R O<br>O T R O<br><br><br>O T R O<br>1<br>2<br>2<br>1<br>O O T R<br>O O T R<br><br><br>O O T R<br>Let us now find the number of ways of rearranging the letters of the word<br>INSTITUTE. In this case there are 9 letters, in which I appears 2 times and T appears<br>3 times.|
+|1<br>2<br>2<br>1<br>T O R O<br>T O R O<br>⎤<br>⎥⎦<br>T O R O|
+|1<br>2<br>2<br>1<br>RTO O<br>RTO O<br>⎤<br>⎥⎦<br>R T O O|
+|1<br>2<br>2<br>1<br>T R O O<br>T R O O<br>⎤<br>⎥⎦<br>T R O O<br>1<br>2<br>2<br>1<br>O O R T<br>O O T R<br>⎤<br>⎥⎦<br>O O R T|
+|1<br>2<br>2<br>1<br>O R O T<br>O R O T<br>⎤<br>⎥⎦<br>O R O T<br>1<br>2<br>2<br>1<br>O T O R<br>O T O R<br>⎤<br>⎥⎦<br>O T O R|
+|1<br>2<br>2<br>1<br>O R T O<br>O R T O<br>⎤<br>⎥⎦<br>O R T O|
+|1<br>2<br>2<br>1<br>O T R O<br>O T R O<br>⎤<br>⎥⎦<br>O T R O<br>1<br>2<br>2<br>1<br>O O T R<br>O O T R<br>⎤<br>⎥⎦<br>O O T R<br>Let us now find the number of ways of rearranging the letters of the word<br>INSTITUTE. In this case there are 9 letters, in which I appears 2 times and T appears<br>3 times.|
 
 
 

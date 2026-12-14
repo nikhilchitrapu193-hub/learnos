@@ -50,7 +50,7 @@ Now, suppose we take two points lying on the _y_ -axis. Can you find the distanc
 <!-- Start of picture text -->
 Fig. 7.2<br><!-- End of picture text -->
 
-Next, can you find the distance of A from C (in Fig. 7.2)? Since OA = 4 units and 2 2 OC = 3 units, the distance of A from C, i.e., AC = 3  4 = 5 units. Similarly, you can find the distance of B from D = BD = 10 units. 
+Next, can you find the distance of A from C (in Fig. 7.2)? Since OA = 4 units and 2 2 OC = 3 units, the distance of A from C, i.e., AC = 3 + 4 = 5 units. Similarly, you can find the distance of B from D = BD = 10 units. 
 
 Now, if we consider two points not lying on coordinate axis, can we find the distance between them? Yes! We shall use Pythagoras theorem to do so. Let us see an example. 
 
@@ -82,7 +82,7 @@ Consider the points P(6, 4) and Q(–5, –3) (see Fig. 7.4). Draw QS perpendicu
 
 Then PT = 11 units and QT = 7 units. (Why?) 
 
-Using the Pythagoras Theorem to the right triangle PTQ, we get 2 2 PQ = 11  7 = 170 units. 
+Using the Pythagoras Theorem to the right triangle PTQ, we get 2 2 PQ = 11 + 7 = 170 units. 
 
 Reprint 2026-27 
 
@@ -94,7 +94,7 @@ Let us now find the distance between any two points P( _x_ 1, _y_ 1) and Q( _x_ 
 
 
 
-Then, OR = _x_ 1, OS = _x_ 2. So, RS = _x_ 2 – _x_ 1 = PT. Also, SQ = _y_ 2, ST = PR = _y_ 1. So, QT = _y_ 2 – _y_ 1. Now, applying the Pythagoras theorem in  PTQ, we get 
+Then, OR = _x_ 1, OS = _x_ 2. So, RS = _x_ 2 – _x_ 1 = PT. Also, SQ = _y_ 2, ST = PR = _y_ 1. So, QT = _y_ 2 – _y_ 1. Now, applying the Pythagoras theorem in Δ PTQ, we get 
 
 Therefore, 
 
@@ -126,7 +126,7 @@ COORDINATE GEOMETRY
 
 103 
 
-Also, PQ<sup>2</sup> + PR<sup>2</sup> = QR<sup>2</sup> , by the converse of Pythagoras theorem, we have  P = 90°. Therefore, PQR is a right triangle. 
+Also, PQ<sup>2</sup> + PR<sup>2</sup> = QR<sup>2</sup> , by the converse of Pythagoras theorem, we have ∠ P = 90°. Therefore, PQR is a right triangle. 
 
 **Example 2 :** Show that the points (1, 7), (4, 2), (–1, –1) and (– 4, 4) are the vertices of a square. 
 
@@ -136,7 +136,7 @@ Also, PQ<sup>2</sup> + PR<sup>2</sup> = QR<sup>2</sup> , by the converse of Pyth
 
 Since, AB = BC = CD = DA and AC = BD, all the four sides of the quadrilateral ABCD are equal and its diagonals AC and BD are also equal. Thereore, ABCD is a square. 
 
-**Alternative Solution :** We find the four sides and one diagonal, say, AC as above. Here AD<sup>2</sup> + DC<sup>2</sup> = 34 + 34 = 68 = AC<sup>2</sup> . Therefore, by the converse of Pythagoras theorem,  D = 90°. A quadrilateral with all four sides equal and one angle 90° is a square. So, ABCD is a square. 
+**Alternative Solution :** We find the four sides and one diagonal, say, AC as above. Here AD<sup>2</sup> + DC<sup>2</sup> = 34 + 34 = 68 = AC<sup>2</sup> . Therefore, by the converse of Pythagoras theorem, ∠ D = 90°. A quadrilateral with all four sides equal and one angle 90° is a square. So, ABCD is a square. 
 
 **Example 3 :** Fig. 7.6 shows the arrangement of desks in a classroom. Ashima, Bharti and Camella are seated at A(3, 1), B(6, 4) and C(8, 6) respectively. Do you think they are seated in a line? Give reasons for your answer. 
 
@@ -158,7 +158,7 @@ MATHEMATICS
 
 
 
-Since, AB + BC = 3 2  2 2  5 2  AC, we can say that the points A, B and C are collinear. Therefore, they are seated in a line. 
+Since, AB + BC = 3 2 + 2 2 = 5 2 = AC, we can say that the points A, B and C are collinear. Therefore, they are seated in a line. 
 
 **Example 4 :** Find a relation between _x_ and _y_ such that the point ( _x_ , _y_ ) is equidistant from the points (7, 1) and (3, 5). 
 
@@ -256,7 +256,7 @@ Let us recall the situation in Section 7.2. Suppose a telephone company wants to
 <!-- Start of picture text -->
 Fig. 7.9<br><!-- End of picture text -->
 
-Let the coordinates of P be ( _x_ , _y_ ). Draw perpendiculars from P and B to the _x_ -axis, meeting it in D and E, respectively. Draw PC perpendicular to BE. Then, by the AA similarity criterion, studied in Chapter 6,  POD and  BPC are similar. 
+Let the coordinates of P be ( _x_ , _y_ ). Draw perpendiculars from P and B to the _x_ -axis, meeting it in D and E, respectively. Draw PC perpendicular to BE. Then, by the AA similarity criterion, studied in Chapter 6, Δ POD and Δ BPC are similar. 
 
 
 
@@ -283,7 +283,7 @@ COORDINATE GEOMETRY
 
 Draw AR, PS and BT perpendicular to the _x_ -axis. Draw AQ and PC parallel to the _x_ -axis. Then, by the AA similarity criterion, 
 
- PAQ ~  BPC 
+Δ PAQ ~ Δ BPC 
 
 
 
@@ -453,13 +453,13 @@ In this chapter, you have studied the following points :
 
 - 2 2 
 
-- **2.** The distance of a point P( _x_ , _y_ ) from the origin is _x_  _y_ . 
+- **2.** The distance of a point P( _x_ , _y_ ) from the origin is _x_ + _y_ . 
 
 **3.** The coordinates of the point P( _x_ , _y_ ) which divides the line segment joining the points A( _x_ 1, _y_ 1) and B( _x_ 2, _y_ 2) internally in the ratio _m_ 1 : _m_ 2 are 
 
- _m x_ <u>1 2</u>  _m_ <u>2</u> _x_ <u>1</u> , _m_ <u>1</u> _<u>y</u>_ <u>2</u>  _m_ <u>2</u> _<u>y</u>_ <u>1</u>     _m_ 1  _m_ 2 _m_ 1  _m_ 2  
+⎛ _m x_ <u>1 2</u> + _m_ <u>2</u> _x_ <u>1</u> , _m_ <u>1</u> _<u>y</u>_ <u>2</u> + _m_ <u>2</u> _<u>y</u>_ <u>1</u> ⎞⋅ ⎜ ⎟ ⎝ _m_ 1 + _m_ 2 _m_ 1 + _m_ 2 ⎠ 
 
-**4.** The mid-point of the line segment joining the points P( _x_ 1, _y_ 1) and Q( _x_ 2, _y_ 2) is  _x_ 1  _x_ 2 _<u>y</u>_ 1  _<u>y</u>_ 2  ,    2 2 <sup>.</sup> 
+**4.** The mid-point of the line segment joining the points P( _x_ 1, _y_ 1) and Q( _x_ 2, _y_ 2) is ⎛ _x_ 1 + _x_ 2 _<u>y</u>_ 1 + _<u>y</u>_ 2 ⎞ , ⎜ ⎟ ⎝ 2 2 ⎠<sup>.</sup> 
 
 
 
