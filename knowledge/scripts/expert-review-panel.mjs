@@ -94,12 +94,15 @@ async function callOpenAIStyle(name, url, key, model, messages, temperature = 0)
 // SambaNova / Groq / Mistral respond; Cerebras 404s and NVIDIA's 70b hangs, so
 // they sit last and are only tried if the working three all fail. The distinct-
 // provider requirement below means a "panel" is only valid with 2+ real answers.
+// STRONG MODELS ONLY. A reviewer too weak to review is noise with a vote:
+// in the first full run, NVIDIA-8b (as fallback adversary) hallucinated faults
+// by quoting correct statements, and cheapened passes it participated in.
+// Cerebras is dead on this account (404). Panel = SambaNova / Groq / Mistral.
+// If quotas leave <2 of these, entries correctly wait rather than get weak review.
 const PROVIDERS = [
   () => ['SambaNova', 'https://api.sambanova.ai/v1/chat/completions', process.env.SAMBANOVA_API_KEY, 'Meta-Llama-3.3-70B-Instruct'],
   () => ['Groq', 'https://api.groq.com/openai/v1/chat/completions', process.env.GROQ_API_KEY, 'llama-3.3-70b-versatile'],
   () => ['Mistral', 'https://api.mistral.ai/v1/chat/completions', process.env.MISTRAL_API_KEY, 'mistral-large-latest'],
-  () => ['Cerebras', 'https://api.cerebras.ai/v1/chat/completions', process.env.CEREBRAS_API_KEY, 'llama-3.3-70b'],
-  () => ['NVIDIA', 'https://integrate.api.nvidia.com/v1/chat/completions', process.env.NVIDIA_API_KEY, 'meta/llama-3.1-8b-instruct'],
 ]
 
 async function callNth(preferIdx, messages, temperature = 0) {
@@ -119,20 +122,23 @@ async function callNth(preferIdx, messages, temperature = 0) {
 function arithmeticGate(entry) {
   const text = `${entry.worked_example || ''}\n${entry.attempt_answer || ''}`
   const checks = []
-  // Only verify equalities where BOTH sides are pure arithmetic (digits and
-  // + - * / . ( ) only). Anything containing a letter, ², superscript, or an
-  // equation-to-zero is algebra — we SKIP it (never fail it). Unparseable math
-  // is flagged as skipped, never assumed wrong.
-  for (const rawLine of text.split(/[\n,;]/)) {
+  // Conservative by construction after two false-failure incidents:
+  // a segment is only checked if the ENTIRE segment is a bare numeric equality
+  // ("81 + 144 = 225"). Any segment containing letters, superscripts, roots,
+  // arrows, ratios (a/b = c/d), or trailing content is SKIPPED entirely —
+  // fractions like "4/52 = 1/13" and algebra like "x²+7 = 0" never match.
+  for (const rawLine of text.split(/[\n,;→]/)) {
     const line = rawLine.trim()
-    // find "A = B" where A and B contain no letters or exponent marks
-    const m = line.match(/(^|[^A-Za-z\d.])([\d.]+(?:\s*[+\-*/]\s*[\d.]+)+)\s*=\s*([\d.]+)(?![\dxX²³])/)
+    // whole-segment match only: digits/ops on the left, ONE plain number on the
+    // right, nothing else in the segment.
+    const m = line.match(/^([\d.]+(?:\s*[+\-*×]\s*[\d.]+)+)\s*=\s*(-?[\d.]+)$/)
     if (!m) continue
-    const lhs = m[2], rhs = Number(m[3])
-    if (/[a-zA-Z²³√]/.test(lhs)) continue // safety: skip anything with a variable/root
+    if (/[a-zA-Z²³√\/]/.test(line)) continue // no letters, powers, roots, or ANY division
+    const lhs = m[1].replace(/×/g, '*')
+    const rhs = Number(m[2])
     try {
       const val = Function(`"use strict";return (${lhs})`)()
-      if (Number.isFinite(val)) checks.push({ expr: `${lhs}=${rhs}`, ok: Math.abs(val - rhs) < 1e-6 })
+      if (Number.isFinite(val)) checks.push({ expr: `${m[1]}=${m[2]}`, ok: Math.abs(val - rhs) < 1e-6 })
     } catch { /* skip unparseable — never fail */ }
   }
   const failed = checks.filter((c) => !c.ok)
@@ -220,8 +226,11 @@ async function reviewEntry(e) {
   const arith = arithmeticGate(e)
   result.arithmetic = arith
   if (arith.failed.length > 0) {
-    result.status = 'rejected'
-    result.reason = `Arithmetic failed: ${arith.failed.map((f) => f.expr).join(', ')}`
+    // The parser has twice produced false failures on fractions/superscripts,
+    // so it no longer has auto-reject authority. A human sees exactly what was
+    // parsed and judges in seconds whether the failure is real.
+    result.status = 'needs_human'
+    result.reason = `Arithmetic gate flagged (verify by hand — parser may have misread): ${arith.failed.map((f) => f.expr).join(', ')}`
     return result
   }
 
