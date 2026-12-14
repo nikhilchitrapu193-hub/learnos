@@ -2,7 +2,7 @@
 
 > **Update this file at the end of every working session.** It is the single source of
 > continuity across chats, models, and tools. Last verified against the LIVE database
-> via Supabase MCP and against GitHub `main` @ `37d4990` on **2026-12-14**.
+> via Supabase MCP and against GitHub `main` @ `326da7b` plus the lesson-section build on **2026-12-14**.
 > Session history and chat-by-chat timeline: Claude project doc `SESSION_MAP.md`.
 
 ## Build health (verified 2026-12-14, real runs on a clean clone of main)
@@ -11,7 +11,8 @@
 |---|---|
 | `npm ci` | OK |
 | `npx tsc --noEmit` | 0 errors |
-| `npm test` (vitest) | **121/121 passing**, 11 test files |
+| `npm test` (vitest) | **166/166 passing**, 13 test files |
+| `next build` | compiles; `/learn`, `/learn/[conceptId]`, `/api/learn`, `/api/learn/[conceptId]` build (run with placeholder keys) |
 | Known runtime warning | `@sentry/nextjs` is required by `lib/observability.ts` but is not in `package.json` -> "Module not found" in the dev log on `/api/projects/[id]` (request still returns 200). `posthog-node` IS now in `package.json`. |
 | Git | `main` clean and pushed. Only work outstanding since 2026-08-04 was `expert-review-panel.mjs` (edit) and `test-all-apis.mjs` (new), both pushed in `37d4990`. |
 
@@ -31,12 +32,14 @@ Supabase pauses idle free projects again after a period of inactivity.
 | Typed edges | 447 (prerequisite 202, leads_to 144, has_component 42, is_type_of 34, sequential 25) |
 | Teaching entries | 47 (all Class 10, all in current syllabus, all with attempt-first fields) |
 | Teaching review status | **ai_expert_reviewed 26, ai_reviewed 21**, human_approved 0 |
-| Teaching `visual_svg` | 0 of 47 filled |
+| Teaching `visual_svg` | 0 of 47 filled (superseded by `interactive_spec`) |
+| Teaching `interactive_spec` | 46 of 47 filled (25 of the 26 servable entries have a widget; the irrationality proof has none) |
+| RLS on `concept_teaching_entries` | ENABLED 2026-12-14 (was off: anon key had full read/write) |
 | `teaching_human_feedback` | 0 rows |
 | `genome_mastery` | 0 rows (engine wired, never exercised by a real quiz) |
 | `exam_registry` / `concept_exam_relevance` | 9 exams / 0 relevance rows |
 | App data | 3 auth users, 5 projects, 4448 chunks, 1 topic_performance row; last app_logs entry 2026-07-01 |
-| Migrations recorded live | 52; latest `20260804001932_c10_run2_resolutions_and_requeue_v1` |
+| Migrations recorded live | 54; latest `20261214105603_c10_interactive_specs_v1` |
 
 ## Expert review panel - where it stopped
 
@@ -80,19 +83,42 @@ Source PDFs (139 files) are gitignored on `main`; a copy is on branch
 | D5 | g8-10 density collapse | OPEN - re-extraction optional |
 | D6 | g11-12 seeded without provenance | **FIXED - verified 2026-12-14: 112/112 and 58/58 treatments have verbatim spans** |
 | D7 | 4 live migrations are not committed in `supabase/migrations/`: `20260726142640_c10_resolve_panel_needs_human_2entries_v1`, `20260726143747_c10_quadratic_formula_human_resolution_v2`, `20260727044306_c10_reset_false_rejections_and_requeue_v1`, `20260804001932_c10_run2_resolutions_and_requeue_v1` | **OPEN - violates rebuild-from-git** |
-| D8 | Serving gate mismatch: locked decision is to serve at `ai_expert_reviewed`, but `getApprovedTeachingEntry()` in `lib/knowledge-genome.ts` filters `review_status = 'human_approved'` and does not select the attempt-first fields. Result: 0 teaching entries reach students today. | **OPEN** |
+| D8 | Serving gate mismatch (served only `human_approved`) | FIXED 2026-12-14 - `getApprovedTeachingEntry()` and `lib/learn.ts` serve `ai_expert_reviewed` and `human_approved`, with the attempt-first fields. 26 Class 10 entries now servable. |
 | D9 | `CLAUDE.md` lists a 6-provider cascade; `lib/ai.ts` also has NVIDIA (8B) and Mistral | OPEN - doc only |
 | D10 | `docs/STATE.md` (tracker written 2026-07-26) was never saved to the repo; this file supersedes it | CLOSED |
+| D11 | Source markdown lost maths symbols set in the Symbol font (2,089 invisible private-use characters) | FIXED 2026-12-14 - `knowledge/scripts/repair-symbols.mjs` restored 2,070; 20 left on purpose |
+| D12 | Displayed formulas (fractions, roots) are flattened or missing in source markdown, e.g. the quadratic formula in `jemh104.md` | OPEN - needs a formula-aware PDF reader (MinerU pilot pending) |
+| D13 | Claim spans for Classes 7-10 are heading-length (137 of 207 under 25 characters); only 38 of 458 spans contain a maths symbol; teaching `ncert_span` for MATH-C10CH04-003 holds a formula that is not verbatim in the source markdown | OPEN |
+| D14 | `knowledge/PIPELINE_RUNBOOK.md` documents Docling, but Classes 7-12 markdown is PyMuPDF4LLM output; `parser_name` is null on 297 claims | OPEN - doc and metadata |
+| D15 | MATH-C10CH05-003 gave the AP sum as 330 (correct: 345) | FIXED 2026-12-14 in `c10_interactive_specs_v1`; entry is still `ai_reviewed` and must pass the panel |
+
+## NCERT lesson section (built 2026-12-14)
+
+- Pages: `/learn` (class picker, every chapter and concept with coverage status) and
+  `/learn/[conceptId]` (lesson: NCERT statement and source line, explanation, widget,
+  worked example, attempt-first question with hint ladder).
+- No AI call on this path. Text is the reviewed teaching entry; the widget is computed
+  in the browser from `interactive_spec`.
+- 15 reusable widgets in `app/components/InteractiveWidget.tsx`, maths in
+  `lib/interactive-spec.ts` (pure, unit-tested). Adding a concept to a widget is a
+  database row, not code.
+- Coverage on `/learn` today: Class 10 has 26 lessons live, 21 in review, 5 not in the
+  current syllabus. Every other class lists its concepts as "Coming soon" (no teaching
+  entries written yet).
+- Not wired yet: attempt-first answers do not feed `genome_mastery`; no link to `/learn`
+  from the dashboard.
 
 ## Immediate next steps (priority order)
 
 1. Run `node knowledge/scripts/test-all-apis.mjs` - the keys in `.env.local` are 4+ months old.
 2. Re-run the panel on the 21 pending entries: `node knowledge/scripts/expert-review-panel.mjs --grade 10`.
+   Each pass makes one more lesson live on `/learn` with no code change.
 3. Commit the 4 missing migration files (D7).
-4. Decide and fix the serving gate (D8), including serving the attempt-first fields.
-5. Fill `visual_svg` for Class 10, or drop it from the pre-mass-authoring requirement.
-6. Class 9: download and convert iemh109-112, then extract and seed with claims.
-7. Author the remaining 411 teaching entries (Classes 6-9, 11-12).
+4. MinerU pilot on `jemh104.pdf` (D12), then decide on re-extraction and span repair (D13).
+5. Class 9: download and convert iemh109-112, then extract and seed with claims.
+6. Author teaching entries and widget settings for Classes 9, 8, 7, 6, then 11-12
+   (411 entries), each through the panel before it is served.
+7. Wire attempt-first results into the mastery engine; add a dashboard link to `/learn`.
 8. Claims review pass (456 unreviewed).
 9. Add `@sentry/nextjs` or guard the require.
 10. Phase 5/6: auth gates on all API routes, rate limiting, streaming, Razorpay, hosting
@@ -106,6 +132,13 @@ Source PDFs (139 files) are gitignored on `main`; a copy is on branch
 - Science, Social Science, Physics, Chemistry, Biology extraction beyond the two test chapters.
 
 ## Session log
+
+- **2026-12-14 (session 2)** - Built the NCERT lesson section: `/learn` pages and API,
+  15 browser-side widgets, `interactive_spec` column and Class 10 settings (migrations
+  `20261214105428`, `20261214105603`), serving gate fix (D8), RLS enabled on
+  `concept_teaching_entries`. Repaired maths symbols in source markdown (D11, commit
+  `326da7b`). Validated: tsc 0, vitest 166/166, `next build` compiles. Assessed and
+  recorded: OKF, OCR/PDF readers, the "setupsai" site list, local AI models.
 
 - **2026-12-14** - Resume audit after a 4-month gap. Supabase restored from pause, data intact.
   Pushed outstanding local work (`37d4990`). Pushed 146 gitignored files (139 source PDFs/images,

@@ -9,7 +9,7 @@ import { createServerClient } from '@supabase/ssr'
 import { NextResponse, type NextRequest } from 'next/server'
 
 // Pages that require a logged-in user. API routes are gated in-handler.
-const PROTECTED_PAGE_PREFIXES = ['/dashboard', '/project']
+const PROTECTED_PAGE_PREFIXES = ['/dashboard', '/project', '/learn']
 
 export async function proxy(request: NextRequest) {
   let response = NextResponse.next({ request })

@@ -276,13 +276,17 @@ export async function getConceptsForGrade(
 }
 
 // ---------------------------------------------------------------------------
-// getApprovedTeachingEntry() - fetches a pre-authored, human-approved teaching
-// entry for a concept from the teaching library. Returns null if none exists.
-// Only entries that are human_approved AND in the current syllabus are served,
-// so students never receive draft, rejected, or deleted-syllabus content.
-// This is the serving path that lets the tutor use canonical pre-authored
-// explanations instead of generating from scratch through the AI cascade.
+// getApprovedTeachingEntry() - fetches a pre-authored teaching entry for a
+// concept from the teaching library. Returns null if none is servable.
+//
+// Serving threshold (locked decision, 2026-07): an entry is served once it has
+// passed the AI expert panel (ai_expert_reviewed) or a human teacher
+// (human_approved), AND it is in the current syllabus. Draft, ai_reviewed,
+// needs_human and rejected entries never reach a student.
+// The same rule is used by the lesson pages (lib/learn.ts).
 // ---------------------------------------------------------------------------
+export const SERVABLE_REVIEW_STATUSES = ['ai_expert_reviewed', 'human_approved'] as const
+
 export type TeachingEntry = {
   concept_id: string
   canonical_name: string
@@ -294,6 +298,10 @@ export type TeachingEntry = {
   worked_example: string
   common_mistake: string | null
   why_it_matters: string | null
+  attempt_prompt: string | null
+  attempt_answer: string | null
+  attempt_hint_ladder: string[] | null
+  review_status: string
 }
 
 export async function getApprovedTeachingEntry(
@@ -306,10 +314,11 @@ export async function getApprovedTeachingEntry(
       .from('concept_teaching_entries')
       .select(
         'concept_id, canonical_name, hook, ncert_definition, ncert_span, ncert_source, ' +
-          'plain_explanation, worked_example, common_mistake, why_it_matters',
+          'plain_explanation, worked_example, common_mistake, why_it_matters, ' +
+          'attempt_prompt, attempt_answer, attempt_hint_ladder, review_status',
       )
       .eq('concept_id', conceptId)
-      .eq('review_status', 'human_approved')
+      .in('review_status', [...SERVABLE_REVIEW_STATUSES])
       .eq('in_current_syllabus', true)
       .order('version', { ascending: false })
       .limit(1)
