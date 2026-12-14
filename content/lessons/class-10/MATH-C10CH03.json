@@ -1,0 +1,1363 @@
+[
+ {
+  "concept_id": "MATH-C10CH03-001",
+  "version": 1,
+  "status": "draft",
+  "source": {
+   "span": "represent such situations as linear equations in two variables",
+   "where": "NCERT Mathematics, Class X, Chapter 3 Pair of Linear Equations in Two Variables, Section 3.1",
+   "file": "jemh103"
+  },
+  "covers": [
+   "S3.1"
+  ],
+  "imagine": "Two friends compare their canteen bills. Asha had 2 samosas and 1 tea and paid ₹25. Bilal had 1 samosa and 2 teas and paid ₹20. Neither bill has the price of a samosa printed on it. Each bill, on its own, keeps the prices secret.",
+  "predict": {
+   "q": "Look only at Asha's bill: 2 samosas and 1 tea cost ₹25. How many different pairs of prices (samosa, tea) would fit this one bill?",
+   "options": [
+    "Exactly one pair",
+    "Many pairs",
+    "Exactly two pairs",
+    "No pair at all"
+   ],
+   "answer": 1,
+   "reveal": "Many pairs fit: (₹10, ₹5), (₹11, ₹3), (₹12, ₹1), (₹9, ₹7) and more. One condition on two unknowns leaves many possibilities. Bilal's bill is a second condition. Only one pair fits both bills at once: samosa ₹10, tea ₹5. Two unknowns and two conditions: that is a pair of linear equations in two variables."
+  },
+  "explain": [
+   {
+    "say": "A linear equation in two variables, such as 2x + y = 25, has many solutions. Each solution is a pair of values, one for x and one for y: (10, 5) and (12, 1) are two of them.",
+    "why": "Pick any value for x and the equation tells you the y that goes with it: y = 25 − 2x. So there is a solution for every choice of x."
+   },
+   {
+    "say": "When a situation puts two conditions on the same two unknowns, you get two equations. Together they are called a pair of linear equations in two variables. In general form: a₁x + b₁y + c₁ = 0 and a₂x + b₂y + c₂ = 0."
+   },
+   {
+    "say": "A solution of the pair is one pair of values (x, y) that makes both equations true at the same time.",
+    "why": "Each equation alone has many solutions. Asking for both at once is what cuts the possibilities down."
+   },
+   {
+    "say": "To turn a word problem into equations: give each unknown a letter, then translate each sentence. In your textbook's fair problem, x is the number of Giant Wheel rides and y is the number of Hoopla games. 'Hoopla half as many times as rides' becomes y = x/2. 'Rides ₹3 each, games ₹4 each, ₹20 spent' becomes 3x + 4y = 20."
+   },
+   {
+    "say": "You could hunt for the answer by trying cases: one ride, two rides, and so on. That works here because the numbers are small and whole. The chapter teaches methods that work every time: a graphical method and two algebraic methods, substitution and elimination.",
+    "why": "Real answers are often fractions or large numbers. Trial could go on for ever, and it never tells you whether there is a second answer."
+   }
+  ],
+  "figure": {
+   "widget": "linear_pair",
+   "initial": {
+    "a1": 1,
+    "b1": 1,
+    "c1": 5,
+    "a2": 1,
+    "b2": -1,
+    "c2": 1
+   },
+   "task": "Each line shows all the pairs that fit one condition. Find the one point that fits both. Then change a number and watch that point move."
+  },
+  "example": {
+   "title": "The problem your textbook opens with",
+   "problem": "At a village fair, each Giant Wheel ride costs ₹3 and each game of Hoopla costs ₹4. Akhila played Hoopla half as many times as she rode the Giant Wheel, and she spent ₹20. How many rides and how many games did she have?",
+   "steps": [
+    "Let x be the number of rides and y the number of Hoopla games.",
+    "Games are half the rides: y = x/2. Money spent: 3x + 4y = 20.",
+    "y must be a whole number, so x must be even. Try x = 2: then y = 1 and the cost is 6 + 4 = ₹10. Too little.",
+    "Try x = 4: then y = 2 and the cost is 12 + 8 = ₹20. It fits both equations.",
+    "So Akhila had 4 rides and played Hoopla 2 times. The rest of the chapter replaces this trying-out with methods that always work."
+   ]
+  },
+  "checks": [
+   {
+    "q": "Which pair (x, y) is a solution of both x + y = 7 and x − y = 3?",
+    "options": [
+     "(3, 4)",
+     "(4, 3)",
+     "(6, 1)",
+     "(5, 2)"
+    ],
+    "answer": 3,
+    "why": [
+     "3 + 4 = 7 works, but 3 − 4 = −1, not 3.",
+     "4 + 3 = 7 works, but 4 − 3 = 1, not 3. It fits only the first equation.",
+     "6 + 1 = 7 works, but 6 − 1 = 5, not 3.",
+     "Right: 5 + 2 = 7 and 5 − 2 = 3. Both equations are true."
+    ]
+   },
+   {
+    "q": "3 pens and 2 notebooks together cost ₹80. If a pen costs ₹x and a notebook costs ₹y, which equation says this?",
+    "options": [
+     "2x + 3y = 80",
+     "3x + 2y = 80",
+     "5xy = 80",
+     "x + y = 80"
+    ],
+    "answer": 1,
+    "why": [
+     "This would be 2 pens and 3 notebooks.",
+     "Right: 3 pens cost 3x, 2 notebooks cost 2y, and together that is 80.",
+     "Costs are added, not multiplied together.",
+     "This would be one pen and one notebook."
+    ]
+   },
+   {
+    "q": "How many solutions does the single equation x + y = 7 have?",
+    "options": [
+     "Infinitely many",
+     "Two",
+     "Seven",
+     "One"
+    ],
+    "answer": 0,
+    "why": [
+     "Right: every value of x gives a solution, with y = 7 − x.",
+     "There are far more than two: choose any x and take y = 7 − x.",
+     "Counting only some whole-number pairs misses the rest.",
+     "(5, 2) is one solution, but so is (4, 3), and (0, 7), and (7.5, −0.5)."
+    ]
+   }
+  ],
+  "mistake": "Giving one number as 'the solution'. A solution of a pair of equations in two variables is a pair of values, one for each variable, and it must make both equations true. 'x = 4' is not a solution. 'x = 4, y = 2' is.",
+  "practice": [
+   {
+    "ref": "X3.1.5",
+    "q": "Half the perimeter of a rectangular garden, whose length is 4 m more than its width, is 36 m. Find the dimensions of the garden.",
+    "answer": "Length = 20 m and width = 16 m",
+    "steps": [
+     "Let the width be x m and the length y m.",
+     "Length is 4 m more than width: y = x + 4. Half the perimeter is length + width: x + y = 36.",
+     "Put y = x + 4 into the second equation: x + x + 4 = 36, so x = 16 and y = 20.",
+     "Check: 20 is 4 more than 16, and 16 + 20 = 36. (The exercise sits in the graphical section: drawn on graph paper, the two lines cross at (16, 20).)"
+    ]
+   }
+  ],
+  "notes": [
+   {
+    "title": "Where the chapter goes from here",
+    "text": "The introduction ends with a question: can we find the solutions of such a pair of equations? It answers that there are several ways, and the chapter studies them one after another: the graphical method first, then two algebraic methods, substitution and elimination."
+   }
+  ],
+  "what_if": [
+   {
+    "q": "What if the second bill only repeated the first, for example 4 samosas and 2 teas for ₹50?",
+    "think": "Then it tells you nothing new: it is the first bill doubled. You would still have many possible prices. Two conditions help only if they are really different conditions."
+   },
+   {
+    "q": "What if the two conditions contradict each other?",
+    "think": "Then no pair of values can satisfy both. If one bill says 2 samosas and 1 tea cost ₹25 and another says the very same order cost ₹30, no prices exist that explain both."
+   },
+   {
+    "q": "What if there were three unknowns, say samosa, tea and biscuit?",
+    "think": "Two bills would usually not be enough. As a rule of thumb you need as many independent conditions as there are unknowns: three bills for three prices."
+   }
+  ],
+  "your_question": "Write one question about situations with two unknowns that you would like to be able to solve."
+ },
+ {
+  "concept_id": "MATH-C10CH03-002",
+  "version": 1,
+  "status": "draft",
+  "source": {
+   "span": "If the lines intersect at a point, then that point gives the unique solution of the two equations.",
+   "where": "NCERT Mathematics, Class X, Chapter 3 Pair of Linear Equations in Two Variables, Summary, point 2",
+   "file": "jemh103"
+  },
+  "covers": [
+   "S3.2"
+  ],
+  "imagine": "Stretch two long threads across a sheet of graph paper. Every point under the first thread is a pair (x, y) that satisfies the first equation. Every point under the second thread satisfies the second equation. Now look for a point that lies under both threads at once.",
+  "predict": {
+   "q": "Two straight threads lie on a flat sheet. In how many points can they meet?",
+   "options": [
+    "Always exactly one",
+    "None, one or two",
+    "None, one, or every point (if one lies on top of the other)",
+    "Any number you like"
+   ],
+   "answer": 2,
+   "reveal": "Straight lines have only three possibilities. They cross at one point: the pair of equations has one solution. They are parallel and never meet: no solution. One lies exactly on the other: every point is common, so there are infinitely many solutions. Two straight lines can never meet at exactly two points."
+  },
+  "explain": [
+   {
+    "say": "The graph of a linear equation in two variables is a straight line. Each point on the line is one solution of that equation."
+   },
+   {
+    "say": "To draw the line, find two solutions and join them. For x + 3y = 6: putting x = 0 gives y = 2, and putting y = 0 gives x = 6. So the line passes through (0, 2) and (6, 0).",
+    "why": "Two points fix a straight line. Many people work out a third point as a check: if it does not fall on the line, there is a slip in the arithmetic."
+   },
+   {
+    "say": "Draw both lines on the same axes. A point that lies on both lines satisfies both equations, so it is a solution of the pair."
+   },
+   {
+    "say": "If the lines cross at one point, read its coordinates: that is the unique solution. Then put the values back into both equations to verify.",
+    "why": "A drawing is only as accurate as your pencil. Substituting back turns 'it looks like (6, 0)' into 'it is (6, 0)'."
+   },
+   {
+    "say": "If the lines are parallel, there is no common point and the pair has no solution. If the two lines coincide, every point on the line is a common point and the pair has infinitely many solutions."
+   },
+   {
+    "say": "The graphical method has a weak spot. When the solution has coordinates that are not whole numbers, such as (−1.75, 3.3) or (4/13, 1/19), it is very easy to read them wrongly from a graph. That is why the chapter moves on to algebraic methods.",
+    "why": "On graph paper you can tell 3 from 4, but you cannot tell 4/13 from 0.3 by eye."
+   }
+  ],
+  "figure": {
+   "widget": "linear_pair",
+   "initial": {
+    "a1": 1,
+    "b1": 1,
+    "c1": 5,
+    "a2": 2,
+    "b2": -1,
+    "c2": 4
+   },
+   "task": "Read the solution from the point where the lines cross, then check it in both equations."
+  },
+  "example": {
+   "ref": "E1",
+   "problem": "Check graphically whether the pair of equations x + 3y = 6 and 2x − 3y = 12 is consistent. If so, solve them graphically.",
+   "table": {
+    "head": [
+     "Equation",
+     "First point",
+     "Second point"
+    ],
+    "rows": [
+     [
+      "x + 3y = 6",
+      "(0, 2)",
+      "(6, 0)"
+     ],
+     [
+      "2x − 3y = 12",
+      "(0, −4)",
+      "(3, −2)"
+     ]
+    ]
+   },
+   "steps": [
+    "Find two solutions of each equation. For x + 3y = 6: x = 0 gives y = 2, and x = 6 gives y = 0.",
+    "For 2x − 3y = 12: x = 0 gives y = −4, and x = 3 gives y = −2.",
+    "Plot A(0, 2) and B(6, 0) and join them. Plot P(0, −4) and Q(3, −2) and join them, extending the line.",
+    "The point B(6, 0) lies on both lines.",
+    "So the pair has a solution, x = 6 and y = 0. A pair that has a solution is called consistent.",
+    "Verify: 6 + 3(0) = 6 and 2(6) − 3(0) = 12. Both are true."
+   ]
+  },
+  "more_examples": [
+   {
+    "ref": "E3",
+    "problem": "Champa bought some pants and skirts at a sale. She says: the number of skirts is two less than twice the number of pants, and also four less than four times the number of pants. How many pants and skirts did she buy?",
+    "table": {
+     "head": [
+      "Equation",
+      "First point",
+      "Second point"
+     ],
+     "rows": [
+      [
+       "y = 2x − 2",
+       "(2, 2)",
+       "(0, −2)"
+      ],
+      [
+       "y = 4x − 4",
+       "(0, −4)",
+       "(1, 0)"
+      ]
+     ]
+    },
+    "steps": [
+     "Let x be the number of pants and y the number of skirts.",
+     "The two statements give y = 2x − 2 and y = 4x − 4.",
+     "Find two solutions of each (see the table) and draw the two lines on the same axes.",
+     "The lines intersect at the point (1, 0). So x = 1, y = 0.",
+     "Champa bought 1 pair of pants and no skirt.",
+     "Verify against the words: twice 1, less 2, is 0. Four times 1, less 4, is 0. Both statements hold."
+    ]
+   }
+  ],
+  "checks": [
+   {
+    "q": "The lines of a pair of equations in x and y cross at the point (2, 3). What is the solution?",
+    "options": [
+     "x = 3, y = 2",
+     "x = 5",
+     "x = 2 only",
+     "x = 2, y = 3"
+    ],
+    "answer": 3,
+    "why": [
+     "The x-coordinate is written first: (2, 3) means x = 2 and y = 3.",
+     "The two coordinates are not added. They are the two values.",
+     "A solution needs a value for each variable.",
+     "Right: the crossing point gives both values, x = 2 and y = 3."
+    ]
+   },
+   {
+    "q": "Which two points can you use to draw the line 2x + y = 6?",
+    "options": [
+     "(0, 6) and (3, 0)",
+     "(0, 3) and (6, 0)",
+     "(2, 6) and (0, 0)",
+     "(1, 1) and (2, 2)"
+    ],
+    "answer": 0,
+    "why": [
+     "Right: 2(0) + 6 = 6 and 2(3) + 0 = 6. Both points lie on the line.",
+     "Check (0, 3): 2(0) + 3 = 3, not 6.",
+     "Check (0, 0): 0 + 0 = 0, not 6.",
+     "Check (1, 1): 2 + 1 = 3, not 6."
+    ]
+   },
+   {
+    "q": "You draw the two lines for a pair of equations and they turn out to be parallel. What does that tell you?",
+    "options": [
+     "You have made a mistake",
+     "The pair has one solution far away",
+     "The pair has infinitely many solutions",
+     "The pair has no solution"
+    ],
+    "answer": 3,
+    "why": [
+     "Not necessarily. Some pairs of equations really have no solution.",
+     "Parallel lines never meet, however far you extend them.",
+     "That happens when the two lines coincide, not when they are parallel.",
+     "Right: parallel lines have no common point, so no pair (x, y) satisfies both equations."
+    ]
+   }
+  ],
+  "mistake": "Trusting the picture without checking. A slightly tilted ruler can move the crossing point by a whole square. After reading the solution from the graph, always substitute it into both equations. If either one fails, redraw.",
+  "practice": [
+   {
+    "ref": "X3.1.1",
+    "part": "(i)",
+    "stem": "Form the pair of linear equations in each problem, and find the solution graphically.",
+    "q": "10 students of Class X took part in a Mathematics quiz. The number of girls is 4 more than the number of boys. Find the number of boys and girls who took part.",
+    "answer": "Girls = 7, boys = 3",
+    "steps": [
+     "Let x be the number of girls and y the number of boys. Then x + y = 10 and x − y = 4.",
+     "x + y = 10 passes through (10, 0) and (0, 10). x − y = 4 passes through (4, 0) and (0, −4).",
+     "Drawn on the same axes, the lines cross at (7, 3).",
+     "Check: 7 + 3 = 10 and 7 − 3 = 4."
+    ]
+   },
+   {
+    "ref": "X3.1.1",
+    "part": "(ii)",
+    "q": "5 pencils and 7 pens together cost ₹50, whereas 7 pencils and 5 pens together cost ₹46. Find the cost of one pencil and that of one pen.",
+    "answer": "One pencil costs ₹3 and one pen costs ₹5",
+    "steps": [
+     "Let a pencil cost ₹x and a pen ₹y. Then 5x + 7y = 50 and 7x + 5y = 46.",
+     "5x + 7y = 50 passes through (10, 0) and (3, 5). 7x + 5y = 46 passes through (3, 5) and (8, −2).",
+     "The lines cross at (3, 5).",
+     "Check: 15 + 35 = 50 and 21 + 25 = 46."
+    ]
+   },
+   {
+    "ref": "X3.1.7",
+    "q": "Draw the graphs of the equations x − y + 1 = 0 and 3x + 2y − 12 = 0. Determine the coordinates of the vertices of the triangle formed by these lines and the x-axis, and shade the triangular region.",
+    "answer": "The vertices are (−1, 0), (4, 0) and (2, 3)",
+    "steps": [
+     "x − y + 1 = 0 passes through (−1, 0) and (0, 1). 3x + 2y − 12 = 0 passes through (4, 0) and (0, 6).",
+     "The two lines cross where both hold: from the first, x = y − 1. Then 3(y − 1) + 2y = 12, so y = 3 and x = 2. Crossing point: (2, 3).",
+     "The first line meets the x-axis (y = 0) at (−1, 0). The second meets it at (4, 0).",
+     "The triangle has vertices (−1, 0), (4, 0) and (2, 3). Shade the region enclosed by the two lines and the x-axis."
+    ]
+   }
+  ],
+  "notes": [
+   {
+    "title": "Verify against the problem, not only the equations",
+    "text": "Your textbook ends its word problems with the instruction to verify the answer by checking whether it satisfies the conditions of the problem. This catches a mistake that checking the equations cannot: equations that were formed wrongly in the first place."
+   }
+  ],
+  "what_if": [
+   {
+    "q": "Could two straight lines meet at exactly two points?",
+    "think": "No. Through two given points there is only one straight line. If two lines shared two points, they would be the same line and share every point."
+   },
+   {
+    "q": "What if the crossing point falls outside your sheet of graph paper?",
+    "think": "You can change the scale, but there is a limit to that. This is one more reason to have algebraic methods: they find the point without drawing anything."
+   },
+   {
+    "q": "What would the picture be for an equation with three variables?",
+    "think": "Each such equation gives a flat sheet (a plane) in space instead of a line. Two planes meet in a whole line, so two equations are not enough to pin down three unknowns. A third plane is needed to cut that line at a point."
+   }
+  ],
+  "your_question": "Write one question about lines and their crossing points that you would like answered."
+ },
+ {
+  "concept_id": "MATH-C10CH03-003",
+  "version": 1,
+  "status": "draft",
+  "source": {
+   "span": "Find the value of one variable, say y in terms of the other variable, i.e., x from either equation, whichever is convenient.",
+   "where": "NCERT Mathematics, Class X, Chapter 3 Pair of Linear Equations in Two Variables, Section 3.3.1, Step 1",
+   "file": "jemh103"
+  },
+  "covers": [
+   "S3.3",
+   "S3.3.1",
+   "R1"
+  ],
+  "imagine": "A fruit seller's board says: one pineapple costs the same as 3 mangoes plus ₹6. Your bill lists pineapples and mangoes together. Take a pen, cross out every pineapple on the bill and write '3 mangoes plus ₹6' in its place. Suddenly the whole bill talks about mangoes only.",
+  "predict": {
+   "q": "Try it in your head: y = 2x and x + y = 12. What is x?",
+   "options": [
+    "3",
+    "6",
+    "4",
+    "8"
+   ],
+   "answer": 2,
+   "reveal": "Replace y by 2x in the second equation: x + 2x = 12, so 3x = 12 and x = 4. Then y = 2 × 4 = 8. You swapped one unknown for an expression in the other, and a problem with two unknowns became a problem with one. That swap is the substitution method."
+  },
+  "explain": [
+   {
+    "say": "Why algebra at all? The graphical method is not convenient when the solution has coordinates that are not whole numbers, like (−1.75, 3.3) or (4/13, 1/19). Algebraic methods give the exact values.",
+    "why": "A graph shows roughly where two lines cross. Algebra says exactly where."
+   },
+   {
+    "say": "Step 1. From either equation, write one variable in terms of the other. Take 2x + y = 7 and 3x − 2y = 0. The first gives y = 7 − 2x.",
+    "why": "Choose the variable that is easiest to isolate, usually one whose coefficient is 1. It keeps fractions out of the working."
+   },
+   {
+    "say": "Step 2. Substitute that expression into the other equation. 3x − 2(7 − 2x) = 0 becomes 3x − 14 + 4x = 0, so 7x = 14 and x = 2.",
+    "why": "It must be the other equation. Putting the expression back into the equation it came from only gives a statement like 7 = 7, which tells you nothing."
+   },
+   {
+    "say": "Step 3. Put the value you found into the expression from Step 1: y = 7 − 2(2) = 3. The solution is x = 2, y = 3."
+   },
+   {
+    "say": "Verify in both original equations: 2(2) + 3 = 7 and 3(2) − 2(3) = 0. Both hold."
+   },
+   {
+    "say": "Sometimes Step 2 leaves a statement with no variable in it. If the statement is true, like 18 = 18, the pair has infinitely many solutions. If it is false, like −4 = 0, the pair has no solution: it is inconsistent.",
+    "why": "A true statement with no variable means the second equation added no new condition. A false one means the two conditions can never hold together."
+   }
+  ],
+  "figure": {
+   "widget": "linear_pair",
+   "initial": {
+    "a1": 2,
+    "b1": -1,
+    "c1": 1,
+    "a2": 3,
+    "b2": 1,
+    "c2": 9
+   },
+   "task": "Solve this pair by substitution on paper first, then compare with the crossing point."
+  },
+  "example": {
+   "ref": "E4",
+   "problem": "Solve the following pair of equations by the substitution method: 7x − 15y = 2 and x + 2y = 3.",
+   "steps": [
+    "Step 1: the second equation is the easier one to rearrange. x + 2y = 3 gives x = 3 − 2y.",
+    "Step 2: substitute into the first equation: 7(3 − 2y) − 15y = 2.",
+    "21 − 14y − 15y = 2, so −29y = −19 and y = 19/29.",
+    "Step 3: x = 3 − 2(19/29) = 49/29.",
+    "The solution is x = 49/29, y = 19/29.",
+    "Verify: 7(49/29) − 15(19/29) = (343 − 285)/29 = 2, and 49/29 + 38/29 = 87/29 = 3. A graph could never have shown these values exactly."
+   ]
+  },
+  "more_examples": [
+   {
+    "ref": "E5",
+    "problem": "Aftab tells his daughter: 'Seven years ago, I was seven times as old as you were then. Also, three years from now, I shall be three times as old as you will be.' Represent this algebraically and solve by the method of substitution.",
+    "steps": [
+     "Let s and t be the present ages, in years, of Aftab and his daughter.",
+     "Seven years ago: s − 7 = 7(t − 7), that is, s − 7t + 42 = 0.",
+     "Three years from now: s + 3 = 3(t + 3), that is, s − 3t = 6.",
+     "From the second equation, s = 3t + 6.",
+     "Substitute into the first: (3t + 6) − 7t + 42 = 0, so 4t = 48 and t = 12.",
+     "Then s = 3(12) + 6 = 42. Aftab is 42 and his daughter is 12.",
+     "Verify with the words: seven years ago they were 35 and 5, and 35 = 7 × 5. In three years they will be 45 and 15, and 45 = 3 × 15."
+    ]
+   },
+   {
+    "ref": "E6",
+    "problem": "In a shop the cost of 2 pencils and 3 erasers is ₹9 and the cost of 4 pencils and 6 erasers is ₹18. Find the cost of each pencil and each eraser.",
+    "steps": [
+     "Let a pencil cost ₹x and an eraser ₹y. Then 2x + 3y = 9 and 4x + 6y = 18.",
+     "From the first equation, x = (9 − 3y)/2.",
+     "Substitute into the second: 4(9 − 3y)/2 + 6y = 18, that is, 18 − 6y + 6y = 18, that is, 18 = 18.",
+     "This is true for every value of y, so no particular value of y comes out, and no particular x either.",
+     "It happened because the two equations are really the same equation: the second is the first doubled.",
+     "The pair has infinitely many solutions. The two bills are not enough to fix a unique cost for a pencil and an eraser."
+    ]
+   },
+   {
+    "ref": "E7",
+    "problem": "Two rails are represented by the equations x + 2y − 4 = 0 and 2x + 4y − 12 = 0. Will the rails cross each other?",
+    "steps": [
+     "From the first equation, x = 4 − 2y.",
+     "Substitute into the second: 2(4 − 2y) + 4y − 12 = 0.",
+     "8 − 4y + 4y − 12 = 0, that is, 8 − 12 = 0, that is, −4 = 0.",
+     "This is a false statement, so the equations have no common solution.",
+     "The two rails will not cross each other."
+    ]
+   }
+  ],
+  "checks": [
+   {
+    "q": "To solve x + 2y = 3 and 7x − 15y = 2 by substitution, which first step is the most convenient?",
+    "options": [
+     "y = (7x − 2)/15, from the second equation",
+     "x = 3 − 2y, from the first equation",
+     "x = (2 + 15y)/7, from the second equation",
+     "Add the two equations"
+    ],
+    "answer": 1,
+    "why": [
+     "This is allowed, but it brings in a fraction with 15 that you then have to carry around.",
+     "Right: x has coefficient 1 in the first equation, so no fraction appears.",
+     "Also allowed, also awkward: a fraction with 7.",
+     "Adding the equations is a different method, and here it would not remove a variable."
+    ]
+   },
+   {
+    "q": "While solving a pair of equations by substitution you arrive at 0 = 5. What does this mean?",
+    "options": [
+     "The pair has no solution",
+     "x = 0 and y = 5",
+     "The pair has infinitely many solutions",
+     "You must start again with the other variable"
+    ],
+    "answer": 0,
+    "why": [
+     "Right: a false statement with no variable means the two equations can never both be true.",
+     "0 = 5 is not a statement about x or y. No variable is left in it.",
+     "That is the meaning of a true statement, such as 5 = 5.",
+     "Isolating the other variable leads to the same kind of false statement."
+    ]
+   },
+   {
+    "q": "Solve: y = 3x and x + y = 8.",
+    "options": [
+     "x = 2, y = 8",
+     "x = 6, y = 2",
+     "x = 4, y = 4",
+     "x = 2, y = 6"
+    ],
+    "answer": 3,
+    "why": [
+     "2 + 8 = 10, not 8, and 8 is not 3 × 2.",
+     "These add up to 8, but y must be three times x, and 2 is not 3 × 6.",
+     "These add up to 8, but 4 is not 3 × 4.",
+     "Right: x + 3x = 8 gives x = 2, and then y = 3 × 2 = 6."
+    ]
+   }
+  ],
+  "mistake": "Substituting into the same equation you used in Step 1. You get something like 3 = 3 and may wrongly conclude that there are infinitely many solutions. The expression from one equation must go into the other equation. A second common slip is the sign when a bracket is multiplied: −15(3 − 2y) is −45 + 30y, not −45 − 30y.",
+  "practice": [
+   {
+    "ref": "X3.2.1",
+    "part": "(i)",
+    "stem": "Solve each pair of linear equations by the substitution method.",
+    "q": "x + y = 14 and x − y = 4",
+    "answer": "x = 9, y = 5",
+    "steps": [
+     "From the second equation, x = y + 4.",
+     "Substitute into the first: y + 4 + y = 14, so y = 5.",
+     "x = 5 + 4 = 9."
+    ]
+   },
+   {
+    "ref": "X3.2.1",
+    "part": "(ii)",
+    "q": "s − t = 3 and s/3 + t/2 = 6",
+    "answer": "s = 9, t = 6",
+    "steps": [
+     "From the first equation, s = t + 3.",
+     "Substitute into the second: (t + 3)/3 + t/2 = 6. Multiply by 6: 2(t + 3) + 3t = 36, so 5t = 30 and t = 6.",
+     "s = 6 + 3 = 9."
+    ]
+   },
+   {
+    "ref": "X3.2.1",
+    "part": "(iii)",
+    "q": "3x − y = 3 and 9x − 3y = 9",
+    "answer": "Infinitely many solutions: y = 3x − 3, where x can be any real number",
+    "steps": [
+     "From the first equation, y = 3x − 3.",
+     "Substitute into the second: 9x − 3(3x − 3) = 9, that is, 9 = 9.",
+     "This is always true, so every pair with y = 3x − 3 is a solution. The second equation is the first multiplied by 3."
+    ]
+   },
+   {
+    "ref": "X3.2.1",
+    "part": "(iv)",
+    "q": "0.2x + 0.3y = 1.3 and 0.4x + 0.5y = 2.3",
+    "answer": "x = 2, y = 3",
+    "steps": [
+     "Multiply both equations by 10: 2x + 3y = 13 and 4x + 5y = 23.",
+     "From the first, x = (13 − 3y)/2.",
+     "Substitute: 2(13 − 3y) + 5y = 23, so 26 − y = 23 and y = 3.",
+     "x = (13 − 9)/2 = 2."
+    ]
+   },
+   {
+    "ref": "X3.2.1",
+    "part": "(v)",
+    "q": "√2x + √3y = 0 and √3x − √8y = 0",
+    "answer": "x = 0, y = 0",
+    "steps": [
+     "From the first equation, x = −(√3/√2)y.",
+     "Substitute into the second: −(3/√2)y − √8y = 0. The number multiplying y is not 0, so y = 0.",
+     "Then x = 0."
+    ]
+   },
+   {
+    "ref": "X3.2.1",
+    "part": "(vi)",
+    "q": "3x/2 − 5y/3 = −2 and x/3 + y/2 = 13/6",
+    "answer": "x = 2, y = 3",
+    "steps": [
+     "Clear the fractions: multiply both equations by 6 to get 9x − 10y = −12 and 2x + 3y = 13.",
+     "From the second, x = (13 − 3y)/2.",
+     "Substitute: 9(13 − 3y)/2 − 10y = −12. Multiply by 2: 117 − 27y − 20y = −24, so 47y = 141 and y = 3.",
+     "x = (13 − 9)/2 = 2."
+    ]
+   },
+   {
+    "ref": "X3.2.2",
+    "q": "Solve 2x + 3y = 11 and 2x − 4y = −24 and hence find the value of m for which y = mx + 3.",
+    "answer": "x = −2, y = 5; m = −1",
+    "steps": [
+     "From the first equation, 2x = 11 − 3y.",
+     "Substitute into the second: 11 − 3y − 4y = −24, so 7y = 35 and y = 5.",
+     "2x = 11 − 15 = −4, so x = −2.",
+     "Put x and y into y = mx + 3: 5 = −2m + 3, so m = −1."
+    ]
+   },
+   {
+    "ref": "X3.2.3",
+    "part": "(i)",
+    "stem": "Form the pair of linear equations for each problem and find the solution by the substitution method.",
+    "q": "The difference between two numbers is 26 and one number is three times the other. Find them.",
+    "answer": "The numbers are 39 and 13",
+    "steps": [
+     "Let the numbers be x and y, with x the larger. Then x − y = 26 and x = 3y.",
+     "Substitute: 3y − y = 26, so y = 13 and x = 39."
+    ]
+   },
+   {
+    "ref": "X3.2.3",
+    "part": "(ii)",
+    "q": "The larger of two supplementary angles exceeds the smaller by 18 degrees. Find them.",
+    "answer": "The angles are 99° and 81°",
+    "steps": [
+     "Let the angles be x and y degrees, x the larger. Supplementary: x + y = 180. Also x − y = 18.",
+     "From the second, x = y + 18. Substitute: 2y + 18 = 180, so y = 81 and x = 99."
+    ]
+   },
+   {
+    "ref": "X3.2.3",
+    "part": "(iii)",
+    "q": "The coach of a cricket team buys 7 bats and 6 balls for ₹3800. Later, she buys 3 bats and 5 balls for ₹1750. Find the cost of each bat and each ball.",
+    "answer": "A bat costs ₹500 and a ball costs ₹50",
+    "steps": [
+     "Let a bat cost ₹x and a ball ₹y: 7x + 6y = 3800 and 3x + 5y = 1750.",
+     "From the second, y = (1750 − 3x)/5 = 350 − 3x/5.",
+     "Substitute: 7x + 6(350 − 3x/5) = 3800, so 7x − 18x/5 = 1700, so 17x/5 = 1700 and x = 500.",
+     "y = 350 − 300 = 50."
+    ]
+   },
+   {
+    "ref": "X3.2.3",
+    "part": "(iv)",
+    "q": "The taxi charges in a city consist of a fixed charge together with the charge for the distance covered. For 10 km the charge paid is ₹105 and for 15 km it is ₹155. What are the fixed charge and the charge per km? How much does a person pay for travelling 25 km?",
+    "answer": "Fixed charge ₹5, charge per km ₹10; ₹255 for 25 km",
+    "steps": [
+     "Let the fixed charge be ₹x and the charge per km ₹y: x + 10y = 105 and x + 15y = 155.",
+     "From the first, x = 105 − 10y. Substitute: 105 − 10y + 15y = 155, so y = 10 and x = 5.",
+     "For 25 km: 5 + 25 × 10 = ₹255."
+    ]
+   },
+   {
+    "ref": "X3.2.3",
+    "part": "(v)",
+    "q": "A fraction becomes 9/11 if 2 is added to both the numerator and the denominator. If 3 is added to both the numerator and the denominator, it becomes 5/6. Find the fraction.",
+    "answer": "The fraction is 7/9",
+    "steps": [
+     "Let the fraction be x/y. (x + 2)/(y + 2) = 9/11 gives 11x − 9y + 4 = 0. (x + 3)/(y + 3) = 5/6 gives 6x − 5y + 3 = 0.",
+     "From the second, y = (6x + 3)/5.",
+     "Substitute: 11x − 9(6x + 3)/5 + 4 = 0. Multiply by 5: 55x − 54x − 27 + 20 = 0, so x = 7.",
+     "y = (42 + 3)/5 = 9. The fraction is 7/9."
+    ]
+   },
+   {
+    "ref": "X3.2.3",
+    "part": "(vi)",
+    "q": "Five years hence, the age of Jacob will be three times that of his son. Five years ago, Jacob's age was seven times that of his son. What are their present ages?",
+    "answer": "Jacob is 40 and his son is 10",
+    "steps": [
+     "Let Jacob be x years and his son y years now.",
+     "In five years: x + 5 = 3(y + 5), that is, x = 3y + 10. Five years ago: x − 5 = 7(y − 5), that is, x = 7y − 30.",
+     "Substitute the first into the second: 3y + 10 = 7y − 30, so y = 10 and x = 40."
+    ]
+   }
+  ],
+  "notes": [
+   {
+    "title": "Remark: why the name",
+    "text": "We substitute the value of one variable, written in terms of the other, into the second equation. That is why the method is called the substitution method."
+   },
+   {
+    "title": "The three steps, as your textbook lists them",
+    "text": "Step 1: from either equation, whichever is convenient, find one variable in terms of the other. Step 2: substitute it in the other equation to get an equation in one variable, and solve it. If instead you get a statement with no variable, a true statement means infinitely many solutions and a false statement means the pair is inconsistent. Step 3: substitute the value found into the equation used in Step 1 to get the other variable."
+   }
+  ],
+  "what_if": [
+   {
+    "q": "Does it matter which variable you isolate, or from which equation?",
+    "think": "The solution is the same whichever you choose. Only the amount of arithmetic changes. Try the worked example again starting from y instead of x and compare the effort."
+   },
+   {
+    "q": "What if both equations are already written as y = something?",
+    "think": "Then the two 'somethings' must be equal to each other. For y = 2x − 2 and y = 4x − 4 you can write 2x − 2 = 4x − 4 straight away. It is substitution in its shortest form."
+   },
+   {
+    "q": "Would substitution still work if one of the equations were not linear?",
+    "think": "Often, yes. With y = x² and y = x + 2 you get x² = x + 2, an equation in one variable, though now it is a quadratic one. Substitution is one of the most widely used ideas in algebra."
+   }
+  ],
+  "your_question": "Write one question about replacing one unknown by another that you would like to explore."
+ },
+ {
+  "concept_id": "MATH-C10CH03-004",
+  "version": 1,
+  "status": "draft",
+  "source": {
+   "span": "we eliminate one variable first, to get a linear equation in one variable.",
+   "where": "NCERT Mathematics, Class X, Chapter 3 Pair of Linear Equations in Two Variables, Section 3.3.2, Remarks",
+   "file": "jemh103"
+  },
+  "covers": [
+   "S3.3.2",
+   "R2"
+  ],
+  "imagine": "Two shopping bills lie on a table. Bill A: 3 pens and 2 erasers, ₹40. Bill B: 1 pen and 2 erasers, ₹20. Slide one bill over the other. The erasers match exactly, two and two. Whatever is left sticking out has nothing to do with erasers at all.",
+  "predict": {
+   "q": "From the two bills, what is the price of one pen?",
+   "options": [
+    "₹5",
+    "₹15",
+    "₹10",
+    "₹20"
+   ],
+   "answer": 2,
+   "reveal": "Take Bill B away from Bill A. The erasers cancel: 2 pens cost ₹40 − ₹20 = ₹20, so a pen costs ₹10. Then Bill B gives 10 + 2 erasers = 20, so an eraser costs ₹5. Subtracting the bills made one unknown disappear. That is the elimination method."
+  },
+  "explain": [
+   {
+    "say": "The idea: if a variable has the same coefficient in both equations, subtracting one equation from the other removes it. If the coefficients are equal in size but opposite in sign, adding removes it.",
+    "why": "Each equation says two things are equal. Adding equals to equals, or subtracting equals from equals, gives another true equation."
+   },
+   {
+    "say": "Step 1. Multiply the equations by suitable non-zero numbers so that one variable gets numerically equal coefficients. For 3x + 2y = 16 and 5x − 3y = 14, multiply the first by 3 and the second by 2: 9x + 6y = 48 and 10x − 6y = 28.",
+    "why": "Multiplying both sides of an equation by the same non-zero number changes how it looks, not which pairs (x, y) satisfy it."
+   },
+   {
+    "say": "Step 2. Add or subtract so that the variable goes. Here the y terms are +6y and −6y, so add: 19x = 76."
+   },
+   {
+    "say": "Step 3. Solve the equation in one variable: x = 4."
+   },
+   {
+    "say": "Step 4. Put this value into either of the original equations to get the other variable: 3(4) + 2y = 16 gives y = 2. Check in the other equation: 5(4) − 3(2) = 14."
+   },
+   {
+    "say": "If Step 2 leaves a true statement with no variable, such as 0 = 0, the pair has infinitely many solutions. If it leaves a false statement, such as 0 = 9, the pair has no solution: it is inconsistent.",
+    "why": "When both variables vanish together, the left sides of the two equations were multiples of each other. Then everything depends on whether the right sides match too."
+   }
+  ],
+  "figure": {
+   "widget": "linear_pair",
+   "initial": {
+    "a1": 1,
+    "b1": 1,
+    "c1": 5,
+    "a2": 1,
+    "b2": -1,
+    "c2": 1
+   },
+   "task": "Solve this pair by elimination on paper first (add the two equations), then compare with the crossing point."
+  },
+  "example": {
+   "ref": "E8",
+   "problem": "The ratio of incomes of two persons is 9 : 7 and the ratio of their expenditures is 4 : 3. If each of them manages to save ₹2000 per month, find their monthly incomes.",
+   "steps": [
+    "Let the incomes be ₹9x and ₹7x, and the expenditures ₹4y and ₹3y.",
+    "Income minus expenditure is the saving: 9x − 4y = 2000 and 7x − 3y = 2000.",
+    "Step 1: make the coefficients of y equal. Multiply the first equation by 3 and the second by 4: 27x − 12y = 6000 and 28x − 12y = 8000.",
+    "Step 2: subtract the first of these from the second: (28x − 27x) − (12y − 12y) = 8000 − 6000, so x = 2000.",
+    "Step 3: substitute in 9x − 4y = 2000: 18000 − 4y = 2000, so y = 4000.",
+    "The monthly incomes are 9 × 2000 = ₹18,000 and 7 × 2000 = ₹14,000.",
+    "Verify: 18000 : 14000 = 9 : 7. Expenditures are 18000 − 2000 = 16000 and 14000 − 2000 = 12000, and 16000 : 12000 = 4 : 3."
+   ]
+  },
+  "more_examples": [
+   {
+    "ref": "E9",
+    "problem": "Use the elimination method to find all possible solutions of the pair 2x + 3y = 8 and 4x + 6y = 7.",
+    "steps": [
+     "Step 1: make the coefficients of x equal. Multiply the first equation by 2 and the second by 1: 4x + 6y = 16 and 4x + 6y = 7.",
+     "Step 2: subtract the second from the first: (4x − 4x) + (6y − 6y) = 16 − 7.",
+     "That is, 0 = 9, which is a false statement.",
+     "So the pair of equations has no solution."
+    ]
+   },
+   {
+    "ref": "E10",
+    "problem": "The sum of a two-digit number and the number obtained by reversing the digits is 66. If the digits of the number differ by 2, find the number. How many such numbers are there?",
+    "steps": [
+     "Let the tens digit be x and the units digit be y. The number is 10x + y (for example, 56 = 10(5) + 6).",
+     "With the digits reversed, the number is 10y + x (56 reversed is 65 = 10(6) + 5).",
+     "The sum is 66: (10x + y) + (10y + x) = 66, so 11(x + y) = 66 and x + y = 6.",
+     "The digits differ by 2: either x − y = 2 or y − x = 2.",
+     "If x − y = 2: adding to x + y = 6 gives 2x = 8, so x = 4 and y = 2. The number is 42.",
+     "If y − x = 2: adding x + y = 6 gives 2y = 8, so y = 4 and x = 2. The number is 24.",
+     "There are two such numbers, 42 and 24. Verify: 42 + 24 = 66 and 4 − 2 = 2."
+    ]
+   }
+  ],
+  "checks": [
+   {
+    "q": "To eliminate y from 2x + 3y = 8 and 5x − 3y = 6, what should you do?",
+    "options": [
+     "Subtract the second from the first",
+     "Add the two equations",
+     "Multiply the first by 5",
+     "Nothing can eliminate y here"
+    ],
+    "answer": 1,
+    "why": [
+     "Subtracting gives 3y − (−3y) = 6y. The y term doubles instead of vanishing.",
+     "Right: +3y and −3y add up to 0, leaving 7x = 14.",
+     "That prepares to eliminate x, not y, and needs a second multiplication as well.",
+     "The y coefficients are already equal in size and opposite in sign, which is the ideal case."
+    ]
+   },
+   {
+    "q": "You want to eliminate x from 3x + 4y = 10 and 2x − 2y = 2. Which multiplications make the x coefficients equal?",
+    "options": [
+     "First by 2, second by 3",
+     "First by 3, second by 2",
+     "Both by 6",
+     "First by 2, second by 2"
+    ],
+    "answer": 0,
+    "why": [
+     "Right: you get 6x + 8y = 20 and 6x − 6y = 6. Now subtract.",
+     "That gives 9x and 4x, which are not equal.",
+     "That gives 18x and 12x, still unequal.",
+     "That gives 6x and 4x, still unequal."
+    ]
+   },
+   {
+    "q": "After Step 2 of the elimination method you are left with 0 = 0. What does it mean?",
+    "options": [
+     "x = 0 and y = 0",
+     "Infinitely many solutions",
+     "No solution",
+     "The method has failed"
+    ],
+    "answer": 1,
+    "why": [
+     "0 = 0 says nothing about x or y. No variable is left in it.",
+     "Right: a true statement with no variable means the two equations are really the same condition.",
+     "No solution is what a false statement such as 0 = 9 means.",
+     "The method has worked: it has shown you that the equations are dependent."
+    ]
+   }
+  ],
+  "mistake": "Multiplying only the left side. When 9x − 4y = 2000 is multiplied by 3, the right side must become 6000 as well. The other frequent slip is in subtracting negatives: (−2y) − (−15y) is +13y, not −17y. Writing the two equations one below the other, term under term, prevents both.",
+  "practice": [
+   {
+    "ref": "X3.3.1",
+    "part": "(i)",
+    "stem": "Solve each pair of linear equations by the elimination method and by the substitution method. (The working shown is by elimination. Substitution must give the same answer: use it as your check.)",
+    "q": "x + y = 5 and 2x − 3y = 4",
+    "answer": "x = 19/5, y = 6/5",
+    "steps": [
+     "Multiply the first equation by 3: 3x + 3y = 15.",
+     "Add the second: 5x = 19, so x = 19/5.",
+     "y = 5 − 19/5 = 6/5."
+    ]
+   },
+   {
+    "ref": "X3.3.1",
+    "part": "(ii)",
+    "q": "3x + 4y = 10 and 2x − 2y = 2",
+    "answer": "x = 2, y = 1",
+    "steps": [
+     "Multiply the second equation by 2: 4x − 4y = 4.",
+     "Add the first: 7x = 14, so x = 2.",
+     "2(2) − 2y = 2 gives y = 1."
+    ]
+   },
+   {
+    "ref": "X3.3.1",
+    "part": "(iii)",
+    "q": "3x − 5y − 4 = 0 and 9x = 2y + 7",
+    "answer": "x = 9/13, y = −5/13",
+    "steps": [
+     "Write both as 3x − 5y = 4 and 9x − 2y = 7.",
+     "Multiply the first by 3: 9x − 15y = 12.",
+     "Subtract this from the second: (−2y) − (−15y) = 7 − 12, so 13y = −5 and y = −5/13.",
+     "3x = 4 + 5y = 4 − 25/13 = 27/13, so x = 9/13."
+    ]
+   },
+   {
+    "ref": "X3.3.1",
+    "part": "(iv)",
+    "q": "x/2 + 2y/3 = −1 and x − y/3 = 3",
+    "answer": "x = 2, y = −3",
+    "steps": [
+     "Clear the fractions: multiply the first by 6 to get 3x + 4y = −6, and the second by 3 to get 3x − y = 9.",
+     "Subtract the second from the first: 5y = −15, so y = −3.",
+     "3x − (−3) = 9 gives x = 2."
+    ]
+   },
+   {
+    "ref": "X3.3.2",
+    "part": "(i)",
+    "stem": "Form the pair of linear equations in each problem, and find the solution (if it exists) by the elimination method.",
+    "q": "If we add 1 to the numerator and subtract 1 from the denominator, a fraction reduces to 1. It becomes 1/2 if we only add 1 to the denominator. What is the fraction?",
+    "answer": "The fraction is 3/5",
+    "steps": [
+     "Let the fraction be x/y. (x + 1)/(y − 1) = 1 gives x − y + 2 = 0. x/(y + 1) = 1/2 gives 2x − y − 1 = 0.",
+     "Subtract the first from the second: x − 3 = 0, so x = 3.",
+     "3 − y + 2 = 0 gives y = 5."
+    ]
+   },
+   {
+    "ref": "X3.3.2",
+    "part": "(ii)",
+    "q": "Five years ago, Nuri was thrice as old as Sonu. Ten years later, Nuri will be twice as old as Sonu. How old are Nuri and Sonu?",
+    "answer": "Nuri is 50 and Sonu is 20",
+    "steps": [
+     "Let Nuri be x years and Sonu y years now.",
+     "Five years ago: x − 5 = 3(y − 5), that is, x − 3y + 10 = 0. Ten years later: x + 10 = 2(y + 10), that is, x − 2y − 10 = 0.",
+     "Subtract the first from the second: y − 20 = 0, so y = 20.",
+     "x = 2(20) + 10 = 50."
+    ]
+   },
+   {
+    "ref": "X3.3.2",
+    "part": "(iii)",
+    "q": "The sum of the digits of a two-digit number is 9. Also, nine times this number is twice the number obtained by reversing the order of the digits. Find the number.",
+    "answer": "The number is 18",
+    "steps": [
+     "Let the tens digit be x and the units digit y. Then x + y = 9.",
+     "9(10x + y) = 2(10y + x) gives 88x − 11y = 0, that is, 8x − y = 0.",
+     "Add the two equations: 9x = 9, so x = 1 and y = 8.",
+     "Check: 9 × 18 = 162 and 2 × 81 = 162."
+    ]
+   },
+   {
+    "ref": "X3.3.2",
+    "part": "(iv)",
+    "q": "Meena went to a bank to withdraw ₹2000. She asked the cashier to give her ₹50 and ₹100 notes only. Meena got 25 notes in all. How many notes of ₹50 and ₹100 did she receive?",
+    "answer": "10 notes of ₹50 and 15 notes of ₹100",
+    "steps": [
+     "Let x be the number of ₹50 notes and y the number of ₹100 notes.",
+     "Value: 50x + 100y = 2000, that is, x + 2y = 40. Count: x + y = 25.",
+     "Subtract the second from the first: y = 15. Then x = 10."
+    ]
+   },
+   {
+    "ref": "X3.3.2",
+    "part": "(v)",
+    "q": "A lending library has a fixed charge for the first three days and an additional charge for each day thereafter. Saritha paid ₹27 for a book kept for seven days, while Susy paid ₹21 for a book she kept for five days. Find the fixed charge and the charge for each extra day.",
+    "answer": "Fixed charge ₹15, and ₹3 for each extra day",
+    "steps": [
+     "Let the fixed charge be ₹x and the charge per extra day ₹y.",
+     "Seven days means 4 extra days: x + 4y = 27. Five days means 2 extra days: x + 2y = 21.",
+     "Subtract the second from the first: 2y = 6, so y = 3.",
+     "x = 21 − 6 = 15."
+    ]
+   }
+  ],
+  "notes": [
+   {
+    "title": "Remarks after the incomes example",
+    "text": "1. The method is called the elimination method because one variable is eliminated first, leaving a linear equation in one variable. In the example y was eliminated; x could have been eliminated instead, and the textbook asks you to try it that way. 2. The same problem could also be solved by substitution or graphically. Try both and see which is more convenient."
+   },
+   {
+    "title": "The four steps, as your textbook lists them",
+    "text": "Step 1: multiply both equations by suitable non-zero constants so that the coefficients of one variable become numerically equal. Step 2: add or subtract the equations so that this variable is eliminated. A true statement with no variable means infinitely many solutions. A false statement with no variable means no solution. Step 3: solve the equation in one variable. Step 4: substitute the value in either original equation to get the other variable."
+   }
+  ],
+  "what_if": [
+   {
+    "q": "What if no single multiplication makes the coefficients equal?",
+    "think": "There is always a way: multiply each equation by the other equation's coefficient of the variable you want to remove. For 3x and 5x, multiply by 5 and by 3 to get 15x in both."
+   },
+   {
+    "q": "Substitution or elimination: which one should you use?",
+    "think": "Both always give the same answer. Substitution is quick when some variable has coefficient 1. Elimination is tidier when the coefficients are awkward. Good solvers glance at the equations first and then choose."
+   },
+   {
+    "q": "Why is it legal to add two different equations together?",
+    "think": "Each equation says that its left side and right side are the same number. Adding the two left sides and the two right sides adds equal amounts to equal amounts, so the results are still equal."
+   }
+  ],
+  "your_question": "Write one question about making an unknown disappear that you would like answered."
+ },
+ {
+  "concept_id": "MATH-C10CH03-005",
+  "version": 1,
+  "status": "draft",
+  "source": {
+   "span": "A pair of linear equations which has no solution, is called an inconsistent pair of linear equations.",
+   "where": "NCERT Mathematics, Class X, Chapter 3 Pair of Linear Equations in Two Variables, Section 3.2",
+   "file": "jemh103"
+  },
+  "covers": [
+   "S3.2",
+   "S3.4"
+  ],
+  "imagine": "Two witnesses describe the same pair of hidden numbers. Sometimes their statements pin the numbers down exactly. Sometimes the second witness only repeats the first in different words. And sometimes the two statements cannot both be true. A good detective can tell which case it is before working anything out.",
+  "predict": {
+   "q": "x + 2y = 4 and 2x + 4y = 12. Without solving: how many solutions does this pair have?",
+   "options": [
+    "Exactly one",
+    "Infinitely many",
+    "None",
+    "Exactly two"
+   ],
+   "answer": 2,
+   "reveal": "None. Double the first equation: 2x + 4y = 8. The second equation says the same left side equals 12. Nothing can be 8 and 12 at once. On a graph the two lines are parallel. A pair like this, with no solution, is called inconsistent, and you can spot it just by comparing coefficients."
+  },
+  "explain": [
+   {
+    "say": "Three names. A pair of linear equations that has a solution is consistent. A pair with no solution is inconsistent. A pair of equivalent equations, which has infinitely many common solutions, is dependent. A dependent pair is always consistent."
+   },
+   {
+    "say": "Three pictures go with them. Lines that intersect at a single point: a unique solution (consistent). Parallel lines: no solution (inconsistent). Coincident lines: infinitely many solutions (dependent, and consistent)."
+   },
+   {
+    "say": "You can decide without drawing. Write the equations as a₁x + b₁y + c₁ = 0 and a₂x + b₂y + c₂ = 0, and compare the three ratios a₁/a₂, b₁/b₂ and c₁/c₂.",
+    "why": "The ratios compare the two equations coefficient by coefficient. They show whether one equation is just a multiple of the other, fully, partly, or not at all."
+   },
+   {
+    "say": "If a₁/a₂ ≠ b₁/b₂, the lines intersect and there is exactly one solution. Example: x − 2y = 0 and 3x + 4y − 20 = 0 give 1/3 and −2/4, which are different.",
+    "why": "The x and y coefficients together set the tilt of the line. Different ratios mean different tilts, and two lines with different tilts must cross somewhere."
+   },
+   {
+    "say": "If a₁/a₂ = b₁/b₂ = c₁/c₂, the lines coincide and there are infinitely many solutions. Example: 2x + 3y − 9 = 0 and 4x + 6y − 18 = 0 give 2/4 = 3/6 = −9/−18.",
+    "why": "All three ratios equal means the second equation is the first multiplied by a constant. It is the same line written twice."
+   },
+   {
+    "say": "If a₁/a₂ = b₁/b₂ ≠ c₁/c₂, the lines are parallel and there is no solution. Example: x + 2y − 4 = 0 and 2x + 4y − 12 = 0 give 1/2 = 2/4, but −4/−12 = 1/3.",
+    "why": "Same tilt, but shifted: the left sides are multiples of each other while the constants are not. The lines run side by side."
+   },
+   {
+    "say": "The test works in both directions. If the lines intersect, coincide or are parallel, the ratios behave in exactly these ways, and if the ratios behave in these ways, the lines do too."
+   }
+  ],
+  "figure": {
+   "widget": "linear_pair",
+   "initial": {
+    "a1": 2,
+    "b1": 7,
+    "c1": 3,
+    "a2": 4,
+    "b2": 14,
+    "c2": 6
+   },
+   "task": "Both equations give the same line. Change c2 and watch what happens to the solutions. Then change b2."
+  },
+  "example": {
+   "ref": "E2",
+   "problem": "Find whether the pair 5x − 8y + 1 = 0 and 3x − (24/5)y + 3/5 = 0 has no solution, a unique solution or infinitely many solutions.",
+   "steps": [
+    "Multiply the second equation by 5/3: 5x − 8y + 1 = 0.",
+    "This is exactly the first equation. So the two equations represent the same line: the lines are coincident.",
+    "Therefore the pair has infinitely many solutions.",
+    "The ratio test agrees: a₁/a₂ = 5/3, b₁/b₂ = −8 ÷ (−24/5) = 5/3, c₁/c₂ = 1 ÷ (3/5) = 5/3. All three are equal.",
+    "Your textbook suggests plotting a few points to verify: every point of one line lies on the other."
+   ]
+  },
+  "more_examples": [
+   {
+    "title": "Table 3.1 of your textbook: three pairs compared",
+    "problem": "Compare the ratios for these three pairs of lines and say what each comparison means.",
+    "table": {
+     "head": [
+      "Pair of lines",
+      "a₁/a₂",
+      "b₁/b₂",
+      "c₁/c₂",
+      "Comparison",
+      "Graph",
+      "Solutions"
+     ],
+     "rows": [
+      [
+       "x − 2y = 0; 3x + 4y − 20 = 0",
+       "1/3",
+       "−2/4",
+       "0/−20",
+       "a₁/a₂ ≠ b₁/b₂",
+       "Intersecting lines",
+       "Exactly one (unique)"
+      ],
+      [
+       "2x + 3y − 9 = 0; 4x + 6y − 18 = 0",
+       "2/4",
+       "3/6",
+       "−9/−18",
+       "a₁/a₂ = b₁/b₂ = c₁/c₂",
+       "Coincident lines",
+       "Infinitely many"
+      ],
+      [
+       "x + 2y − 4 = 0; 2x + 4y − 12 = 0",
+       "1/2",
+       "2/4",
+       "−4/−12",
+       "a₁/a₂ = b₁/b₂ ≠ c₁/c₂",
+       "Parallel lines",
+       "None"
+      ]
+     ]
+    },
+    "steps": [
+     "First pair: 1/3 is not equal to −2/4, so the lines intersect: one solution. (It is x = 4, y = 2.)",
+     "Second pair: 2/4 = 3/6 = −9/−18 = 1/2, so the lines coincide: infinitely many solutions.",
+     "Third pair: 1/2 = 2/4, but −4/−12 = 1/3, so the lines are parallel: no solution.",
+     "The converse is also true for any pair of lines: knowing how the lines sit tells you how the ratios compare."
+    ]
+   }
+  ],
+  "checks": [
+   {
+    "q": "What do the lines 6x − 3y + 10 = 0 and 2x − y + 9 = 0 look like?",
+    "options": [
+     "They intersect at one point",
+     "They coincide",
+     "They are parallel",
+     "It cannot be decided without a graph"
+    ],
+    "answer": 2,
+    "why": [
+     "For intersecting lines a₁/a₂ and b₁/b₂ must differ. Here both are 3.",
+     "For coincident lines the third ratio would have to be 3 as well. It is 10/9.",
+     "Right: 6/2 = −3/−1 = 3, but 10/9 is different. Equal, equal, not equal: parallel.",
+     "The ratios decide it completely."
+    ]
+   },
+   {
+    "q": "Which statement about a dependent pair of linear equations is true?",
+    "options": [
+     "It has no solution",
+     "Its lines are parallel",
+     "It has exactly one solution",
+     "It is always consistent"
+    ],
+    "answer": 3,
+    "why": [
+     "No solution describes an inconsistent pair.",
+     "The lines of a dependent pair coincide.",
+     "Exactly one solution means intersecting lines, which are consistent but not dependent.",
+     "Right: a dependent pair has infinitely many solutions, and any pair with a solution is consistent."
+    ]
+   },
+   {
+    "q": "For which value of k does the pair 2x + 3y = 5 and 4x + ky = 10 have infinitely many solutions?",
+    "options": [
+     "k = 3",
+     "k = 6",
+     "k = 10",
+     "No value of k"
+    ],
+    "answer": 1,
+    "why": [
+     "With k = 3 the ratios are 2/4 and 3/3, which differ, so there is exactly one solution.",
+     "Right: 2/4 = 3/6 = 5/10. All three ratios equal 1/2, so the lines coincide.",
+     "With k = 10 the first two ratios are 1/2 and 3/10: one solution.",
+     "k = 6 works: the second equation becomes the first one doubled."
+    ]
+   }
+  ],
+  "mistake": "Thinking that 'consistent' means 'exactly one solution'. Coincident lines are consistent too: they have infinitely many solutions. Consistent only means that at least one solution exists. A second trap is reading c₁ and c₂ before moving every term to one side: in 2x − 3y = 8 the constant is −8 when the equation is written as 2x − 3y − 8 = 0. (Comparing 8 with 9 on the right sides works as well, as long as you treat both equations the same way.)",
+  "practice": [
+   {
+    "ref": "X3.1.2",
+    "part": "(i)",
+    "stem": "By comparing the ratios a₁/a₂, b₁/b₂ and c₁/c₂, find out whether the lines representing each pair intersect at a point, are parallel or are coincident.",
+    "q": "5x − 4y + 8 = 0 and 7x + 6y − 9 = 0",
+    "answer": "They intersect at a point",
+    "steps": [
+     "a₁/a₂ = 5/7 and b₁/b₂ = −4/6 = −2/3.",
+     "These are not equal, so the lines intersect at a point."
+    ]
+   },
+   {
+    "ref": "X3.1.2",
+    "part": "(ii)",
+    "q": "9x + 3y + 12 = 0 and 18x + 6y + 24 = 0",
+    "answer": "They are coincident",
+    "steps": [
+     "9/18 = 3/6 = 12/24 = 1/2.",
+     "All three ratios are equal, so the lines coincide."
+    ]
+   },
+   {
+    "ref": "X3.1.2",
+    "part": "(iii)",
+    "q": "6x − 3y + 10 = 0 and 2x − y + 9 = 0",
+    "answer": "They are parallel",
+    "steps": [
+     "6/2 = 3 and −3/−1 = 3, but 10/9 is not 3.",
+     "The first two ratios are equal and the third differs, so the lines are parallel."
+    ]
+   },
+   {
+    "ref": "X3.1.3",
+    "part": "(i)",
+    "stem": "By comparing the ratios a₁/a₂, b₁/b₂ and c₁/c₂, find out whether each pair of linear equations is consistent or inconsistent.",
+    "q": "3x + 2y = 5 and 2x − 3y = 7",
+    "answer": "Consistent",
+    "steps": [
+     "3/2 is not equal to 2/(−3).",
+     "The lines intersect: one solution, so the pair is consistent."
+    ]
+   },
+   {
+    "ref": "X3.1.3",
+    "part": "(ii)",
+    "q": "2x − 3y = 8 and 4x − 6y = 9",
+    "answer": "Inconsistent",
+    "steps": [
+     "2/4 = −3/−6 = 1/2, but 8/9 is different.",
+     "The lines are parallel: no solution."
+    ]
+   },
+   {
+    "ref": "X3.1.3",
+    "part": "(iii)",
+    "q": "(3/2)x + (5/3)y = 7 and 9x − 10y = 14",
+    "answer": "Consistent",
+    "steps": [
+     "a₁/a₂ = (3/2) ÷ 9 = 1/6 and b₁/b₂ = (5/3) ÷ (−10) = −1/6.",
+     "These differ, so the lines intersect: the pair is consistent."
+    ]
+   },
+   {
+    "ref": "X3.1.3",
+    "part": "(iv)",
+    "q": "5x − 3y = 11 and −10x + 6y = −22",
+    "answer": "Consistent (dependent)",
+    "steps": [
+     "5/(−10) = −3/6 = 11/(−22) = −1/2.",
+     "All three ratios are equal: the lines coincide, so there are infinitely many solutions and the pair is consistent."
+    ]
+   },
+   {
+    "ref": "X3.1.3",
+    "part": "(v)",
+    "q": "(4/3)x + 2y = 8 and 2x + 3y = 12",
+    "answer": "Consistent (dependent)",
+    "steps": [
+     "(4/3) ÷ 2 = 2/3, 2/3 = 2/3 and 8/12 = 2/3.",
+     "All three ratios are equal: coincident lines, infinitely many solutions, consistent."
+    ]
+   },
+   {
+    "ref": "X3.1.4",
+    "part": "(i)",
+    "stem": "Which of these pairs of linear equations are consistent and which are inconsistent? If consistent, obtain the solution graphically.",
+    "q": "x + y = 5 and 2x + 2y = 10",
+    "answer": "Consistent, with infinitely many solutions: y = 5 − x for any value of x",
+    "steps": [
+     "1/2 = 1/2 = 5/10: the lines coincide.",
+     "The graph is the single line through (0, 5) and (5, 0). Every point on it, such as (1, 4) or (2, 3), is a solution."
+    ]
+   },
+   {
+    "ref": "X3.1.4",
+    "part": "(ii)",
+    "q": "x − y = 8 and 3x − 3y = 16",
+    "answer": "Inconsistent",
+    "steps": [
+     "1/3 = −1/−3, but 8/16 = 1/2 is different.",
+     "The lines are parallel, so there is no solution."
+    ]
+   },
+   {
+    "ref": "X3.1.4",
+    "part": "(iii)",
+    "q": "2x + y − 6 = 0 and 4x − 2y − 4 = 0",
+    "answer": "Consistent, with the unique solution x = 2, y = 2",
+    "steps": [
+     "2/4 is not equal to 1/(−2), so the lines intersect.",
+     "2x + y = 6 passes through (0, 6) and (3, 0). 4x − 2y = 4 passes through (1, 0) and (0, −2).",
+     "The lines cross at (2, 2). Check: 4 + 2 − 6 = 0 and 8 − 4 − 4 = 0."
+    ]
+   },
+   {
+    "ref": "X3.1.4",
+    "part": "(iv)",
+    "q": "2x − 2y − 2 = 0 and 4x − 4y − 5 = 0",
+    "answer": "Inconsistent",
+    "steps": [
+     "2/4 = −2/−4 = 1/2, but −2/−5 = 2/5 is different.",
+     "The lines are parallel, so there is no solution."
+    ]
+   },
+   {
+    "ref": "X3.1.6",
+    "part": "(i)",
+    "stem": "Given the linear equation 2x + 3y − 8 = 0, write another linear equation in two variables such that the geometrical representation of the pair is as stated. (Many answers are possible. One is shown.)",
+    "q": "Intersecting lines",
+    "answer": "For example, 3x + 2y − 7 = 0",
+    "steps": [
+     "Choose coefficients with a₁/a₂ ≠ b₁/b₂. Here 2/3 is not equal to 3/2."
+    ]
+   },
+   {
+    "ref": "X3.1.6",
+    "part": "(ii)",
+    "q": "Parallel lines",
+    "answer": "For example, 2x + 3y − 12 = 0",
+    "steps": [
+     "Keep a₁/a₂ = b₁/b₂ but make c₁/c₂ different: 2/2 = 3/3 = 1, while −8/−12 = 2/3."
+    ]
+   },
+   {
+    "ref": "X3.1.6",
+    "part": "(iii)",
+    "q": "Coincident lines",
+    "answer": "For example, 4x + 6y − 16 = 0",
+    "steps": [
+     "Multiply the whole equation by any non-zero number. Multiplying by 2 gives 4x + 6y − 16 = 0, and all three ratios equal 1/2."
+    ]
+   }
+  ],
+  "notes": [
+   {
+    "title": "Chapter summary",
+    "text": "The chapter lists five points. 1. A pair of linear equations in two variables can be represented and solved by the graphical method and by algebraic methods. 2. Graphically the pair is two lines. If they intersect at a point, that point is the unique solution and the pair is consistent. If they coincide, there are infinitely many solutions, each point of the line being one, and the pair is dependent (consistent). If they are parallel, there is no solution and the pair is inconsistent. 3. The algebraic methods discussed are the substitution method and the elimination method. 4. For a₁x + b₁y + c₁ = 0 and a₂x + b₂y + c₂ = 0: if a₁/a₂ ≠ b₁/b₂ the pair is consistent; if a₁/a₂ = b₁/b₂ ≠ c₁/c₂ it is inconsistent; if a₁/a₂ = b₁/b₂ = c₁/c₂ it is dependent and consistent. 5. Many situations lead to two equations that are not linear to begin with, but can be altered so that they reduce to a pair of linear equations."
+   }
+  ],
+  "what_if": [
+   {
+    "q": "Can a pair of linear equations have exactly two solutions?",
+    "think": "No. Two different straight lines share at most one point. If they share two points they are the same line, and then they share every point. So the count is always none, one or infinitely many."
+   },
+   {
+    "q": "What do the ratios have to do with the tilt of a line?",
+    "think": "Rewrite ax + by + c = 0 as y = −(a/b)x − c/b. The tilt (slope) is −a/b. Two lines have the same slope exactly when a₁/b₁ = a₂/b₂, which is the same as a₁/a₂ = b₁/b₂."
+   },
+   {
+    "q": "What if you only change the constant term of one equation?",
+    "think": "The line slides sideways without turning. Intersecting lines still intersect, somewhere else. Coincident lines become parallel. That is why the constants matter only when the first two ratios are already equal."
+   }
+  ],
+  "your_question": "Write one question about equations that agree, repeat or contradict each other."
+ }
+]

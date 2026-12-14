@@ -1,4 +1,4 @@
-// lib/interactive-spec.ts  <- NEW
+// lib/interactive-spec.ts  <- REPLACE
 // Interactive lesson widgets: the settings record stored per teaching entry
 // (concept_teaching_entries.interactive_spec) and the pure maths the widgets
 // run on. No AI call and no network: every value a student sees in a widget
@@ -23,6 +23,16 @@ export const WIDGET_KINDS = [
   'solids',
   'grouped_data',
   'probability',
+  'number_line',
+  'fraction_bars',
+  'angle_lines',
+  'rect_grid',
+  'plot_point',
+  'function_plot',
+  'venn_sets',
+  'counting',
+  'vectors_2d',
+  'root_explorer',
 ] as const
 
 export type WidgetKind = (typeof WIDGET_KINDS)[number]
@@ -391,4 +401,231 @@ export function trialSucceeds(variant: ProbabilityVariant, rand: () => number, p
       return t.total > 0 && rand() * t.total < t.favourable
     }
   }
+}
+
+// ---------------------------------------------------------------------------
+// Fractions (Classes 6 and 7)
+// ---------------------------------------------------------------------------
+export type Fraction = { n: number; d: number }
+
+// Lowest terms, with the sign carried by the numerator. A zero denominator
+// is returned unchanged so the caller can show "not defined".
+export function simplifyFraction(n: number, d: number): Fraction {
+  if (d === 0) return { n, d }
+  const g = hcf(Math.abs(n), Math.abs(d)) || 1
+  const sign = d < 0 ? -1 : 1
+  return { n: (sign * n) / g, d: (sign * d) / g }
+}
+
+export function addFractions(a: Fraction, b: Fraction): Fraction {
+  return simplifyFraction(a.n * b.d + b.n * a.d, a.d * b.d)
+}
+
+export function multiplyFractions(a: Fraction, b: Fraction): Fraction {
+  return simplifyFraction(a.n * b.n, a.d * b.d)
+}
+
+// -1 when a is smaller, 0 when equal, 1 when a is larger (positive denominators)
+export function compareFractions(a: Fraction, b: Fraction): -1 | 0 | 1 {
+  const left = a.n * b.d
+  const right = b.n * a.d
+  return left < right ? -1 : left > right ? 1 : 0
+}
+
+// 7/4 -> 1 and 3/4. Expects a non-negative numerator and a positive denominator.
+export function mixedNumber(n: number, d: number): { whole: number; n: number; d: number } {
+  const whole = Math.floor(n / d)
+  const rest = simplifyFraction(n - whole * d, d)
+  return { whole, n: rest.n, d: rest.d }
+}
+
+// ---------------------------------------------------------------------------
+// Angles (Classes 6, 7 and 11)
+// ---------------------------------------------------------------------------
+export type AngleKind = 'zero' | 'acute' | 'right' | 'obtuse' | 'straight' | 'reflex' | 'complete'
+
+export function classifyAngle(deg: number): AngleKind {
+  if (deg <= 0) return 'zero'
+  if (deg < 90) return 'acute'
+  if (deg === 90) return 'right'
+  if (deg < 180) return 'obtuse'
+  if (deg === 180) return 'straight'
+  if (deg < 360) return 'reflex'
+  return 'complete'
+}
+
+export function degToRad(deg: number): number {
+  return (deg * Math.PI) / 180
+}
+
+// Third angle of a triangle, or null when the two given angles leave no room.
+export function thirdAngle(a: number, b: number): number | null {
+  const c = 180 - a - b
+  return a > 0 && b > 0 && c > 0 ? c : null
+}
+
+// ---------------------------------------------------------------------------
+// Coordinates (Class 9)
+// ---------------------------------------------------------------------------
+export type Quadrant = 'I' | 'II' | 'III' | 'IV' | 'x-axis' | 'y-axis' | 'origin'
+
+export function quadrantOf(x: number, y: number): Quadrant {
+  if (x === 0 && y === 0) return 'origin'
+  if (y === 0) return 'x-axis'
+  if (x === 0) return 'y-axis'
+  if (x > 0) return y > 0 ? 'I' : 'IV'
+  return y > 0 ? 'II' : 'III'
+}
+
+// ---------------------------------------------------------------------------
+// Graphs of standard functions (Classes 9, 11 and 12)
+// ---------------------------------------------------------------------------
+export const FUNCTION_KINDS = [
+  'linear', 'square', 'cubic', 'modulus', 'signum', 'floor', 'reciprocal',
+  'sine', 'cosine', 'tangent', 'exp', 'log', 'arcsin', 'arctan',
+] as const
+
+export type FunctionKind = (typeof FUNCTION_KINDS)[number]
+
+// Value of the chosen function at x. Returns NaN outside the domain.
+// 'linear' is y = m x + c; 'cubic' is y = x^3 - 3x (it has one maximum and one minimum).
+export function evalFunction(kind: FunctionKind, x: number, m = 1, c = 0): number {
+  switch (kind) {
+    case 'linear': return m * x + c
+    case 'square': return x * x
+    case 'cubic': return x * x * x - 3 * x
+    case 'modulus': return Math.abs(x)
+    case 'signum': return x > 0 ? 1 : x < 0 ? -1 : 0
+    case 'floor': return Math.floor(x)
+    case 'reciprocal': return x === 0 ? NaN : 1 / x
+    case 'sine': return Math.sin(x)
+    case 'cosine': return Math.cos(x)
+    case 'tangent': return Math.abs(Math.cos(x)) < 1e-9 ? NaN : Math.tan(x)
+    case 'exp': return Math.exp(x)
+    case 'log': return x > 0 ? Math.log(x) : NaN
+    case 'arcsin': return x < -1 || x > 1 ? NaN : Math.asin(x)
+    case 'arctan': return Math.atan(x)
+    default: return NaN
+  }
+}
+
+// Slope of the graph at x by a central difference. NaN where f is not defined nearby.
+export function numericSlope(f: (x: number) => number, x: number, h = 1e-4): number {
+  const up = f(x + h)
+  const down = f(x - h)
+  if (!Number.isFinite(up) || !Number.isFinite(down)) return NaN
+  return (up - down) / (2 * h)
+}
+
+// Signed area between the graph and the x-axis from a to b (Simpson's rule).
+// NaN when the function is not defined somewhere on the interval.
+export function numericIntegral(f: (x: number) => number, a: number, b: number, steps = 400): number {
+  if (a === b) return 0
+  const n = steps % 2 === 0 ? steps : steps + 1
+  const h = (b - a) / n
+  let sum = f(a) + f(b)
+  for (let i = 1; i < n; i++) sum += f(a + i * h) * (i % 2 === 0 ? 2 : 4)
+  const out = (sum * h) / 3
+  return Number.isFinite(out) ? out : NaN
+}
+
+// ---------------------------------------------------------------------------
+// Sets (Class 11) and events (Classes 11 and 12)
+// ---------------------------------------------------------------------------
+export function multiplesUpTo(k: number, n: number): number[] {
+  const out: number[] = []
+  if (k < 1) return out
+  for (let v = k; v <= n; v += k) out.push(v)
+  return out
+}
+
+export type SetRegions = {
+  union: number[]; intersection: number[]; aOnly: number[]; bOnly: number[]; complementA: number[]; neither: number[]
+}
+
+export function setRegions(a: number[], b: number[], universe: number[]): SetRegions {
+  const inA = new Set(a)
+  const inB = new Set(b)
+  return {
+    union: universe.filter(v => inA.has(v) || inB.has(v)),
+    intersection: universe.filter(v => inA.has(v) && inB.has(v)),
+    aOnly: universe.filter(v => inA.has(v) && !inB.has(v)),
+    bOnly: universe.filter(v => inB.has(v) && !inA.has(v)),
+    complementA: universe.filter(v => !inA.has(v)),
+    neither: universe.filter(v => !inA.has(v) && !inB.has(v)),
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Counting (Class 11)
+// ---------------------------------------------------------------------------
+export function factorial(n: number): number {
+  if (!Number.isInteger(n) || n < 0) return NaN
+  let out = 1
+  for (let i = 2; i <= n; i++) out *= i
+  return out
+}
+
+export function nPr(n: number, r: number): number {
+  if (!Number.isInteger(n) || !Number.isInteger(r) || r < 0 || r > n) return 0
+  let out = 1
+  for (let i = 0; i < r; i++) out *= n - i
+  return out
+}
+
+export function nCr(n: number, r: number): number {
+  if (!Number.isInteger(n) || !Number.isInteger(r) || r < 0 || r > n) return 0
+  const k = Math.min(r, n - r)
+  let out = 1
+  for (let i = 1; i <= k; i++) out = (out * (n - k + i)) / i
+  return Math.round(out)
+}
+
+export function pascalRow(n: number): number[] {
+  const row: number[] = []
+  for (let r = 0; r <= n; r++) row.push(nCr(n, r))
+  return row
+}
+
+// ---------------------------------------------------------------------------
+// Vectors and 2 x 2 matrices (Class 12)
+// ---------------------------------------------------------------------------
+export function dot(ax: number, ay: number, bx: number, by: number): number {
+  return ax * bx + ay * by
+}
+
+// Determinant of the matrix whose columns are a and b. Its size is the area
+// of the parallelogram on a and b.
+export function det2(ax: number, ay: number, bx: number, by: number): number {
+  return ax * by - bx * ay
+}
+
+// Angle between two vectors in degrees, or null when either is the zero vector.
+export function angleBetween(ax: number, ay: number, bx: number, by: number): number | null {
+  const la = Math.hypot(ax, ay)
+  const lb = Math.hypot(bx, by)
+  if (la === 0 || lb === 0) return null
+  return (Math.acos(clamp(dot(ax, ay, bx, by) / (la * lb), -1, 1)) * 180) / Math.PI
+}
+
+// ---------------------------------------------------------------------------
+// Square roots: rational or irrational (Class 10)
+// ---------------------------------------------------------------------------
+export function isPerfectSquare(n: number): boolean {
+  if (!Number.isInteger(n) || n < 0) return false
+  const r = Math.round(Math.sqrt(n))
+  return r * r === n
+}
+
+// Decimals with 1, 2, 3, ... places that sit just below the square root of n,
+// each with its square. For a number that is not a perfect square the squares
+// creep up towards n and never reach it.
+export function rootApproximations(n: number, places = 4): { value: number; square: number }[] {
+  const out: { value: number; square: number }[] = []
+  for (let p = 1; p <= places; p++) {
+    const k = 10 ** p
+    const value = Math.floor(Math.sqrt(n) * k + 1e-9) / k
+    out.push({ value, square: round(value * value, 2 * p) })
+  }
+  return out
 }

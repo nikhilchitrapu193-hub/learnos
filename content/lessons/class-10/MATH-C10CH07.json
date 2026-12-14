@@ -1,0 +1,678 @@
+[
+ {
+  "concept_id": "MATH-C10CH07-001",
+  "version": 1,
+  "status": "draft",
+  "source": {
+   "span": "Note that since distance is always non-negative, we take only the positive square root.",
+   "where": "NCERT Mathematics, Class X, Chapter 7 Coordinate Geometry, Section 7.2",
+   "file": "jemh107"
+  },
+  "covers": [
+   "S7.1",
+   "S7.2",
+   "R1",
+   "R2",
+   "N1"
+  ],
+  "imagine": "A crow sits on a temple tower in town A. Town B lies 36 km to the east and 15 km to the north. The road first runs east and then turns north, so a bus travels 51 km. The crow has no use for roads. It simply flies straight to B.",
+  "predict": {
+   "q": "Town B is 36 km east and 15 km north of town A. How far does the crow fly?",
+   "options": [
+    "51 km",
+    "21 km",
+    "39 km",
+    "45 km"
+   ],
+   "answer": 2,
+   "reveal": "39 km. The eastward stretch, the northward stretch and the crow's straight path form a right triangle, with the crow's path as the hypotenuse. By the Pythagoras theorem its length is √(36² + 15²) = √1521 = 39. Put town A at the origin and town B is the point (36, 15): the distance formula is nothing more than this right triangle, drawn between any two points."
+  },
+  "explain": [
+   {
+    "say": "A reminder from Class IX: the distance of a point from the y-axis is its x-coordinate (abscissa), and its distance from the x-axis is its y-coordinate (ordinate). Points on the x-axis look like (x, 0), and points on the y-axis look like (0, y)."
+   },
+   {
+    "say": "Two points on the same axis are easy. A(4, 0) and B(6, 0) are 6 − 4 = 2 units apart. C(0, 3) and D(0, 8) are 8 − 3 = 5 units apart."
+   },
+   {
+    "say": "A point on each axis: A(4, 0) and C(0, 3). With the origin O they form a right triangle with legs 4 and 3, so AC = √(3² + 4²) = 5 units.",
+    "why": "The axes meet at a right angle, so OA and OC are the legs of a right triangle and AC is its hypotenuse."
+   },
+   {
+    "say": "Two points anywhere, say P(4, 6) and Q(6, 8): draw a horizontal line through P and a vertical line through Q. They meet at T(6, 6). PT = 6 − 4 = 2 and QT = 8 − 6 = 2, so PQ² = 2² + 2² = 8 and PQ = 2√2 units.",
+    "why": "The horizontal gap is the difference of the x-coordinates and the vertical gap is the difference of the y-coordinates. Those two gaps are always the legs of a right triangle."
+   },
+   {
+    "say": "In general, for P(x₁, y₁) and Q(x₂, y₂) the legs are x₂ − x₁ and y₂ − y₁. So PQ = √[(x₂ − x₁)² + (y₂ − y₁)²]. This is the distance formula.",
+    "why": "Only the positive square root is taken, because a distance is never negative. And the order of the points does not matter: (x₁ − x₂)² is the same number as (x₂ − x₁)²."
+   },
+   {
+    "say": "It works across quadrants too. For P(6, 4) and Q(−5, −3): the gaps are 6 − (−5) = 11 and 4 − (−3) = 7, so PQ = √(11² + 7²) = √170 units."
+   },
+   {
+    "say": "Special case: the distance of P(x, y) from the origin O(0, 0) is OP = √(x² + y²)."
+   },
+   {
+    "say": "With distances you can test shapes. Three points are collinear if the largest of the three distances equals the sum of the other two. A triangle is right-angled if the squares of two sides add up to the square of the third. A quadrilateral with four equal sides and equal diagonals is a square."
+   }
+  ],
+  "figure": {
+   "widget": "coordinate_points",
+   "initial": {
+    "x1": 1,
+    "y1": 2,
+    "x2": 4,
+    "y2": 6,
+    "m": 1,
+    "n": 1
+   },
+   "task": "Find the distance AB on paper, then check. Now move B so that the distance is exactly 10."
+  },
+  "example": {
+   "ref": "E1",
+   "problem": "Do the points (3, 2), (−2, −3) and (2, 3) form a triangle? If so, name the type of triangle formed.",
+   "steps": [
+    "Call the points P(3, 2), Q(−2, −3) and R(2, 3).",
+    "PQ = √[(3 + 2)² + (2 + 3)²] = √(25 + 25) = √50, about 7.07.",
+    "QR = √[(−2 − 2)² + (−3 − 3)²] = √(16 + 36) = √52, about 7.21.",
+    "PR = √[(3 − 2)² + (2 − 3)²] = √(1 + 1) = √2, about 1.41.",
+    "The sum of any two of these distances is greater than the third, so P, Q and R form a triangle.",
+    "Also PQ² + PR² = 50 + 2 = 52 = QR². By the converse of the Pythagoras theorem, ∠P = 90°.",
+    "So PQR is a right triangle."
+   ]
+  },
+  "more_examples": [
+   {
+    "ref": "E2",
+    "problem": "Show that the points (1, 7), (4, 2), (−1, −1) and (−4, 4) are the vertices of a square.",
+    "steps": [
+     "Call them A(1, 7), B(4, 2), C(−1, −1) and D(−4, 4). A square has four equal sides and two equal diagonals.",
+     "AB = √[(1 − 4)² + (7 − 2)²] = √(9 + 25) = √34. BC = √[(4 + 1)² + (2 + 1)²] = √(25 + 9) = √34.",
+     "CD = √[(−1 + 4)² + (−1 − 4)²] = √(9 + 25) = √34. DA = √[(1 + 4)² + (7 − 4)²] = √(25 + 9) = √34.",
+     "Diagonals: AC = √[(1 + 1)² + (7 + 1)²] = √(4 + 64) = √68. BD = √[(4 + 4)² + (2 − 4)²] = √(64 + 4) = √68.",
+     "All four sides are equal and the two diagonals are equal. So ABCD is a square.",
+     "Another way: find the four sides and one diagonal. AD² + DC² = 34 + 34 = 68 = AC², so ∠D = 90°. A quadrilateral with four equal sides and one right angle is a square."
+    ]
+   },
+   {
+    "ref": "E3",
+    "problem": "In a classroom, Ashima, Bharti and Camella are seated at A(3, 1), B(6, 4) and C(8, 6) respectively. Are they seated in a line? Give reasons.",
+    "steps": [
+     "AB = √[(6 − 3)² + (4 − 1)²] = √(9 + 9) = √18 = 3√2.",
+     "BC = √[(8 − 6)² + (6 − 4)²] = √(4 + 4) = √8 = 2√2.",
+     "AC = √[(8 − 3)² + (6 − 1)²] = √(25 + 25) = √50 = 5√2.",
+     "AB + BC = 3√2 + 2√2 = 5√2 = AC.",
+     "So A, B and C are collinear: the three girls are seated in a line."
+    ]
+   },
+   {
+    "ref": "E4",
+    "problem": "Find a relation between x and y such that the point (x, y) is equidistant from the points (7, 1) and (3, 5).",
+    "steps": [
+     "Let P(x, y) be equidistant from A(7, 1) and B(3, 5). Then AP = BP, so AP² = BP².",
+     "(x − 7)² + (y − 1)² = (x − 3)² + (y − 5)².",
+     "x² − 14x + 49 + y² − 2y + 1 = x² − 6x + 9 + y² − 10y + 25.",
+     "The squares cancel: −14x − 2y + 50 = −6x − 10y + 34, that is, −8x + 8y + 16 = 0.",
+     "So x − y = 2. This is the required relation."
+    ]
+   },
+   {
+    "ref": "E5",
+    "problem": "Find a point on the y-axis which is equidistant from the points A(6, 5) and B(−4, 3).",
+    "steps": [
+     "A point on the y-axis has the form (0, y). Let P(0, y) be equidistant from A and B.",
+     "(6 − 0)² + (5 − y)² = (−4 − 0)² + (3 − y)².",
+     "36 + 25 + y² − 10y = 16 + 9 + y² − 6y.",
+     "61 − 10y = 25 − 6y, so 4y = 36 and y = 9. The point is (0, 9).",
+     "Check: AP = √(36 + 16) = √52 and BP = √(16 + 36) = √52."
+    ]
+   }
+  ],
+  "checks": [
+   {
+    "q": "What is the distance between the points (1, 2) and (4, 6)?",
+    "options": [
+     "√7",
+     "7",
+     "25",
+     "5"
+    ],
+    "answer": 3,
+    "why": [
+     "The gaps must be squared before they are added.",
+     "7 is 3 + 4, the distance along the grid lines, not the straight distance.",
+     "25 is the square of the distance. Take the square root.",
+     "Right: the gaps are 3 and 4, and √(3² + 4²) = √25 = 5."
+    ]
+   },
+   {
+    "q": "How far is the point (−6, 8) from the origin?",
+    "options": [
+     "2",
+     "10",
+     "14",
+     "√28"
+    ],
+    "answer": 1,
+    "why": [
+     "That is −6 + 8. The coordinates are squared first, and (−6)² is +36.",
+     "Right: √[(−6)² + 8²] = √(36 + 64) = √100 = 10.",
+     "14 is 6 + 8, the distance along the axes.",
+     "(−6)² is 36, not −36: 36 + 64 = 100."
+    ]
+   },
+   {
+    "q": "For three points, AB = 3√2, BC = 2√2 and AC = 5√2. What can you conclude?",
+    "options": [
+     "They are collinear",
+     "They form a right triangle",
+     "They form an isosceles triangle",
+     "Nothing"
+    ],
+    "answer": 0,
+    "why": [
+     "Right: AB + BC = AC, so B lies on the segment AC and the three points are on one line.",
+     "For a right triangle the squares would have to add up: 18 + 8 = 26, which is not 50.",
+     "No two of the distances are equal, and the points do not even form a triangle.",
+     "The three distances tell you exactly how the points are placed."
+    ]
+   }
+  ],
+  "mistake": "Losing a sign when a coordinate is negative. The gap between x = 6 and x = −5 is 6 − (−5) = 11, not 1. And a negative gap becomes positive when squared: (−4)² = 16. Write the subtraction with brackets around each negative coordinate, and the signs look after themselves.",
+  "practice": [
+   {
+    "ref": "X7.1.1",
+    "part": "(i)",
+    "stem": "Find the distance between each pair of points.",
+    "q": "(2, 3) and (4, 1)",
+    "answer": "2√2",
+    "steps": [
+     "√[(4 − 2)² + (1 − 3)²] = √(4 + 4) = √8 = 2√2."
+    ]
+   },
+   {
+    "ref": "X7.1.1",
+    "part": "(ii)",
+    "q": "(−5, 7) and (−1, 3)",
+    "answer": "4√2",
+    "steps": [
+     "√[(−1 + 5)² + (3 − 7)²] = √(16 + 16) = √32 = 4√2."
+    ]
+   },
+   {
+    "ref": "X7.1.1",
+    "part": "(iii)",
+    "q": "(a, b) and (−a, −b)",
+    "answer": "2√(a² + b²)",
+    "steps": [
+     "√[(−a − a)² + (−b − b)²] = √(4a² + 4b²) = 2√(a² + b²)."
+    ]
+   },
+   {
+    "ref": "X7.1.2",
+    "q": "Find the distance between the points (0, 0) and (36, 15). Can you now find the distance between the two towns A and B discussed at the start of the section (B is 36 km east and 15 km north of A)?",
+    "answer": "39 units; the towns are 39 km apart",
+    "steps": [
+     "√(36² + 15²) = √(1296 + 225) = √1521 = 39.",
+     "Take town A as the origin and 1 km as one unit. Town B is then (36, 15), so the towns are 39 km apart."
+    ]
+   },
+   {
+    "ref": "X7.1.3",
+    "q": "Determine if the points (1, 5), (2, 3) and (−2, −11) are collinear.",
+    "answer": "No, they are not collinear",
+    "steps": [
+     "Call them A, B, C. AB = √(1 + 4) = √5, about 2.24. BC = √(16 + 196) = √212, about 14.56. AC = √(9 + 256) = √265, about 16.28.",
+     "The largest is AC, but AB + BC is about 16.80, which is not equal to AC.",
+     "No distance is the sum of the other two, so the points are not collinear."
+    ]
+   },
+   {
+    "ref": "X7.1.4",
+    "q": "Check whether (5, −2), (6, 4) and (7, −2) are the vertices of an isosceles triangle.",
+    "answer": "Yes",
+    "steps": [
+     "Call them A, B, C. AB = √(1 + 36) = √37. BC = √(1 + 36) = √37. AC = √(4 + 0) = 2.",
+     "AB = BC, and the points form a triangle (√37 + √37 is greater than 2), so the triangle is isosceles."
+    ]
+   },
+   {
+    "ref": "X7.1.5",
+    "q": "In a classroom, 4 friends are seated at the points A(3, 4), B(6, 7), C(9, 4) and D(6, 1). Champa thinks ABCD is a square. Chameli disagrees. Using the distance formula, find which of them is correct.",
+    "needs": "Fig. 7.8",
+    "answer": "Champa is correct: ABCD is a square",
+    "steps": [
+     "AB = √(9 + 9) = 3√2. BC = √(9 + 9) = 3√2. CD = √(9 + 9) = 3√2. DA = √(9 + 9) = 3√2.",
+     "Diagonals: AC = √(36 + 0) = 6 and BD = √(0 + 36) = 6.",
+     "Four equal sides and equal diagonals: ABCD is a square."
+    ]
+   },
+   {
+    "ref": "X7.1.6",
+    "part": "(i)",
+    "stem": "Name the type of quadrilateral formed, if any, by the points, and give reasons for your answer.",
+    "q": "(−1, −2), (1, 0), (−1, 2), (−3, 0)",
+    "answer": "A square",
+    "steps": [
+     "Each side is √(4 + 4) = 2√2.",
+     "The diagonals, from (−1, −2) to (−1, 2) and from (1, 0) to (−3, 0), are both 4.",
+     "Four equal sides and equal diagonals: a square."
+    ]
+   },
+   {
+    "ref": "X7.1.6",
+    "part": "(ii)",
+    "q": "(−3, 5), (3, 1), (0, 3), (−1, −4)",
+    "answer": "No quadrilateral is formed",
+    "steps": [
+     "Take A(−3, 5), B(3, 1), C(0, 3). AB = √(36 + 16) = √52 = 2√13. AC = √(9 + 4) = √13. CB = √(9 + 4) = √13.",
+     "AC + CB = AB, so A, C and B lie on one line.",
+     "Three of the four points are collinear, so they cannot be the vertices of a quadrilateral."
+    ]
+   },
+   {
+    "ref": "X7.1.6",
+    "part": "(iii)",
+    "q": "(4, 5), (7, 6), (4, 3), (1, 2)",
+    "answer": "A parallelogram",
+    "steps": [
+     "Call them A, B, C, D. AB = √(9 + 1) = √10 and CD = √(9 + 1) = √10. BC = √(9 + 9) = √18 and DA = √(9 + 9) = √18.",
+     "Opposite sides are equal, so ABCD is a parallelogram.",
+     "The diagonals are AC = 2 and BD = √(36 + 16) = √52. They are not equal, so it is not a rectangle."
+    ]
+   },
+   {
+    "ref": "X7.1.7",
+    "q": "Find the point on the x-axis which is equidistant from (2, −5) and (−2, 9).",
+    "answer": "(−7, 0)",
+    "steps": [
+     "A point on the x-axis is (x, 0). (x − 2)² + (0 + 5)² = (x + 2)² + (0 − 9)².",
+     "x² − 4x + 4 + 25 = x² + 4x + 4 + 81, so −8x = 56 and x = −7."
+    ]
+   },
+   {
+    "ref": "X7.1.8",
+    "q": "Find the values of y for which the distance between the points P(2, −3) and Q(10, y) is 10 units.",
+    "answer": "y = 3 or y = −9",
+    "steps": [
+     "(10 − 2)² + (y + 3)² = 10², so 64 + (y + 3)² = 100.",
+     "(y + 3)² = 36, so y + 3 = 6 or −6.",
+     "y = 3 or y = −9."
+    ]
+   },
+   {
+    "ref": "X7.1.9",
+    "q": "If Q(0, 1) is equidistant from P(5, −3) and R(x, 6), find the values of x. Also find the distances QR and PR.",
+    "answer": "x = 4 or −4; QR = √41; PR = √82 (for x = 4) or 9√2 (for x = −4)",
+    "steps": [
+     "QP² = 25 + 16 = 41 and QR² = x² + 25. Setting them equal: x² = 16, so x = 4 or −4.",
+     "QR = √41 in both cases.",
+     "If x = 4: PR = √[(5 − 4)² + (−3 − 6)²] = √(1 + 81) = √82.",
+     "If x = −4: PR = √[(5 + 4)² + (−3 − 6)²] = √(81 + 81) = √162 = 9√2."
+    ]
+   },
+   {
+    "ref": "X7.1.10",
+    "q": "Find a relation between x and y such that the point (x, y) is equidistant from the points (3, 6) and (−3, 4).",
+    "answer": "3x + y − 5 = 0",
+    "steps": [
+     "(x − 3)² + (y − 6)² = (x + 3)² + (y − 4)².",
+     "−6x + 9 − 12y + 36 = 6x + 9 − 8y + 16 (the x² and y² terms cancel).",
+     "−12x − 4y + 20 = 0, that is, 3x + y − 5 = 0."
+    ]
+   }
+  ],
+  "notes": [
+   {
+    "title": "How the chapter opens: a picture from points",
+    "text": "The introduction sets a small game: draw axes on graph paper, plot A(4, 8), B(3, 9), C(3, 8), D(1, 6), E(1, 5), F(3, 3), G(6, 3), H(8, 5), I(8, 6), J(6, 8), K(6, 9), L(5, 8) and join them in order back to A. Add three small triangles, P(3.5, 7) Q(3, 6) R(4, 6), then X(5.5, 7) Y(5, 6) Z(6, 6), then S(4, 5) T(4.5, 4) U(5, 5). Finally join S to (0, 5) and (0, 6), and U to (9, 5) and (9, 6). The question is what picture you get. Try it before reading on: it is the face of a cat, with ears, eyes, a nose and whiskers."
+   },
+   {
+    "title": "Why coordinate geometry matters",
+    "text": "A linear equation ax + by + c = 0 gives a straight line, and y = ax² + bx + c gives a parabola. Coordinate geometry was developed as an algebraic tool for studying figures: it lets you study geometry using algebra, and understand algebra with the help of geometry. For that reason it is used widely in physics, engineering, navigation, seismology and art. In this chapter you learn to find the distance between two points and the point that divides a segment in a given ratio."
+   },
+   {
+    "title": "Remarks on the formula",
+    "text": "1. The distance of a point P(x, y) from the origin O(0, 0) is OP = √(x² + y²). 2. The formula can equally be written PQ = √[(x₁ − x₂)² + (y₁ − y₂)²], because squaring removes the sign of each difference."
+   },
+   {
+    "title": "Remark: equidistant points lie on a line",
+    "text": "The relation x − y = 2, found for points equidistant from A(7, 1) and B(3, 5), has a straight line as its graph. A point equidistant from A and B lies on the perpendicular bisector of AB. So the graph of x − y = 2 is the perpendicular bisector of AB."
+   },
+   {
+    "title": "Note: reading the answer (0, 9) geometrically",
+    "text": "By the remark above, the point (0, 9) that is equidistant from A(6, 5) and B(−4, 3) is where the y-axis meets the perpendicular bisector of AB."
+   }
+  ],
+  "what_if": [
+   {
+    "q": "What would the distance formula look like for two points in space, each with three coordinates?",
+    "think": "One more squared gap goes under the root: √[(x₂ − x₁)² + (y₂ − y₁)² + (z₂ − z₁)²]. It is the Pythagoras theorem used twice, once along the floor and once up the wall."
+   },
+   {
+    "q": "A taxi in a city of square blocks cannot fly like the crow. How far does it travel between (1, 2) and (4, 6)?",
+    "think": "It must drive 3 blocks one way and 4 the other: 7 blocks, against the crow's 5. Mathematicians really do study this 'taxicab distance'. In it, the set of points at distance 1 from a centre is a tilted square, not a circle."
+   },
+   {
+    "q": "What shape do you get from all the points that are exactly 5 units from the origin?",
+    "think": "A circle of radius 5. Each such point satisfies √(x² + y²) = 5, that is, x² + y² = 25. The distance formula is the equation of a circle in disguise."
+   }
+  ],
+  "your_question": "Write one question about measuring distance with coordinates that you would like to explore."
+ },
+ {
+  "concept_id": "MATH-C10CH07-002",
+  "version": 1,
+  "status": "draft",
+  "source": {
+   "span": "The mid-point of a line segment divides the line segment in the ratio 1 : 1.",
+   "where": "NCERT Mathematics, Class X, Chapter 7 Coordinate Geometry, Section 7.3",
+   "file": "jemh107"
+  },
+  "covers": [
+   "S7.3",
+   "S7.4",
+   "N2",
+   "N3",
+   "N4"
+  ],
+  "imagine": "A telephone company wants to put up a relay tower on the straight line between town A and town B. The engineers do not want it in the middle. They want it twice as far from B as from A. On their map A is at (0, 0) and B is at (36, 15), and someone has to tell the construction crew exactly where to dig.",
+  "predict": {
+   "q": "The tower P lies on AB with PB twice PA, where A is (0, 0) and B is (36, 15). Where is P?",
+   "options": [
+    "(18, 7.5)",
+    "(24, 10)",
+    "(12, 5)",
+    "(9, 3.75)"
+   ],
+   "answer": 2,
+   "reveal": "(12, 5). P is one third of the way from A to B, because AP : PB = 1 : 2 cuts the segment into 3 equal parts and P takes the first. One third of 36 is 12 and one third of 15 is 5. Each coordinate is divided in the same ratio as the segment itself. (18, 7.5) is the mid-point, and (24, 10) is the point twice as far from A as from B."
+  },
+  "explain": [
+   {
+    "say": "Why each coordinate divides the same way: drop perpendiculars from P and B to the x-axis. They cut off two right triangles with the same angles, so the triangles are similar (AA, from the Triangles chapter). Their horizontal sides and their vertical sides are in the same ratio as AP : PB.",
+    "why": "For the tower: x/(36 − x) = 1/2 gives x = 12, and y/(15 − y) = 1/2 gives y = 5."
+   },
+   {
+    "say": "In general, let P(x, y) divide the segment joining A(x₁, y₁) and B(x₂, y₂) internally in the ratio m₁ : m₂, meaning PA/PB = m₁/m₂. Similar triangles give m₁/m₂ = (x − x₁)/(x₂ − x) = (y − y₁)/(y₂ − y)."
+   },
+   {
+    "say": "Solving for x and y gives the section formula: x = (m₁x₂ + m₂x₁)/(m₁ + m₂) and y = (m₁y₂ + m₂y₁)/(m₁ + m₂).",
+    "why": "Notice the cross-over: m₁, the part next to A, multiplies the coordinates of B. A larger m₁ means P is further from A, so B's coordinates must count for more."
+   },
+   {
+    "say": "If the ratio is written k : 1, the point is ((kx₂ + x₁)/(k + 1), (ky₂ + y₁)/(k + 1)). This form is handy when the ratio itself is the unknown, because there is only one letter to find."
+   },
+   {
+    "say": "Mid-point: the mid-point divides the segment in the ratio 1 : 1, so it is ((x₁ + x₂)/2, (y₁ + y₂)/2): the average of the x-coordinates and the average of the y-coordinates."
+   },
+   {
+    "say": "To find the ratio in which a given point, or an axis, divides a segment: assume the ratio is k : 1, write the point with the section formula, and use what you know. On the y-axis the x-coordinate is 0. On the x-axis the y-coordinate is 0.",
+    "why": "One coordinate gives one equation in k, which is enough. The other coordinate is then a check."
+   }
+  ],
+  "figure": {
+   "widget": "coordinate_points",
+   "initial": {
+    "x1": 2,
+    "y1": 3,
+    "x2": 8,
+    "y2": 7,
+    "m": 1,
+    "n": 1
+   },
+   "task": "Change the ratio m : n and watch P slide along AB. Which ratio puts P one third of the way from A?"
+  },
+  "example": {
+   "ref": "E7",
+   "problem": "In what ratio does the point (−4, 6) divide the line segment joining the points A(−6, 10) and B(3, −8)?",
+   "steps": [
+    "Let (−4, 6) divide AB internally in the ratio k : 1.",
+    "By the section formula the point is ((3k − 6)/(k + 1), (−8k + 10)/(k + 1)).",
+    "Compare x-coordinates: (3k − 6)/(k + 1) = −4, so 3k − 6 = −4k − 4.",
+    "7k = 2, so k = 2/7. The ratio is 2 : 7.",
+    "Check with the y-coordinate: (−8 × 2/7 + 10)/(2/7 + 1) = (54/7)/(9/7) = 6. It agrees.",
+    "So (−4, 6) divides AB in the ratio 2 : 7."
+   ]
+  },
+  "more_examples": [
+   {
+    "title": "The relay tower in your textbook",
+    "problem": "A is the origin and B is (36, 15), with 1 km as one unit. A relay tower P on AB is to be twice as far from B as from A. Find the coordinates of P.",
+    "steps": [
+     "P divides AB in the ratio 1 : 2. Let P be (x, y).",
+     "Draw perpendiculars PD and BE to the x-axis, and PC perpendicular to BE. Triangles POD and BPC are similar by the AA criterion.",
+     "So OD/PC = OP/PB = 1/2 and PD/BC = OP/PB = 1/2.",
+     "That is, x/(36 − x) = 1/2 and y/(15 − y) = 1/2.",
+     "These give x = 12 and y = 5. The tower is at P(12, 5), and you can check that OP : PB = 1 : 2."
+    ]
+   },
+   {
+    "ref": "E6",
+    "problem": "Find the coordinates of the point which divides the line segment joining the points (4, −3) and (8, 5) in the ratio 3 : 1 internally.",
+    "steps": [
+     "Let P(x, y) be the point. Here m₁ = 3, m₂ = 1, (x₁, y₁) = (4, −3) and (x₂, y₂) = (8, 5).",
+     "x = (3 × 8 + 1 × 4)/(3 + 1) = 28/4 = 7.",
+     "y = (3 × 5 + 1 × (−3))/(3 + 1) = 12/4 = 3.",
+     "The point is (7, 3)."
+    ]
+   },
+   {
+    "ref": "E8",
+    "problem": "Find the coordinates of the points of trisection (the points dividing it into three equal parts) of the line segment joining the points A(2, −2) and B(−7, 4).",
+    "steps": [
+     "Let P and Q be the points of trisection, with AP = PQ = QB.",
+     "P divides AB in the ratio 1 : 2: P = ((1 × (−7) + 2 × 2)/3, (1 × 4 + 2 × (−2))/3) = (−1, 0).",
+     "Q divides AB in the ratio 2 : 1: Q = ((2 × (−7) + 1 × 2)/3, (2 × 4 + 1 × (−2))/3) = (−4, 2).",
+     "The points of trisection are (−1, 0) and (−4, 2)."
+    ]
+   },
+   {
+    "ref": "E9",
+    "problem": "Find the ratio in which the y-axis divides the line segment joining the points (5, −6) and (−1, −4). Also find the point of intersection.",
+    "steps": [
+     "Let the ratio be k : 1. The dividing point is ((−k + 5)/(k + 1), (−4k − 6)/(k + 1)).",
+     "The point lies on the y-axis, where the x-coordinate (abscissa) is 0: (−k + 5)/(k + 1) = 0.",
+     "So k = 5. The ratio is 5 : 1.",
+     "Put k = 5 in the y-coordinate: (−20 − 6)/6 = −13/3.",
+     "The point of intersection is (0, −13/3)."
+    ]
+   },
+   {
+    "ref": "E10",
+    "problem": "If the points A(6, 1), B(8, 2), C(9, 4) and D(p, 3) are the vertices of a parallelogram, taken in order, find the value of p.",
+    "steps": [
+     "The diagonals of a parallelogram bisect each other, so AC and BD have the same mid-point.",
+     "Mid-point of AC = ((6 + 9)/2, (1 + 4)/2) = (15/2, 5/2).",
+     "Mid-point of BD = ((8 + p)/2, (2 + 3)/2) = ((8 + p)/2, 5/2).",
+     "So 15/2 = (8 + p)/2, which gives p = 7."
+    ]
+   }
+  ],
+  "checks": [
+   {
+    "q": "What is the mid-point of the segment joining (2, −4) and (6, 10)?",
+    "options": [
+     "(8, 6)",
+     "(4, 3)",
+     "(2, 7)",
+     "(4, 7)"
+    ],
+    "answer": 1,
+    "why": [
+     "That is the sum of the coordinates. Divide each by 2.",
+     "Right: ((2 + 6)/2, (−4 + 10)/2) = (4, 3).",
+     "That uses half the differences. A mid-point uses averages: half the sums.",
+     "(−4 + 10)/2 is 3, not 7."
+    ]
+   },
+   {
+    "q": "P divides the segment from A(1, 2) to B(7, 8) in the ratio 2 : 1 (so AP is twice PB). Where is P?",
+    "options": [
+     "(5, 6)",
+     "(3, 4)",
+     "(4, 5)",
+     "(6, 7)"
+    ],
+    "answer": 0,
+    "why": [
+     "Right: x = (2 × 7 + 1 × 1)/3 = 5 and y = (2 × 8 + 1 × 2)/3 = 6. P is two thirds of the way from A to B.",
+     "That is the point for the ratio 1 : 2. The first number of the ratio multiplies the coordinates of B.",
+     "That is the mid-point, which is the ratio 1 : 1.",
+     "(6, 7) lies on AB, but it divides AB in the ratio 5 : 1."
+    ]
+   },
+   {
+    "q": "The x-axis divides the segment joining A(2, −3) and B(5, 6). In what ratio?",
+    "options": [
+     "2 : 5",
+     "2 : 1",
+     "1 : 1",
+     "1 : 2"
+    ],
+    "answer": 3,
+    "why": [
+     "The x-coordinates 2 and 5 do not decide where the x-axis is crossed. The y-coordinates do.",
+     "That is the ratio turned round. A is 3 units below the axis and B is 6 above, so the crossing point is nearer to A.",
+     "1 : 1 would put the crossing at height (−3 + 6)/2 = 1.5, not 0.",
+     "Right: with ratio k : 1 the y-coordinate is (6k − 3)/(k + 1). Setting it to 0 gives k = 1/2, that is, 1 : 2."
+    ]
+   }
+  ],
+  "mistake": "Attaching the ratio the wrong way round. In the ratio m₁ : m₂ with PA : PB = m₁ : m₂, the first number m₁ goes with the coordinates of the second point B, and m₂ goes with A. A quick sanity test: if m₁ is much bigger than m₂, P must land near B.",
+  "practice": [
+   {
+    "ref": "X7.2.1",
+    "q": "Find the coordinates of the point which divides the join of (−1, 7) and (4, −3) in the ratio 2 : 3.",
+    "answer": "(1, 3)",
+    "steps": [
+     "x = (2 × 4 + 3 × (−1))/(2 + 3) = 5/5 = 1.",
+     "y = (2 × (−3) + 3 × 7)/5 = 15/5 = 3."
+    ]
+   },
+   {
+    "ref": "X7.2.2",
+    "q": "Find the coordinates of the points of trisection of the line segment joining (4, −1) and (−2, −3).",
+    "answer": "(2, −5/3) and (0, −7/3)",
+    "steps": [
+     "Call the ends A(4, −1) and B(−2, −3). The first point divides AB in the ratio 1 : 2: ((−2 + 8)/3, (−3 − 2)/3) = (2, −5/3).",
+     "The second divides AB in the ratio 2 : 1: ((−4 + 4)/3, (−6 − 1)/3) = (0, −7/3)."
+    ]
+   },
+   {
+    "ref": "X7.2.3",
+    "q": "On a rectangular school ground ABCD, lines have been drawn with chalk powder 1 m apart, numbered 1, 2, 3, ... from A along AB. 100 flower pots are placed 1 m apart along AD. Niharika runs 1/4 of the distance AD on the 2nd line and posts a green flag. Preet runs 1/5 of the distance AD on the 8th line and posts a red flag. What is the distance between the two flags? If Rashmi has to post a blue flag exactly halfway between the two flags, where should she post it?",
+    "needs": "Fig. 7.12",
+    "answer": "√61 m apart; the blue flag goes on the 5th line, 22.5 m from AB",
+    "steps": [
+     "Take A as the origin, AB as the x-axis and AD as the y-axis. AD = 100 m.",
+     "Green flag: 2nd line, 100/4 = 25 m up, so (2, 25). Red flag: 8th line, 100/5 = 20 m up, so (8, 20).",
+     "Distance = √[(8 − 2)² + (20 − 25)²] = √(36 + 25) = √61 m.",
+     "Mid-point = ((2 + 8)/2, (25 + 20)/2) = (5, 22.5): on the 5th line, 22.5 m along it."
+    ]
+   },
+   {
+    "ref": "X7.2.4",
+    "q": "Find the ratio in which the line segment joining the points (−3, 10) and (6, −8) is divided by (−1, 6).",
+    "answer": "2 : 7",
+    "steps": [
+     "Let the ratio be k : 1. x-coordinate: (6k − 3)/(k + 1) = −1.",
+     "6k − 3 = −k − 1, so 7k = 2 and k = 2/7.",
+     "Check with y: (−8 × 2/7 + 10)/(9/7) = (54/7)/(9/7) = 6."
+    ]
+   },
+   {
+    "ref": "X7.2.5",
+    "q": "Find the ratio in which the line segment joining A(1, −5) and B(−4, 5) is divided by the x-axis. Also find the coordinates of the point of division.",
+    "answer": "1 : 1, at the point (−3/2, 0)",
+    "steps": [
+     "Let the ratio be k : 1. On the x-axis the y-coordinate is 0: (5k − 5)/(k + 1) = 0, so k = 1.",
+     "The ratio is 1 : 1, so the point is the mid-point: x = (1 − 4)/2 = −3/2.",
+     "The point of division is (−3/2, 0)."
+    ]
+   },
+   {
+    "ref": "X7.2.6",
+    "q": "If (1, 2), (4, y), (x, 6) and (3, 5) are the vertices of a parallelogram taken in order, find x and y.",
+    "answer": "x = 6, y = 3",
+    "steps": [
+     "The diagonals bisect each other. One diagonal joins (1, 2) and (x, 6); the other joins (4, y) and (3, 5).",
+     "Mid-points equal: (1 + x)/2 = (4 + 3)/2 gives x = 6.",
+     "(2 + 6)/2 = (y + 5)/2 gives y = 3."
+    ]
+   },
+   {
+    "ref": "X7.2.7",
+    "q": "Find the coordinates of a point A, where AB is the diameter of a circle whose centre is (2, −3) and B is (1, 4).",
+    "answer": "A = (3, −10)",
+    "steps": [
+     "The centre is the mid-point of the diameter AB. Let A = (x, y).",
+     "(x + 1)/2 = 2 gives x = 3. (y + 4)/2 = −3 gives y = −10."
+    ]
+   },
+   {
+    "ref": "X7.2.8",
+    "q": "If A and B are (−2, −2) and (2, −4) respectively, find the coordinates of P such that AP = (3/7)AB and P lies on the line segment AB.",
+    "answer": "P = (−2/7, −20/7)",
+    "steps": [
+     "AP is 3 parts out of 7, so PB is 4 parts: AP : PB = 3 : 4.",
+     "x = (3 × 2 + 4 × (−2))/7 = −2/7.",
+     "y = (3 × (−4) + 4 × (−2))/7 = −20/7."
+    ]
+   },
+   {
+    "ref": "X7.2.9",
+    "q": "Find the coordinates of the points which divide the line segment joining A(−2, 2) and B(2, 8) into four equal parts.",
+    "answer": "(−1, 7/2), (0, 5) and (1, 13/2)",
+    "steps": [
+     "The middle point is the mid-point of AB: ((−2 + 2)/2, (2 + 8)/2) = (0, 5).",
+     "The first point is the mid-point of A and (0, 5): (−1, 7/2).",
+     "The third point is the mid-point of (0, 5) and B: (1, 13/2)."
+    ]
+   },
+   {
+    "ref": "X7.2.10",
+    "q": "Find the area of a rhombus if its vertices are (3, 0), (4, 5), (−1, 4) and (−2, −1) taken in order. [Hint: area of a rhombus = ½ × (product of its diagonals).]",
+    "answer": "24 square units",
+    "steps": [
+     "Call the vertices A, B, C, D. Diagonal AC = √[(3 + 1)² + (0 − 4)²] = √32 = 4√2.",
+     "Diagonal BD = √[(4 + 2)² + (5 + 1)²] = √72 = 6√2.",
+     "Area = ½ × 4√2 × 6√2 = ½ × 48 = 24 square units."
+    ]
+   }
+  ],
+  "notes": [
+   {
+    "title": "Other ways to get the formula and the ratio",
+    "text": "The section formula can also be derived by drawing perpendiculars from A, P and B to the y-axis instead of the x-axis, and proceeding in the same way. And a note in the textbook says the ratio in which a point P divides AB can also be found by calculating the distances PA and PB and taking their ratio, provided you know that A, P and B are collinear."
+   },
+   {
+    "title": "Note: a shortcut in trisection",
+    "text": "In the trisection example, the second point Q could also have been found as the mid-point of PB, using the mid-point formula, instead of using the ratio 2 : 1."
+   },
+   {
+    "title": "A note to the reader: internal and external division",
+    "text": "The section formula of this chapter is for a point P that lies between A and B: P divides AB internally, with PA : PB = m₁ : m₂. If P lies on the line AB but outside the segment AB, and PA : PB = m₁ : m₂, we say P divides the segment externally. The section formula for that case is studied in higher classes."
+   },
+   {
+    "title": "Chapter summary",
+    "text": "The chapter lists four points. 1. The distance between P(x₁, y₁) and Q(x₂, y₂) is √[(x₂ − x₁)² + (y₂ − y₁)²]. 2. The distance of P(x, y) from the origin is √(x² + y²). 3. The point P(x, y) that divides the segment joining A(x₁, y₁) and B(x₂, y₂) internally in the ratio m₁ : m₂ is ((m₁x₂ + m₂x₁)/(m₁ + m₂), (m₁y₂ + m₂y₁)/(m₁ + m₂)). 4. The mid-point of the segment joining P(x₁, y₁) and Q(x₂, y₂) is ((x₁ + x₂)/2, (y₁ + y₂)/2)."
+   }
+  ],
+  "what_if": [
+   {
+    "q": "Where is the balance point of a triangle cut out of cardboard?",
+    "think": "At the point whose coordinates are the averages of the three vertices: ((x₁ + x₂ + x₃)/3, (y₁ + y₂ + y₃)/3). It is called the centroid. You can find it with the section formula: it divides each median in the ratio 2 : 1, measured from the vertex."
+   },
+   {
+    "q": "What happens to the section formula if one of the numbers in the ratio is allowed to be negative?",
+    "think": "The point leaves the segment and lands on the line beyond A or beyond B. That is exactly the external division the textbook's closing note mentions, and it is how the formula is extended in higher classes."
+   },
+   {
+    "q": "A see-saw has a child of 20 kg at one end and a child of 30 kg at the other. Where should the pivot be?",
+    "think": "Closer to the heavier child, dividing the plank in the ratio 3 : 2 measured from the lighter child's end. The pivot sits at a weighted average of the two ends, each end counted according to the mass sitting on it. The section formula is the same weighted average, so the same arithmetic balances see-saws and locates points."
+   }
+  ],
+  "your_question": "Write one question about dividing a line segment that this lesson made you wonder about."
+ }
+]

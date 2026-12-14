@@ -1,0 +1,756 @@
+[
+ {
+  "concept_id": "MATH-C10CH01-002",
+  "version": 2,
+  "status": "draft",
+  "source": {
+   "span": "this factorisation is unique, apart from the order in which the prime factors occur.",
+   "where": "NCERT Mathematics, Class X, Chapter 1 Real Numbers, Theorem 1.1",
+   "file": "jemh101"
+  },
+  "covers": [
+   "S1.1",
+   "S1.2",
+   "T1.1"
+  ],
+  "imagine": "Imagine every whole number bigger than 1 is built from bricks, and the only bricks that exist are the primes: 2, 3, 5, 7, 11 and so on. You are handed the number 360 and asked to take it apart. Your friend takes it apart too, but starts by splitting it in a completely different way.",
+  "predict": {
+   "q": "You split 360 as 36 × 10 and keep going. Your friend starts with 8 × 45. When both of you are down to primes only, what will you find?",
+   "options": [
+    "Exactly the same primes, each the same number of times",
+    "The same primes, but different numbers of each",
+    "Different primes, because we started differently",
+    "It depends on who is more careful"
+   ],
+   "answer": 0,
+   "reveal": "Both routes end at 2 × 2 × 2 × 3 × 3 × 5. However you start, a number comes apart into one fixed set of prime bricks. That fact is the Fundamental Theorem of Arithmetic."
+  },
+  "explain": [
+   {
+    "say": "A prime has exactly two factors, 1 and itself, so it cannot be split any further. A composite number can be split.",
+    "why": "That is why primes are the bricks: you can keep breaking a composite number, but the breaking has to stop when every piece is prime."
+   },
+   {
+    "say": "Split any composite number, then split the pieces, until only primes are left. 360 = 36 × 10 = (4 × 9) × (2 × 5) = 2 × 2 × 3 × 3 × 2 × 5."
+   },
+   {
+    "say": "Collect equal primes as powers: 360 = 2³ × 3² × 5. This is the prime factorisation of 360.",
+    "why": "Writing powers makes two factorisations easy to compare: you only have to compare the exponents."
+   },
+   {
+    "say": "The theorem makes two promises. First, a factorisation into primes always exists. Second, it is unique: apart from the order of the factors, there is only one.",
+    "why": "The second promise is the surprising one. Nothing about multiplication makes it obvious that two different routes could never end at different primes."
+   },
+   {
+    "say": "Because the factorisation is unique, it works like a fingerprint. If 5 is not in the prime factorisation of a number, then 5 does not divide that number, however large the number is."
+   }
+  ],
+  "figure": {
+   "widget": "prime_factors",
+   "variant": "single",
+   "initial": {
+    "m": 360
+   },
+   "task": "Find a number below 500 whose prime factorisation uses four different primes."
+  },
+  "example": {
+   "ref": "E1",
+   "problem": "Consider the numbers 4ⁿ, where n is a natural number. Is there any value of n for which 4ⁿ ends with the digit 0?",
+   "steps": [
+    "A number that ends in 0 is divisible by 10, so it is divisible by 5. The prime 5 would have to appear in its prime factorisation.",
+    "4ⁿ = (2²)ⁿ = 2²ⁿ, so the only prime in the factorisation of 4ⁿ is 2.",
+    "The factorisation is unique, so no other prime can turn up. 5 is not there.",
+    "So there is no natural number n for which 4ⁿ ends with the digit 0."
+   ]
+  },
+  "more_examples": [
+   {
+    "title": "The factor tree in your textbook",
+    "problem": "Factorise 32760 with a factor tree: keep splitting off the smallest prime you can until only primes are left.",
+    "steps": [
+     "32760 = 2 × 16380",
+     "16380 = 2 × 8190, and 8190 = 2 × 4095. No more 2s: 4095 is odd.",
+     "4095 = 3 × 1365, and 1365 = 3 × 455.",
+     "455 = 5 × 91, and 91 = 7 × 13. Both 7 and 13 are prime, so the tree stops.",
+     "Read off the ends of the branches: 32760 = 2 × 2 × 2 × 3 × 3 × 5 × 7 × 13.",
+     "As powers of primes: 32760 = 2³ × 3² × 5 × 7 × 13."
+    ]
+   },
+   {
+    "title": "A much larger number",
+    "problem": "Your textbook also factorises 123456789. What does it come apart into?",
+    "steps": [
+     "The digits add up to 45, which is divisible by 9, so 9 = 3² divides the number.",
+     "123456789 ÷ 9 = 13717421.",
+     "13717421 = 3803 × 3607.",
+     "So 123456789 = 3² × 3803 × 3607. As the textbook says, you still have to check that 3803 and 3607 are primes. They are.",
+     "Small numbers and huge ones behave the same way. That is what leads to the guess that every composite number is a product of powers of primes."
+    ]
+   }
+  ],
+  "checks": [
+   {
+    "q": "Which of these is the prime factorisation of 84?",
+    "options": [
+     "4 × 21",
+     "2 × 6 × 7",
+     "2 × 2 × 3 × 7",
+     "2 × 3 × 14"
+    ],
+    "answer": 2,
+    "why": [
+     "4 and 21 are not prime, so the splitting is not finished.",
+     "6 is not prime: it still splits into 2 × 3.",
+     "Right: 2 × 2 × 3 × 7 = 84 and every factor is prime.",
+     "14 is not prime: it still splits into 2 × 7."
+    ]
+   },
+   {
+    "q": "A number has the prime factorisation 2³ × 7². Which statement must be true?",
+    "options": [
+     "It is divisible by 14",
+     "It is divisible by 3",
+     "It is divisible by 5",
+     "It is a prime number"
+    ],
+    "answer": 0,
+    "why": [
+     "Right: it contains at least one 2 and one 7, so 2 × 7 = 14 divides it.",
+     "3 is not one of its prime factors, so 3 cannot divide it.",
+     "5 is not one of its prime factors, so 5 cannot divide it.",
+     "It has factors other than 1 and itself, so it is composite."
+    ]
+   },
+   {
+    "q": "Why is 1 not counted as a prime?",
+    "options": [
+     "Because it is too small",
+     "Because it is odd",
+     "Because it has no factors",
+     "Because then factorisations would stop being unique"
+    ],
+    "answer": 3,
+    "why": [
+     "Size is not the reason: 2 is small and it is prime.",
+     "Being odd is not the reason: 3, 5 and 7 are odd primes.",
+     "1 does have a factor: itself. The point is that it has only one factor, not two.",
+     "Right: if 1 were prime, 6 = 2 × 3 = 1 × 2 × 3 = 1 × 1 × 2 × 3, and uniqueness would be lost."
+    ]
+   }
+  ],
+  "mistake": "Stopping too early. 2 × 6 × 7 multiplies to 84, but it is not a prime factorisation, because 6 can still be split. Check every factor: if any of them is composite, keep going.",
+  "practice": [
+   {
+    "ref": "X1.1.1",
+    "part": "(i)",
+    "stem": "Express each number as a product of its prime factors.",
+    "q": "140",
+    "answer": "140 = 2² × 5 × 7",
+    "steps": [
+     "140 = 2 × 70 = 2 × 2 × 35 = 2 × 2 × 5 × 7."
+    ]
+   },
+   {
+    "ref": "X1.1.1",
+    "part": "(ii)",
+    "q": "156",
+    "answer": "156 = 2² × 3 × 13",
+    "steps": [
+     "156 = 2 × 78 = 2 × 2 × 39 = 2 × 2 × 3 × 13."
+    ]
+   },
+   {
+    "ref": "X1.1.1",
+    "part": "(iii)",
+    "q": "3825",
+    "answer": "3825 = 3² × 5² × 17",
+    "steps": [
+     "3825 = 3 × 1275 = 3 × 3 × 425.",
+     "425 = 5 × 85 = 5 × 5 × 17."
+    ]
+   },
+   {
+    "ref": "X1.1.1",
+    "part": "(iv)",
+    "q": "5005",
+    "answer": "5005 = 5 × 7 × 11 × 13",
+    "steps": [
+     "5005 = 5 × 1001.",
+     "1001 = 7 × 143 = 7 × 11 × 13."
+    ]
+   },
+   {
+    "ref": "X1.1.1",
+    "part": "(v)",
+    "q": "7429",
+    "answer": "7429 = 17 × 19 × 23",
+    "steps": [
+     "No small prime (2, 3, 5, 7, 11, 13) divides 7429. Try 17: 7429 = 17 × 437.",
+     "437 = 19 × 23, and both are prime."
+    ]
+   },
+   {
+    "ref": "X1.1.5",
+    "q": "Check whether 6ⁿ can end with the digit 0 for any natural number n.",
+    "answer": "No. 6ⁿ never ends with the digit 0.",
+    "steps": [
+     "A number that ends in 0 is divisible by 10, so it is divisible by both 2 and 5.",
+     "6ⁿ = (2 × 3)ⁿ = 2ⁿ × 3ⁿ, so the only primes in its factorisation are 2 and 3.",
+     "The factorisation is unique, so 5 cannot appear. So 5 does not divide 6ⁿ."
+    ]
+   },
+   {
+    "ref": "X1.1.6",
+    "q": "Explain why 7 × 11 × 13 + 13 and 7 × 6 × 5 × 4 × 3 × 2 × 1 + 5 are composite numbers.",
+    "answer": "Each one can be written as a product of two numbers bigger than 1, so each has factors other than 1 and itself.",
+    "steps": [
+     "7 × 11 × 13 + 13 = 13 × (7 × 11 + 1) = 13 × 78. It is divisible by 13 and by 78, so it is composite. (78 = 2 × 3 × 13, so the number is 2 × 3 × 13².)",
+     "7 × 6 × 5 × 4 × 3 × 2 × 1 + 5 = 5 × (7 × 6 × 4 × 3 × 2 × 1 + 1) = 5 × 1009. It is divisible by 5 and by 1009, so it is composite."
+    ]
+   }
+  ],
+  "notes": [
+   {
+    "title": "How the chapter opens",
+    "text": "The introduction names two properties of positive integers. Euclid's division algorithm is about divisibility: any positive integer a can be divided by a positive integer b so that the remainder r is smaller than b. This is ordinary long division, and its main use is to compute the HCF of two numbers. The Fundamental Theorem of Arithmetic is about multiplication: every composite number is a product of primes in one way only. The introduction says the theorem has two main uses: proving that numbers such as √2, √3 and √5 are irrational, and telling from the prime factorisation of the denominator q whether the decimal expansion of p/q stops or repeats. This edition of the chapter goes on to develop the theorem, HCF and LCM, and the irrationality proofs."
+   },
+   {
+    "title": "Building numbers out of primes",
+    "text": "In earlier classes you saw that any natural number can be written as a product of its prime factors: for instance 2 = 2, 4 = 2 × 2, 253 = 11 × 23. Before stating the theorem, the textbook goes the other way round. Take a few primes, say 2, 3, 7, 11 and 23, and multiply some or all of them, repeating any as often as you like. It lists a few: 7 × 11 × 23 = 1771; 3 × 7 × 11 × 23 = 5313; 2 × 3 × 7 × 11 × 23 = 10626; 2³ × 3 × 7³ = 8232; 2² × 3 × 7 × 11 × 23 = 21252. You can make infinitely many numbers this way. There are infinitely many primes, so combining all of them in all possible ways gives an infinite collection: all the primes and every possible product of primes. The question the textbook asks is whether this produces every composite number, or whether some composite number is not a product of powers of primes. The theorem answers it: none is left out."
+   },
+   {
+    "title": "Who proved it",
+    "text": "A version of the theorem was probably first recorded as Proposition 14 of Book IX of Euclid's Elements. The first correct proof was given by Carl Friedrich Gauss (1777 to 1855) in his book Disquisitiones Arithmeticae. Gauss is often called the Prince of Mathematicians and is counted, with Archimedes and Newton, among the three greatest mathematicians of all time. He made fundamental contributions to both mathematics and science."
+   },
+   {
+    "title": "Writing a factorisation in a fixed order",
+    "text": "The theorem says there is one and only one way to write a composite number as a product of primes, as long as we do not care about the order: 2 × 3 × 5 × 7 counts as the same as 3 × 5 × 7 × 2. Another way to state it: the prime factorisation of a natural number is unique, except for the order of its factors. In general a composite number x is written as x = p₁p₂...pₙ with the primes in ascending order, p₁ ≤ p₂ ≤ ... ≤ pₙ, and equal primes are then combined into powers, as in 32760 = 2³ × 3² × 5 × 7 × 13. Once the order is fixed as ascending, the way the number is written is unique."
+   }
+  ],
+  "what_if": [
+   {
+    "q": "What if we allowed 1 to be a prime?",
+    "think": "Then you could put in as many 1s as you like, and one number would have endlessly many factorisations. Mathematicians leave 1 out precisely to keep the theorem true."
+   },
+   {
+    "q": "Is there a largest prime, or do the bricks go on for ever?",
+    "think": "They go on for ever. Euclid showed this more than two thousand years ago: multiply all the primes you know and add 1. None of your primes divides the result, so there must be a prime you did not have."
+   },
+   {
+    "q": "Multiplying two large primes is easy. Why is undoing it hard?",
+    "think": "Nobody knows a fast way to find the two primes when only their product is given and the primes are hundreds of digits long. A lot of the secret-keeping on the internet rests on exactly this gap."
+   }
+  ],
+  "your_question": "Write one question about primes or factors that this lesson has left you wondering about."
+ },
+ {
+  "concept_id": "MATH-C10CH01-003",
+  "version": 2,
+  "status": "draft",
+  "source": {
+   "span": "If p divides a², then p divides a, where a is a positive integer.",
+   "where": "NCERT Mathematics, Class X, Chapter 1 Real Numbers, Theorem 1.2",
+   "file": "jemh101"
+  },
+  "covers": [
+   "S1.3",
+   "T1.2",
+   "T1.3",
+   "S1.4"
+  ],
+  "imagine": "Draw a square whose sides are exactly 1 unit long and stretch a thread along its diagonal. The thread has a definite length: you can hold it in your hand. Now try to measure it with a ruler whose marks are fractions of a unit, as fine as you like: tenths, thousandths, millionths.",
+  "predict": {
+   "q": "If the fraction marks are made fine enough, will one of them land exactly on the end of the thread?",
+   "options": [
+    "Yes, if the marks are fine enough",
+    "No, never, however fine the marks are",
+    "Yes, at 1.5",
+    "Only if the square is drawn perfectly"
+   ],
+   "answer": 1,
+   "reveal": "No mark ever lands on it. The diagonal is √2 units long, and √2 cannot be written as any fraction. The length is perfectly real, but it is not a ratio of whole numbers. Numbers like this are called irrational."
+  },
+  "explain": [
+   {
+    "say": "A rational number can be written as p/q, where p and q are integers and q is not 0. An irrational number is a real number that cannot be written this way.",
+    "why": "The decimal form tells the same story: the decimals of a rational number stop or repeat; the decimals of an irrational number do neither."
+   },
+   {
+    "say": "You cannot test every fraction one by one, because there are endlessly many. So the proof uses a different idea: suppose √2 were a fraction, and show that this leads to something impossible.",
+    "why": "This is called proof by contradiction. If an assumption forces an impossible conclusion, the assumption must be false."
+   },
+   {
+    "say": "Suppose √2 = a/b, where a and b are whole numbers with no common factor other than 1. Every fraction can be reduced to this form."
+   },
+   {
+    "say": "Square both sides: 2 = a²/b², so a² = 2b². That means 2 divides a². By the theorem in your textbook, 2 then divides a. So write a = 2c.",
+    "why": "This is the step that needs the textbook's theorem: if a prime divides a², it divides a. It rests on unique prime factorisation: the primes in a² are just the primes in a, each written twice."
+   },
+   {
+    "say": "Put a = 2c into a² = 2b²: 4c² = 2b², so b² = 2c². Now 2 divides b², so 2 divides b as well."
+   },
+   {
+    "say": "So 2 divides both a and b. But a and b were chosen with no common factor. That is a contradiction, so the assumption was wrong: √2 is not a fraction. It is irrational.",
+    "why": "Nothing in the argument was special to 2 except that it is prime. The same steps prove that √3, √5 and √p for every prime p are irrational."
+   }
+  ],
+  "figure": {
+   "widget": "root_explorer",
+   "initial": {
+    "n": 2
+   },
+   "task": "For n = 2, look at the squares of 1.4, 1.41, 1.414 and so on. Do they ever reach exactly 2? Then find the values of n where the answer changes."
+  },
+  "example": {
+   "problem": "Show that 5 − √3 is irrational.",
+   "steps": [
+    "Suppose 5 − √3 is rational. Then 5 − √3 = a/b for some integers a and b, with b not 0.",
+    "Rearrange: √3 = 5 − a/b = (5b − a)/b.",
+    "5b − a and b are integers, so the right side is a rational number.",
+    "That would make √3 rational. But √3 is irrational.",
+    "This is a contradiction, so 5 − √3 is irrational."
+   ],
+   "ref": "E6"
+  },
+  "more_examples": [
+   {
+    "title": "Proof of Theorem 1.2 (your textbook marks this proof as not from the examination point of view)",
+    "problem": "Let p be a prime number. Show that if p divides a², then p divides a, where a is a positive integer.",
+    "steps": [
+     "Write the prime factorisation of a: a = p₁p₂...pₙ, where p₁, p₂, ..., pₙ are primes, not necessarily all different.",
+     "Then a² = (p₁p₂...pₙ)(p₁p₂...pₙ) = p₁²p₂²...pₙ².",
+     "We are given that p divides a². By the Fundamental Theorem of Arithmetic, p must be one of the prime factors of a².",
+     "By the uniqueness part of the theorem, the only prime factors of a² are p₁, p₂, ..., pₙ. So p is one of p₁, p₂, ..., pₙ.",
+     "But a = p₁p₂...pₙ. So p divides a."
+    ]
+   },
+   {
+    "ref": "E5",
+    "problem": "Prove that √3 is irrational.",
+    "steps": [
+     "Suppose, to the contrary, that √3 is rational. Then √3 = a/b for some integers a and b, with b not 0.",
+     "If a and b have a common factor other than 1, divide it out. So we may take a and b to be coprime.",
+     "Then b√3 = a. Squaring both sides and rearranging: 3b² = a².",
+     "So a² is divisible by 3, and by Theorem 1.2, a is divisible by 3. Write a = 3c for some integer c.",
+     "Substitute: 3b² = 9c², that is, b² = 3c².",
+     "So b² is divisible by 3, and by Theorem 1.2 again (with p = 3), b is divisible by 3.",
+     "Then a and b have at least 3 as a common factor. This contradicts the fact that a and b are coprime.",
+     "The contradiction came from assuming that √3 is rational. So √3 is irrational."
+    ]
+   },
+   {
+    "ref": "E7",
+    "problem": "Show that 3√2 is irrational.",
+    "steps": [
+     "Suppose, to the contrary, that 3√2 is rational. Then 3√2 = a/b for some coprime integers a and b, with b not 0.",
+     "Rearrange: √2 = a/(3b).",
+     "3, a and b are integers, so a/(3b) is rational. That would make √2 rational.",
+     "But √2 is irrational. This is a contradiction.",
+     "So 3√2 is irrational."
+    ]
+   }
+  ],
+  "checks": [
+   {
+    "q": "Which of these numbers is irrational?",
+    "options": [
+     "√49",
+     "√7",
+     "0.25",
+     "22/7"
+    ],
+    "answer": 1,
+    "why": [
+     "√49 = 7, a whole number, so it is rational.",
+     "Right: 7 is prime, so √7 is irrational.",
+     "0.25 = 1/4, a fraction, so it is rational.",
+     "22/7 is a fraction, so it is rational. It is only an approximation to π, not π itself."
+    ]
+   },
+   {
+    "q": "In the proof, why do we insist that a and b have no common factor?",
+    "options": [
+     "Because the contradiction is that they turn out to have one",
+     "To make the numbers smaller",
+     "Because fractions must always be in lowest terms",
+     "It is not needed"
+    ],
+    "answer": 0,
+    "why": [
+     "Right: the proof ends by showing that 2 divides both a and b, which clashes with this choice.",
+     "Smaller numbers are not the point.",
+     "Fractions need not be in lowest terms in general. We choose this form so that a contradiction can appear.",
+     "Without it there is nothing for the conclusion to contradict."
+    ]
+   },
+   {
+    "q": "A student says: √4 is irrational, because the same proof works with 4 in place of 2. Where does the proof break?",
+    "options": [
+     "At squaring both sides",
+     "At writing √4 as a/b",
+     "At the step: if 4 divides a², then 4 divides a",
+     "It does not break"
+    ],
+    "answer": 2,
+    "why": [
+     "Squaring both sides is always allowed.",
+     "Writing the number as a/b is only the assumption being tested.",
+     "Right: 4 divides 2² = 4, but 4 does not divide 2. The theorem needs a prime, and 4 is not prime.",
+     "It must break somewhere: √4 = 2 is plainly rational."
+    ]
+   }
+  ],
+  "mistake": "Writing √2 = 1.414 and stopping there. 1.414 is a rational number close to √2, and 1.414² = 1.999396, not 2. Any decimal that stops is only an approximation to an irrational number.",
+  "practice": [
+   {
+    "ref": "X1.2.1",
+    "q": "Prove that √5 is irrational.",
+    "answer": "Assume √5 = a/b with a and b coprime, and show that 5 would then divide both a and b.",
+    "steps": [
+     "Suppose √5 is rational: √5 = a/b, where a and b are coprime integers and b is not 0.",
+     "Then b√5 = a. Squaring: 5b² = a². So 5 divides a², and by Theorem 1.2, 5 divides a.",
+     "Write a = 5c. Then 5b² = 25c², so b² = 5c². So 5 divides b², and therefore 5 divides b.",
+     "So a and b have 5 as a common factor, which contradicts the fact that they are coprime.",
+     "The assumption was wrong. √5 is irrational."
+    ]
+   },
+   {
+    "ref": "X1.2.2",
+    "q": "Prove that 3 + 2√5 is irrational.",
+    "answer": "Assume it is rational and solve for √5: this would make √5 rational, which it is not.",
+    "steps": [
+     "Suppose 3 + 2√5 is rational: 3 + 2√5 = a/b, where a and b are coprime integers and b is not 0.",
+     "Rearrange: 2√5 = a/b − 3, so √5 = (a − 3b)/(2b).",
+     "a − 3b and 2b are integers, so the right side is rational. That would make √5 rational.",
+     "But √5 is irrational (Question 1). This is a contradiction, so 3 + 2√5 is irrational."
+    ]
+   },
+   {
+    "ref": "X1.2.3",
+    "part": "(i)",
+    "stem": "Prove that each of these is irrational.",
+    "q": "1/√2",
+    "answer": "If 1/√2 were a/b, then √2 would be b/a, a rational number.",
+    "steps": [
+     "Suppose 1/√2 = a/b, where a and b are coprime integers and b is not 0. The number is not 0, so a is not 0 either.",
+     "Turn both sides upside down: √2 = b/a, which is rational.",
+     "But √2 is irrational. This is a contradiction, so 1/√2 is irrational."
+    ]
+   },
+   {
+    "ref": "X1.2.3",
+    "part": "(ii)",
+    "q": "7√5",
+    "answer": "If 7√5 were a/b, then √5 would be a/(7b), a rational number.",
+    "steps": [
+     "Suppose 7√5 = a/b, where a and b are coprime integers and b is not 0.",
+     "Then √5 = a/(7b). Since 7, a and b are integers, a/(7b) is rational.",
+     "But √5 is irrational. This is a contradiction, so 7√5 is irrational."
+    ]
+   },
+   {
+    "ref": "X1.2.3",
+    "part": "(iii)",
+    "q": "6 + √2",
+    "answer": "If 6 + √2 were a/b, then √2 would be (a − 6b)/b, a rational number.",
+    "steps": [
+     "Suppose 6 + √2 = a/b, where a and b are coprime integers and b is not 0.",
+     "Then √2 = a/b − 6 = (a − 6b)/b. Since a − 6b and b are integers, this is rational.",
+     "But √2 is irrational. This is a contradiction, so 6 + √2 is irrational."
+    ]
+   }
+  ],
+  "notes": [
+   {
+    "title": "Where this section starts",
+    "text": "In Class IX you met irrational numbers, saw that rationals and irrationals together make up the real numbers, and learnt to locate irrationals on the number line. What Class IX did not do was prove that those numbers are irrational. This section proves it for √2, √3 and √5, and the same argument works for √p whenever p is a prime. One of the tools is the Fundamental Theorem of Arithmetic."
+   },
+   {
+    "title": "Irrational numbers you already know",
+    "text": "A number s is called irrational if it cannot be written in the form p/q, where p and q are integers and q is not 0. Examples you have met before include √2, √3, √15, π and the decimal 0.10110111011110..., which never ends and never settles into a repeating block."
+   },
+   {
+    "title": "The method has a name",
+    "text": "The proofs in this section use a technique called proof by contradiction: assume the opposite of what you want to prove, and show that this leads to something impossible. Your textbook discusses the technique in more detail in its Appendix 1."
+   },
+   {
+    "title": "Facts carried over from Class IX",
+    "text": "Class IX stated two facts without proof. One: the sum or difference of a rational number and an irrational number is irrational. Two: the product and the quotient of a non-zero rational number and an irrational number are irrational. This chapter proves particular cases of them: 5 − √3 (a difference) and 3√2 (a product)."
+   },
+   {
+    "title": "Chapter summary",
+    "text": "The chapter lists three points. 1. The Fundamental Theorem of Arithmetic: every composite number can be factorised as a product of primes, and the factorisation is unique apart from the order of the prime factors. 2. If p is a prime and p divides a², then p divides a, where a is a positive integer. 3. How to prove that √2 and √3 are irrational."
+   }
+  ],
+  "what_if": [
+   {
+    "q": "If you add two irrational numbers, is the answer always irrational?",
+    "think": "No. √2 + (−√2) = 0, which is rational. But a rational number plus an irrational number is always irrational: you can test it the way the worked example does."
+   },
+   {
+    "q": "Are there more rational numbers or more irrational numbers?",
+    "think": "Both are endless, but in a precise sense there are far more irrationals. If you could pick a point on the number line at random, it would almost certainly be irrational."
+   },
+   {
+    "q": "If no fraction ruler can measure √2 exactly, how can a line of that length exist?",
+    "think": "Measuring is something we do with marks; a length does not depend on our marks. The diagonal is there whether or not any fraction names it. The Greek mathematicians who first found this were deeply troubled by it."
+   }
+  ],
+  "your_question": "Write one question about numbers that are not fractions that you would like answered."
+ },
+ {
+  "concept_id": "MATH-C10CH01-004",
+  "version": 2,
+  "status": "draft",
+  "source": {
+   "span": "Product of the smallest power of each common prime factor in the numbers.",
+   "where": "NCERT Mathematics, Class X, Chapter 1 Real Numbers, Section 1.2",
+   "file": "jemh101"
+  },
+  "covers": [
+   "S1.2",
+   "R1",
+   "N1"
+  ],
+  "imagine": "Two lighthouse lamps start flashing at the same moment. One flashes every 12 seconds, the other every 18 seconds. Somewhere out at sea, a sailor is waiting for the instant when both flash together again.",
+  "predict": {
+   "q": "After the start, when do the two lamps next flash together?",
+   "options": [
+    "After 6 seconds",
+    "After 30 seconds",
+    "After 216 seconds",
+    "After 36 seconds"
+   ],
+   "answer": 3,
+   "reveal": "After 36 seconds: the smallest number that both 12 and 18 divide, their LCM. They also flash together at 216 seconds (12 × 18), but that is not the first time. The 6 in the options is their HCF: the largest number that divides both."
+  },
+  "explain": [
+   {
+    "say": "Write each number as a product of prime powers: 12 = 2² × 3 and 18 = 2 × 3²."
+   },
+   {
+    "say": "HCF: take only the primes that both numbers share, each with its smallest power. Here that is 2¹ × 3¹ = 6.",
+    "why": "A common factor can use only what both numbers contain. One number has 2², the other has 2¹, so only one 2 is guaranteed in both."
+   },
+   {
+    "say": "LCM: take every prime that appears in either number, each with its greatest power. Here that is 2² × 3² = 36.",
+    "why": "A common multiple must contain everything each number needs. To be a multiple of 12 it needs 2²; to be a multiple of 18 it needs 3²."
+   },
+   {
+    "say": "Check: HCF × LCM = 6 × 36 = 216, and 12 × 18 = 216. For any two positive integers, HCF × LCM equals the product of the two numbers.",
+    "why": "For each prime, the smaller power went to the HCF and the larger power to the LCM. Between them they hold exactly the powers of both numbers."
+   },
+   {
+    "say": "This gives a shortcut: once you know the HCF of two numbers, LCM = (product of the two numbers) ÷ HCF."
+   }
+  ],
+  "figure": {
+   "widget": "prime_factors",
+   "initial": {
+    "m": 12,
+    "n": 18
+   },
+   "task": "Find two numbers whose HCF is 1. What is their LCM then?"
+  },
+  "example": {
+   "ref": "E3",
+   "problem": "Find the HCF of 96 and 404 by the prime factorisation method. Hence, find their LCM.",
+   "steps": [
+    "96 = 2⁵ × 3.",
+    "404 = 2² × 101.",
+    "HCF: the only common prime is 2, and its smallest power is 2² = 4.",
+    "Hence: for two numbers, HCF × LCM = product, so LCM = (96 × 404) ÷ 4 = 38784 ÷ 4 = 9696.",
+    "Check with the primes: every prime with its greatest power gives 2⁵ × 3 × 101 = 9696."
+   ]
+  },
+  "more_examples": [
+   {
+    "ref": "E2",
+    "problem": "Find the LCM and HCF of 6 and 20 by the prime factorisation method.",
+    "steps": [
+     "6 = 2¹ × 3¹ and 20 = 2 × 2 × 5 = 2² × 5¹.",
+     "HCF: the only common prime is 2, and its smallest power is 2¹. So HCF(6, 20) = 2.",
+     "LCM: every prime that appears, each with its greatest power: 2² × 3¹ × 5¹ = 60. So LCM(6, 20) = 60.",
+     "Notice: HCF × LCM = 2 × 60 = 120, and 6 × 20 = 120. For any two positive integers a and b, HCF(a, b) × LCM(a, b) = a × b."
+    ]
+   },
+   {
+    "ref": "E4",
+    "problem": "Find the HCF and LCM of 6, 72 and 120, using the prime factorisation method.",
+    "steps": [
+     "6 = 2 × 3, 72 = 2³ × 3², 120 = 2³ × 3 × 5.",
+     "The common primes are 2 and 3. Their smallest powers are 2¹ and 3¹. So HCF(6, 72, 120) = 2 × 3 = 6.",
+     "The primes involved are 2, 3 and 5. Their greatest powers are 2³, 3² and 5¹.",
+     "So LCM(6, 72, 120) = 2³ × 3² × 5 = 360."
+    ]
+   }
+  ],
+  "checks": [
+   {
+    "q": "18 = 2 × 3² and 30 = 2 × 3 × 5. What is HCF(18, 30)?",
+    "options": [
+     "2",
+     "18",
+     "6",
+     "90"
+    ],
+    "answer": 2,
+    "why": [
+     "2 is a common factor, but not the highest: 3 is shared as well.",
+     "18 does not divide 30, so it cannot be a common factor.",
+     "Right: the shared primes are 2 and 3, each to the power 1, and 2 × 3 = 6.",
+     "90 is the LCM: it uses every prime with its greatest power."
+    ]
+   },
+   {
+    "q": "Two numbers have HCF 9 and product 1620. What is their LCM?",
+    "options": [
+     "20",
+     "14580",
+     "1611",
+     "180"
+    ],
+    "answer": 3,
+    "why": [
+     "Check the division again: 1620 ÷ 9 = 180.",
+     "That multiplies by the HCF. It should be divided.",
+     "Subtracting is not the relationship: HCF × LCM = product.",
+     "Right: LCM = product ÷ HCF = 1620 ÷ 9 = 180."
+    ]
+   },
+   {
+    "q": "Does HCF × LCM = product of the numbers also hold for three numbers?",
+    "options": [
+     "No, not in general",
+     "Yes, always",
+     "Only when all three are prime",
+     "Only for even numbers"
+    ],
+    "answer": 0,
+    "why": [
+     "Right. Your textbook points this out too: the rule is for two numbers.",
+     "Try 2, 4 and 8: the HCF is 2 and the LCM is 8, so 2 × 8 = 16, but the product is 64.",
+     "It does hold for three different primes, but not only for them, and it fails for most other triples.",
+     "Being even has nothing to do with it: 2, 4 and 8 are all even and it fails."
+    ]
+   }
+  ],
+  "mistake": "Mixing up the two rules. For the HCF take only the common primes, with the smallest powers. For the LCM take all the primes, with the greatest powers. A quick check: the HCF can never be bigger than the smaller number, and the LCM can never be smaller than the bigger number.",
+  "practice": [
+   {
+    "ref": "X1.1.2",
+    "part": "(i)",
+    "stem": "Find the LCM and HCF of each pair, and verify that LCM × HCF = product of the two numbers.",
+    "q": "26 and 91",
+    "answer": "HCF = 13, LCM = 182",
+    "steps": [
+     "26 = 2 × 13 and 91 = 7 × 13.",
+     "HCF = 13. LCM = 2 × 7 × 13 = 182.",
+     "Check: 13 × 182 = 2366 and 26 × 91 = 2366."
+    ]
+   },
+   {
+    "ref": "X1.1.2",
+    "part": "(ii)",
+    "q": "510 and 92",
+    "answer": "HCF = 2, LCM = 23460",
+    "steps": [
+     "510 = 2 × 3 × 5 × 17 and 92 = 2² × 23.",
+     "HCF = 2. LCM = 2² × 3 × 5 × 17 × 23 = 23460.",
+     "Check: 2 × 23460 = 46920 and 510 × 92 = 46920."
+    ]
+   },
+   {
+    "ref": "X1.1.2",
+    "part": "(iii)",
+    "q": "336 and 54",
+    "answer": "HCF = 6, LCM = 3024",
+    "steps": [
+     "336 = 2⁴ × 3 × 7 and 54 = 2 × 3³.",
+     "HCF = 2 × 3 = 6. LCM = 2⁴ × 3³ × 7 = 3024.",
+     "Check: 6 × 3024 = 18144 and 336 × 54 = 18144."
+    ]
+   },
+   {
+    "ref": "X1.1.3",
+    "part": "(i)",
+    "stem": "Find the LCM and HCF by the prime factorisation method.",
+    "q": "12, 15 and 21",
+    "answer": "HCF = 3, LCM = 420",
+    "steps": [
+     "12 = 2² × 3, 15 = 3 × 5, 21 = 3 × 7.",
+     "The only common prime is 3, so HCF = 3.",
+     "LCM = 2² × 3 × 5 × 7 = 420."
+    ]
+   },
+   {
+    "ref": "X1.1.3",
+    "part": "(ii)",
+    "q": "17, 23 and 29",
+    "answer": "HCF = 1, LCM = 11339",
+    "steps": [
+     "All three are primes, so they share no prime factor: HCF = 1.",
+     "LCM = 17 × 23 × 29 = 11339."
+    ]
+   },
+   {
+    "ref": "X1.1.3",
+    "part": "(iii)",
+    "q": "8, 9 and 25",
+    "answer": "HCF = 1, LCM = 1800",
+    "steps": [
+     "8 = 2³, 9 = 3², 25 = 5². No prime is common, so HCF = 1.",
+     "LCM = 2³ × 3² × 5² = 1800."
+    ]
+   },
+   {
+    "ref": "X1.1.4",
+    "q": "Given that HCF(306, 657) = 9, find LCM(306, 657).",
+    "answer": "LCM = 22338",
+    "steps": [
+     "For two numbers, HCF × LCM = product of the numbers.",
+     "LCM = (306 × 657) ÷ 9 = 201042 ÷ 9 = 22338."
+    ]
+   },
+   {
+    "ref": "X1.1.7",
+    "q": "A circular path runs around a sports field. Sonia takes 18 minutes to drive one round and Ravi takes 12 minutes. They start at the same point, at the same time, in the same direction. After how many minutes will they meet again at the starting point?",
+    "answer": "After 36 minutes",
+    "steps": [
+     "Sonia is back at the start after every 18 minutes, Ravi after every 12 minutes. They are both there at a time that is a multiple of 18 and of 12. The first such time is the LCM.",
+     "18 = 2 × 3² and 12 = 2² × 3, so LCM = 2² × 3² = 36.",
+     "In 36 minutes Sonia completes 2 rounds and Ravi completes 3."
+    ]
+   }
+  ],
+  "notes": [
+   {
+    "title": "The method has a name",
+    "text": "Finding the HCF and LCM by writing each number as a product of primes is called the prime factorisation method. Your textbook points out that you were already using the Fundamental Theorem of Arithmetic when you did this in earlier classes, without realising it."
+   },
+   {
+    "title": "Remark: the product rule is for two numbers only",
+    "text": "For 6, 72 and 120 the HCF is 6 and the LCM is 360. Their product is 6 × 360 = 2160. But 6 × 72 × 120 = 51840. So the product of three numbers is not equal to the product of their HCF and LCM."
+   },
+   {
+    "title": "A note to the reader: what does hold for three numbers",
+    "text": "At the end of the chapter the textbook gives two results that are true for three positive integers p, q and r. LCM(p, q, r) = p × q × r × HCF(p, q, r) ÷ [HCF(p, q) × HCF(q, r) × HCF(p, r)]. HCF(p, q, r) = p × q × r × LCM(p, q, r) ÷ [LCM(p, q) × LCM(q, r) × LCM(p, r)]. Try the first with 6, 72 and 120: HCF(6, 72) = 6, HCF(72, 120) = 24, HCF(6, 120) = 6, so LCM = 51840 × 6 ÷ (6 × 24 × 6) = 360, as found before."
+   }
+  ],
+  "what_if": [
+   {
+    "q": "What if two numbers share no prime at all?",
+    "think": "Then their HCF is 1 and their LCM is simply their product. Such numbers are called co-prime. 8 and 15 are co-prime even though neither of them is prime."
+   },
+   {
+    "q": "Could the HCF and the LCM of two different numbers ever be equal?",
+    "think": "No. The HCF is at most the smaller number and the LCM is at least the larger one, so they can meet only if the two numbers are the same."
+   },
+   {
+    "q": "Where would anyone need an LCM outside a maths book?",
+    "think": "Whenever cycles of different lengths have to line up: traffic signals, the lighthouse lamps, the teeth of two gears, planets returning to the same positions."
+   }
+  ],
+  "your_question": "Write one question about factors, multiples or repeating cycles that you are curious about."
+ }
+]

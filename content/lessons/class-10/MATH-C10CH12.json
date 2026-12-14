@@ -1,0 +1,538 @@
+[
+ {
+  "concept_id": "MATH-C10CH12-001",
+  "version": 1,
+  "status": "draft",
+  "source": {
+   "span": "we first try to see, if we can break it down into smaller problems, we have earlier solved.",
+   "where": "NCERT Mathematics, Class X, Chapter 12 Surface Areas and Volumes, Section 12.2",
+   "file": "jemh112"
+  },
+  "covers": [
+   "S12.1",
+   "S12.2"
+  ],
+  "imagine": "You have an ice-cream cone made of cardboard and half of a hollow rubber ball of the same width. You glue the open rim of the half-ball onto the open mouth of the cone to make a toy with a round bottom. Then you sit down to paint the whole outside of the toy red.",
+  "predict": {
+   "q": "Before gluing, the cone's flat circular face and the half-ball's flat circular face could both be painted. After gluing, how much of those two flat faces will need paint?",
+   "options": [
+    "Both of them",
+    "Only one of them",
+    "Neither of them",
+    "Half of each"
+   ],
+   "answer": 2,
+   "reveal": "Neither. The two flat faces are pressed against each other inside the toy, where no brush can reach. Only the curved surface of the cone and the curved surface of the hemisphere are on the outside. So the surface area of the toy is CSA of the cone + CSA of the hemisphere. It is less than the two total surface areas added together. When solids are joined, some surface disappears."
+  },
+  "explain": [
+   {
+    "say": "Many everyday objects are combinations of the basic solids you met in Class IX: cuboid, cone, cylinder, sphere and hemisphere. A tanker truck's container is a cylinder with a hemisphere at each end. A test tube is a cylinder with a hemisphere at the bottom."
+   },
+   {
+    "say": "The strategy for any new solid: break it into basic solids whose formulas you already know. For the tanker: curved surface of one hemisphere + curved surface of the cylinder + curved surface of the other hemisphere.",
+    "why": "A new problem is easiest when it can be split into smaller problems that have already been solved."
+   },
+   {
+    "say": "The key question is always: which surfaces can you actually see or touch from outside? Only those are counted. A face where two solids are joined is hidden, so it is left out for both solids.",
+    "why": "Surface area measures the outside skin of the object. A face buried inside the object is not part of its skin."
+   },
+   {
+    "say": "The formulas you need. Cylinder: CSA = 2πrh. Cone: CSA = πrl, where the slant height is l = √(r² + h²). Sphere: 4πr². Hemisphere: CSA = 2πr². A flat circular face: πr². Cube of edge a: 6a².",
+    "why": "TSA stands for total surface area and CSA for curved surface area. In combined solids it is usually the curved surface areas that survive."
+   },
+   {
+    "say": "Sometimes part of a flat face stays visible. If a hemisphere of radius r sits on top of a cube, the top face of the cube loses a circle of area πr² but the rest of that face still shows. So surface area = 6a² − πr² + 2πr² = 6a² + πr².",
+    "why": "Take away what the hemisphere covers, then add the hemisphere's own curved surface."
+   },
+   {
+    "say": "If a solid is scooped out instead of added, the hollow has a surface too. A cylinder with a hemispherical hollow in one end has surface area 2πrh + 2πr²: the curved surface of the cylinder plus the curved surface of the hollow.",
+    "why": "The inside of the hollow can be touched and painted, so it counts."
+   }
+  ],
+  "figure": {
+   "widget": "solids",
+   "variant": "cylinder_cone",
+   "initial": {
+    "r": 3,
+    "h": 10,
+    "h2": 4
+   },
+   "task": "Which faces are hidden where the two solids join? Work out the outside surface on paper, then compare."
+  },
+  "example": {
+   "ref": "E1",
+   "problem": "Rasheed got a playing top (lattu) as his birthday present, which had no colour on it. He wanted to colour it with his crayons. The top is shaped like a cone surmounted by a hemisphere. The entire top is 5 cm in height and the diameter of the top is 3.5 cm. Find the area he has to colour. (Take π = 22/7.)",
+   "steps": [
+    "Area to colour = CSA of the hemisphere + CSA of the cone. The radius is r = 3.5/2 = 1.75 cm.",
+    "CSA of the hemisphere = 2πr² = 2 × (22/7) × 1.75 × 1.75 cm².",
+    "Height of the cone = height of the top − radius of the hemisphere = 5 − 1.75 = 3.25 cm.",
+    "Slant height l = √(r² + h²) = √(1.75² + 3.25²) = √13.625, which is about 3.7 cm.",
+    "CSA of the cone = πrl = (22/7) × 1.75 × 3.7 cm².",
+    "Total = (22/7) × 1.75 × (3.5 + 3.7) = 5.5 × 7.2 = 39.6 cm² (approximately).",
+    "Note that this is not the sum of the total surface areas of the cone and the hemisphere."
+   ]
+  },
+  "more_examples": [
+   {
+    "ref": "E2",
+    "problem": "A decorative block is made of two solids, a cube and a hemisphere. The base of the block is a cube with edge 5 cm, and the hemisphere fixed on the top has a diameter of 4.2 cm. Find the total surface area of the block. (Take π = 22/7.)",
+    "steps": [
+     "Total surface area of the cube = 6 × 5 × 5 = 150 cm².",
+     "The part of the cube's top face under the hemisphere is hidden. So surface area of the block = TSA of the cube − base area of the hemisphere + CSA of the hemisphere.",
+     "= 150 − πr² + 2πr² = 150 + πr², with r = 2.1 cm.",
+     "πr² = (22/7) × 2.1 × 2.1 = 13.86 cm².",
+     "Surface area of the block = 150 + 13.86 = 163.86 cm²."
+    ]
+   },
+   {
+    "ref": "E3",
+    "problem": "A wooden toy rocket is in the shape of a cone mounted on a cylinder. The height of the entire rocket is 26 cm, while the height of the conical part is 6 cm. The base of the conical portion has a diameter of 5 cm, while the base diameter of the cylindrical portion is 3 cm. If the conical portion is to be painted orange and the cylindrical portion yellow, find the area of the rocket painted with each of these colours. (Take π = 3.14.)",
+    "steps": [
+     "Cone: r = 2.5 cm, h = 6 cm, so l = √(2.5² + 6²) = √42.25 = 6.5 cm. Cylinder: radius 1.5 cm, height 26 − 6 = 20 cm.",
+     "The base of the cone is wider than the cylinder, so a ring of the cone's base stays visible and has to be painted orange.",
+     "Orange area = CSA of the cone + base area of the cone − base area of the cylinder = π[(2.5 × 6.5) + 2.5² − 1.5²] = π × 20.25.",
+     "= 3.14 × 20.25 = 63.585 cm².",
+     "Yellow area = CSA of the cylinder + area of one base of the cylinder = 2π(1.5)(20) + π(1.5)² = π × 1.5 × (40 + 1.5).",
+     "= 4.71 × 41.5 = 195.465 cm²."
+    ]
+   },
+   {
+    "ref": "E4",
+    "problem": "Mayank made a bird-bath for his garden in the shape of a cylinder with a hemispherical depression at one end. The height of the cylinder is 1.45 m and its radius is 30 cm. Find the total surface area of the bird-bath. (Take π = 22/7.)",
+    "steps": [
+     "Let h = 145 cm be the height of the cylinder and r = 30 cm the common radius of the cylinder and the hemisphere.",
+     "Total surface area = CSA of the cylinder + CSA of the hemisphere = 2πrh + 2πr² = 2πr(h + r).",
+     "= 2 × (22/7) × 30 × (145 + 30) = 2 × (22/7) × 30 × 175 cm².",
+     "= 33000 cm² = 3.3 m²."
+    ]
+   }
+  ],
+  "checks": [
+   {
+    "q": "A solid is made of a cylinder with a hemisphere of the same radius fixed on each end. Which expression gives its total surface area?",
+    "options": [
+     "2πrh + 2πr²",
+     "2πrh + 2πr² + 4πr²",
+     "2πrh + 4πr²",
+     "πr²h + 4πr²"
+    ],
+    "answer": 2,
+    "why": [
+     "That has only one hemisphere.",
+     "The 2πr² in the middle counts the two flat ends of the cylinder, which are hidden under the hemispheres.",
+     "Right: the curved surface of the cylinder, 2πrh, plus two hemispherical surfaces of 2πr² each.",
+     "πr²h is the volume of the cylinder, not a surface area."
+    ]
+   },
+   {
+    "q": "A cone has base radius 3 cm and height 4 cm. What is its slant height?",
+    "options": [
+     "7 cm",
+     "5 cm",
+     "3.5 cm",
+     "25 cm"
+    ],
+    "answer": 1,
+    "why": [
+     "The radius and the height are not simply added. They are the two shorter sides of a right triangle.",
+     "Right: l = √(3² + 4²) = √25 = 5 cm.",
+     "That is the average of 3 and 4.",
+     "25 is l². Take the square root."
+    ]
+   },
+   {
+    "q": "A hemisphere of radius r is fixed on the top face of a cube of edge a (with 2r less than a). What is the surface area of the solid?",
+    "options": [
+     "6a² + 2πr²",
+     "5a² + 2πr²",
+     "6a² + 3πr²",
+     "6a² + πr²"
+    ],
+    "answer": 3,
+    "why": [
+     "The circle of the top face covered by the hemisphere, πr², has to be taken away.",
+     "The top face is not completely hidden. Only a circle of it is.",
+     "3πr² would be the whole surface of a solid hemisphere, but its flat face is glued down and hidden.",
+     "Right: 6a² − πr² (the covered circle) + 2πr² (the dome) = 6a² + πr²."
+    ]
+   }
+  ],
+  "mistake": "Adding the total surface areas of the separate solids. Joining two solids always hides the faces that touch. Before using any formula, list the surfaces you could actually paint, one by one, and add only those. Watch the units as well: if the height is in metres and the radius in centimetres, convert before multiplying.",
+  "practice": [
+   {
+    "ref": "X12.1.1",
+    "q": "2 cubes each of volume 64 cm³ are joined end to end. Find the surface area of the resulting cuboid.",
+    "answer": "160 cm²",
+    "steps": [
+     "Each cube has edge 4 cm, since 4³ = 64.",
+     "The cuboid measures 8 cm by 4 cm by 4 cm.",
+     "Surface area = 2(8 × 4 + 4 × 4 + 4 × 8) = 2 × 80 = 160 cm²."
+    ]
+   },
+   {
+    "ref": "X12.1.2",
+    "q": "A vessel is in the form of a hollow hemisphere mounted by a hollow cylinder. The diameter of the hemisphere is 14 cm and the total height of the vessel is 13 cm. Find the inner surface area of the vessel. (Take π = 22/7.)",
+    "answer": "572 cm²",
+    "steps": [
+     "Radius r = 7 cm. Height of the cylindrical part = 13 − 7 = 6 cm.",
+     "Inner surface = CSA of hemisphere + CSA of cylinder = 2πr² + 2πrh = 2πr(r + h).",
+     "= 2 × (22/7) × 7 × 13 = 572 cm²."
+    ]
+   },
+   {
+    "ref": "X12.1.3",
+    "q": "A toy is in the form of a cone of radius 3.5 cm mounted on a hemisphere of the same radius. The total height of the toy is 15.5 cm. Find the total surface area of the toy. (Take π = 22/7.)",
+    "answer": "214.5 cm²",
+    "steps": [
+     "Height of the cone = 15.5 − 3.5 = 12 cm. Slant height l = √(3.5² + 12²) = √156.25 = 12.5 cm.",
+     "Surface area = 2πr² + πrl = πr(2r + l) = (22/7) × 3.5 × (7 + 12.5).",
+     "= 11 × 19.5 = 214.5 cm²."
+    ]
+   },
+   {
+    "ref": "X12.1.4",
+    "q": "A cubical block of side 7 cm is surmounted by a hemisphere. What is the greatest diameter the hemisphere can have? Find the surface area of the solid. (Take π = 22/7.)",
+    "answer": "Greatest diameter 7 cm; surface area 332.5 cm²",
+    "steps": [
+     "The hemisphere must fit on a face 7 cm wide, so its greatest diameter is 7 cm and r = 3.5 cm.",
+     "Surface area = 6a² − πr² + 2πr² = 6 × 49 + πr².",
+     "= 294 + (22/7) × 3.5 × 3.5 = 294 + 38.5 = 332.5 cm²."
+    ]
+   },
+   {
+    "ref": "X12.1.5",
+    "q": "A hemispherical depression is cut out from one face of a cubical wooden block such that the diameter l of the hemisphere is equal to the edge of the cube. Determine the surface area of the remaining solid.",
+    "answer": "(l²/4)(π + 24)",
+    "steps": [
+     "Edge of the cube = l, radius of the hemisphere = l/2.",
+     "Surface area = 6l² − π(l/2)² (the circle removed) + 2π(l/2)² (the hollow) = 6l² + πl²/4.",
+     "= (l²/4)(24 + π)."
+    ]
+   },
+   {
+    "ref": "X12.1.6",
+    "q": "A medicine capsule is in the shape of a cylinder with two hemispheres stuck to each of its ends. The length of the entire capsule is 14 mm and the diameter of the capsule is 5 mm. Find its surface area. (Take π = 22/7.)",
+    "needs": "Fig. 12.10",
+    "answer": "220 mm²",
+    "steps": [
+     "r = 2.5 mm. Length of the cylindrical part = 14 − 2 × 2.5 = 9 mm.",
+     "Surface area = 2πrh + 2 × 2πr² = 2πr(h + 2r) = 2 × (22/7) × 2.5 × (9 + 5).",
+     "= 2 × (22/7) × 2.5 × 14 = 220 mm²."
+    ]
+   },
+   {
+    "ref": "X12.1.7",
+    "q": "A tent is in the shape of a cylinder surmounted by a conical top. If the height and diameter of the cylindrical part are 2.1 m and 4 m respectively, and the slant height of the top is 2.8 m, find the area of the canvas used for making the tent. Also, find the cost of the canvas of the tent at the rate of ₹500 per m². (The base of the tent is not covered with canvas. Take π = 22/7.)",
+    "answer": "44 m²; ₹22000",
+    "steps": [
+     "r = 2 m, h = 2.1 m, l = 2.8 m.",
+     "Canvas = CSA of cylinder + CSA of cone = 2πrh + πrl = πr(2h + l) = (22/7) × 2 × (4.2 + 2.8).",
+     "= (22/7) × 2 × 7 = 44 m².",
+     "Cost = 44 × 500 = ₹22000."
+    ]
+   },
+   {
+    "ref": "X12.1.8",
+    "q": "From a solid cylinder whose height is 2.4 cm and diameter 1.4 cm, a conical cavity of the same height and same diameter is hollowed out. Find the total surface area of the remaining solid to the nearest cm². (Take π = 22/7.)",
+    "answer": "18 cm²",
+    "steps": [
+     "r = 0.7 cm, h = 2.4 cm. Slant height of the cavity l = √(0.7² + 2.4²) = √6.25 = 2.5 cm.",
+     "Surface = CSA of the cylinder + the one remaining flat base + the inner surface of the conical cavity = 2πrh + πr² + πrl = πr(2h + r + l).",
+     "= (22/7) × 0.7 × (4.8 + 0.7 + 2.5) = 2.2 × 8 = 17.6 cm².",
+     "To the nearest cm²: 18 cm²."
+    ]
+   },
+   {
+    "ref": "X12.1.9",
+    "q": "A wooden article was made by scooping out a hemisphere from each end of a solid cylinder. If the height of the cylinder is 10 cm, and its base is of radius 3.5 cm, find the total surface area of the article. (Take π = 22/7.)",
+    "needs": "Fig. 12.11",
+    "answer": "374 cm²",
+    "steps": [
+     "Surface = CSA of the cylinder + inner surfaces of the two hemispherical hollows = 2πrh + 2 × 2πr² = 2πr(h + 2r).",
+     "= 2 × (22/7) × 3.5 × (10 + 7) = 22 × 17 = 374 cm²."
+    ]
+   }
+  ],
+  "notes": [
+   {
+    "title": "How the chapter opens",
+    "text": "From Class IX you know the cuboid, the cone, the cylinder and the sphere, and how to find their surface areas and volumes. In daily life many objects are combinations of two or more of these: a truck with a container on its back for carrying oil or water (a cylinder with two hemispheres as its ends), a test tube (a cylinder and a hemisphere), and many large buildings and monuments. Such objects do not fall under any single solid studied so far. This chapter shows how to find their surface areas and volumes."
+   },
+   {
+    "title": "A warning the textbook gives after the first example",
+    "text": "The 'total surface area of the top' is not the sum of the total surface areas of the cone and the hemisphere. The flat faces that are joined are not part of the surface of the top."
+   }
+  ],
+  "what_if": [
+   {
+    "q": "Two identical cubes are joined face to face. How much surface is lost?",
+    "think": "Two faces, one from each cube. Separately they have 12 faces. Joined, only 10 are visible. With edge 4 cm that is 192 cm² going down to 160 cm², which is the answer to the first exercise question."
+   },
+   {
+    "q": "Why do water tankers have rounded ends, when flat ends would be easier to make?",
+    "think": "A curved end spreads the push of the liquid evenly, with no corners where stress can build up. It also makes sloshing liquid slide round smoothly when the truck brakes. The shape is chosen for strength, not for looks."
+   },
+   {
+    "q": "If you cut a solid into two pieces, does the total surface area go up or down?",
+    "think": "Up. Each cut creates two new faces that were hidden inside before. That is why crushed ice melts faster than a block, and why sugar powder dissolves faster than a cube: more surface is exposed."
+   }
+  ],
+  "your_question": "Write one question about the outside surface of an object made from simpler shapes."
+ },
+ {
+  "concept_id": "MATH-C10CH12-002",
+  "version": 1,
+  "status": "draft",
+  "source": {
+   "span": "The volume of the solid formed by joining two basic solids will actually be the sum of the volumes of the constituents",
+   "where": "NCERT Mathematics, Class X, Chapter 12 Surface Areas and Volumes, Section 12.3",
+   "file": "jemh112"
+  },
+  "covers": [
+   "S12.3",
+   "S12.4"
+  ],
+  "imagine": "A juice seller serves you in a tall cylindrical glass. It looks generous. But when you finish and look down into it, you notice that the bottom is not flat: a smooth dome rises up into the glass from below. Every glass he has sold today has had that dome inside it.",
+  "predict": {
+   "q": "The glass looks like a plain cylinder from outside, but a hemispherical dome rises from its base on the inside. How does the juice it holds compare with the volume of the plain cylinder?",
+   "options": [
+    "Less, by the volume of the dome",
+    "The same: the dome only changes the surface",
+    "More, because the dome adds surface",
+    "Less, by half the volume of the cylinder"
+   ],
+   "answer": 0,
+   "reveal": "Less, by exactly the volume of the dome. Volume is the amount of space, and the dome occupies space that juice cannot. For a glass 5 cm across and 10 cm tall, the plain cylinder would hold 196.25 cm³, the dome takes away 32.71 cm³, and only 163.54 cm³ of juice fits. Unlike surface areas, volumes simply add when solids are joined and subtract when a piece is removed."
+  },
+  "explain": [
+   {
+    "say": "When two solids are joined, some surface area disappears, because the touching faces are hidden. Nothing like that happens to volume. The volume of the combined solid is the sum of the volumes of its parts.",
+    "why": "Volume counts the space filled. Joining two solids does not create or destroy any space, so nothing is lost."
+   },
+   {
+    "say": "When a piece is scooped out, hollowed out or pushed in, subtract its volume: volume of what is left = volume of the original solid − volume of the part removed."
+   },
+   {
+    "say": "The formulas you need. Cuboid: length × breadth × height. Cylinder: πr²h. Cone: (1/3)πr²h. Sphere: (4/3)πr³. Hemisphere: (2/3)πr³.",
+    "why": "A cone is one third of the cylinder with the same base and height. A hemisphere is half a sphere."
+   },
+   {
+    "say": "Before calculating, find the dimensions of each part. If a solid of total length 5 cm is a cylinder with a hemisphere of radius 1.4 cm on each end, the cylinder in the middle is only 5 − 2 × 1.4 = 2.2 cm long.",
+    "why": "Each hemisphere uses up one radius of the total length. Using the full length for the cylinder is a common error."
+   },
+   {
+    "say": "Take out common factors before multiplying. A cone of height h₁ on a cylinder of height h₂ with the same radius has volume πr²(h₁/3 + h₂). One multiplication by π at the end is quicker and safer than two."
+   },
+   {
+    "say": "Capacity is the volume of the inside of a container. 1 cm³ = 1 millilitre, 1000 cm³ = 1 litre and 1 m³ = 1000 litres. Mass is found from volume when you know the mass of 1 cm³ of the material."
+   }
+  ],
+  "figure": {
+   "widget": "solids",
+   "variant": "cylinder_hemisphere",
+   "initial": {
+    "r": 3,
+    "h": 10
+   },
+   "task": "Add the two volumes on paper, then check. Now double the radius: by what factor does each part grow?"
+  },
+  "example": {
+   "ref": "E6",
+   "problem": "A juice seller was serving his customers using glasses whose inner diameter was 5 cm, but the bottom of each glass had a hemispherical raised portion which reduced its capacity. If the height of a glass was 10 cm, find the apparent capacity of the glass and its actual capacity. (Use π = 3.14.)",
+   "steps": [
+    "Inner radius r = 2.5 cm, height h = 10 cm.",
+    "Apparent capacity = volume of the cylinder = πr²h = 3.14 × 2.5 × 2.5 × 10 = 196.25 cm³.",
+    "The actual capacity is less by the volume of the hemisphere at the base: (2/3)πr³ = (2/3) × 3.14 × 2.5 × 2.5 × 2.5 = 32.71 cm³.",
+    "Actual capacity = 196.25 − 32.71 = 163.54 cm³."
+   ]
+  },
+  "more_examples": [
+   {
+    "ref": "E5",
+    "problem": "Shanta runs an industry in a shed which is in the shape of a cuboid surmounted by a half cylinder. The base of the shed is 7 m × 15 m and the height of the cuboidal portion is 8 m. Find the volume of air that the shed can hold. Further, suppose the machinery in the shed occupies a total space of 300 m³, and there are 20 workers, each of whom occupies about 0.08 m³ of space on average. Then how much air is in the shed? (Take π = 22/7.)",
+    "steps": [
+     "The cuboid is 15 m long, 7 m wide and 8 m high. The half cylinder on top has diameter 7 m (radius 3.5 m) and length 15 m.",
+     "Volume of the cuboid = 15 × 7 × 8 = 840 m³.",
+     "Volume of the half cylinder = ½ × (22/7) × 3.5 × 3.5 × 15 = 288.75 m³.",
+     "Volume of air in the empty shed = 840 + 288.75 = 1128.75 m³.",
+     "Space taken by machinery = 300 m³. Space taken by workers = 20 × 0.08 = 1.6 m³.",
+     "Air in the shed with machinery and workers = 1128.75 − (300 + 1.6) = 827.15 m³."
+    ]
+   },
+   {
+    "ref": "E7",
+    "problem": "A solid toy is in the form of a hemisphere surmounted by a right circular cone. The height of the cone is 2 cm and the diameter of the base is 4 cm. Determine the volume of the toy. If a right circular cylinder circumscribes the toy, find the difference of the volumes of the cylinder and the toy. (Take π = 3.14.)",
+    "steps": [
+     "The radius of the hemisphere and of the cone is r = 2 cm.",
+     "Volume of the toy = (2/3)πr³ + (1/3)πr²h = (2/3) × 3.14 × 8 + (1/3) × 3.14 × 4 × 2 = 25.12 cm³.",
+     "The cylinder that just encloses the toy has radius 2 cm and height = height of cone + radius of hemisphere = 2 + 2 = 4 cm.",
+     "Volume of the cylinder = 3.14 × 2² × 4 = 50.24 cm³.",
+     "Difference = 50.24 − 25.12 = 25.12 cm³."
+    ]
+   }
+  ],
+  "checks": [
+   {
+    "q": "A cone of height 3 cm stands on a cylinder of height 5 cm. Both have radius 2 cm. What is the volume of the solid, in terms of π?",
+    "options": [
+     "16π cm³",
+     "32π cm³",
+     "20π cm³",
+     "24π cm³"
+    ],
+    "answer": 3,
+    "why": [
+     "Check the cylinder again: π × 2² × 5 = 20π.",
+     "That treats the cone as a full cylinder of height 3 cm. A cone is one third of that.",
+     "That is the cylinder alone.",
+     "Right: cylinder π × 4 × 5 = 20π, cone (1/3) × π × 4 × 3 = 4π, total 24π cm³."
+    ]
+   },
+   {
+    "q": "A capsule is 20 mm long and 6 mm in diameter: a cylinder with a hemisphere on each end. How long is the cylindrical part?",
+    "options": [
+     "14 mm",
+     "17 mm",
+     "20 mm",
+     "8 mm"
+    ],
+    "answer": 0,
+    "why": [
+     "Right: each hemisphere has radius 3 mm and takes 3 mm of the length, so 20 − 6 = 14 mm.",
+     "That removes only one hemisphere. There are two.",
+     "20 mm is the whole capsule, including the two rounded ends.",
+     "That subtracts the diameter twice. Each end uses one radius, not one diameter."
+    ]
+   },
+   {
+    "q": "A solid cuboid measures 10 cm by 5 cm by 4 cm, and a cone-shaped hole of volume 2 cm³ is drilled into it. What is the volume of the material left?",
+    "options": [
+     "202 cm³",
+     "200 cm³",
+     "198 cm³",
+     "100 cm³"
+    ],
+    "answer": 2,
+    "why": [
+     "A hole removes material. It does not add any.",
+     "200 cm³ is the cuboid before drilling.",
+     "Right: 10 × 5 × 4 = 200 cm³, and 200 − 2 = 198 cm³.",
+     "Check the cuboid: 10 × 5 × 4 = 200."
+    ]
+   }
+  ],
+  "mistake": "Carrying the habit from surface areas into volumes and leaving out a part 'because it is hidden'. Nothing is hidden for volume: every part of the solid takes up space. Add the volumes of all the pieces that are present, and subtract only the pieces that have really been removed.",
+  "practice": [
+   {
+    "ref": "X12.2.1",
+    "q": "A solid is in the shape of a cone standing on a hemisphere with both their radii being equal to 1 cm and the height of the cone is equal to its radius. Find the volume of the solid in terms of π.",
+    "answer": "π cm³",
+    "steps": [
+     "Hemisphere: (2/3)π(1)³ = (2/3)π. Cone: (1/3)π(1)²(1) = (1/3)π.",
+     "Total = (2/3)π + (1/3)π = π cm³."
+    ]
+   },
+   {
+    "ref": "X12.2.2",
+    "q": "Rachel, an engineering student, was asked to make a model shaped like a cylinder with two cones attached at its two ends by using a thin aluminium sheet. The diameter of the model is 3 cm and its length is 12 cm. If each cone has a height of 2 cm, find the volume of air contained in the model. (Assume the outer and inner dimensions to be nearly the same. Take π = 22/7.)",
+    "answer": "66 cm³",
+    "steps": [
+     "r = 1.5 cm. Length of the cylinder = 12 − 2 − 2 = 8 cm.",
+     "Volume = πr² × 8 + 2 × (1/3)πr² × 2 = πr²(8 + 4/3) = πr² × 28/3.",
+     "= (22/7) × 2.25 × 28/3 = 66 cm³."
+    ]
+   },
+   {
+    "ref": "X12.2.3",
+    "q": "A gulab jamun contains sugar syrup up to about 30% of its volume. Find approximately how much syrup would be found in 45 gulab jamuns, each shaped like a cylinder with two hemispherical ends, with length 5 cm and diameter 2.8 cm. (Take π = 22/7.)",
+    "needs": "Fig. 12.15",
+    "answer": "About 338 cm³",
+    "steps": [
+     "r = 1.4 cm. Length of the cylindrical part = 5 − 2.8 = 2.2 cm.",
+     "Volume of one = πr²h + (4/3)πr³ = πr²(h + 4r/3) = (22/7) × 1.96 × (2.2 + 1.8667), which is about 25.05 cm³.",
+     "Volume of 45 = about 1127.28 cm³.",
+     "Syrup = 30% of this, about 338 cm³."
+    ]
+   },
+   {
+    "ref": "X12.2.4",
+    "q": "A pen stand made of wood is in the shape of a cuboid with four conical depressions to hold pens. The dimensions of the cuboid are 15 cm by 10 cm by 3.5 cm. The radius of each of the depressions is 0.5 cm and the depth is 1.4 cm. Find the volume of wood in the entire stand. (Take π = 22/7.)",
+    "needs": "Fig. 12.16",
+    "answer": "523.53 cm³",
+    "steps": [
+     "Volume of the cuboid = 15 × 10 × 3.5 = 525 cm³.",
+     "Volume of one conical depression = (1/3) × (22/7) × 0.5 × 0.5 × 1.4 = 1.1/3 cm³. Four of them: 4.4/3, about 1.47 cm³.",
+     "Volume of wood = 525 − 1.47 = 523.53 cm³."
+    ]
+   },
+   {
+    "ref": "X12.2.5",
+    "q": "A vessel is in the form of an inverted cone. Its height is 8 cm and the radius of its top, which is open, is 5 cm. It is filled with water up to the brim. When lead shots, each of which is a sphere of radius 0.5 cm, are dropped into the vessel, one-fourth of the water flows out. Find the number of lead shots dropped in the vessel.",
+    "answer": "100",
+    "steps": [
+     "Volume of water in the cone = (1/3)π × 5² × 8 = 200π/3 cm³.",
+     "Water that flows out = one fourth of this = 50π/3 cm³. This equals the total volume of the lead shots.",
+     "Volume of one shot = (4/3)π(0.5)³ = π/6 cm³.",
+     "Number of shots = (50π/3) ÷ (π/6) = 100."
+    ]
+   },
+   {
+    "ref": "X12.2.6",
+    "q": "A solid iron pole consists of a cylinder of height 220 cm and base diameter 24 cm, which is surmounted by another cylinder of height 60 cm and radius 8 cm. Find the mass of the pole, given that 1 cm³ of iron has approximately 8 g mass. (Use π = 3.14.)",
+    "answer": "892.26 kg",
+    "steps": [
+     "Lower cylinder: r = 12 cm, h = 220 cm. Volume = 3.14 × 144 × 220 = 99475.2 cm³.",
+     "Upper cylinder: r = 8 cm, h = 60 cm. Volume = 3.14 × 64 × 60 = 12057.6 cm³.",
+     "Total volume = 111532.8 cm³.",
+     "Mass = 111532.8 × 8 g = 892262.4 g, which is about 892.26 kg."
+    ]
+   },
+   {
+    "ref": "X12.2.7",
+    "q": "A solid consisting of a right circular cone of height 120 cm and radius 60 cm standing on a hemisphere of radius 60 cm is placed upright in a right circular cylinder full of water such that it touches the bottom. Find the volume of water left in the cylinder, if the radius of the cylinder is 60 cm and its height is 180 cm. (Take π = 22/7.)",
+    "answer": "About 1.131 m³",
+    "steps": [
+     "Volume of the cylinder = π × 60² × 180 = 648000π cm³.",
+     "Volume of the solid = cone + hemisphere = (1/3)π × 60² × 120 + (2/3)π × 60³ = 144000π + 144000π = 288000π cm³.",
+     "Water left = 648000π − 288000π = 360000π cm³.",
+     "= 360000 × 22/7, about 1131428.57 cm³, which is about 1.131 m³."
+    ]
+   },
+   {
+    "ref": "X12.2.8",
+    "q": "A spherical glass vessel has a cylindrical neck 8 cm long, 2 cm in diameter; the diameter of the spherical part is 8.5 cm. By measuring the amount of water it holds, a child finds its volume to be 345 cm³. Check whether she is correct, taking the above as the inside measurements, and π = 3.14.",
+    "answer": "She is not correct. The volume is 346.51 cm³",
+    "steps": [
+     "Sphere: r = 4.25 cm. Volume = (4/3) × 3.14 × 4.25³ = (4/3) × 3.14 × 76.765625, about 321.39 cm³.",
+     "Neck: r = 1 cm, h = 8 cm. Volume = 3.14 × 1 × 8 = 25.12 cm³.",
+     "Total = 321.39 + 25.12 = 346.51 cm³, not 345 cm³."
+    ]
+   }
+  ],
+  "notes": [
+   {
+    "title": "Why volumes add when surface areas do not",
+    "text": "The textbook puts it this way: in calculating the surface area of a combined solid we did not add the surface areas of the two parts, because some of the surface disappeared when they were joined. This is not the case for volume: the volume of the solid formed by joining two basic solids is the sum of the volumes of the parts."
+   },
+   {
+    "title": "Chapter summary",
+    "text": "The chapter lists two points. 1. How to determine the surface area of an object formed by combining any two of the basic solids: cuboid, cone, cylinder, sphere and hemisphere. 2. How to find the volume of objects formed by combining any two of a cuboid, cone, cylinder, sphere and hemisphere."
+   }
+  ],
+  "what_if": [
+   {
+    "q": "A cone, a hemisphere and a cylinder all have the same radius r, and the cone and the cylinder have height r. How do their volumes compare?",
+    "think": "Cone: (1/3)πr³. Hemisphere: (2/3)πr³. Cylinder: πr³. They are in the ratio 1 : 2 : 3, and the cone and the hemisphere together exactly fill the cylinder. Archimedes was so pleased with a result of this kind that he asked for it to be carved on his tomb."
+   },
+   {
+    "q": "How could you find the volume of an irregular object, such as a stone, that fits none of the formulas?",
+    "think": "Lower it into a full vessel of water and measure the water that spills out, or see how far the level rises in a measuring jar. The stone pushes aside exactly its own volume of water. One of the exercise questions, with lead shots in a cone, uses this idea."
+   },
+   {
+    "q": "If every length of a solid is doubled, what happens to its volume and to its surface area?",
+    "think": "The surface area becomes 4 times and the volume 8 times, since areas go with the square and volumes with the cube of the scale. This is why a large water tank needs much less metal per litre than a small one."
+   }
+  ],
+  "your_question": "Write one question about the space inside objects made from simpler shapes."
+ }
+]

@@ -1,0 +1,1142 @@
+[
+ {
+  "concept_id": "MATH-C10CH08-001",
+  "version": 1,
+  "status": "draft",
+  "source": {
+   "span": "trigonometry is the study of relationships between the sides and angles of a triangle.",
+   "where": "NCERT Mathematics, Class X, Chapter 8 Introduction to Trigonometry, Section 8.1",
+   "file": "jemh108"
+  },
+  "covers": [
+   "S8.1",
+   "S8.2",
+   "R1",
+   "R2",
+   "N1"
+  ],
+  "imagine": "Two ramps lead up to two doors. One is a short ramp to a low step. The other is a long ramp to a high loading dock. Both ramps have exactly the same slope: they make the same angle with the ground. A child walks one metre along the short ramp. A porter walks one metre along the long ramp.",
+  "predict": {
+   "q": "Both ramps make the same angle with the ground. After walking 1 metre along each ramp, who has risen higher above the ground?",
+   "options": [
+    "Both have risen by exactly the same height",
+    "The child, because her ramp is shorter",
+    "The porter, because his ramp is longer",
+    "It cannot be known without measuring both ramps"
+   ],
+   "answer": 0,
+   "reveal": "Exactly the same height. The rise for each metre walked depends only on the angle of the ramp, not on how long the ramp is. Big ramp or small ramp, the ratio 'height gained ÷ distance walked along the slope' is one fixed number for that angle. Mathematicians gave that number a name: the sine of the angle. Trigonometry begins with this observation."
+  },
+  "explain": [
+   {
+    "say": "Take a right triangle ABC with the right angle at B, and look at the acute angle A. The side BC faces angle A: it is the side opposite to angle A. The side AB is an arm of angle A: it is the side adjacent to angle A. AC, opposite the right angle, is the hypotenuse.",
+    "why": "The names depend on which angle you are looking at. From angle C, the opposite side is AB and the adjacent side is BC. Only the hypotenuse keeps its name."
+   },
+   {
+    "say": "Three ratios of these sides are defined for angle A. sine: sin A = opposite/hypotenuse = BC/AC. cosine: cos A = adjacent/hypotenuse = AB/AC. tangent: tan A = opposite/adjacent = BC/AB."
+   },
+   {
+    "say": "Their reciprocals give three more. cosecant: cosec A = 1/sin A = AC/BC. secant: sec A = 1/cos A = AC/AB. cotangent: cot A = 1/tan A = AB/BC. Also tan A = sin A/cos A and cot A = cos A/sin A.",
+    "why": "Divide BC/AC by AB/AC: the AC cancels and BC/AB is left, which is tan A."
+   },
+   {
+    "say": "These ratios depend only on the angle, not on the size of the triangle. Take any point P on the hypotenuse and drop a perpendicular PM to AB. Triangles PAM and CAB are similar (AA), so MP/AP = BC/AC. The sine of angle A comes out the same in the small triangle and in the large one.",
+    "why": "Similar triangles have their sides in proportion. A ratio of two sides is therefore the same in every right triangle that contains the angle A."
+   },
+   {
+    "say": "sin A is a single symbol meaning 'the sine of the angle A'. It is not sin multiplied by A, and 'sin' on its own has no meaning. For convenience (sin A)² is written sin²A. But cosec A = (sin A)⁻¹ is never written sin⁻¹A: that symbol means something else, met in higher classes. The Greek letter θ (theta) is also used for an angle."
+   },
+   {
+    "say": "If you know one ratio, you can find all six. Suppose sin A = 1/3. Then BC : AC = 1 : 3, so BC = k and AC = 3k for some positive number k. By the Pythagoras theorem AB² = (3k)² − k² = 8k², so AB = 2√2 k, and cos A = 2√2 k/3k = 2√2/3.",
+    "why": "The unknown k is the size of the triangle, and it cancels in every ratio. Only the positive square root is taken because AB is a length."
+   },
+   {
+    "say": "Since the hypotenuse is the longest side of a right triangle, sin A and cos A can never be greater than 1."
+   }
+  ],
+  "figure": {
+   "widget": "right_triangle",
+   "initial": {
+    "angle": 30
+   },
+   "task": "Change the angle. Which ratios grow and which shrink? Can you make sin and cos equal?"
+  },
+  "example": {
+   "ref": "E1",
+   "problem": "Given tan A = 4/3, find the other trigonometric ratios of the angle A.",
+   "steps": [
+    "Draw a right triangle ABC, right-angled at B. tan A = BC/AB = 4/3.",
+    "So BC = 4k and AB = 3k, where k is a positive number.",
+    "By the Pythagoras theorem, AC² = AB² + BC² = (3k)² + (4k)² = 25k², so AC = 5k.",
+    "sin A = BC/AC = 4k/5k = 4/5 and cos A = AB/AC = 3k/5k = 3/5.",
+    "cot A = 1/tan A = 3/4, cosec A = 1/sin A = 5/4 and sec A = 1/cos A = 5/3."
+   ]
+  },
+  "more_examples": [
+   {
+    "ref": "E2",
+    "problem": "If ∠B and ∠Q are acute angles such that sin B = sin Q, then prove that ∠B = ∠Q.",
+    "steps": [
+     "Take two right triangles: ABC right-angled at C, and PQR right-angled at R. Then sin B = AC/AB and sin Q = PR/PQ.",
+     "sin B = sin Q gives AC/AB = PR/PQ, so AC/PR = AB/PQ = k, say. Call this (1).",
+     "By the Pythagoras theorem, BC = √(AB² − AC²) and QR = √(PQ² − PR²).",
+     "So BC/QR = √(k²PQ² − k²PR²)/√(PQ² − PR²) = k. Call this (2).",
+     "From (1) and (2): AC/PR = AB/PQ = BC/QR.",
+     "The sides are proportional, so by the SSS criterion (Theorem 6.4) △ACB ~ △PRQ, and therefore ∠B = ∠Q."
+    ]
+   },
+   {
+    "ref": "E3",
+    "problem": "Triangle ACB is right-angled at C, with AB = 29 units, BC = 21 units and ∠ABC = θ. Determine the values of (i) cos²θ + sin²θ (ii) cos²θ − sin²θ.",
+    "steps": [
+     "AC = √(AB² − BC²) = √(29² − 21²) = √[(29 − 21)(29 + 21)] = √(8 × 50) = √400 = 20 units.",
+     "sin θ = AC/AB = 20/29 and cos θ = BC/AB = 21/29.",
+     "(i) cos²θ + sin²θ = (21/29)² + (20/29)² = (441 + 400)/841 = 841/841 = 1.",
+     "(ii) cos²θ − sin²θ = (441 − 400)/841 = 41/841."
+    ]
+   },
+   {
+    "ref": "E4",
+    "problem": "In a right triangle ABC, right-angled at B, if tan A = 1, then verify that 2 sin A cos A = 1.",
+    "steps": [
+     "tan A = BC/AB = 1, so BC = AB. Let AB = BC = k, where k is a positive number.",
+     "AC = √(AB² + BC²) = √(k² + k²) = k√2.",
+     "sin A = BC/AC = 1/√2 and cos A = AB/AC = 1/√2.",
+     "2 sin A cos A = 2 × (1/√2) × (1/√2) = 2 × 1/2 = 1."
+    ]
+   },
+   {
+    "ref": "E5",
+    "problem": "In triangle OPQ, right-angled at P, OP = 7 cm and OQ − PQ = 1 cm. Determine the values of sin Q and cos Q.",
+    "steps": [
+     "By the Pythagoras theorem, OQ² = OP² + PQ². Since OQ = 1 + PQ: (1 + PQ)² = OP² + PQ².",
+     "1 + 2PQ + PQ² = OP² + PQ², so 1 + 2PQ = 7² = 49.",
+     "PQ = 24 cm, and OQ = 1 + PQ = 25 cm.",
+     "sin Q = OP/OQ = 7/25 and cos Q = PQ/OQ = 24/25."
+    ]
+   }
+  ],
+  "checks": [
+   {
+    "q": "In triangle ABC, right-angled at B, AB = 8, BC = 6 and AC = 10. What is sin A?",
+    "options": [
+     "6/8",
+     "8/10",
+     "6/10",
+     "10/6"
+    ],
+    "answer": 2,
+    "why": [
+     "6/8 is opposite/adjacent, which is tan A.",
+     "8/10 is adjacent/hypotenuse, which is cos A.",
+     "Right: the side opposite to angle A is BC = 6 and the hypotenuse is 10, so sin A = 6/10 = 3/5.",
+     "10/6 is hypotenuse/opposite, which is cosec A."
+    ]
+   },
+   {
+    "q": "A right triangle with angle A is enlarged so that every side becomes three times as long. What happens to cos A?",
+    "options": [
+     "It becomes three times as large",
+     "It becomes one third",
+     "It becomes nine times as large",
+     "It stays the same"
+    ],
+    "answer": 3,
+    "why": [
+     "Both the adjacent side and the hypotenuse are tripled, so their ratio does not change.",
+     "Nothing is divided by 3: both sides in the ratio grow together.",
+     "Areas grow nine times. Ratios of sides do not change at all.",
+     "Right: the ratios depend only on the angle. The enlarged triangle is similar to the original."
+    ]
+   },
+   {
+    "q": "Which of these can NOT be the value of sin θ for an acute angle θ?",
+    "options": [
+     "4/3",
+     "0.99",
+     "1/2",
+     "√3/2"
+    ],
+    "answer": 0,
+    "why": [
+     "Right: 4/3 is greater than 1, which would make the opposite side longer than the hypotenuse.",
+     "0.99 is less than 1, so it is possible.",
+     "1/2 is possible: opposite side 1, hypotenuse 2.",
+     "√3/2 is about 0.87, less than 1, so it is possible."
+    ]
+   }
+  ],
+  "mistake": "Treating sin A as 'sin times A' and cancelling. sin A/sin B is not A/B, and sin 2A is not 2 sin A. The second common slip is mixing up opposite and adjacent after switching angles: the side opposite to angle A is the side adjacent to angle C. Mark the angle you are working with before naming the sides.",
+  "practice": [
+   {
+    "ref": "X8.1.1",
+    "part": "(i)",
+    "stem": "In △ABC, right-angled at B, AB = 24 cm and BC = 7 cm. Determine:",
+    "q": "sin A, cos A",
+    "answer": "sin A = 7/25, cos A = 24/25",
+    "steps": [
+     "AC = √(24² + 7²) = √625 = 25 cm.",
+     "For angle A the opposite side is BC and the adjacent side is AB: sin A = 7/25, cos A = 24/25."
+    ]
+   },
+   {
+    "ref": "X8.1.1",
+    "part": "(ii)",
+    "q": "sin C, cos C",
+    "answer": "sin C = 24/25, cos C = 7/25",
+    "steps": [
+     "For angle C the opposite side is AB and the adjacent side is BC: sin C = 24/25, cos C = 7/25."
+    ]
+   },
+   {
+    "ref": "X8.1.2",
+    "q": "Triangle PQR is right-angled at Q, with PQ = 12 cm and PR = 13 cm. Find tan P − cot R.",
+    "needs": "Fig. 8.13",
+    "answer": "0",
+    "steps": [
+     "QR = √(13² − 12²) = √25 = 5 cm.",
+     "tan P = QR/PQ = 5/12. cot R = QR/PQ = 5/12 (adjacent to R over opposite to R).",
+     "tan P − cot R = 0."
+    ]
+   },
+   {
+    "ref": "X8.1.3",
+    "q": "If sin A = 3/4, calculate cos A and tan A.",
+    "answer": "cos A = √7/4, tan A = 3/√7",
+    "steps": [
+     "Take the opposite side as 3k and the hypotenuse as 4k. The adjacent side is √(16k² − 9k²) = √7 k.",
+     "cos A = √7 k/4k = √7/4 and tan A = 3k/√7 k = 3/√7."
+    ]
+   },
+   {
+    "ref": "X8.1.4",
+    "q": "Given 15 cot A = 8, find sin A and sec A.",
+    "answer": "sin A = 15/17, sec A = 17/8",
+    "steps": [
+     "cot A = 8/15 = adjacent/opposite. Take adjacent = 8k and opposite = 15k.",
+     "Hypotenuse = √(64k² + 225k²) = 17k.",
+     "sin A = 15/17 and sec A = hypotenuse/adjacent = 17/8."
+    ]
+   },
+   {
+    "ref": "X8.1.5",
+    "q": "Given sec θ = 13/12, calculate all other trigonometric ratios.",
+    "answer": "sin θ = 5/13, cos θ = 12/13, tan θ = 5/12, cot θ = 12/5, cosec θ = 13/5",
+    "steps": [
+     "sec θ = hypotenuse/adjacent = 13/12. Take hypotenuse = 13k and adjacent = 12k.",
+     "Opposite = √(169k² − 144k²) = 5k.",
+     "Read off the ratios from the sides 5k, 12k, 13k."
+    ]
+   },
+   {
+    "ref": "X8.1.6",
+    "q": "If ∠A and ∠B are acute angles such that cos A = cos B, then show that ∠A = ∠B.",
+    "answer": "Two right triangles containing the angles have proportional sides, so they are similar.",
+    "steps": [
+     "Take right triangle ACD, right-angled at C, containing angle A, and right triangle BEF, right-angled at E, containing angle B. Then cos A = AC/AD and cos B = BE/BF.",
+     "cos A = cos B gives AC/AD = BE/BF, so AC/BE = AD/BF = k, say.",
+     "By the Pythagoras theorem, CD = √(AD² − AC²) = √(k²BF² − k²BE²) = k × EF. So CD/EF = k as well.",
+     "All three pairs of sides are in the ratio k, so the triangles are similar (SSS), and ∠A = ∠B."
+    ]
+   },
+   {
+    "ref": "X8.1.7",
+    "part": "(i)",
+    "stem": "If cot θ = 7/8, evaluate:",
+    "q": "(1 + sin θ)(1 − sin θ) / (1 + cos θ)(1 − cos θ)",
+    "answer": "49/64",
+    "steps": [
+     "The top is 1 − sin²θ and the bottom is 1 − cos²θ.",
+     "Take adjacent = 7k, opposite = 8k, hypotenuse = √113 k. Then sin²θ = 64/113 and cos²θ = 49/113.",
+     "(1 − 64/113)/(1 − 49/113) = (49/113)/(64/113) = 49/64."
+    ]
+   },
+   {
+    "ref": "X8.1.7",
+    "part": "(ii)",
+    "q": "cot²θ",
+    "answer": "49/64",
+    "steps": [
+     "(7/8)² = 49/64."
+    ]
+   },
+   {
+    "ref": "X8.1.8",
+    "q": "If 3 cot A = 4, check whether (1 − tan²A)/(1 + tan²A) = cos²A − sin²A or not.",
+    "answer": "Yes, both sides equal 7/25",
+    "steps": [
+     "cot A = 4/3, so tan A = 3/4. Take opposite = 3k, adjacent = 4k, hypotenuse = 5k.",
+     "Left side: (1 − 9/16)/(1 + 9/16) = (7/16)/(25/16) = 7/25.",
+     "Right side: (4/5)² − (3/5)² = 16/25 − 9/25 = 7/25."
+    ]
+   },
+   {
+    "ref": "X8.1.9",
+    "part": "(i)",
+    "stem": "In triangle ABC, right-angled at B, if tan A = 1/√3, find the value of:",
+    "q": "sin A cos C + cos A sin C",
+    "answer": "1",
+    "steps": [
+     "Take BC = k and AB = √3 k. Then AC = √(k² + 3k²) = 2k.",
+     "sin A = 1/2, cos A = √3/2. For angle C: sin C = AB/AC = √3/2, cos C = BC/AC = 1/2.",
+     "(1/2)(1/2) + (√3/2)(√3/2) = 1/4 + 3/4 = 1."
+    ]
+   },
+   {
+    "ref": "X8.1.9",
+    "part": "(ii)",
+    "q": "cos A cos C − sin A sin C",
+    "answer": "0",
+    "steps": [
+     "(√3/2)(1/2) − (1/2)(√3/2) = √3/4 − √3/4 = 0."
+    ]
+   },
+   {
+    "ref": "X8.1.10",
+    "q": "In △PQR, right-angled at Q, PR + QR = 25 cm and PQ = 5 cm. Determine the values of sin P, cos P and tan P.",
+    "answer": "sin P = 12/13, cos P = 5/13, tan P = 12/5",
+    "steps": [
+     "Let QR = x cm. Then PR = 25 − x.",
+     "By the Pythagoras theorem, (25 − x)² = 5² + x², so 625 − 50x = 25 and x = 12.",
+     "QR = 12 cm and PR = 13 cm.",
+     "sin P = QR/PR = 12/13, cos P = PQ/PR = 5/13, tan P = QR/PQ = 12/5."
+    ]
+   },
+   {
+    "ref": "X8.1.11",
+    "part": "(i)",
+    "stem": "State whether the statement is true or false. Justify your answer.",
+    "q": "The value of tan A is always less than 1.",
+    "answer": "False",
+    "steps": [
+     "tan A = opposite/adjacent, and the opposite side can be longer than the adjacent side. For example tan 60° = √3, which is greater than 1."
+    ]
+   },
+   {
+    "ref": "X8.1.11",
+    "part": "(ii)",
+    "q": "sec A = 12/5 for some value of angle A.",
+    "answer": "True",
+    "steps": [
+     "sec A = hypotenuse/adjacent, which is always 1 or more. 12/5 is greater than 1: a right triangle with hypotenuse 12 and adjacent side 5 exists."
+    ]
+   },
+   {
+    "ref": "X8.1.11",
+    "part": "(iii)",
+    "q": "cos A is the abbreviation used for the cosecant of angle A.",
+    "answer": "False",
+    "steps": [
+     "cos A stands for the cosine of angle A. The cosecant is written cosec A."
+    ]
+   },
+   {
+    "ref": "X8.1.11",
+    "part": "(iv)",
+    "q": "cot A is the product of cot and A.",
+    "answer": "False",
+    "steps": [
+     "cot A is one symbol meaning the cotangent of angle A. 'cot' separated from A has no meaning."
+    ]
+   },
+   {
+    "ref": "X8.1.11",
+    "part": "(v)",
+    "q": "sin θ = 4/3 for some angle θ.",
+    "answer": "False",
+    "steps": [
+     "sin θ = opposite/hypotenuse can never exceed 1, because the hypotenuse is the longest side. 4/3 is greater than 1."
+    ]
+   }
+  ],
+  "notes": [
+   {
+    "title": "How the chapter opens",
+    "text": "The chapter begins with a line by J.F. Herbart (1890) saying that perhaps nothing occupies the middle position of mathematics as much as trigonometry. It then pictures three right triangles in daily life: a student looking up at the top of the Qutub Minar and wondering about its height; a girl on a balcony by a river looking down at a flower pot on a temple stair on the other bank, and the width of the river; and a hot air balloon seen at one point by a girl and at another point a little later by her and her mother, and its altitude. In each case the height or distance can be found by trigonometry. The word comes from the Greek tri (three), gon (sides) and metron (measure). The earliest known work on it was recorded in Egypt and Babylon. Early astronomers used it to find the distances of stars and planets, and much of modern engineering and physical science still rests on it."
+   },
+   {
+    "title": "What this chapter restricts itself to",
+    "text": "The chapter studies ratios of the sides of a right triangle with respect to its acute angles, the trigonometric ratios. It deals with acute angles only, although the ratios can be extended to other angles. It also defines the ratios for 0° and 90°, calculates them for some specific angles, and establishes some trigonometric identities."
+   },
+   {
+    "title": "Where the word 'sine' comes from",
+    "text": "The first use of the idea of sine as we use it today was in the Aryabhatiyam of Aryabhata, in A.D. 500. Aryabhata (C.E. 476 to 550) used the word ardha-jya for the half-chord, which was shortened to jya or jiva. When the work was translated into Arabic, the word jiva was kept as it was. When the Arabic version was translated into Latin, jiva was translated as sinus, meaning curve. Sinus, also written sine, soon became common in mathematical texts throughout Europe. The English professor of astronomy Edmund Gunter (1581 to 1626) first used the abbreviation 'sin'. The terms cosine and tangent came much later. The cosine arose from the need to compute the sine of the complementary angle; Aryabhata called it kotijya. The name cosinus originated with Edmund Gunter, and in 1674 the English mathematician Sir Jonas Moore first used the abbreviation 'cos'."
+   },
+   {
+    "title": "Remark: sin A is one symbol",
+    "text": "sin A is an abbreviation for 'the sine of the angle A'. It is not the product of 'sin' and A, and 'sin' separated from A has no meaning. The same holds for cos A and the other ratios."
+   },
+   {
+    "title": "Note: writing powers",
+    "text": "For convenience (sin A)², (cos A)² and so on are written sin²A, cos²A. But cosec A = (sin A)⁻¹ is not the same as sin⁻¹A, which is called sine inverse A and has a different meaning, discussed in higher classes. Sometimes the Greek letter θ (theta) is used to denote an angle."
+   },
+   {
+    "title": "Remark: never more than 1",
+    "text": "Since the hypotenuse is the longest side in a right triangle, the value of sin A or cos A is always less than 1 (or, in particular, equal to 1)."
+   }
+  ],
+  "what_if": [
+   {
+    "q": "Why are there exactly six trigonometric ratios, not five or seven?",
+    "think": "A triangle has three sides. Choosing one side for the top of a fraction and a different side for the bottom can be done in 3 × 2 = 6 ways. Every possible ratio of two sides has been given a name."
+   },
+   {
+    "q": "What if the angle were bigger than 90°? No right triangle can contain it.",
+    "think": "The textbook says the ratios can be extended to other angles. In higher classes the angle is drawn at the centre of a circle of radius 1, and sine and cosine become the coordinates of a point moving round the circle. Then they make sense for any angle at all."
+   },
+   {
+    "q": "How could early astronomers use triangles to measure things they could never reach?",
+    "think": "They measured one distance on the Earth and two angles of sight to the Moon or a planet. One side and two angles fix a triangle completely, so the unreachable sides could be calculated. The same idea runs through the next chapter on heights and distances."
+   }
+  ],
+  "your_question": "Write one question about angles and the ratios of sides that you would like to explore."
+ },
+ {
+  "concept_id": "MATH-C10CH08-002",
+  "version": 1,
+  "status": "draft",
+  "source": {
+   "span": "sin A increases from 0 to 1 and cos A decreases from 1 to 0.",
+   "where": "NCERT Mathematics, Class X, Chapter 8 Introduction to Trigonometry, Section 8.3, Remark after Table 8.1",
+   "file": "jemh108"
+  },
+  "covers": [
+   "S8.3",
+   "R3"
+  ],
+  "imagine": "Fold a square sheet of paper along its diagonal. You are now holding a right triangle with two 45° angles. Next, take a triangle with three equal sides and fold it exactly in half, corner to opposite side. You are holding a right triangle with angles 30°, 60° and 90°. These two folded triangles are all you need to work out the trigonometric ratios of 30°, 45° and 60° exactly, with no measuring.",
+  "predict": {
+   "q": "An equilateral triangle with sides 2 units is folded in half. In the half-triangle, the hypotenuse is 2 and the shortest side is 1. So what is sin 30°?",
+   "options": [
+    "1/3",
+    "1/2",
+    "√3/2",
+    "30/90"
+   ],
+   "answer": 1,
+   "reveal": "sin 30° = 1/2. The 30° angle sits at the folded corner, the side opposite to it is half of a side of the original triangle (1 unit), and the hypotenuse is a full side (2 units). So opposite/hypotenuse = 1/2, exactly. Notice it is not 30/90: the sine of an angle is not proportional to the angle."
+  },
+  "explain": [
+   {
+    "say": "45°: in a right triangle ABC, right-angled at B, if one acute angle is 45° the other is 45° too, so BC = AB. Let both be a. Then AC² = a² + a² = 2a², so AC = a√2.",
+    "why": "Sides opposite equal angles are equal, so a right triangle with a 45° angle is isosceles."
+   },
+   {
+    "say": "So sin 45° = a/(a√2) = 1/√2, cos 45° = 1/√2 and tan 45° = a/a = 1. The reciprocals: cosec 45° = √2, sec 45° = √2, cot 45° = 1."
+   },
+   {
+    "say": "30° and 60°: take an equilateral triangle ABC with side 2a, and draw AD perpendicular to BC. Triangles ABD and ACD are congruent, so BD = DC = a and ∠BAD = 30°. In right triangle ABD: AB = 2a, BD = a and AD² = (2a)² − a² = 3a², so AD = a√3.",
+    "why": "Every angle of an equilateral triangle is 60°. The perpendicular from A cuts the triangle into two identical halves, so it halves the angle at A (giving 30°) and the base (giving a)."
+   },
+   {
+    "say": "For 30° (at A): sin 30° = BD/AB = 1/2, cos 30° = AD/AB = √3/2, tan 30° = BD/AD = 1/√3. So cosec 30° = 2, sec 30° = 2/√3, cot 30° = √3."
+   },
+   {
+    "say": "For 60° (at B) the same triangle is read from the other corner: sin 60° = AD/AB = √3/2, cos 60° = 1/2, tan 60° = √3. So cosec 60° = 2/√3, sec 60° = 2, cot 60° = 1/√3.",
+    "why": "Opposite and adjacent swap when you move from the 30° corner to the 60° corner. That is why sin 60° = cos 30° and cos 60° = sin 30°."
+   },
+   {
+    "say": "0°: imagine angle A shrinking in triangle ABC. The side BC shrinks towards 0 and AC becomes nearly the same as AB. So sin A = BC/AC gets close to 0 and cos A = AB/AC gets close to 1. We define sin 0° = 0 and cos 0° = 1. Then tan 0° = 0 and sec 0° = 1, while cot 0° and cosec 0° are not defined.",
+    "why": "cot 0° would be 1/tan 0° = 1/0 and cosec 0° would be 1/sin 0° = 1/0. Division by zero has no meaning."
+   },
+   {
+    "say": "90°: as angle A grows towards 90°, angle C shrinks to 0°, AB shrinks towards 0 and AC nearly coincides with BC. So sin A gets close to 1 and cos A gets close to 0. We define sin 90° = 1 and cos 90° = 0. Then cosec 90° = 1 and cot 90° = 0, while tan 90° and sec 90° are not defined."
+   },
+   {
+    "say": "As the angle increases from 0° to 90°, sin increases from 0 to 1 and cos decreases from 1 to 0. If one side and one other part (an acute angle or another side) of a right triangle are known, these values let you find all the remaining sides and angles."
+   }
+  ],
+  "figure": {
+   "widget": "right_triangle",
+   "initial": {
+    "angle": 30
+   },
+   "task": "Set the angle to 30, 45 and 60 degrees and note sin, cos and tan each time. Compare with 1/2, 1/√2 (about 0.707) and √3/2 (about 0.866)."
+  },
+  "example": {
+   "title": "Table 8.1 of your textbook: all the values together",
+   "problem": "Fill in the trigonometric ratios of 0°, 30°, 45°, 60° and 90°.",
+   "table": {
+    "head": [
+     "∠A",
+     "0°",
+     "30°",
+     "45°",
+     "60°",
+     "90°"
+    ],
+    "rows": [
+     [
+      "sin A",
+      "0",
+      "1/2",
+      "1/√2",
+      "√3/2",
+      "1"
+     ],
+     [
+      "cos A",
+      "1",
+      "√3/2",
+      "1/√2",
+      "1/2",
+      "0"
+     ],
+     [
+      "tan A",
+      "0",
+      "1/√3",
+      "1",
+      "√3",
+      "Not defined"
+     ],
+     [
+      "cosec A",
+      "Not defined",
+      "2",
+      "√2",
+      "2/√3",
+      "1"
+     ],
+     [
+      "sec A",
+      "1",
+      "2/√3",
+      "√2",
+      "2",
+      "Not defined"
+     ],
+     [
+      "cot A",
+      "Not defined",
+      "√3",
+      "1",
+      "1/√3",
+      "0"
+     ]
+    ]
+   },
+   "steps": [
+    "The sin row can be remembered as √0/2, √1/2, √2/2, √3/2, √4/2, which simplify to 0, 1/2, 1/√2, √3/2, 1.",
+    "The cos row is the sin row written backwards.",
+    "The tan row is sin divided by cos, column by column: 0, 1/√3, 1, √3, and at 90° it is 1/0, which is not defined.",
+    "The last three rows are the reciprocals of the first three. Wherever the original value is 0, the reciprocal is not defined."
+   ]
+  },
+  "more_examples": [
+   {
+    "ref": "E6",
+    "problem": "In △ABC, right-angled at B, AB = 5 cm and ∠ACB = 30°. Determine the lengths of the sides BC and AC.",
+    "steps": [
+     "To find BC, pick the ratio that links BC with the known side AB. For angle C, AB is the opposite side and BC is the adjacent side, so AB/BC = tan C.",
+     "5/BC = tan 30° = 1/√3, which gives BC = 5√3 cm.",
+     "To find AC, use sin 30° = AB/AC (opposite over hypotenuse): 1/2 = 5/AC, so AC = 10 cm.",
+     "Check with the Pythagoras theorem: AC = √[5² + (5√3)²] = √(25 + 75) = 10 cm."
+    ]
+   },
+   {
+    "ref": "E7",
+    "problem": "In △PQR, right-angled at Q, PQ = 3 cm and PR = 6 cm. Determine ∠QPR and ∠PRQ.",
+    "steps": [
+     "For angle R, PQ is the opposite side and PR is the hypotenuse: sin R = PQ/PR = 3/6 = 1/2.",
+     "The angle whose sine is 1/2 is 30°, so ∠PRQ = 30°.",
+     "The acute angles of a right triangle add up to 90°, so ∠QPR = 60°."
+    ]
+   },
+   {
+    "ref": "E8",
+    "problem": "If sin (A − B) = 1/2, cos (A + B) = 1/2, 0° < A + B ≤ 90°, A > B, find A and B.",
+    "steps": [
+     "sin (A − B) = 1/2 = sin 30°, so A − B = 30°.",
+     "cos (A + B) = 1/2 = cos 60°, so A + B = 60°.",
+     "Add the two equations: 2A = 90°, so A = 45°.",
+     "Then B = 60° − 45° = 15°."
+    ]
+   }
+  ],
+  "checks": [
+   {
+    "q": "What is the value of sin 30° + cos 60°?",
+    "options": [
+     "1",
+     "1/2",
+     "√3",
+     "2"
+    ],
+    "answer": 0,
+    "why": [
+     "Right: sin 30° = 1/2 and cos 60° = 1/2, so the sum is 1.",
+     "That is only one of the two terms.",
+     "√3 is tan 60°.",
+     "Each term is 1/2, not 1."
+    ]
+   },
+   {
+    "q": "Which of these is NOT defined?",
+    "options": [
+     "tan 0°",
+     "sec 90°",
+     "cot 90°",
+     "cosec 90°"
+    ],
+    "answer": 1,
+    "why": [
+     "tan 0° = sin 0°/cos 0° = 0/1 = 0. It is defined.",
+     "Right: sec 90° = 1/cos 90° = 1/0, which is not defined.",
+     "cot 90° = cos 90°/sin 90° = 0/1 = 0. It is defined.",
+     "cosec 90° = 1/sin 90° = 1. It is defined."
+    ]
+   },
+   {
+    "q": "A ladder 10 m long leans against a wall and makes an angle of 60° with the ground. How far is the foot of the ladder from the wall?",
+    "options": [
+     "10√3 m",
+     "5√3 m",
+     "5 m",
+     "20 m"
+    ],
+    "answer": 2,
+    "why": [
+     "No side of the triangle can be longer than the ladder, which is the hypotenuse.",
+     "5√3 m is the height the ladder reaches on the wall (10 × sin 60°).",
+     "Right: the distance along the ground is the side adjacent to the 60° angle. cos 60° = distance/10, so distance = 10 × 1/2 = 5 m.",
+     "The hypotenuse is the longest side, so the distance must be less than 10 m."
+    ]
+   }
+  ],
+  "mistake": "Assuming the ratios grow in step with the angle: 'sin 60° must be twice sin 30°'. It is not: sin 30° = 1/2 and sin 60° = √3/2. For the same reason sin (A + B) is not sin A + sin B: sin 90° = 1, but sin 60° + sin 30° is about 1.37. Trigonometric ratios have to be looked up or worked out for each angle.",
+  "practice": [
+   {
+    "ref": "X8.2.1",
+    "part": "(i)",
+    "stem": "Evaluate:",
+    "q": "sin 60° cos 30° + sin 30° cos 60°",
+    "answer": "1",
+    "steps": [
+     "(√3/2)(√3/2) + (1/2)(1/2) = 3/4 + 1/4 = 1."
+    ]
+   },
+   {
+    "ref": "X8.2.1",
+    "part": "(ii)",
+    "q": "2 tan² 45° + cos² 30° − sin² 60°",
+    "answer": "2",
+    "steps": [
+     "2(1)² + (√3/2)² − (√3/2)² = 2 + 3/4 − 3/4 = 2."
+    ]
+   },
+   {
+    "ref": "X8.2.1",
+    "part": "(iii)",
+    "q": "cos 45° / (sec 30° + cosec 30°)",
+    "answer": "(3√2 − √6)/8",
+    "steps": [
+     "(1/√2) ÷ (2/√3 + 2) = (1/√2) × √3/(2 + 2√3) = √3/[2√2(1 + √3)].",
+     "Multiply top and bottom by (√3 − 1): √3(√3 − 1)/[2√2 × 2] = (3 − √3)/(4√2).",
+     "Multiply top and bottom by √2: (3√2 − √6)/8."
+    ]
+   },
+   {
+    "ref": "X8.2.1",
+    "part": "(iv)",
+    "q": "(sin 30° + tan 45° − cosec 60°) / (sec 30° + cos 60° + cot 45°)",
+    "answer": "(43 − 24√3)/11",
+    "steps": [
+     "Top: 1/2 + 1 − 2/√3 = 3/2 − 2/√3. Bottom: 2/√3 + 1/2 + 1 = 3/2 + 2/√3.",
+     "Multiply top and bottom by 2√3: (3√3 − 4)/(3√3 + 4).",
+     "Multiply top and bottom by (3√3 − 4): (27 − 24√3 + 16)/(27 − 16) = (43 − 24√3)/11."
+    ]
+   },
+   {
+    "ref": "X8.2.1",
+    "part": "(v)",
+    "q": "(5 cos² 60° + 4 sec² 30° − tan² 45°) / (sin² 30° + cos² 30°)",
+    "answer": "67/12",
+    "steps": [
+     "Top: 5(1/4) + 4(4/3) − 1 = 5/4 + 16/3 − 1 = (15 + 64 − 12)/12 = 67/12.",
+     "Bottom: 1/4 + 3/4 = 1.",
+     "The value is 67/12."
+    ]
+   },
+   {
+    "ref": "X8.2.2",
+    "part": "(i)",
+    "stem": "Choose the correct option and justify your choice.",
+    "q": "2 tan 30° / (1 + tan² 30°) = (A) sin 60° (B) cos 60° (C) tan 60° (D) sin 30°",
+    "answer": "(A) sin 60°",
+    "steps": [
+     "(2/√3)/(1 + 1/3) = (2/√3) × (3/4) = √3/2, which is sin 60°."
+    ]
+   },
+   {
+    "ref": "X8.2.2",
+    "part": "(ii)",
+    "q": "(1 − tan² 45°) / (1 + tan² 45°) = (A) tan 90° (B) 1 (C) sin 45° (D) 0",
+    "answer": "(D) 0",
+    "steps": [
+     "(1 − 1)/(1 + 1) = 0/2 = 0."
+    ]
+   },
+   {
+    "ref": "X8.2.2",
+    "part": "(iii)",
+    "q": "sin 2A = 2 sin A is true when A = (A) 0° (B) 30° (C) 45° (D) 60°",
+    "answer": "(A) 0°",
+    "steps": [
+     "At A = 0°: sin 0° = 0 and 2 sin 0° = 0. True.",
+     "At A = 30°: sin 60° = √3/2 but 2 sin 30° = 1. The other options fail in the same way."
+    ]
+   },
+   {
+    "ref": "X8.2.2",
+    "part": "(iv)",
+    "q": "2 tan 30° / (1 − tan² 30°) = (A) cos 60° (B) sin 60° (C) tan 60° (D) sin 30°",
+    "answer": "(C) tan 60°",
+    "steps": [
+     "(2/√3)/(1 − 1/3) = (2/√3) × (3/2) = √3, which is tan 60°."
+    ]
+   },
+   {
+    "ref": "X8.2.3",
+    "q": "If tan (A + B) = √3 and tan (A − B) = 1/√3; 0° < A + B ≤ 90°; A > B, find A and B.",
+    "answer": "A = 45°, B = 15°",
+    "steps": [
+     "tan (A + B) = √3 = tan 60°, so A + B = 60°.",
+     "tan (A − B) = 1/√3 = tan 30°, so A − B = 30°.",
+     "Adding: 2A = 90°, so A = 45° and B = 15°."
+    ]
+   },
+   {
+    "ref": "X8.2.4",
+    "part": "(i)",
+    "stem": "State whether the statement is true or false. Justify your answer.",
+    "q": "sin (A + B) = sin A + sin B.",
+    "answer": "False",
+    "steps": [
+     "Take A = 60° and B = 30°: sin 90° = 1, but sin 60° + sin 30° = √3/2 + 1/2, which is about 1.37."
+    ]
+   },
+   {
+    "ref": "X8.2.4",
+    "part": "(ii)",
+    "q": "The value of sin θ increases as θ increases.",
+    "answer": "True",
+    "steps": [
+     "For θ from 0° to 90°, sin θ goes 0, 1/2, 1/√2, √3/2, 1: it increases."
+    ]
+   },
+   {
+    "ref": "X8.2.4",
+    "part": "(iii)",
+    "q": "The value of cos θ increases as θ increases.",
+    "answer": "False",
+    "steps": [
+     "For θ from 0° to 90°, cos θ goes 1, √3/2, 1/√2, 1/2, 0: it decreases."
+    ]
+   },
+   {
+    "ref": "X8.2.4",
+    "part": "(iv)",
+    "q": "sin θ = cos θ for all values of θ.",
+    "answer": "False",
+    "steps": [
+     "It is true only for θ = 45°. For example sin 30° = 1/2 but cos 30° = √3/2."
+    ]
+   },
+   {
+    "ref": "X8.2.4",
+    "part": "(v)",
+    "q": "cot A is not defined for A = 0°.",
+    "answer": "True",
+    "steps": [
+     "cot 0° = cos 0°/sin 0° = 1/0, which is not defined."
+    ]
+   }
+  ],
+  "notes": [
+   {
+    "title": "Which angles, and why",
+    "text": "From geometry you already know how to construct angles of 30°, 45°, 60° and 90°. This section finds the trigonometric ratios of these angles, and of 0°."
+   },
+   {
+    "title": "Remark after the table",
+    "text": "From the table you can see that as ∠A increases from 0° to 90°, sin A increases from 0 to 1 and cos A decreases from 1 to 0."
+   },
+   {
+    "title": "Solving a right triangle",
+    "text": "After the examples the textbook notes: if one of the sides and any other part (either an acute angle or any side) of a right triangle is known, the remaining sides and angles of the triangle can be determined."
+   }
+  ],
+  "what_if": [
+   {
+    "q": "Why do only a few angles, like 30°, 45° and 60°, get exact values in the table?",
+    "think": "Because they sit inside very symmetric shapes: the square and the equilateral triangle. Most other angles, such as 20° or 37°, have ratios that cannot be written so simply, and tables or calculators give them as decimals."
+   },
+   {
+    "q": "sin 30° = cos 60° and sin 60° = cos 30°. Is that a coincidence?",
+    "think": "No. In any right triangle the two acute angles add up to 90°, and the side opposite to one is adjacent to the other. So the sine of an angle is always the cosine of its complement. The 'co' in cosine comes from 'complement'."
+   },
+   {
+    "q": "tan 89° is about 57 and tan 89.9° is about 573. What is happening near 90°?",
+    "think": "The adjacent side is shrinking towards 0 while the opposite side stays put, so the ratio grows without any limit. There is no number big enough to be tan 90°, which is why it is left undefined."
+   }
+  ],
+  "your_question": "Write one question about the special angles that you would like answered."
+ },
+ {
+  "concept_id": "MATH-C10CH08-003",
+  "version": 1,
+  "status": "draft",
+  "source": {
+   "span": "an equation is called an identity when it is true for all values of the variables involved.",
+   "where": "NCERT Mathematics, Class X, Chapter 8 Introduction to Trigonometry, Section 8.4",
+   "file": "jemh108"
+  },
+  "covers": [
+   "S8.4",
+   "S8.5"
+  ],
+  "imagine": "Pick any acute angle you like. Do not tell anyone what it is. Work out its sine and square it. Work out its cosine and square it. Add the two squares. A friend who has never seen your angle writes one number on a slip of paper before you even start, and seals it in an envelope.",
+  "predict": {
+   "q": "Whatever angle you secretly chose, what number is in the envelope?",
+   "options": [
+    "It depends on the angle",
+    "0",
+    "2",
+    "1"
+   ],
+   "answer": 3,
+   "reveal": "Always 1. For 30°: (1/2)² + (√3/2)² = 1/4 + 3/4 = 1. For 45°: 1/2 + 1/2 = 1. For any angle at all, sin²A + cos²A = 1. An equation like this, true for every value of the angle, is called a trigonometric identity. This one is the Pythagoras theorem in disguise."
+  },
+  "explain": [
+   {
+    "say": "An equation is an identity when it is true for all values of the variables involved. An equation involving trigonometric ratios of an angle is a trigonometric identity if it is true for all values of the angle."
+   },
+   {
+    "say": "Start from the Pythagoras theorem in triangle ABC, right-angled at B: AB² + BC² = AC². Divide every term by AC²: (AB/AC)² + (BC/AC)² = 1. That is, cos²A + sin²A = 1.",
+    "why": "AB/AC is cos A and BC/AC is sin A. The theorem about sides has turned into a statement about ratios. It holds for all A with 0° ≤ A ≤ 90°."
+   },
+   {
+    "say": "Divide the same equation by AB² instead: 1 + (BC/AB)² = (AC/AB)². That is, 1 + tan²A = sec²A.",
+    "why": "tan A and sec A are not defined at 90°, so this identity holds for 0° ≤ A < 90°."
+   },
+   {
+    "say": "Divide by BC²: (AB/BC)² + 1 = (AC/BC)². That is, cot²A + 1 = cosec²A.",
+    "why": "cot A and cosec A are not defined at 0°, so this identity holds for 0° < A ≤ 90°."
+   },
+   {
+    "say": "With these three identities, one ratio gives you all the others without drawing a triangle. If tan A = 1/√3, then cot A = √3, sec²A = 1 + 1/3 = 4/3, so sec A = 2/√3 and cos A = √3/2. Then sin A = √(1 − 3/4) = 1/2 and cosec A = 2."
+   },
+   {
+    "say": "To prove a new identity, take the more complicated side and transform it step by step until it becomes the other side. The usual moves: write everything in terms of sin and cos; take a common denominator; factorise; and replace sin²A + cos²A by 1 (or 1 − sin²A by cos²A, and so on).",
+    "why": "You may not 'cross-multiply' or move terms across the equals sign in a proof: that would assume the very thing you are trying to prove. Work on one side at a time."
+   }
+  ],
+  "figure": {
+   "widget": "right_triangle",
+   "initial": {
+    "angle": 40
+   },
+   "task": "Check that the fourth box stays equal to 1 for every angle. Then square tan and add 1: does it match the square of 1/cos?"
+  },
+  "example": {
+   "ref": "E10",
+   "problem": "Prove that sec A (1 − sin A)(sec A + tan A) = 1.",
+   "steps": [
+    "Write the left side in terms of sin A and cos A: (1/cos A)(1 − sin A)(1/cos A + sin A/cos A).",
+    "The last bracket is (1 + sin A)/cos A. So the left side is (1 − sin A)(1 + sin A)/cos²A.",
+    "(1 − sin A)(1 + sin A) = 1 − sin²A.",
+    "1 − sin²A = cos²A, from the identity sin²A + cos²A = 1.",
+    "So the left side is cos²A/cos²A = 1, which is the right side."
+   ]
+  },
+  "more_examples": [
+   {
+    "ref": "E9",
+    "problem": "Express the ratios cos A, tan A and sec A in terms of sin A.",
+    "steps": [
+     "cos²A + sin²A = 1 gives cos²A = 1 − sin²A, so cos A = √(1 − sin²A). (The positive root, since A is acute.)",
+     "tan A = sin A/cos A = sin A/√(1 − sin²A).",
+     "sec A = 1/cos A = 1/√(1 − sin²A)."
+    ]
+   },
+   {
+    "ref": "E11",
+    "problem": "Prove that (cot A − cos A)/(cot A + cos A) = (cosec A − 1)/(cosec A + 1).",
+    "steps": [
+     "Write cot A as cos A/sin A. The left side is (cos A/sin A − cos A)/(cos A/sin A + cos A).",
+     "Take cos A out of the top and the bottom: cos A (1/sin A − 1) / cos A (1/sin A + 1).",
+     "Cancel cos A: (1/sin A − 1)/(1/sin A + 1).",
+     "1/sin A is cosec A. So the left side is (cosec A − 1)/(cosec A + 1), which is the right side."
+    ]
+   },
+   {
+    "ref": "E12",
+    "problem": "Prove that (sin θ − cos θ + 1)/(sin θ + cos θ − 1) = 1/(sec θ − tan θ), using the identity sec²θ = 1 + tan²θ.",
+    "steps": [
+     "Divide the top and the bottom of the left side by cos θ: (tan θ − 1 + sec θ)/(tan θ + 1 − sec θ).",
+     "Group it as {(tan θ + sec θ) − 1}/{(tan θ − sec θ) + 1}, and multiply top and bottom by (tan θ − sec θ).",
+     "The top becomes (tan²θ − sec²θ) − (tan θ − sec θ). Since sec²θ = 1 + tan²θ, tan²θ − sec²θ = −1. So the top is −1 − tan θ + sec θ.",
+     "The bottom is {tan θ − sec θ + 1}(tan θ − sec θ).",
+     "The top, −1 − tan θ + sec θ, is −(tan θ − sec θ + 1). Cancel the common bracket: the fraction is −1/(tan θ − sec θ).",
+     "−1/(tan θ − sec θ) = 1/(sec θ − tan θ), which is the right side."
+    ]
+   }
+  ],
+  "checks": [
+   {
+    "q": "If sin A = 3/5 for an acute angle A, what is cos A?",
+    "options": [
+     "16/25",
+     "2/5",
+     "4/5",
+     "5/3"
+    ],
+    "answer": 2,
+    "why": [
+     "16/25 is cos²A. Take the square root.",
+     "sin A + cos A is not 1. It is the squares that add up to 1.",
+     "Right: cos²A = 1 − 9/25 = 16/25, so cos A = 4/5.",
+     "5/3 is cosec A, and no cosine can be greater than 1."
+    ]
+   },
+   {
+    "q": "What is the value of sec²A − tan²A, wherever it is defined?",
+    "options": [
+     "0",
+     "1",
+     "−1",
+     "It depends on A"
+    ],
+    "answer": 1,
+    "why": [
+     "sec²A and tan²A are not equal: they always differ by 1.",
+     "Right: 1 + tan²A = sec²A, so sec²A − tan²A = 1.",
+     "That would be tan²A − sec²A, the other way round.",
+     "That is the point of an identity: the value is the same for every A."
+    ]
+   },
+   {
+    "q": "A student proves an identity by cross-multiplying the two sides and simplifying until both sides are equal. Why is this not accepted as a proof?",
+    "options": [
+     "Cross-multiplying is never allowed in mathematics",
+     "The answer must always be 1",
+     "It starts by treating the two sides as equal, which is what has to be proved",
+     "Identities cannot be proved, only checked with numbers"
+    ],
+    "answer": 2,
+    "why": [
+     "Cross-multiplying is fine for solving equations. The trouble here is different.",
+     "Identities come in every shape, not only '= 1'.",
+     "Right: operating on both sides at once assumes the equality. A proof transforms one side into the other, or reduces each side separately to the same expression.",
+     "They can be proved from the three basic identities. Checking a few angles is not a proof."
+    ]
+   }
+  ],
+  "mistake": "Writing sin²A + cos²A = 1 as sin A + cos A = 1. The squares add up to 1, not the ratios themselves: sin 30° + cos 30° is about 1.37. A second slip: (sin A + cos A)² is not sin²A + cos²A. It is 1 + 2 sin A cos A, because the middle term of the square cannot be dropped.",
+  "practice": [
+   {
+    "ref": "X8.3.1",
+    "q": "Express the trigonometric ratios sin A, sec A and tan A in terms of cot A.",
+    "answer": "sin A = 1/√(1 + cot²A), tan A = 1/cot A, sec A = √(1 + cot²A)/cot A",
+    "steps": [
+     "cosec²A = 1 + cot²A, so cosec A = √(1 + cot²A) and sin A = 1/√(1 + cot²A).",
+     "tan A = 1/cot A.",
+     "sec²A = 1 + tan²A = 1 + 1/cot²A = (cot²A + 1)/cot²A, so sec A = √(1 + cot²A)/cot A."
+    ]
+   },
+   {
+    "ref": "X8.3.2",
+    "q": "Write all the other trigonometric ratios of ∠A in terms of sec A.",
+    "answer": "cos A = 1/sec A, sin A = √(sec²A − 1)/sec A, tan A = √(sec²A − 1), cot A = 1/√(sec²A − 1), cosec A = sec A/√(sec²A − 1)",
+    "steps": [
+     "cos A = 1/sec A.",
+     "tan²A = sec²A − 1, so tan A = √(sec²A − 1) and cot A = 1/√(sec²A − 1).",
+     "sin A = tan A × cos A = √(sec²A − 1)/sec A, and cosec A is its reciprocal."
+    ]
+   },
+   {
+    "ref": "X8.3.3",
+    "part": "(i)",
+    "stem": "Choose the correct option. Justify your choice.",
+    "q": "9 sec²A − 9 tan²A = (A) 1 (B) 9 (C) 8 (D) 0",
+    "answer": "(B) 9",
+    "steps": [
+     "9(sec²A − tan²A) = 9 × 1 = 9."
+    ]
+   },
+   {
+    "ref": "X8.3.3",
+    "part": "(ii)",
+    "q": "(1 + tan θ + sec θ)(1 + cot θ − cosec θ) = (A) 0 (B) 1 (C) 2 (D) −1",
+    "answer": "(C) 2",
+    "steps": [
+     "In sin and cos: [(cos θ + sin θ + 1)/cos θ] × [(sin θ + cos θ − 1)/sin θ].",
+     "The tops multiply to (sin θ + cos θ)² − 1 = 1 + 2 sin θ cos θ − 1 = 2 sin θ cos θ.",
+     "Divide by sin θ cos θ: the value is 2."
+    ]
+   },
+   {
+    "ref": "X8.3.3",
+    "part": "(iii)",
+    "q": "(sec A + tan A)(1 − sin A) = (A) sec A (B) sin A (C) cosec A (D) cos A",
+    "answer": "(D) cos A",
+    "steps": [
+     "sec A + tan A = (1 + sin A)/cos A.",
+     "(1 + sin A)(1 − sin A)/cos A = (1 − sin²A)/cos A = cos²A/cos A = cos A."
+    ]
+   },
+   {
+    "ref": "X8.3.3",
+    "part": "(iv)",
+    "q": "(1 + tan²A)/(1 + cot²A) = (A) sec²A (B) −1 (C) cot²A (D) tan²A",
+    "answer": "(D) tan²A",
+    "steps": [
+     "1 + tan²A = sec²A and 1 + cot²A = cosec²A.",
+     "sec²A/cosec²A = (1/cos²A) × sin²A = tan²A."
+    ]
+   },
+   {
+    "ref": "X8.3.4",
+    "part": "(i)",
+    "stem": "Prove the identity, where the angles involved are acute angles for which the expressions are defined.",
+    "q": "(cosec θ − cot θ)² = (1 − cos θ)/(1 + cos θ)",
+    "answer": "Write the left side in sin and cos, then factorise 1 − cos²θ.",
+    "steps": [
+     "Left side = (1/sin θ − cos θ/sin θ)² = (1 − cos θ)²/sin²θ.",
+     "sin²θ = 1 − cos²θ = (1 − cos θ)(1 + cos θ).",
+     "So the left side = (1 − cos θ)²/[(1 − cos θ)(1 + cos θ)] = (1 − cos θ)/(1 + cos θ)."
+    ]
+   },
+   {
+    "ref": "X8.3.4",
+    "part": "(ii)",
+    "q": "cos A/(1 + sin A) + (1 + sin A)/cos A = 2 sec A",
+    "answer": "Add the two fractions and use sin²A + cos²A = 1.",
+    "steps": [
+     "Left side = [cos²A + (1 + sin A)²]/[(1 + sin A) cos A].",
+     "The top is cos²A + 1 + 2 sin A + sin²A = 2 + 2 sin A = 2(1 + sin A).",
+     "Cancel (1 + sin A): the left side is 2/cos A = 2 sec A."
+    ]
+   },
+   {
+    "ref": "X8.3.4",
+    "part": "(iii)",
+    "q": "tan θ/(1 − cot θ) + cot θ/(1 − tan θ) = 1 + sec θ cosec θ",
+    "answer": "Write everything in sin θ and cos θ, then use a³ − b³ = (a − b)(a² + ab + b²).",
+    "steps": [
+     "tan θ/(1 − cot θ) = (sin θ/cos θ) ÷ [(sin θ − cos θ)/sin θ] = sin²θ/[cos θ (sin θ − cos θ)].",
+     "cot θ/(1 − tan θ) = (cos θ/sin θ) ÷ [(cos θ − sin θ)/cos θ] = −cos²θ/[sin θ (sin θ − cos θ)].",
+     "Adding: (sin³θ − cos³θ)/[sin θ cos θ (sin θ − cos θ)].",
+     "sin³θ − cos³θ = (sin θ − cos θ)(sin²θ + sin θ cos θ + cos²θ) = (sin θ − cos θ)(1 + sin θ cos θ).",
+     "So the left side = (1 + sin θ cos θ)/(sin θ cos θ) = 1/(sin θ cos θ) + 1 = sec θ cosec θ + 1."
+    ]
+   },
+   {
+    "ref": "X8.3.4",
+    "part": "(iv)",
+    "q": "(1 + sec A)/sec A = sin²A/(1 − cos A)",
+    "answer": "Both sides simplify to 1 + cos A.",
+    "steps": [
+     "Left side = (1 + 1/cos A) ÷ (1/cos A) = cos A + 1.",
+     "Right side = (1 − cos²A)/(1 − cos A) = (1 − cos A)(1 + cos A)/(1 − cos A) = 1 + cos A.",
+     "Both sides equal 1 + cos A."
+    ]
+   },
+   {
+    "ref": "X8.3.4",
+    "part": "(v)",
+    "q": "(cos A − sin A + 1)/(cos A + sin A − 1) = cosec A + cot A, using the identity cosec²A = 1 + cot²A",
+    "answer": "Divide top and bottom by sin A and replace 1 by cosec²A − cot²A in the top.",
+    "steps": [
+     "Divide top and bottom by sin A: (cot A − 1 + cosec A)/(cot A + 1 − cosec A).",
+     "In the top, write 1 as cosec²A − cot²A = (cosec A − cot A)(cosec A + cot A).",
+     "Top = (cosec A + cot A) − (cosec A − cot A)(cosec A + cot A) = (cosec A + cot A)(1 − cosec A + cot A).",
+     "The bottom is (cot A + 1 − cosec A), the same as the second bracket. Cancel it: the left side is cosec A + cot A."
+    ]
+   },
+   {
+    "ref": "X8.3.4",
+    "part": "(vi)",
+    "q": "√[(1 + sin A)/(1 − sin A)] = sec A + tan A",
+    "answer": "Multiply top and bottom inside the root by (1 + sin A).",
+    "steps": [
+     "(1 + sin A)/(1 − sin A) = (1 + sin A)²/[(1 − sin A)(1 + sin A)] = (1 + sin A)²/cos²A.",
+     "The square root is (1 + sin A)/cos A.",
+     "(1 + sin A)/cos A = 1/cos A + sin A/cos A = sec A + tan A."
+    ]
+   },
+   {
+    "ref": "X8.3.4",
+    "part": "(vii)",
+    "q": "(sin θ − 2 sin³θ)/(2 cos³θ − cos θ) = tan θ",
+    "answer": "Factorise, then show 2 cos²θ − 1 = 1 − 2 sin²θ.",
+    "steps": [
+     "Left side = sin θ (1 − 2 sin²θ)/[cos θ (2 cos²θ − 1)].",
+     "2 cos²θ − 1 = 2(1 − sin²θ) − 1 = 1 − 2 sin²θ.",
+     "The brackets cancel, leaving sin θ/cos θ = tan θ."
+    ]
+   },
+   {
+    "ref": "X8.3.4",
+    "part": "(viii)",
+    "q": "(sin A + cosec A)² + (cos A + sec A)² = 7 + tan²A + cot²A",
+    "answer": "Expand both squares. Each middle term is 2, because sin A × cosec A = 1 and cos A × sec A = 1.",
+    "steps": [
+     "Left side = sin²A + 2 + cosec²A + cos²A + 2 + sec²A.",
+     "sin²A + cos²A = 1, so this is 5 + cosec²A + sec²A.",
+     "cosec²A = 1 + cot²A and sec²A = 1 + tan²A.",
+     "So the left side = 5 + 1 + cot²A + 1 + tan²A = 7 + tan²A + cot²A."
+    ]
+   },
+   {
+    "ref": "X8.3.4",
+    "part": "(ix)",
+    "q": "(cosec A − sin A)(sec A − cos A) = 1/(tan A + cot A)",
+    "answer": "Both sides simplify to sin A cos A.",
+    "steps": [
+     "Left side = [(1 − sin²A)/sin A] × [(1 − cos²A)/cos A] = (cos²A/sin A)(sin²A/cos A) = sin A cos A.",
+     "Right side = 1 ÷ (sin A/cos A + cos A/sin A) = 1 ÷ [(sin²A + cos²A)/(sin A cos A)] = sin A cos A.",
+     "Both sides equal sin A cos A."
+    ]
+   },
+   {
+    "ref": "X8.3.4",
+    "part": "(x)",
+    "q": "(1 + tan²A)/(1 + cot²A) = [(1 − tan A)/(1 − cot A)]² = tan²A",
+    "answer": "The first expression is sec²A/cosec²A. In the second, (1 − tan A)/(1 − cot A) simplifies to −tan A.",
+    "steps": [
+     "(1 + tan²A)/(1 + cot²A) = sec²A/cosec²A = sin²A/cos²A = tan²A.",
+     "1 − cot A = 1 − 1/tan A = (tan A − 1)/tan A.",
+     "So (1 − tan A)/(1 − cot A) = (1 − tan A) × tan A/(tan A − 1) = −tan A.",
+     "Its square is tan²A. All three expressions are equal."
+    ]
+   }
+  ],
+  "notes": [
+   {
+    "title": "Where each identity is valid",
+    "text": "cos²A + sin²A = 1 is true for all A with 0° ≤ A ≤ 90°. 1 + tan²A = sec²A is true at 0° but not at 90°, where tan A and sec A are not defined, so it holds for 0° ≤ A < 90°. cot²A + 1 = cosec²A fails only at 0°, where cot A and cosec A are not defined, so it holds for 0° < A ≤ 90°."
+   },
+   {
+    "title": "Chapter summary",
+    "text": "The chapter lists six points. 1. In a right triangle ABC, right-angled at B: sin A = opposite/hypotenuse, cos A = adjacent/hypotenuse, tan A = opposite/adjacent. 2. cosec A = 1/sin A, sec A = 1/cos A, tan A = 1/cot A and tan A = sin A/cos A. 3. If one trigonometric ratio of an acute angle is known, the remaining ratios can be determined. 4. The values of the trigonometric ratios for 0°, 30°, 45°, 60° and 90°. 5. The value of sin A or cos A never exceeds 1, whereas the value of sec A (for 0° ≤ A < 90°) or cosec A (for 0° < A ≤ 90°) is always greater than or equal to 1. 6. sin²A + cos²A = 1; sec²A − tan²A = 1 for 0° ≤ A < 90°; cosec²A = 1 + cot²A for 0° < A ≤ 90°."
+   }
+  ],
+  "what_if": [
+   {
+    "q": "Is sin²A + cos²A = 1 really a new fact, or an old one in new clothes?",
+    "think": "It is the Pythagoras theorem for a right triangle whose hypotenuse is 1 unit long. In that triangle the two shorter sides are exactly sin A and cos A, and the theorem says their squares add up to 1²."
+   },
+   {
+    "q": "An identity holds for every angle. Is 2 sin A = 1 an identity?",
+    "think": "No. It is true only when sin A = 1/2, that is, for A = 30° among acute angles. An equation that holds for some values only is an ordinary equation, to be solved. An identity has nothing to solve."
+   },
+   {
+    "q": "If you check an identity at 30°, 45° and 60° and it works each time, have you proved it?",
+    "think": "No. Three angles, or three thousand, are not all angles. sin 2A = 2 sin A works at 0° and at no other acute angle, yet a single lucky check could mislead you. Only an argument that works for a general A is a proof."
+   }
+  ],
+  "your_question": "Write one question about equations that are always true that this lesson raised for you."
+ }
+]

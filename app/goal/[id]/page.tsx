@@ -1,8 +1,9 @@
 'use client'
-// app/goal/[id]/page.tsx — complete student daily plan view
+// app/goal/[id]/page.tsx - complete student daily plan view
 // Shows: countdown, readiness, streak, velocity, today's blocks, actions
 import { useEffect, useState } from 'react'
 import { useRouter, useParams } from 'next/navigation'
+import AppHeader from '@/app/components/AppHeader'
 
 type Block = {
   topic: string; subject: string | null; project_id: string
@@ -67,7 +68,7 @@ export default function GoalPage() {
     }
     const url = window.location.origin + '/share/' + data.goal.share_token
     try { await navigator.clipboard.writeText(url) } catch { prompt('Copy this link:', url) }
-    setShareMsg('Link copied — share it with a parent or guardian')
+    setShareMsg('Link copied - share it with a parent or guardian')
     setTimeout(() => setShareMsg(''), 4000)
   }
 
@@ -92,32 +93,34 @@ export default function GoalPage() {
   )
 
   return (
-    <div style={{ minHeight: '100vh', background: 'var(--bg-base)', color: 'var(--text-primary)', padding: '24px 16px' }}>
+    <div style={{ minHeight: '100vh', background: 'var(--bg-base)', color: 'var(--text-primary)' }}>
+      <AppHeader />
+    <div style={{ padding: '24px 16px' }}>
       <div style={{ maxWidth: 720, margin: '0 auto' }}>
 
         {/* Back + header */}
         <button onClick={() => router.push('/dashboard')} style={{ background: 'none', border: 'none', color: 'var(--text-secondary)', cursor: 'pointer', fontSize: 13, padding: 0, marginBottom: 12 }}>
-          ← Dashboard
+          Back to home
         </button>
         <h1 style={{ fontSize: 26, fontWeight: 800, letterSpacing: '-0.02em', margin: '0 0 2px' }}>{goal.goal_name}</h1>
         <p style={{ fontSize: 13, color: 'var(--text-secondary)', marginBottom: 20 }}>
           {goal.goal_type.charAt(0).toUpperCase() + goal.goal_type.slice(1)}
-          {goal.board_or_body ? ' · ' + goal.board_or_body : ''}
-          {goal.exam_date ? ' · Exam ' + new Date(goal.exam_date).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : ''}
+          {goal.board_or_body ? ', ' + goal.board_or_body : ''}
+          {goal.exam_date ? ', Exam ' + new Date(goal.exam_date).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : ''}
         </p>
 
         {/* Stats */}
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(110px, 1fr))', gap: 10, marginBottom: 20 }}>
-          {statCard(daysRemaining !== null ? daysRemaining : '—', 'Days to exam', 'var(--accent)')}
+          {statCard(daysRemaining !== null ? daysRemaining : '-', 'Days to exam', 'var(--accent)')}
           {statCard((goal.exam_readiness ?? 0) + '%', 'Readiness', 'var(--green)')}
-          {statCard(streak + (streak === 1 ? ' day' : ' days'), 'Streak 🔥', 'var(--amber)')}
-          {statCard(velocity > 0 ? velocity + '/d' : '—', 'Concepts/day', 'var(--text-primary)')}
+          {statCard(streak + (streak === 1 ? ' day' : ' days'), 'Streak', 'var(--amber)')}
+          {statCard(velocity > 0 ? velocity + '/d' : '-', 'Concepts/day', 'var(--text-primary)')}
         </div>
 
         {/* Action bar */}
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 20 }}>
           {[
-            { label: recalcing ? 'Recalculating…' : 'Recalculate', action: recalc, disabled: recalcing },
+            { label: recalcing ? 'Recalculating...' : 'Recalculate', action: recalc, disabled: recalcing },
             { label: 'Share with parent', action: share, disabled: false },
             { label: 'Edit goal', action: () => router.push('/goal/' + goalId + '/edit'), disabled: false },
             { label: 'Delete', action: del, disabled: false, danger: true },
@@ -141,8 +144,8 @@ export default function GoalPage() {
         {blocks.length === 0 ? (
           <div style={{ textAlign: 'center', color: 'var(--text-muted)', padding: '40px 0', fontSize: 14 }}>
             {todaysPlan?.total_minutes === 0
-              ? '✓ No study time set for today. Rest well!'
-              : 'No topics found yet — make sure your projects have uploaded materials and a course brain has been generated.'}
+              ? 'No study time set for today. Rest well!'
+              : 'No topics found yet - make sure your projects have uploaded materials and a course brain has been generated.'}
           </div>
         ) : blocks.map((block, i) => (
           <div key={i} style={{ background: 'var(--bg-surface)', border: '1px solid var(--border)', borderRadius: 12, padding: 18, marginBottom: 10 }}>
@@ -161,12 +164,12 @@ export default function GoalPage() {
             </div>
             <div style={{ display: 'flex', gap: 8 }}>
               <button onClick={() => router.push('/project/' + block.project_id + '?topic=' + encodeURIComponent(block.topic))}
-                style={{ padding: '7px 16px', borderRadius: 8, fontSize: 13, fontWeight: 600, cursor: 'pointer', background: 'var(--accent)', color: '#0d1117', border: 'none' }}>
+                style={{ padding: '7px 16px', borderRadius: 8, fontSize: 13, fontWeight: 600, cursor: 'pointer', background: 'var(--accent)', color: 'var(--on-accent)', border: 'none' }}>
                 Start studying
               </button>
               <button onClick={() => markDone(block)} disabled={completing === block.topic}
                 style={{ padding: '7px 16px', borderRadius: 8, fontSize: 13, fontWeight: 600, cursor: completing === block.topic ? 'default' : 'pointer', background: 'var(--bg-elevated)', color: 'var(--text-primary)', border: '1px solid var(--border)', opacity: completing === block.topic ? 0.6 : 1 }}>
-                {completing === block.topic ? 'Saving…' : 'Mark done'}
+                {completing === block.topic ? 'Saving...' : 'Mark done'}
               </button>
               <button onClick={() => router.push('/project/' + block.project_id + '/quiz?topic=' + encodeURIComponent(block.topic))}
                 style={{ padding: '7px 16px', borderRadius: 8, fontSize: 13, fontWeight: 600, cursor: 'pointer', background: 'var(--bg-elevated)', color: 'var(--text-primary)', border: '1px solid var(--border)' }}>
@@ -180,6 +183,7 @@ export default function GoalPage() {
           </div>
         ))}
       </div>
+    </div>
     </div>
   )
 }

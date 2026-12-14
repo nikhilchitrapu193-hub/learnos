@@ -1,166 +1,166 @@
-// lib/learn.ts  <- NEW
-// Server-side read layer for the NCERT lesson section (/learn).
-// Everything a lesson page shows comes from the database: the reviewed
-// teaching entry, its NCERT source line and its interactive settings record.
+// lib/learn.ts  <- REPLACE
+// Server-side read layer for the NCERT course (/learn).
+//
+// The course itself (classes, chapters, topic pages) comes from the in-memory
+// snapshot in lib/course-snapshot.ts. This file adds the one thing that belongs
+// to a single student: which topics they have marked as done. So a request
+// costs one small database read, not a dozen.
+//
+// Every topic in the current syllabus opens a page: the full lesson when its
+// teaching entry has passed review, otherwise a topic page built from the
+// genome. Teaching text that has not passed review is never returned from here.
 // No AI call is made anywhere on this path.
 import 'server-only'
 import { getSupabaseAdmin } from './supabase-admin'
-import { validateInteractiveSpec, type InteractiveSpec } from './interactive-spec'
+import { getCourse } from './course-snapshot'
+import { RICH_LESSONS } from '../content/lessons/index'
+import { isLessonReviewer, richLessonServable, type RichLesson } from './rich-lesson'
+import type { CourseConcept, CourseTopic } from './course-build'
 import {
-  chapterNumber, chapterTitle, conceptIndex, countCoverage, lessonStatus, SERVABLE,
+  bookFor, gradeOf, GRADES, isConceptId, isHeldBack, nextUp, opensPage,
   type CoverageCounts, type LessonStatus,
 } from './learn-catalog'
 
-export type IndexConcept = { concept_id: string; name: string; status: LessonStatus; has_widget: boolean }
-export type IndexChapter = { chapter_ref: string; number: number; title: string; concepts: IndexConcept[]; coverage: CoverageCounts }
-export type LearnIndex = { grade: number; subject: string; chapters: IndexChapter[]; coverage: CoverageCounts }
+export type { LessonBody, MapLink, TextbookLine, TopicLink } from './course-build'
 
-export type Lesson = {
-  concept_id: string
+// rich: this topic has an interactive lesson file. 'ready' = reviewed, shown to
+// everyone; 'draft' = not reviewed, listed for reviewers only.
+export type IndexConcept = {
+  concept_id: string; name: string; status: LessonStatus; has_widget: boolean; done: boolean; rich?: 'ready' | 'draft'
+}
+export type IndexChapter = {
+  chapter_ref: string; number: number; title: string; concepts: IndexConcept[]; coverage: CoverageCounts; held_back: number
+}
+export type LearnIndex = {
   grade: number
-  chapter_ref: string
-  chapter_title: string
-  name: string
-  review_status: string
-  hook: string | null
-  ncert_definition: string
-  ncert_span: string
-  ncert_source: string
-  plain_explanation: string
-  worked_example: string
-  common_mistake: string | null
-  why_it_matters: string | null
-  attempt_prompt: string | null
-  attempt_answer: string | null
-  attempt_hint_ladder: string[]
-  interactive: InteractiveSpec | null
-  previous: { concept_id: string; name: string } | null
-  next: { concept_id: string; name: string } | null
+  subject: string
+  book: string
+  note: string | null
+  chapters: IndexChapter[]
+  coverage: CoverageCounts
+  open_topics: number
+  done: number
+  held_back: number
+  next_up: { concept_id: string; name: string } | null
 }
 
-type TreatmentRow = {
-  grade: number
-  chapter_ref: string
-  concepts: { concept_id: string | null; canonical_name: string | null; title: string | null; subject: string | null; syllabus_status: string | null } | null
+// rich: the interactive lesson, when one exists and this viewer may see it.
+// rich_draft: true when it is an unreviewed draft shown to a reviewer.
+export type Topic = CourseTopic & { done: boolean; rich: RichLesson | null; rich_draft: boolean }
+
+// The interactive lesson for a concept as this viewer may see it.
+function richFor(conceptId: string, email?: string | null): { lesson: RichLesson; draft: boolean } | null {
+  const lesson = RICH_LESSONS[conceptId]
+  if (!lesson) return null
+  if (richLessonServable(lesson)) return { lesson, draft: false }
+  return isLessonReviewer(email) ? { lesson, draft: true } : null
 }
 
-type EntryRow = { concept_id: string; review_status: string; in_current_syllabus: boolean; version: number; interactive_spec: unknown }
+export type GradeSummary = { grade: number; book: string; chapters: number; topics: number; lessons: number; done: number }
+export type CourseSummary = { grades: GradeSummary[]; last_grade: number | null }
 
-// Every concept of a class, grouped by chapter, with its coverage status.
-// Concepts without a lesson are listed too, so nothing is silently missing.
-export async function getLearnIndex(grade: number, subject = 'mathematics'): Promise<LearnIndex> {
-  const supabase = getSupabaseAdmin()
+const EMPTY: CoverageCounts = { total: 0, live: 0, in_review: 0, not_written: 0, not_in_syllabus: 0 }
 
-  const { data: tData, error: tErr } = await supabase
-    .from('concept_treatments')
-    .select('grade, chapter_ref, concepts!inner(concept_id, canonical_name, title, subject, syllabus_status)')
-    .eq('grade', grade)
-    .eq('concepts.subject', subject)
-  if (tErr) throw new Error(`learn index: ${tErr.message}`)
+// Concept ids this student has marked as done, newest first.
+async function doneList(userId: string | null | undefined, grade?: number): Promise<string[]> {
+  if (!userId) return []
+  let q = getSupabaseAdmin().from('lesson_progress').select('concept_id, completed_at').eq('user_id', userId)
+  if (grade) q = q.like('concept_id', `%-C${grade}CH%`)
+  const { data, error } = await q.order('completed_at', { ascending: false }).limit(5000)
+  if (error) throw new Error(`lesson progress: ${error.message}`)
+  return ((data ?? []) as { concept_id: string }[]).map(r => r.concept_id)
+}
 
-  const { data: eData, error: eErr } = await supabase
-    .from('concept_teaching_entries')
-    .select('concept_id, review_status, in_current_syllabus, version, interactive_spec')
-    .eq('grade', grade)
-  if (eErr) throw new Error(`learn index: ${eErr.message}`)
-
-  // newest version per concept
-  const newest = new Map<string, EntryRow>()
-  for (const e of (eData ?? []) as unknown as EntryRow[]) {
-    const cur = newest.get(e.concept_id)
-    if (!cur || e.version > cur.version) newest.set(e.concept_id, e)
+// Every topic of a class, grouped by chapter, in textbook order, with this
+// student's ticks. Held-back concepts are counted but not listed.
+export async function getLearnIndex(grade: number, userId?: string | null, email?: string | null): Promise<LearnIndex> {
+  const [course, doneIds] = await Promise.all([getCourse(), doneList(userId, grade)])
+  const g = course.grades[grade]
+  const book = bookFor(grade)
+  if (!g) {
+    return {
+      grade, subject: 'mathematics', book: book.name, note: book.note, chapters: [], coverage: { ...EMPTY },
+      open_topics: 0, done: 0, held_back: 0, next_up: null,
+    }
   }
-
-  const byChapter = new Map<string, IndexConcept[]>()
-  for (const t of (tData ?? []) as unknown as TreatmentRow[]) {
-    const c = t.concepts
-    if (!c || !c.concept_id) continue
-    const entry = newest.get(c.concept_id) ?? null
-    const status = lessonStatus(c.syllabus_status, entry)
-    const list = byChapter.get(t.chapter_ref) ?? []
-    list.push({
-      concept_id: c.concept_id,
-      name: c.canonical_name ?? c.title ?? c.concept_id,
-      status,
-      has_widget: !!entry && validateInteractiveSpec(entry.interactive_spec).ok,
-    })
-    byChapter.set(t.chapter_ref, list)
+  const done = new Set(doneIds)
+  const withDone = (c: CourseConcept): IndexConcept => {
+    const rich = opensPage(c.status) ? richFor(c.concept_id, email) : null
+    return { ...c, done: done.has(c.concept_id), ...(rich ? { rich: rich.draft ? 'draft' as const : 'ready' as const } : {}) }
   }
-
-  const chapters: IndexChapter[] = [...byChapter.entries()]
-    .map(([chapter_ref, concepts]) => {
-      concepts.sort((a, b) => conceptIndex(a.concept_id) - conceptIndex(b.concept_id))
-      return {
-        chapter_ref,
-        number: chapterNumber(chapter_ref),
-        title: chapterTitle(chapter_ref),
-        concepts,
-        coverage: countCoverage(concepts.map(c => c.status)),
-      }
-    })
-    .sort((a, b) => a.number - b.number)
-
+  const chapters: IndexChapter[] = g.chapters.map(ch => ({ ...ch, concepts: ch.concepts.map(withDone) }))
+  const all = chapters.flatMap(ch => ch.concepts)
+  const next = nextUp(all)
   return {
     grade,
-    subject,
+    subject: g.subject,
+    book: g.book,
+    note: g.note,
     chapters,
-    coverage: countCoverage(chapters.flatMap(ch => ch.concepts.map(c => c.status))),
+    coverage: g.coverage,
+    open_topics: g.open_topics,
+    done: all.filter(c => opensPage(c.status) && c.done).length,
+    held_back: g.held_back,
+    next_up: next ? { concept_id: next.concept_id, name: next.name } : null,
   }
 }
 
-// One servable lesson, or null when the concept has no reviewed entry.
-export async function getLesson(conceptId: string): Promise<Lesson | null> {
-  if (!/^[A-Z]+-C\d+CH\d+-\d+$/.test(conceptId)) return null
-  const supabase = getSupabaseAdmin()
-
-  const { data, error } = await supabase
-    .from('concept_teaching_entries')
-    .select(
-      'concept_id, grade, chapter_ref, canonical_name, review_status, hook, ncert_definition, ncert_span, ' +
-        'ncert_source, plain_explanation, worked_example, common_mistake, why_it_matters, ' +
-        'attempt_prompt, attempt_answer, attempt_hint_ladder, interactive_spec',
-    )
-    .eq('concept_id', conceptId)
-    .in('review_status', SERVABLE)
-    .eq('in_current_syllabus', true)
-    .order('version', { ascending: false })
-    .limit(1)
-    .maybeSingle()
-  if (error) throw new Error(`lesson: ${error.message}`)
-  if (!data) return null
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const e = data as any
-
-  const ladderRaw: unknown = e.attempt_hint_ladder
-  const ladder = Array.isArray(ladderRaw) ? ladderRaw.filter((h): h is string => typeof h === 'string') : []
-  const check = validateInteractiveSpec(e.interactive_spec)
-
-  // previous / next live lesson in the same class, in textbook order
-  const index = await getLearnIndex(e.grade)
-  const liveOrder = index.chapters.flatMap(ch => ch.concepts.filter(c => c.status === 'live'))
-  const pos = liveOrder.findIndex(c => c.concept_id === conceptId)
-  const link = (c: IndexConcept | undefined) => (c ? { concept_id: c.concept_id, name: c.name } : null)
-
+// One line per class for the dashboard: how much there is and how far the student has got.
+export async function getCourseSummary(userId?: string | null): Promise<CourseSummary> {
+  const [course, doneIds] = await Promise.all([getCourse(), doneList(userId)])
+  const done = new Set(doneIds)
+  const lastGrade = doneIds.length > 0 ? gradeOf(doneIds[0]) || null : null
   return {
-    concept_id: e.concept_id,
-    grade: e.grade,
-    chapter_ref: e.chapter_ref,
-    chapter_title: chapterTitle(e.chapter_ref),
-    name: e.canonical_name,
-    review_status: e.review_status,
-    hook: e.hook ?? null,
-    ncert_definition: e.ncert_definition,
-    ncert_span: e.ncert_span,
-    ncert_source: e.ncert_source,
-    plain_explanation: e.plain_explanation,
-    worked_example: e.worked_example,
-    common_mistake: e.common_mistake ?? null,
-    why_it_matters: e.why_it_matters ?? null,
-    attempt_prompt: e.attempt_prompt ?? null,
-    attempt_answer: e.attempt_answer ?? null,
-    attempt_hint_ladder: ladder,
-    interactive: check.ok ? check.spec : null,
-    previous: pos > 0 ? link(liveOrder[pos - 1]) : null,
-    next: pos >= 0 ? link(liveOrder[pos + 1]) : null,
+    grades: GRADES.map(grade => {
+      const g = course.grades[grade]
+      return {
+        grade,
+        book: bookFor(grade).name,
+        chapters: g ? g.chapters.length : 0,
+        topics: g ? g.open_topics : 0,
+        lessons: g ? g.lessons : 0,
+        done: g ? g.order.filter(id => done.has(id)).length : 0,
+      }
+    }),
+    last_grade: lastGrade,
   }
+}
+
+// The page for one concept, or null when it is unknown, held back, or removed
+// from the current syllabus.
+export async function getTopic(conceptId: string, userId?: string | null, email?: string | null): Promise<Topic | null> {
+  if (!isConceptId(conceptId) || isHeldBack(conceptId)) return null
+  const one = async (): Promise<boolean> => {
+    if (!userId) return false
+    const { data, error } = await getSupabaseAdmin()
+      .from('lesson_progress').select('concept_id').eq('user_id', userId).eq('concept_id', conceptId).limit(1)
+    if (error) throw new Error(`lesson progress: ${error.message}`)
+    return (data ?? []).length > 0
+  }
+  const [course, done] = await Promise.all([getCourse(), one()])
+  const topic = course.topics[conceptId]
+  if (!topic || !opensPage(topic.status)) return null
+  const rich = richFor(conceptId, email)
+  return { ...topic, done, rich: rich ? rich.lesson : null, rich_draft: rich ? rich.draft : false }
+}
+
+// Marks a topic as done (or not done) for one student. Returns false when the
+// concept is not part of the course.
+export async function setTopicDone(userId: string, conceptId: string, done: boolean): Promise<boolean> {
+  if (!isConceptId(conceptId) || isHeldBack(conceptId)) return false
+  const course = await getCourse()
+  const topic = course.topics[conceptId]
+  if (!topic || !opensPage(topic.status)) return false
+
+  const supabase = getSupabaseAdmin()
+  if (done) {
+    const { error } = await supabase
+      .from('lesson_progress')
+      .upsert({ user_id: userId, concept_id: conceptId }, { onConflict: 'user_id,concept_id', ignoreDuplicates: true })
+    if (error) throw new Error(`lesson progress: ${error.message}`)
+  } else {
+    const { error } = await supabase.from('lesson_progress').delete().eq('user_id', userId).eq('concept_id', conceptId)
+    if (error) throw new Error(`lesson progress: ${error.message}`)
+  }
+  return true
 }

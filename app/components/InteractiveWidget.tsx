@@ -1,6 +1,6 @@
 'use client'
 
-// app/components/InteractiveWidget.tsx  <- NEW
+// app/components/InteractiveWidget.tsx  <- REPLACE
 // The interactive part of an NCERT lesson. A lesson stores only a small
 // settings record (see lib/interactive-spec.ts); this file turns that record
 // into a live figure the student can change. Everything is calculated in the
@@ -14,7 +14,10 @@ import {
   apSum, apTerm, arcLength, clamp, countRealZeros, distance, evalPoly, formatFactorisation, groupedStats,
   hcf, lcm, PROBABILITY_VARIANTS, round, sectionPoint, sectorArea, segmentArea, SOLID_SHAPES, solidMeasures,
   solveLinearPair, solveQuadratic, tangentCount, tangentLength, theoretical, trialSucceeds,
-  type InteractiveSpec, type ProbabilityVariant, type SolidShape,
+  addFractions, angleBetween, classifyAngle, compareFractions, degToRad, det2, dot, evalFunction, factorial,
+  FUNCTION_KINDS, mixedNumber, multiplesUpTo, multiplyFractions, nCr, nPr, numericIntegral, numericSlope,
+  isPerfectSquare, pascalRow, quadrantOf, rootApproximations, setRegions, simplifyFraction, thirdAngle,
+  type AngleKind, type Fraction, type FunctionKind, type InteractiveSpec, type ProbabilityVariant, type SolidShape,
 } from '@/lib/interactive-spec'
 
 // ---------------------------------------------------------------------------
@@ -919,7 +922,817 @@ function Probability({ spec }: { spec: InteractiveSpec }) {
         {t.total === 0 ? 'Add at least one ball to run the experiment.'
           : p === 0 ? 'No outcome is favourable, so this is an impossible event: its probability is 0.'
           : p === 1 ? 'Every outcome is favourable, so this is a sure event: its probability is 1.'
-          : 'The theoretical probability is fixed by counting equally likely outcomes. A few trials can land far from it; the more trials you run, the closer the green bar settles to the blue one.'}
+          : 'The theoretical probability is fixed by counting equally likely outcomes. A few trials can land far from it; the more trials you run, the closer the two bars come to each other.'}
+      </p>
+    </div>
+  )
+}
+
+// ===========================================================================
+// Widgets 16 to 24: Classes 6 to 9, 11 and 12
+// ===========================================================================
+const UNION = String.fromCharCode(8746)
+const INTERSECT = String.fromCharCode(8745)
+const EMPTY_SET = String.fromCharCode(8709)
+const CDOT = String.fromCharCode(183)
+
+function Choice<T extends string>(p: { label: string; value: T; options: { value: T; label: string }[]; onChange: (v: T) => void }) {
+  return (
+    <label style={sx.control}>
+      <span style={sx.label}>{p.label}</span>
+      <select style={{ ...sx.select, flex: 1 }} value={p.value} onChange={(e: ChangeEvent<HTMLSelectElement>) => p.onChange(e.target.value as T)}>
+        {p.options.map(o => <option key={o.value} value={o.value}>{o.label}</option>)}
+      </select>
+    </label>
+  )
+}
+
+function Arrow(p: { x1: number; y1: number; x2: number; y2: number; color: string; dashed?: boolean }) {
+  if (p.x1 === p.x2 && p.y1 === p.y2) return null
+  const ang = Math.atan2(p.y2 - p.y1, p.x2 - p.x1)
+  const hx = (t: number) => p.x2 - 11 * Math.cos(ang + t)
+  const hy = (t: number) => p.y2 - 11 * Math.sin(ang + t)
+  return (
+    <g>
+      <line x1={p.x1} y1={p.y1} x2={p.x2} y2={p.y2} style={{ stroke: p.color, strokeWidth: 2.5, strokeDasharray: p.dashed ? '6 5' : undefined }} />
+      <polygon points={`${p.x2},${p.y2} ${hx(0.42)},${hy(0.42)} ${hx(-0.42)},${hy(-0.42)}`} style={{ fill: p.color }} />
+    </g>
+  )
+}
+
+// ---------------------------------------------------------------------------
+// 16. Number line: adding integers, comparing, decimals
+// ---------------------------------------------------------------------------
+function NumberLine({ spec }: { spec: InteractiveSpec }) {
+  const mode = spec.variant === 'compare' || spec.variant === 'decimals' ? spec.variant : 'add'
+  const dec = mode === 'decimals'
+  const compare = mode === 'compare'
+  const [a, setA] = useState(init(spec, 'a', dec ? 0.7 : 3))
+  const [b, setB] = useState(init(spec, 'b', dec ? 0.5 : -5))
+  const lo = compare ? -10 : dec ? -1 : -20
+  const hi = compare ? 10 : dec ? 2 : 20
+  const unit = dec ? 0.1 : 1
+  const every = compare ? 2 : 5
+  const limit = dec ? 1 : 10
+  const count = Math.round((hi - lo) / unit)
+  const ticks = Array.from({ length: count + 1 }, (_, i) => round(lo + i * unit, 1))
+  const X = (v: number) => 30 + ((v - lo) / (hi - lo)) * (W - 60)
+  const Y = 120
+  const end = round(a + b, 1)
+  const second = compare ? b : end
+  const sign = a < b ? '<' : a > b ? '>' : '='
+  return (
+    <div>
+      <div style={sx.controls}>
+        <Slider label={compare ? 'First number' : 'Start at'} value={a} min={dec ? 0 : -limit} max={limit} step={unit} onChange={setA} />
+        <Slider label={compare ? 'Second number' : 'Add'} value={b} min={-limit} max={limit} step={unit} onChange={setB} />
+      </div>
+      <svg viewBox={`0 0 ${W} 200`} style={sx.svg} role="img" aria-label="Number line">
+        <line x1={16} y1={Y} x2={W - 16} y2={Y} style={{ stroke: C.axis, strokeWidth: 1.5 }} />
+        {ticks.map((t, i) => (
+          <g key={i}>
+            <line
+              x1={X(t)} y1={Y - (i % every === 0 ? 9 : 4)} x2={X(t)} y2={Y + (i % every === 0 ? 9 : 4)}
+              style={{ stroke: t === 0 ? 'var(--text-primary)' : C.axis, strokeWidth: t === 0 ? 2.5 : 1 }}
+            />
+            {i % every === 0 && <text x={X(t)} y={Y + 28} textAnchor="middle" style={{ fontSize: 12, fill: C.text }}>{fmt(t)}</text>}
+          </g>
+        ))}
+        {!compare && b !== 0 && (
+          <path
+            d={`M ${X(a)} ${Y - 11} Q ${(X(a) + X(end)) / 2} ${Y - 96} ${X(end)} ${Y - 11}`}
+            style={{ fill: 'none', stroke: b > 0 ? C.point : C.warn, strokeWidth: 2.5 }}
+          />
+        )}
+        <circle cx={X(a)} cy={Y} r={7} style={{ fill: C.line }} />
+        <circle cx={X(second)} cy={Y} r={7} style={{ fill: compare ? C.line2 : C.point }} />
+        <text x={X(a)} y={Y + 52} textAnchor="middle" style={{ fontSize: 13, fontWeight: 600, fill: 'var(--text-primary)' }}>{compare ? fmt(a) : 'start'}</text>
+        <text x={X(second)} y={Y + 70} textAnchor="middle" style={{ fontSize: 13, fontWeight: 600, fill: 'var(--text-primary)' }}>{compare ? fmt(b) : 'end'}</text>
+      </svg>
+      {compare ? (
+        <div style={sx.stats}>
+          <Stat label="On the line" value={a === b ? 'Both sit on the same point' : `${fmt(Math.min(a, b))} is to the left of ${fmt(Math.max(a, b))}`} />
+          <Stat label="So" value={`${fmt(a)} ${sign} ${fmt(b)}`} />
+          <Stat label="Opposites" value={`${fmt(a)} and ${fmt(-a)} are the same distance from 0`} />
+        </div>
+      ) : (
+        <div style={sx.stats}>
+          <Stat label="Start" value={fmt(a)} />
+          <Stat label="Move" value={b === 0 ? 'Stay where you are' : b > 0 ? `${fmt(b)} to the right` : `${fmt(-b)} to the left`} />
+          <Stat label="You land on" value={`${fmt(a)} + (${fmt(b)}) = ${fmt(end)}`} />
+        </div>
+      )}
+      <p style={sx.note}>
+        {compare
+          ? `On a number line the number further to the right is always the greater one. That is why every negative number is less than 0, and ${MINUS}8 is less than ${MINUS}3.`
+          : b !== 0 && end === 0
+            ? 'These two numbers add up to 0: each one is the additive inverse of the other.'
+            : b < 0
+              ? 'Adding a negative number is a move to the left, so you land on a smaller number than you started from.'
+              : b > 0
+                ? 'Adding a positive number is a move to the right, so you land on a larger number.'
+                : 'Adding 0 leaves you exactly where you started.'}
+      </p>
+    </div>
+  )
+}
+
+// ---------------------------------------------------------------------------
+// 17. Fraction strips: compare, add, multiply
+// ---------------------------------------------------------------------------
+function FractionStrip(p: { y: number; n: number; d: number; color: string }) {
+  // the strip is two wholes long; each whole is cut into d equal parts
+  const x0 = 40
+  const len = 600
+  const part = len / (2 * p.d)
+  return (
+    <g>
+      {Array.from({ length: 2 * p.d }, (_, i) => (
+        <rect
+          key={i} x={x0 + i * part} y={p.y} width={part} height={46}
+          style={{ fill: i < p.n ? p.color : 'transparent', fillOpacity: i < p.n ? 0.6 : 1, stroke: C.axis, strokeWidth: 1 }}
+        />
+      ))}
+      <line x1={x0 + len / 2} y1={p.y - 7} x2={x0 + len / 2} y2={p.y + 53} style={{ stroke: 'var(--text-primary)', strokeWidth: 3 }} />
+    </g>
+  )
+}
+
+function fracText(f: Fraction): string {
+  return f.d === 1 ? String(f.n) : `${f.n}/${f.d}`
+}
+
+function fracDetail(f: Fraction): string {
+  const s = simplifyFraction(f.n, f.d)
+  const m = mixedNumber(f.n, f.d)
+  let out = fracText(f)
+  if (s.n !== f.n && s.d !== 1) out += ` = ${fracText(s)}`
+  if (f.n >= f.d) out += m.n === 0 ? ` = ${m.whole}` : ` = ${m.whole} and ${m.n}/${m.d}`
+  return out
+}
+
+function FractionBars({ spec }: { spec: InteractiveSpec }) {
+  const multiply = spec.variant === 'multiply'
+  const [d1, setD1] = useState(init(spec, 'd1', 4))
+  const [n1, setN1] = useState(init(spec, 'n1', 3))
+  const [d2, setD2] = useState(init(spec, 'd2', 6))
+  const [n2, setN2] = useState(init(spec, 'n2', 5))
+  const a: Fraction = { n: Math.min(n1, 2 * d1), d: d1 }
+  const b: Fraction = { n: Math.min(n2, 2 * d2), d: d2 }
+  const cmp = compareFractions(a, b)
+  const L = lcm(d1, d2)
+  const ua = (a.n * L) / d1
+  const ub = (b.n * L) / d2
+  const sum = addFractions(a, b)
+  const prod = multiplyFractions(a, b)
+  const sameAmount = cmp === 0 && (a.n !== b.n || a.d !== b.d)
+  return (
+    <div>
+      <div style={sx.controls}>
+        <Slider label="Top number" value={a.n} min={0} max={2 * d1} onChange={setN1} />
+        <Slider label="Bottom number" value={d1} min={1} max={12} onChange={setD1} />
+        <Slider label="Top number" value={b.n} min={0} max={2 * d2} onChange={setN2} />
+        <Slider label="Bottom number" value={d2} min={1} max={12} onChange={setD2} />
+      </div>
+      <svg viewBox={`0 0 ${W} 210`} style={sx.svg} role="img" aria-label="Two fractions shown on strips">
+        <text x={40} y={24} style={{ fontSize: 13, fill: C.text }}>{fracText(a)}</text>
+        <FractionStrip y={34} n={a.n} d={a.d} color={C.line} />
+        <text x={40} y={122} style={{ fontSize: 13, fill: C.text }}>{fracText(b)}</text>
+        <FractionStrip y={132} n={b.n} d={b.d} color={C.line2} />
+        <text x={340} y={202} textAnchor="middle" style={{ fontSize: 12, fill: C.axis }}>the thick line marks 1 whole</text>
+      </svg>
+      <div style={sx.stats}>
+        <Stat label="First fraction" value={fracDetail(a)} />
+        <Stat label="Second fraction" value={fracDetail(b)} />
+        <Stat label="With the same bottom number" value={`${ua}/${L} and ${ub}/${L}`} />
+        <Stat label="Compare" value={`${fracText(a)} ${cmp < 0 ? '<' : cmp > 0 ? '>' : '='} ${fracText(b)}`} />
+        {multiply
+          ? <Stat label="Product" value={`${a.n}/${a.d} ${TIMES} ${b.n}/${b.d} = ${a.n * b.n}/${a.d * b.d}${prod.d !== a.d * b.d ? ' = ' + fracText(prod) : ''}`} />
+          : <Stat label="Sum" value={`${ua}/${L} + ${ub}/${L} = ${ua + ub}/${L}${sum.d !== L ? ' = ' + fracText(sum) : ''}`} />}
+        {multiply && <Stat label="Reciprocal of the first" value={a.n === 0 ? '0 has no reciprocal' : `${a.d}/${a.n}`} />}
+      </div>
+      <p style={sx.note}>
+        {sameAmount
+          ? 'These are equivalent fractions: two different names for exactly the same amount.'
+          : multiply
+            ? 'To multiply two fractions, multiply the top numbers and multiply the bottom numbers. Multiplying by a fraction smaller than 1 gives a smaller result; dividing by a fraction is the same as multiplying by its reciprocal.'
+            : 'Cutting a whole into more equal parts makes each part smaller, so 1/6 is smaller than 1/4 even though 6 is larger than 4. To compare or add fractions, first rewrite them with the same bottom number.'}
+      </p>
+    </div>
+  )
+}
+
+// ---------------------------------------------------------------------------
+// 18. Angles: one angle, parallel lines with a transversal, angles of a triangle
+// ---------------------------------------------------------------------------
+const ANGLE_LABEL: Record<AngleKind, string> = {
+  zero: 'Zero angle', acute: 'Acute angle', right: 'Right angle', obtuse: 'Obtuse angle',
+  straight: 'Straight angle', reflex: 'Reflex angle', complete: 'Complete angle',
+}
+const ANGLE_NOTE: Record<AngleKind, string> = {
+  zero: 'Both arms lie on top of each other, so there is no turn at all.',
+  acute: 'An acute angle is smaller than a right angle: less than a quarter turn.',
+  right: 'A right angle is exactly a quarter turn. Its two arms are perpendicular.',
+  obtuse: 'An obtuse angle is larger than a right angle but smaller than a straight angle.',
+  straight: 'A straight angle is exactly half a turn: the two arms form one straight line.',
+  reflex: 'A reflex angle is more than half a turn but less than a full turn.',
+  complete: 'A full turn brings the arm back to where it started.',
+}
+
+function AngleOne({ spec }: { spec: InteractiveSpec }) {
+  const [deg, setDeg] = useState(init(spec, 'angle', 60))
+  const cx = W / 2
+  const cy = 190
+  const R = 150
+  const ar = 46
+  const rad = degToRad(deg)
+  const kind = classifyAngle(deg)
+  const arc = `M ${cx + ar} ${cy} A ${ar} ${ar} 0 ${deg > 180 ? 1 : 0} 0 ${(cx + ar * Math.cos(rad)).toFixed(1)} ${(cy - ar * Math.sin(rad)).toFixed(1)}`
+  return (
+    <div>
+      <div style={sx.controls}>
+        <Slider label="Turn" value={deg} min={0} max={360} unit={DEG} onChange={setDeg} />
+      </div>
+      <svg viewBox={`0 0 ${W} ${H}`} style={sx.svg} role="img" aria-label="An angle between two arms">
+        {deg >= 360 && <circle cx={cx} cy={cy} r={ar} style={{ fill: 'none', stroke: C.point, strokeWidth: 2.5 }} />}
+        {deg === 90 && <path d={`M ${cx + 24} ${cy} v -24 h -24`} style={{ fill: 'none', stroke: C.point, strokeWidth: 2.5 }} />}
+        {deg > 0 && deg < 360 && deg !== 90 && <path d={arc} style={{ fill: 'none', stroke: C.point, strokeWidth: 2.5 }} />}
+        <line x1={cx} y1={cy} x2={cx + R} y2={cy} style={{ stroke: C.axis, strokeWidth: 3 }} />
+        <line x1={cx} y1={cy} x2={cx + R * Math.cos(rad)} y2={cy - R * Math.sin(rad)} style={{ stroke: C.line, strokeWidth: 3 }} />
+        <circle cx={cx} cy={cy} r={5} style={{ fill: 'var(--text-primary)' }} />
+      </svg>
+      <div style={sx.stats}>
+        <Stat label="Measure" value={`${deg}${DEG}`} />
+        <Stat label="Type" value={ANGLE_LABEL[kind]} />
+        <Stat label="In radians" value={`${fmt(deg / 180, 3)}${PI} ${APPROX} ${fmt(rad, 3)}`} />
+        <Stat label="Needed to make a straight angle" value={deg <= 180 ? `${180 - deg}${DEG}` : MINUS} />
+      </div>
+      <p style={sx.note}>{ANGLE_NOTE[kind]}</p>
+    </div>
+  )
+}
+
+function Transversal({ spec }: { spec: InteractiveSpec }) {
+  const [deg, setDeg] = useState(init(spec, 'angle', 65))
+  const rad = degToRad(deg)
+  const xAt = (y: number) => W / 2 + (170 - y) / Math.tan(rad)
+  const other = 180 - deg
+  // the four angles around one crossing point, by the direction of each bisector
+  const around = (x: number, y: number) =>
+    [
+      { at: deg / 2, v: deg }, { at: (deg + 180) / 2, v: other },
+      { at: deg / 2 + 180, v: deg }, { at: (deg + 180) / 2 + 180, v: other },
+    ].map((s, i) => (
+      <text
+        key={i} x={x + 44 * Math.cos(degToRad(s.at))} y={y - 44 * Math.sin(degToRad(s.at)) + 5} textAnchor="middle"
+        style={{ fontSize: 13, fontWeight: 600, fill: s.v === deg ? C.line : C.line2 }}
+      >{s.v}{DEG}</text>
+    ))
+  return (
+    <div>
+      <div style={sx.controls}>
+        <Slider label="Slant" value={deg} min={30} max={150} unit={DEG} onChange={setDeg} />
+      </div>
+      <svg viewBox={`0 0 ${W} ${H}`} style={sx.svg} role="img" aria-label="Two parallel lines cut by a transversal">
+        <line x1={40} y1={100} x2={W - 40} y2={100} style={{ stroke: C.axis, strokeWidth: 3 }} />
+        <line x1={40} y1={240} x2={W - 40} y2={240} style={{ stroke: C.axis, strokeWidth: 3 }} />
+        <line x1={xAt(20)} y1={20} x2={xAt(320)} y2={320} style={{ stroke: 'var(--text-primary)', strokeWidth: 2.5 }} />
+        {around(xAt(100), 100)}
+        {around(xAt(240), 240)}
+        <text x={W - 46} y={90} textAnchor="end" style={{ fontSize: 12, fill: C.axis }}>l</text>
+        <text x={W - 46} y={230} textAnchor="end" style={{ fontSize: 12, fill: C.axis }}>m, with l {PARALLEL} m</text>
+      </svg>
+      <div style={sx.stats}>
+        <Stat label="Corresponding angles" value={`${deg}${DEG} and ${deg}${DEG}: equal`} />
+        <Stat label="Alternate interior angles" value={`${deg}${DEG} and ${deg}${DEG}: equal`} />
+        <Stat label="Interior angles on the same side" value={`${deg}${DEG} + ${other}${DEG} = 180${DEG}`} />
+        <Stat label="Vertically opposite angles" value="Equal at each crossing" />
+      </div>
+      <p style={sx.note}>
+        The two lines are parallel, so the transversal meets both of them at the same slant. Every angle in the figure
+        is either the angle you set or 180{DEG} minus it. If corresponding angles were not equal, the lines would not be parallel.
+      </p>
+    </div>
+  )
+}
+
+function TriangleAngles({ spec }: { spec: InteractiveSpec }) {
+  const [A, setA] = useState(init(spec, 'a', 60))
+  const [b0, setB] = useState(init(spec, 'b', 50))
+  const B = Math.min(b0, 170 - A)
+  const third = thirdAngle(A, B) ?? 10
+  const base = 380
+  const side = (base * Math.sin(degToRad(B))) / Math.sin(degToRad(third))
+  const tx = side * Math.cos(degToRad(A))
+  const ty = side * Math.sin(degToRad(A))
+  const minX = Math.min(0, tx)
+  const maxX = Math.max(base, tx)
+  const k = Math.min(520 / (maxX - minX), 220 / ty, 1)
+  const ox = (W - 60 - (maxX - minX) * k) / 2 - minX * k
+  const oy = 290
+  const P = (x: number, y: number): [number, number] => [ox + x * k, oy - y * k]
+  const [pax, pay] = P(0, 0)
+  const [pbx, pby] = P(base, 0)
+  const [pcx, pcy] = P(tx, ty)
+  const angles = [A, B, third]
+  const byAngle = angles.some(v => v === 90) ? 'Right-angled' : angles.some(v => v > 90) ? 'Obtuse-angled' : 'Acute-angled'
+  const bySide = A === B && B === third ? 'equilateral' : A === B || B === third || A === third ? 'isosceles' : 'scalene'
+  const lbl: CSSProperties = { fontSize: 13, fontWeight: 600, fill: 'var(--text-primary)' }
+  return (
+    <div>
+      <div style={sx.controls}>
+        <Slider label="Angle A" value={A} min={10} max={150} unit={DEG} onChange={setA} />
+        <Slider label="Angle B" value={B} min={10} max={170 - A} unit={DEG} onChange={setB} />
+      </div>
+      <svg viewBox={`0 0 ${W} ${H}`} style={sx.svg} role="img" aria-label="A triangle with its three angles">
+        <line x1={pbx} y1={pby} x2={pbx + 70} y2={pby} style={{ stroke: C.axis, strokeWidth: 2, strokeDasharray: '6 5' }} />
+        <polygon points={`${pax},${pay} ${pbx},${pby} ${pcx},${pcy}`} style={{ fill: C.line, fillOpacity: 0.12, stroke: C.line, strokeWidth: 2.5 }} />
+        <text x={pax - 8} y={pay + 20} textAnchor="end" style={lbl}>A {A}{DEG}</text>
+        <text x={pbx - 4} y={pby + 20} textAnchor="middle" style={lbl}>B {B}{DEG}</text>
+        <text x={pcx} y={pcy - 10} textAnchor="middle" style={lbl}>C {third}{DEG}</text>
+        <text x={pbx + 40} y={pby - 10} style={{ fontSize: 12, fill: C.line2, fontWeight: 600 }}>{180 - B}{DEG}</text>
+      </svg>
+      <div style={sx.stats}>
+        <Stat label="Angle sum" value={`${A}${DEG} + ${B}${DEG} + ${third}${DEG} = 180${DEG}`} />
+        <Stat label="Third angle" value={`180${DEG} ${MINUS} ${A}${DEG} ${MINUS} ${B}${DEG} = ${third}${DEG}`} />
+        <Stat label="Exterior angle at B" value={`${180 - B}${DEG} = ${A}${DEG} + ${third}${DEG}`} />
+        <Stat label="Type of triangle" value={`${byAngle}, ${bySide}`} />
+      </div>
+      <p style={sx.note}>
+        However you change two angles, the third always adjusts so that the three add up to 180{DEG}. The exterior angle
+        (on the dashed line) equals the sum of the two interior angles that are not next to it.
+      </p>
+    </div>
+  )
+}
+
+function AngleLines({ spec }: { spec: InteractiveSpec }) {
+  if (spec.variant === 'transversal') return <Transversal spec={spec} />
+  if (spec.variant === 'triangle') return <TriangleAngles spec={spec} />
+  return <AngleOne spec={spec} />
+}
+
+// ---------------------------------------------------------------------------
+// 19. Unit-square grid: rectangle, square numbers, (a + b) squared
+// ---------------------------------------------------------------------------
+function RectGrid({ spec }: { spec: InteractiveSpec }) {
+  const mode = spec.variant === 'square' || spec.variant === 'identity' ? spec.variant : 'rect'
+  const [l, setL] = useState(init(spec, 'l', mode === 'identity' ? 5 : 6))
+  const [w, setW] = useState(init(spec, 'w', mode === 'identity' ? 2 : 4))
+  const cols = mode === 'identity' ? l + w : l
+  const rows = mode === 'rect' ? w : cols
+  const cell = Math.min(600 / cols, 290 / rows, 40)
+  const x0 = (W - cols * cell) / 2
+  const y0 = (H - rows * cell) / 2
+  const fill = (c: number, r: number): string => {
+    if (mode === 'rect') return C.line
+    if (mode === 'square') return c === l - 1 || r === l - 1 ? C.point : C.line
+    return c < l && r < l ? C.line : c >= l && r >= l ? C.point : 'var(--purple)'
+  }
+  const cells: { c: number; r: number }[] = []
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) cells.push({ c, r })
+  const whole = (l + w) * (l + w)
+  return (
+    <div>
+      <div style={sx.controls}>
+        {mode === 'rect' && <Slider label="Length" value={l} min={1} max={12} onChange={setL} />}
+        {mode === 'rect' && <Slider label="Width" value={w} min={1} max={7} onChange={setW} />}
+        {mode === 'square' && <Slider label="Side" value={l} min={1} max={10} onChange={setL} />}
+        {mode === 'identity' && <Slider label="a" value={l} min={1} max={8} onChange={setL} />}
+        {mode === 'identity' && <Slider label="b" value={w} min={1} max={8} onChange={setW} />}
+      </div>
+      <svg viewBox={`0 0 ${W} ${H}`} style={sx.svg} role="img" aria-label="A shape drawn on a grid of unit squares">
+        {cells.map(({ c, r }) => (
+          <rect
+            key={c + '-' + r} x={x0 + c * cell} y={y0 + r * cell} width={cell} height={cell}
+            style={{ fill: fill(c, r), fillOpacity: 0.5, stroke: 'var(--bg-surface)', strokeWidth: 1.5 }}
+          />
+        ))}
+      </svg>
+      {mode === 'rect' && (
+        <div style={sx.stats}>
+          <Stat label="Perimeter" value={`2 ${TIMES} (${l} + ${w}) = ${2 * (l + w)} units`} />
+          <Stat label="Area" value={`${l} ${TIMES} ${w} = ${l * w} square units`} />
+          <Stat label="Unit squares inside" value={String(l * w)} />
+        </div>
+      )}
+      {mode === 'square' && (
+        <div style={sx.stats}>
+          <Stat label="Perimeter" value={`4 ${TIMES} ${l} = ${4 * l} units`} />
+          <Stat label="Area" value={`${l} ${TIMES} ${l} = ${l * l} square units`} />
+          <Stat label="Outer layer" value={`${2 * l - 1} squares: an odd number`} />
+          <Stat label="Adding the odd numbers" value={l === 1 ? '1 = 1' : `1 + 3 + ... + ${2 * l - 1} = ${l * l}`} />
+        </div>
+      )}
+      {mode === 'identity' && (
+        <div style={sx.stats}>
+          <Stat label={`(a + b)${SQ}`} value={`(${l} + ${w})${SQ} = ${whole}`} />
+          <Stat label={`a${SQ}: the large square`} value={String(l * l)} />
+          <Stat label="2ab: the two rectangles" value={`2 ${TIMES} ${l} ${TIMES} ${w} = ${2 * l * w}`} />
+          <Stat label={`b${SQ}: the small square`} value={String(w * w)} />
+          <Stat label="All the pieces together" value={`${l * l} + ${2 * l * w} + ${w * w} = ${whole}`} />
+        </div>
+      )}
+      <p style={sx.note}>
+        {mode === 'rect'
+          ? 'Perimeter is the distance around the edge, measured in units of length. Area is the number of unit squares that cover the inside, measured in square units. Two rectangles can have the same perimeter and different areas: try 6 by 4 and 8 by 2.'
+          : mode === 'square'
+            ? 'A square number can be laid out as a square of tiles. Each time the side grows by 1, an L-shaped layer is added, and each new layer holds the next odd number of tiles. That is why the sum of the first n odd numbers is n squared.'
+            : 'The whole square has side a + b. It splits into a square of side a, a square of side b and two equal rectangles a by b. Counting the area in both ways gives the identity.'}
+      </p>
+    </div>
+  )
+}
+
+// ---------------------------------------------------------------------------
+// 20. One point on the coordinate plane
+// ---------------------------------------------------------------------------
+function PlotPoint({ spec }: { spec: InteractiveSpec }) {
+  const [x, setX] = useState(init(spec, 'x', 4))
+  const [y, setY] = useState(init(spec, 'y', 3))
+  const { px, py } = plane(10, 10)
+  const q = quadrantOf(x, y)
+  const where = q === 'origin' ? 'At the origin' : q === 'x-axis' ? 'On the x-axis' : q === 'y-axis' ? 'On the y-axis' : `In quadrant ${q}`
+  const dash: CSSProperties = { stroke: C.line2, strokeWidth: 1.5, strokeDasharray: '5 4' }
+  return (
+    <div>
+      <div style={sx.controls}>
+        <Slider label="x-coordinate" value={x} min={-9} max={9} onChange={setX} />
+        <Slider label="y-coordinate" value={y} min={-9} max={9} onChange={setY} />
+      </div>
+      <PlaneFrame xr={10} yr={10} xStep={2} label="One point on the coordinate plane">
+        <line x1={px(x)} y1={py(y)} x2={px(x)} y2={py(0)} style={dash} />
+        <line x1={px(x)} y1={py(y)} x2={px(0)} y2={py(y)} style={dash} />
+        <circle cx={px(x)} cy={py(y)} r={6} style={{ fill: C.point }} />
+        <text x={px(x) + 10} y={py(y) - 10} style={{ fontSize: 13, fontWeight: 600, fill: 'var(--text-primary)' }}>({fmt(x)}, {fmt(y)})</text>
+      </PlaneFrame>
+      <div style={sx.stats}>
+        <Stat label="Coordinates" value={`(${fmt(x)}, ${fmt(y)})`} />
+        <Stat label="Where it lies" value={where} />
+        <Stat label="Distance from the y-axis" value={fmt(Math.abs(x))} />
+        <Stat label="Distance from the x-axis" value={fmt(Math.abs(y))} />
+      </div>
+      <p style={sx.note}>
+        The first number says how far to go along the x-axis, the second how far to go along the y-axis. The signs tell
+        you the quadrant: I is (+, +), II is ({MINUS}, +), III is ({MINUS}, {MINUS}) and IV is (+, {MINUS}).
+      </p>
+    </div>
+  )
+}
+
+// ---------------------------------------------------------------------------
+// 21. Graphs of standard functions: value, slope at a point, area from 0
+// ---------------------------------------------------------------------------
+const FUNCTION_LABEL: Record<FunctionKind, string> = {
+  linear: 'y = mx + c', square: 'y = x' + SQ, cubic: 'y = x' + CUBE + ' ' + MINUS + ' 3x', modulus: 'y = |x| (modulus)',
+  signum: 'Signum function', floor: 'Greatest integer function', reciprocal: 'y = 1/x', sine: 'y = sin x',
+  cosine: 'y = cos x', tangent: 'y = tan x', exp: 'y = e to the power x', log: 'y = log x (base e)',
+  arcsin: 'y = inverse sine of x', arctan: 'y = inverse tangent of x',
+}
+type PlotMode = 'graph' | 'slope' | 'area'
+const PLOT_MODES: { value: PlotMode; label: string }[] = [
+  { value: 'graph', label: 'Value at a point' },
+  { value: 'slope', label: 'Slope at a point' },
+  { value: 'area', label: 'Area from 0 to x' },
+]
+
+// Like curvePath, but lifts the pen at gaps and jumps instead of joining them.
+function brokenPath(f: (x: number) => number, xr: number, yr: number, jumpAt: number): string {
+  const { py } = plane(xr, yr)
+  let d = ''
+  let pen = false
+  let prev = 0
+  for (let i = 0; i <= W; i += 2) {
+    const y = f(((i - W / 2) * xr) / (W / 2))
+    if (!Number.isFinite(y) || Math.abs(y) > yr * 3) { pen = false; continue }
+    const jumped = pen && Math.abs(y - prev) > jumpAt
+    d += (pen && !jumped ? 'L' : 'M') + i + ' ' + py(y).toFixed(1) + ' '
+    pen = true
+    prev = y
+  }
+  return d
+}
+
+function FunctionPlot({ spec }: { spec: InteractiveSpec }) {
+  const startKind = (FUNCTION_KINDS as readonly string[]).includes(spec.variant ?? '') ? (spec.variant as FunctionKind) : 'square'
+  const m0 = init(spec, 'mode', 0)
+  const [kind, setKind] = useState<FunctionKind>(startKind)
+  const [mode, setMode] = useState<PlotMode>(m0 === 2 ? 'area' : m0 === 1 ? 'slope' : 'graph')
+  const [x0, setX0] = useState(init(spec, 'x', 1))
+  const [m, setM] = useState(init(spec, 'm', 2))
+  const [c, setC] = useState(init(spec, 'c', 1))
+  const flat = kind === 'sine' || kind === 'cosine' || kind === 'signum' || kind === 'arcsin' || kind === 'arctan'
+  const XR = kind === 'sine' || kind === 'cosine' || kind === 'tangent' ? 7 : 6
+  const YR = flat ? 3 : 6
+  const f = (x: number) => evalFunction(kind, x, m, c)
+  const { px, py } = plane(XR, YR)
+  const y0 = f(x0)
+  const defined = Number.isFinite(y0)
+  const left = f(x0 - 0.001)
+  const right = f(x0 + 0.001)
+  const jump = Number.isFinite(left) && Number.isFinite(right) && Math.abs(left - right) > 0.5
+  const corner = kind === 'modulus' && x0 === 0
+  const slope = numericSlope(f, x0)
+  const area = numericIntegral(f, 0, x0)
+  const showTangent = mode === 'slope' && defined && Number.isFinite(slope) && !jump && !corner
+  let shade = ''
+  if (mode === 'area' && Number.isFinite(area) && x0 !== 0) {
+    shade = `M ${px(0)} ${py(0)} `
+    for (let i = 0; i <= 60; i++) {
+      const x = (x0 * i) / 60
+      shade += `L ${px(x).toFixed(1)} ${py(clamp(f(x), -YR * 2, YR * 2)).toFixed(1)} `
+    }
+    shade += `L ${px(x0)} ${py(0)} Z`
+  }
+  const text = (v: number) => (Number.isFinite(v) ? fmt(v, 3) : 'not defined')
+  return (
+    <div>
+      <div style={sx.controls}>
+        <Choice label="Function" value={kind} options={FUNCTION_KINDS.map(k => ({ value: k, label: FUNCTION_LABEL[k] }))} onChange={v => setKind(v as FunctionKind)} />
+        <Choice label="Show" value={mode} options={PLOT_MODES} onChange={v => setMode(v as PlotMode)} />
+        <Slider label="x" value={x0} min={-XR} max={XR} step={0.1} onChange={setX0} />
+        {kind === 'linear' && <Slider label="Slope m" value={m} min={-5} max={5} step={0.5} onChange={setM} />}
+        {kind === 'linear' && <Slider label="Constant c" value={c} min={-5} max={5} step={0.5} onChange={setC} />}
+      </div>
+      <PlaneFrame xr={XR} yr={YR} xStep={1} yStep={flat ? 1 : 2} label={`Graph of ${FUNCTION_LABEL[kind]}`}>
+        {shade !== '' && <path d={shade} style={{ fill: C.line, fillOpacity: 0.22, stroke: 'none' }} />}
+        <path d={brokenPath(f, XR, YR, kind === 'floor' || kind === 'signum' ? 0.5 : YR * 0.45)} style={{ fill: 'none', stroke: C.line, strokeWidth: 2.5 }} />
+        {showTangent && (
+          <line
+            x1={px(-XR)} y1={py(y0 + slope * (-XR - x0))} x2={px(XR)} y2={py(y0 + slope * (XR - x0))}
+            style={{ stroke: C.line2, strokeWidth: 2, strokeDasharray: '7 5' }}
+          />
+        )}
+        <line x1={px(x0)} y1={0} x2={px(x0)} y2={H} style={{ stroke: C.axis, strokeWidth: 1, strokeDasharray: '3 4' }} />
+        {defined && Math.abs(y0) <= YR * 1.05 && <circle cx={px(x0)} cy={py(y0)} r={6} style={{ fill: C.point }} />}
+      </PlaneFrame>
+      <div style={sx.stats}>
+        <Stat label={`Value at x = ${fmt(x0)}`} value={`y = ${text(y0)}`} />
+        {mode === 'slope' && <Stat label="Just left of x" value={text(left)} />}
+        {mode === 'slope' && <Stat label="Just right of x" value={text(right)} />}
+        {mode === 'slope' && (
+          <Stat
+            label="Slope of the tangent"
+            value={jump ? 'None: the graph jumps here' : corner ? 'None: the graph has a corner here' : text(slope)}
+          />
+        )}
+        {mode === 'area' && <Stat label={`Area from 0 to ${fmt(x0)}`} value={text(area)} />}
+        {mode === 'graph' && kind === 'linear' && <Stat label="Slope m" value={fmt(m)} />}
+        {mode === 'graph' && kind === 'linear' && <Stat label="Crosses the y-axis at" value={fmt(c)} />}
+        {mode === 'graph' && kind === 'linear' && (
+          <Stat label="Zero: where y = 0" value={m === 0 ? (c === 0 ? 'Every x' : 'None') : `x = ${fmt(-c / m, 3)}`} />
+        )}
+      </div>
+      <p style={sx.note}>
+        {mode === 'area'
+          ? 'The shaded region is the definite integral from 0 to x. Area below the x-axis counts as negative, and so does area swept to the left of 0.'
+          : mode === 'slope'
+            ? jump
+              ? 'The values just left and just right of this point are different. So the limit does not exist here, and the function is not continuous at this point.'
+              : corner
+                ? `The graph is unbroken here, but the slope is ${MINUS}1 from the left and 1 from the right. The function is continuous at 0 but not differentiable there.`
+                : 'The slope of the tangent is the derivative at this point. A positive slope means the function is increasing there, a negative slope means it is decreasing, and a slope of 0 marks a possible maximum or minimum.'
+            : kind === 'linear'
+              ? 'm is the slope: how much y changes when x grows by 1. c is where the line crosses the y-axis. The line crosses the x-axis at the zero of mx + c.'
+              : 'Move x to read off the value of the function. Where the graph has a gap, the function is not defined for that x.'}
+      </p>
+    </div>
+  )
+}
+
+// ---------------------------------------------------------------------------
+// 22. Two sets in a universal set
+// ---------------------------------------------------------------------------
+type SetOp = 'union' | 'intersection' | 'a_minus_b' | 'b_minus_a' | 'complement'
+const SET_OPS: { value: SetOp; label: string }[] = [
+  { value: 'union', label: 'A ' + UNION + ' B (union)' },
+  { value: 'intersection', label: 'A ' + INTERSECT + ' B (intersection)' },
+  { value: 'a_minus_b', label: 'A ' + MINUS + ' B (difference)' },
+  { value: 'b_minus_a', label: 'B ' + MINUS + ' A (difference)' },
+  { value: 'complement', label: "A' (complement of A)" },
+]
+
+function roster(v: number[]): string {
+  return v.length === 0 ? EMPTY_SET + ' (the empty set)' : '{' + v.join(', ') + '}'
+}
+
+function chipGrid(values: number[], cx: number, cy: number, perRow: number): { v: number; x: number; y: number }[] {
+  const rows = Math.ceil(values.length / perRow)
+  return values.map((v, i) => {
+    const row = Math.floor(i / perRow)
+    const inRow = Math.min(perRow, values.length - row * perRow)
+    return { v, x: cx + ((i % perRow) - (inRow - 1) / 2) * 34, y: cy + (row - (rows - 1) / 2) * 30 }
+  })
+}
+
+function VennSets({ spec }: { spec: InteractiveSpec }) {
+  const conditional = spec.variant === 'conditional'
+  const startOp = conditional ? 'intersection' : SET_OPS.some(o => o.value === spec.variant) ? (spec.variant as SetOp) : 'union'
+  const [p, setP] = useState(init(spec, 'p', 2))
+  const [q, setQ] = useState(init(spec, 'q', 3))
+  const [op, setOp] = useState<SetOp>(startOp)
+  const U = Array.from({ length: 12 }, (_, i) => i + 1)
+  const A = multiplesUpTo(p, 12)
+  const B = multiplesUpTo(q, 12)
+  const reg = setRegions(A, B, U)
+  const result = op === 'union' ? reg.union : op === 'intersection' ? reg.intersection : op === 'a_minus_b' ? reg.aOnly : op === 'b_minus_a' ? reg.bOnly : reg.complementA
+  const chosen = new Set(result)
+  const chips = [
+    ...chipGrid(reg.aOnly, 205, 150, 2), ...chipGrid(reg.intersection, 340, 150, 2),
+    ...chipGrid(reg.bOnly, 475, 150, 2), ...chipGrid(reg.neither, 340, 302, 12),
+  ]
+  const opLabel = SET_OPS.find(o => o.value === op)?.label ?? ''
+  return (
+    <div>
+      <div style={sx.controls}>
+        <Slider label="A: multiples of" value={p} min={1} max={6} onChange={setP} />
+        <Slider label="B: multiples of" value={q} min={1} max={6} onChange={setQ} />
+        <Choice label="Highlight" value={op} options={SET_OPS} onChange={v => setOp(v as SetOp)} />
+      </div>
+      <svg viewBox={`0 0 ${W} ${H}`} style={sx.svg} role="img" aria-label="Venn diagram of two sets">
+        <rect x={50} y={10} width={W - 100} height={H - 20} rx={8} style={{ fill: 'none', stroke: C.axis, strokeWidth: 1.5 }} />
+        <circle cx={270} cy={150} r={128} style={{ fill: C.line, fillOpacity: 0.08, stroke: C.line, strokeWidth: 2 }} />
+        <circle cx={410} cy={150} r={128} style={{ fill: C.line2, fillOpacity: 0.08, stroke: C.line2, strokeWidth: 2 }} />
+        <text x={64} y={30} style={{ fontSize: 13, fontWeight: 600, fill: C.axis }}>U</text>
+        <text x={160} y={44} style={{ fontSize: 14, fontWeight: 700, fill: C.line }}>A</text>
+        <text x={512} y={44} style={{ fontSize: 14, fontWeight: 700, fill: C.line2 }}>B</text>
+        {chips.map(ch => (
+          <g key={ch.v}>
+            <circle cx={ch.x} cy={ch.y} r={13} style={{ fill: chosen.has(ch.v) ? C.point : 'var(--bg-elevated)', stroke: C.grid, strokeWidth: 1 }} />
+            <text x={ch.x} y={ch.y + 4.5} textAnchor="middle" style={{ fontSize: 12, fontWeight: 600, fill: chosen.has(ch.v) ? 'var(--bg-base)' : 'var(--text-primary)' }}>{ch.v}</text>
+          </g>
+        ))}
+      </svg>
+      <div style={sx.stats}>
+        <Stat label={`A: multiples of ${p} up to 12`} value={roster(A)} />
+        <Stat label={`B: multiples of ${q} up to 12`} value={roster(B)} />
+        <Stat label={opLabel} value={roster(result)} />
+        <Stat label="Number of elements" value={String(result.length)} />
+        {conditional && <Stat label={`P(A | B) = n(A ${INTERSECT} B) / n(B)`} value={`${reg.intersection.length}/${B.length}`} />}
+      </div>
+      <p style={sx.note}>
+        The universal set here is U = {'{'}1, 2, 3, ..., 12{'}'}.{' '}
+        {A.length === B.length && reg.aOnly.length === 0
+          ? 'A and B have exactly the same elements, so they are equal sets.'
+          : reg.bOnly.length === 0
+            ? 'Every element of B is also in A, so B is a subset of A.'
+            : reg.aOnly.length === 0
+              ? 'Every element of A is also in B, so A is a subset of B.'
+              : reg.intersection.length === 0
+                ? 'A and B have no element in common: they are disjoint sets. Seen as events, they are mutually exclusive.'
+                : 'An element in the overlap belongs to both sets. The union collects everything that is in A or in B; the intersection keeps only what is in both.'}
+      </p>
+    </div>
+  )
+}
+
+// ---------------------------------------------------------------------------
+// 23. Counting: factorials, arrangements, selections, Pascal's triangle
+// ---------------------------------------------------------------------------
+function Counting({ spec }: { spec: InteractiveSpec }) {
+  const [n, setN] = useState(init(spec, 'n', 5))
+  const [r0, setR] = useState(init(spec, 'r', 2))
+  const r = Math.min(r0, n)
+  const rows = Array.from({ length: n + 1 }, (_, i) => pascalRow(i))
+  const gapY = Math.min(28, 300 / (n + 1))
+  const gapX = n > 8 ? 54 : 58
+  const perms = nPr(n, r)
+  const combs = nCr(n, r)
+  return (
+    <div>
+      <div style={sx.controls}>
+        <Slider label="n objects" value={n} min={1} max={10} onChange={setN} />
+        <Slider label="Choose r" value={r} min={0} max={n} onChange={setR} />
+      </div>
+      <svg viewBox={`0 0 ${W} ${H}`} style={sx.svg} role="img" aria-label="Pascal's triangle">
+        {rows.map((row, i) => row.map((v, j) => {
+          const x = W / 2 + (j - i / 2) * gapX
+          const y = 26 + i * gapY
+          const hit = i === n && j === r
+          return (
+            <g key={i + '-' + j}>
+              {hit && <rect x={x - 24} y={y - 15} width={48} height={22} rx={6} style={{ fill: C.point }} />}
+              <text x={x} y={y} textAnchor="middle" style={{ fontSize: 13, fontWeight: hit ? 700 : 400, fill: hit ? 'var(--bg-base)' : i === n ? 'var(--text-primary)' : C.text }}>{v}</text>
+            </g>
+          )
+        }))}
+      </svg>
+      <div style={sx.stats}>
+        <Stat label={`${n}! (n factorial)`} value={String(factorial(n))} />
+        <Stat label={`Arrangements P(${n}, ${r}): order matters`} value={`${n}!/${n - r}! = ${perms}`} />
+        <Stat label={`Selections C(${n}, ${r}): order ignored`} value={String(combs)} />
+        <Stat label="How they are linked" value={`${perms} = ${combs} ${TIMES} ${r}!`} />
+        <Stat label={`Terms in the expansion of (a + b) to the power ${n}`} value={String(n + 1)} />
+      </div>
+      <p style={sx.note}>
+        Each selection of r objects can be arranged in r! different orders, so the number of arrangements is the number
+        of selections multiplied by r!. The highlighted entry of Pascal&apos;s triangle is C(n, r), and row n lists the
+        coefficients in the expansion of (a + b) to the power n.
+      </p>
+    </div>
+  )
+}
+
+// ---------------------------------------------------------------------------
+// 24. Two vectors, or the two columns of a 2 x 2 matrix
+// ---------------------------------------------------------------------------
+function Vectors2d({ spec }: { spec: InteractiveSpec }) {
+  const matrix = spec.variant === 'matrix'
+  const [ax, setAx] = useState(init(spec, 'ax', 3))
+  const [ay, setAy] = useState(init(spec, 'ay', 1))
+  const [bx, setBx] = useState(init(spec, 'bx', 1))
+  const [by, setBy] = useState(init(spec, 'by', 3))
+  // 16 by 8 units on a 680 by 340 drawing: the same scale on both axes, so angles look true
+  const { px, py } = plane(16, 8)
+  const d = det2(ax, ay, bx, by)
+  const dp = dot(ax, ay, bx, by)
+  const ang = angleBetween(ax, ay, bx, by)
+  const quad = `${px(0)},${py(0)} ${px(ax)},${py(ay)} ${px(ax + bx)},${py(ay + by)} ${px(bx)},${py(by)}`
+  return (
+    <div>
+      <div style={sx.controls}>
+        <Slider label={matrix ? 'Column 1, top' : 'a: x part'} value={ax} min={-4} max={4} onChange={setAx} />
+        <Slider label={matrix ? 'Column 1, bottom' : 'a: y part'} value={ay} min={-4} max={4} onChange={setAy} />
+        <Slider label={matrix ? 'Column 2, top' : 'b: x part'} value={bx} min={-4} max={4} onChange={setBx} />
+        <Slider label={matrix ? 'Column 2, bottom' : 'b: y part'} value={by} min={-4} max={4} onChange={setBy} />
+      </div>
+      <PlaneFrame xr={16} yr={8} xStep={2} yStep={2} label={matrix ? 'The two columns of a matrix drawn as arrows' : 'Two vectors and their sum'}>
+        <polygon points={quad} style={{ fill: C.line, fillOpacity: 0.14, stroke: C.axis, strokeWidth: 1, strokeDasharray: '5 4' }} />
+        {!matrix && <Arrow x1={px(0)} y1={py(0)} x2={px(ax + bx)} y2={py(ay + by)} color={C.point} />}
+        <Arrow x1={px(0)} y1={py(0)} x2={px(ax)} y2={py(ay)} color={C.line} />
+        <Arrow x1={px(0)} y1={py(0)} x2={px(bx)} y2={py(by)} color={C.line2} />
+      </PlaneFrame>
+      {matrix ? (
+        <div style={sx.stats}>
+          <Stat label="Rows of the matrix" value={`(${fmt(ax)}, ${fmt(bx)}) and (${fmt(ay)}, ${fmt(by)})`} />
+          <Stat label="Rows of its transpose" value={`(${fmt(ax)}, ${fmt(ay)}) and (${fmt(bx)}, ${fmt(by)})`} />
+          <Stat label="Determinant" value={`(${fmt(ax)})(${fmt(by)}) ${MINUS} (${fmt(bx)})(${fmt(ay)}) = ${fmt(d)}`} />
+          <Stat label="Type" value={d === 0 ? 'Singular: no inverse' : 'Non-singular: an inverse exists'} />
+          <Stat label="Area of the parallelogram" value={fmt(Math.abs(d))} />
+        </div>
+      ) : (
+        <div style={sx.stats}>
+          <Stat label="a + b" value={`(${fmt(ax + bx)}, ${fmt(ay + by)})`} />
+          <Stat label="Lengths |a| and |b|" value={`${fmt(Math.hypot(ax, ay))} and ${fmt(Math.hypot(bx, by))}`} />
+          <Stat label={`Dot product a ${CDOT} b`} value={`(${fmt(ax)})(${fmt(bx)}) + (${fmt(ay)})(${fmt(by)}) = ${fmt(dp)}`} />
+          <Stat label="Angle between a and b" value={ang === null ? 'Not defined for the zero vector' : `${fmt(ang, 1)}${DEG}`} />
+          <Stat label={`|a ${TIMES} b|: area of the parallelogram`} value={fmt(Math.abs(d))} />
+        </div>
+      )}
+      <p style={sx.note}>
+        {matrix
+          ? d === 0
+            ? 'The determinant is 0: the two columns point along the same line, the parallelogram has no area, and the matrix has no inverse.'
+            : 'The size of the determinant is the area of the parallelogram built on the two columns. A determinant that is not 0 means the matrix can be inverted.'
+          : ang !== null && dp === 0
+            ? 'The dot product is 0, so the two vectors are perpendicular.'
+            : d === 0
+              ? 'The two vectors lie along the same line, so the parallelogram collapses and the cross product is the zero vector.'
+              : 'To add vectors, place b at the tip of a: the diagonal of the parallelogram is a + b. The dot product is positive when the angle between the vectors is acute and negative when it is obtuse.'}
+      </p>
+    </div>
+  )
+}
+
+// ---------------------------------------------------------------------------
+// 25. Square root of n: rational or irrational
+// ---------------------------------------------------------------------------
+const ROOT = String.fromCharCode(8730)
+
+function RootExplorer({ spec }: { spec: InteractiveSpec }) {
+  const [n, setN] = useState(init(spec, 'n', 2))
+  const root = Math.sqrt(n)
+  const perfect = isPerfectSquare(n)
+  const lo = Math.floor(root + 1e-9)
+  const steps = rootApproximations(n, 4)
+  const X = (v: number) => 60 + (v - lo) * (W - 120)
+  const Y = 86
+  return (
+    <div>
+      <div style={sx.controls}>
+        <Slider label="Number n" value={n} min={1} max={50} onChange={setN} />
+      </div>
+      <svg viewBox={`0 0 ${W} 150`} style={sx.svg} role="img" aria-label="The square root of n on the number line">
+        <line x1={40} y1={Y} x2={W - 40} y2={Y} style={{ stroke: C.axis, strokeWidth: 1.5 }} />
+        {Array.from({ length: 11 }, (_, i) => (
+          <g key={i}>
+            <line x1={X(lo + i / 10)} y1={Y - (i % 5 === 0 ? 9 : 4)} x2={X(lo + i / 10)} y2={Y + (i % 5 === 0 ? 9 : 4)} style={{ stroke: C.axis, strokeWidth: 1 }} />
+            {i % 5 === 0 && <text x={X(lo + i / 10)} y={Y + 28} textAnchor="middle" style={{ fontSize: 12, fill: C.text }}>{fmt(lo + i / 10)}</text>}
+          </g>
+        ))}
+        <circle cx={X(root)} cy={Y} r={7} style={{ fill: perfect ? C.point : C.line }} />
+        <text x={X(root)} y={Y - 18} textAnchor="middle" style={{ fontSize: 14, fontWeight: 700, fill: 'var(--text-primary)' }}>{ROOT}{n}</text>
+      </svg>
+      <div style={sx.stats}>
+        <Stat label={`${ROOT}${n}`} value={perfect ? String(lo) : `${fmt(root, 8)}...`} />
+        <Stat label="Kind of number" value={perfect ? `Rational: ${n} is a perfect square` : 'Irrational: the decimals never end and never repeat'} />
+        <Stat label="Where it lies" value={perfect ? `Exactly at ${lo}` : `Between ${lo} and ${lo + 1}, because ${lo * lo} < ${n} < ${(lo + 1) * (lo + 1)}`} />
+        {!perfect && <Stat label="Squares of closer and closer decimals" value={steps.map(s => `${s.value}${SQ} = ${s.square}`).join(',  ')} />}
+      </div>
+      <p style={sx.note}>
+        {perfect
+          ? `${n} = ${lo} ${TIMES} ${lo}, so its square root is the whole number ${lo}. Move the slider to a number that is not a perfect square and watch what changes.`
+          : `Each decimal is closer than the one before, but its square always falls short of ${n}. No decimal that stops can square to exactly ${n}, and your textbook proves that no fraction can either. That is what makes ${ROOT}${n} irrational.`}
       </p>
     </div>
   )
@@ -945,6 +1758,16 @@ export default function InteractiveWidget({ spec }: { spec: InteractiveSpec }) {
     case 'solids': return <Solids spec={spec} />
     case 'grouped_data': return <GroupedData spec={spec} />
     case 'probability': return <Probability spec={spec} />
+    case 'number_line': return <NumberLine spec={spec} />
+    case 'fraction_bars': return <FractionBars spec={spec} />
+    case 'angle_lines': return <AngleLines spec={spec} />
+    case 'rect_grid': return <RectGrid spec={spec} />
+    case 'plot_point': return <PlotPoint spec={spec} />
+    case 'function_plot': return <FunctionPlot spec={spec} />
+    case 'venn_sets': return <VennSets spec={spec} />
+    case 'counting': return <Counting spec={spec} />
+    case 'vectors_2d': return <Vectors2d spec={spec} />
+    case 'root_explorer': return <RootExplorer spec={spec} />
     default: return null
   }
 }

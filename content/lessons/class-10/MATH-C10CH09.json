@@ -1,0 +1,635 @@
+[
+ {
+  "concept_id": "MATH-C10CH09-001",
+  "version": 1,
+  "status": "draft",
+  "source": {
+   "span": "the line of sight is the line drawn from the eye of an observer to the point in the object viewed by the observer.",
+   "where": "NCERT Mathematics, Class X, Chapter 9 Some Applications of Trigonometry, Section 9.1",
+   "file": "jemh109"
+  },
+  "covers": [
+   "S9.1"
+  ],
+  "imagine": "You are standing on level ground some way from a tall tower, and you want to know its height. You have no ladder and no rope. All you have is a tape to measure along the ground, and a simple instrument that tells you how far you must tilt your head back to look at the very top.",
+  "predict": {
+   "q": "You stand 20 m from the foot of a tower. To look at its top you must tilt your gaze up by exactly 45° from the horizontal. Ignoring your own height, how tall is the tower?",
+   "options": [
+    "20 m",
+    "10 m",
+    "45 m",
+    "It cannot be found without climbing"
+   ],
+   "answer": 0,
+   "reveal": "20 m. Your line of sight, the ground and the tower make a right triangle. With a 45° angle at your eye, the other acute angle is 45° too, so the two shorter sides are equal: the height equals your distance, 20 m. In symbols, height/20 = tan 45° = 1. One distance and one angle were enough. The angle you tilted your gaze through is called the angle of elevation."
+  },
+  "explain": [
+   {
+    "say": "The line of sight is the line drawn from the eye of an observer to the point of the object that the observer is looking at."
+   },
+   {
+    "say": "When the point is above the horizontal level, so that you raise your head to look at it, the angle between the line of sight and the horizontal is called the angle of elevation of that point.",
+    "why": "The angle is always measured from the horizontal line through the eye, never from the vertical and never from the ground under the object."
+   },
+   {
+    "say": "To find the height of a minar without measuring it, you need three things: the distance at which you stand from its foot, the angle of elevation of its top, and the height of your eye above the ground."
+   },
+   {
+    "say": "Draw the right triangle. The horizontal line from the eye is one side, the part of the minar above eye level is the opposite side, and the line of sight is the hypotenuse. You know the adjacent side and want the opposite side, so the ratio to use is tan (or cot): tan A = opposite/adjacent.",
+    "why": "Ask which ratio contains the side you have and the side you want. Opposite and adjacent point to tan. If the hypotenuse is involved, as with a ladder or a rope, it will be sin or cos instead."
+   },
+   {
+    "say": "Solve for the unknown side, and then add the height of the eye to get the full height: height of minar = (part above eye level) + (height of observer).",
+    "why": "The triangle starts at the eye, not at the feet. Forgetting to add the eye height is the most common slip in this chapter."
+   }
+  ],
+  "figure": {
+   "widget": "heights_distances",
+   "initial": {
+    "eye": 0,
+    "angle": 60,
+    "distance": 20
+   },
+   "task": "Predict the height for 45 degrees before you move the slider. Then predict it for 30 degrees."
+  },
+  "example": {
+   "ref": "E1",
+   "problem": "A tower stands vertically on the ground. From a point on the ground, which is 15 m away from the foot of the tower, the angle of elevation of the top of the tower is found to be 60°. Find the height of the tower.",
+   "steps": [
+    "Draw a diagram. AB is the tower, C is the point on the ground, CB = 15 m, and the angle of elevation is ∠ACB = 60°. Triangle ACB is right-angled at B.",
+    "We know BC (adjacent to the 60° angle) and want AB (opposite). The ratio that involves both is tan 60°.",
+    "tan 60° = AB/BC, so √3 = AB/15.",
+    "AB = 15√3. The height of the tower is 15√3 m."
+   ]
+  },
+  "more_examples": [
+   {
+    "ref": "E2",
+    "problem": "An electrician has to repair an electric fault on a pole of height 5 m. She needs to reach a point 1.3 m below the top of the pole. What should be the length of the ladder which, when inclined at an angle of 60° to the horizontal, would enable her to reach the required position? Also, how far from the foot of the pole should she place the foot of the ladder? (Take √3 = 1.73.)",
+    "steps": [
+     "Let AD be the pole with D at the ground, and B the point she must reach. BD = 5 − 1.3 = 3.7 m.",
+     "The ladder BC is the hypotenuse of right triangle BDC, and BD is opposite the 60° angle at C. The ratio with opposite and hypotenuse is sin.",
+     "sin 60° = BD/BC, so √3/2 = 3.7/BC and BC = (3.7 × 2)/√3, which is about 4.28 m.",
+     "For the distance DC along the ground: DC/BD = cot 60° = 1/√3, so DC = 3.7/√3, which is about 2.14 m.",
+     "The ladder should be about 4.28 m long, with its foot about 2.14 m from the pole."
+    ]
+   },
+   {
+    "ref": "E3",
+    "problem": "An observer 1.5 m tall is 28.5 m away from a chimney. The angle of elevation of the top of the chimney from her eyes is 45°. What is the height of the chimney?",
+    "steps": [
+     "Let AB be the chimney and CD the observer, with her eyes at D. Draw DE horizontal, meeting the chimney at E. Then DE = 28.5 m and BE = 1.5 m.",
+     "In right triangle ADE, tan 45° = AE/DE, so 1 = AE/28.5 and AE = 28.5 m.",
+     "Height of the chimney AB = AE + BE = 28.5 + 1.5 = 30 m."
+    ]
+   }
+  ],
+  "checks": [
+   {
+    "q": "From a point 10 m from the foot of a pole, the angle of elevation of its top is 30°. How tall is the pole?",
+    "options": [
+     "20 m",
+     "10√3 m",
+     "5 m",
+     "10/√3 m"
+    ],
+    "answer": 3,
+    "why": [
+     "At 30° the height must be less than the distance.",
+     "That uses tan 60°. With a 30° angle the pole is shorter than the distance.",
+     "5 m would come from sin 30° = 1/2, but 10 m is the adjacent side here, not the hypotenuse.",
+     "Right: height/10 = tan 30° = 1/√3, so the height is 10/√3 m, about 5.77 m."
+    ]
+   },
+   {
+    "q": "A kite string 50 m long makes an angle of 30° with the ground. Which ratio gives the height of the kite directly?",
+    "options": [
+     "cos 30°",
+     "sin 30°",
+     "tan 30°",
+     "cot 30°"
+    ],
+    "answer": 1,
+    "why": [
+     "cos 30° links the string to the distance along the ground, not to the height.",
+     "Right: the string is the hypotenuse and the height is the opposite side. sin 30° = height/50, so the height is 25 m.",
+     "tan needs the distance along the ground, which is not given.",
+     "cot also needs the distance along the ground."
+    ]
+   },
+   {
+    "q": "A girl whose eyes are 1.5 m above the ground finds, using an angle of elevation, that the top of a tree is 6 m above her eye level. How tall is the tree?",
+    "options": [
+     "7.5 m",
+     "6 m",
+     "4.5 m",
+     "9 m"
+    ],
+    "answer": 0,
+    "why": [
+     "Right: the tree is 6 + 1.5 = 7.5 m tall.",
+     "6 m is only the part of the tree above her eye level.",
+     "The eye height is added, not subtracted: her eyes are above the ground, not above the tree.",
+     "Check the addition: 6 + 1.5 = 7.5."
+    ]
+   }
+  ],
+  "mistake": "Measuring the angle from the wrong line, or forgetting the observer's height. The angle of elevation sits at the eye, between the horizontal and the line of sight. And the right triangle you solve begins at eye level: if the observer's height is given, add it at the end.",
+  "practice": [
+   {
+    "ref": "X9.1.1",
+    "q": "A circus artist is climbing a 20 m long rope, which is tightly stretched and tied from the top of a vertical pole to the ground. Find the height of the pole, if the angle made by the rope with the ground level is 30°.",
+    "needs": "Fig. 9.11",
+    "answer": "10 m",
+    "steps": [
+     "The rope is the hypotenuse and the pole is the side opposite the 30° angle.",
+     "height/20 = sin 30° = 1/2, so the height is 10 m."
+    ]
+   },
+   {
+    "ref": "X9.1.2",
+    "q": "A tree breaks due to a storm and the broken part bends so that the top of the tree touches the ground making an angle of 30° with it. The distance between the foot of the tree and the point where the top touches the ground is 8 m. Find the height of the tree.",
+    "answer": "8√3 m",
+    "steps": [
+     "The standing part, the ground and the broken part form a right triangle with the 30° angle at the ground. The ground side is 8 m.",
+     "Standing part: tan 30° = h/8, so h = 8/√3 m.",
+     "Broken part (the hypotenuse): cos 30° = 8/b, so b = 16/√3 m.",
+     "Height of the tree = 8/√3 + 16/√3 = 24/√3 = 8√3 m."
+    ]
+   },
+   {
+    "ref": "X9.1.3",
+    "q": "A contractor plans to install two slides for children in a park. For children below the age of 5 years, she prefers a slide whose top is at a height of 1.5 m and which is inclined at an angle of 30° to the ground. For older children she wants a steep slide at a height of 3 m, inclined at an angle of 60° to the ground. What should be the length of the slide in each case?",
+    "answer": "3 m and 2√3 m",
+    "steps": [
+     "Each slide is the hypotenuse of a right triangle whose opposite side is the height.",
+     "First slide: sin 30° = 1.5/length, so length = 1.5 × 2 = 3 m.",
+     "Second slide: sin 60° = 3/length, so length = 3 × 2/√3 = 2√3 m."
+    ]
+   },
+   {
+    "ref": "X9.1.4",
+    "q": "The angle of elevation of the top of a tower from a point on the ground, which is 30 m away from the foot of the tower, is 30°. Find the height of the tower.",
+    "answer": "10√3 m",
+    "steps": [
+     "tan 30° = height/30.",
+     "height = 30/√3 = 10√3 m."
+    ]
+   },
+   {
+    "ref": "X9.1.5",
+    "q": "A kite is flying at a height of 60 m above the ground. The string attached to the kite is temporarily tied to a point on the ground. The inclination of the string with the ground is 60°. Find the length of the string, assuming that there is no slack in the string.",
+    "answer": "40√3 m",
+    "steps": [
+     "The string is the hypotenuse and the height is the side opposite the 60° angle.",
+     "sin 60° = 60/length, so length = 60 × 2/√3 = 120/√3 = 40√3 m."
+    ]
+   }
+  ],
+  "notes": [
+   {
+    "title": "Where the chapter begins",
+    "text": "The previous chapter defined the trigonometric ratios. This chapter is about ways in which trigonometry is used in the life around you. It starts from the picture of a student looking at the top of a minar: the line from the student's eye to the top is the line of sight, and the angle it makes with the horizontal is the angle of elevation of the top of the minar from the student's eye."
+   },
+   {
+    "title": "What you need to know to find the height of the minar",
+    "text": "The textbook lists three things: (i) the distance at which the student stands from the foot of the minar, (ii) the angle of elevation of the top, and (iii) the height of the student. The height of the minar is then the part above eye level, found with tan or cot of the angle, plus the height of the student."
+   }
+  ],
+  "what_if": [
+   {
+    "q": "What if you cannot reach the foot of the tower to measure your distance from it, because of a river or a wall?",
+    "think": "Measure the angle of elevation from two places a known distance apart, in line with the tower. Two angles and one length give two equations for the two unknowns, the height and the distance. Several of the harder problems in this chapter work exactly this way."
+   },
+   {
+    "q": "As you walk towards the tower, what happens to the angle of elevation of its top?",
+    "think": "It increases. The height stays the same while the distance shrinks, so tan of the angle, which is height/distance, grows. Right at the foot you would be looking straight up, at 90°."
+   },
+   {
+    "q": "How do you actually measure an angle of elevation outdoors?",
+    "think": "With a clinometer. A home-made one is a protractor with a weighted thread hanging from its centre and a straw along its straight edge. Sight the top through the straw, and the thread shows how far the protractor has been tilted."
+   }
+  ],
+  "your_question": "Write one question about measuring a height you cannot reach."
+ },
+ {
+  "concept_id": "MATH-C10CH09-002",
+  "version": 1,
+  "status": "draft",
+  "source": {
+   "span": "The angle so formed by the line of sight with the horizontal is called the angle of depression.",
+   "where": "NCERT Mathematics, Class X, Chapter 9 Some Applications of Trigonometry, Section 9.1",
+   "file": "jemh109"
+  },
+  "covers": [
+   "S9.1"
+  ],
+  "imagine": "A lighthouse keeper stands at the top of the lighthouse and watches a small boat out at sea. She has to lower her gaze below the level horizon to see it. At the same moment the fisherman in the boat is tilting his head up to look at her lamp. Two people, one straight line between their eyes.",
+  "predict": {
+   "q": "The keeper lowers her gaze by 30° below the horizontal to look at the boat. By how much does the fisherman raise his gaze above the horizontal to look at her?",
+   "options": [
+    "60°",
+    "90°",
+    "30°",
+    "It depends on the height of the lighthouse"
+   ],
+   "answer": 2,
+   "reveal": "30°. The keeper's horizontal and the fisherman's horizontal are parallel lines, and the line of sight cuts across both. The two angles are alternate angles, so they are equal. The keeper's angle is called an angle of depression. It always equals the angle of elevation measured from the other end of the same line of sight, and that is how such problems are solved."
+  },
+  "explain": [
+   {
+    "say": "When the point being viewed is below the horizontal level, so that you lower your head to look at it, the angle between the line of sight and the horizontal is called the angle of depression of that point.",
+    "why": "Like the angle of elevation, it is measured from the horizontal line through the observer's eye. It is not the angle between the line of sight and the wall of the building."
+   },
+   {
+    "say": "In a diagram the angle of depression lies outside the right triangle you want to use: it is up at the observer, between a horizontal line and the line of sight."
+   },
+   {
+    "say": "The horizontal through the observer is parallel to the ground. The line of sight is a transversal. So the angle of depression equals the angle at the object, between the line of sight and the ground (alternate angles). Mark that angle inside the triangle and work with it.",
+    "why": "Alternate angles made by a transversal with two parallel lines are equal. This one step moves the given angle into the triangle."
+   },
+   {
+    "say": "From there the method is the same as before: pick the ratio that links the side you know with the side you want. Height and ground distance: tan. If the hypotenuse is involved: sin or cos."
+   },
+   {
+    "say": "When two objects are seen at different angles of depression from one point, each gives its own right triangle with the same height. Solve each for its ground distance, then add or subtract the distances as the picture requires.",
+    "why": "Objects on opposite sides of the observer: add the distances. Objects on the same side, one behind the other: subtract."
+   }
+  ],
+  "figure": {
+   "widget": "heights_distances",
+   "variant": "depression",
+   "initial": {
+    "eye": 0,
+    "angle": 45,
+    "distance": 40
+   },
+   "task": "The angle of depression from the top equals the angle shown at the ground. Why? Change the angle and check that the two stay equal."
+  },
+  "example": {
+   "ref": "E7",
+   "problem": "From a point on a bridge across a river, the angles of depression of the banks on opposite sides of the river are 30° and 45°, respectively. If the bridge is at a height of 3 m from the banks, find the width of the river.",
+   "steps": [
+    "Let A and B be the points on the two banks and P the point on the bridge. D is the point directly below P at bank level, so PD = 3 m. The width is AB = AD + DB.",
+    "The angles of depression are 30° and 45°, so by alternate angles ∠A = 30° and ∠B = 45°.",
+    "In right triangle APD: tan 30° = PD/AD, so 1/√3 = 3/AD and AD = 3√3 m.",
+    "In right triangle PBD: ∠B = 45°, so BD = PD = 3 m.",
+    "AB = BD + AD = 3 + 3√3 = 3(1 + √3) m. The river is 3(√3 + 1) m wide."
+   ]
+  },
+  "more_examples": [
+   {
+    "ref": "E6",
+    "problem": "The angles of depression of the top and the bottom of an 8 m tall building from the top of a multi-storeyed building are 30° and 45°, respectively. Find the height of the multi-storeyed building and the distance between the two buildings.",
+    "steps": [
+     "Let PC be the multi-storeyed building and AB the 8 m building, with A and C on the ground. Draw BD horizontal, meeting PC at D. Then DC = AB = 8 m and BD = AC.",
+     "The horizontal through P is parallel to BD and to AC. By alternate angles, ∠PBD = 30° and ∠PAC = 45°.",
+     "In right triangle PBD: PD/BD = tan 30° = 1/√3, so BD = PD√3.",
+     "In right triangle PAC: PC/AC = tan 45° = 1, so PC = AC.",
+     "PC = PD + DC = PD + 8, and AC = BD = PD√3. So PD + 8 = PD√3.",
+     "PD = 8/(√3 − 1) = 8(√3 + 1)/[(√3 − 1)(√3 + 1)] = 4(√3 + 1) m.",
+     "Height of the multi-storeyed building = 4(√3 + 1) + 8 = 4(3 + √3) m. The distance between the buildings is the same, 4(3 + √3) m."
+    ]
+   }
+  ],
+  "checks": [
+   {
+    "q": "From the top of a 50 m cliff, the angle of depression of a boat is 45°. How far is the boat from the foot of the cliff?",
+    "options": [
+     "25 m",
+     "100 m",
+     "50√3 m",
+     "50 m"
+    ],
+    "answer": 3,
+    "why": [
+     "At 45° the two shorter sides of the triangle are equal, not in the ratio 1 : 2.",
+     "100 m would be the length of the line of sight if the angle were 30°.",
+     "50√3 m would be the distance for an angle of depression of 30°.",
+     "Right: the angle at the boat is also 45°, and tan 45° = 50/distance = 1, so the distance is 50 m."
+    ]
+   },
+   {
+    "q": "The angle of depression of a car from the top of a tower is 40°. What is the angle of elevation of the top of the tower from the car?",
+    "options": [
+     "40°",
+     "50°",
+     "140°",
+     "It cannot be found"
+    ],
+    "answer": 0,
+    "why": [
+     "Right: the two horizontals are parallel, so the angle of depression and the angle of elevation are equal alternate angles.",
+     "50° is the angle between the line of sight and the tower itself.",
+     "An angle of elevation is always less than 90°.",
+     "It is always equal to the angle of depression along the same line of sight."
+    ]
+   },
+   {
+    "q": "From the top of a tower, two cars on the same straight road, on the same side of the tower, are 30 m and 80 m from its foot. How far apart are the cars?",
+    "options": [
+     "50 m",
+     "110 m",
+     "40 m",
+     "55 m"
+    ],
+    "answer": 0,
+    "why": [
+     "Right: on the same side, one behind the other, the gap is 80 − 30 = 50 m.",
+     "Adding is for cars on opposite sides of the tower.",
+     "Check the subtraction: 80 − 30 = 50.",
+     "That is the average of the two distances, not the gap between the cars."
+    ]
+   }
+  ],
+  "mistake": "Putting the angle of depression inside the triangle at the top, between the line of sight and the building. That angle is 90° minus the angle of depression. Draw the horizontal line at the observer first, mark the angle of depression against it, and then copy it down to the object by alternate angles.",
+  "practice": [
+   {
+    "ref": "X9.1.12",
+    "q": "From the top of a 7 m high building, the angle of elevation of the top of a cable tower is 60° and the angle of depression of its foot is 45°. Determine the height of the tower.",
+    "answer": "7(√3 + 1) m",
+    "steps": [
+     "The angle of depression of the foot is 45°, so the horizontal distance to the tower equals the height of the building: 7 m.",
+     "The part of the tower above the level of the roof: tan 60° = h/7, so h = 7√3 m.",
+     "Height of the tower = 7 + 7√3 = 7(√3 + 1) m."
+    ]
+   },
+   {
+    "ref": "X9.1.13",
+    "q": "As observed from the top of a 75 m high lighthouse from the sea-level, the angles of depression of two ships are 30° and 45°. If one ship is exactly behind the other on the same side of the lighthouse, find the distance between the two ships.",
+    "answer": "75(√3 − 1) m",
+    "steps": [
+     "Nearer ship (45°): tan 45° = 75/d₁, so d₁ = 75 m.",
+     "Farther ship (30°): tan 30° = 75/d₂, so d₂ = 75√3 m.",
+     "They are on the same side, so the distance between them is 75√3 − 75 = 75(√3 − 1) m."
+    ]
+   },
+   {
+    "ref": "X9.1.15",
+    "q": "A straight highway leads to the foot of a tower. A man standing at the top of the tower observes a car at an angle of depression of 30°, which is approaching the foot of the tower with a uniform speed. Six seconds later, the angle of depression of the car is found to be 60°. Find the time taken by the car to reach the foot of the tower from this point.",
+    "answer": "3 seconds",
+    "steps": [
+     "Let the tower be h high. At 30° the car is h/tan 30° = h√3 from the foot. At 60° it is h/tan 60° = h/√3 from the foot.",
+     "Distance covered in 6 seconds: h√3 − h/√3 = 2h/√3.",
+     "Distance still to go: h/√3, which is half of 2h/√3.",
+     "At uniform speed, half the distance takes half the time: 3 seconds."
+    ]
+   }
+  ],
+  "notes": [
+   {
+    "title": "The textbook's picture for the angle of depression",
+    "text": "The definition is introduced with a girl sitting on a balcony and looking down at a flower pot on a temple stair. Her line of sight is below the horizontal level, and the angle it makes with the horizontal is the angle of depression. The textbook then asks you to go back to the hot-air-balloon picture of the previous chapter, identify the lines of sight, and say whether the angles formed are angles of elevation or of depression. (The balloon is above the girl and her mother, so both are angles of elevation.)"
+   }
+  ],
+  "what_if": [
+   {
+    "q": "What is the angle of depression of the horizon itself, seen from the top of a tall tower?",
+    "think": "Slightly more than 0°, because the Earth curves away below you. From a 100 m tower it is only about a third of a degree, but sailors and pilots have long used this tiny angle, called the dip of the horizon, to correct their measurements."
+   },
+   {
+    "q": "Can an angle of depression be 90°?",
+    "think": "Only if you look straight down, at a point directly below you. Then there is no triangle to solve: the horizontal distance is 0. For any object some distance away the angle is between 0° and 90°."
+   },
+   {
+    "q": "A pilot sees a runway at an angle of depression of 3°. Why do pilots care about so small an angle?",
+    "think": "Because tan 3° is about 1/19: for every 19 m forward the aircraft must come down about 1 m. A standard landing approach follows exactly such a gentle, fixed angle, and holding it steadily is what brings the wheels down at the right spot."
+   }
+  ],
+  "your_question": "Write one question about looking down from a height that you would like answered."
+ },
+ {
+  "concept_id": "MATH-C10CH09-003",
+  "version": 1,
+  "status": "draft",
+  "source": {
+   "span": "The height or length of an object or the distance between two distant objects can be determined with the help of trigonometric ratios.",
+   "where": "NCERT Mathematics, Class X, Chapter 9 Some Applications of Trigonometry, Summary, point 2",
+   "file": "jemh109"
+  },
+  "covers": [
+   "S9.1",
+   "S9.2"
+  ],
+  "imagine": "A tower stands on the far side of a wide canal. You cannot cross, so you cannot measure how far away it is. From the edge of the water you measure the angle of elevation of its top. Then you walk 20 m straight back and measure again. The second angle is smaller. You now have two angles and one distance, all taken on your own bank.",
+  "predict": {
+   "q": "From the canal's edge the angle of elevation of the tower's top is 60°. From 20 m further back it is 30°. Is that enough to find both the height of the tower and the width of the canal?",
+   "options": [
+    "No: at least one distance to the tower must be measured",
+    "Yes: two angles and the 20 m between them fix both unknowns",
+    "It gives the height but not the width",
+    "It gives the width but not the height"
+   ],
+   "answer": 1,
+   "reveal": "Yes. Call the height h and the width x. The near triangle says h = x√3. The far triangle says h = (x + 20)/√3. Two equations, two unknowns: 3x = x + 20, so x = 10 m and h = 10√3 m. Most of the longer problems in this chapter are built this way: two right triangles sharing a side, giving a pair of equations."
+  },
+  "explain": [
+   {
+    "say": "Step 1: draw a clear diagram. Mark the vertical objects, the ground, the observer's eye and the lines of sight. Mark every right angle, and put each given angle where it belongs."
+   },
+   {
+    "say": "Step 2: name the unknowns. Usually one is a height h and one is a ground distance x. A side shared by two triangles should get one letter.",
+    "why": "The shared side is what ties the two triangles together. It lets you write the same quantity in two ways and set them equal."
+   },
+   {
+    "say": "Step 3: in each right triangle, write one equation using the ratio that links the known side with the unknown sides. With heights and ground distances this is nearly always tan."
+   },
+   {
+    "say": "Step 4: solve the equations. A typical pair is h = x√3 and h = (x + 40)/√3. Substituting the first into the second gives x√3 × √3 = x + 40, that is, 3x = x + 40.",
+    "why": "√3 × √3 = 3 is the simplification that keeps appearing, because tan 60° = √3 and tan 30° = 1/√3 are reciprocals of each other."
+   },
+   {
+    "say": "Step 5: answer the question that was asked. Add the observer's height if the triangle started at eye level. Rationalise the denominator if needed, and use √3 = 1.732 only when a decimal answer is wanted.",
+    "why": "8/(√3 − 1) is correct but awkward. Multiplying top and bottom by (√3 + 1) gives 4(√3 + 1), which is easier to read and to check."
+   }
+  ],
+  "figure": {
+   "widget": "heights_distances",
+   "initial": {
+    "eye": 1.5,
+    "angle": 30,
+    "distance": 20
+   },
+   "task": "Set the eye height to 0, then to 1.5 m. What changes in the answer, and by how much?"
+  },
+  "example": {
+   "ref": "E5",
+   "problem": "The shadow of a tower standing on level ground is found to be 40 m longer when the Sun's altitude is 30° than when it is 60°. Find the height of the tower.",
+   "steps": [
+    "Let AB be the tower, of height h m. Let BC be the shadow when the Sun's altitude is 60°, and DB the shadow when it is 30°. Let BC = x m. Then DB = (40 + x) m.",
+    "The Sun's altitude is the angle of elevation of the top of the tower from the tip of the shadow.",
+    "In right triangle ABC: tan 60° = AB/BC, so √3 = h/x and h = x√3.",
+    "In right triangle ABD: tan 30° = AB/BD, so 1/√3 = h/(x + 40).",
+    "Substitute h = x√3: x√3 × √3 = x + 40, so 3x = x + 40 and x = 20.",
+    "h = 20√3. The height of the tower is 20√3 m."
+   ]
+  },
+  "more_examples": [
+   {
+    "ref": "E4",
+    "problem": "From a point P on the ground the angle of elevation of the top of a 10 m tall building is 30°. A flag is hoisted at the top of the building and the angle of elevation of the top of the flagstaff from P is 45°. Find the length of the flagstaff and the distance of the building from the point P. (Take √3 = 1.732.)",
+    "steps": [
+     "Let AB be the building (A at the ground, AB = 10 m) and BD the flagstaff. There are two right triangles, PAB and PAD, sharing the side PA.",
+     "In right triangle PAB: tan 30° = AB/AP, so 1/√3 = 10/AP and AP = 10√3 m, which is 17.32 m.",
+     "Let DB = x m. Then AD = (10 + x) m.",
+     "In right triangle PAD: tan 45° = AD/AP, so 1 = (10 + x)/(10√3).",
+     "x = 10√3 − 10 = 10(√3 − 1) = 7.32.",
+     "The flagstaff is 7.32 m long and the building is 17.32 m from P."
+    ]
+   }
+  ],
+  "checks": [
+   {
+    "q": "A tower's height h and a distance x satisfy h = x√3 and h = (x + 30)/√3. What is x?",
+    "options": [
+     "10",
+     "30",
+     "15",
+     "45"
+    ],
+    "answer": 2,
+    "why": [
+     "Check: 3 × 10 = 30, but 10 + 30 = 40.",
+     "Check: 3 × 30 = 90, but 30 + 30 = 60.",
+     "Right: x√3 × √3 = x + 30 gives 3x = x + 30, so x = 15 (and h = 15√3).",
+     "Check: 3 × 45 = 135, but 45 + 30 = 75."
+    ]
+   },
+   {
+    "q": "A statue stands on a pedestal. From a point on the ground you know the angles of elevation of the top of the pedestal and of the top of the statue. Which side do the two right triangles share?",
+    "options": [
+     "The height of the statue",
+     "They share no side",
+     "The line of sight to the top of the statue",
+     "The distance along the ground from the point to the pedestal"
+    ],
+    "answer": 3,
+    "why": [
+     "The statue's height is the difference between the two vertical sides. It is not a side of either triangle.",
+     "They do: both stand on the same stretch of ground.",
+     "Each triangle has its own line of sight as hypotenuse.",
+     "Right: both triangles have the same ground distance as their base. Giving it one letter links the two equations."
+    ]
+   },
+   {
+    "q": "Simplify 6/(√3 − 1).",
+    "options": [
+     "3(√3 + 1)",
+     "6(√3 + 1)",
+     "3(√3 − 1)",
+     "2√3"
+    ],
+    "answer": 0,
+    "why": [
+     "Right: multiply top and bottom by (√3 + 1). The bottom becomes 3 − 1 = 2, so the value is 6(√3 + 1)/2 = 3(√3 + 1).",
+     "The denominator (√3 − 1)(√3 + 1) = 2 has been forgotten.",
+     "The sign in the bracket should be +: you multiply by the conjugate (√3 + 1).",
+     "6/√3 would be 2√3, but the denominator here is √3 − 1."
+    ]
+   }
+  ],
+  "mistake": "Rushing the diagram. Nearly every wrong answer in this chapter comes from a sketch in which an angle sits in the wrong corner, a shared side has two different names, or the observer's height has been left out. Spend a full minute on the figure before writing any equation.",
+  "practice": [
+   {
+    "ref": "X9.1.6",
+    "q": "A 1.5 m tall boy is standing at some distance from a 30 m tall building. The angle of elevation from his eyes to the top of the building increases from 30° to 60° as he walks towards the building. Find the distance he walked towards the building.",
+    "answer": "19√3 m",
+    "steps": [
+     "The top of the building is 30 − 1.5 = 28.5 m above his eye level.",
+     "At first: tan 30° = 28.5/d₁, so d₁ = 28.5√3 m.",
+     "Later: tan 60° = 28.5/d₂, so d₂ = 28.5/√3 = 9.5√3 m.",
+     "Distance walked = 28.5√3 − 9.5√3 = 19√3 m."
+    ]
+   },
+   {
+    "ref": "X9.1.7",
+    "q": "From a point on the ground, the angles of elevation of the bottom and the top of a transmission tower fixed at the top of a 20 m high building are 45° and 60° respectively. Find the height of the tower.",
+    "answer": "20(√3 − 1) m",
+    "steps": [
+     "Bottom of the tower (top of the building), 45°: tan 45° = 20/d, so the point is d = 20 m from the building.",
+     "Top of the tower, 60°: tan 60° = (20 + h)/20, so 20 + h = 20√3.",
+     "h = 20(√3 − 1) m."
+    ]
+   },
+   {
+    "ref": "X9.1.8",
+    "q": "A statue, 1.6 m tall, stands on the top of a pedestal. From a point on the ground, the angle of elevation of the top of the statue is 60° and from the same point the angle of elevation of the top of the pedestal is 45°. Find the height of the pedestal.",
+    "answer": "0.8(√3 + 1) m",
+    "steps": [
+     "Let the pedestal be h m high. Top of the pedestal at 45°: the point is h m from the pedestal.",
+     "Top of the statue at 60°: tan 60° = (h + 1.6)/h, so h√3 = h + 1.6.",
+     "h = 1.6/(√3 − 1) = 1.6(√3 + 1)/2 = 0.8(√3 + 1) m."
+    ]
+   },
+   {
+    "ref": "X9.1.9",
+    "q": "The angle of elevation of the top of a building from the foot of a tower is 30° and the angle of elevation of the top of the tower from the foot of the building is 60°. If the tower is 50 m high, find the height of the building.",
+    "answer": "16⅔ m (that is, 50/3 m)",
+    "steps": [
+     "Let the distance between the feet be d. From the foot of the building: tan 60° = 50/d, so d = 50/√3 m.",
+     "From the foot of the tower: tan 30° = h/d, so h = d/√3 = 50/3 m.",
+     "The building is 16⅔ m high."
+    ]
+   },
+   {
+    "ref": "X9.1.10",
+    "q": "Two poles of equal heights are standing opposite each other on either side of a road, which is 80 m wide. From a point between them on the road, the angles of elevation of the tops of the poles are 60° and 30°, respectively. Find the height of the poles and the distances of the point from the poles.",
+    "answer": "Height 20√3 m; the point is 20 m from one pole and 60 m from the other",
+    "steps": [
+     "Let each pole be h m high, and let the point be x m from the pole seen at 60°. It is (80 − x) m from the other.",
+     "tan 60° = h/x gives h = x√3. tan 30° = h/(80 − x) gives h = (80 − x)/√3.",
+     "x√3 × √3 = 80 − x, so 3x = 80 − x and x = 20.",
+     "h = 20√3 m. The distances are 20 m and 60 m."
+    ]
+   },
+   {
+    "ref": "X9.1.11",
+    "q": "A TV tower stands vertically on a bank of a canal. From a point on the other bank directly opposite the tower, the angle of elevation of the top of the tower is 60°. From another point 20 m away from this point, on the line joining this point to the foot of the tower, the angle of elevation of the top of the tower is 30°. Find the height of the tower and the width of the canal.",
+    "needs": "Fig. 9.12",
+    "answer": "Height 10√3 m; width 10 m",
+    "steps": [
+     "Let the tower be h m high and the canal x m wide.",
+     "tan 60° = h/x gives h = x√3. tan 30° = h/(x + 20) gives h = (x + 20)/√3.",
+     "3x = x + 20, so x = 10 and h = 10√3."
+    ]
+   },
+   {
+    "ref": "X9.1.14",
+    "q": "A 1.2 m tall girl spots a balloon moving with the wind in a horizontal line at a height of 88.2 m from the ground. The angle of elevation of the balloon from the eyes of the girl at any instant is 60°. After some time, the angle of elevation reduces to 30°. Find the distance travelled by the balloon during the interval.",
+    "needs": "Fig. 9.13",
+    "answer": "58√3 m",
+    "steps": [
+     "The balloon is 88.2 − 1.2 = 87 m above her eye level throughout.",
+     "At 60°: horizontal distance = 87/tan 60° = 87/√3 = 29√3 m.",
+     "At 30°: horizontal distance = 87/tan 30° = 87√3 m.",
+     "Distance travelled = 87√3 − 29√3 = 58√3 m."
+    ]
+   }
+  ],
+  "notes": [
+   {
+    "title": "Chapter summary",
+    "text": "The chapter lists two points. 1. (i) The line of sight is the line drawn from the eye of an observer to the point in the object viewed by the observer. (ii) The angle of elevation of an object viewed is the angle formed by the line of sight with the horizontal when it is above the horizontal level, that is, when we raise our head to look at the object. (iii) The angle of depression of an object viewed is the angle formed by the line of sight with the horizontal when it is below the horizontal level, that is, when we lower our head to look at the object. 2. The height or length of an object, or the distance between two distant objects, can be determined with the help of trigonometric ratios."
+   },
+   {
+    "title": "The Sun's altitude",
+    "text": "In shadow problems the textbook speaks of the Sun's altitude. It means the angle of elevation of the Sun, which is the same as the angle of elevation of the top of the tower seen from the tip of its shadow."
+   }
+  ],
+  "what_if": [
+   {
+    "q": "What if the two angles were not 30°, 45° or 60°, but 37° and 52°?",
+    "think": "The method would be exactly the same: two right triangles, two tan equations. Only the arithmetic changes, because tan 37° and tan 52° have no neat exact values and you would read them from a table or a calculator. Textbook problems use the special angles to keep the arithmetic by hand."
+   },
+   {
+    "q": "How was the height of Mount Everest first worked out?",
+    "think": "By this very method, on a grand scale. Surveyors of the Great Trigonometrical Survey of India measured angles of elevation of the peak from several stations far away in the plains, whose positions and distances they had fixed by long chains of triangles. In the 1850s their calculations showed it to be the highest mountain known."
+   },
+   {
+    "q": "Why does a shadow get longer as the Sun gets lower?",
+    "think": "The length of the shadow is height ÷ tan (altitude of the Sun). As the altitude falls towards 0°, its tan falls towards 0, and dividing by a smaller and smaller number makes the shadow longer and longer."
+   }
+  ],
+  "your_question": "Write one question about finding heights and distances that you would like to explore."
+ }
+]

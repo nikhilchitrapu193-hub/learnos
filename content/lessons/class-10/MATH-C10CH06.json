@@ -1,0 +1,1098 @@
+[
+ {
+  "concept_id": "MATH-C10CH06-001",
+  "version": 1,
+  "status": "draft",
+  "source": {
+   "span": "all congruent figures are similar but the similar figures need not be congruent.",
+   "where": "NCERT Mathematics, Class X, Chapter 6 Triangles, Section 6.2",
+   "file": "jemh106"
+  },
+  "covers": [
+   "S6.1",
+   "S6.2",
+   "S6.3",
+   "A1",
+   "R1"
+  ],
+  "imagine": "Nobody has ever stretched a measuring tape from the foot of Mount Everest to its peak, or from the Earth to the Moon. Yet both distances are known. The trick was to build, on paper or on the ground, a small figure with exactly the same shape as the huge one, measure the small one, and scale up.",
+  "predict": {
+   "q": "A photo of the Taj Mahal is printed in passport size and again in postcard size. Which statement about the two prints is true?",
+   "options": [
+    "Every length and every angle is bigger in the larger print",
+    "Lengths are bigger in the larger print, but every angle is the same",
+    "Angles are bigger in the larger print, but lengths are the same",
+    "Nothing can be said without measuring"
+   ],
+   "answer": 1,
+   "reveal": "Enlarging multiplies every length by the same number and leaves every angle untouched. If a doorway is twice as wide in the big print, the dome is twice as wide too, and the corners of the building keep their angles. Same shape, different size: figures like this are called similar."
+  },
+  "explain": [
+   {
+    "say": "Two figures are congruent if they have the same shape and the same size. Two figures are similar if they have the same shape, but not necessarily the same size. So all congruent figures are similar, but similar figures need not be congruent."
+   },
+   {
+    "say": "All circles are similar. All squares are similar. All equilateral triangles are similar. A circle and a square are not similar, and neither are a triangle and a square.",
+    "why": "A circle has only one shape: its size is the only thing that can change. The same is true of squares and of equilateral triangles."
+   },
+   {
+    "say": "When a photographer enlarges a 35 mm picture to 45 mm, every line segment becomes 45/35 of its length, and the angle between any two corresponding segments stays equal. That is the essence of similarity.",
+    "why": "If different parts were enlarged by different amounts, the picture would look stretched. One common multiplier is what keeps the shape."
+   },
+   {
+    "say": "Definition for polygons: two polygons with the same number of sides are similar if (i) their corresponding angles are equal and (ii) their corresponding sides are in the same ratio. The common ratio is called the scale factor, or representative fraction. Maps and building blueprints are drawn to a scale factor."
+   },
+   {
+    "say": "Both conditions are needed. A square and a rectangle have equal corresponding angles (all 90°), but their sides are not in the same ratio. A square of side 2.1 cm and a rhombus of side 4.2 cm have sides in the same ratio, but their angles are not equal. Neither pair is similar.",
+    "why": "Equal angles alone still allow stretching in one direction. Proportional sides alone still allow the figure to lean over. Each condition blocks one kind of distortion."
+   },
+   {
+    "say": "A triangle is a polygon, so the same definition applies: two triangles are similar if their corresponding angles are equal and their corresponding sides are in the same ratio. Triangles with equal corresponding angles are called equiangular triangles."
+   }
+  ],
+  "figure": {
+   "widget": "similar_triangles",
+   "initial": {
+    "k": 1.5
+   },
+   "task": "Change the scale factor. Which things change and which stay the same? What happens at scale factor 1?"
+  },
+  "example": {
+   "title": "The square and the rhombus (Fig. 6.7 of your textbook)",
+   "problem": "ABCD is a square with every side 2.1 cm. PQRS is a rhombus with every side 4.2 cm, and its angles are not right angles. Are the two quadrilaterals similar?",
+   "steps": [
+    "Check the sides: AB/PQ = BC/QR = CD/RS = DA/SP = 2.1/4.2 = 1/2. The corresponding sides are in the same ratio.",
+    "Check the angles: every angle of the square is 90°. The angles of this rhombus are not 90°.",
+    "So the corresponding angles are not equal.",
+    "Condition (ii) holds but condition (i) fails. The quadrilaterals are not similar.",
+    "This is why the definition asks for both conditions: for polygons, neither one is enough on its own."
+   ]
+  },
+  "more_examples": [
+   {
+    "title": "Activity 1 of your textbook: a shadow on the table",
+    "problem": "A lighted bulb is at a point O on the ceiling, with a table directly below. A cardboard quadrilateral ABCD is held parallel to the ground between the bulb and the table, and the outline of its shadow on the table is marked A′B′C′D′. How are ABCD and A′B′C′D′ related?",
+    "steps": [
+     "Light travels in straight lines, so A′ lies on ray OA, B′ on ray OB, C′ on ray OC and D′ on ray OD.",
+     "The shadow A′B′C′D′ is an enlargement of ABCD: the same shape, a different size.",
+     "So quadrilateral A′B′C′D′ is similar to quadrilateral ABCD, with A′ corresponding to A, B′ to B, C′ to C and D′ to D.",
+     "Measuring confirms it: ∠A = ∠A′, ∠B = ∠B′, ∠C = ∠C′, ∠D = ∠D′, and AB/A′B′ = BC/B′C′ = CD/C′D′ = DA/D′A′."
+    ]
+   }
+  ],
+  "checks": [
+   {
+    "q": "Which statement is true?",
+    "options": [
+     "All similar figures are congruent",
+     "All rectangles are similar",
+     "All congruent figures are similar",
+     "All isosceles triangles are similar"
+    ],
+    "answer": 2,
+    "why": [
+     "Two circles of different radii are similar but not congruent.",
+     "A 2 by 1 rectangle and a 3 by 1 rectangle have equal angles, but their sides are not in the same ratio.",
+     "Right: congruent figures have the same shape and the same size, so in particular they have the same shape.",
+     "A tall thin isosceles triangle and a short wide one have different angles."
+    ]
+   },
+   {
+    "q": "Two quadrilaterals have all four pairs of corresponding angles equal. Must they be similar?",
+    "options": [
+     "No: the sides must also be in the same ratio",
+     "Yes, always",
+     "Yes, if they are both rectangles",
+     "No: quadrilaterals can never be similar"
+    ],
+    "answer": 0,
+    "why": [
+     "Right: for polygons, equal angles and proportional sides are both required.",
+     "A square and a non-square rectangle have equal angles and are not similar.",
+     "Two rectangles always have equal angles, yet a square and a long rectangle are not similar.",
+     "Any two squares are similar quadrilaterals."
+    ]
+   },
+   {
+    "q": "A map is drawn so that 1 cm on the map stands for 5 km on the ground. Two towns are 7 cm apart on the map. How far apart are they on the ground?",
+    "options": [
+     "12 km",
+     "35 km",
+     "1.4 km",
+     "75 km"
+    ],
+    "answer": 1,
+    "why": [
+     "The scale multiplies. It does not add.",
+     "Right: every length is multiplied by the same scale factor, so 7 cm stands for 7 × 5 = 35 km.",
+     "That divides by the scale instead of multiplying.",
+     "Check the multiplication: 7 × 5 = 35."
+    ]
+   }
+  ],
+  "mistake": "Checking only one of the two conditions. 'The angles match, so the figures are similar' fails for a square and a rectangle. 'The sides are proportional, so they are similar' fails for a square and a rhombus. For polygons in general you must check both. (Triangles are special, as the next topics show.)",
+  "practice": [
+   {
+    "ref": "X6.1.1",
+    "part": "(i)",
+    "stem": "Fill in the blank using the correct word given in brackets.",
+    "q": "All circles are ______. (congruent, similar)",
+    "answer": "similar",
+    "steps": [
+     "Circles of different radii are not congruent, but every circle has the same shape."
+    ]
+   },
+   {
+    "ref": "X6.1.1",
+    "part": "(ii)",
+    "q": "All squares are ______. (similar, congruent)",
+    "answer": "similar",
+    "steps": [
+     "All squares have four right angles and sides in the same ratio, but they can differ in size."
+    ]
+   },
+   {
+    "ref": "X6.1.1",
+    "part": "(iii)",
+    "q": "All ______ triangles are similar. (isosceles, equilateral)",
+    "answer": "equilateral",
+    "steps": [
+     "Every equilateral triangle has three 60° angles and three equal sides, so any two have equal angles and proportional sides."
+    ]
+   },
+   {
+    "ref": "X6.1.1",
+    "part": "(iv)",
+    "q": "Two polygons of the same number of sides are similar, if (a) their corresponding angles are ______ and (b) their corresponding sides are ______. (equal, proportional)",
+    "answer": "(a) equal, (b) proportional"
+   },
+   {
+    "ref": "X6.1.2",
+    "part": "(i)",
+    "stem": "Give two different examples of a pair of:",
+    "q": "similar figures",
+    "answer": "For example: two circles of different radii; two squares of different sides. (Two equilateral triangles would do as well.)"
+   },
+   {
+    "ref": "X6.1.2",
+    "part": "(ii)",
+    "q": "non-similar figures",
+    "answer": "For example: a circle and a square; a square and a rhombus that is not a square. (A triangle and a square would do as well.)"
+   },
+   {
+    "ref": "X6.1.3",
+    "q": "State whether the two quadrilaterals are similar or not: PQRS, with all four sides 1.5 cm and no right angles, and ABCD, with all four sides 3 cm and four right angles.",
+    "needs": "Fig. 6.8",
+    "answer": "No, they are not similar",
+    "steps": [
+     "The corresponding sides are in the same ratio: 1.5/3 = 1/2 for every pair.",
+     "But the corresponding angles are not equal: ABCD has right angles and PQRS does not.",
+     "One condition fails, so the quadrilaterals are not similar."
+    ]
+   }
+  ],
+  "notes": [
+   {
+    "title": "How the chapter opens",
+    "text": "Class IX studied congruence of triangles in detail. This chapter studies figures that have the same shape but not necessarily the same size, and in particular the similarity of triangles. The introduction asks how the heights of mountains such as Mount Everest, or the distances of far-off objects such as the Moon, were found. They were not measured directly with a tape. They were found by indirect measurement, which rests on the similarity of figures. The same idea returns in the lamp-post example, in the tower question of Exercise 6.3, and in the two chapters on trigonometry. The introduction also says that the chapter will apply similarity to give a simple proof of the Pythagoras theorem learnt earlier. This edition of the chapter does not contain that proof."
+   },
+   {
+    "title": "Photographs that are not similar",
+    "text": "Three photographs of the same monument in different sizes are similar. But two photographs of the same size showing one person at the age of 10 and at the age of 40 are not similar: the size is the same and the shape is not."
+   },
+   {
+    "title": "Remark: similarity passes along a chain",
+    "text": "If one polygon is similar to a second polygon, and the second is similar to a third, then the first polygon is similar to the third."
+   },
+   {
+    "title": "Why a definition is needed",
+    "text": "Two quadrilaterals can look similar without your being certain. The textbook uses this to explain why a definition of similarity is needed, and rules based on it, to decide whether two given figures are similar."
+   }
+  ],
+  "what_if": [
+   {
+    "q": "What if the scale factor is exactly 1?",
+    "think": "Then every length is multiplied by 1 and nothing changes size: the figures are congruent. Congruence is the special case of similarity with scale factor 1."
+   },
+   {
+    "q": "If you double every side of a figure, does its area double?",
+    "think": "No, it becomes four times as large. A square of side 1 has area 1, and a square of side 2 has area 4. Lengths scale by the scale factor, areas by its square. This is why a pizza of double the diameter feeds four times as many people."
+   },
+   {
+    "q": "Are all regular hexagons similar? All right triangles?",
+    "think": "All regular hexagons are similar: their angles are all 120° and their sides are all equal. Right triangles are not all similar: one can have angles 90°, 45°, 45° and another 90°, 30°, 60°."
+   }
+  ],
+  "your_question": "Write one question about shapes that are the same but for their size."
+ },
+ {
+  "concept_id": "MATH-C10CH06-002",
+  "version": 1,
+  "status": "draft",
+  "source": {
+   "span": "If two angles of one triangle are respectively equal to two angles of another triangle, then the two triangles are similar.",
+   "where": "NCERT Mathematics, Class X, Chapter 6 Triangles, Section 6.4 (the AA similarity criterion)",
+   "file": "jemh106"
+  },
+  "covers": [
+   "S6.4",
+   "S6.5",
+   "T6.3",
+   "T6.4",
+   "T6.5",
+   "A4",
+   "A5",
+   "A6",
+   "R2",
+   "R3",
+   "N1"
+  ],
+  "imagine": "On a sunny afternoon a girl stands near a lamp-post. You can measure her height with a tape, and her shadow, and the lamp-post's shadow. You cannot reach the top of the lamp-post. But the Sun's rays strike her and the post at the same slant, and that one fact about angles is enough to hand you the height you cannot reach.",
+  "predict": {
+   "q": "Two triangles have the same three angles: 60°, 80° and 40°. One has a side of 3 cm between the 80° and 40° angles, the other a side of 5 cm in that place. What must be true of their other sides?",
+   "options": [
+    "Nothing: angles say nothing about sides",
+    "The triangles must be congruent",
+    "Each side of the first is 2 cm shorter than the matching side of the second",
+    "Each side of the first is 3/5 of the matching side of the second"
+   ],
+   "answer": 3,
+   "reveal": "Every side of the first triangle is 3/5 (0.6) of the matching side of the second. For triangles, equal angles force the sides into one ratio. You do not have to check the sides separately. That is what makes triangles special among polygons, and it gives short tests, called criteria, for similarity."
+  },
+  "explain": [
+   {
+    "say": "Two triangles ABC and DEF are similar if ∠A = ∠D, ∠B = ∠E, ∠C = ∠F and AB/DE = BC/EF = CA/FD. We write △ABC ~ △DEF. The symbol ~ means 'is similar to'.",
+    "why": "The order of the letters carries the correspondence: A with D, B with E, C with F. For these triangles you may write △BAC ~ △EDF, but not △ABC ~ △EDF."
+   },
+   {
+    "say": "That is six conditions. As with congruence in Class IX, fewer are enough. The criteria below each use only three pairs of parts, or even two."
+   },
+   {
+    "say": "AAA criterion (Theorem 6.3): if in two triangles the corresponding angles are equal, then their corresponding sides are in the same ratio, and so the triangles are similar.",
+    "why": "Cut off DP = AB and DQ = AC on the sides of the bigger triangle DEF. Triangle DPQ is congruent to ABC, so ∠P = ∠B = ∠E, which makes PQ ∥ EF. The Basic Proportionality Theorem then gives DP/DE = DQ/DF, that is, AB/DE = AC/DF. The same argument gives the third ratio."
+   },
+   {
+    "say": "AA criterion: two pairs of equal angles are enough. If two angles of one triangle equal two angles of another, the triangles are similar.",
+    "why": "The angles of a triangle add up to 180°. If two pairs match, the third pair must match as well, and AAA applies."
+   },
+   {
+    "say": "SSS criterion (Theorem 6.4): if the sides of one triangle are proportional to the sides of another, then their corresponding angles are equal, and so the triangles are similar.",
+    "why": "Again cut DP = AB and DQ = AC. Now DP/DE = DQ/DF, so by the converse of the Basic Proportionality Theorem PQ ∥ EF. That makes triangle DPQ similar to DEF, and comparing ratios shows PQ = BC. So triangle ABC is congruent to DPQ, and it has the same angles as DEF."
+   },
+   {
+    "say": "SAS criterion (Theorem 6.5): if one angle of a triangle equals one angle of another triangle and the sides including these angles are proportional, then the triangles are similar.",
+    "why": "The angle must be the one between the two sides you compare. Cut DP = AB and DQ = AC as before: PQ ∥ EF, and triangle ABC is congruent to DPQ by SAS, so it shares all the angles of DEF."
+   },
+   {
+    "say": "So for triangles it is not necessary to check both conditions of the definition: equal angles imply proportional sides (Theorem 6.3), and proportional sides imply equal angles (Theorem 6.4). For other polygons neither implication holds."
+   },
+   {
+    "say": "Once two triangles are known to be similar, you may use everything: all three pairs of angles are equal and all three ratios of corresponding sides are equal. This is how unknown lengths and angles are found."
+   }
+  ],
+  "figure": {
+   "widget": "similar_triangles",
+   "initial": {
+    "k": 1.5
+   },
+   "task": "The angles never change here. Check that all three pairs of sides keep one ratio, whatever scale factor you choose."
+  },
+  "example": {
+   "ref": "E7",
+   "problem": "A girl of height 90 cm is walking away from the base of a lamp-post at a speed of 1.2 m/s. If the lamp is 3.6 m above the ground, find the length of her shadow after 4 seconds.",
+   "steps": [
+    "Let AB be the lamp-post, with the lamp at A, and CD the girl after 4 seconds, with her feet at D. Her shadow is DE. Let DE = x metres.",
+    "In 4 seconds she has walked BD = 1.2 × 4 = 4.8 m.",
+    "In triangles ABE and CDE: ∠B = ∠D = 90° (the post and the girl both stand vertically), and ∠E is common.",
+    "So △ABE ~ △CDE by the AA criterion.",
+    "Corresponding sides are proportional: BE/DE = AB/CD, that is, (4.8 + x)/x = 3.6/0.9 (90 cm = 0.9 m).",
+    "(4.8 + x)/x = 4 gives 4.8 + x = 4x, so 3x = 4.8 and x = 1.6.",
+    "Her shadow after 4 seconds is 1.6 m long."
+   ]
+  },
+  "more_examples": [
+   {
+    "ref": "E4",
+    "problem": "Lines PS and QR cross at O, and PQ ∥ RS. Prove that △POQ ~ △SOR. (Fig. 6.29 of your textbook.)",
+    "steps": [
+     "PQ ∥ RS is given, with PS and QR as transversals.",
+     "So ∠P = ∠S and ∠Q = ∠R (alternate angles).",
+     "Also ∠POQ = ∠SOR (vertically opposite angles).",
+     "All three pairs of corresponding angles are equal, so △POQ ~ △SOR by the AAA criterion."
+    ]
+   },
+   {
+    "ref": "E5",
+    "problem": "In triangle ABC, AB = 3.8, BC = 6, CA = 3√3, ∠A = 80° and ∠B = 60°. In triangle PQR, RQ = 7.6, QP = 12 and PR = 6√3. Find ∠P. (Fig. 6.30 of your textbook.)",
+    "steps": [
+     "Compare the sides: AB/RQ = 3.8/7.6 = 1/2, BC/QP = 6/12 = 1/2, CA/PR = 3√3/6√3 = 1/2.",
+     "So AB/RQ = BC/QP = CA/PR. By the SSS criterion, △ABC ~ △RQP.",
+     "Corresponding angles of similar triangles are equal: C corresponds to P, so ∠C = ∠P.",
+     "∠C = 180° − ∠A − ∠B = 180° − 80° − 60° = 40° (angle sum property).",
+     "So ∠P = 40°."
+    ]
+   },
+   {
+    "ref": "E6",
+    "problem": "Segments AB and CD intersect at O, and OA × OB = OC × OD. With AD and CB joined, show that ∠A = ∠C and ∠B = ∠D. (Fig. 6.31 of your textbook.)",
+    "steps": [
+     "OA × OB = OC × OD is given. Rearranged: OA/OC = OD/OB. Call this (1).",
+     "∠AOD = ∠COB (vertically opposite angles). Call this (2).",
+     "From (1) and (2), in triangles AOD and COB an angle is equal and the sides including it are proportional. So △AOD ~ △COB by the SAS criterion.",
+     "Corresponding angles of similar triangles are equal: ∠A = ∠C and ∠D = ∠B."
+    ]
+   },
+   {
+    "ref": "E8",
+    "problem": "CM and RN are respectively the medians of △ABC and △PQR, with M on AB and N on PQ. If △ABC ~ △PQR, prove that (i) △AMC ~ △PNR (ii) CM/RN = AB/PQ (iii) △CMB ~ △RNQ. (Fig. 6.33 of your textbook.)",
+    "steps": [
+     "△ABC ~ △PQR gives AB/PQ = BC/QR = CA/RP (call this 1) and ∠A = ∠P, ∠B = ∠Q, ∠C = ∠R (call this 2).",
+     "(i) CM and RN are medians, so AB = 2AM and PQ = 2PN. From (1): 2AM/2PN = CA/RP, that is, AM/PN = CA/RP.",
+     "Also ∠MAC = ∠NPR, from (2). So △AMC ~ △PNR by the SAS criterion.",
+     "(ii) From the similarity just proved, CM/RN = CA/RP. From (1), CA/RP = AB/PQ. Therefore CM/RN = AB/PQ.",
+     "(iii) From (1) and part (ii): CM/RN = AB/PQ = BC/QR. Also CM/RN = AB/PQ = 2BM/2QN = BM/QN.",
+     "So CM/RN = BC/QR = BM/QN, and △CMB ~ △RNQ by the SSS criterion.",
+     "Part (iii) can also be proved the way part (i) was, using ∠B = ∠Q and SAS."
+    ]
+   },
+   {
+    "title": "Activities 4, 5 and 6 of your textbook: testing the criteria by measurement",
+    "problem": "What do you find when you draw pairs of triangles with (4) equal angles, (5) proportional sides, (6) one equal angle between proportional sides?",
+    "steps": [
+     "Activity 4: draw BC = 3 cm and EF = 5 cm, and at their ends construct angles of 60° and 40° to get triangles ABC and DEF. The angles match, and BC/EF = 3/5 = 0.6. Measuring shows AB/DE and CA/FD are also 0.6 (or nearly, allowing for measurement error). Equal angles gave proportional sides: Theorem 6.3.",
+     "Activity 5: draw triangles with AB = 3 cm, BC = 6 cm, CA = 8 cm and DE = 4.5 cm, EF = 9 cm, FD = 12 cm. Each ratio is 2/3. Measuring shows ∠A = ∠D, ∠B = ∠E, ∠C = ∠F. Proportional sides gave equal angles: Theorem 6.4.",
+     "Activity 6: draw triangles with AB = 2 cm, ∠A = 50°, AC = 4 cm and DE = 3 cm, ∠D = 50°, DF = 6 cm. AB/DE = AC/DF = 2/3 and the included angles are equal. Measuring shows ∠B = ∠E and ∠C = ∠F, so the triangles are similar: Theorem 6.5.",
+     "Repeating each activity with other triangles gives the same result every time."
+    ]
+   }
+  ],
+  "checks": [
+   {
+    "q": "In △ABC, ∠A = 50° and ∠B = 70°. In △XYZ, ∠X = 50° and ∠Z = 60°. Are the triangles similar?",
+    "options": [
+     "Yes, by AA",
+     "No, because 70° is not 60°",
+     "No, because no sides are given",
+     "Only if AB = XY"
+    ],
+    "answer": 0,
+    "why": [
+     "Right: ∠C = 180° − 50° − 70° = 60°, so ∠A = ∠X and ∠C = ∠Z. Two pairs of equal angles: △ABC ~ △XYZ.",
+     "70° is ∠B, and it matches ∠Y = 180° − 50° − 60° = 70°. Work out the third angles before comparing.",
+     "The AA criterion needs no sides at all.",
+     "Equal sides would make them congruent. Similarity does not need it."
+    ]
+   },
+   {
+    "q": "The sides of one triangle are 4, 6 and 8. The sides of another are 6, 9 and 12. Which criterion shows they are similar?",
+    "options": [
+     "They are not similar",
+     "SAS",
+     "AA",
+     "SSS"
+    ],
+    "answer": 3,
+    "why": [
+     "They are: every ratio of corresponding sides is 2/3.",
+     "SAS needs an angle between two of the sides, and no angle is given.",
+     "No angles are given, so AA cannot be used directly.",
+     "Right: 4/6 = 6/9 = 8/12 = 2/3. All three pairs of sides are in one ratio."
+    ]
+   },
+   {
+    "q": "In △ABC, AB = 2.5, BC = 3 and ∠A = 80°. In △DEF, DF = 5, EF = 6 and ∠F = 80°. Why can SAS similarity NOT be used?",
+    "options": [
+     "The sides are not proportional",
+     "80° is too large an angle",
+     "∠A is not the angle between AB and BC",
+     "SAS works only for right triangles"
+    ],
+    "answer": 2,
+    "why": [
+     "They are proportional: 2.5/5 = 3/6 = 1/2.",
+     "The size of the angle does not matter.",
+     "Right: the angle between AB and BC is ∠B, not ∠A. In SAS the equal angle must be included between the proportional sides.",
+     "SAS similarity works for all triangles."
+    ]
+   }
+  ],
+  "mistake": "Writing the similarity with the letters in the wrong order. △ABC ~ △RQP says A matches R, B matches Q and C matches P, and every ratio and angle you write afterwards depends on that. Find the correspondence first (equal angles sit at matching vertices; the shortest side matches the shortest side), and only then write the statement.",
+  "practice": [
+   {
+    "ref": "X6.3.1",
+    "part": "(i)",
+    "stem": "State whether each pair of triangles is similar. Write the similarity criterion you used, and write the pair of similar triangles in symbolic form.",
+    "q": "Triangle ABC has ∠A = 60°, ∠B = 80°, ∠C = 40°. Triangle PQR has ∠P = 60°, ∠Q = 80°, ∠R = 40°.",
+    "needs": "Fig. 6.34",
+    "answer": "Yes. AAA: △ABC ~ △PQR",
+    "steps": [
+     "∠A = ∠P, ∠B = ∠Q and ∠C = ∠R. All corresponding angles are equal."
+    ]
+   },
+   {
+    "ref": "X6.3.1",
+    "part": "(ii)",
+    "q": "Triangle ABC has AB = 2, BC = 2.5, CA = 3. Triangle PQR has QR = 4, RP = 5, PQ = 6.",
+    "needs": "Fig. 6.34",
+    "answer": "Yes. SSS: △ABC ~ △QRP",
+    "steps": [
+     "Match shortest with shortest: AB/QR = 2/4, BC/RP = 2.5/5, CA/PQ = 3/6. Each ratio is 1/2.",
+     "So A corresponds to Q, B to R and C to P."
+    ]
+   },
+   {
+    "ref": "X6.3.1",
+    "part": "(iii)",
+    "q": "Triangle LMP has MP = 2, LM = 2.7, LP = 3. Triangle DEF has DE = 4, EF = 5, DF = 6.",
+    "needs": "Fig. 6.34",
+    "answer": "No, they are not similar",
+    "steps": [
+     "Match the sides in order of length: 2/4 = 0.5, 2.7/5 = 0.54, 3/6 = 0.5.",
+     "The three ratios are not all equal, so the sides are not proportional."
+    ]
+   },
+   {
+    "ref": "X6.3.1",
+    "part": "(iv)",
+    "q": "Triangle MNL has MN = 2.5, ML = 5 and ∠M = 70°. Triangle PQR has QP = 5, QR = 10 and ∠Q = 70°.",
+    "needs": "Fig. 6.34",
+    "answer": "Yes. SAS: △MNL ~ △QPR",
+    "steps": [
+     "MN/QP = 2.5/5 = 1/2 and ML/QR = 5/10 = 1/2.",
+     "∠M = ∠Q = 70°, and each is the angle included between the two sides compared."
+    ]
+   },
+   {
+    "ref": "X6.3.1",
+    "part": "(v)",
+    "q": "Triangle ABC has AB = 2.5, BC = 3 and ∠A = 80°. Triangle DEF has DF = 5, EF = 6 and ∠F = 80°.",
+    "needs": "Fig. 6.34",
+    "answer": "No, similarity cannot be concluded",
+    "steps": [
+     "The sides are proportional: 2.5/5 = 3/6 = 1/2.",
+     "But ∠A is not the angle included between AB and BC (that is ∠B), while ∠F is the angle included between DF and EF. The SAS criterion does not apply."
+    ]
+   },
+   {
+    "ref": "X6.3.1",
+    "part": "(vi)",
+    "q": "Triangle DEF has ∠D = 70° and ∠E = 80°. Triangle PQR has ∠Q = 80° and ∠R = 30°.",
+    "needs": "Fig. 6.34",
+    "answer": "Yes. AA: △DEF ~ △PQR",
+    "steps": [
+     "∠F = 180° − 70° − 80° = 30°, and ∠P = 180° − 80° − 30° = 70°.",
+     "So ∠D = ∠P, ∠E = ∠Q and ∠F = ∠R."
+    ]
+   },
+   {
+    "ref": "X6.3.2",
+    "q": "Lines AC and BD intersect at O, and △ODC ~ △OBA. ∠BOC = 125° and ∠CDO = 70°. Find ∠DOC, ∠DCO and ∠OAB.",
+    "needs": "Fig. 6.35",
+    "answer": "∠DOC = 55°, ∠DCO = 55°, ∠OAB = 55°",
+    "steps": [
+     "∠DOC and ∠BOC form a linear pair on the line DB: ∠DOC = 180° − 125° = 55°.",
+     "In triangle DOC: ∠DCO = 180° − 70° − 55° = 55°.",
+     "△ODC ~ △OBA, so ∠OAB = ∠OCD (corresponding angles) = 55°."
+    ]
+   },
+   {
+    "ref": "X6.3.3",
+    "q": "Diagonals AC and BD of a trapezium ABCD with AB ∥ DC intersect each other at the point O. Using a similarity criterion for two triangles, show that OA/OC = OB/OD.",
+    "answer": "△OAB ~ △OCD by AA, and corresponding sides are proportional.",
+    "steps": [
+     "AB ∥ DC, with AC as transversal: ∠OAB = ∠OCD (alternate angles). With BD as transversal: ∠OBA = ∠ODC (alternate angles).",
+     "So △OAB ~ △OCD by the AA criterion.",
+     "Therefore OA/OC = OB/OD."
+    ]
+   },
+   {
+    "ref": "X6.3.4",
+    "q": "In triangle PQR, S is a point on QR, ∠1 is the angle at Q and ∠2 is the angle at R. T is a point such that QR/QS = QT/PR, and ∠1 = ∠2. Show that △PQS ~ △TQR.",
+    "needs": "Fig. 6.36",
+    "answer": "PQ = PR, so the given ratio becomes QS/QR = PQ/QT, and ∠Q is common: SAS.",
+    "steps": [
+     "In triangle PQR, ∠1 = ∠2, so PQ = PR (sides opposite equal angles).",
+     "Given QR/QS = QT/PR. Replace PR by PQ: QR/QS = QT/PQ, that is, PQ/TQ = QS/QR.",
+     "In triangles PQS and TQR, ∠PQS = ∠TQR (the same angle, ∠1).",
+     "An equal angle with the including sides proportional: △PQS ~ △TQR by SAS."
+    ]
+   },
+   {
+    "ref": "X6.3.5",
+    "q": "S and T are points on sides PR and QR of △PQR such that ∠P = ∠RTS. Show that △RPQ ~ △RTS.",
+    "answer": "Two pairs of equal angles: AA.",
+    "steps": [
+     "In triangles RPQ and RTS: ∠RPQ = ∠RTS (given).",
+     "∠R is common to both triangles.",
+     "So △RPQ ~ △RTS by the AA criterion."
+    ]
+   },
+   {
+    "ref": "X6.3.6",
+    "q": "In triangle ABC, D is a point on AB and E is a point on AC. If △ABE ≅ △ACD, show that △ADE ~ △ABC.",
+    "needs": "Fig. 6.37",
+    "answer": "AB = AC and AE = AD, so AD/AB = AE/AC with ∠A common: SAS.",
+    "steps": [
+     "△ABE ≅ △ACD gives AB = AC and AE = AD (corresponding parts of congruent triangles).",
+     "So AD/AB = AE/AC.",
+     "∠A is common to triangles ADE and ABC, and it is included between these sides.",
+     "So △ADE ~ △ABC by the SAS criterion."
+    ]
+   },
+   {
+    "ref": "X6.3.7",
+    "part": "(i)",
+    "stem": "Altitudes AD and CE of △ABC (D on BC, E on AB) intersect each other at the point P. Show that:",
+    "q": "△AEP ~ △CDP",
+    "needs": "Fig. 6.38",
+    "answer": "AA: a right angle and a pair of vertically opposite angles.",
+    "steps": [
+     "∠AEP = ∠CDP = 90° (AD and CE are altitudes).",
+     "∠APE = ∠CPD (vertically opposite angles).",
+     "So △AEP ~ △CDP by AA."
+    ]
+   },
+   {
+    "ref": "X6.3.7",
+    "part": "(ii)",
+    "q": "△ABD ~ △CBE",
+    "needs": "Fig. 6.38",
+    "answer": "AA: a right angle and the common angle B.",
+    "steps": [
+     "∠ADB = ∠CEB = 90°.",
+     "∠B is common.",
+     "So △ABD ~ △CBE by AA."
+    ]
+   },
+   {
+    "ref": "X6.3.7",
+    "part": "(iii)",
+    "q": "△AEP ~ △ADB",
+    "needs": "Fig. 6.38",
+    "answer": "AA: a right angle and the common angle at A.",
+    "steps": [
+     "∠AEP = ∠ADB = 90°.",
+     "∠PAE = ∠BAD (the same angle at A).",
+     "So △AEP ~ △ADB by AA."
+    ]
+   },
+   {
+    "ref": "X6.3.7",
+    "part": "(iv)",
+    "q": "△PDC ~ △BEC",
+    "needs": "Fig. 6.38",
+    "answer": "AA: a right angle and the common angle at C.",
+    "steps": [
+     "∠PDC = ∠BEC = 90°.",
+     "∠PCD = ∠BCE (the same angle at C).",
+     "So △PDC ~ △BEC by AA."
+    ]
+   },
+   {
+    "ref": "X6.3.8",
+    "q": "E is a point on the side AD produced of a parallelogram ABCD and BE intersects CD at F. Show that △ABE ~ △CFB.",
+    "answer": "AA: opposite angles of the parallelogram and a pair of alternate angles.",
+    "steps": [
+     "∠BAE = ∠FCB (opposite angles of a parallelogram: ∠A = ∠C).",
+     "AE ∥ BC with BE as transversal, so ∠AEB = ∠CBF (alternate angles).",
+     "So △ABE ~ △CFB by AA."
+    ]
+   },
+   {
+    "ref": "X6.3.9",
+    "part": "(i)",
+    "stem": "ABC and AMP are two right triangles, right angled at B and M respectively, with M on AC and P on AB produced. Prove that:",
+    "q": "△ABC ~ △AMP",
+    "needs": "Fig. 6.39",
+    "answer": "AA: a right angle and the common angle A.",
+    "steps": [
+     "∠ABC = ∠AMP = 90°.",
+     "∠A is common.",
+     "So △ABC ~ △AMP by AA."
+    ]
+   },
+   {
+    "ref": "X6.3.9",
+    "part": "(ii)",
+    "q": "CA/PA = BC/MP",
+    "needs": "Fig. 6.39",
+    "answer": "These are ratios of corresponding sides of the similar triangles ABC and AMP.",
+    "steps": [
+     "△ABC ~ △AMP, with A matching A, B matching M and C matching P.",
+     "So CA/PA = BC/MP (corresponding sides of similar triangles)."
+    ]
+   },
+   {
+    "ref": "X6.3.10",
+    "part": "(i)",
+    "stem": "CD and GH are respectively the bisectors of ∠ACB and ∠EGF such that D and H lie on sides AB and FE of △ABC and △EFG respectively. If △ABC ~ △FEG, show that:",
+    "q": "CD/GH = AC/FG",
+    "answer": "△ACD ~ △FGH by AA, and these are corresponding sides.",
+    "steps": [
+     "△ABC ~ △FEG gives ∠A = ∠F, ∠B = ∠E and ∠ACB = ∠FGE.",
+     "Halving the last pair: ∠ACD = ∠FGH and ∠DCB = ∠HGE.",
+     "In triangles ACD and FGH: ∠A = ∠F and ∠ACD = ∠FGH. So △ACD ~ △FGH by AA.",
+     "Therefore CD/GH = AC/FG."
+    ]
+   },
+   {
+    "ref": "X6.3.10",
+    "part": "(ii)",
+    "q": "△DCB ~ △HGE",
+    "answer": "AA: ∠B = ∠E and ∠DCB = ∠HGE.",
+    "steps": [
+     "∠B = ∠E (from the given similarity).",
+     "∠DCB = ∠HGE (halves of equal angles).",
+     "So △DCB ~ △HGE by AA."
+    ]
+   },
+   {
+    "ref": "X6.3.10",
+    "part": "(iii)",
+    "q": "△DCA ~ △HGF",
+    "answer": "AA: ∠A = ∠F and ∠DCA = ∠HGF.",
+    "steps": [
+     "∠A = ∠F and ∠DCA = ∠HGF, as found in part (i).",
+     "So △DCA ~ △HGF by AA."
+    ]
+   },
+   {
+    "ref": "X6.3.11",
+    "q": "E is a point on side CB produced of an isosceles triangle ABC with AB = AC. If AD ⊥ BC and EF ⊥ AC, prove that △ABD ~ △ECF.",
+    "needs": "Fig. 6.40",
+    "answer": "AA: a right angle and the equal base angles of the isosceles triangle.",
+    "steps": [
+     "AB = AC, so ∠ABD = ∠ECF (angles opposite equal sides: ∠B = ∠C).",
+     "∠ADB = ∠EFC = 90°.",
+     "So △ABD ~ △ECF by AA."
+    ]
+   },
+   {
+    "ref": "X6.3.12",
+    "q": "Sides AB and BC and median AD of a triangle ABC are respectively proportional to sides PQ and QR and median PM of △PQR. Show that △ABC ~ △PQR.",
+    "needs": "Fig. 6.41",
+    "answer": "First △ABD ~ △PQM by SSS, which gives ∠B = ∠Q. Then SAS.",
+    "steps": [
+     "Given AB/PQ = BC/QR = AD/PM. D and M are mid-points, so BC = 2BD and QR = 2QM, and BC/QR = BD/QM.",
+     "So AB/PQ = BD/QM = AD/PM, and △ABD ~ △PQM by SSS.",
+     "Therefore ∠B = ∠Q.",
+     "In triangles ABC and PQR: AB/PQ = BC/QR and the included angles ∠B and ∠Q are equal. So △ABC ~ △PQR by SAS."
+    ]
+   },
+   {
+    "ref": "X6.3.13",
+    "q": "D is a point on the side BC of a triangle ABC such that ∠ADC = ∠BAC. Show that CA² = CB × CD.",
+    "answer": "△ADC ~ △BAC by AA, which gives CA/CB = CD/CA.",
+    "steps": [
+     "In triangles ADC and BAC: ∠ADC = ∠BAC (given) and ∠C is common.",
+     "So △ADC ~ △BAC by AA, with A matching B, D matching A and C matching C.",
+     "Corresponding sides: CA/CB = CD/CA.",
+     "Cross-multiply: CA² = CB × CD."
+    ]
+   },
+   {
+    "ref": "X6.3.14",
+    "q": "Sides AB and AC and median AD of a triangle ABC are respectively proportional to sides PQ and PR and median PM of another triangle PQR. Show that △ABC ~ △PQR.",
+    "answer": "Extend each median to double its length. The larger triangles formed are similar by SSS, which gives ∠BAC = ∠QPR. Then SAS.",
+    "steps": [
+     "Produce AD to E so that AD = DE, and produce PM to N so that PM = MN. Join EC and EB, and NR and NQ.",
+     "Triangles ADB and EDC are congruent (BD = DC, AD = DE, vertically opposite angles), so EC = AB. In the same way EB = AC, NR = PQ and NQ = PR.",
+     "Given AB/PQ = AC/PR = AD/PM. So EC/NR = AC/PR = 2AD/2PM = AE/PN, and △AEC ~ △PNR by SSS. Hence ∠CAE = ∠RPN.",
+     "Similarly AB/PQ = BE/QN = AE/PN, so △ABE ~ △PQN by SSS, and ∠BAE = ∠QPN.",
+     "Adding the two results: ∠BAC = ∠QPR.",
+     "With AB/PQ = AC/PR and the included angles equal, △ABC ~ △PQR by SAS."
+    ]
+   },
+   {
+    "ref": "X6.3.15",
+    "q": "A vertical pole of length 6 m casts a shadow 4 m long on the ground and at the same time a tower casts a shadow 28 m long. Find the height of the tower.",
+    "answer": "42 m",
+    "steps": [
+     "At the same time the Sun's rays make the same angle with the ground for the pole and for the tower, and both stand at 90° to the ground.",
+     "So the pole with its shadow and the tower with its shadow form similar triangles (AA).",
+     "height of tower / 28 = 6/4, so the height is 28 × 1.5 = 42 m."
+    ]
+   },
+   {
+    "ref": "X6.3.16",
+    "q": "If AD and PM are medians of triangles ABC and PQR respectively, where △ABC ~ △PQR, prove that AB/PQ = AD/PM.",
+    "answer": "△ABD ~ △PQM by SAS, and these are corresponding sides.",
+    "steps": [
+     "△ABC ~ △PQR gives AB/PQ = BC/QR and ∠B = ∠Q.",
+     "D and M are mid-points: BC = 2BD and QR = 2QM. So AB/PQ = BD/QM.",
+     "In triangles ABD and PQM, ∠B = ∠Q and the including sides are proportional. So △ABD ~ △PQM by SAS.",
+     "Therefore AB/PQ = AD/PM."
+    ]
+   }
+  ],
+  "notes": [
+   {
+    "title": "Remark: from AAA to AA",
+    "text": "If two angles of one triangle are equal to two angles of another triangle, then by the angle sum property the third angles are equal too. So the AAA criterion can be stated with only two angles. This is the AA similarity criterion."
+   },
+   {
+    "title": "Remark: one condition implies the other",
+    "text": "For polygons in general, neither 'corresponding angles equal' nor 'corresponding sides in the same ratio' is enough for similarity. For two triangles, Theorems 6.3 and 6.4 show that it is not necessary to check both conditions, because each one implies the other."
+   },
+   {
+    "title": "How the criteria line up with congruence",
+    "text": "The SSS similarity criterion can be compared with the SSS congruence criterion of Class IX, and the SAS similarity criterion with the SAS congruence criterion. In similarity 'equal sides' is replaced by 'proportional sides'. The symbol for 'is congruent to' is ≅, and the symbol for 'is similar to' is ~."
+   },
+   {
+    "title": "A note to the reader: RHS similarity",
+    "text": "If in two right triangles the hypotenuse and one side of one triangle are proportional to the hypotenuse and one side of the other triangle, then the two triangles are similar. This may be called the RHS similarity criterion. The textbook adds that using it makes the proof in Example 2 of Chapter 8 simpler."
+   },
+   {
+    "title": "Chapter summary",
+    "text": "The chapter lists nine points. 1. Figures with the same shape but not necessarily the same size are similar figures. 2. All congruent figures are similar, but the converse is not true. 3. Two polygons of the same number of sides are similar if their corresponding angles are equal and their corresponding sides are in the same ratio. 4. A line parallel to one side of a triangle that intersects the other two sides at distinct points divides them in the same ratio. 5. A line that divides two sides of a triangle in the same ratio is parallel to the third side. 6. Equal corresponding angles give proportional sides and hence similar triangles (AAA). 7. Two angles of one triangle equal to two angles of another give similar triangles (AA). 8. Proportional corresponding sides give equal angles and hence similar triangles (SSS). 9. One equal angle with the including sides proportional gives similar triangles (SAS)."
+   }
+  ],
+  "what_if": [
+   {
+    "q": "Is there an 'ASS' or 'SSA' similarity criterion, with the equal angle not between the two proportional sides?",
+    "think": "No. Two different triangles can share an angle and have two pairs of proportional sides without being similar, when the angle is not the included one. The one exception is the right angle: that is the RHS criterion in the note."
+   },
+   {
+    "q": "Why do two angles settle the shape of a triangle, when four angles do not settle the shape of a quadrilateral?",
+    "think": "A triangle is rigid: once its angles are fixed, the only freedom left is its overall size. A quadrilateral with fixed angles can still be stretched in one direction, the way a square stretches into a rectangle."
+   },
+   {
+    "q": "How would you find the width of a river without crossing it?",
+    "think": "Pick a tree on the far bank. On your side, mark out a small triangle and a larger one that share an angle at a point in line with the tree, so that they are similar by AA. Measure three lengths on your own bank and solve one proportion for the fourth, which is the width. Surveyors have done this for more than two thousand years."
+   }
+  ],
+  "your_question": "Write one question about telling when two triangles have the same shape."
+ },
+ {
+  "concept_id": "MATH-C10CH06-003",
+  "version": 1,
+  "status": "draft",
+  "source": {
+   "span": "The ratio of any two corresponding sides in two equiangular triangles is always the same.",
+   "where": "NCERT Mathematics, Class X, Chapter 6 Triangles, Section 6.3 (the truth attributed to Thales)",
+   "file": "jemh106"
+  },
+  "covers": [
+   "S6.3",
+   "T6.1",
+   "T6.2",
+   "A2",
+   "A3"
+  ],
+  "imagine": "Lean a ladder against a wall. Now slide a flat shelf into place somewhere between the ground and the top, perfectly level, so that it touches both the ladder and the wall. The shelf cuts the ladder into an upper piece and a lower piece. It cuts the wall into an upper piece and a lower piece too.",
+  "predict": {
+   "q": "The level shelf cuts the ladder so that the upper piece is twice as long as the lower piece. How does it cut the wall?",
+   "options": [
+    "Upper piece twice the lower piece, exactly as on the ladder",
+    "Into two equal pieces",
+    "Lower piece twice the upper piece",
+    "It depends on how steep the ladder is"
+   ],
+   "answer": 0,
+   "reveal": "Exactly the same way: the upper piece of the wall is twice the lower piece. The ground, the wall and the ladder make a triangle, and the shelf is a line parallel to one side (the ground). Such a line always divides the other two sides in the same ratio, however steep the ladder is. This is the Basic Proportionality Theorem, believed to go back to Thales."
+  },
+  "explain": [
+   {
+    "say": "Theorem 6.1 (Basic Proportionality Theorem, also called the Thales Theorem): if a line is drawn parallel to one side of a triangle and it intersects the other two sides at distinct points, then it divides those two sides in the same ratio. In triangle ABC, if DE ∥ BC with D on AB and E on AC, then AD/DB = AE/EC."
+   },
+   {
+    "say": "Why it is true, in outline: join BE and CD. Triangles ADE and BDE have the same height from E, so their areas are in the ratio AD : DB. Triangles ADE and DEC have the same height from D, so their areas are in the ratio AE : EC.",
+    "why": "Two triangles with the same height have areas in the ratio of their bases, because area = half × base × height."
+   },
+   {
+    "say": "Triangles BDE and DEC stand on the same base DE and lie between the same parallels DE and BC, so they have equal areas. Therefore the two ratios are equal: AD/DB = AE/EC.",
+    "why": "Both ratios compare the area of triangle ADE with an area that turns out to be the same number."
+   },
+   {
+    "say": "A handy second form: from AD/DB = AE/EC it also follows that AD/AB = AE/AC. The small triangle's sides are the same fraction of the whole sides.",
+    "why": "Turn both fractions upside down, add 1 to each side, and turn them back: DB/AD + 1 = EC/AE + 1 gives AB/AD = AC/AE."
+   },
+   {
+    "say": "Theorem 6.2 (the converse): if a line divides any two sides of a triangle in the same ratio, then the line is parallel to the third side. So AD/DB = AE/EC forces DE ∥ BC.",
+    "why": "If DE were not parallel to BC, draw DE′ parallel to BC through D. By Theorem 6.1, AD/DB = AE′/E′C. Then AE/EC = AE′/E′C, and adding 1 to both sides gives AC/EC = AC/E′C, so EC = E′C. E and E′ are the same point."
+   },
+   {
+    "say": "The two theorems do opposite jobs. Theorem 6.1: you know the line is parallel, and you get equal ratios (use it to find lengths). Theorem 6.2: you know the ratios are equal, and you get parallel lines (use it to prove lines parallel)."
+   }
+  ],
+  "figure": {
+   "widget": "bpt",
+   "initial": {
+    "t": 0.4
+   },
+   "task": "Move D along AB. Do the two ratios ever differ? Where must D be for both ratios to equal 1?"
+  },
+  "example": {
+   "ref": "E1",
+   "problem": "A line intersects sides AB and AC of triangle ABC at D and E respectively and is parallel to BC. Prove that AD/AB = AE/AC.",
+   "steps": [
+    "DE ∥ BC is given. By Theorem 6.1, AD/DB = AE/EC.",
+    "Turn both sides upside down: DB/AD = EC/AE.",
+    "Add 1 to both sides: DB/AD + 1 = EC/AE + 1, that is, (DB + AD)/AD = (EC + AE)/AE.",
+    "So AB/AD = AC/AE.",
+    "Turn both sides upside down again: AD/AB = AE/AC."
+   ]
+  },
+  "more_examples": [
+   {
+    "title": "Proof of Theorem 6.1, line by line",
+    "problem": "In triangle ABC, a line parallel to BC intersects AB at D and AC at E. Prove that AD/DB = AE/EC.",
+    "steps": [
+     "Join BE and CD. Draw DM perpendicular to AC and EN perpendicular to AB.",
+     "Area of triangle ADE = ½ × AD × EN, taking AD as base. Area of triangle BDE = ½ × DB × EN.",
+     "Dividing: ar(ADE)/ar(BDE) = AD/DB. Call this (1).",
+     "Again, area of triangle ADE = ½ × AE × DM, taking AE as base. Area of triangle DEC = ½ × EC × DM.",
+     "Dividing: ar(ADE)/ar(DEC) = AE/EC. Call this (2).",
+     "Triangles BDE and DEC are on the same base DE and between the same parallels BC and DE, so ar(BDE) = ar(DEC). Call this (3).",
+     "From (1), (2) and (3): AD/DB = AE/EC."
+    ]
+   },
+   {
+    "ref": "E2",
+    "problem": "ABCD is a trapezium with AB ∥ DC. E and F are points on the non-parallel sides AD and BC respectively such that EF is parallel to AB. Show that AE/ED = BF/FC.",
+    "steps": [
+     "Join AC, and let it intersect EF at G.",
+     "AB ∥ DC and EF ∥ AB, so EF ∥ DC (lines parallel to the same line are parallel to each other).",
+     "In triangle ADC, EG ∥ DC. By Theorem 6.1, AE/ED = AG/GC. Call this (1).",
+     "In triangle CAB, GF ∥ AB. By Theorem 6.1, CG/AG = CF/BF, that is, AG/GC = BF/FC. Call this (2).",
+     "From (1) and (2): AE/ED = BF/FC."
+    ]
+   },
+   {
+    "ref": "E3",
+    "problem": "In triangle PQR, S is a point on PQ and T is a point on PR such that PS/SQ = PT/TR, and ∠PST = ∠PRQ. Prove that PQR is an isosceles triangle. (Fig. 6.16 of your textbook.)",
+    "steps": [
+     "PS/SQ = PT/TR is given. By Theorem 6.2, ST ∥ QR.",
+     "So ∠PST = ∠PQR (corresponding angles). Call this (1).",
+     "It is given that ∠PST = ∠PRQ. Call this (2).",
+     "From (1) and (2): ∠PRQ = ∠PQR.",
+     "Sides opposite equal angles are equal, so PQ = PR. Triangle PQR is isosceles."
+    ]
+   }
+  ],
+  "checks": [
+   {
+    "q": "In triangle ABC, DE ∥ BC with D on AB and E on AC. AD = 2 cm, DB = 6 cm and AE = 1.5 cm. What is EC?",
+    "options": [
+     "0.5 cm",
+     "4.5 cm",
+     "8 cm",
+     "3 cm"
+    ],
+    "answer": 1,
+    "why": [
+     "That divides 1.5 by 3. EC is on the longer part: it must be 3 times AE.",
+     "Right: AD/DB = AE/EC gives 2/6 = 1.5/EC, so EC = 4.5 cm.",
+     "8 cm is AB. The question asks for EC.",
+     "Check the ratio: AD : DB = 1 : 3, so EC = 3 × 1.5 = 4.5."
+    ]
+   },
+   {
+    "q": "E and F are points on sides PQ and PR of triangle PQR. PE = 2 cm, EQ = 3 cm, PF = 4 cm, FR = 6 cm. Is EF parallel to QR?",
+    "options": [
+     "Only if the triangle is isosceles",
+     "No",
+     "Yes",
+     "It cannot be decided"
+    ],
+    "answer": 2,
+    "why": [
+     "The theorem holds in every triangle.",
+     "The two ratios are both 2/3. Equal ratios give parallel lines.",
+     "Right: PE/EQ = 2/3 and PF/FR = 4/6 = 2/3. The ratios are equal, so by Theorem 6.2, EF ∥ QR.",
+     "The four lengths are enough: compare PE/EQ with PF/FR."
+    ]
+   },
+   {
+    "q": "A line through the mid-point of one side of a triangle is drawn parallel to a second side. Where does it meet the third side?",
+    "options": [
+     "One third of the way along",
+     "At its mid-point",
+     "At a vertex",
+     "It depends on the triangle"
+    ],
+    "answer": 1,
+    "why": [
+     "The ratio on the third side must equal the ratio on the first side, which is 1 : 1.",
+     "Right: the line divides the first side in the ratio 1 : 1, so it divides the third side in the ratio 1 : 1 as well.",
+     "A line parallel to one side and passing between the others cannot reach a vertex of that side.",
+     "The Basic Proportionality Theorem gives the same answer for every triangle."
+    ]
+   }
+  ],
+  "mistake": "Mixing up the two forms of the ratio. AD/DB = AE/EC compares a part with the other part. AD/AB = AE/AC compares a part with the whole side. Both are true, but AD/DB = AE/AC is not. Before writing a ratio, say to yourself which two segments are on top and which two are below.",
+  "practice": [
+   {
+    "ref": "X6.2.1",
+    "part": "(i)",
+    "stem": "In each triangle ABC, D is on AB, E is on AC and DE ∥ BC.",
+    "q": "AD = 1.5 cm, DB = 3 cm and AE = 1 cm. Find EC.",
+    "needs": "Fig. 6.17",
+    "answer": "EC = 2 cm",
+    "steps": [
+     "By Theorem 6.1, AD/DB = AE/EC.",
+     "1.5/3 = 1/EC, so EC = 3/1.5 = 2 cm."
+    ]
+   },
+   {
+    "ref": "X6.2.1",
+    "part": "(ii)",
+    "q": "DB = 7.2 cm, AE = 1.8 cm and EC = 5.4 cm. Find AD.",
+    "needs": "Fig. 6.17",
+    "answer": "AD = 2.4 cm",
+    "steps": [
+     "AD/DB = AE/EC gives AD/7.2 = 1.8/5.4 = 1/3.",
+     "AD = 7.2/3 = 2.4 cm."
+    ]
+   },
+   {
+    "ref": "X6.2.2",
+    "part": "(i)",
+    "stem": "E and F are points on the sides PQ and PR respectively of a triangle PQR. State whether EF ∥ QR.",
+    "q": "PE = 3.9 cm, EQ = 3 cm, PF = 3.6 cm and FR = 2.4 cm",
+    "answer": "No",
+    "steps": [
+     "PE/EQ = 3.9/3 = 1.3 and PF/FR = 3.6/2.4 = 1.5.",
+     "The ratios are not equal, so EF is not parallel to QR."
+    ]
+   },
+   {
+    "ref": "X6.2.2",
+    "part": "(ii)",
+    "q": "PE = 4 cm, QE = 4.5 cm, PF = 8 cm and RF = 9 cm",
+    "answer": "Yes",
+    "steps": [
+     "PE/QE = 4/4.5 = 8/9 and PF/RF = 8/9.",
+     "The ratios are equal, so by Theorem 6.2, EF ∥ QR."
+    ]
+   },
+   {
+    "ref": "X6.2.2",
+    "part": "(iii)",
+    "q": "PQ = 1.28 cm, PR = 2.56 cm, PE = 0.18 cm and PF = 0.36 cm",
+    "answer": "Yes",
+    "steps": [
+     "EQ = 1.28 − 0.18 = 1.10 cm and FR = 2.56 − 0.36 = 2.20 cm.",
+     "PE/EQ = 0.18/1.10 = 9/55 and PF/FR = 0.36/2.20 = 9/55.",
+     "The ratios are equal, so EF ∥ QR."
+    ]
+   },
+   {
+    "ref": "X6.2.3",
+    "q": "ABCD is a quadrilateral with diagonal AC. L is a point on AC, M is a point on AB and N is a point on AD such that LM ∥ CB and LN ∥ CD. Prove that AM/AB = AN/AD.",
+    "needs": "Fig. 6.18",
+    "answer": "Apply the theorem in triangles ABC and ADC: both ratios equal AL/AC.",
+    "steps": [
+     "In triangle ABC, LM ∥ CB. So AM/AB = AL/AC (the second form of Theorem 6.1, proved in the first worked example).",
+     "In triangle ADC, LN ∥ CD. So AN/AD = AL/AC.",
+     "Both are equal to AL/AC, so AM/AB = AN/AD."
+    ]
+   },
+   {
+    "ref": "X6.2.4",
+    "q": "In triangle ABC, D is a point on AB, and E and F are points on BC, with F between B and E. DE ∥ AC and DF ∥ AE. Prove that BF/FE = BE/EC.",
+    "needs": "Fig. 6.19",
+    "answer": "Both ratios equal BD/DA.",
+    "steps": [
+     "In triangle ABC, DE ∥ AC. By Theorem 6.1, BD/DA = BE/EC.",
+     "In triangle ABE, DF ∥ AE. By Theorem 6.1, BD/DA = BF/FE.",
+     "So BF/FE = BE/EC."
+    ]
+   },
+   {
+    "ref": "X6.2.5",
+    "q": "O is a point inside triangle PQR. D is a point on OP, E is a point on PQ and F is a point on PR such that DE ∥ OQ and DF ∥ OR. Show that EF ∥ QR.",
+    "needs": "Fig. 6.20",
+    "answer": "PE/EQ and PF/FR both equal PD/DO, so the converse theorem applies in triangle PQR.",
+    "steps": [
+     "In triangle POQ, DE ∥ OQ. By Theorem 6.1, PE/EQ = PD/DO.",
+     "In triangle POR, DF ∥ OR. By Theorem 6.1, PF/FR = PD/DO.",
+     "So PE/EQ = PF/FR. By Theorem 6.2 in triangle PQR, EF ∥ QR."
+    ]
+   },
+   {
+    "ref": "X6.2.6",
+    "q": "O is a point inside triangle PQR. A, B and C are points on OP, OQ and OR respectively such that AB ∥ PQ and AC ∥ PR. Show that BC ∥ QR.",
+    "needs": "Fig. 6.21",
+    "answer": "OB/BQ and OC/CR both equal OA/AP, so the converse theorem applies in triangle OQR.",
+    "steps": [
+     "In triangle OPQ, AB ∥ PQ. By Theorem 6.1, OA/AP = OB/BQ.",
+     "In triangle OPR, AC ∥ PR. By Theorem 6.1, OA/AP = OC/CR.",
+     "So OB/BQ = OC/CR. By Theorem 6.2 in triangle OQR, BC ∥ QR."
+    ]
+   },
+   {
+    "ref": "X6.2.7",
+    "q": "Using Theorem 6.1, prove that a line drawn through the mid-point of one side of a triangle parallel to another side bisects the third side. (Recall that you have proved it in Class IX.)",
+    "answer": "The line divides the first side in the ratio 1 : 1, so it divides the third side in the ratio 1 : 1.",
+    "steps": [
+     "Let D be the mid-point of AB in triangle ABC, and let the line through D parallel to BC meet AC at E.",
+     "By Theorem 6.1, AD/DB = AE/EC.",
+     "AD = DB, so AD/DB = 1. Hence AE/EC = 1 and AE = EC: E is the mid-point of AC."
+    ]
+   },
+   {
+    "ref": "X6.2.8",
+    "q": "Using Theorem 6.2, prove that the line joining the mid-points of any two sides of a triangle is parallel to the third side. (Recall that you have done it in Class IX.)",
+    "answer": "The mid-points divide both sides in the ratio 1 : 1, so the line is parallel to the third side.",
+    "steps": [
+     "Let D and E be the mid-points of AB and AC in triangle ABC.",
+     "AD/DB = 1 and AE/EC = 1, so AD/DB = AE/EC.",
+     "By Theorem 6.2, DE ∥ BC."
+    ]
+   },
+   {
+    "ref": "X6.2.9",
+    "q": "ABCD is a trapezium in which AB ∥ DC and its diagonals intersect each other at the point O. Show that AO/BO = CO/DO.",
+    "answer": "Draw a line through O parallel to DC and apply Theorem 6.1 twice.",
+    "steps": [
+     "Through O draw a line parallel to DC (and so also to AB), meeting AD at E.",
+     "In triangle ADC, EO ∥ DC. By Theorem 6.1, AE/ED = AO/OC.",
+     "In triangle DAB, EO ∥ AB. By Theorem 6.1, DE/EA = DO/OB, that is, AE/ED = BO/OD.",
+     "So AO/OC = BO/OD. Cross-multiplying and rearranging: AO/BO = CO/DO."
+    ]
+   },
+   {
+    "ref": "X6.2.10",
+    "q": "The diagonals of a quadrilateral ABCD intersect each other at the point O such that AO/BO = CO/DO. Show that ABCD is a trapezium.",
+    "answer": "Draw a line through O parallel to AB and use the converse theorem to show it is parallel to DC as well.",
+    "steps": [
+     "Through O draw a line parallel to AB, meeting AD at E.",
+     "In triangle DAB, EO ∥ AB. By Theorem 6.1, DE/EA = DO/OB.",
+     "The given condition AO/BO = CO/DO can be rewritten as DO/OB = CO/OA. So DE/EA = CO/OA.",
+     "In triangle DAC this says that EO divides DA and CA in the same ratio. By Theorem 6.2, EO ∥ DC.",
+     "EO ∥ AB and EO ∥ DC, so AB ∥ DC. ABCD is a trapezium."
+    ]
+   }
+  ],
+  "notes": [
+   {
+    "title": "Thales",
+    "text": "The Greek mathematician Thales (640 to 546 B.C.) is credited with an important truth about equiangular triangles: the ratio of any two corresponding sides in two equiangular triangles is always the same. It is believed that he used the Basic Proportionality Theorem for it, which is why the theorem is now also known as the Thales Theorem."
+   },
+   {
+    "title": "Activity 2: seeing the theorem",
+    "text": "Draw any angle XAY. On the arm AX mark five points P, Q, D, R and B with AP = PQ = QD = DR = RB. Through B draw any line meeting the arm AY at C. Through D draw a line parallel to BC, meeting AC at E. By construction AD/DB = 3/2. Now measure AE and EC: you will find that AE/EC is also 3/2. So in triangle ABC, DE ∥ BC and AD/DB = AE/EC. It is not a coincidence. It is Theorem 6.1."
+   },
+   {
+    "title": "Activity 3: seeing the converse",
+    "text": "Draw an angle XAY. On ray AX mark B₁, B₂, B₃, B₄ and B with AB₁ = B₁B₂ = B₂B₃ = B₃B₄ = B₄B. On ray AY mark C₁, C₂, C₃, C₄ and C in the same way. Join B₁C₁ and BC. Then AB₁/B₁B = AC₁/C₁C = 1/4, and you can see that B₁C₁ ∥ BC. In the same way AB₂/B₂B = AC₂/C₂C = 2/3 with B₂C₂ ∥ BC, AB₃/B₃B = AC₃/C₃C = 3/2 with B₃C₃ ∥ BC, and AB₄/B₄B = AC₄/C₄C = 4/1 with B₄C₄ ∥ BC. Each time a line divides two sides in the same ratio, it is parallel to the third side. Repeating this with other angles and other numbers of equal parts gives the same result, which is Theorem 6.2. (For the meaning of 'converse', the textbook points to its Appendix 1.)"
+   }
+  ],
+  "what_if": [
+   {
+    "q": "What if the parallel line is drawn outside the triangle, cutting the two sides extended beyond B and C?",
+    "think": "The proportion still holds. The area argument never needed the line to pass between A and BC. Many proofs use the theorem on extended sides."
+   },
+   {
+    "q": "Three parallel lines cross two slanting roads. Do they cut the two roads in the same ratio?",
+    "think": "Yes. Join one end of the first road to the far end of the second to make a triangle, and apply the theorem twice, as in the trapezium example. This is how a carpenter divides a plank into equal parts using the lines of a ruled sheet."
+   },
+   {
+    "q": "How could Thales have measured the height of a pyramid without climbing it?",
+    "think": "The story goes that he waited until his own shadow was as long as he was tall, and then measured the pyramid's shadow. Sun rays are parallel, so his body and shadow, and the pyramid and its shadow, form triangles of the same shape."
+   }
+  ],
+  "your_question": "Write one question about parallel lines and ratios that you would like to explore."
+ }
+]

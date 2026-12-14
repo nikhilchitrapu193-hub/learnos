@@ -1,6 +1,6 @@
 'use client'
 // app/consent/[token]/page.tsx
-// P1.3 parent consent page. PUBLIC — the parent has no LearnOS login.
+// P1.3 parent consent page. PUBLIC - the parent has no LearnOS login.
 // They open the link the student shared, read what they're consenting to,
 // and approve. This calls the public grant_consent action.
 import { useState } from 'react'
@@ -26,7 +26,7 @@ export default function ConsentPage() {
   }
 
   const card: React.CSSProperties = { maxWidth: 500, margin: '0 auto', background: 'var(--bg-surface)', border: '1px solid var(--border)', borderRadius: 16, padding: 32 }
-  const btn: React.CSSProperties = { width: '100%', padding: 13, borderRadius: 10, fontSize: 15, fontWeight: 600, cursor: 'pointer', background: 'var(--accent)', color: '#0d1117', border: 'none', marginTop: 20 }
+  const btn: React.CSSProperties = { width: '100%', padding: 13, borderRadius: 10, fontSize: 15, fontWeight: 600, cursor: 'pointer', background: 'var(--accent)', color: 'var(--on-accent)', border: 'none', marginTop: 20 }
 
   return (
     <div style={{ minHeight: '100vh', background: 'var(--bg-base)', color: 'var(--text-primary)', display: 'flex', alignItems: 'center', padding: '24px 16px' }}>
@@ -34,7 +34,7 @@ export default function ConsentPage() {
         <div style={{ fontSize: 18, fontWeight: 700, color: 'var(--accent)', marginBottom: 20 }}>LearnOS</div>
         {granted ? (
           <>
-            <div style={{ fontSize: 32, marginBottom: 12 }}>✓</div>
+            <div style={{ fontSize: 32, marginBottom: 12 }}>{String.fromCharCode(10003)}</div>
             <h1 style={{ margin: '0 0 8px', fontSize: 22, fontWeight: 800 }}>Consent confirmed</h1>
             <p style={{ fontSize: 14, color: 'var(--text-secondary)', lineHeight: 1.6 }}>
               Thank you. Your child&apos;s LearnOS account is now fully activated. You can revoke this consent at any time by contacting support@learnos.app.
@@ -58,7 +58,7 @@ export default function ConsentPage() {
               </div>
             </div>
             <button style={btn} onClick={grant} disabled={loading}>
-              {loading ? 'Please wait…' : 'I am the parent/guardian and I consent'}
+              {loading ? 'Please wait...' : 'I am the parent/guardian and I consent'}
             </button>
             <p style={{ fontSize: 12, color: 'var(--text-muted)', marginTop: 12, textAlign: 'center' }}>
               See our <a href="/privacy" style={{ color: 'var(--accent)' }}>Privacy Policy</a> for details.

@@ -1,10 +1,10 @@
 {
   "name": "LearnOS",
   "short_name": "LearnOS",
-  "description": "AI-powered adaptive learning platform",
+  "description": "NCERT Mathematics lessons for Classes 6 to 12 and an AI tutor for your own notes",
   "start_url": "/dashboard",
   "display": "standalone",
-  "background_color": "#0d1117",
-  "theme_color": "#0d1117",
+  "background_color": "#0f1e19",
+  "theme_color": "#0f1e19",
   "orientation": "portrait"
 }

@@ -1,0 +1,712 @@
+[
+ {
+  "concept_id": "MATH-C10CH10-001",
+  "version": 1,
+  "status": "draft",
+  "source": {
+   "span": "a tangent to a circle is a line that intersects the circle at only one point.",
+   "where": "NCERT Mathematics, Class X, Chapter 10 Circles, Section 10.2",
+   "file": "jemh110"
+  },
+  "covers": [
+   "S10.1",
+   "S10.2",
+   "S10.3",
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "imagine": "Watch a bicycle wheel roll along a flat road. The wheel is a circle and the road is a straight line. At every instant the two are in contact, yet the wheel never sinks into the road and never lifts off it. Look closely at the place where rubber meets road and ask yourself how much of the wheel is touching the ground at one moment.",
+  "predict": {
+   "q": "Think of the wheel as a perfect circle and the road as a perfect straight line. At how many points do they meet at any instant?",
+   "options": [
+    "At no point",
+    "At exactly two points",
+    "At exactly one point",
+    "Along a short stretch"
+   ],
+   "answer": 2,
+   "reveal": "At exactly one point. If the line met the circle at two points it would cut through the wheel, and if it met at none the wheel would be in the air. A line that meets a circle at exactly one point is called a tangent to the circle. The road is a tangent to the wheel, and the wheel moves along it."
+  },
+  "explain": [
+   {
+    "say": "A circle and a line in a plane can be placed in only three ways. The line and the circle have no common point: a non-intersecting line. They have two common points: the line is a secant of the circle. They have exactly one common point: the line is a tangent to the circle."
+   },
+   {
+    "say": "The common point of a tangent and the circle is called the point of contact, and the tangent is said to touch the circle at that point."
+   },
+   {
+    "say": "A tangent is a limiting secant. Fix a point P on the circle and rotate a line about P. In most positions it cuts the circle at P and at a second point Q. As the line turns, Q slides along the circle towards P. In exactly one position Q lands on P, and the line meets the circle at P only: that position is the tangent at P.",
+    "why": "This shows two things at once: a tangent exists at every point of a circle, and there is only one tangent at each point. The tangent is the special case of a secant in which the two ends of the chord coincide."
+   },
+   {
+    "say": "Another way to see it: draw a secant and slide it parallel to itself. The chord it cuts gets shorter and shorter until its length becomes zero, once on each side of the circle. Those two final positions are tangents. So a circle has exactly two tangents parallel to a given secant, and no more.",
+    "why": "On each side there is only one position where the two points of intersection merge into one."
+   },
+   {
+    "say": "How many tangents pass through a given point? If the point is inside the circle: none, because every line through it cuts the circle twice. If the point is on the circle: exactly one. If the point is outside the circle: exactly two."
+   },
+   {
+    "say": "For a point P outside the circle, the segment of a tangent from P to its point of contact is called the length of the tangent from P to the circle."
+   }
+  ],
+  "figure": {
+   "widget": "circle_tangent",
+   "initial": {
+    "d": 5,
+    "r": 5
+   },
+   "task": "Move P inside, onto and outside the circle. Count the tangents each time."
+  },
+  "example": {
+   "title": "Activity 1 of your textbook: the rotating wire",
+   "problem": "A straight wire AB is attached at a point P of a circular wire so that it can rotate about P in the plane of the circle. What do you see as AB is turned slowly?",
+   "steps": [
+    "In most positions the straight wire meets the circular wire at P and at one other point: Q₁, or Q₂, or Q₃, and so on.",
+    "As the wire turns, this second point moves along the circle, nearer and nearer to P.",
+    "In one position, call it A′B′, the second point coincides with P. Here the straight wire meets the circle at P only. So a tangent exists at P.",
+    "Turn it further and the wire again meets the circle at P and at another point (R₁, R₂, R₃, ...) on the other side.",
+    "So among all the positions there is only one in which the line is a tangent: there is only one tangent at a point of the circle."
+   ]
+  },
+  "more_examples": [
+   {
+    "title": "Activity 2 of your textbook: sliding a secant",
+    "problem": "Draw a circle and a secant PQ. Draw lines parallel to the secant on both sides of it. What happens to the chords they cut?",
+    "steps": [
+     "As the parallel lines move away from the centre, the chords cut by them get shorter: the two points of intersection come closer and closer together.",
+     "On one side of the secant the length of the chord becomes zero at one position, P′Q′. On the other side it becomes zero at another position, P″Q″.",
+     "These two lines are the tangents to the circle parallel to the given secant.",
+     "So there cannot be more than two tangents parallel to a given secant. And once more a tangent appears as a secant whose two end points have come together."
+    ]
+   },
+   {
+    "title": "Activity 3 of your textbook: tangents through a point",
+    "problem": "Draw a circle and take a point P first inside it, then on it, then outside it. How many tangents to the circle can you draw through P in each case?",
+    "steps": [
+     "P inside the circle: every line through P meets the circle at two points. No tangent can be drawn. (Case 1)",
+     "P on the circle: there is one and only one tangent through P, the tangent at P. (Case 2)",
+     "P outside the circle: exactly two tangents can be drawn through P. (Case 3)",
+     "In the third case, if T₁ and T₂ are the points of contact, PT₁ and PT₂ are the lengths of the tangents from P to the circle. Measure them: what do you find? (The topic on two tangents from an external point proves it.)"
+    ]
+   }
+  ],
+  "checks": [
+   {
+    "q": "A line meets a circle at two points. What is the line called?",
+    "options": [
+     "A tangent",
+     "A secant",
+     "A chord",
+     "A diameter"
+    ],
+    "answer": 1,
+    "why": [
+     "A tangent meets the circle at exactly one point.",
+     "Right: a line that intersects a circle at two points is a secant.",
+     "A chord is the segment between the two points, not the whole line.",
+     "A diameter is a chord through the centre, again a segment and not a line."
+    ]
+   },
+   {
+    "q": "How many tangents can be drawn to a circle from a point inside it?",
+    "options": [
+     "Two",
+     "One",
+     "None",
+     "Infinitely many"
+    ],
+    "answer": 2,
+    "why": [
+     "Two tangents pass through a point that lies outside the circle.",
+     "One tangent passes through a point that lies on the circle.",
+     "Right: every line through an interior point cuts the circle at two points, so none of them is a tangent.",
+     "Infinitely many is the number of tangents the whole circle has, one at each of its points."
+    ]
+   },
+   {
+    "q": "How many tangents does a circle have that are parallel to a given line?",
+    "options": [
+     "One",
+     "Two",
+     "Four",
+     "Infinitely many"
+    ],
+    "answer": 1,
+    "why": [
+     "There is one on each side of the circle.",
+     "Right: sliding a parallel line towards the circle from either side, it first touches the circle at one position on each side.",
+     "Only two lines with that direction touch the circle.",
+     "The circle has infinitely many tangents in all, but only two in any one direction."
+    ]
+   }
+  ],
+  "mistake": "Thinking that a tangent is 'a line that does not go inside the circle'. That is not the definition, and it does not help in proofs. A tangent is a line with exactly one point in common with the circle. A line with no common point is a non-intersecting line, not a tangent.",
+  "practice": [
+   {
+    "ref": "X10.1.1",
+    "q": "How many tangents can a circle have?",
+    "answer": "Infinitely many",
+    "steps": [
+     "There is exactly one tangent at each point of a circle, and a circle has infinitely many points."
+    ]
+   },
+   {
+    "ref": "X10.1.2",
+    "part": "(i)",
+    "stem": "Fill in the blank.",
+    "q": "A tangent to a circle intersects it in ______ point(s).",
+    "answer": "one"
+   },
+   {
+    "ref": "X10.1.2",
+    "part": "(ii)",
+    "q": "A line intersecting a circle in two points is called a ______.",
+    "answer": "secant"
+   },
+   {
+    "ref": "X10.1.2",
+    "part": "(iii)",
+    "q": "A circle can have ______ parallel tangents at the most.",
+    "answer": "two",
+    "steps": [
+     "In any one direction a circle has exactly two tangents, at the two ends of the diameter perpendicular to that direction."
+    ]
+   },
+   {
+    "ref": "X10.1.2",
+    "part": "(iv)",
+    "q": "The common point of a tangent to a circle and the circle is called ______.",
+    "answer": "the point of contact"
+   },
+   {
+    "ref": "X10.1.4",
+    "q": "Draw a circle and two lines parallel to a given line such that one is a tangent and the other, a secant to the circle.",
+    "answer": "Draw the given line, a parallel line cutting the circle at two points (the secant), and a parallel line touching the circle at one point (the tangent).",
+    "steps": [
+     "Draw a circle with centre O and a line l.",
+     "Draw the diameter perpendicular to l. At one end of this diameter draw the line perpendicular to it: this line is parallel to l and touches the circle, so it is the tangent.",
+     "Through any point of the diameter strictly inside the circle draw another line perpendicular to the diameter: it is parallel to l and cuts the circle at two points, so it is the secant."
+    ]
+   }
+  ],
+  "notes": [
+   {
+    "title": "How the chapter opens",
+    "text": "From Class IX you know that a circle is the collection of all points in a plane at a constant distance (the radius) from a fixed point (the centre), and you know the terms chord, segment, sector and arc. The chapter begins by asking what can happen when a circle and a line are given in a plane, and finds the three possibilities: non-intersecting line, secant and tangent. There is no other possible position. The chapter then studies the existence of tangents to a circle and some of their properties."
+   },
+   {
+    "title": "Tangents around you",
+    "text": "The textbook gives two pictures. A pulley fitted over a well: the rope on either side of the pulley, thought of as a ray, is like a tangent to the circle of the pulley. A bicycle or cart wheel: all the spokes lie along radii, and the wheel moves along a line that is a tangent to the circle of the wheel. In every position the radius through the point of contact with the ground appears to be at right angles to the tangent, which is the property proved next."
+   },
+   {
+    "title": "Where the word comes from",
+    "text": "The word 'tangent' comes from the Latin word tangere, which means 'to touch'. It was introduced by the Danish mathematician Thomas Fineke in 1583."
+   }
+  ],
+  "what_if": [
+   {
+    "q": "A stone is whirled round on a string and the string snaps. Which way does the stone fly?",
+    "think": "Along the tangent to the circle at the point where it was released, not outwards along the radius. Sparks from a grinding wheel and mud from a spinning tyre leave along tangents too. The tangent is the direction in which the moving point is heading at that instant."
+   },
+   {
+    "q": "Can a straight line touch a circle at one point and still cross to the inside?",
+    "think": "No. A line that goes inside the circle must come out again, and so it meets the circle twice. Meeting a circle at exactly one point forces the line to stay outside everywhere else. (For other curves this can fail: a line may touch a wavy curve at one point and cut it at another.)"
+   },
+   {
+    "q": "Two circles lie side by side without overlapping. How many straight lines are tangent to both?",
+    "think": "Four. Two of them run along the outside, like a belt around two wheels. The other two cross between the circles, like a belt twisted into a figure of eight. Engineers call these the direct and the transverse common tangents."
+   }
+  ],
+  "your_question": "Write one question about lines that just touch a curve."
+ },
+ {
+  "concept_id": "MATH-C10CH10-002",
+  "version": 1,
+  "status": "draft",
+  "source": {
+   "span": "The tangent at any point of a circle is perpendicular to the radius through the point of contact.",
+   "where": "NCERT Mathematics, Class X, Chapter 10 Circles, Theorem 10.1",
+   "file": "jemh110"
+  },
+  "covers": [
+   "S10.2",
+   "T10.1",
+   "R1"
+  ],
+  "imagine": "A lamp hangs at the centre of a round room. A long straight wall of glass stands outside, just touching the room at one spot. You are a firefly somewhere on that glass wall, and you want to be as close to the lamp as you can get. You may crawl anywhere along the glass.",
+  "predict": {
+   "q": "The glass wall touches the round room at exactly one point P. Where on the wall is the firefly closest to the lamp at the centre?",
+   "options": [
+    "Every point of the wall is equally close",
+    "A little to one side of P",
+    "Far away along the wall",
+    "At P, the point where the wall touches the room"
+   ],
+   "answer": 3,
+   "reveal": "At P. Every other point of the wall lies outside the room, so it is further from the centre than the radius. P is the only point of the wall at distance exactly one radius. Now recall a fact from geometry: the shortest path from a point to a line is the perpendicular. So the radius to P must meet the wall at a right angle. That is the theorem of this lesson."
+  },
+  "explain": [
+   {
+    "say": "Theorem 10.1: the tangent at any point of a circle is perpendicular to the radius through the point of contact. If XY is the tangent at P to a circle with centre O, then OP ⊥ XY."
+   },
+   {
+    "say": "Proof, step 1: take any point Q on the tangent XY other than P, and join OQ. Q must lie outside the circle.",
+    "why": "If Q were inside the circle, the line XY would pass through the interior and cut the circle at two points. It would be a secant, not a tangent."
+   },
+   {
+    "say": "Step 2: since Q is outside the circle, OQ is longer than the radius: OQ > OP. This is true for every point Q of the line except P itself."
+   },
+   {
+    "say": "Step 3: so OP is the shortest of all the distances from O to the points of XY. The shortest distance from a point to a line is the perpendicular distance. Therefore OP is perpendicular to XY.",
+    "why": "Any slanting segment from O to the line is the hypotenuse of a right triangle whose one side is the perpendicular, and a hypotenuse is always longer than a side."
+   },
+   {
+    "say": "Two things follow. At any point of a circle there is one and only one tangent, because there is only one line through P perpendicular to OP. And the line containing the radius through the point of contact is sometimes called the normal to the circle at that point."
+   },
+   {
+    "say": "How it is used: whenever a tangent and the radius to its point of contact appear in a figure, you have a right angle, and with it a right triangle. If a tangent from an outside point P touches the circle at T, then OT² + PT² = OP².",
+    "why": "Triangle OTP is right-angled at T, the point of contact, so OP, the segment from the centre to the outside point, is the hypotenuse."
+   }
+  ],
+  "figure": {
+   "widget": "circle_tangent",
+   "initial": {
+    "d": 13,
+    "r": 5
+   },
+   "task": "Triangle OAP has a right angle at A. Check PA using the Pythagoras theorem. Then choose d and r so that PA is 8."
+  },
+  "example": {
+   "ref": "E1",
+   "problem": "Prove that in two concentric circles, the chord of the larger circle, which touches the smaller circle, is bisected at the point of contact.",
+   "steps": [
+    "Let C₁ and C₂ be concentric circles with centre O, C₁ the larger. Let AB be a chord of C₁ that touches C₂ at the point P. We must prove AP = BP.",
+    "Join OP. AB is a tangent to C₂ at P and OP is a radius of C₂.",
+    "By Theorem 10.1, OP ⊥ AB.",
+    "Now AB is a chord of C₁ and OP is the perpendicular from the centre to this chord. The perpendicular from the centre of a circle to a chord bisects the chord.",
+    "So AP = BP."
+   ]
+  },
+  "more_examples": [
+   {
+    "title": "Proof of Theorem 10.1, line by line",
+    "problem": "XY is the tangent at a point P to a circle with centre O. Prove that OP is perpendicular to XY.",
+    "steps": [
+     "Take a point Q on XY other than P and join OQ.",
+     "Q must lie outside the circle. (If Q lay inside the circle, XY would be a secant and not a tangent.)",
+     "Therefore OQ is longer than the radius OP: OQ > OP.",
+     "This happens for every point on the line XY except P. So OP is the shortest of all the distances from O to the points of XY.",
+     "The shortest segment from a point to a line is the perpendicular to the line. So OP is perpendicular to XY. (Your textbook refers here to Theorem A1.7 in its appendix on proofs.)"
+    ]
+   }
+  ],
+  "checks": [
+   {
+    "q": "A tangent from a point P touches a circle of radius 6 cm at T. The centre O is 10 cm from P. What is the length PT?",
+    "options": [
+     "8 cm",
+     "4 cm",
+     "√136 cm",
+     "16 cm"
+    ],
+    "answer": 0,
+    "why": [
+     "Right: PT² = OP² − OT² = 100 − 36 = 64, so PT = 8 cm.",
+     "The lengths are not simply subtracted. Triangle OTP is right-angled at T.",
+     "That adds the squares, treating PT as the hypotenuse. The hypotenuse is OP, opposite the right angle at T.",
+     "A side of a triangle cannot be longer than the sum of the other two."
+    ]
+   },
+   {
+    "q": "In the right triangle formed by the centre O, the point of contact T and an outside point P on the tangent, where is the right angle?",
+    "options": [
+     "At O",
+     "At T",
+     "At P",
+     "It depends on the circle"
+    ],
+    "answer": 1,
+    "why": [
+     "The angle at the centre is acute.",
+     "Right: the radius OT and the tangent PT meet at 90° at the point of contact.",
+     "The angle at the outside point is acute.",
+     "It is always at the point of contact, for every circle."
+    ]
+   },
+   {
+    "q": "Tangents are drawn at the two ends of a diameter of a circle. How are the two tangents related?",
+    "options": [
+     "They are perpendicular",
+     "They are parallel",
+     "They meet at the centre",
+     "They coincide"
+    ],
+    "answer": 1,
+    "why": [
+     "Each tangent is perpendicular to the diameter, not to the other tangent.",
+     "Right: both are perpendicular to the same line, the diameter, so they are parallel to each other.",
+     "A tangent never passes through the centre.",
+     "They touch the circle at two different points, so they are different lines."
+    ]
+   }
+  ],
+  "mistake": "Making the tangent the hypotenuse. In triangle OTP the right angle is at the point of contact T, so the hypotenuse is OP, the line from the centre to the outside point. Therefore PT² = OP² − OT², with a minus sign. If your tangent comes out longer than the distance to the centre, the sides have been mixed up.",
+  "practice": [
+   {
+    "ref": "X10.1.3",
+    "q": "A tangent PQ at a point P of a circle of radius 5 cm meets a line through the centre O at a point Q so that OQ = 12 cm. Length PQ is: (A) 12 cm (B) 13 cm (C) 8.5 cm (D) √119 cm",
+    "answer": "(D) √119 cm",
+    "steps": [
+     "OP ⊥ PQ, so triangle OPQ is right-angled at P and OQ is the hypotenuse.",
+     "PQ² = OQ² − OP² = 144 − 25 = 119, so PQ = √119 cm."
+    ]
+   },
+   {
+    "ref": "X10.2.1",
+    "q": "Choose the correct option and give justification. From a point Q, the length of the tangent to a circle is 24 cm and the distance of Q from the centre is 25 cm. The radius of the circle is (A) 7 cm (B) 12 cm (C) 15 cm (D) 24.5 cm",
+    "answer": "(A) 7 cm",
+    "steps": [
+     "The radius to the point of contact is perpendicular to the tangent, so radius² + 24² = 25².",
+     "radius² = 625 − 576 = 49, so the radius is 7 cm."
+    ]
+   },
+   {
+    "ref": "X10.2.4",
+    "q": "Prove that the tangents drawn at the ends of a diameter of a circle are parallel.",
+    "answer": "Both tangents are perpendicular to the diameter, so they are parallel to each other.",
+    "steps": [
+     "Let AB be a diameter, with tangent PQ at A and tangent RS at B.",
+     "By Theorem 10.1, OA ⊥ PQ and OB ⊥ RS. So ∠PAB = 90° and ∠ABS = 90°.",
+     "These are alternate angles made by the transversal AB with the lines PQ and RS, and they are equal. So PQ ∥ RS."
+    ]
+   },
+   {
+    "ref": "X10.2.5",
+    "q": "Prove that the perpendicular at the point of contact to the tangent to a circle passes through the centre.",
+    "answer": "The radius to the point of contact is already perpendicular to the tangent, and there is only one perpendicular to a line at a given point.",
+    "steps": [
+     "Let the tangent touch the circle at P, and let O be the centre.",
+     "By Theorem 10.1, OP is perpendicular to the tangent at P.",
+     "Through a point of a line there is exactly one line perpendicular to it. So the perpendicular to the tangent at P is the line OP itself.",
+     "That line passes through O, the centre."
+    ]
+   },
+   {
+    "ref": "X10.2.6",
+    "q": "The length of a tangent from a point A at distance 5 cm from the centre of the circle is 4 cm. Find the radius of the circle.",
+    "answer": "3 cm",
+    "steps": [
+     "radius² + 4² = 5², since the radius to the point of contact is perpendicular to the tangent.",
+     "radius² = 25 − 16 = 9, so the radius is 3 cm."
+    ]
+   },
+   {
+    "ref": "X10.2.7",
+    "q": "Two concentric circles are of radii 5 cm and 3 cm. Find the length of the chord of the larger circle which touches the smaller circle.",
+    "answer": "8 cm",
+    "steps": [
+     "Let the chord AB of the larger circle touch the smaller circle at P. Then OP = 3 cm, OP ⊥ AB, and P is the mid-point of AB.",
+     "In right triangle OPA: AP² = OA² − OP² = 25 − 9 = 16, so AP = 4 cm.",
+     "AB = 2 × 4 = 8 cm."
+    ]
+   }
+  ],
+  "notes": [
+   {
+    "title": "Remarks after the theorem",
+    "text": "1. From the theorem we can also conclude that at any point on a circle there can be one and only one tangent. 2. The line containing the radius through the point of contact is also sometimes called the 'normal' to the circle at the point."
+   }
+  ],
+  "what_if": [
+   {
+    "q": "Is the converse true? If a line through a point P of the circle is perpendicular to the radius OP, must it be a tangent?",
+    "think": "Yes. Every other point Q of such a line is further from O than P is, because OP is the perpendicular and so the shortest distance. That puts every other point of the line outside the circle, so the line meets the circle at P only. This converse is how tangents are actually drawn with ruler and set square."
+   },
+   {
+    "q": "Why does a ladder leaning against a round pillar, or a plank resting on a pipe, press straight towards the centre?",
+    "think": "Because a surface can only push at right angles to itself, and at the point of contact the plank is a tangent. The direction perpendicular to the tangent is the radius, so the push passes through the centre. Engineers use this every time a wheel, a ball bearing or a pulley carries a load."
+   },
+   {
+    "q": "From how far away can you see a ship on the horizon if your eyes are a known height above the sea?",
+    "think": "Your line of sight to the horizon is a tangent to the Earth, so it is perpendicular to the Earth's radius at the horizon. That gives a right triangle with sides R and R + h, and the Pythagoras theorem gives the distance. From 2 m above the water it comes to only about 5 km."
+   }
+  ],
+  "your_question": "Write one question about tangents and right angles that you would like to explore."
+ },
+ {
+  "concept_id": "MATH-C10CH10-003",
+  "version": 1,
+  "status": "draft",
+  "source": {
+   "span": "The lengths of tangents drawn from an external point to a circle are equal.",
+   "where": "NCERT Mathematics, Class X, Chapter 10 Circles, Theorem 10.2",
+   "file": "jemh110"
+  },
+  "covers": [
+   "S10.3",
+   "S10.4",
+   "T10.2",
+   "R2",
+   "N1"
+  ],
+  "imagine": "Hold an ice-cream cone with a round scoop sitting in it. Seen from the side, the two edges of the cone run up from the tip and just touch the scoop, one on the left and one on the right. Now tilt the scoop, squash it down, or swap it for a bigger one. The cone opens wider or narrower to fit.",
+  "predict": {
+   "q": "From the tip of the cone, one edge touches the ball at a point on the left and the other at a point on the right. How do the two lengths, from the tip to each touching point, compare?",
+   "options": [
+    "The left one is longer",
+    "They are always exactly equal",
+    "The right one is longer",
+    "It depends on the size of the ball"
+   ],
+   "answer": 1,
+   "reveal": "Always exactly equal. From any point outside a circle exactly two tangents can be drawn, and the two tangent lengths are equal, whatever the size of the circle and wherever the point is. The whole figure is symmetric about the line joining the point to the centre: fold along that line and one tangent lands on the other."
+  },
+  "explain": [
+   {
+    "say": "Theorem 10.2: the lengths of the tangents drawn from an external point to a circle are equal. If PQ and PR are the tangents from P to a circle with centre O, then PQ = PR."
+   },
+   {
+    "say": "Proof: join OP, OQ and OR. The angles OQP and ORP are right angles, because each is the angle between a radius and the tangent at its end (Theorem 10.1).",
+    "why": "This is where the earlier theorem is needed: it turns the figure into two right triangles."
+   },
+   {
+    "say": "In the right triangles OQP and ORP: OQ = OR (radii of the same circle) and OP = OP (common). So the triangles are congruent by RHS, and therefore PQ = PR.",
+    "why": "RHS congruence: a right angle, equal hypotenuses (OP) and one pair of equal sides (the radii)."
+   },
+   {
+    "say": "The Pythagoras theorem gives the same result in one line: PQ² = OP² − OQ² = OP² − OR² = PR²."
+   },
+   {
+    "say": "The congruent triangles give more: ∠OPQ = ∠OPR. So OP bisects the angle between the two tangents, and the centre lies on the bisector of that angle. In the same way OP bisects the angle QOR at the centre."
+   },
+   {
+    "say": "In the quadrilateral OQPR the angles at Q and R are 90° each, so the other two add up to 180°: the angle between the tangents and the angle QOR at the centre are supplementary.",
+    "why": "The four angles of a quadrilateral add up to 360°, and two of them already account for 180°."
+   },
+   {
+    "say": "The favourite use: when a polygon is drawn around a circle, each vertex is an external point with two equal tangent lengths. Naming these equal lengths turns side lengths into simple sums."
+   }
+  ],
+  "figure": {
+   "widget": "circle_tangent",
+   "initial": {
+    "d": 10,
+    "r": 4
+   },
+   "task": "Move P anywhere outside the circle. Are PA and PB ever different? What happens to them as P comes closer to the circle?"
+  },
+  "example": {
+   "ref": "E2",
+   "problem": "Two tangents TP and TQ are drawn to a circle with centre O from an external point T. Prove that ∠PTQ = 2∠OPQ.",
+   "steps": [
+    "Let ∠PTQ = θ.",
+    "By Theorem 10.2, TP = TQ, so TPQ is an isosceles triangle.",
+    "Therefore ∠TPQ = ∠TQP = ½(180° − θ) = 90° − ½θ.",
+    "By Theorem 10.1, ∠OPT = 90°.",
+    "So ∠OPQ = ∠OPT − ∠TPQ = 90° − (90° − ½θ) = ½θ = ½∠PTQ.",
+    "This gives ∠PTQ = 2∠OPQ."
+   ]
+  },
+  "more_examples": [
+   {
+    "title": "Proof of Theorem 10.2, line by line",
+    "problem": "PQ and PR are tangents from an external point P to a circle with centre O. Prove that PQ = PR.",
+    "steps": [
+     "Join OP, OQ and OR.",
+     "∠OQP = ∠ORP = 90°, since a tangent is perpendicular to the radius through the point of contact (Theorem 10.1).",
+     "In right triangles OQP and ORP: OQ = OR (radii of the same circle).",
+     "OP = OP (common).",
+     "So △OQP ≅ △ORP (RHS).",
+     "Therefore PQ = PR (corresponding parts of congruent triangles)."
+    ]
+   },
+   {
+    "ref": "E3",
+    "problem": "PQ is a chord of length 8 cm of a circle of radius 5 cm. The tangents at P and Q intersect at a point T. Find the length TP.",
+    "steps": [
+     "Join OT, and let it meet PQ at R. Triangle TPQ is isosceles (TP = TQ) and TO bisects ∠PTQ, so OT ⊥ PQ and OT bisects PQ: PR = RQ = 4 cm.",
+     "OR = √(OP² − PR²) = √(5² − 4²) = 3 cm.",
+     "∠TPR + ∠RPO = 90° (the tangent TP is perpendicular to the radius OP), and ∠TPR + ∠PTR = 90° (angles of the right triangle TRP). So ∠RPO = ∠PTR.",
+     "Hence right triangle TRP is similar to right triangle PRO (AA).",
+     "So TP/PO = RP/RO, that is, TP/5 = 4/3.",
+     "TP = 20/3 cm.",
+     "Another way, with the Pythagoras theorem: let TP = x and TR = y. In right triangle PRT, x² = y² + 16. In right triangle OPT, x² + 5² = (y + 3)². Subtracting the first from the second: 25 = 6y − 7, so y = 16/3. Then x² = (16/3)² + 16 = 400/9, so x = 20/3."
+    ]
+   }
+  ],
+  "checks": [
+   {
+    "q": "PA and PB are tangents from P to a circle with centre O, and ∠APB = 60°. What is ∠AOB?",
+    "options": [
+     "120°",
+     "90°",
+     "60°",
+     "30°"
+    ],
+    "answer": 0,
+    "why": [
+     "Right: in quadrilateral OAPB the angles at A and B are 90° each, so ∠AOB = 180° − 60° = 120°.",
+     "90° is the angle at each point of contact, not the angle at the centre.",
+     "The two angles are supplementary, not equal.",
+     "30° is half of ∠APB, which is the angle OP makes with each tangent."
+    ]
+   },
+   {
+    "q": "A circle touches all four sides of a quadrilateral ABCD. If AB = 6 cm, BC = 7 cm and CD = 4 cm, what is AD?",
+    "options": [
+     "17 cm",
+     "5 cm",
+     "9 cm",
+     "3 cm"
+    ],
+    "answer": 3,
+    "why": [
+     "That is the sum of the three given sides.",
+     "Check with AB + CD = AD + BC: 6 + 4 = 10, and 10 − 7 = 3.",
+     "That uses AB + BC = CD + AD. It is the opposite sides that are added together.",
+     "Right: for a quadrilateral drawn around a circle, AB + CD = AD + BC. So 6 + 4 = AD + 7 and AD = 3 cm."
+    ]
+   },
+   {
+    "q": "From a point P, two tangents of length 12 cm are drawn to a circle of radius 5 cm. How far is P from the centre?",
+    "options": [
+     "7 cm",
+     "17 cm",
+     "13 cm",
+     "√119 cm"
+    ],
+    "answer": 2,
+    "why": [
+     "They are not subtracted either.",
+     "The lengths are not added: the radius and the tangent are the two shorter sides of a right triangle.",
+     "Right: OP² = 5² + 12² = 169, so OP = 13 cm.",
+     "That takes OP as a shorter side. OP is the hypotenuse, the longest side."
+    ]
+   }
+  ],
+  "mistake": "Using the theorem for the wrong pair of segments. The two equal lengths must start from the same outside point and end at the points of contact. In a triangle drawn around a circle, the two tangent lengths from vertex A are equal to each other, but they are not equal to the tangent lengths from B or from C. Label each pair with its own letter.",
+  "practice": [
+   {
+    "ref": "X10.2.2",
+    "q": "Choose the correct option and give justification. TP and TQ are the two tangents to a circle with centre O so that ∠POQ = 110°. Then ∠PTQ is equal to (A) 60° (B) 70° (C) 80° (D) 90°",
+    "needs": "Fig. 10.11",
+    "answer": "(B) 70°",
+    "steps": [
+     "∠OPT = ∠OQT = 90° (radius perpendicular to tangent).",
+     "The angles of quadrilateral OPTQ add up to 360°, so ∠PTQ = 360° − 90° − 90° − 110° = 70°."
+    ]
+   },
+   {
+    "ref": "X10.2.3",
+    "q": "Choose the correct option and give justification. If tangents PA and PB from a point P to a circle with centre O are inclined to each other at an angle of 80°, then ∠POA is equal to (A) 50° (B) 60° (C) 70° (D) 80°",
+    "answer": "(A) 50°",
+    "steps": [
+     "OP bisects the angle between the tangents, so ∠APO = 40°.",
+     "∠OAP = 90°. In triangle OAP: ∠POA = 180° − 90° − 40° = 50°."
+    ]
+   },
+   {
+    "ref": "X10.2.8",
+    "q": "A quadrilateral ABCD is drawn to circumscribe a circle. Prove that AB + CD = AD + BC.",
+    "needs": "Fig. 10.12",
+    "answer": "Name the four pairs of equal tangent lengths and add.",
+    "steps": [
+     "Let the circle touch AB, BC, CD and DA at P, Q, R and S.",
+     "Tangent lengths from one point are equal: AP = AS, BP = BQ, CR = CQ and DR = DS.",
+     "AB + CD = (AP + PB) + (CR + RD) = AS + BQ + CQ + DS.",
+     "Regroup: (AS + DS) + (BQ + CQ) = AD + BC."
+    ]
+   },
+   {
+    "ref": "X10.2.9",
+    "q": "XY and X′Y′ are two parallel tangents to a circle with centre O, and another tangent AB with point of contact C intersects XY at A and X′Y′ at B. Prove that ∠AOB = 90°.",
+    "needs": "Fig. 10.13",
+    "answer": "OA bisects one angle at the centre and OB bisects the next. Together the two angles make a straight angle.",
+    "steps": [
+     "Let XY touch the circle at P and X′Y′ touch it at Q. The tangents are parallel, so PQ is a diameter and POQ is a straight line.",
+     "Join OC. In triangles OPA and OCA: OP = OC (radii), AP = AC (tangents from A), OA = OA. So △OPA ≅ △OCA (SSS), and ∠POA = ∠COA.",
+     "In the same way △OQB ≅ △OCB, and ∠QOB = ∠COB.",
+     "∠POA + ∠COA + ∠COB + ∠QOB = 180° (POQ is a straight line). So 2∠COA + 2∠COB = 180°.",
+     "∠COA + ∠COB = 90°, that is, ∠AOB = 90°."
+    ]
+   },
+   {
+    "ref": "X10.2.10",
+    "q": "Prove that the angle between the two tangents drawn from an external point to a circle is supplementary to the angle subtended by the line segment joining the points of contact at the centre.",
+    "answer": "In the quadrilateral formed by the centre, the two points of contact and the external point, two angles are right angles.",
+    "steps": [
+     "Let PA and PB be the tangents from P, touching the circle with centre O at A and B.",
+     "∠OAP = ∠OBP = 90° (Theorem 10.1).",
+     "The angles of quadrilateral OAPB add up to 360°: ∠APB + ∠AOB + 90° + 90° = 360°.",
+     "So ∠APB + ∠AOB = 180°."
+    ]
+   },
+   {
+    "ref": "X10.2.11",
+    "q": "Prove that the parallelogram circumscribing a circle is a rhombus.",
+    "answer": "Use AB + CD = AD + BC together with the equal opposite sides of a parallelogram.",
+    "steps": [
+     "Let parallelogram ABCD circumscribe a circle. As for any quadrilateral drawn around a circle, AB + CD = AD + BC.",
+     "In a parallelogram AB = CD and AD = BC. So 2AB = 2AD, that is, AB = AD.",
+     "Adjacent sides are equal, so all four sides are equal. ABCD is a rhombus."
+    ]
+   },
+   {
+    "ref": "X10.2.12",
+    "q": "A triangle ABC is drawn to circumscribe a circle of radius 4 cm such that the segments BD and DC into which BC is divided by the point of contact D are of lengths 8 cm and 6 cm respectively. Find the sides AB and AC.",
+    "needs": "Fig. 10.14",
+    "answer": "AB = 15 cm and AC = 13 cm",
+    "steps": [
+     "Let the circle touch AB at E and AC at F. Tangent lengths: BE = BD = 8, CF = CD = 6, and AE = AF = x.",
+     "The sides are BC = 14, AB = x + 8 and AC = x + 6. Half the perimeter is s = x + 14.",
+     "Area = (radius of the circle) × s = 4(x + 14), since the triangle splits into three triangles of height 4 on the three sides.",
+     "By Heron's formula, area = √[s(s − 14)(s − AC)(s − AB)] = √[(x + 14) × x × 8 × 6].",
+     "Square both: 16(x + 14)² = 48x(x + 14), so x + 14 = 3x and x = 7.",
+     "AB = 7 + 8 = 15 cm and AC = 7 + 6 = 13 cm."
+    ]
+   },
+   {
+    "ref": "X10.2.13",
+    "q": "Prove that opposite sides of a quadrilateral circumscribing a circle subtend supplementary angles at the centre of the circle.",
+    "answer": "The eight angles at the centre come in four equal pairs, so each pair of opposite sides takes exactly half of 360°.",
+    "steps": [
+     "Let the circle with centre O touch AB, BC, CD and DA at P, Q, R and S. Join O to all four vertices and all four points of contact.",
+     "Triangles OAP and OAS are congruent (OP = OS, AP = AS, OA common), so ∠AOP = ∠AOS. Call each a. In the same way ∠BOP = ∠BOQ = b, ∠COQ = ∠COR = c and ∠DOR = ∠DOS = d.",
+     "The eight angles fill the full turn at O: 2a + 2b + 2c + 2d = 360°, so a + b + c + d = 180°.",
+     "∠AOB = a + b and ∠COD = c + d, so ∠AOB + ∠COD = 180°.",
+     "Likewise ∠BOC + ∠DOA = (b + c) + (d + a) = 180°."
+    ]
+   }
+  ],
+  "notes": [
+   {
+    "title": "Remarks after the theorem",
+    "text": "1. The theorem can also be proved with the Pythagoras theorem: PQ² = OP² − OQ² = OP² − OR² = PR², because OQ = OR, which gives PQ = PR. 2. Also ∠OPQ = ∠OPR. So OP is the bisector of ∠QPR: the centre lies on the bisector of the angle between the two tangents."
+   },
+   {
+    "title": "Note: a second way to find TP",
+    "text": "In the chord-and-tangents example, the textbook points out that TP can also be found using the Pythagoras theorem in the two right triangles PRT and OPT, instead of similar triangles. The last line of that worked example shows this method."
+   },
+   {
+    "title": "Chapter summary",
+    "text": "The chapter lists three points. 1. The meaning of a tangent to a circle. 2. The tangent to a circle is perpendicular to the radius through the point of contact. 3. The lengths of the two tangents from an external point to a circle are equal."
+   }
+  ],
+  "what_if": [
+   {
+    "q": "What happens to the two tangents as the outside point moves closer and closer to the circle?",
+    "think": "Both tangent lengths shrink, staying equal, and the angle between the tangents opens out towards 180°. When the point reaches the circle the two tangents merge into the single tangent at that point, with length 0."
+   },
+   {
+    "q": "Can every quadrilateral have a circle drawn inside it touching all four sides?",
+    "think": "No. One of the exercises shows that if such a circle exists, the two pairs of opposite sides must have equal sums. A long thin rectangle fails this test: no circle can touch all four of its sides. A square, a kite and a rhombus pass."
+   },
+   {
+    "q": "Why does a ball dropped into a cone settle with its centre exactly on the cone's axis?",
+    "think": "Seen from the side, the two edges of the cone are tangents from the tip to the circle of the ball. The centre of the circle must lie on the bisector of the angle between the two tangents, and that bisector is the axis of the cone."
+   }
+  ],
+  "your_question": "Write one question about the two tangents from a point that this lesson raised for you."
+ }
+]

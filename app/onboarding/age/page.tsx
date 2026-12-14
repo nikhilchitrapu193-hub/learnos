@@ -46,7 +46,7 @@ export default function AgeGatePage() {
 
   const card: React.CSSProperties = { maxWidth: 440, margin: '0 auto', background: 'var(--bg-surface)', border: '1px solid var(--border)', borderRadius: 16, padding: 32 }
   const inp: React.CSSProperties = { width: '100%', padding: '10px 14px', background: 'var(--bg-elevated)', border: '1px solid var(--border)', borderRadius: 8, color: 'var(--text-primary)', fontSize: 14, boxSizing: 'border-box' }
-  const btn: React.CSSProperties = { width: '100%', padding: 13, borderRadius: 10, fontSize: 15, fontWeight: 600, cursor: 'pointer', background: 'var(--accent)', color: '#0d1117', border: 'none', marginTop: 16 }
+  const btn: React.CSSProperties = { width: '100%', padding: 13, borderRadius: 10, fontSize: 15, fontWeight: 600, cursor: 'pointer', background: 'var(--accent)', color: 'var(--on-accent)', border: 'none', marginTop: 16 }
   const lbl: React.CSSProperties = { display: 'block', fontSize: 13, fontWeight: 600, marginBottom: 6, color: 'var(--text-secondary)' }
 
   return (
@@ -60,7 +60,7 @@ export default function AgeGatePage() {
             </p>
             <label style={lbl}>Date of birth</label>
             <input type="date" style={inp} value={dob} onChange={e => setDob(e.target.value)} />
-            <button style={btn} onClick={submitAge} disabled={loading}>{loading ? 'Please wait…' : 'Continue'}</button>
+            <button style={btn} onClick={submitAge} disabled={loading}>{loading ? 'Please wait...' : 'Continue'}</button>
           </>
         )}
 
@@ -74,7 +74,7 @@ export default function AgeGatePage() {
             <input style={{ ...inp, marginBottom: 14 }} value={parentName} onChange={e => setParentName(e.target.value)} />
             <label style={lbl}>Parent / guardian email</label>
             <input type="email" style={inp} value={parentEmail} onChange={e => setParentEmail(e.target.value)} />
-            <button style={btn} onClick={submitConsent} disabled={loading}>{loading ? 'Please wait…' : 'Request consent'}</button>
+            <button style={btn} onClick={submitConsent} disabled={loading}>{loading ? 'Please wait...' : 'Request consent'}</button>
           </>
         )}
 

@@ -1,138 +1,185 @@
 'use client'
 
-// app/learn/page.tsx  <- NEW
-// NCERT lessons, entry page. Pick a class, see every chapter and every
-// concept in it, and open any lesson that has passed review. Concepts that
-// are not ready are still listed, so the page doubles as the coverage
-// checklist: nothing in the syllabus is silently missing.
+// app/learn/page.tsx  <- REPLACE
+// NCERT Mathematics, the course every signed-in user has. Pick a class and
+// see every chapter of the textbook and every topic in it, in textbook order.
+// Every topic in the current syllabus opens a page: a full lesson where one
+// has passed review, a topic page otherwise. Ticks in the margin show what
+// this student has finished.
 
-import { useEffect, useState, type CSSProperties } from 'react'
+import { useEffect, useState } from 'react'
 import Link from 'next/link'
-import { GRADES, type CoverageCounts, type LessonStatus } from '@/lib/learn-catalog'
+import AppHeader from '@/app/components/AppHeader'
+import { GRADES, opensPage, type CoverageCounts, type LessonStatus } from '@/lib/learn-catalog'
 
-type IndexConcept = { concept_id: string; name: string; status: LessonStatus; has_widget: boolean }
-type IndexChapter = { chapter_ref: string; number: number; title: string; concepts: IndexConcept[]; coverage: CoverageCounts }
-type LearnIndex = { grade: number; subject: string; chapters: IndexChapter[]; coverage: CoverageCounts }
-
-const STATUS_LABEL: Record<LessonStatus, string> = {
-  live: 'Ready',
-  in_review: 'In review',
-  not_written: 'Coming soon',
-  not_in_syllabus: 'Not in current syllabus',
+type IndexConcept = { concept_id: string; name: string; status: LessonStatus; has_widget: boolean; done: boolean; rich?: 'ready' | 'draft' }
+type IndexChapter = {
+  chapter_ref: string; number: number; title: string; concepts: IndexConcept[]; coverage: CoverageCounts; held_back: number
 }
-const STATUS_COLOR: Record<LessonStatus, string> = {
-  live: 'var(--green)',
-  in_review: 'var(--amber)',
-  not_written: 'var(--text-muted)',
-  not_in_syllabus: 'var(--text-muted)',
-}
-
-const st: Record<string, CSSProperties> = {
-  page: { maxWidth: 920, margin: '0 auto', padding: '32px 20px 64px', color: 'var(--text-primary)' },
-  h1: { fontSize: 26, fontWeight: 700, margin: 0 },
-  sub: { fontSize: 15, color: 'var(--text-secondary)', margin: '6px 0 22px', lineHeight: 1.5 },
-  grades: { display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 18 },
-  summary: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: 10, marginBottom: 24 },
-  tile: { background: 'var(--bg-elevated)', border: '1px solid var(--border)', borderRadius: 10, padding: '10px 14px' },
-  tileLabel: { fontSize: 12, color: 'var(--text-muted)' },
-  tileValue: { fontSize: 20, fontWeight: 700, marginTop: 2 },
-  chapter: { background: 'var(--bg-surface)', border: '1px solid var(--border)', borderRadius: 12, padding: '16px 18px', marginBottom: 14 },
-  chapterHead: { display: 'flex', justifyContent: 'space-between', gap: 12, alignItems: 'baseline', flexWrap: 'wrap', marginBottom: 10 },
-  chapterTitle: { fontSize: 17, fontWeight: 600, margin: 0 },
-  chapterMeta: { fontSize: 13, color: 'var(--text-muted)' },
-  row: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, padding: '9px 0', borderTop: '1px solid var(--border)' },
-  name: { fontSize: 15 },
-  badge: { fontSize: 12, fontWeight: 600, whiteSpace: 'nowrap' },
-  banner: { background: 'var(--bg-elevated)', border: '1px solid var(--border)', borderRadius: 10, padding: '14px 16px', fontSize: 14, color: 'var(--text-secondary)' },
+type LearnIndex = {
+  grade: number
+  subject: string
+  book: string
+  note: string | null
+  chapters: IndexChapter[]
+  coverage: CoverageCounts
+  open_topics: number
+  done: number
+  held_back: number
+  next_up: { concept_id: string; name: string } | null
 }
 
-function gradeButton(active: boolean): CSSProperties {
-  return {
-    padding: '8px 16px', borderRadius: 999, fontSize: 14, fontWeight: 600, cursor: 'pointer',
-    border: '1px solid ' + (active ? 'var(--accent)' : 'var(--border)'),
-    background: active ? 'var(--accent)' : 'var(--bg-elevated)',
-    color: active ? '#ffffff' : 'var(--text-primary)',
-  }
+const GRADE_KEY = 'learnos-grade'
+
+function initialGrade(): number {
+  try {
+    const fromUrl = Number(new URLSearchParams(window.location.search).get('grade'))
+    if (GRADES.includes(fromUrl)) return fromUrl
+    const stored = Number(window.localStorage.getItem(GRADE_KEY))
+    if (GRADES.includes(stored)) return stored
+  } catch { /* fall through to the default */ }
+  return 10
 }
 
-export default function LearnPage() {
-  const [grade, setGrade] = useState(10)
+function StatusTag({ status, rich }: { status: LessonStatus; rich?: 'ready' | 'draft' }) {
+  if (rich === 'ready') return <span className="tag tag--lesson">Interactive lesson</span>
+  if (rich === 'draft') return <span className="tag tag--review">Draft lesson, only you see it</span>
+  if (status === 'live') return <span className="tag tag--lesson">Lesson</span>
+  if (status === 'in_review') return <span className="tag tag--review">Lesson in review</span>
+  return <span className="tag tag--topic">Topic page</span>
+}
+
+export default function LearnIndexPage() {
+  const [grade, setGrade] = useState<number | null>(null)
   const [index, setIndex] = useState<LearnIndex | null>(null)
-  const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
 
+  useEffect(() => { setGrade(initialGrade()) }, [])
+
   useEffect(() => {
+    if (grade === null) return
     let cancelled = false
-    setLoading(true)
+    setIndex(null)
     setError(null)
     fetch(`/api/learn?grade=${grade}`)
       .then(async res => {
-        const json = await res.json()
+        const body = await res.json().catch(() => null)
         if (cancelled) return
         if (res.status === 401) { window.location.href = '/login'; return }
-        if (!res.ok) { setError(json.error ?? 'Could not load the lessons. Try again.'); setIndex(null); return }
-        setIndex(json as LearnIndex)
+        if (!res.ok) { setError((body && body.error) || `The course could not be loaded (the server answered ${res.status}). Stop the server, start it again and reload this page.`); return }
+        setIndex(body as LearnIndex)
       })
-      .catch(() => { if (!cancelled) { setError('Could not reach the server. Check your connection and try again.'); setIndex(null) } })
-      .finally(() => { if (!cancelled) setLoading(false) })
+      .catch(() => { if (!cancelled) setError('The course could not be loaded. Check your connection and try again.') })
     return () => { cancelled = true }
   }, [grade])
 
-  const cov = index?.coverage
+  function chooseGrade(g: number) {
+    setGrade(g)
+    try {
+      window.localStorage.setItem(GRADE_KEY, String(g))
+      window.history.replaceState(null, '', `/learn?grade=${g}`)
+    } catch { /* storage and history are optional */ }
+  }
+
+  const percent = index && index.open_topics > 0 ? Math.round((index.done / index.open_topics) * 100) : 0
 
   return (
-    <main style={st.page}>
-      <h1 style={st.h1}>NCERT Mathematics</h1>
-      <p style={st.sub}>
-        Open a lesson and start. Every lesson is built from the NCERT textbook, shows the line it comes from, and has something to try before you see the answer.
-      </p>
-
-      <div style={st.grades} role="tablist" aria-label="Class">
-        {GRADES.map(g => (
-          <button key={g} type="button" role="tab" aria-selected={g === grade} style={gradeButton(g === grade)} onClick={() => setGrade(g)}>
-            Class {g}
-          </button>
-        ))}
-      </div>
-
-      {loading && <div style={st.banner}>Loading Class {grade}...</div>}
-      {error && <div style={{ ...st.banner, color: 'var(--red)' }}>{error}</div>}
-
-      {!loading && !error && index && cov && (
-        <>
-          <div style={st.summary}>
-            <div style={st.tile}><div style={st.tileLabel}>Lessons ready</div><div style={{ ...st.tileValue, color: 'var(--green)' }}>{cov.live}</div></div>
-            <div style={st.tile}><div style={st.tileLabel}>In review</div><div style={st.tileValue}>{cov.in_review}</div></div>
-            <div style={st.tile}><div style={st.tileLabel}>Coming soon</div><div style={st.tileValue}>{cov.not_written}</div></div>
-            <div style={st.tile}><div style={st.tileLabel}>Concepts in this class</div><div style={st.tileValue}>{cov.total - cov.not_in_syllabus}</div></div>
+    <div style={{ minHeight: '100vh', background: 'var(--bg-base)', color: 'var(--text-primary)' }}>
+      <AppHeader />
+      <main className="page" style={{ maxWidth: 920 }}>
+        <div className="learn-head">
+          <div>
+            <h1 className="page-title">NCERT Mathematics{grade !== null ? `, Class ${grade}` : ''}</h1>
+            <p className="page-sub" style={{ marginBottom: 16 }}>
+              {index ? index.book : 'Every chapter and every topic, in textbook order.'}
+            </p>
+            <div className="class-picker" role="tablist" aria-label="Choose your class">
+              {GRADES.map(g => (
+                <button key={g} type="button" role="tab" aria-selected={g === grade} onClick={() => chooseGrade(g)}>
+                  {g}
+                </button>
+              ))}
+            </div>
           </div>
+          {index && (
+            <div className="learn-summary">
+              <div><strong>{index.chapters.length}</strong><span>chapters</span></div>
+              <div><strong>{index.open_topics}</strong><span>topics</span></div>
+              <div><strong>{index.coverage.live}</strong><span>full lessons</span></div>
+              <div><strong>{index.done}</strong><span>done by you</span></div>
+            </div>
+          )}
+        </div>
 
-          {index.chapters.length === 0 && <div style={st.banner}>No chapters have been added for Class {grade} yet.</div>}
+        {error && <div className="notice notice--error" role="alert">{error}</div>}
+        {!index && !error && <div className="notice">Loading the chapters...</div>}
 
-          {index.chapters.map(ch => (
-            <section key={ch.chapter_ref} style={st.chapter}>
-              <div style={st.chapterHead}>
-                <h2 style={st.chapterTitle}>{ch.number}. {ch.title}</h2>
-                <span style={st.chapterMeta}>{ch.coverage.live} of {ch.coverage.total - ch.coverage.not_in_syllabus} ready</span>
+        {index && (
+          <>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 18, flexWrap: 'wrap', marginBottom: 34 }}>
+              {index.next_up && (
+                <Link href={`/learn/${encodeURIComponent(index.next_up.concept_id)}`} className="btn btn--primary">
+                  {index.done > 0 ? 'Continue' : 'Start'}: {index.next_up.name}
+                </Link>
+              )}
+              <div style={{ flex: 1, minWidth: 180 }}>
+                <div className="meter" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={percent} aria-label="Course progress">
+                  <span style={{ width: `${percent}%` }} />
+                </div>
+                <div className="today__label" style={{ marginTop: 6 }}>{index.done} of {index.open_topics} topics done</div>
               </div>
-              {ch.concepts.map(c => (
-                <div key={c.concept_id} style={st.row}>
-                  {c.status === 'live' ? (
-                    <Link href={`/learn/${encodeURIComponent(c.concept_id)}`} style={{ ...st.name, color: 'var(--accent)', textDecoration: 'none', fontWeight: 600 }}>
-                      {c.name}
+            </div>
+
+            {index.chapters.length === 0 && (
+              <div className="notice">No chapters are loaded for this class yet.</div>
+            )}
+
+            {index.chapters.map(ch => {
+              const open = ch.concepts.filter(c => opensPage(c.status))
+              const doneCount = open.filter(c => c.done).length
+              return (
+                <section key={ch.chapter_ref} className="chapter" aria-labelledby={`ch-${ch.number}`}>
+                  <div className="chapter__head">
+                    <h2 id={`ch-${ch.number}`} className="chapter__title">
+                      <span className="chapter__num">{ch.number}</span>{ch.title}
+                    </h2>
+                    {open.length > 0 && <span className="chapter__meta">{doneCount} of {open.length} done</span>}
+                  </div>
+
+                  {ch.concepts.map(c => opensPage(c.status) ? (
+                    <Link key={c.concept_id} href={`/learn/${encodeURIComponent(c.concept_id)}`} className="topic">
+                      <span className="topic__tick" data-done={c.done ? 'true' : 'false'} aria-hidden="true" />
+                      <span className="topic__name">
+                        {c.name}
+                        {c.done && <span className="sr-only"> (done)</span>}
+                      </span>
+                      <span className="topic__tags">
+                        {c.has_widget && <span>Interactive</span>}
+                        <StatusTag status={c.status} rich={c.rich} />
+                      </span>
                     </Link>
                   ) : (
-                    <span style={{ ...st.name, color: 'var(--text-secondary)' }}>{c.name}</span>
+                    <div key={c.concept_id} className="topic topic--off">
+                      <span className="topic__name">{c.name}</span>
+                      <span className="topic__tags">Not in the current syllabus</span>
+                    </div>
+                  ))}
+
+                  {ch.held_back > 0 && (
+                    <p className="section-note" style={{ padding: '12px 0 0', margin: 0 }}>
+                      {ch.concepts.length === 0
+                        ? 'The topic list for this chapter is being checked against the textbook. It will appear here once it is confirmed.'
+                        : `${ch.held_back} more ${ch.held_back === 1 ? 'topic is' : 'topics are'} being checked against the textbook.`}
+                    </p>
                   )}
-                  <span style={{ ...st.badge, color: STATUS_COLOR[c.status] }}>
-                    {STATUS_LABEL[c.status]}{c.status === 'live' && c.has_widget ? ' - interactive' : ''}
-                  </span>
-                </div>
-              ))}
-            </section>
-          ))}
-        </>
-      )}
-    </main>
+                </section>
+              )
+            })}
+
+            {index.note && <div className="notice" style={{ marginTop: 34 }}>{index.note}</div>}
+          </>
+        )}
+      </main>
+    </div>
   )
 }

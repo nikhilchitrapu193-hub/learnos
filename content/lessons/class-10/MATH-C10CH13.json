@@ -1,0 +1,2207 @@
+[
+ {
+  "concept_id": "MATH-C10CH13-001",
+  "version": 1,
+  "status": "draft",
+  "source": {
+   "span": "So the mid-point (or class mark) of each class can be chosen to represent the observations falling in the class.",
+   "where": "NCERT Mathematics, Class X, Chapter 13 Statistics, Section 13.2",
+   "file": "jemh113"
+  },
+  "covers": [
+   "S13.1",
+   "S13.2",
+   "R1",
+   "A1",
+   "A2"
+  ],
+  "imagine": "A teacher has lost the mark sheets of a test. All she has left is a small summary she scribbled earlier: 2 students scored between 10 and 25, 3 between 25 and 40, 7 between 40 and 55, and so on. The principal walks in and asks for the class average. The individual marks are gone for good.",
+  "predict": {
+   "q": "With only the grouped summary and no individual marks, what is the best the teacher can do?",
+   "options": [
+    "Nothing: an average needs every individual mark",
+    "Treat every student in a group as if they scored the middle value of that group",
+    "Treat every student in a group as if they scored the lowest value of that group",
+    "Average the group boundaries and ignore how many students are in each group"
+   ],
+   "answer": 1,
+   "reveal": "She assumes that the students in each group are spread evenly around its middle value, and lets that mid-point stand for all of them. For 10 to 25 the mid-point is 17.5, so those 2 students are counted as 17.5 each. Doing this for every group gives a mean of 62. The true mean from the lost sheets was 59.3. The grouped mean is an approximation, and usually a good one, bought at the price of one assumption."
+  },
+  "explain": [
+   {
+    "say": "The mean of a set of observations is the sum of all the values divided by the number of observations. If the values x₁, x₂, ..., xₙ occur with frequencies f₁, f₂, ..., fₙ, then x₁ occurs f₁ times, x₂ occurs f₂ times, and so on. The sum of all the values is f₁x₁ + f₂x₂ + ... + fₙxₙ and the number of observations is f₁ + f₂ + ... + fₙ.",
+    "why": "A value that occurs f times contributes f copies of itself to the total. Multiplying by the frequency is just a quick way of adding those copies."
+   },
+   {
+    "say": "So mean = Σfx / Σf, where the Greek letter Σ (capital sigma) means 'sum of'. The textbook writes the mean as x with a bar on top, read 'x bar', and writes the sums with a small i on each letter, with i running from 1 to n."
+   },
+   {
+    "say": "For grouped data the individual values are unknown, so each class is represented by its class mark, the mid-point: class mark = (upper class limit + lower class limit)/2. For the class 10 to 25 it is 17.5. The class marks play the part of the x's.",
+    "why": "It is assumed that the observations in a class are centred around its mid-point. Some are a little above and some a little below, and their differences from the mid-point roughly cancel."
+   },
+   {
+    "say": "Direct method: for each class multiply the frequency f by the class mark x, add the products, and divide by the total frequency: mean = Σfx / Σf."
+   },
+   {
+    "say": "Assumed mean method: when the numbers are large, the products fx become tedious. Choose one class mark as the assumed mean a, preferably one near the centre (for the marks table, 47.5 or 62.5). For each class find the deviation d = x − a, multiply it by f, and add the products. Then mean = a + Σfd / Σf.",
+    "why": "Subtracting a from every value lowers the mean by exactly a. So you find the small mean of the deviations and add a back. The answer does not depend on which a you choose."
+   },
+   {
+    "say": "Step-deviation method: if all the deviations have a common factor h (usually the class size), divide them by it: u = (x − a)/h. Then mean = a + h × (Σfu / Σf).",
+    "why": "Dividing every deviation by h divides their mean by h, so you multiply by h at the end to undo it. The u's are tiny whole numbers such as −2, −1, 0, 1, 2."
+   },
+   {
+    "say": "All three methods give the same mean. The assumed mean and step-deviation methods are only simplified forms of the direct method. Choose by the size of the numbers: small values, direct method; large values, one of the other two."
+   }
+  ],
+  "figure": {
+   "widget": "grouped_data",
+   "task": "Raise the frequency of the last class. Which way does the mean move? Can you make the mean fall inside the first class?"
+  },
+  "example": {
+   "title": "Tables 13.3, 13.4 and 13.5 of your textbook: one mean, three methods",
+   "problem": "The marks of 30 students are grouped in classes of width 15. Find the mean by the direct method, the assumed mean method (a = 47.5) and the step-deviation method (h = 15).",
+   "table": {
+    "head": [
+     "Class interval",
+     "f",
+     "Class mark x",
+     "fx",
+     "d = x − 47.5",
+     "fd",
+     "u = d/15",
+     "fu"
+    ],
+    "rows": [
+     [
+      "10 - 25",
+      "2",
+      "17.5",
+      "35.0",
+      "−30",
+      "−60",
+      "−2",
+      "−4"
+     ],
+     [
+      "25 - 40",
+      "3",
+      "32.5",
+      "97.5",
+      "−15",
+      "−45",
+      "−1",
+      "−3"
+     ],
+     [
+      "40 - 55",
+      "7",
+      "47.5",
+      "332.5",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "55 - 70",
+      "6",
+      "62.5",
+      "375.0",
+      "15",
+      "90",
+      "1",
+      "6"
+     ],
+     [
+      "70 - 85",
+      "6",
+      "77.5",
+      "465.0",
+      "30",
+      "180",
+      "2",
+      "12"
+     ],
+     [
+      "85 - 100",
+      "6",
+      "92.5",
+      "555.0",
+      "45",
+      "270",
+      "3",
+      "18"
+     ],
+     [
+      "Total",
+      "30",
+      "",
+      "1860.0",
+      "",
+      "435",
+      "",
+      "29"
+     ]
+    ]
+   },
+   "steps": [
+    "Class marks: (10 + 25)/2 = 17.5, (25 + 40)/2 = 32.5, and so on.",
+    "Direct method: Σfx = 1860 and Σf = 30, so mean = 1860/30 = 62.",
+    "Assumed mean method with a = 47.5: Σfd = −60 − 45 + 0 + 90 + 180 + 270 = 435, so mean = 47.5 + 435/30 = 47.5 + 14.5 = 62.",
+    "Step-deviation method with h = 15: Σfu = −4 − 3 + 0 + 6 + 12 + 18 = 29, so mean = 47.5 + 15 × (29/30) = 47.5 + 14.5 = 62.",
+    "All three methods agree: the mean mark is 62."
+   ]
+  },
+  "more_examples": [
+   {
+    "title": "Why the two shortcut formulas work (the derivations in your textbook)",
+    "problem": "Show that mean = a + (mean of the deviations), and that mean = a + h × (mean of the u's).",
+    "steps": [
+     "Nothing can be done to the f's, but each x can be changed to a smaller number by subtracting a fixed number a from it. Write d = x − a for each class.",
+     "Mean of the deviations = Σfd / Σf = Σf(x − a) / Σf.",
+     "Split the sum: Σf(x − a) / Σf = Σfx/Σf − a × (Σf/Σf) = mean − a.",
+     "So mean of the deviations = mean − a. Since a was subtracted from every x, it has to be added back: mean = a + Σfd / Σf. This is the assumed mean method.",
+     "Now divide each deviation by h: u = (x − a)/h. Mean of the u's = Σfu / Σf = (1/h) × [Σfx/Σf − a × (Σf/Σf)] = (1/h) × (mean − a).",
+     "So h × (mean of the u's) = mean − a, which gives mean = a + h × (Σfu / Σf). This is the step-deviation method."
+    ]
+   },
+   {
+    "ref": "E1",
+    "problem": "The marks obtained by 30 students of Class X in a Mathematics paper of 100 marks are given below. Find the mean of the marks obtained by the students.",
+    "table": {
+     "head": [
+      "Marks obtained (x)",
+      "Number of students (f)",
+      "fx"
+     ],
+     "rows": [
+      [
+       "10",
+       "1",
+       "10"
+      ],
+      [
+       "20",
+       "1",
+       "20"
+      ],
+      [
+       "36",
+       "3",
+       "108"
+      ],
+      [
+       "40",
+       "4",
+       "160"
+      ],
+      [
+       "50",
+       "3",
+       "150"
+      ],
+      [
+       "56",
+       "2",
+       "112"
+      ],
+      [
+       "60",
+       "4",
+       "240"
+      ],
+      [
+       "70",
+       "4",
+       "280"
+      ],
+      [
+       "72",
+       "1",
+       "72"
+      ],
+      [
+       "80",
+       "1",
+       "80"
+      ],
+      [
+       "88",
+       "2",
+       "176"
+      ],
+      [
+       "92",
+       "3",
+       "276"
+      ],
+      [
+       "95",
+       "1",
+       "95"
+      ],
+      [
+       "Total",
+       "30",
+       "1779"
+      ]
+     ]
+    },
+    "steps": [
+     "To find the mean we need the product of each mark x with its frequency f. These are in the fx column.",
+     "Add the frequencies: Σf = 30.",
+     "Add the products: Σfx = 10 + 20 + 108 + 160 + 150 + 112 + 240 + 280 + 72 + 80 + 176 + 276 + 95 = 1779.",
+     "Mean = Σfx / Σf = 1779/30 = 59.3.",
+     "This is the exact mean, because the individual marks are known. Grouping the same data in classes of width 15 gives 62: the difference comes from the mid-point assumption."
+    ]
+   },
+   {
+    "ref": "E2",
+    "problem": "The table gives the percentage distribution of female teachers in the primary schools of rural areas of various states and union territories (U.T.) of India. Find the mean percentage of female teachers by all three methods. (Source given in the textbook: Seventh All India School Education Survey conducted by NCERT.)",
+    "table": {
+     "head": [
+      "Percentage of female teachers",
+      "Number of states/U.T. (f)",
+      "x",
+      "d = x − 50",
+      "u = d/10",
+      "fx",
+      "fd",
+      "fu"
+     ],
+     "rows": [
+      [
+       "15 - 25",
+       "6",
+       "20",
+       "−30",
+       "−3",
+       "120",
+       "−180",
+       "−18"
+      ],
+      [
+       "25 - 35",
+       "11",
+       "30",
+       "−20",
+       "−2",
+       "330",
+       "−220",
+       "−22"
+      ],
+      [
+       "35 - 45",
+       "7",
+       "40",
+       "−10",
+       "−1",
+       "280",
+       "−70",
+       "−7"
+      ],
+      [
+       "45 - 55",
+       "4",
+       "50",
+       "0",
+       "0",
+       "200",
+       "0",
+       "0"
+      ],
+      [
+       "55 - 65",
+       "4",
+       "60",
+       "10",
+       "1",
+       "240",
+       "40",
+       "4"
+      ],
+      [
+       "65 - 75",
+       "2",
+       "70",
+       "20",
+       "2",
+       "140",
+       "40",
+       "4"
+      ],
+      [
+       "75 - 85",
+       "1",
+       "80",
+       "30",
+       "3",
+       "80",
+       "30",
+       "3"
+      ],
+      [
+       "Total",
+       "35",
+       "",
+       "",
+       "",
+       "1390",
+       "−360",
+       "−36"
+      ]
+     ]
+    },
+    "steps": [
+     "Take a = 50 and h = 10. From the table: Σf = 35, Σfx = 1390, Σfd = −360, Σfu = −36.",
+     "Direct method: mean = 1390/35 = 39.71.",
+     "Assumed mean method: mean = 50 + (−360)/35 = 50 − 10.29 = 39.71.",
+     "Step-deviation method: mean = 50 + (−36/35) × 10 = 39.71.",
+     "The mean percentage of female teachers in the primary schools of rural areas is 39.71."
+    ]
+   },
+   {
+    "ref": "E3",
+    "problem": "The distribution shows the number of wickets taken by bowlers in one-day cricket matches. Find the mean number of wickets by choosing a suitable method. What does the mean signify?",
+    "table": {
+     "head": [
+      "Number of wickets",
+      "Number of bowlers (f)",
+      "x",
+      "d = x − 200",
+      "u = d/20",
+      "fu"
+     ],
+     "rows": [
+      [
+       "20 - 60",
+       "7",
+       "40",
+       "−160",
+       "−8",
+       "−56"
+      ],
+      [
+       "60 - 100",
+       "5",
+       "80",
+       "−120",
+       "−6",
+       "−30"
+      ],
+      [
+       "100 - 150",
+       "16",
+       "125",
+       "−75",
+       "−3.75",
+       "−60"
+      ],
+      [
+       "150 - 250",
+       "12",
+       "200",
+       "0",
+       "0",
+       "0"
+      ],
+      [
+       "250 - 350",
+       "2",
+       "300",
+       "100",
+       "5",
+       "10"
+      ],
+      [
+       "350 - 450",
+       "3",
+       "400",
+       "200",
+       "10",
+       "30"
+      ],
+      [
+       "Total",
+       "45",
+       "",
+       "",
+       "",
+       "−106"
+      ]
+     ]
+    },
+    "steps": [
+     "The class sizes are not equal and the class marks are large. The step-deviation method still works with a = 200 and h = 20, a number that divides the deviations conveniently.",
+     "Σfu = −56 − 30 − 60 + 0 + 10 + 30 = −106, and Σf = 45.",
+     "Mean = 200 + 20 × (−106/45) = 200 − 47.11 = 152.89.",
+     "Meaning: on average, each of these 45 bowlers has taken 152.89 wickets in one-day cricket."
+    ]
+   }
+  ],
+  "checks": [
+   {
+    "q": "What is the class mark of the class 40 - 55?",
+    "options": [
+     "15",
+     "47.5",
+     "40",
+     "95"
+    ],
+    "answer": 1,
+    "why": [
+     "15 is the class size, the width of the class.",
+     "Right: (40 + 55)/2 = 47.5.",
+     "40 is the lower limit.",
+     "95 is the sum of the limits. Divide by 2."
+    ]
+   },
+   {
+    "q": "In the assumed mean method, a = 50, Σfd = −120 and Σf = 40. What is the mean?",
+    "options": [
+     "47",
+     "53",
+     "−3",
+     "50"
+    ],
+    "answer": 0,
+    "why": [
+     "Right: mean = a + Σfd/Σf = 50 + (−120/40) = 50 − 3 = 47.",
+     "The sum of the deviations is negative, so the mean is below the assumed mean.",
+     "−3 is the mean of the deviations. The assumed mean has to be added back.",
+     "The mean equals a only when the deviations add up to 0."
+    ]
+   },
+   {
+    "q": "A student finds the mean of the same grouped data twice, once with assumed mean 30 and once with assumed mean 50. What should she expect?",
+    "options": [
+     "Two different means",
+     "The second mean is 20 more",
+     "The same mean both times",
+     "The second mean is 20 less"
+    ],
+    "answer": 2,
+    "why": [
+     "The assumed mean is only a starting point for the arithmetic.",
+     "Raising a by 20 lowers every deviation by 20, and the two effects cancel.",
+     "Right: the value of the mean does not depend on the choice of a. A different a changes the deviations, and the change cancels exactly.",
+     "The two effects cancel, in either direction."
+    ]
+   }
+  ],
+  "mistake": "Using a class limit, or the class size, where the class mark belongs. In mean = Σfx / Σf the x is always the mid-point of the class. A second slip is dropping the sign of a negative deviation: a class below the assumed mean must pull the mean down.",
+  "practice": [
+   {
+    "ref": "X13.1.1",
+    "q": "A survey was conducted by a group of students as a part of their environment awareness programme, in which they collected the following data regarding the number of plants in 20 houses in a locality. Find the mean number of plants per house. Which method did you use for finding the mean, and why?",
+    "table": {
+     "head": [
+      "Number of plants",
+      "Number of houses"
+     ],
+     "rows": [
+      [
+       "0 - 2",
+       "1"
+      ],
+      [
+       "2 - 4",
+       "2"
+      ],
+      [
+       "4 - 6",
+       "1"
+      ],
+      [
+       "6 - 8",
+       "5"
+      ],
+      [
+       "8 - 10",
+       "6"
+      ],
+      [
+       "10 - 12",
+       "2"
+      ],
+      [
+       "12 - 14",
+       "3"
+      ]
+     ]
+    },
+    "answer": "8.1 plants. The direct method, because the values of x and f are small.",
+    "steps": [
+     "Class marks: 1, 3, 5, 7, 9, 11, 13.",
+     "fx: 1, 6, 5, 35, 54, 22, 39. Σfx = 162 and Σf = 20.",
+     "Mean = 162/20 = 8.1 plants per house."
+    ]
+   },
+   {
+    "ref": "X13.1.2",
+    "q": "Consider the following distribution of daily wages of 50 workers of a factory. Find the mean daily wages of the workers of the factory by using an appropriate method.",
+    "table": {
+     "head": [
+      "Daily wages (in ₹)",
+      "Number of workers"
+     ],
+     "rows": [
+      [
+       "500 - 520",
+       "12"
+      ],
+      [
+       "520 - 540",
+       "14"
+      ],
+      [
+       "540 - 560",
+       "8"
+      ],
+      [
+       "560 - 580",
+       "6"
+      ],
+      [
+       "580 - 600",
+       "10"
+      ]
+     ]
+    },
+    "answer": "₹545.20",
+    "steps": [
+     "Class marks: 510, 530, 550, 570, 590. Take a = 550 and h = 20, so u = −2, −1, 0, 1, 2.",
+     "fu: −24, −14, 0, 6, 20. Σfu = −12 and Σf = 50.",
+     "Mean = 550 + 20 × (−12/50) = 550 − 4.8 = ₹545.20."
+    ]
+   },
+   {
+    "ref": "X13.1.3",
+    "q": "The following distribution shows the daily pocket allowance of children of a locality. The mean pocket allowance is ₹18. Find the missing frequency f.",
+    "table": {
+     "head": [
+      "Daily pocket allowance (in ₹)",
+      "Number of children"
+     ],
+     "rows": [
+      [
+       "11 - 13",
+       "7"
+      ],
+      [
+       "13 - 15",
+       "6"
+      ],
+      [
+       "15 - 17",
+       "9"
+      ],
+      [
+       "17 - 19",
+       "13"
+      ],
+      [
+       "19 - 21",
+       "f"
+      ],
+      [
+       "21 - 23",
+       "5"
+      ],
+      [
+       "23 - 25",
+       "4"
+      ]
+     ]
+    },
+    "answer": "f = 20",
+    "steps": [
+     "Class marks: 12, 14, 16, 18, 20, 22, 24.",
+     "Σf = 44 + f. Σfx = 84 + 84 + 144 + 234 + 20f + 110 + 96 = 752 + 20f.",
+     "Mean = 18: (752 + 20f)/(44 + f) = 18, so 752 + 20f = 792 + 18f.",
+     "2f = 40, so f = 20."
+    ]
+   },
+   {
+    "ref": "X13.1.4",
+    "q": "Thirty women were examined in a hospital by a doctor and the number of heartbeats per minute were recorded and summarised as follows. Find the mean heartbeats per minute for these women, choosing a suitable method.",
+    "table": {
+     "head": [
+      "Number of heartbeats per minute",
+      "Number of women"
+     ],
+     "rows": [
+      [
+       "65 - 68",
+       "2"
+      ],
+      [
+       "68 - 71",
+       "4"
+      ],
+      [
+       "71 - 74",
+       "3"
+      ],
+      [
+       "74 - 77",
+       "8"
+      ],
+      [
+       "77 - 80",
+       "7"
+      ],
+      [
+       "80 - 83",
+       "4"
+      ],
+      [
+       "83 - 86",
+       "2"
+      ]
+     ]
+    },
+    "answer": "75.9",
+    "steps": [
+     "Class marks: 66.5, 69.5, 72.5, 75.5, 78.5, 81.5, 84.5. Take a = 75.5 and h = 3, so u = −3, −2, −1, 0, 1, 2, 3.",
+     "fu: −6, −8, −3, 0, 7, 8, 6. Σfu = 4 and Σf = 30.",
+     "Mean = 75.5 + 3 × (4/30) = 75.5 + 0.4 = 75.9 heartbeats per minute."
+    ]
+   },
+   {
+    "ref": "X13.1.5",
+    "q": "In a retail market, fruit vendors were selling mangoes kept in packing boxes. These boxes contained varying numbers of mangoes. The following was the distribution of mangoes according to the number of boxes. Find the mean number of mangoes kept in a packing box. Which method of finding the mean did you choose?",
+    "table": {
+     "head": [
+      "Number of mangoes",
+      "Number of boxes"
+     ],
+     "rows": [
+      [
+       "50 - 52",
+       "15"
+      ],
+      [
+       "53 - 55",
+       "110"
+      ],
+      [
+       "56 - 58",
+       "135"
+      ],
+      [
+       "59 - 61",
+       "115"
+      ],
+      [
+       "62 - 64",
+       "25"
+      ]
+     ]
+    },
+    "answer": "57.19 mangoes. The step-deviation method, because the frequencies are large.",
+    "steps": [
+     "The classes 50-52, 53-55, ... are not continuous, but making them continuous (49.5-52.5, 52.5-55.5, ...) leaves the class marks unchanged: 51, 54, 57, 60, 63. Take a = 57 and h = 3, so u = −2, −1, 0, 1, 2.",
+     "fu: −30, −110, 0, 115, 50. Σfu = 25 and Σf = 400.",
+     "Mean = 57 + 3 × (25/400) = 57 + 0.1875 = 57.19 (to two decimal places)."
+    ]
+   },
+   {
+    "ref": "X13.1.6",
+    "q": "The table below shows the daily expenditure on food of 25 households in a locality. Find the mean daily expenditure on food by a suitable method.",
+    "table": {
+     "head": [
+      "Daily expenditure (in ₹)",
+      "Number of households"
+     ],
+     "rows": [
+      [
+       "100 - 150",
+       "4"
+      ],
+      [
+       "150 - 200",
+       "5"
+      ],
+      [
+       "200 - 250",
+       "12"
+      ],
+      [
+       "250 - 300",
+       "2"
+      ],
+      [
+       "300 - 350",
+       "2"
+      ]
+     ]
+    },
+    "answer": "₹211",
+    "steps": [
+     "Class marks: 125, 175, 225, 275, 325. Take a = 225 and h = 50, so u = −2, −1, 0, 1, 2.",
+     "fu: −8, −5, 0, 2, 4. Σfu = −7 and Σf = 25.",
+     "Mean = 225 + 50 × (−7/25) = 225 − 14 = ₹211."
+    ]
+   },
+   {
+    "ref": "X13.1.7",
+    "q": "To find out the concentration of SO₂ in the air (in parts per million, i.e., ppm), the data was collected for 30 localities in a certain city and is presented below. Find the mean concentration of SO₂ in the air.",
+    "table": {
+     "head": [
+      "Concentration of SO₂ (in ppm)",
+      "Frequency"
+     ],
+     "rows": [
+      [
+       "0.00 - 0.04",
+       "4"
+      ],
+      [
+       "0.04 - 0.08",
+       "9"
+      ],
+      [
+       "0.08 - 0.12",
+       "9"
+      ],
+      [
+       "0.12 - 0.16",
+       "2"
+      ],
+      [
+       "0.16 - 0.20",
+       "4"
+      ],
+      [
+       "0.20 - 0.24",
+       "2"
+      ]
+     ]
+    },
+    "answer": "0.099 ppm",
+    "steps": [
+     "Class marks: 0.02, 0.06, 0.10, 0.14, 0.18, 0.22.",
+     "fx: 0.08, 0.54, 0.90, 0.28, 0.72, 0.44. Σfx = 2.96 and Σf = 30.",
+     "Mean = 2.96/30 = 0.0987, which is 0.099 ppm to three decimal places."
+    ]
+   },
+   {
+    "ref": "X13.1.8",
+    "q": "A class teacher has the following absentee record of 40 students of a class for the whole term. Find the mean number of days a student was absent.",
+    "table": {
+     "head": [
+      "Number of days",
+      "Number of students"
+     ],
+     "rows": [
+      [
+       "0 - 6",
+       "11"
+      ],
+      [
+       "6 - 10",
+       "10"
+      ],
+      [
+       "10 - 14",
+       "7"
+      ],
+      [
+       "14 - 20",
+       "4"
+      ],
+      [
+       "20 - 28",
+       "4"
+      ],
+      [
+       "28 - 38",
+       "3"
+      ],
+      [
+       "38 - 40",
+       "1"
+      ]
+     ]
+    },
+    "answer": "12.48 days",
+    "steps": [
+     "The class sizes are unequal, so use the direct method. Class marks: 3, 8, 12, 17, 24, 33, 39.",
+     "fx: 33, 80, 84, 68, 96, 99, 39. Σfx = 499 and Σf = 40.",
+     "Mean = 499/40 = 12.475, which is 12.48 days to two decimal places."
+    ]
+   },
+   {
+    "ref": "X13.1.9",
+    "q": "The following table gives the literacy rate (in percentage) of 35 cities. Find the mean literacy rate.",
+    "table": {
+     "head": [
+      "Literacy rate (in %)",
+      "Number of cities"
+     ],
+     "rows": [
+      [
+       "45 - 55",
+       "3"
+      ],
+      [
+       "55 - 65",
+       "10"
+      ],
+      [
+       "65 - 75",
+       "11"
+      ],
+      [
+       "75 - 85",
+       "8"
+      ],
+      [
+       "85 - 95",
+       "3"
+      ]
+     ]
+    },
+    "answer": "69.43%",
+    "steps": [
+     "Class marks: 50, 60, 70, 80, 90. Take a = 70 and h = 10, so u = −2, −1, 0, 1, 2.",
+     "fu: −6, −10, 0, 8, 6. Σfu = −2 and Σf = 35.",
+     "Mean = 70 + 10 × (−2/35) = 70 − 0.57 = 69.43%."
+    ]
+   }
+  ],
+  "notes": [
+   {
+    "title": "How the chapter opens",
+    "text": "Class IX covered classifying data into ungrouped and grouped frequency distributions, drawing bar graphs, histograms and frequency polygons, and finding three measures of central tendency for ungrouped data: mean, median and mode. This chapter extends the three measures to grouped data. The introduction also mentions cumulative frequency, the cumulative frequency distribution, and cumulative frequency curves called ogives. Cumulative frequency is taught with the median; this edition of the chapter has no section on drawing ogives."
+   },
+   {
+    "title": "Why data is grouped, and a convention for class limits",
+    "text": "In most real-life situations the data is so large that it has to be condensed into groups before it can be studied, so a way of finding the mean of grouped data is needed. When ungrouped marks are put into classes such as 10-25, 25-40, 40-55, a value equal to an upper class limit is counted in the next class. The 4 students with exactly 40 marks go into 40-55, not 25-40."
+   },
+   {
+    "title": "Why the grouped mean differs from the exact mean",
+    "text": "For the same 30 students the textbook gets 59.3 from the individual marks and 62 from the grouped table. Both use the same formula. The difference is caused by the mid-point assumption: 59.3 is the exact mean and 62 is an approximate mean."
+   },
+   {
+    "title": "Activity 1",
+    "text": "Using the grouped marks table, find the mean by taking each class mark in turn (17.5, 32.5 and so on) as the assumed mean a. You will find that the mean is 62 every time. The value of the mean does not depend on the choice of a."
+   },
+   {
+    "title": "What the textbook notes about the three methods",
+    "text": "The step-deviation method is convenient when all the deviations have a common factor. The mean obtained by all three methods is the same. The assumed mean and step-deviation methods are simplified forms of the direct method. The formula mean = a + h × (mean of the u's) still holds for any non-zero numbers a and h, as long as u = (x − a)/h."
+   },
+   {
+    "title": "Remark: which method to choose",
+    "text": "The result is the same by all three methods, so the choice depends on the numbers. If the x's and f's are small, the direct method is appropriate. If they are large, use the assumed mean or step-deviation method. If the class sizes are unequal and the x's are large, the step-deviation method can still be used by taking h to be a suitable divisor of all the deviations."
+   },
+   {
+    "title": "Activity 2",
+    "text": "Divide the class into three groups. One group collects the marks of all the students of the class in the latest Mathematics examination and forms a grouped frequency distribution. The second collects the daily maximum temperatures of your city for 30 days and presents them as a grouped frequency table. The third measures the heights of all the students (in cm) and forms a grouped frequency distribution. Each group then finds the mean by whichever method it finds appropriate."
+   }
+  ],
+  "what_if": [
+   {
+    "q": "What if every student in a class interval actually scored right at the top of it?",
+    "think": "Then the mid-point would understate them all and the grouped mean would be too low. The method relies on values being spread fairly evenly within each class. It works well when classes are narrow and the data are many, and less well when classes are wide."
+   },
+   {
+    "q": "One class has a very large value compared with the rest. What does it do to the mean?",
+    "think": "It drags the mean towards itself, because the mean uses every observation. A few extreme values can make the mean a poor picture of the 'typical' value. The chapter returns to this when it compares mean, median and mode."
+   },
+   {
+    "q": "Why is the mean sometimes described as a balance point?",
+    "think": "Imagine the frequencies as weights placed on a ruler at their class marks. The ruler balances exactly at the mean. Deviations below the mean and deviations above it cancel, which is why Σf(x − mean) is always 0."
+   }
+  ],
+  "your_question": "Write one question about averages of grouped data that you would like answered."
+ },
+ {
+  "concept_id": "MATH-C10CH13-002",
+  "version": 1,
+  "status": "draft",
+  "source": {
+   "span": "the median is a measure of central tendency which gives the value of the middle-most observation in the data.",
+   "where": "NCERT Mathematics, Class X, Chapter 13 Statistics, Section 13.4",
+   "file": "jemh113"
+  },
+  "covers": [
+   "S13.4",
+   "S13.5",
+   "R4",
+   "R5",
+   "N1"
+  ],
+  "imagine": "Fifty-three students line up in order of their marks, lowest at one end and highest at the other. You walk along the line to the student standing exactly in the middle: as many classmates on one side as on the other. That student's mark splits the class into a lower half and an upper half. Now suppose you never saw the line, only a table saying how many students scored 0 to 10, 10 to 20, and so on.",
+  "predict": {
+   "q": "53 students are grouped by marks. Counting up from the lowest class, the running total reaches 22 students by the end of the class 50-60, and 29 by the end of the class 60-70. In which class is the middle student?",
+   "options": [
+    "60 - 70",
+    "50 - 60",
+    "70 - 80",
+    "It cannot be known from a grouped table"
+   ],
+   "answer": 0,
+   "reveal": "In 60 - 70. Half of 53 is 26.5. By the end of 50-60 only 22 students have been counted, which is not yet half. By the end of 60-70 the count is 29, which has passed 26.5. So the middle of the data falls somewhere inside 60-70. That class is called the median class, and a formula then pins the median down inside it: here 66.4."
+  },
+  "explain": [
+   {
+    "say": "The median is the value of the middle-most observation when the data are arranged in order. For n ungrouped observations: if n is odd it is the ((n + 1)/2)th observation, and if n is even it is the average of the (n/2)th and the (n/2 + 1)th observations."
+   },
+   {
+    "say": "To locate the middle you need running totals. The cumulative frequency of a class is the frequency obtained by adding the frequencies of all the classes up to and including it. It tells you how many observations are less than the upper limit of that class.",
+    "why": "If 5 students scored 0-10 and 3 scored 10-20, then 5 + 3 = 8 students scored less than 20. That 8 is the cumulative frequency of the class 10-20."
+   },
+   {
+    "say": "A table of 'less than 10, less than 20, ...' with these running totals is a cumulative frequency distribution of the less than type. Counting down from the top instead, 'more than or equal to 0, more than or equal to 10, ...', gives the more than type."
+   },
+   {
+    "say": "For grouped data, find n/2 and locate the class whose cumulative frequency is greater than (and nearest to) n/2. This is the median class.",
+    "why": "The cumulative frequency just before this class is still below n/2, and by the end of this class it has passed n/2. So the half-way point of the data lies inside it."
+   },
+   {
+    "say": "Median = l + [(n/2 − cf)/f] × h. Here l is the lower limit of the median class, n the number of observations, cf the cumulative frequency of the class before the median class, f the frequency of the median class and h the class size.",
+    "why": "You enter the median class having already counted cf observations and needing n/2 − cf more. The class holds f observations spread over a width h. Assuming they are spread evenly, you must go the fraction (n/2 − cf)/f of the way across."
+   },
+   {
+    "say": "For the 53 students: n/2 = 26.5, median class 60-70, l = 60, cf = 22, f = 7, h = 10. Median = 60 + [(26.5 − 22)/7] × 10 = 60 + 45/7 = 66.4. About half the students scored less than 66.4 and the other half more."
+   },
+   {
+    "say": "The formula needs continuous classes. If the classes are written 118-126, 127-135, ..., change them to 117.5-126.5, 126.5-135.5, ... before applying it. The same care is needed for the mode."
+   },
+   {
+    "say": "Which measure to use? The mean uses every observation and allows comparisons, but extreme values distort it. The median is better when a 'typical' value is wanted and extremes may be present, as with wages. The mode is the choice when the most frequent or most popular item is wanted."
+   }
+  ],
+  "figure": {
+   "widget": "grouped_data",
+   "task": "Find the class where the running total first reaches n/2. Then raise the frequency of the first class and watch the median move."
+  },
+  "example": {
+   "ref": "E7",
+   "problem": "A survey regarding the heights (in cm) of 51 girls of Class X of a school was conducted and the following data was obtained. Find the median height.",
+   "table": {
+    "head": [
+     "Height (in cm)",
+     "Number of girls"
+    ],
+    "rows": [
+     [
+      "Less than 140",
+      "4"
+     ],
+     [
+      "Less than 145",
+      "11"
+     ],
+     [
+      "Less than 150",
+      "29"
+     ],
+     [
+      "Less than 155",
+      "40"
+     ],
+     [
+      "Less than 160",
+      "46"
+     ],
+     [
+      "Less than 165",
+      "51"
+     ]
+    ]
+   },
+   "steps": [
+    "The table is a 'less than' cumulative distribution, so 140, 145, ..., 165 are upper limits of the classes: below 140, 140-145, 145-150, 150-155, 155-160, 160-165.",
+    "Recover the frequencies by subtracting: 4, then 11 − 4 = 7, 29 − 11 = 18, 40 − 29 = 11, 46 − 40 = 6, 51 − 46 = 5.",
+    "n = 51, so n/2 = 25.5. The cumulative frequency first exceeds 25.5 in the class 145-150 (cumulative frequency 29). This is the median class.",
+    "l = 145, cf = 11 (cumulative frequency of the class before), f = 18, h = 5.",
+    "Median = 145 + [(25.5 − 11)/18] × 5 = 145 + 72.5/18 = 149.03.",
+    "The median height is 149.03 cm: about half the girls are shorter than this and half are taller."
+   ]
+  },
+  "more_examples": [
+   {
+    "title": "Tables 13.9 to 13.11 of your textbook: median of ungrouped data with frequencies",
+    "problem": "The marks, out of 50, obtained by 100 students in a test are: 20 (6 students), 29 (28), 28 (24), 33 (15), 42 (2), 38 (4), 43 (1), 25 (20). Find the median.",
+    "table": {
+     "head": [
+      "Marks obtained",
+      "Number of students",
+      "Cumulative frequency"
+     ],
+     "rows": [
+      [
+       "20",
+       "6",
+       "6"
+      ],
+      [
+       "25",
+       "20",
+       "26"
+      ],
+      [
+       "28",
+       "24",
+       "50"
+      ],
+      [
+       "29",
+       "28",
+       "78"
+      ],
+      [
+       "33",
+       "15",
+       "93"
+      ],
+      [
+       "38",
+       "4",
+       "97"
+      ],
+      [
+       "42",
+       "2",
+       "99"
+      ],
+      [
+       "43",
+       "1",
+       "100"
+      ]
+     ]
+    },
+    "steps": [
+     "First arrange the marks in ascending order (as in the table) and add up the frequencies as you go: 6, 6 + 20 = 26, 26 + 24 = 50, 50 + 28 = 78, and so on. This running total is the cumulative frequency.",
+     "n = 100 is even, so the median is the average of the 50th and 51st observations.",
+     "Up to the mark 28 there are exactly 50 students, so the 50th observation is 28. The 51st falls among the students who scored 29.",
+     "Median = (28 + 29)/2 = 28.5.",
+     "About 50% of the students obtained less than 28.5 marks and the other 50% obtained more."
+    ]
+   },
+   {
+    "title": "Tables 13.12 to 13.15 of your textbook: the two cumulative tables and the median of 53 students",
+    "problem": "Marks out of 100 obtained by 53 students are grouped as shown. Form the cumulative frequency distributions of the less than type and the more than type, and find the median.",
+    "table": {
+     "head": [
+      "Marks",
+      "Number of students (f)",
+      "Less than upper limit (cf)",
+      "More than or equal to lower limit"
+     ],
+     "rows": [
+      [
+       "0 - 10",
+       "5",
+       "5",
+       "53"
+      ],
+      [
+       "10 - 20",
+       "3",
+       "8",
+       "48"
+      ],
+      [
+       "20 - 30",
+       "4",
+       "12",
+       "45"
+      ],
+      [
+       "30 - 40",
+       "3",
+       "15",
+       "41"
+      ],
+      [
+       "40 - 50",
+       "3",
+       "18",
+       "38"
+      ],
+      [
+       "50 - 60",
+       "4",
+       "22",
+       "35"
+      ],
+      [
+       "60 - 70",
+       "7",
+       "29",
+       "31"
+      ],
+      [
+       "70 - 80",
+       "9",
+       "38",
+       "24"
+      ],
+      [
+       "80 - 90",
+       "7",
+       "45",
+       "15"
+      ],
+      [
+       "90 - 100",
+       "8",
+       "53",
+       "8"
+      ]
+     ]
+    },
+    "steps": [
+     "Less than type: 5 students scored less than 10; 5 + 3 = 8 scored less than 20; 8 + 4 = 12 less than 30; and so on up to 53 less than 100. The numbers 10, 20, ..., 100 are the upper limits of the classes.",
+     "More than type: all 53 scored 0 or more; 53 − 5 = 48 scored 10 or more; 48 − 3 = 45 scored 20 or more; and so on down to 8 who scored 90 or more. The numbers 0, 10, ..., 90 are the lower limits.",
+     "Either cumulative distribution can be used to find the median. Take the less than type. n = 53 and n/2 = 26.5. The middle observation is some value inside a class, so first find the class whose cumulative frequency is greater than and nearest to 26.5: it is 60 - 70 (cumulative frequency 29). This is the median class.",
+     "l = 60, cf = 22, f = 7, h = 10.",
+     "Median = 60 + [(26.5 − 22)/7] × 10 = 60 + 45/7 = 66.4.",
+     "About half the students scored less than 66.4 marks and the other half scored more."
+    ]
+   },
+   {
+    "ref": "E8",
+    "problem": "The median of the following data is 525. Find the values of x and y, if the total frequency is 100.",
+    "table": {
+     "head": [
+      "Class interval",
+      "Frequency",
+      "Cumulative frequency"
+     ],
+     "rows": [
+      [
+       "0 - 100",
+       "2",
+       "2"
+      ],
+      [
+       "100 - 200",
+       "5",
+       "7"
+      ],
+      [
+       "200 - 300",
+       "x",
+       "7 + x"
+      ],
+      [
+       "300 - 400",
+       "12",
+       "19 + x"
+      ],
+      [
+       "400 - 500",
+       "17",
+       "36 + x"
+      ],
+      [
+       "500 - 600",
+       "20",
+       "56 + x"
+      ],
+      [
+       "600 - 700",
+       "y",
+       "56 + x + y"
+      ],
+      [
+       "700 - 800",
+       "9",
+       "65 + x + y"
+      ],
+      [
+       "800 - 900",
+       "7",
+       "72 + x + y"
+      ],
+      [
+       "900 - 1000",
+       "4",
+       "76 + x + y"
+      ]
+     ]
+    },
+    "steps": [
+     "The total frequency is 100: 76 + x + y = 100, so x + y = 24.",
+     "The median 525 lies in the class 500 - 600, so that is the median class: l = 500, f = 20, cf = 36 + x, h = 100, and n/2 = 50.",
+     "525 = 500 + [(50 − 36 − x)/20] × 100.",
+     "25 = (14 − x) × 5 = 70 − 5x, so 5x = 45 and x = 9.",
+     "From x + y = 24: y = 15."
+    ]
+   }
+  ],
+  "checks": [
+   {
+    "q": "For a grouped distribution, n = 60, the median class is 20-30 with frequency 20, and the cumulative frequency of the class before it is 13. What is the median?",
+    "options": [
+     "21.5",
+     "25",
+     "26.5",
+     "28.5"
+    ],
+    "answer": 3,
+    "why": [
+     "That divides by h instead of multiplying: (17/20) × 10 is 8.5, not 1.5.",
+     "25 is the mid-point of the class. The median need not be at the mid-point.",
+     "Check n/2 − cf: 30 − 13 = 17, and 17/20 of the width 10 is 8.5.",
+     "Right: median = 20 + [(30 − 13)/20] × 10 = 20 + 8.5 = 28.5."
+    ]
+   },
+   {
+    "q": "The classes 0-10, 10-20, 20-30 have frequencies 5, 3, 4. What is the cumulative frequency of the class 20-30?",
+    "options": [
+     "4",
+     "12",
+     "7",
+     "8"
+    ],
+    "answer": 1,
+    "why": [
+     "4 is the frequency of that class alone.",
+     "Right: 5 + 3 + 4 = 12 observations are less than 30.",
+     "7 adds only the last two classes. A cumulative frequency starts from the first class.",
+     "8 is the cumulative frequency of the class 10-20."
+    ]
+   },
+   {
+    "q": "A country wants one number to describe the 'typical' wage, knowing that a few people earn enormously more than everyone else. Which measure suits best?",
+    "options": [
+     "Mean",
+     "Mode",
+     "Median",
+     "The largest wage"
+    ],
+    "answer": 2,
+    "why": [
+     "The few enormous wages would pull the mean far above what most people earn.",
+     "The mode gives the most common wage, which may sit near the bottom and miss the spread of the rest.",
+     "Right: the median is not affected by how extreme the top values are. Half earn less and half earn more.",
+     "The largest wage describes one person, not the typical one."
+    ]
+   }
+  ],
+  "mistake": "Using the cumulative frequency of the median class itself as cf. In the formula, cf is the cumulative frequency of the class just before the median class, and f is the plain frequency of the median class. Also remember that it is n/2 you look for, not (n + 1)/2, when the data are grouped.",
+  "practice": [
+   {
+    "ref": "X13.3.1",
+    "q": "The following frequency distribution gives the monthly consumption of electricity of 68 consumers of a locality. Find the median, mean and mode of the data and compare them.",
+    "table": {
+     "head": [
+      "Monthly consumption (in units)",
+      "Number of consumers",
+      "Cumulative frequency"
+     ],
+     "rows": [
+      [
+       "65 - 85",
+       "4",
+       "4"
+      ],
+      [
+       "85 - 105",
+       "5",
+       "9"
+      ],
+      [
+       "105 - 125",
+       "13",
+       "22"
+      ],
+      [
+       "125 - 145",
+       "20",
+       "42"
+      ],
+      [
+       "145 - 165",
+       "14",
+       "56"
+      ],
+      [
+       "165 - 185",
+       "8",
+       "64"
+      ],
+      [
+       "185 - 205",
+       "4",
+       "68"
+      ]
+     ]
+    },
+    "answer": "Median = 137 units, mean = 137.05 units, mode = 135.76 units. The three measures are approximately the same in this case.",
+    "steps": [
+     "Median: n/2 = 34. The median class is 125 - 145 (cumulative frequency 42): l = 125, cf = 22, f = 20, h = 20. Median = 125 + [(34 − 22)/20] × 20 = 137 units.",
+     "Mean: class marks 75, 95, 115, 135, 155, 175, 195. With a = 135 and h = 20, u = −3, −2, −1, 0, 1, 2, 3 and fu = −12, −10, −13, 0, 14, 16, 12, so Σfu = 7. Mean = 135 + 20 × (7/68) = 137.058..., which the textbook gives as 137.05 units.",
+     "Mode: the modal class is 125 - 145: f₁ = 20, f₀ = 13, f₂ = 14. Mode = 125 + [(20 − 13)/(40 − 13 − 14)] × 20 = 125 + 140/13 = 135.769..., which the textbook gives as 135.76 units."
+    ]
+   },
+   {
+    "ref": "X13.3.2",
+    "q": "If the median of the distribution given below is 28.5, find the values of x and y.",
+    "table": {
+     "head": [
+      "Class interval",
+      "Frequency"
+     ],
+     "rows": [
+      [
+       "0 - 10",
+       "5"
+      ],
+      [
+       "10 - 20",
+       "x"
+      ],
+      [
+       "20 - 30",
+       "20"
+      ],
+      [
+       "30 - 40",
+       "15"
+      ],
+      [
+       "40 - 50",
+       "y"
+      ],
+      [
+       "50 - 60",
+       "5"
+      ],
+      [
+       "Total",
+       "60"
+      ]
+     ]
+    },
+    "answer": "x = 8, y = 7",
+    "steps": [
+     "Total: 45 + x + y = 60, so x + y = 15.",
+     "The median 28.5 lies in 20 - 30: l = 20, f = 20, cf = 5 + x, h = 10 and n/2 = 30.",
+     "28.5 = 20 + [(30 − 5 − x)/20] × 10, so 8.5 = (25 − x)/2 and 25 − x = 17.",
+     "x = 8, and then y = 15 − 8 = 7."
+    ]
+   },
+   {
+    "ref": "X13.3.3",
+    "q": "A life insurance agent found the following data for distribution of ages of 100 policy holders. Calculate the median age, if policies are given only to persons having age 18 years onwards but less than 60 years.",
+    "table": {
+     "head": [
+      "Age (in years)",
+      "Number of policy holders"
+     ],
+     "rows": [
+      [
+       "Below 20",
+       "2"
+      ],
+      [
+       "Below 25",
+       "6"
+      ],
+      [
+       "Below 30",
+       "24"
+      ],
+      [
+       "Below 35",
+       "45"
+      ],
+      [
+       "Below 40",
+       "78"
+      ],
+      [
+       "Below 45",
+       "89"
+      ],
+      [
+       "Below 50",
+       "92"
+      ],
+      [
+       "Below 55",
+       "98"
+      ],
+      [
+       "Below 60",
+       "100"
+      ]
+     ]
+    },
+    "answer": "35.76 years",
+    "steps": [
+     "The table gives cumulative frequencies. The class frequencies are: below 20: 2, 20-25: 4, 25-30: 18, 30-35: 21, 35-40: 33, 40-45: 11, 45-50: 3, 50-55: 6, 55-60: 2.",
+     "n = 100, so n/2 = 50. The cumulative frequency first exceeds 50 at 'below 40' (78), so the median class is 35 - 40.",
+     "l = 35, cf = 45, f = 33, h = 5.",
+     "Median = 35 + [(50 − 45)/33] × 5 = 35 + 25/33 = 35.76 years."
+    ]
+   },
+   {
+    "ref": "X13.3.4",
+    "q": "The lengths of 40 leaves of a plant are measured correct to the nearest millimetre, and the data obtained is represented in the following table. Find the median length of the leaves. (Hint: the data needs to be converted to continuous classes for finding the median, since the formula assumes continuous classes. The classes then change to 117.5 - 126.5, 126.5 - 135.5, ..., 171.5 - 180.5.)",
+    "table": {
+     "head": [
+      "Length (in mm)",
+      "Number of leaves"
+     ],
+     "rows": [
+      [
+       "118 - 126",
+       "3"
+      ],
+      [
+       "127 - 135",
+       "5"
+      ],
+      [
+       "136 - 144",
+       "9"
+      ],
+      [
+       "145 - 153",
+       "12"
+      ],
+      [
+       "154 - 162",
+       "5"
+      ],
+      [
+       "163 - 171",
+       "4"
+      ],
+      [
+       "172 - 180",
+       "2"
+      ]
+     ]
+    },
+    "answer": "146.75 mm",
+    "steps": [
+     "Make the classes continuous as the hint says: 117.5-126.5, 126.5-135.5, 135.5-144.5, 144.5-153.5, 153.5-162.5, 162.5-171.5, 171.5-180.5. The frequencies stay 3, 5, 9, 12, 5, 4, 2.",
+     "Cumulative frequencies: 3, 8, 17, 29, 34, 38, 40. n/2 = 20, so the median class is 144.5 - 153.5.",
+     "l = 144.5, cf = 17, f = 12, h = 9.",
+     "Median = 144.5 + [(20 − 17)/12] × 9 = 144.5 + 2.25 = 146.75 mm."
+    ]
+   },
+   {
+    "ref": "X13.3.5",
+    "q": "The following table gives the distribution of the life time of 400 neon lamps. Find the median life time of a lamp.",
+    "table": {
+     "head": [
+      "Life time (in hours)",
+      "Number of lamps"
+     ],
+     "rows": [
+      [
+       "1500 - 2000",
+       "14"
+      ],
+      [
+       "2000 - 2500",
+       "56"
+      ],
+      [
+       "2500 - 3000",
+       "60"
+      ],
+      [
+       "3000 - 3500",
+       "86"
+      ],
+      [
+       "3500 - 4000",
+       "74"
+      ],
+      [
+       "4000 - 4500",
+       "62"
+      ],
+      [
+       "4500 - 5000",
+       "48"
+      ]
+     ]
+    },
+    "answer": "3406.98 hours",
+    "steps": [
+     "Cumulative frequencies: 14, 70, 130, 216, 290, 352, 400. n/2 = 200, so the median class is 3000 - 3500.",
+     "l = 3000, cf = 130, f = 86, h = 500.",
+     "Median = 3000 + [(200 − 130)/86] × 500 = 3000 + 406.98 = 3406.98 hours."
+    ]
+   },
+   {
+    "ref": "X13.3.6",
+    "q": "100 surnames were randomly picked up from a local telephone directory and the frequency distribution of the number of letters of the English alphabet in the surnames was obtained as follows. Determine the median number of letters in the surnames. Find the mean number of letters in the surnames. Also, find the modal size of the surnames.",
+    "table": {
+     "head": [
+      "Number of letters",
+      "Number of surnames"
+     ],
+     "rows": [
+      [
+       "1 - 4",
+       "6"
+      ],
+      [
+       "4 - 7",
+       "30"
+      ],
+      [
+       "7 - 10",
+       "40"
+      ],
+      [
+       "10 - 13",
+       "16"
+      ],
+      [
+       "13 - 16",
+       "4"
+      ],
+      [
+       "16 - 19",
+       "4"
+      ]
+     ]
+    },
+    "answer": "Median = 8.05, mean = 8.32, modal size = 7.88",
+    "steps": [
+     "Median: cumulative frequencies 6, 36, 76, 92, 96, 100. n/2 = 50, so the median class is 7 - 10: l = 7, cf = 36, f = 40, h = 3. Median = 7 + [(50 − 36)/40] × 3 = 7 + 1.05 = 8.05.",
+     "Mean: class marks 2.5, 5.5, 8.5, 11.5, 14.5, 17.5. Σfx = 15 + 165 + 340 + 184 + 58 + 70 = 832, so mean = 832/100 = 8.32.",
+     "Mode: the modal class is 7 - 10: f₁ = 40, f₀ = 30, f₂ = 16. Mode = 7 + [(40 − 30)/(80 − 30 − 16)] × 3 = 7 + 30/34 = 7.88."
+    ]
+   },
+   {
+    "ref": "X13.3.7",
+    "q": "The distribution below gives the weights of 30 students of a class. Find the median weight of the students.",
+    "table": {
+     "head": [
+      "Weight (in kg)",
+      "Number of students"
+     ],
+     "rows": [
+      [
+       "40 - 45",
+       "2"
+      ],
+      [
+       "45 - 50",
+       "3"
+      ],
+      [
+       "50 - 55",
+       "8"
+      ],
+      [
+       "55 - 60",
+       "6"
+      ],
+      [
+       "60 - 65",
+       "6"
+      ],
+      [
+       "65 - 70",
+       "3"
+      ],
+      [
+       "70 - 75",
+       "2"
+      ]
+     ]
+    },
+    "answer": "56.67 kg",
+    "steps": [
+     "Cumulative frequencies: 2, 5, 13, 19, 25, 28, 30. n/2 = 15, so the median class is 55 - 60.",
+     "l = 55, cf = 13, f = 6, h = 5.",
+     "Median = 55 + [(15 − 13)/6] × 5 = 55 + 1.67 = 56.67 kg."
+    ]
+   }
+  ],
+  "notes": [
+   {
+    "title": "Remark: the cumulative frequency table",
+    "text": "In the table of marks, frequencies and cumulative frequencies, the part made up of the first column (marks) and the third column (cumulative frequency) is known as the cumulative frequency table. The median 28.5 found from it says that about 50% of the students obtained less than 28.5 marks and another 50% obtained more than 28.5."
+   },
+   {
+    "title": "Which measure for which need",
+    "text": "The mean is the most frequently used measure of central tendency because it takes all the observations into account and lies between the largest and smallest values. It also lets us compare distributions, for example the average results of different schools in an examination, to conclude which school performed better. But extreme values affect it. When the class frequencies are more or less the same, the mean represents the data well; if one class has frequency 2 and five others have 20, 25, 20, 21 and 18, the mean will not reflect how the data behave. Where individual observations are not important and a 'typical' observation is wanted, such as the typical productivity rate of workers or the average wage in a country, the median is more appropriate, because extreme values may be present. Where the most frequent value or most popular item is wanted, such as the most popular television programme being watched, the consumer item in greatest demand or the colour of vehicle used by most people, the mode is the best choice."
+   },
+   {
+    "title": "Remarks: a link between the three, and a limit",
+    "text": "1. There is an empirical relationship between the three measures of central tendency: 3 Median = Mode + 2 Mean. 2. The median of grouped data with unequal class sizes can also be calculated, but the textbook does not discuss it."
+   },
+   {
+    "title": "A note to the reader",
+    "text": "Before applying the formulas for the mode and the median of grouped data, make sure the class intervals are continuous. The same condition applies to the construction of an ogive. In the case of ogives, the scale need not be the same on both axes."
+   },
+   {
+    "title": "Chapter summary",
+    "text": "The chapter lists four points. 1. The mean of grouped data can be found by (i) the direct method, mean = Σfx/Σf; (ii) the assumed mean method, mean = a + Σfd/Σf; (iii) the step-deviation method, mean = a + (Σfu/Σf) × h; all with the assumption that the frequency of a class is centred at its mid-point, called its class mark. 2. The mode of grouped data is l + [(f₁ − f₀)/(2f₁ − f₀ − f₂)] × h. 3. The cumulative frequency of a class is the frequency obtained by adding the frequencies of all the classes preceding the given class (together with its own). 4. The median of grouped data is l + [(n/2 − cf)/f] × h."
+   }
+  ],
+  "what_if": [
+   {
+    "q": "Check the empirical relationship 3 Median = Mode + 2 Mean on the electricity data of Exercise 13.3: median 137, mean 137.05, mode 135.76. Does it hold exactly?",
+    "think": "3 × 137 = 411, and 135.76 + 2 × 137.05 = 409.86. Close, but not equal. 'Empirical' means it was noticed in practice, for data that are not too lopsided. It is a rule of thumb, not a theorem."
+   },
+   {
+    "q": "If the richest person in a town suddenly becomes ten times richer, what happens to the town's mean income and to its median income?",
+    "think": "The mean rises, perhaps a lot. The median does not move at all: the person in the middle of the line is still the same person. This is why wages and house prices are usually reported as medians."
+   },
+   {
+    "q": "Why does the median formula use n/2 and not (n + 1)/2, as for ungrouped data?",
+    "think": "With grouped data the individual observations are imagined as spread smoothly across each class, like a continuous band. The median is the point that has half the total frequency on each side, and half the total frequency is n/2."
+   }
+  ],
+  "your_question": "Write one question about the middle value of a set of data that you would like answered."
+ },
+ {
+  "concept_id": "MATH-C10CH13-003",
+  "version": 1,
+  "status": "draft",
+  "source": {
+   "span": "Here, we can only locate a class with the maximum frequency, called the modal class.",
+   "where": "NCERT Mathematics, Class X, Chapter 13 Statistics, Section 13.3",
+   "file": "jemh113"
+  },
+  "covers": [
+   "S13.3",
+   "R2",
+   "R3",
+   "A3"
+  ],
+  "imagine": "A shoe shop owner is deciding which size to order most of for the new season. The average size of all the shoes sold last year works out to 7.3. No customer has ever asked for size 7.3. What the owner really wants to know is which size walks out of the door most often.",
+  "predict": {
+   "q": "Sales are recorded only in groups, and the group '3 to 5' has the highest frequency, 8. The group before it has 7 and the group after it has 2. Where inside '3 to 5' would you expect the most popular value to lie?",
+   "options": [
+    "Nearer to 3, the side of the bigger neighbour",
+    "Exactly in the middle, at 4",
+    "Nearer to 5, the side of the smaller neighbour",
+    "It could be anywhere"
+   ],
+   "answer": 0,
+   "reveal": "Nearer to 3. The neighbouring class on the lower side is almost as crowded (7), while the one on the upper side is nearly empty (2). The peak is being pulled towards the crowded side. The formula for the mode of grouped data does exactly this: it starts at the lower limit of the fullest class and moves in by a fraction that depends on the two neighbours. Here it gives 3.286."
+  },
+  "explain": [
+   {
+    "say": "The mode is the value that occurs most often: the observation with the maximum frequency. For ungrouped data you simply count. If a bowler's wickets in 10 matches are 2, 6, 4, 5, 0, 2, 1, 3, 2, 3, the value 2 occurs three times, more than any other, so the mode is 2."
+   },
+   {
+    "say": "If more than one value has the same maximum frequency, the data is called multimodal. Grouped data can be multimodal too, but the textbook keeps to problems with a single mode."
+   },
+   {
+    "say": "In a grouped frequency distribution the individual values are not visible, so the mode cannot be read off. You can only locate the class with the maximum frequency. It is called the modal class, and the mode is a value inside it."
+   },
+   {
+    "say": "Mode = l + [(f₁ − f₀)/(2f₁ − f₀ − f₂)] × h. Here l is the lower limit of the modal class, h is the class size (all classes equal), f₁ is the frequency of the modal class, f₀ the frequency of the class before it and f₂ the frequency of the class after it.",
+    "why": "f₁ − f₀ measures how much the modal class towers over its lower neighbour, and f₁ − f₂ how much over its upper neighbour. The denominator is the sum of these two differences. The mode divides the class width in the ratio of the two differences, so it sits closer to the neighbour with the higher frequency."
+   },
+   {
+    "say": "Example: classes 1-3, 3-5, 5-7, 7-9, 9-11 with frequencies 7, 8, 2, 2, 1. The modal class is 3-5, so l = 3, h = 2, f₁ = 8, f₀ = 7, f₂ = 2. Mode = 3 + [(8 − 7)/(16 − 7 − 2)] × 2 = 3 + 2/7 = 3.286."
+   },
+   {
+    "say": "Mean and mode answer different questions. The mean is the average of all the observations. The mode is the value around which most observations crowd. Which one you want depends on the situation.",
+    "why": "For the textbook's 30 students the mean mark is 62 but the mode is 52: on average a student scored 62, while the largest number of students scored around 52."
+   }
+  ],
+  "figure": {
+   "widget": "grouped_data",
+   "task": "Make a different class the tallest and watch the mode move. Then raise one neighbour of the tallest class: which way does the mode shift?"
+  },
+  "example": {
+   "ref": "E5",
+   "problem": "A survey conducted on 20 households in a locality by a group of students resulted in the following frequency table for the number of family members in a household. Find the mode of this data.",
+   "table": {
+    "head": [
+     "Family size",
+     "Number of families"
+    ],
+    "rows": [
+     [
+      "1 - 3",
+      "7"
+     ],
+     [
+      "3 - 5",
+      "8"
+     ],
+     [
+      "5 - 7",
+      "2"
+     ],
+     [
+      "7 - 9",
+      "2"
+     ],
+     [
+      "9 - 11",
+      "1"
+     ]
+    ]
+   },
+   "steps": [
+    "The maximum class frequency is 8, and it belongs to the class 3 - 5. So the modal class is 3 - 5.",
+    "Lower limit l = 3 and class size h = 2.",
+    "f₁ = 8 (modal class), f₀ = 7 (class before it), f₂ = 2 (class after it).",
+    "Mode = l + [(f₁ − f₀)/(2f₁ − f₀ − f₂)] × h = 3 + [(8 − 7)/(2 × 8 − 7 − 2)] × 2.",
+    "= 3 + 2/7 = 3.286.",
+    "The mode of the data is 3.286."
+   ]
+  },
+  "more_examples": [
+   {
+    "ref": "E4",
+    "problem": "The wickets taken by a bowler in 10 cricket matches are as follows: 2, 6, 4, 5, 0, 2, 1, 3, 2, 3. Find the mode of the data.",
+    "table": {
+     "head": [
+      "Number of wickets",
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6"
+     ],
+     "rows": [
+      [
+       "Number of matches",
+       "1",
+       "1",
+       "3",
+       "2",
+       "1",
+       "1",
+       "1"
+      ]
+     ]
+    },
+    "steps": [
+     "Make a frequency table: count in how many matches each number of wickets was taken.",
+     "The bowler took 2 wickets in 3 matches, which is the maximum number of matches for any value.",
+     "So the mode of the data is 2."
+    ]
+   },
+   {
+    "ref": "E6",
+    "problem": "The marks distribution of 30 students in a mathematics examination is given below (it is the grouped table used for the mean). Find the mode of this data. Also compare and interpret the mode and the mean.",
+    "table": {
+     "head": [
+      "Class interval",
+      "Number of students"
+     ],
+     "rows": [
+      [
+       "10 - 25",
+       "2"
+      ],
+      [
+       "25 - 40",
+       "3"
+      ],
+      [
+       "40 - 55",
+       "7"
+      ],
+      [
+       "55 - 70",
+       "6"
+      ],
+      [
+       "70 - 85",
+       "6"
+      ],
+      [
+       "85 - 100",
+       "6"
+      ]
+     ]
+    },
+    "steps": [
+     "The maximum number of students, 7, have marks in the interval 40 - 55. So the modal class is 40 - 55.",
+     "l = 40, h = 15, f₁ = 7, f₀ = 3, f₂ = 6.",
+     "Mode = 40 + [(7 − 3)/(14 − 6 − 3)] × 15 = 40 + (4/5) × 15 = 40 + 12 = 52.",
+     "The mode of the marks is 52. The mean of the same data is 62.",
+     "Interpretation: the maximum number of students obtained 52 marks, while on average a student obtained 62 marks."
+    ]
+   }
+  ],
+  "checks": [
+   {
+    "q": "In a grouped distribution the classes 20-30, 30-40, 40-50 have frequencies 12, 20, 8. What is the mode?",
+    "options": [
+     "34",
+     "35",
+     "30",
+     "36"
+    ],
+    "answer": 0,
+    "why": [
+     "Right: modal class 30-40, so mode = 30 + [(20 − 12)/(40 − 12 − 8)] × 10 = 30 + (8/20) × 10 = 34.",
+     "35 is the mid-point. The mode is pulled towards the neighbour with the higher frequency, here the lower one (12 against 8).",
+     "30 is only the lower limit of the modal class.",
+     "That shifts the mode towards the smaller neighbour. Check which frequency is f₀: it is the class before the modal class, 12."
+    ]
+   },
+   {
+    "q": "What is the modal class of a grouped frequency distribution?",
+    "options": [
+     "The class in the middle of the table",
+     "The class containing the mean",
+     "The class with the largest class mark",
+     "The class with the maximum frequency"
+    ],
+    "answer": 3,
+    "why": [
+     "Position in the table does not matter.",
+     "The mean can fall in a different class altogether.",
+     "The largest class mark belongs to the last class, which may be nearly empty.",
+     "Right: the modal class is the class with the highest frequency, and the mode lies inside it."
+    ]
+   },
+   {
+    "q": "A shopkeeper wants to know which shirt size to stock the most. Which measure should he use?",
+    "options": [
+     "Mean",
+     "Median",
+     "Range",
+     "Mode"
+    ],
+    "answer": 3,
+    "why": [
+     "The mean size may not even be a size that exists.",
+     "The median gives the middle value, not the most demanded one.",
+     "The range tells only how far apart the smallest and largest sizes are.",
+     "Right: the mode is the most frequent value, the size sold most often."
+    ]
+   }
+  ],
+  "mistake": "Mixing up f₀ and f₂, or using the frequency of the modal class where l belongs. f₀ is the frequency of the class just before the modal class in the table and f₂ of the class just after. l is the lower limit of the modal class, a boundary value, not a frequency. Write the five values l, h, f₁, f₀, f₂ in a list before substituting.",
+  "practice": [
+   {
+    "ref": "X13.2.1",
+    "q": "The following table shows the ages of the patients admitted in a hospital during a year. Find the mode and the mean of the data given. Compare and interpret the two measures of central tendency.",
+    "table": {
+     "head": [
+      "Age (in years)",
+      "Number of patients"
+     ],
+     "rows": [
+      [
+       "5 - 15",
+       "6"
+      ],
+      [
+       "15 - 25",
+       "11"
+      ],
+      [
+       "25 - 35",
+       "21"
+      ],
+      [
+       "35 - 45",
+       "23"
+      ],
+      [
+       "45 - 55",
+       "14"
+      ],
+      [
+       "55 - 65",
+       "5"
+      ]
+     ]
+    },
+    "answer": "Mode = 36.8 years, mean = 35.37 years. The largest number of patients admitted are about 36.8 years old, while the average age of a patient is 35.37 years.",
+    "steps": [
+     "Mode: the modal class is 35 - 45, so l = 35, h = 10, f₁ = 23, f₀ = 21, f₂ = 14.",
+     "Mode = 35 + [(23 − 21)/(46 − 21 − 14)] × 10 = 35 + 20/11 = 36.8 years.",
+     "Mean: class marks 10, 20, 30, 40, 50, 60. Σfx = 60 + 220 + 630 + 920 + 700 + 300 = 2830 and Σf = 80.",
+     "Mean = 2830/80 = 35.375, about 35.37 years."
+    ]
+   },
+   {
+    "ref": "X13.2.2",
+    "q": "The following data gives the information on the observed lifetimes (in hours) of 225 electrical components. Determine the modal lifetime of the components.",
+    "table": {
+     "head": [
+      "Lifetime (in hours)",
+      "Frequency"
+     ],
+     "rows": [
+      [
+       "0 - 20",
+       "10"
+      ],
+      [
+       "20 - 40",
+       "35"
+      ],
+      [
+       "40 - 60",
+       "52"
+      ],
+      [
+       "60 - 80",
+       "61"
+      ],
+      [
+       "80 - 100",
+       "38"
+      ],
+      [
+       "100 - 120",
+       "29"
+      ]
+     ]
+    },
+    "answer": "65.625 hours",
+    "steps": [
+     "The modal class is 60 - 80: l = 60, h = 20, f₁ = 61, f₀ = 52, f₂ = 38.",
+     "Mode = 60 + [(61 − 52)/(122 − 52 − 38)] × 20 = 60 + (9/32) × 20 = 60 + 5.625 = 65.625 hours."
+    ]
+   },
+   {
+    "ref": "X13.2.3",
+    "q": "The following data gives the distribution of total monthly household expenditure of 200 families of a village. Find the modal monthly expenditure of the families. Also, find the mean monthly expenditure.",
+    "table": {
+     "head": [
+      "Expenditure (in ₹)",
+      "Number of families"
+     ],
+     "rows": [
+      [
+       "1000 - 1500",
+       "24"
+      ],
+      [
+       "1500 - 2000",
+       "40"
+      ],
+      [
+       "2000 - 2500",
+       "33"
+      ],
+      [
+       "2500 - 3000",
+       "28"
+      ],
+      [
+       "3000 - 3500",
+       "30"
+      ],
+      [
+       "3500 - 4000",
+       "22"
+      ],
+      [
+       "4000 - 4500",
+       "16"
+      ],
+      [
+       "4500 - 5000",
+       "7"
+      ]
+     ]
+    },
+    "answer": "Modal expenditure = ₹1847.83; mean expenditure = ₹2662.50",
+    "steps": [
+     "Mode: the modal class is 1500 - 2000: l = 1500, h = 500, f₁ = 40, f₀ = 24, f₂ = 33.",
+     "Mode = 1500 + [(40 − 24)/(80 − 24 − 33)] × 500 = 1500 + (16/23) × 500 = ₹1847.83.",
+     "Mean: class marks 1250, 1750, ..., 4750. Take a = 2750 and h = 500, so u = −3, −2, −1, 0, 1, 2, 3, 4.",
+     "fu: −72, −80, −33, 0, 30, 44, 48, 28. Σfu = −35 and Σf = 200.",
+     "Mean = 2750 + 500 × (−35/200) = 2750 − 87.5 = ₹2662.50."
+    ]
+   },
+   {
+    "ref": "X13.2.4",
+    "q": "The following distribution gives the state-wise teacher-student ratio in higher secondary schools of India. Find the mode and mean of this data. Interpret the two measures.",
+    "table": {
+     "head": [
+      "Number of students per teacher",
+      "Number of states/U.T."
+     ],
+     "rows": [
+      [
+       "15 - 20",
+       "3"
+      ],
+      [
+       "20 - 25",
+       "8"
+      ],
+      [
+       "25 - 30",
+       "9"
+      ],
+      [
+       "30 - 35",
+       "10"
+      ],
+      [
+       "35 - 40",
+       "3"
+      ],
+      [
+       "40 - 45",
+       "0"
+      ],
+      [
+       "45 - 50",
+       "0"
+      ],
+      [
+       "50 - 55",
+       "2"
+      ]
+     ]
+    },
+    "answer": "Mode = 30.6, mean = 29.2. Most states and U.T. have a student-teacher ratio of about 30.6, and on average the ratio is 29.2.",
+    "steps": [
+     "Mode: the modal class is 30 - 35: l = 30, h = 5, f₁ = 10, f₀ = 9, f₂ = 3.",
+     "Mode = 30 + [(10 − 9)/(20 − 9 − 3)] × 5 = 30 + 5/8 = 30.625, about 30.6.",
+     "Mean: class marks 17.5, 22.5, 27.5, 32.5, 37.5, 42.5, 47.5, 52.5. Σfx = 52.5 + 180 + 247.5 + 325 + 112.5 + 0 + 0 + 105 = 1022.5 and Σf = 35.",
+     "Mean = 1022.5/35 = 29.2."
+    ]
+   },
+   {
+    "ref": "X13.2.5",
+    "q": "The given distribution shows the number of runs scored by some top batsmen of the world in one-day international cricket matches. Find the mode of the data.",
+    "table": {
+     "head": [
+      "Runs scored",
+      "Number of batsmen"
+     ],
+     "rows": [
+      [
+       "3000 - 4000",
+       "4"
+      ],
+      [
+       "4000 - 5000",
+       "18"
+      ],
+      [
+       "5000 - 6000",
+       "9"
+      ],
+      [
+       "6000 - 7000",
+       "7"
+      ],
+      [
+       "7000 - 8000",
+       "6"
+      ],
+      [
+       "8000 - 9000",
+       "3"
+      ],
+      [
+       "9000 - 10000",
+       "1"
+      ],
+      [
+       "10000 - 11000",
+       "1"
+      ]
+     ]
+    },
+    "answer": "4608.7 runs",
+    "steps": [
+     "The modal class is 4000 - 5000: l = 4000, h = 1000, f₁ = 18, f₀ = 4, f₂ = 9.",
+     "Mode = 4000 + [(18 − 4)/(36 − 4 − 9)] × 1000 = 4000 + (14/23) × 1000 = 4608.7 runs."
+    ]
+   },
+   {
+    "ref": "X13.2.6",
+    "q": "A student noted the number of cars passing through a spot on a road for 100 periods each of 3 minutes and summarised it in the table given below. Find the mode of the data.",
+    "table": {
+     "head": [
+      "Number of cars",
+      "Frequency"
+     ],
+     "rows": [
+      [
+       "0 - 10",
+       "7"
+      ],
+      [
+       "10 - 20",
+       "14"
+      ],
+      [
+       "20 - 30",
+       "13"
+      ],
+      [
+       "30 - 40",
+       "12"
+      ],
+      [
+       "40 - 50",
+       "20"
+      ],
+      [
+       "50 - 60",
+       "11"
+      ],
+      [
+       "60 - 70",
+       "15"
+      ],
+      [
+       "70 - 80",
+       "8"
+      ]
+     ]
+    },
+    "answer": "44.7 cars",
+    "steps": [
+     "The modal class is 40 - 50: l = 40, h = 10, f₁ = 20, f₀ = 12, f₂ = 11.",
+     "Mode = 40 + [(20 − 12)/(40 − 12 − 11)] × 10 = 40 + 80/17 = 44.7 cars."
+    ]
+   }
+  ],
+  "notes": [
+   {
+    "title": "Remarks: mode against mean",
+    "text": "1. For the 30 students' marks the mode (52) is less than the mean (62). For other problems the mode may be equal to the mean, or more than it. 2. It depends on the demand of the situation whether we want the average marks obtained by the students or the marks obtained by most of the students. In the first case the mean is required, and in the second case the mode."
+   },
+   {
+    "title": "Activity 3",
+    "text": "Continue with the three groups and the data they collected for the mean (class marks in mathematics, 30 days of maximum temperatures, heights of students). Each group now finds the mode of its data, compares it with the mean, and interprets the meaning of both."
+   },
+   {
+    "title": "Remark: unequal class sizes",
+    "text": "The mode can also be calculated for grouped data with unequal class sizes. The textbook does not discuss it. The formula here assumes that all class sizes are equal."
+   }
+  ],
+  "what_if": [
+   {
+    "q": "What if the modal class is the very first class in the table?",
+    "think": "Then there is no class before it, and f₀ is taken as 0. The formula still works: the mode is pulled towards the upper neighbour only. The same happens with f₂ = 0 when the modal class is the last one."
+   },
+   {
+    "q": "What if the two neighbours of the modal class have equal frequencies?",
+    "think": "Then f₁ − f₀ and f₁ − f₂ are equal, the fraction is exactly 1/2, and the mode sits at the mid-point of the modal class. Neither side pulls harder."
+   },
+   {
+    "q": "Can a set of data have no mode, or several?",
+    "think": "Yes. If every value occurs equally often there is no value that stands out. If two values tie for the highest frequency the data has two modes. Heights of a mixed group of adults and small children would show two humps, and a single 'average' would describe neither group."
+   }
+  ],
+  "your_question": "Write one question about 'the most common value' that you would like to explore."
+ }
+]

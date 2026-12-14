@@ -1,68 +1,92 @@
-// app/page.tsx
-// Sprint 4: real marketing landing page (replaces the 3-line redirect to /login).
-// Server Component for best LCP - no client JS needed for the static content.
-// The login/dashboard routes are untouched; this only gives `/` a real page.
+// app/page.tsx  <- REPLACE
+// The public landing page. It opens with the thing the product does: a figure
+// from a Class 10 lesson that the visitor can change straight away.
 import Link from 'next/link'
+import InteractiveWidget from '@/app/components/InteractiveWidget'
 
 export const metadata = {
-  title: 'LearnOS - Understand anything the way your brain learns best',
+  title: 'LearnOS: NCERT maths you can try, and a tutor that shows its sources',
   description:
-    'Upload any study material and get a personalised AI tutor that teaches in order, quizzes you, finds gaps, and schedules reviews with spaced repetition so you actually retain what you learn.',
+    'NCERT Mathematics for Classes 6 to 12, topic by topic, with figures you can change. Upload your own notes and study them with an AI tutor that tells you where each answer comes from.',
 }
 
-const FEATURES = [
-  { title: 'Adaptive AI tutor', body: 'Upload a PDF, DOCX, or PPTX and get a tutor that teaches topics in the right order, grounded in your own materials.' },
-  { title: 'Spaced repetition (FSRS-6)', body: 'The same algorithm Anki uses, scheduling every review at the optimal moment so you need 20-30% fewer reviews to remember.' },
-  { title: 'Automatic gap-filling', body: 'When your materials miss an exam topic, LearnOS detects it and generates a supplemental note - clearly labelled as supplemental.' },
-  { title: 'Mastery tracking', body: 'Per-topic confidence scoring shows exactly what you have mastered and what still needs work, updated after every quiz.' },
-  { title: 'Grounded answers', body: 'Every lesson draws from your uploads first, with a badge showing whether an answer came from your materials or supplemental notes.' },
-  { title: 'Active recall quizzes', body: 'Confidence-rated questions and interleaved review surface what you think you know but actually do not.' },
+const POINTS = [
+  {
+    title: 'Every chapter, in textbook order',
+    body: 'The course follows the NCERT Mathematics textbooks for Classes 6 to 12 chapter by chapter, so it lines up with what your school is teaching this week.',
+  },
+  {
+    title: 'It starts from the textbook',
+    body: 'Each topic opens with the line from your textbook and the chapter it comes from. A lesson is shown as a lesson only after it has passed review; until then you see the textbook line and something to try.',
+  },
+  {
+    title: 'Your own notes, with a tutor',
+    body: 'Upload a PDF or your class notes. The AI tutor answers from your material and tells you which part it used, quizzes you, and brings topics back for review before you forget them.',
+  },
 ]
 
 export default function Home() {
   return (
-    <main style={{ minHeight: '100vh', background: 'var(--bg-base)', color: 'var(--text-primary)', fontFamily: 'system-ui, sans-serif' }}>
-      <nav style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '20px 24px', maxWidth: 1100, margin: '0 auto' }}>
-        <div style={{ fontWeight: 700, fontSize: 20, letterSpacing: '-0.02em' }}>LearnOS</div>
-        <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
-          <Link href="/login" style={{ color: 'var(--text-secondary)', textDecoration: 'none', fontSize: 14, padding: '8px 14px' }}>Sign in</Link>
-          <Link href="/login" style={{ background: 'var(--accent)', color: '#0d1117', textDecoration: 'none', fontSize: 14, fontWeight: 600, padding: '9px 18px', borderRadius: 8 }}>Get started</Link>
+    <div style={{ minHeight: '100vh', background: 'var(--bg-base)', color: 'var(--text-primary)' }}>
+      <header className="app-header">
+        <div className="app-header__inner">
+          <span className="app-brand">LearnOS</span>
+          <div style={{ flex: 1 }} />
+          <div className="app-header__tools">
+            <Link href="/login" className="btn btn--quiet btn--small">Sign in</Link>
+            <Link href="/login" className="btn btn--primary btn--small">Create an account</Link>
+          </div>
         </div>
-      </nav>
+      </header>
 
-      <section style={{ maxWidth: 760, margin: '0 auto', padding: '72px 24px 48px', textAlign: 'center' }}>
-        <h1 style={{ fontSize: 'clamp(32px, 6vw, 56px)', lineHeight: 1.1, letterSpacing: '-0.03em', margin: '0 0 20px', fontWeight: 800 }}>
-          Understand anything the way your brain learns best
-        </h1>
-        <p style={{ fontSize: 'clamp(16px, 2.5vw, 20px)', color: 'var(--text-secondary)', lineHeight: 1.5, margin: '0 0 32px', maxWidth: 600, marginLeft: 'auto', marginRight: 'auto' }}>
-          Upload any study material and get a personalised AI tutor that teaches in order, quizzes you, finds the gaps, and schedules reviews so you actually remember what you learn.
-        </p>
-        <div style={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap' }}>
-          <Link href="/login" style={{ background: 'var(--accent)', color: '#0d1117', textDecoration: 'none', fontSize: 16, fontWeight: 600, padding: '13px 28px', borderRadius: 10 }}>Start learning free</Link>
-          <a href="#features" style={{ background: 'var(--bg-elevated)', color: 'var(--text-primary)', textDecoration: 'none', fontSize: 16, fontWeight: 600, padding: '13px 28px', borderRadius: 10, border: '1px solid var(--border)' }}>See how it works</a>
-        </div>
-      </section>
-
-      <section id="features" style={{ maxWidth: 1000, margin: '0 auto', padding: '32px 24px 80px' }}>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 16 }}>
-          {FEATURES.map((f) => (
-            <div key={f.title} style={{ background: 'var(--bg-surface)', border: '1px solid var(--border)', borderRadius: 14, padding: 24 }}>
-              <h3 style={{ margin: '0 0 8px', fontSize: 17, fontWeight: 700 }}>{f.title}</h3>
-              <p style={{ margin: 0, fontSize: 14, lineHeight: 1.55, color: 'var(--text-secondary)' }}>{f.body}</p>
+      <main className="page">
+        <section style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))', gap: '32px 48px', alignItems: 'center', padding: '24px 0 8px' }}>
+          <div>
+            <h1 style={{ fontSize: 'clamp(34px, 5vw, 54px)', lineHeight: 1.05, fontWeight: 650, margin: '0 0 18px' }}>
+              Change the numbers. See what the maths does.
+            </h1>
+            <p style={{ fontSize: 18, lineHeight: 1.6, color: 'var(--text-secondary)', margin: '0 0 26px', maxWidth: '32em' }}>
+              LearnOS teaches NCERT Mathematics for Classes 6 to 12, one topic at a time. Each topic shows what your
+              textbook says, then hands you a figure to change until the idea makes sense. The one on this page is from
+              Class 10, Quadratic Equations.
+            </p>
+            <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
+              <Link href="/login" className="btn btn--primary">Start with your class</Link>
+              <a href="#what-you-get" className="btn">What you get</a>
             </div>
-          ))}
+          </div>
+          <div className="widget-panel graph-paper">
+            <p className="widget-task">Slide c until the curve just touches the x-axis. How many roots are left?</p>
+            <InteractiveWidget spec={{ widget: 'quadratic_graph', initial: { a: 1, b: -2, c: -3 } }} />
+          </div>
+        </section>
+
+        <section id="what-you-get" style={{ marginTop: 72 }}>
+          <h2 className="section-title" style={{ fontSize: 26, marginBottom: 22 }}>What you get</h2>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: '28px 40px' }}>
+            {POINTS.map(p => (
+              <div key={p.title} style={{ borderLeft: '2px solid var(--rule)', paddingLeft: 18 }}>
+                <h3 style={{ fontSize: 19, fontWeight: 650, margin: '0 0 8px' }}>{p.title}</h3>
+                <p style={{ fontSize: 16, lineHeight: 1.6, color: 'var(--text-secondary)', margin: 0 }}>{p.body}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section style={{ marginTop: 72 }}>
+          <Link href="/login" className="btn btn--primary">Create an account</Link>
+          <p className="section-note" style={{ marginTop: 12 }}>
+            Free to start. The NCERT course needs no AI key; the tutor for your own notes uses the keys you add in Settings.
+          </p>
+        </section>
+      </main>
+
+      <footer style={{ borderTop: '1px solid var(--border)', padding: 24, fontSize: 14, color: 'var(--text-muted)' }}>
+        <div style={{ maxWidth: 1120, margin: '0 auto', display: 'flex', gap: 20, flexWrap: 'wrap' }}>
+          <span>LearnOS</span>
+          <Link href="/privacy" style={{ color: 'var(--text-muted)' }}>Privacy</Link>
         </div>
-      </section>
-
-      <section style={{ maxWidth: 600, margin: '0 auto', padding: '0 24px 96px', textAlign: 'center' }}>
-        <h2 style={{ fontSize: 'clamp(24px, 4vw, 36px)', letterSpacing: '-0.02em', margin: '0 0 16px', fontWeight: 800 }}>Stop re-reading. Start remembering.</h2>
-        <p style={{ fontSize: 16, color: 'var(--text-secondary)', margin: '0 0 28px' }}>Free to start. Bring your own materials and your own AI keys.</p>
-        <Link href="/login" style={{ background: 'var(--accent)', color: '#0d1117', textDecoration: 'none', fontSize: 16, fontWeight: 600, padding: '13px 32px', borderRadius: 10, display: 'inline-block' }}>Create your first course</Link>
-      </section>
-
-      <footer style={{ borderTop: '1px solid var(--border)', padding: '24px', textAlign: 'center', fontSize: 13, color: 'var(--text-muted)' }}>
-        LearnOS - AI-powered adaptive learning
       </footer>
-    </main>
+    </div>
   )
 }

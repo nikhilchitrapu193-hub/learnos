@@ -1,0 +1,1525 @@
+[
+ {
+  "concept_id": "MATH-C10CH05-001",
+  "version": 1,
+  "status": "draft",
+  "source": {
+   "span": "This fixed number is called the common difference of the AP.",
+   "where": "NCERT Mathematics, Class X, Chapter 5 Arithmetic Progressions, Section 5.2",
+   "file": "jemh105"
+  },
+  "covers": [
+   "S5.1",
+   "S5.2"
+  ],
+  "imagine": "A seedling is 6 cm tall on the day you first measure it. Every week after that it is exactly 3 cm taller than the week before. You write the heights in a row: 6, 9, 12, 15. Nobody has to tell you what comes next. You can already hear the rhythm.",
+  "predict": {
+   "q": "Which of these lists has the same kind of rhythm, where each number comes from the one before by adding one fixed number?",
+   "options": [
+    "100, 70, 40, 10",
+    "1, 2, 4, 8, 16",
+    "1, 4, 9, 16",
+    "1, 1, 2, 3, 5, 8"
+   ],
+   "answer": 0,
+   "reveal": "100, 70, 40, 10: each number is the previous one plus −30. The fixed number is allowed to be negative. In 1, 2, 4, 8 each number is doubled, which is multiplying, not adding. 1, 4, 9, 16 are squares. In 1, 1, 2, 3, 5, 8 each number is the sum of the two before it. A list built by adding the same number every time is called an arithmetic progression, or AP."
+  },
+  "explain": [
+   {
+    "say": "An arithmetic progression is a list of numbers in which each term, except the first, is obtained by adding a fixed number to the term before it. Each number in the list is called a term."
+   },
+   {
+    "say": "The fixed number is called the common difference, d. It can be positive (1, 2, 3, 4, ...), negative (100, 70, 40, 10, ...) or zero (3, 3, 3, 3, ...).",
+    "why": "'Adding a fixed number' includes adding a negative number, which makes the list go down, and adding 0, which keeps it still. All three are APs."
+   },
+   {
+    "say": "Notation: the terms are a₁, a₂, a₃, ..., aₙ, and a₂ − a₁ = a₃ − a₂ = ... = d. With first term a, every AP looks like a, a + d, a + 2d, a + 3d, ... This is called the general form of an AP."
+   },
+   {
+    "say": "To write down an AP you need two things: the first term a and the common difference d. With a = 6 and d = 3 you get 6, 9, 12, 15, ... With a = 6 and d = −3 you get 6, 3, 0, −3, ...",
+    "why": "The first term says where the list starts. The common difference says how it moves. Neither one alone fixes the list."
+   },
+   {
+    "say": "To test whether a given list is an AP, subtract each term from the term that follows it. If the answer is the same every time, the list is an AP and that answer is d. For 6, 3, 0, −3: 3 − 6 = −3, 0 − 3 = −3, −3 − 0 = −3.",
+    "why": "Always take the later term minus the earlier term, even when the later one is smaller. d is what you add to move one step forward."
+   },
+   {
+    "say": "An AP with a last term, such as 147, 148, 149, ..., 157, is a finite AP. One that goes on for ever, such as 1, 2, 3, 4, ..., is an infinite AP and has no last term."
+   }
+  ],
+  "figure": {
+   "widget": "ap_sequence",
+   "initial": {
+    "a": 5,
+    "d": 3,
+    "n": 8
+   },
+   "task": "Make the bars go down instead of up. What did you change? Then make them all the same height."
+  },
+  "example": {
+   "ref": "E2",
+   "problem": "Which of the following lists of numbers form an AP? If they form an AP, write the next two terms. (i) 4, 10, 16, 22, ... (ii) 1, −1, −3, −5, ... (iii) −2, 2, −2, 2, −2, ... (iv) 1, 1, 1, 2, 2, 2, 3, 3, 3, ...",
+   "steps": [
+    "(i) 10 − 4 = 6, 16 − 10 = 6, 22 − 16 = 6. The difference is the same every time, so it is an AP with d = 6. Next two terms: 22 + 6 = 28 and 28 + 6 = 34.",
+    "(ii) −1 − 1 = −2, −3 − (−1) = −2, −5 − (−3) = −2. It is an AP with d = −2. Next two terms: −5 + (−2) = −7 and −7 + (−2) = −9.",
+    "(iii) 2 − (−2) = 4, but −2 − 2 = −4. The differences are not the same, so it is not an AP.",
+    "(iv) 1 − 1 = 0, 1 − 1 = 0, but 2 − 1 = 1. The differences are not all the same, so it is not an AP."
+   ]
+  },
+  "more_examples": [
+   {
+    "ref": "E1",
+    "problem": "For the AP 3/2, 1/2, −1/2, −3/2, ..., write the first term a and the common difference d.",
+    "steps": [
+     "The first term is a = 3/2.",
+     "d = second term − first term = 1/2 − 3/2 = −1.",
+     "Once you know the numbers are in AP, any two consecutive terms give d: for example −1/2 − 1/2 = −1 as well."
+    ]
+   }
+  ],
+  "checks": [
+   {
+    "q": "What is the common difference of the AP 10, 7, 4, 1, ...?",
+    "options": [
+     "3",
+     "7",
+     "−3",
+     "10"
+    ],
+    "answer": 2,
+    "why": [
+     "The size is right but the sign is not: the list goes down.",
+     "7 is the second term, not the difference.",
+     "Right: 7 − 10 = −3. Later term minus earlier term.",
+     "10 is the first term, a."
+    ]
+   },
+   {
+    "q": "Which of these lists is NOT an AP?",
+    "options": [
+     "2, 2, 2, 2, ...",
+     "1, 3, 9, 27, ...",
+     "−5, −1, 3, 7, ...",
+     "0.5, 1, 1.5, 2, ..."
+    ],
+    "answer": 1,
+    "why": [
+     "This is an AP with d = 0.",
+     "Right: the differences are 2, 6, 18. Each term is 3 times the one before, which is multiplying, not adding.",
+     "This is an AP with d = 4.",
+     "This is an AP with d = 0.5."
+    ]
+   },
+   {
+    "q": "An AP has first term a = 2 and common difference d = −5. What are its first four terms?",
+    "options": [
+     "2, −5, −12, −19",
+     "2, 7, 12, 17",
+     "−5, −3, −1, 1",
+     "2, −3, −8, −13"
+    ],
+    "answer": 3,
+    "why": [
+     "The second term is a + d = 2 − 5 = −3, not −5.",
+     "That adds +5. The common difference is −5.",
+     "That starts at −5 and uses d = 2: a and d have been swapped.",
+     "Right: start at 2 and add −5 each time."
+    ]
+   }
+  ],
+  "mistake": "Subtracting the wrong way round, and checking too few differences. For 6, 3, 0, −3 the common difference is 3 − 6 = −3, not 6 − 3 = 3. And one matching pair is not enough: in 1, 1, 1, 2, 2, 2 the first two differences are both 0, yet the list is not an AP.",
+  "practice": [
+   {
+    "ref": "X5.1.1",
+    "part": "(i)",
+    "stem": "In which of these situations does the list of numbers involved make an arithmetic progression, and why?",
+    "q": "The taxi fare after each km when the fare is ₹15 for the first km and ₹8 for each additional km.",
+    "answer": "Yes, it is an AP",
+    "steps": [
+     "The fares after 1, 2, 3, ... km are 15, 23, 31, ...",
+     "Each term is 8 more than the one before, so the list is an AP with d = 8."
+    ]
+   },
+   {
+    "ref": "X5.1.1",
+    "part": "(ii)",
+    "q": "The amount of air present in a cylinder when a vacuum pump removes 1/4 of the air remaining in the cylinder at a time.",
+    "answer": "No, it is not an AP",
+    "steps": [
+     "If the cylinder holds V at the start, the amounts are V, 3V/4, (3/4)²V, ...",
+     "Each amount is 3/4 of the one before. The differences, V/4, 3V/16, ..., are not equal."
+    ]
+   },
+   {
+    "ref": "X5.1.1",
+    "part": "(iii)",
+    "q": "The cost of digging a well after every metre of digging, when it costs ₹150 for the first metre and rises by ₹50 for each subsequent metre.",
+    "answer": "Yes, it is an AP",
+    "steps": [
+     "The costs are 150, 200, 250, ...",
+     "Each term is 50 more than the one before: an AP with d = 50."
+    ]
+   },
+   {
+    "ref": "X5.1.1",
+    "part": "(iv)",
+    "q": "The amount of money in the account every year, when ₹10000 is deposited at compound interest at 8% per annum.",
+    "answer": "No, it is not an AP",
+    "steps": [
+     "The amounts are 10000(1 + 8/100), 10000(1 + 8/100)², 10000(1 + 8/100)³, ...",
+     "Each amount is 1.08 times the one before. The yearly increases (800, 864, ...) are not equal."
+    ]
+   },
+   {
+    "ref": "X5.1.2",
+    "part": "(i)",
+    "stem": "Write the first four terms of the AP, when the first term a and the common difference d are given.",
+    "q": "a = 10, d = 10",
+    "answer": "10, 20, 30, 40"
+   },
+   {
+    "ref": "X5.1.2",
+    "part": "(ii)",
+    "q": "a = −2, d = 0",
+    "answer": "−2, −2, −2, −2"
+   },
+   {
+    "ref": "X5.1.2",
+    "part": "(iii)",
+    "q": "a = 4, d = −3",
+    "answer": "4, 1, −2, −5"
+   },
+   {
+    "ref": "X5.1.2",
+    "part": "(iv)",
+    "q": "a = −1, d = 1/2",
+    "answer": "−1, −1/2, 0, 1/2"
+   },
+   {
+    "ref": "X5.1.2",
+    "part": "(v)",
+    "q": "a = −1.25, d = −0.25",
+    "answer": "−1.25, −1.50, −1.75, −2.00"
+   },
+   {
+    "ref": "X5.1.3",
+    "part": "(i)",
+    "stem": "For each AP, write the first term and the common difference.",
+    "q": "3, 1, −1, −3, ...",
+    "answer": "a = 3, d = −2",
+    "steps": [
+     "d = 1 − 3 = −2."
+    ]
+   },
+   {
+    "ref": "X5.1.3",
+    "part": "(ii)",
+    "q": "−5, −1, 3, 7, ...",
+    "answer": "a = −5, d = 4",
+    "steps": [
+     "d = −1 − (−5) = 4."
+    ]
+   },
+   {
+    "ref": "X5.1.3",
+    "part": "(iii)",
+    "q": "1/3, 5/3, 9/3, 13/3, ...",
+    "answer": "a = 1/3, d = 4/3",
+    "steps": [
+     "d = 5/3 − 1/3 = 4/3."
+    ]
+   },
+   {
+    "ref": "X5.1.3",
+    "part": "(iv)",
+    "q": "0.6, 1.7, 2.8, 3.9, ...",
+    "answer": "a = 0.6, d = 1.1",
+    "steps": [
+     "d = 1.7 − 0.6 = 1.1."
+    ]
+   },
+   {
+    "ref": "X5.1.4",
+    "part": "(i)",
+    "stem": "Which of these are APs? If they form an AP, find the common difference d and write three more terms.",
+    "q": "2, 4, 8, 16, ...",
+    "answer": "Not an AP",
+    "steps": [
+     "4 − 2 = 2 but 8 − 4 = 4. The differences are not equal."
+    ]
+   },
+   {
+    "ref": "X5.1.4",
+    "part": "(ii)",
+    "q": "2, 5/2, 3, 7/2, ...",
+    "answer": "AP with d = 1/2. Next terms: 4, 9/2, 5",
+    "steps": [
+     "5/2 − 2 = 1/2, 3 − 5/2 = 1/2, 7/2 − 3 = 1/2."
+    ]
+   },
+   {
+    "ref": "X5.1.4",
+    "part": "(iii)",
+    "q": "−1.2, −3.2, −5.2, −7.2, ...",
+    "answer": "AP with d = −2. Next terms: −9.2, −11.2, −13.2",
+    "steps": [
+     "−3.2 − (−1.2) = −2, and the same for the other pairs."
+    ]
+   },
+   {
+    "ref": "X5.1.4",
+    "part": "(iv)",
+    "q": "−10, −6, −2, 2, ...",
+    "answer": "AP with d = 4. Next terms: 6, 10, 14",
+    "steps": [
+     "−6 − (−10) = 4, −2 − (−6) = 4, 2 − (−2) = 4."
+    ]
+   },
+   {
+    "ref": "X5.1.4",
+    "part": "(v)",
+    "q": "3, 3 + √2, 3 + 2√2, 3 + 3√2, ...",
+    "answer": "AP with d = √2. Next terms: 3 + 4√2, 3 + 5√2, 3 + 6√2",
+    "steps": [
+     "Each term is √2 more than the one before."
+    ]
+   },
+   {
+    "ref": "X5.1.4",
+    "part": "(vi)",
+    "q": "0.2, 0.22, 0.222, 0.2222, ...",
+    "answer": "Not an AP",
+    "steps": [
+     "0.22 − 0.2 = 0.02 but 0.222 − 0.22 = 0.002."
+    ]
+   },
+   {
+    "ref": "X5.1.4",
+    "part": "(vii)",
+    "q": "0, −4, −8, −12, ...",
+    "answer": "AP with d = −4. Next terms: −16, −20, −24",
+    "steps": [
+     "−4 − 0 = −4, −8 − (−4) = −4, −12 − (−8) = −4."
+    ]
+   },
+   {
+    "ref": "X5.1.4",
+    "part": "(viii)",
+    "q": "−1/2, −1/2, −1/2, −1/2, ...",
+    "answer": "AP with d = 0. Next terms: −1/2, −1/2, −1/2",
+    "steps": [
+     "Every difference is 0, and 0 is a fixed number."
+    ]
+   },
+   {
+    "ref": "X5.1.4",
+    "part": "(ix)",
+    "q": "1, 3, 9, 27, ...",
+    "answer": "Not an AP",
+    "steps": [
+     "3 − 1 = 2 but 9 − 3 = 6."
+    ]
+   },
+   {
+    "ref": "X5.1.4",
+    "part": "(x)",
+    "q": "a, 2a, 3a, 4a, ...",
+    "answer": "AP with d = a. Next terms: 5a, 6a, 7a",
+    "steps": [
+     "2a − a = a, 3a − 2a = a, 4a − 3a = a."
+    ]
+   },
+   {
+    "ref": "X5.1.4",
+    "part": "(xi)",
+    "q": "a, a², a³, a⁴, ...",
+    "answer": "Not an AP",
+    "steps": [
+     "a² − a = a(a − 1) but a³ − a² = a²(a − 1). These are different in general."
+    ]
+   },
+   {
+    "ref": "X5.1.4",
+    "part": "(xii)",
+    "q": "√2, √8, √18, √32, ...",
+    "answer": "AP with d = √2. Next terms: √50, √72, √98",
+    "steps": [
+     "Simplify: √8 = 2√2, √18 = 3√2, √32 = 4√2. The list is √2, 2√2, 3√2, 4√2.",
+     "Next come 5√2, 6√2, 7√2, that is, √50, √72, √98."
+    ]
+   },
+   {
+    "ref": "X5.1.4",
+    "part": "(xiii)",
+    "q": "√3, √6, √9, √12, ...",
+    "answer": "Not an AP",
+    "steps": [
+     "√6 − √3 is about 0.72, but √9 − √6 is about 0.55."
+    ]
+   },
+   {
+    "ref": "X5.1.4",
+    "part": "(xiv)",
+    "q": "1², 3², 5², 7², ...",
+    "answer": "Not an AP",
+    "steps": [
+     "The list is 1, 9, 25, 49. 9 − 1 = 8 but 25 − 9 = 16."
+    ]
+   },
+   {
+    "ref": "X5.1.4",
+    "part": "(xv)",
+    "q": "1², 5², 7², 73, ...",
+    "answer": "AP with d = 24. Next terms: 97, 121, 145",
+    "steps": [
+     "The list is 1, 25, 49, 73. 25 − 1 = 24, 49 − 25 = 24, 73 − 49 = 24."
+    ]
+   }
+  ],
+  "notes": [
+   {
+    "title": "The patterns the chapter opens with",
+    "text": "The introduction points to patterns in nature: the petals of a sunflower, the holes of a honeycomb, the grains on a maize cob, the spirals on a pineapple and on a pine cone. Then it gives six everyday lists. A monthly salary that starts at ₹8000 and rises by ₹500 every year: 8000, 8500, 9000, ... The rungs of a ladder, 45 cm at the bottom and 2 cm shorter each time: 45, 43, 41, ..., 31. A savings scheme in which the amount becomes 5/4 of itself every 3 years: 10000, 12500, 15625, 19531.25. The number of unit squares in squares of side 1, 2, 3, ...: 1², 2², 3², ... A money box that gets ₹100 on the first birthday and ₹50 more each year: 100, 150, 200, 250, ... And pairs of rabbits month by month: 1, 1, 2, 3, 5, 8. In the salary, ladder and money-box lists a fixed number is added each time. In the savings scheme a fixed number multiplies. The squares and the rabbits follow other rules. The chapter studies the first kind, and how to find the nth term and the sum of n terms."
+   },
+   {
+    "title": "Five more APs from your textbook",
+    "text": "The textbook lists these and leaves it to you to explain why each is an AP. (a) Heights in cm of students standing in a queue in the morning assembly: 147, 148, 149, ..., 157 (d = 1). (b) Minimum temperatures in degrees Celsius for a week in January, in ascending order: −3.1, −3.0, −2.9, −2.8, −2.7, −2.6, −2.5 (d = 0.1). (c) The balance in rupees after paying 5% of a total loan of ₹1000 every month: 950, 900, 850, 800, ..., 50 (d = −50). (d) Cash prizes in rupees given by a school to the toppers of Classes I to XII: 200, 250, 300, 350, ..., 750 (d = 50). (e) Total savings in rupees after every month for 10 months when ₹50 is saved each month: 50, 100, 150, 200, 250, 300, 350, 400, 450, 500 (d = 50). All five have a last term, so they are finite APs."
+   },
+   {
+    "title": "One difference is enough, once you know it is an AP",
+    "text": "For an AP a₁, a₂, ..., aₙ the common difference is d = a(k+1) − a(k), the (k + 1)th term minus the kth term. If you already know the list is an AP you need not work out every difference: any one of them gives d. But to decide whether a list is an AP at all, the differences must all agree. For 1, 1, 2, 3, 5, ... they do not, so that list is not an AP."
+   }
+  ],
+  "what_if": [
+   {
+    "q": "Is a list in which nothing changes, like 7, 7, 7, 7, really an AP?",
+    "think": "Yes. Each term is the one before plus 0, and 0 is a perfectly good fixed number. Its common difference is 0."
+   },
+   {
+    "q": "The rabbit list 1, 1, 2, 3, 5, 8 is not an AP. Does it follow any rule?",
+    "think": "Each term is the sum of the two terms before it. This is the famous Fibonacci sequence. It turns up in the very places the chapter mentions: the spirals of sunflowers, pineapples and pine cones."
+   },
+   {
+    "q": "If you were told only the 3rd and the 7th terms of an AP, could you rebuild the whole list?",
+    "think": "Yes. Going from the 3rd term to the 7th takes four steps, so the gap between them is 4d. That gives d, and stepping back twice from the 3rd term gives a. Two pieces of information fix an AP, just as two points fix a line."
+   }
+  ],
+  "your_question": "Write one question about number patterns that this lesson has made you curious about."
+ },
+ {
+  "concept_id": "MATH-C10CH05-002",
+  "version": 1,
+  "status": "draft",
+  "source": {
+   "span": "the nth term (or the general term) is given by an = a + (n – 1) d.",
+   "where": "NCERT Mathematics, Class X, Chapter 5 Arithmetic Progressions, Summary, point 3",
+   "file": "jemh105"
+  },
+  "covers": [
+   "S5.3"
+  ],
+  "imagine": "A cinema hall has 20 seats in its front row, and every row behind has 2 seats more than the row in front of it. An usher is asked how many seats there are in row 30. She could walk back row by row, adding 2 each time. Or she could stand still and jump there in one calculation.",
+  "predict": {
+   "q": "Row 1 has 20 seats and each later row has 2 more. How many seats are in row 30?",
+   "options": [
+    "60",
+    "78",
+    "80",
+    "50"
+   ],
+   "answer": 1,
+   "reveal": "78. To get from row 1 to row 30 you take 29 steps back, not 30, and each step adds 2 seats: 20 + 29 × 2 = 78. The tempting answer 80 counts one step too many. That 'one less than the position' is the heart of the formula for the nth term."
+  },
+  "explain": [
+   {
+    "say": "Write the terms of an AP with first term a and common difference d: a₁ = a, a₂ = a + d, a₃ = a + 2d, a₄ = a + 3d. The number of d's is always one less than the position of the term."
+   },
+   {
+    "say": "So the nth term is aₙ = a + (n − 1)d. It is also called the general term of the AP.",
+    "why": "The first term has had no steps added yet. Each later term adds one more step. The nth term is n − 1 steps away from the first."
+   },
+   {
+    "say": "Your textbook's salary example: a monthly salary starts at ₹8000 and rises by ₹500 each year. In the 5th year it is 8000 + (5 − 1) × 500 = ₹10000. In the 15th year, 8000 + 14 × 500 = ₹15000. In the 25th year, 8000 + 24 × 500 = ₹20000.",
+    "why": "Without the formula you would add 500 twenty-four times. The formula is first salary + (25 − 1) × annual increment, done in one line."
+   },
+   {
+    "say": "The formula ties together four quantities: a, d, n and aₙ. If you know any three, you can find the fourth. That one idea answers many different-looking questions: find a term, find which term a number is, find d, find a."
+   },
+   {
+    "say": "n counts positions, so it must be a positive whole number. If you solve for n and get a fraction, the number you were testing is not a term of the AP.",
+    "why": "There is a 50th term and a 51st term, but there is no term number 50.33."
+   },
+   {
+    "say": "If an AP has m terms, its mth term is the last term, often written l. To count from the end, turn the AP around: the last term becomes the first, and the common difference changes sign."
+   }
+  ],
+  "figure": {
+   "widget": "ap_sequence",
+   "initial": {
+    "a": 4,
+    "d": 3,
+    "n": 20
+   },
+   "task": "Work out the 20th term on paper before you read it below. Then change d to a negative number and predict again."
+  },
+  "example": {
+   "ref": "E4",
+   "problem": "Which term of the AP 21, 18, 15, ... is −81? Also, is any term 0? Give a reason for your answer.",
+   "steps": [
+    "Here a = 21 and d = 18 − 21 = −3. We want n with aₙ = −81.",
+    "aₙ = a + (n − 1)d gives −81 = 21 + (n − 1)(−3).",
+    "−81 = 24 − 3n, so −105 = −3n and n = 35. The 35th term is −81.",
+    "Is any term 0? That needs 21 + (n − 1)(−3) = 0, that is, 3(n − 1) = 21, so n = 8.",
+    "8 is a positive whole number, so yes: the 8th term is 0."
+   ]
+  },
+  "more_examples": [
+   {
+    "ref": "E3",
+    "problem": "Find the 10th term of the AP 2, 7, 12, ...",
+    "steps": [
+     "a = 2, d = 7 − 2 = 5, n = 10.",
+     "a₁₀ = 2 + (10 − 1) × 5 = 2 + 45 = 47."
+    ]
+   },
+   {
+    "ref": "E5",
+    "problem": "Determine the AP whose 3rd term is 5 and whose 7th term is 9.",
+    "steps": [
+     "a₃ = a + 2d = 5 and a₇ = a + 6d = 9.",
+     "Subtract the first equation from the second: 4d = 4, so d = 1. Then a = 5 − 2 = 3.",
+     "The AP is 3, 4, 5, 6, 7, ..."
+    ]
+   },
+   {
+    "ref": "E6",
+    "problem": "Check whether 301 is a term of the list of numbers 5, 11, 17, 23, ...",
+    "steps": [
+     "11 − 5 = 6, 17 − 11 = 6, 23 − 17 = 6, so the list is an AP with a = 5 and d = 6.",
+     "Suppose 301 is the nth term: 301 = 5 + (n − 1) × 6, that is, 301 = 6n − 1.",
+     "n = 302/6 = 151/3, which is not a whole number.",
+     "n must be a positive integer, so 301 is not a term of the list."
+    ]
+   },
+   {
+    "ref": "E7",
+    "problem": "How many two-digit numbers are divisible by 3?",
+    "steps": [
+     "The two-digit numbers divisible by 3 are 12, 15, 18, ..., 99. This is an AP with a = 12, d = 3 and last term 99.",
+     "99 = 12 + (n − 1) × 3, so 87 = (n − 1) × 3 and n − 1 = 29.",
+     "n = 30. There are 30 two-digit numbers divisible by 3."
+    ]
+   },
+   {
+    "ref": "E8",
+    "problem": "Find the 11th term from the last term (towards the first term) of the AP 10, 7, 4, ..., −62.",
+    "steps": [
+     "a = 10, d = −3, l = −62. First find how many terms there are: −62 = 10 + (n − 1)(−3).",
+     "−72 = (n − 1)(−3), so n − 1 = 24 and n = 25.",
+     "The 11th term from the end is the 15th term from the start (25 − 11 + 1 = 15, not 14).",
+     "a₁₅ = 10 + 14 × (−3) = 10 − 42 = −32.",
+     "Another way: write the AP backwards. Then a = −62 and d = 3, and the 11th term is −62 + 10 × 3 = −32."
+    ]
+   },
+   {
+    "ref": "E9",
+    "problem": "A sum of ₹1000 is invested at 8% simple interest per year. Calculate the interest at the end of each year. Do these interests form an AP? If so, find the interest at the end of 30 years making use of this fact.",
+    "steps": [
+     "Simple interest = (P × R × T)/100.",
+     "After 1 year: (1000 × 8 × 1)/100 = ₹80. After 2 years: ₹160. After 3 years: ₹240.",
+     "The interests are 80, 160, 240, ...: the difference between consecutive terms is always 80, so they form an AP with a = 80 and d = 80.",
+     "a₃₀ = 80 + 29 × 80 = 2400. The interest at the end of 30 years is ₹2400."
+    ]
+   },
+   {
+    "ref": "E10",
+    "problem": "In a flower bed, there are 23 rose plants in the first row, 21 in the second, 19 in the third, and so on. There are 5 rose plants in the last row. How many rows are there in the flower bed?",
+    "steps": [
+     "The numbers of plants are 23, 21, 19, ..., 5: an AP with a = 23, d = −2 and last term 5.",
+     "5 = 23 + (n − 1)(−2), so −18 = (n − 1)(−2) and n − 1 = 9.",
+     "n = 10. There are 10 rows."
+    ]
+   }
+  ],
+  "checks": [
+   {
+    "q": "What is the 15th term of the AP 5, 9, 13, ...?",
+    "options": [
+     "56",
+     "65",
+     "60",
+     "61"
+    ],
+    "answer": 3,
+    "why": [
+     "That is 14 × 4 alone. The first term 5 has to be added.",
+     "That uses 15 steps. From the 1st term to the 15th there are only 14.",
+     "15 × 4 = 60 forgets the first term and the n − 1.",
+     "Right: a = 5, d = 4, so a₁₅ = 5 + 14 × 4 = 61."
+    ]
+   },
+   {
+    "q": "In an AP the first term is 7 and the 10th term is 34. What is the common difference?",
+    "options": [
+     "4",
+     "2.7",
+     "3",
+     "27"
+    ],
+    "answer": 2,
+    "why": [
+     "Check: 7 + 9 × 4 = 43, not 34.",
+     "That divides 27 by 10. There are 9 steps from the 1st term to the 10th.",
+     "Right: 34 = 7 + 9d, so 9d = 27 and d = 3.",
+     "27 is the total rise over 9 steps, not one step."
+    ]
+   },
+   {
+    "q": "Is 100 a term of the AP 3, 7, 11, 15, ...?",
+    "options": [
+     "No",
+     "Yes, the 26th term",
+     "Yes, the 25th term",
+     "Yes, the 24th term"
+    ],
+    "answer": 0,
+    "why": [
+     "Right: 100 = 3 + (n − 1) × 4 gives n − 1 = 97/4, not a whole number. The list jumps from 99 to 103.",
+     "The 26th term is 3 + 25 × 4 = 103.",
+     "The 25th term is 3 + 24 × 4 = 99.",
+     "The 24th term is 3 + 23 × 4 = 95."
+    ]
+   }
+  ],
+  "mistake": "Using n where n − 1 belongs. The 10th term is a + 9d, not a + 10d. The same off-by-one hides in counting from the end: in an AP of 25 terms, the 11th term from the last is the 15th from the first (25 − 11 + 1), not the 14th.",
+  "practice": [
+   {
+    "ref": "X5.2.1",
+    "part": "(i)",
+    "stem": "Fill in the blank, given that a is the first term, d the common difference and aₙ the nth term of the AP.",
+    "q": "a = 7, d = 3, n = 8. Find aₙ.",
+    "answer": "aₙ = 28",
+    "steps": [
+     "a₈ = 7 + (8 − 1) × 3 = 7 + 21 = 28."
+    ]
+   },
+   {
+    "ref": "X5.2.1",
+    "part": "(ii)",
+    "q": "a = −18, n = 10, aₙ = 0. Find d.",
+    "answer": "d = 2",
+    "steps": [
+     "0 = −18 + 9d, so d = 2."
+    ]
+   },
+   {
+    "ref": "X5.2.1",
+    "part": "(iii)",
+    "q": "d = −3, n = 18, aₙ = −5. Find a.",
+    "answer": "a = 46",
+    "steps": [
+     "−5 = a + 17 × (−3) = a − 51, so a = 46."
+    ]
+   },
+   {
+    "ref": "X5.2.1",
+    "part": "(iv)",
+    "q": "a = −18.9, d = 2.5, aₙ = 3.6. Find n.",
+    "answer": "n = 10",
+    "steps": [
+     "3.6 = −18.9 + (n − 1) × 2.5, so 22.5 = 2.5(n − 1).",
+     "n − 1 = 9, so n = 10."
+    ]
+   },
+   {
+    "ref": "X5.2.1",
+    "part": "(v)",
+    "q": "a = 3.5, d = 0, n = 105. Find aₙ.",
+    "answer": "aₙ = 3.5",
+    "steps": [
+     "With d = 0 every term equals the first: a₁₀₅ = 3.5 + 104 × 0 = 3.5."
+    ]
+   },
+   {
+    "ref": "X5.2.2",
+    "part": "(i)",
+    "stem": "Choose the correct choice and justify.",
+    "q": "The 30th term of the AP 10, 7, 4, ... is (A) 97 (B) 77 (C) −77 (D) −87",
+    "answer": "(C) −77",
+    "steps": [
+     "a = 10, d = −3. a₃₀ = 10 + 29 × (−3) = 10 − 87 = −77."
+    ]
+   },
+   {
+    "ref": "X5.2.2",
+    "part": "(ii)",
+    "q": "The 11th term of the AP −3, −1/2, 2, ... is (A) 28 (B) 22 (C) −38 (D) −48½",
+    "answer": "(B) 22",
+    "steps": [
+     "a = −3, d = −1/2 − (−3) = 5/2. a₁₁ = −3 + 10 × 5/2 = −3 + 25 = 22."
+    ]
+   },
+   {
+    "ref": "X5.2.3",
+    "part": "(i)",
+    "stem": "Find the missing terms of the AP (each blank is one missing term).",
+    "q": "2, __, 26",
+    "answer": "14",
+    "steps": [
+     "a = 2 and a₃ = 2 + 2d = 26, so d = 12. The middle term is 2 + 12 = 14."
+    ]
+   },
+   {
+    "ref": "X5.2.3",
+    "part": "(ii)",
+    "q": "__, 13, __, 3",
+    "answer": "18 and 8",
+    "steps": [
+     "a + d = 13 and a + 3d = 3. Subtract: 2d = −10, so d = −5 and a = 18.",
+     "Third term: 13 − 5 = 8. The AP is 18, 13, 8, 3."
+    ]
+   },
+   {
+    "ref": "X5.2.3",
+    "part": "(iii)",
+    "q": "5, __, __, 9½",
+    "answer": "6½ and 8",
+    "steps": [
+     "a = 5 and a₄ = 5 + 3d = 19/2, so 3d = 9/2 and d = 3/2.",
+     "The AP is 5, 6½, 8, 9½."
+    ]
+   },
+   {
+    "ref": "X5.2.3",
+    "part": "(iv)",
+    "q": "−4, __, __, __, __, 6",
+    "answer": "−2, 0, 2, 4",
+    "steps": [
+     "a = −4 and a₆ = −4 + 5d = 6, so d = 2.",
+     "The AP is −4, −2, 0, 2, 4, 6."
+    ]
+   },
+   {
+    "ref": "X5.2.3",
+    "part": "(v)",
+    "q": "__, 38, __, __, __, −22",
+    "answer": "53, then 23, 8, −7",
+    "steps": [
+     "a + d = 38 and a + 5d = −22. Subtract: 4d = −60, so d = −15 and a = 53.",
+     "The AP is 53, 38, 23, 8, −7, −22."
+    ]
+   },
+   {
+    "ref": "X5.2.4",
+    "q": "Which term of the AP 3, 8, 13, 18, ... is 78?",
+    "answer": "The 16th term",
+    "steps": [
+     "a = 3, d = 5. 78 = 3 + (n − 1) × 5, so n − 1 = 15 and n = 16."
+    ]
+   },
+   {
+    "ref": "X5.2.5",
+    "part": "(i)",
+    "stem": "Find the number of terms in each AP.",
+    "q": "7, 13, 19, ..., 205",
+    "answer": "34 terms",
+    "steps": [
+     "a = 7, d = 6. 205 = 7 + (n − 1) × 6, so n − 1 = 33 and n = 34."
+    ]
+   },
+   {
+    "ref": "X5.2.5",
+    "part": "(ii)",
+    "q": "18, 15½, 13, ..., −47",
+    "answer": "27 terms",
+    "steps": [
+     "a = 18, d = 15½ − 18 = −5/2.",
+     "−47 = 18 + (n − 1)(−5/2), so −65 = −(5/2)(n − 1), n − 1 = 26 and n = 27."
+    ]
+   },
+   {
+    "ref": "X5.2.6",
+    "q": "Check whether −150 is a term of the AP 11, 8, 5, 2, ...",
+    "answer": "No, −150 is not a term",
+    "steps": [
+     "a = 11, d = −3. −150 = 11 + (n − 1)(−3) gives n − 1 = 161/3.",
+     "That is not a whole number, so no term equals −150."
+    ]
+   },
+   {
+    "ref": "X5.2.7",
+    "q": "Find the 31st term of an AP whose 11th term is 38 and whose 16th term is 73.",
+    "answer": "178",
+    "steps": [
+     "a + 10d = 38 and a + 15d = 73. Subtract: 5d = 35, so d = 7 and a = 38 − 70 = −32.",
+     "a₃₁ = −32 + 30 × 7 = 178."
+    ]
+   },
+   {
+    "ref": "X5.2.8",
+    "q": "An AP consists of 50 terms of which the 3rd term is 12 and the last term is 106. Find the 29th term.",
+    "answer": "64",
+    "steps": [
+     "a + 2d = 12 and a + 49d = 106. Subtract: 47d = 94, so d = 2 and a = 8.",
+     "a₂₉ = 8 + 28 × 2 = 64."
+    ]
+   },
+   {
+    "ref": "X5.2.9",
+    "q": "If the 3rd and the 9th terms of an AP are 4 and −8 respectively, which term of this AP is zero?",
+    "answer": "The 5th term",
+    "steps": [
+     "a + 2d = 4 and a + 8d = −8. Subtract: 6d = −12, so d = −2 and a = 8.",
+     "0 = 8 + (n − 1)(−2) gives n − 1 = 4, so n = 5."
+    ]
+   },
+   {
+    "ref": "X5.2.10",
+    "q": "The 17th term of an AP exceeds its 10th term by 7. Find the common difference.",
+    "answer": "d = 1",
+    "steps": [
+     "a₁₇ − a₁₀ = (a + 16d) − (a + 9d) = 7d.",
+     "7d = 7, so d = 1."
+    ]
+   },
+   {
+    "ref": "X5.2.11",
+    "q": "Which term of the AP 3, 15, 27, 39, ... will be 132 more than its 54th term?",
+    "answer": "The 65th term",
+    "steps": [
+     "d = 12. Each step forward adds 12, so 132 more means 132 ÷ 12 = 11 steps forward.",
+     "54 + 11 = 65. (Check: a₅₄ = 3 + 53 × 12 = 639 and a₆₅ = 3 + 64 × 12 = 771 = 639 + 132.)"
+    ]
+   },
+   {
+    "ref": "X5.2.12",
+    "q": "Two APs have the same common difference. The difference between their 100th terms is 100. What is the difference between their 1000th terms?",
+    "answer": "100",
+    "steps": [
+     "Let the first terms be a and b, with the same d. The 100th terms are a + 99d and b + 99d, so their difference is a − b = 100.",
+     "The 1000th terms are a + 999d and b + 999d. Their difference is again a − b = 100."
+    ]
+   },
+   {
+    "ref": "X5.2.13",
+    "q": "How many three-digit numbers are divisible by 7?",
+    "answer": "128",
+    "steps": [
+     "The first is 105 and the last is 994. They form an AP with d = 7.",
+     "994 = 105 + (n − 1) × 7, so n − 1 = 127 and n = 128."
+    ]
+   },
+   {
+    "ref": "X5.2.14",
+    "q": "How many multiples of 4 lie between 10 and 250?",
+    "answer": "60",
+    "steps": [
+     "The multiples are 12, 16, 20, ..., 248: an AP with a = 12, d = 4.",
+     "248 = 12 + (n − 1) × 4, so n − 1 = 59 and n = 60."
+    ]
+   },
+   {
+    "ref": "X5.2.15",
+    "q": "For what value of n are the nth terms of the two APs 63, 65, 67, ... and 3, 10, 17, ... equal?",
+    "answer": "n = 13",
+    "steps": [
+     "63 + (n − 1) × 2 = 3 + (n − 1) × 7.",
+     "60 = 5(n − 1), so n − 1 = 12 and n = 13. (Both 13th terms are 87.)"
+    ]
+   },
+   {
+    "ref": "X5.2.16",
+    "q": "Determine the AP whose third term is 16 and whose 7th term exceeds the 5th term by 12.",
+    "answer": "4, 10, 16, 22, ...",
+    "steps": [
+     "a₇ − a₅ = 2d = 12, so d = 6.",
+     "a + 2d = 16 gives a = 4. The AP is 4, 10, 16, 22, ..."
+    ]
+   },
+   {
+    "ref": "X5.2.17",
+    "q": "Find the 20th term from the last term of the AP 3, 8, 13, ..., 253.",
+    "answer": "158",
+    "steps": [
+     "Write the AP backwards: first term 253, common difference −5.",
+     "20th term = 253 + 19 × (−5) = 253 − 95 = 158."
+    ]
+   },
+   {
+    "ref": "X5.2.18",
+    "q": "The sum of the 4th and 8th terms of an AP is 24 and the sum of the 6th and 10th terms is 44. Find the first three terms of the AP.",
+    "answer": "−13, −8, −3",
+    "steps": [
+     "(a + 3d) + (a + 7d) = 24 gives 2a + 10d = 24. (a + 5d) + (a + 9d) = 44 gives 2a + 14d = 44.",
+     "Subtract: 4d = 20, so d = 5. Then 2a = 24 − 50 = −26 and a = −13.",
+     "The first three terms are −13, −8, −3."
+    ]
+   },
+   {
+    "ref": "X5.2.19",
+    "q": "Subba Rao started work in 1995 at an annual salary of ₹5000 and received an increment of ₹200 each year. In which year did his income reach ₹7000?",
+    "answer": "In the 11th year (2005)",
+    "steps": [
+     "The salaries form an AP with a = 5000 and d = 200.",
+     "7000 = 5000 + (n − 1) × 200, so n − 1 = 10 and n = 11.",
+     "The 11th year of work, counting 1995 as the first, is 2005."
+    ]
+   },
+   {
+    "ref": "X5.2.20",
+    "q": "Ramkali saved ₹5 in the first week of a year and then increased her weekly savings by ₹1.75. If in the nth week her weekly savings become ₹20.75, find n.",
+    "answer": "n = 10",
+    "steps": [
+     "a = 5, d = 1.75. 20.75 = 5 + (n − 1) × 1.75.",
+     "15.75 = 1.75(n − 1), so n − 1 = 9 and n = 10."
+    ]
+   }
+  ],
+  "notes": [
+   {
+    "title": "General term and last term",
+    "text": "aₙ is called the general term of the AP. If an AP has m terms, then its mth term is the last term, which is sometimes written l."
+   }
+  ],
+  "what_if": [
+   {
+    "q": "If you plot the terms of an AP against their positions, what shape do you get?",
+    "think": "The points (1, a₁), (2, a₂), (3, a₃), ... lie on a straight line, because each step to the right raises the height by the same amount d. An AP is the 'straight line' among number patterns, and d is its slope."
+   },
+   {
+    "q": "Does the formula make sense for n = 0?",
+    "think": "It gives a − d: the term that would come just before the first one if the list were continued backwards. It is not part of the AP, but it shows the formula simply follows the pattern in both directions."
+   },
+   {
+    "q": "Two APs have the same common difference. Can they ever have a term in common at the same position?",
+    "think": "Only if they are the same AP. Their nth terms differ by exactly the difference of their first terms, for every n. They run side by side like parallel lines."
+   }
+  ],
+  "your_question": "Write one question about jumping straight to a far-off term that you would like to explore."
+ },
+ {
+  "concept_id": "MATH-C10CH05-003",
+  "version": 1,
+  "status": "draft",
+  "source": {
+   "span": "He was asked to find the sum of the positive integers from 1 to 100.",
+   "where": "NCERT Mathematics, Class X, Chapter 5 Arithmetic Progressions, Section 5.4",
+   "file": "jemh105"
+  },
+  "covers": [
+   "S5.4",
+   "S5.5",
+   "R1",
+   "R2",
+   "N1"
+  ],
+  "imagine": "A shop window has a display of tins stacked in a triangle: 1 tin at the top, 2 in the next row, then 3, and so on down to 20 tins in the bottom row. The shopkeeper wants to know how many tins the display uses. He would rather not count them one at a time.",
+  "predict": {
+   "q": "What is 1 + 2 + 3 + ... + 20?",
+   "options": [
+    "210",
+    "200",
+    "190",
+    "400"
+   ],
+   "answer": 0,
+   "reveal": "210. Pair the ends: 1 + 20 = 21, 2 + 19 = 21, 3 + 18 = 21, and so on. There are 10 such pairs, so the total is 10 × 21 = 210. Your textbook tells how Gauss, at the age of ten, used the same idea to add the numbers from 1 to 100 almost instantly. The pairing trick works for every AP."
+  },
+  "explain": [
+   {
+    "say": "Gauss's method: write S = 1 + 2 + 3 + ... + 99 + 100, and below it the same sum backwards, S = 100 + 99 + ... + 2 + 1. Add the two lines column by column: 2S = 101 + 101 + ... + 101 (100 times). So S = (100 × 101)/2 = 5050.",
+    "why": "Reading left to right, the top line goes up by 1 at each step and the bottom line goes down by 1. So every column has the same total."
+   },
+   {
+    "say": "Do the same for any AP. S = a + (a + d) + (a + 2d) + ... + [a + (n − 1)d]. Backwards: S = [a + (n − 1)d] + [a + (n − 2)d] + ... + (a + d) + a. Adding term by term, every column is 2a + (n − 1)d, and there are n columns: 2S = n[2a + (n − 1)d].",
+    "why": "Moving one place to the right adds d in the top line and takes d away in the bottom line. The column totals cannot change."
+   },
+   {
+    "say": "So the sum of the first n terms of an AP is S = (n/2)[2a + (n − 1)d]."
+   },
+   {
+    "say": "Since a + (n − 1)d is the nth term, the same result reads S = (n/2)(a + aₙ). If the AP has only n terms and its last term is l, then S = (n/2)(a + l).",
+    "why": "(a + l)/2 is the average of the first and last terms, and in an AP that is the average of all the terms. Sum = average × number of terms. This form is the one to use when the first and last terms are given and d is not."
+   },
+   {
+    "say": "The sum of the first n terms is written Sₙ, so S₂₀ means the sum of the first 20 terms. The formula involves four quantities: S, a, d and n. If you know any three, you can find the fourth."
+   },
+   {
+    "say": "Your textbook's money box: ₹100 on the first birthday, ₹150 on the second, ₹200 on the third, and so on. By the 21st birthday the box holds S₂₁ = (21/2)[2 × 100 + (21 − 1) × 50] = (21/2) × 1200 = ₹12600.",
+    "why": "Without the formula you would have to write out all 21 amounts and add them."
+   },
+   {
+    "say": "Sums and terms are linked: the nth term is the sum of the first n terms minus the sum of the first n − 1 terms, aₙ = Sₙ − S(n−1), where S(n−1) stands for the sum of the first n − 1 terms."
+   }
+  ],
+  "figure": {
+   "widget": "ap_sequence",
+   "initial": {
+    "a": 2,
+    "d": 3,
+    "n": 15
+   },
+   "task": "Work out the sum of the first 15 terms on paper before you read it below. Then make d negative: can the sum come down to 0?"
+  },
+  "example": {
+   "ref": "E13",
+   "problem": "How many terms of the AP 24, 21, 18, ... must be taken so that their sum is 78?",
+   "steps": [
+    "Here a = 24, d = 21 − 24 = −3 and Sₙ = 78. We need n.",
+    "Sₙ = (n/2)[2a + (n − 1)d] gives 78 = (n/2)[48 + (n − 1)(−3)] = (n/2)(51 − 3n).",
+    "So 156 = 51n − 3n², that is, 3n² − 51n + 156 = 0, or n² − 17n + 52 = 0.",
+    "(n − 4)(n − 13) = 0, so n = 4 or n = 13.",
+    "Both values are positive whole numbers, so both are admissible. The number of terms is either 4 or 13.",
+    "How can both be right? The terms from the 5th to the 13th are 12, 9, 6, 3, 0, −3, −6, −9, −12, and they add up to zero."
+   ]
+  },
+  "more_examples": [
+   {
+    "ref": "E11",
+    "problem": "Find the sum of the first 22 terms of the AP 8, 3, −2, ...",
+    "steps": [
+     "a = 8, d = 3 − 8 = −5, n = 22.",
+     "S = (22/2)[2 × 8 + 21 × (−5)] = 11(16 − 105) = 11 × (−89) = −979."
+    ]
+   },
+   {
+    "ref": "E12",
+    "problem": "If the sum of the first 14 terms of an AP is 1050 and its first term is 10, find the 20th term.",
+    "steps": [
+     "S₁₄ = 1050, n = 14, a = 10.",
+     "1050 = (14/2)[20 + 13d] = 140 + 91d.",
+     "910 = 91d, so d = 10.",
+     "a₂₀ = 10 + 19 × 10 = 200."
+    ]
+   },
+   {
+    "ref": "E14",
+    "problem": "Find the sum of (i) the first 1000 positive integers (ii) the first n positive integers.",
+    "steps": [
+     "(i) S = 1 + 2 + 3 + ... + 1000. Use S = (n/2)(a + l) with a = 1, l = 1000, n = 1000.",
+     "S₁₀₀₀ = (1000/2)(1 + 1000) = 500 × 1001 = 500500.",
+     "(ii) Sₙ = 1 + 2 + 3 + ... + n. Here a = 1 and the last term is n.",
+     "Sₙ = n(1 + n)/2. So the sum of the first n positive integers is n(n + 1)/2."
+    ]
+   },
+   {
+    "ref": "E15",
+    "problem": "Find the sum of the first 24 terms of the list of numbers whose nth term is given by aₙ = 3 + 2n.",
+    "steps": [
+     "a₁ = 3 + 2 = 5, a₂ = 3 + 4 = 7, a₃ = 3 + 6 = 9. The list is 5, 7, 9, 11, ...",
+     "7 − 5 = 9 − 7 = 11 − 9 = 2, so it is an AP with d = 2.",
+     "S₂₄ = (24/2)[2 × 5 + 23 × 2] = 12(10 + 46) = 672."
+    ]
+   },
+   {
+    "ref": "E16",
+    "problem": "A manufacturer of TV sets produced 600 sets in the third year and 700 sets in the seventh year. Assuming that the production increases uniformly by a fixed number every year, find (i) the production in the 1st year (ii) the production in the 10th year (iii) the total production in the first 7 years.",
+    "steps": [
+     "Production rises by a fixed number every year, so the yearly numbers form an AP. a₃ = 600 and a₇ = 700.",
+     "a + 2d = 600 and a + 6d = 700. Subtract: 4d = 100, so d = 25 and a = 550.",
+     "(i) Production in the 1st year: 550 sets.",
+     "(ii) a₁₀ = a + 9d = 550 + 225 = 775 sets.",
+     "(iii) S₇ = (7/2)[2 × 550 + 6 × 25] = (7/2)(1100 + 150) = 4375 sets."
+    ]
+   }
+  ],
+  "checks": [
+   {
+    "q": "What is the sum of the first 10 terms of the AP 3, 7, 11, ...?",
+    "options": [
+     "420",
+     "195",
+     "210",
+     "39"
+    ],
+    "answer": 2,
+    "why": [
+     "That is n[2a + (n − 1)d] without the division by 2.",
+     "Check the bracket: 2a + (n − 1)d = 6 + 36 = 42, and 5 × 42 = 210.",
+     "Right: S = (10/2)[2 × 3 + 9 × 4] = 5 × 42 = 210.",
+     "39 is only the 10th term. The question asks for the sum."
+    ]
+   },
+   {
+    "q": "An AP has 10 terms. Its first term is 5 and its last term is 95. What is the sum of all its terms?",
+    "options": [
+     "950",
+     "1000",
+     "475",
+     "500"
+    ],
+    "answer": 3,
+    "why": [
+     "That is 10 × 95. Only the last term is 95.",
+     "That is n(a + l). The formula has n/2.",
+     "The average term is (5 + 95)/2 = 50, and 10 × 50 = 500.",
+     "Right: S = (n/2)(a + l) = 5 × 100 = 500. No need to find d."
+    ]
+   },
+   {
+    "q": "For a certain AP, S₅ = 35 and S₄ = 24. What is the 5th term?",
+    "options": [
+     "59",
+     "11",
+     "7",
+     "35"
+    ],
+    "answer": 1,
+    "why": [
+     "That adds the two sums. The 5th term is what was added to S₄ to get S₅.",
+     "Right: a₅ = S₅ − S₄ = 35 − 24 = 11.",
+     "7 is the average of the first five terms (35 ÷ 5), not the 5th term.",
+     "35 is the sum of five terms, not one term."
+    ]
+   }
+  ],
+  "mistake": "Forgetting the n/2. The bracket [2a + (n − 1)d] is the total of one 'first plus last' pair, and there are only n/2 such pairs. A second point: when you solve for n and get a quadratic equation, test each root. A negative or fractional n is rejected, but sometimes, as in the worked example, both roots are genuine answers.",
+  "practice": [
+   {
+    "ref": "X5.3.1",
+    "part": "(i)",
+    "stem": "Find the sum of each AP.",
+    "q": "2, 7, 12, ..., to 10 terms",
+    "answer": "245",
+    "steps": [
+     "a = 2, d = 5, n = 10.",
+     "S = (10/2)[4 + 9 × 5] = 5 × 49 = 245."
+    ]
+   },
+   {
+    "ref": "X5.3.1",
+    "part": "(ii)",
+    "q": "−37, −33, −29, ..., to 12 terms",
+    "answer": "−180",
+    "steps": [
+     "a = −37, d = 4, n = 12.",
+     "S = (12/2)[−74 + 11 × 4] = 6 × (−30) = −180."
+    ]
+   },
+   {
+    "ref": "X5.3.1",
+    "part": "(iii)",
+    "q": "0.6, 1.7, 2.8, ..., to 100 terms",
+    "answer": "5505",
+    "steps": [
+     "a = 0.6, d = 1.1, n = 100.",
+     "S = (100/2)[1.2 + 99 × 1.1] = 50 × 110.1 = 5505."
+    ]
+   },
+   {
+    "ref": "X5.3.1",
+    "part": "(iv)",
+    "q": "1/15, 1/12, 1/10, ..., to 11 terms",
+    "answer": "33/20",
+    "steps": [
+     "a = 1/15, d = 1/12 − 1/15 = 1/60, n = 11.",
+     "S = (11/2)[2/15 + 10/60] = (11/2)(2/15 + 1/6) = (11/2)(9/30) = 99/60 = 33/20."
+    ]
+   },
+   {
+    "ref": "X5.3.2",
+    "part": "(i)",
+    "stem": "Find each sum.",
+    "q": "7 + 10½ + 14 + ... + 84",
+    "answer": "1046½",
+    "steps": [
+     "a = 7, d = 3.5, l = 84. First find n: 84 = 7 + (n − 1) × 3.5, so n − 1 = 22 and n = 23.",
+     "S = (23/2)(7 + 84) = (23 × 91)/2 = 2093/2 = 1046½."
+    ]
+   },
+   {
+    "ref": "X5.3.2",
+    "part": "(ii)",
+    "q": "34 + 32 + 30 + ... + 10",
+    "answer": "286",
+    "steps": [
+     "a = 34, d = −2, l = 10. 10 = 34 + (n − 1)(−2) gives n = 13.",
+     "S = (13/2)(34 + 10) = 13 × 22 = 286."
+    ]
+   },
+   {
+    "ref": "X5.3.2",
+    "part": "(iii)",
+    "q": "−5 + (−8) + (−11) + ... + (−230)",
+    "answer": "−8930",
+    "steps": [
+     "a = −5, d = −3, l = −230. −230 = −5 + (n − 1)(−3) gives n − 1 = 75, so n = 76.",
+     "S = (76/2)(−5 − 230) = 38 × (−235) = −8930."
+    ]
+   },
+   {
+    "ref": "X5.3.3",
+    "part": "(i)",
+    "stem": "In an AP:",
+    "q": "given a = 5, d = 3, aₙ = 50, find n and Sₙ.",
+    "answer": "n = 16, Sₙ = 440",
+    "steps": [
+     "50 = 5 + (n − 1) × 3 gives n − 1 = 15, so n = 16.",
+     "S₁₆ = (16/2)(5 + 50) = 8 × 55 = 440."
+    ]
+   },
+   {
+    "ref": "X5.3.3",
+    "part": "(ii)",
+    "q": "given a = 7, a₁₃ = 35, find d and S₁₃.",
+    "answer": "d = 7/3, S₁₃ = 273",
+    "steps": [
+     "35 = 7 + 12d gives d = 28/12 = 7/3.",
+     "S₁₃ = (13/2)(7 + 35) = 13 × 21 = 273."
+    ]
+   },
+   {
+    "ref": "X5.3.3",
+    "part": "(iii)",
+    "q": "given a₁₂ = 37, d = 3, find a and S₁₂.",
+    "answer": "a = 4, S₁₂ = 246",
+    "steps": [
+     "37 = a + 11 × 3 gives a = 4.",
+     "S₁₂ = (12/2)(4 + 37) = 6 × 41 = 246."
+    ]
+   },
+   {
+    "ref": "X5.3.3",
+    "part": "(iv)",
+    "q": "given a₃ = 15, S₁₀ = 125, find d and a₁₀.",
+    "answer": "d = −1, a₁₀ = 8",
+    "steps": [
+     "a + 2d = 15. Also (10/2)(2a + 9d) = 125, so 2a + 9d = 25.",
+     "Put a = 15 − 2d: 30 − 4d + 9d = 25, so d = −1 and a = 17.",
+     "a₁₀ = 17 + 9 × (−1) = 8."
+    ]
+   },
+   {
+    "ref": "X5.3.3",
+    "part": "(v)",
+    "q": "given d = 5, S₉ = 75, find a and a₉.",
+    "answer": "a = −35/3, a₉ = 85/3",
+    "steps": [
+     "(9/2)(2a + 8 × 5) = 75, so 9(a + 20) = 75 and a + 20 = 25/3.",
+     "a = 25/3 − 20 = −35/3.",
+     "a₉ = −35/3 + 8 × 5 = 85/3."
+    ]
+   },
+   {
+    "ref": "X5.3.3",
+    "part": "(vi)",
+    "q": "given a = 2, d = 8, Sₙ = 90, find n and aₙ.",
+    "answer": "n = 5, aₙ = 34",
+    "steps": [
+     "(n/2)[4 + (n − 1) × 8] = 90, so n(4n − 2) = 90 and 2n² − n − 45 = 0.",
+     "(2n + 9)(n − 5) = 0, so n = 5 (n cannot be −9/2).",
+     "a₅ = 2 + 4 × 8 = 34."
+    ]
+   },
+   {
+    "ref": "X5.3.3",
+    "part": "(vii)",
+    "q": "given a = 8, aₙ = 62, Sₙ = 210, find n and d.",
+    "answer": "n = 6, d = 54/5",
+    "steps": [
+     "(n/2)(8 + 62) = 210, so 35n = 210 and n = 6.",
+     "62 = 8 + 5d gives d = 54/5."
+    ]
+   },
+   {
+    "ref": "X5.3.3",
+    "part": "(viii)",
+    "q": "given aₙ = 4, d = 2, Sₙ = −14, find n and a.",
+    "answer": "n = 7, a = −8",
+    "steps": [
+     "a + (n − 1) × 2 = 4 gives a = 6 − 2n.",
+     "(n/2)(a + 4) = −14, so n(10 − 2n) = −28, that is, n² − 5n − 14 = 0.",
+     "(n − 7)(n + 2) = 0, so n = 7. Then a = 6 − 14 = −8."
+    ]
+   },
+   {
+    "ref": "X5.3.3",
+    "part": "(ix)",
+    "q": "given a = 3, n = 8, S = 192, find d.",
+    "answer": "d = 6",
+    "steps": [
+     "(8/2)(6 + 7d) = 192, so 6 + 7d = 48 and d = 6."
+    ]
+   },
+   {
+    "ref": "X5.3.3",
+    "part": "(x)",
+    "q": "given l = 28, S = 144, and there are 9 terms in all, find a.",
+    "answer": "a = 4",
+    "steps": [
+     "(9/2)(a + 28) = 144, so a + 28 = 32 and a = 4."
+    ]
+   },
+   {
+    "ref": "X5.3.4",
+    "q": "How many terms of the AP 9, 17, 25, ... must be taken to give a sum of 636?",
+    "answer": "12 terms",
+    "steps": [
+     "a = 9, d = 8. (n/2)[18 + (n − 1) × 8] = 636, so n(4n + 5) = 636.",
+     "4n² + 5n − 636 = 0, that is, (4n + 53)(n − 12) = 0.",
+     "n = 12 (the root −53/4 is not admissible)."
+    ]
+   },
+   {
+    "ref": "X5.3.5",
+    "q": "The first term of an AP is 5, the last term is 45 and the sum is 400. Find the number of terms and the common difference.",
+    "answer": "n = 16, d = 8/3",
+    "steps": [
+     "(n/2)(5 + 45) = 400, so 25n = 400 and n = 16.",
+     "45 = 5 + 15d gives d = 40/15 = 8/3."
+    ]
+   },
+   {
+    "ref": "X5.3.6",
+    "q": "The first and the last terms of an AP are 17 and 350 respectively. If the common difference is 9, how many terms are there and what is their sum?",
+    "answer": "38 terms, with sum 6973",
+    "steps": [
+     "350 = 17 + (n − 1) × 9 gives n − 1 = 37, so n = 38.",
+     "S = (38/2)(17 + 350) = 19 × 367 = 6973."
+    ]
+   },
+   {
+    "ref": "X5.3.7",
+    "q": "Find the sum of the first 22 terms of an AP in which d = 7 and the 22nd term is 149.",
+    "answer": "1661",
+    "steps": [
+     "149 = a + 21 × 7 gives a = 2.",
+     "S₂₂ = (22/2)(2 + 149) = 11 × 151 = 1661."
+    ]
+   },
+   {
+    "ref": "X5.3.8",
+    "q": "Find the sum of the first 51 terms of an AP whose second and third terms are 14 and 18 respectively.",
+    "answer": "5610",
+    "steps": [
+     "d = 18 − 14 = 4 and a = 14 − 4 = 10.",
+     "S₅₁ = (51/2)[20 + 50 × 4] = (51/2) × 220 = 5610."
+    ]
+   },
+   {
+    "ref": "X5.3.9",
+    "q": "If the sum of the first 7 terms of an AP is 49 and that of the first 17 terms is 289, find the sum of the first n terms.",
+    "answer": "Sₙ = n²",
+    "steps": [
+     "(7/2)(2a + 6d) = 49 gives a + 3d = 7. (17/2)(2a + 16d) = 289 gives a + 8d = 17.",
+     "Subtract: 5d = 10, so d = 2 and a = 1.",
+     "Sₙ = (n/2)[2 + (n − 1) × 2] = (n/2)(2n) = n²."
+    ]
+   },
+   {
+    "ref": "X5.3.10",
+    "part": "(i)",
+    "stem": "Show that a₁, a₂, ..., aₙ, ... form an AP where aₙ is defined as below. Also find the sum of the first 15 terms.",
+    "q": "aₙ = 3 + 4n",
+    "answer": "It is an AP with d = 4, and S₁₅ = 525",
+    "steps": [
+     "The next term minus this term is [3 + 4(n + 1)] − [3 + 4n] = 4, the same for every n. So it is an AP: 7, 11, 15, ...",
+     "S₁₅ = (15/2)[14 + 14 × 4] = (15/2) × 70 = 525."
+    ]
+   },
+   {
+    "ref": "X5.3.10",
+    "part": "(ii)",
+    "q": "aₙ = 9 − 5n",
+    "answer": "It is an AP with d = −5, and S₁₅ = −465",
+    "steps": [
+     "The next term minus this term is [9 − 5(n + 1)] − [9 − 5n] = −5 for every n. So it is an AP: 4, −1, −6, ...",
+     "S₁₅ = (15/2)[8 + 14 × (−5)] = (15/2) × (−62) = −465."
+    ]
+   },
+   {
+    "ref": "X5.3.11",
+    "q": "If the sum of the first n terms of an AP is 4n − n², what is the first term (that is, S₁)? What is the sum of the first two terms? What is the second term? Similarly, find the 3rd, the 10th and the nth terms.",
+    "answer": "S₁ = 3, S₂ = 4, a₂ = 1, a₃ = −1, a₁₀ = −15, aₙ = 5 − 2n",
+    "steps": [
+     "S₁ = 4 − 1 = 3, so the first term is 3. S₂ = 8 − 4 = 4.",
+     "a₂ = S₂ − S₁ = 1. S₃ = 12 − 9 = 3, so a₃ = S₃ − S₂ = −1.",
+     "a₁₀ = S₁₀ − S₉ = (40 − 100) − (36 − 81) = −60 + 45 = −15.",
+     "In general the nth term is the sum of n terms minus the sum of n − 1 terms: (4n − n²) − [4(n − 1) − (n − 1)²] = 5 − 2n."
+    ]
+   },
+   {
+    "ref": "X5.3.12",
+    "q": "Find the sum of the first 40 positive integers divisible by 6.",
+    "answer": "4920",
+    "steps": [
+     "They are 6, 12, 18, ...: an AP with a = 6, d = 6, n = 40.",
+     "S = (40/2)[12 + 39 × 6] = 20 × 246 = 4920."
+    ]
+   },
+   {
+    "ref": "X5.3.13",
+    "q": "Find the sum of the first 15 multiples of 8.",
+    "answer": "960",
+    "steps": [
+     "8, 16, 24, ...: a = 8, d = 8, n = 15.",
+     "S = (15/2)[16 + 14 × 8] = (15/2) × 128 = 960."
+    ]
+   },
+   {
+    "ref": "X5.3.14",
+    "q": "Find the sum of the odd numbers between 0 and 50.",
+    "answer": "625",
+    "steps": [
+     "1, 3, 5, ..., 49: a = 1, d = 2. 49 = 1 + (n − 1) × 2 gives n = 25.",
+     "S = (25/2)(1 + 49) = 25 × 25 = 625."
+    ]
+   },
+   {
+    "ref": "X5.3.15",
+    "q": "A contract on a construction job specifies a penalty for delay of completion beyond a certain date: ₹200 for the first day, ₹250 for the second day, ₹300 for the third day, and so on, the penalty for each succeeding day being ₹50 more than for the preceding day. How much does the contractor have to pay as penalty if he has delayed the work by 30 days?",
+    "answer": "₹27750",
+    "steps": [
+     "The daily penalties form an AP with a = 200, d = 50, n = 30.",
+     "S = (30/2)[400 + 29 × 50] = 15 × 1850 = 27750."
+    ]
+   },
+   {
+    "ref": "X5.3.16",
+    "q": "A sum of ₹700 is to be used to give seven cash prizes to students of a school for their overall academic performance. If each prize is ₹20 less than its preceding prize, find the value of each of the prizes.",
+    "answer": "₹160, ₹140, ₹120, ₹100, ₹80, ₹60, ₹40",
+    "steps": [
+     "Let the first prize be ₹a. The prizes form an AP with d = −20 and n = 7.",
+     "(7/2)[2a + 6 × (−20)] = 700, so 2a − 120 = 200 and a = 160.",
+     "The prizes are 160, 140, 120, 100, 80, 60 and 40 rupees."
+    ]
+   },
+   {
+    "ref": "X5.3.17",
+    "q": "In a school, students decided to plant trees to reduce air pollution. Each section of each class will plant as many trees as the number of the class: a section of Class I plants 1 tree, a section of Class II plants 2 trees, and so on till Class XII. There are three sections of each class. How many trees will be planted by the students?",
+    "answer": "234 trees",
+    "steps": [
+     "Class I plants 3 × 1 = 3 trees, Class II plants 6, ..., Class XII plants 36.",
+     "3, 6, 9, ..., 36 is an AP with 12 terms.",
+     "S = (12/2)(3 + 36) = 6 × 39 = 234."
+    ]
+   },
+   {
+    "ref": "X5.3.18",
+    "q": "A spiral is made up of successive semicircles, with centres alternately at A and B, starting with centre at A, of radii 0.5 cm, 1.0 cm, 1.5 cm, 2.0 cm, ... What is the total length of such a spiral made up of thirteen consecutive semicircles? (Take π = 22/7.)",
+    "needs": "Fig. 5.4",
+    "answer": "143 cm",
+    "steps": [
+     "A semicircle of radius r has length πr. The lengths are π(0.5), π(1.0), π(1.5), ...: an AP.",
+     "Total = π × (0.5 + 1.0 + 1.5 + ... to 13 terms) = π × (13/2)[1 + 12 × 0.5] = π × 45.5.",
+     "(22/7) × 45.5 = 143 cm."
+    ]
+   },
+   {
+    "ref": "X5.3.19",
+    "q": "200 logs are stacked in the following manner: 20 logs in the bottom row, 19 in the next row, 18 in the row next to it, and so on. In how many rows are the 200 logs placed and how many logs are in the top row?",
+    "needs": "Fig. 5.5",
+    "answer": "16 rows, with 5 logs in the top row",
+    "steps": [
+     "a = 20, d = −1, Sₙ = 200. (n/2)[40 − (n − 1)] = 200, so n(41 − n) = 400.",
+     "n² − 41n + 400 = 0, that is, (n − 16)(n − 25) = 0. So n = 16 or 25.",
+     "With 25 rows the top row would hold a₂₅ = 20 − 24 = −4 logs, which is impossible. So n = 16.",
+     "Top row: a₁₆ = 20 − 15 = 5 logs."
+    ]
+   },
+   {
+    "ref": "X5.3.20",
+    "q": "In a potato race, a bucket is placed at the starting point, which is 5 m from the first potato, and the other potatoes are placed 3 m apart in a straight line. There are ten potatoes in the line. A competitor starts from the bucket, picks up the nearest potato, runs back with it, drops it in the bucket, runs back to pick up the next potato, and continues in the same way until all the potatoes are in the bucket. What is the total distance the competitor has to run?",
+    "needs": "Fig. 5.6",
+    "answer": "370 m",
+    "steps": [
+     "The potatoes are 5, 8, 11, ... metres from the bucket. Each one needs a run there and back: 10, 16, 22, ... metres.",
+     "This is an AP with a = 10, d = 6, n = 10.",
+     "S = (10/2)[20 + 9 × 6] = 5 × 74 = 370 m."
+    ]
+   },
+   {
+    "ref": "X5.4.1",
+    "q": "Which term of the AP 121, 117, 113, ... is its first negative term?",
+    "answer": "The 32nd term",
+    "steps": [
+     "a = 121, d = −4. aₙ = 121 − 4(n − 1) = 125 − 4n.",
+     "aₙ < 0 when 4n > 125, that is, n > 31.25. The first such n is 32.",
+     "Check: a₃₁ = 1 and a₃₂ = −3."
+    ]
+   },
+   {
+    "ref": "X5.4.2",
+    "q": "The sum of the third and the seventh terms of an AP is 6 and their product is 8. Find the sum of the first sixteen terms of the AP.",
+    "answer": "S₁₆ = 20 or 76",
+    "steps": [
+     "(a + 2d) + (a + 6d) = 6 gives a + 4d = 3, so a = 3 − 4d.",
+     "Then a₃ = 3 − 2d and a₇ = 3 + 2d. Their product: 9 − 4d² = 8, so d² = 1/4 and d = 1/2 or −1/2.",
+     "If d = 1/2: a = 1 and S₁₆ = 8[2 + 15 × 1/2] = 76.",
+     "If d = −1/2: a = 5 and S₁₆ = 8[10 − 15 × 1/2] = 20."
+    ]
+   },
+   {
+    "ref": "X5.4.3",
+    "q": "A ladder has rungs 25 cm apart. The rungs decrease uniformly in length from 45 cm at the bottom to 25 cm at the top. If the top and the bottom rungs are 2½ m apart, what is the length of the wood required for the rungs?",
+    "needs": "Fig. 5.7",
+    "answer": "385 cm",
+    "steps": [
+     "2½ m = 250 cm. Number of rungs = 250/25 + 1 = 11.",
+     "The lengths form an AP with first term 45, last term 25 and 11 terms.",
+     "S = (11/2)(45 + 25) = 11 × 35 = 385 cm."
+    ]
+   },
+   {
+    "ref": "X5.4.4",
+    "q": "The houses of a row are numbered consecutively from 1 to 49. Show that there is a value of x such that the sum of the numbers of the houses preceding the house numbered x is equal to the sum of the numbers of the houses following it. Find this value of x.",
+    "answer": "x = 35",
+    "steps": [
+     "Sum of the numbers before x: 1 + 2 + ... + (x − 1) = (x − 1)x/2.",
+     "Sum of the numbers after x: (1 + 2 + ... + 49) − (1 + 2 + ... + x) = 1225 − x(x + 1)/2.",
+     "Set them equal: (x − 1)x/2 = 1225 − x(x + 1)/2, so x² − x + x² + x = 2450 and x² = 1225.",
+     "x = 35. Since 35 is a whole number between 1 and 49, such a house exists."
+    ]
+   },
+   {
+    "ref": "X5.4.5",
+    "q": "A small terrace at a football ground comprises 15 steps, each of which is 50 m long and built of solid concrete. Each step has a rise of 1/4 m and a tread of 1/2 m. Calculate the total volume of concrete required to build the terrace.",
+    "needs": "Fig. 5.8",
+    "answer": "750 m³",
+    "steps": [
+     "Each step sits on a solid block that goes down to the ground. The first is 1/4 m high, the second 2/4 m, the third 3/4 m, and so on. Each is 1/2 m deep and 50 m long.",
+     "Volume of the first: (1/4) × (1/2) × 50 = 6.25 m³. The second: 12.5 m³. The third: 18.75 m³.",
+     "These form an AP with a = 6.25, d = 6.25, n = 15.",
+     "S = (15/2)[12.5 + 14 × 6.25] = (15/2) × 100 = 750 m³."
+    ]
+   }
+  ],
+  "notes": [
+   {
+    "title": "Remark: a term from two sums",
+    "text": "The nth term of an AP is the difference between the sum of its first n terms and the sum of its first n − 1 terms: aₙ = Sₙ − S(n−1), where S(n−1) stands for the sum of the first n − 1 terms."
+   },
+   {
+    "title": "Remarks: why two answers were possible",
+    "text": "For the AP 24, 21, 18, ... the sum of the first 4 terms equals the sum of the first 13 terms: both are 78. Two answers are possible because the terms from the 5th to the 13th add up to zero. That happens because a is positive and d is negative, so some terms are positive and others negative, and they cancel each other out."
+   },
+   {
+    "title": "A note to the reader: arithmetic mean",
+    "text": "If a, b and c are in AP, then b = (a + c)/2, and b is called the arithmetic mean of a and c."
+   },
+   {
+    "title": "Chapter summary",
+    "text": "The chapter lists five points. 1. An arithmetic progression is a list of numbers in which each term, except the first, is obtained by adding a fixed number d to the preceding term. d is the common difference, and the general form is a, a + d, a + 2d, a + 3d, ... 2. A list a₁, a₂, a₃, ... is an AP if the differences a₂ − a₁, a₃ − a₂, a₄ − a₃, ... all give the same value. 3. The nth term (general term) is aₙ = a + (n − 1)d. 4. The sum of the first n terms is S = (n/2)[2a + (n − 1)d]. 5. If l is the last term of a finite AP of n terms, the sum of all its terms is S = (n/2)(a + l)."
+   },
+   {
+    "title": "About Exercise 5.4",
+    "text": "Your textbook marks Exercise 5.4 as optional and says its questions are not from the examination point of view. They are included below, after Exercise 5.3, for anyone who wants a harder set."
+   }
+  ],
+  "what_if": [
+   {
+    "q": "Add the first n odd numbers: 1, 1 + 3, 1 + 3 + 5, ... What do you notice?",
+    "think": "The sums are 1, 4, 9, 16, ...: the square numbers. The formula agrees: with a = 1 and d = 2, Sₙ = (n/2)[2 + 2(n − 1)] = n². You can see it in a picture too: each new odd number wraps an L-shaped border around a square."
+   },
+   {
+    "q": "Can you find the sum of an AP without knowing its common difference?",
+    "think": "Yes, if you know the first term, the last term and how many terms there are: S = (n/2)(a + l). The common difference controls how the terms are spread between a and l, but not their average."
+   },
+   {
+    "q": "What happens to the sum if an AP goes on for ever?",
+    "think": "Unless every term is 0, the sum grows without limit (or falls without limit, if the terms are negative). That is why the chapter speaks only of the sum of the first n terms."
+   }
+  ],
+  "your_question": "Write one question about adding long lists of numbers quickly that you would like answered."
+ }
+]

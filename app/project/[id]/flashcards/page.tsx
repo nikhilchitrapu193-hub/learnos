@@ -174,7 +174,7 @@ export default function FlashcardsPage() {
         </div>
         <div style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" as const }}>
           <button onClick={() => { setIdx(0); setFlipped(false); setDone(false); setSessionStats({ again: 0, hard: 0, good: 0, easy: 0 }) }}
-            style={{ background: "var(--accent)", border: "none", borderRadius: 10, padding: "12px 24px", fontSize: 14, fontWeight: 600, color: "white", cursor: "pointer" }}>
+            style={{ background: "var(--accent)", border: "none", borderRadius: 10, padding: "12px 24px", fontSize: 14, fontWeight: 600, color: "var(--on-accent)", cursor: "pointer" }}>
             Review again
           </button>
           <button onClick={() => { setDone(false); setActiveTopic("") }}

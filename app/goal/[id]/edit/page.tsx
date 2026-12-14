@@ -2,6 +2,7 @@
 // app/goal/[id]/edit/page.tsx
 import { useEffect, useState } from 'react'
 import { useRouter, useParams } from 'next/navigation'
+import AppHeader from '@/app/components/AppHeader'
 
 type Project = { id: string; name: string }
 type WeekDay = 'mon' | 'tue' | 'wed' | 'thu' | 'fri' | 'sat' | 'sun'
@@ -75,10 +76,10 @@ export default function EditGoalPage() {
   }
 
   function projectBtn(sel: boolean): React.CSSProperties {
-    return { padding: '8px 14px', borderRadius: 8, fontSize: 13, cursor: 'pointer', border: '1px solid ' + (sel ? 'var(--accent)' : 'var(--border)'), background: sel ? 'var(--accent)' : 'var(--bg-elevated)', color: sel ? '#0d1117' : 'var(--text-primary)', fontWeight: sel ? 600 : 400 }
+    return { padding: '8px 14px', borderRadius: 8, fontSize: 13, cursor: 'pointer', border: '1px solid ' + (sel ? 'var(--accent)' : 'var(--border)'), background: sel ? 'var(--accent)' : 'var(--bg-elevated)', color: sel ? 'var(--on-accent)' : 'var(--text-primary)', fontWeight: sel ? 600 : 400 }
   }
   function typeBtn(active: boolean): React.CSSProperties {
-    return { padding: '7px 16px', borderRadius: 8, fontSize: 13, cursor: 'pointer', border: '1px solid ' + (active ? 'var(--accent)' : 'var(--border)'), background: active ? 'var(--accent)' : 'var(--bg-elevated)', color: active ? '#0d1117' : 'var(--text-primary)' }
+    return { padding: '7px 16px', borderRadius: 8, fontSize: 13, cursor: 'pointer', border: '1px solid ' + (active ? 'var(--accent)' : 'var(--border)'), background: active ? 'var(--accent)' : 'var(--bg-elevated)', color: active ? 'var(--on-accent)' : 'var(--text-primary)' }
   }
 
   const inp: React.CSSProperties = { width: '100%', padding: '10px 14px', background: 'var(--bg-elevated)', border: '1px solid var(--border)', borderRadius: 8, color: 'var(--text-primary)', fontSize: 14, boxSizing: 'border-box' }
@@ -88,10 +89,12 @@ export default function EditGoalPage() {
   if (initialising) return <div style={{ minHeight: '100vh', background: 'var(--bg-base)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--text-muted)', fontSize: 14 }}>Loading...</div>
 
   return (
-    <div style={{ minHeight: '100vh', background: 'var(--bg-base)', color: 'var(--text-primary)', padding: '32px 16px' }}>
+    <div style={{ minHeight: '100vh', background: 'var(--bg-base)', color: 'var(--text-primary)' }}>
+      <AppHeader />
+    <div style={{ padding: '32px 16px' }}>
       <div style={{ maxWidth: 640, margin: '0 auto', background: 'var(--bg-surface)', border: '1px solid var(--border)', borderRadius: 16, padding: 32 }}>
         <button onClick={() => router.push('/goal/' + goalId)} style={{ background: 'none', border: 'none', color: 'var(--text-secondary)', cursor: 'pointer', fontSize: 13, padding: 0, marginBottom: 16 }}>
-          ← Back to plan
+          Back to plan
         </button>
         <h1 style={{ margin: '0 0 4px', fontSize: 24, fontWeight: 700 }}>Edit study goal</h1>
         <p style={{ margin: '0 0 28px', color: 'var(--text-secondary)', fontSize: 14 }}>Changes take effect immediately and your plan is recalculated.</p>
@@ -155,11 +158,12 @@ export default function EditGoalPage() {
           </div>
         </div>
 
-        <button onClick={save} disabled={loading} style={{ width: '100%', padding: 13, borderRadius: 10, fontSize: 15, fontWeight: 600, cursor: 'pointer', background: 'var(--accent)', color: '#0d1117', border: 'none' }}>
+        <button onClick={save} disabled={loading} style={{ width: '100%', padding: 13, borderRadius: 10, fontSize: 15, fontWeight: 600, cursor: 'pointer', background: 'var(--accent)', color: 'var(--on-accent)', border: 'none' }}>
           {loading ? 'Saving...' : 'Save changes'}
         </button>
         {error && <p style={{ color: 'var(--red)', fontSize: 13, marginTop: 12, textAlign: 'center' }}>{error}</p>}
       </div>
+    </div>
     </div>
   )
 }

@@ -1,7 +1,8 @@
-// app/api/learn/route.ts  <- NEW
+// app/api/learn/route.ts  <- REPLACE
 // GET /api/learn?grade=10
-// Returns every maths concept of a class grouped by chapter, with its lesson
-// coverage status (live, in review, not written, not in syllabus).
+// Every maths topic of a class grouped by chapter, in textbook order, with
+// what each one opens (lesson or topic page) and whether this student has
+// marked it as done.
 import { NextResponse } from 'next/server'
 import { requireUser } from '@/lib/auth'
 import { getLearnIndex } from '@/lib/learn'
@@ -18,7 +19,7 @@ export async function GET(req: Request) {
   }
 
   try {
-    const index = await getLearnIndex(grade)
+    const index = await getLearnIndex(grade, auth.userId, auth.email)
     return NextResponse.json(index)
   } catch (err) {
     const message = err instanceof Error ? err.message : 'unknown error'

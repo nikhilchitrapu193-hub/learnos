@@ -1,8 +1,17 @@
 "use client";
 
+// app/dashboard/page.tsx  <- REPLACE
+// Home. Three things, in the order a student needs them:
+//   1. the NCERT Mathematics course, which every signed-in user has,
+//   2. what is due today and the active study plans,
+//   3. the student's own courses built from uploaded material.
+
 import { useEffect, useState } from "react";
-import { supabase, getAuth } from "@/lib/supabase";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { getAuth } from "@/lib/supabase";
+import AppHeader from "@/app/components/AppHeader";
+import { GRADES } from "@/lib/learn-catalog";
 
 type Project = { id: string; name: string; description: string; created_at?: string };
 
@@ -20,6 +29,7 @@ type GoalSummary = {
 };
 
 type ReviewSession = { projectId: string; projectName: string; topics: string[]; count: number };
+
 type TodayData = {
   dueCount: number;
   reviewSessions: ReviewSession[];
@@ -29,9 +39,22 @@ type TodayData = {
   totalProjects: number;
 };
 
+type GradeSummary = { grade: number; book: string; chapters: number; topics: number; lessons: number; done: number };
+type CourseSummary = { grades: GradeSummary[]; last_grade: number | null };
+
+const GRADE_KEY = "learnos-grade";
+
+function storedGrade(): number | null {
+  try {
+    const v = Number(window.localStorage.getItem(GRADE_KEY));
+    return GRADES.includes(v) ? v : null;
+  } catch {
+    return null;
+  }
+}
+
 export default function Dashboard() {
   const router = useRouter();
-  const [email, setEmail] = useState("");
   const [projects, setProjects] = useState<Project[]>([]);
   const [projectName, setProjectName] = useState("");
   const [projectDescription, setProjectDescription] = useState("");
@@ -40,14 +63,42 @@ export default function Dashboard() {
   const [loaded, setLoaded] = useState(false);
   const [goals, setGoals] = useState<GoalSummary[]>([]);
   const [today, setToday] = useState<TodayData | null>(null);
+  const [course, setCourse] = useState<CourseSummary | null>(null);
+  const [courseError, setCourseError] = useState(false);
+  const [grade, setGrade] = useState(10);
 
-  useEffect(() => { getUser(); fetchProjects(); fetchToday(); fetchGoals(); }, []);
+  useEffect(() => {
+    getUser(); fetchProjects(); fetchToday(); fetchGoals(); fetchCourse();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  async function getUser() {
+    const { data: { user } } = await getAuth().getUser();
+    if (!user) router.push("/login");
+  }
+
+  async function fetchCourse() {
+    try {
+      const res = await fetch("/api/learn/summary");
+      if (!res.ok) { setCourseError(true); return; }
+      const data: CourseSummary = await res.json();
+      setCourse(data);
+      setGrade(storedGrade() ?? data.last_grade ?? 10);
+    } catch {
+      setCourseError(true);
+    }
+  }
+
+  function chooseGrade(g: number) {
+    setGrade(g);
+    try { window.localStorage.setItem(GRADE_KEY, String(g)); } catch { /* storage is optional */ }
+  }
 
   async function fetchToday() {
     try {
       const res = await fetch("/api/dashboard-today");
       if (res.ok) setToday(await res.json());
-    } catch {}
+    } catch { /* the strip is simply not shown */ }
   }
 
   function startReview(session: ReviewSession) {
@@ -57,15 +108,9 @@ export default function Dashboard() {
 
   async function fetchGoals() {
     try {
-      const res = await fetch('/api/study-plan');
+      const res = await fetch("/api/study-plan");
       if (res.ok) setGoals(await res.json());
-    } catch {}
-  }
-
-  async function getUser() {
-    const { data: { user } } = await getAuth().getUser();
-    if (!user) { router.push("/login"); return; }
-    setEmail(user.email || "");
+    } catch { /* the section is simply not shown */ }
   }
 
   async function fetchProjects() {
@@ -93,251 +138,201 @@ export default function Dashboard() {
   }
 
   async function deleteProject(id: string) {
-    if (!confirm("Delete this project and all its data?")) return;
+    if (!confirm("Delete this course and everything in it?")) return;
     await fetch(`/api/projects/${id}`, { method: "DELETE" });
     fetchProjects();
   }
 
-  async function logout() {
-    await getAuth().signOut();
-    router.push("/login");
-  }
-
-  const C = {
-    page: { minHeight: "100vh", background: "var(--bg-base)", color: "var(--text-primary)", fontFamily: "var(--font-sans)" },
-    nav: { background: "var(--bg-surface)", borderBottom: "1px solid var(--border)", padding: "0 32px", height: 56, display: "flex", alignItems: "center", justifyContent: "space-between" },
-    logo: { fontSize: 18, fontWeight: 700, letterSpacing: "-0.5px", background: "linear-gradient(135deg, #2f81f7 0%, #8b5cf6 100%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" },
-    body: { maxWidth: 960, margin: "0 auto", padding: "40px 24px" },
-    header: { marginBottom: 40 },
-    headerTitle: { fontSize: 28, fontWeight: 700, letterSpacing: "-0.5px", marginBottom: 6 },
-    headerSub: { color: "var(--text-secondary)", fontSize: 14 },
-    grid: { display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))", gap: 20, marginTop: 32 },
-    projectCard: { background: "var(--bg-surface)", border: "1px solid var(--border)", borderRadius: "var(--radius-lg)", padding: 24, cursor: "pointer", transition: "border-color 0.15s, box-shadow 0.15s", position: "relative" as const },
-    projectName: { fontSize: 16, fontWeight: 600, marginBottom: 8, color: "var(--text-primary)" },
-    projectDesc: { fontSize: 13, color: "var(--text-secondary)", lineHeight: 1.5, marginBottom: 20, minHeight: 40 },
-    actions: { display: "flex", gap: 8 },
-    openBtn: { flex: 1, background: "var(--accent)", color: "white", border: "none", borderRadius: "var(--radius-md)", padding: "9px 0", fontSize: 13, fontWeight: 600, cursor: "pointer" },
-    deleteBtn: { background: "transparent", color: "var(--text-muted)", border: "1px solid var(--border)", borderRadius: "var(--radius-md)", padding: "9px 14px", fontSize: 12, cursor: "pointer" },
-    newCard: { background: "var(--bg-elevated)", border: "1px dashed var(--border)", borderRadius: "var(--radius-lg)", padding: 24, cursor: "pointer", display: "flex", flexDirection: "column" as const, alignItems: "center", justifyContent: "center", minHeight: 160, transition: "border-color 0.15s", gap: 8 },
-    newCardText: { fontSize: 14, color: "var(--text-secondary)", fontWeight: 500 },
-    modal: { position: "fixed" as const, inset: 0, background: "rgba(0,0,0,0.7)", display: "flex", alignItems: "center", justifyContent: "center", zIndex: 100, padding: 24 },
-    modalBox: { background: "var(--bg-elevated)", border: "1px solid var(--border)", borderRadius: "var(--radius-xl)", padding: 32, width: "100%", maxWidth: 440, boxShadow: "var(--shadow-lg)" },
-    modalTitle: { fontSize: 20, fontWeight: 700, marginBottom: 24 },
-    label: { fontSize: 12, fontWeight: 600, color: "var(--text-secondary)", textTransform: "uppercase" as const, letterSpacing: "0.05em", display: "block", marginBottom: 8 },
-    formGroup: { marginBottom: 20 },
-    modalActions: { display: "flex", gap: 12, marginTop: 28 },
-  };
+  const g = course?.grades.find(x => x.grade === grade) ?? null;
+  const percent = g && g.topics > 0 ? Math.round((g.done / g.topics) * 100) : 0;
+  const courseText = g
+    ? `${g.book}. ${g.chapters} chapters and ${g.topics} topics, in textbook order. Every topic opens: ` +
+      (g.lessons > 0 ? `${g.lessons} as full lessons, the rest as topic pages` : "for now as a topic page") +
+      " with the textbook's own line and, where one fits, a figure you can change."
+    : "";
+  const showToday = !!today && (today.dueCount > 0 || !!today.nextConcept || today.studyStreak > 0);
 
   return (
-    <div style={C.page}>
-      <nav style={C.nav}>
-        <span style={C.logo}>LearnOS</span>
-        <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-          <span style={{ fontSize: 13, color: "var(--text-secondary)" }}>{email}</span>
-          <button onClick={() => router.push("/settings")} style={{ background: "transparent", border: "1px solid var(--border)", color: "var(--text-secondary)", padding: "6px 14px", borderRadius: "var(--radius-md)", cursor: "pointer", fontSize: 13 }}>
-            Settings
-          </button>
-          <button onClick={logout} style={{ background: "transparent", border: "1px solid var(--border)", color: "var(--text-secondary)", padding: "6px 14px", borderRadius: "var(--radius-md)", cursor: "pointer", fontSize: 13 }}>
-            Sign out
-          </button>
-        </div>
-      </nav>
+    <div style={{ minHeight: "100vh", background: "var(--bg-base)", color: "var(--text-primary)" }}>
+      <AppHeader />
+      <main className="page">
 
-      <div style={C.body}>
-        <div style={C.header}>
-          <h1 style={C.headerTitle}>Your courses</h1>
-          <p style={C.headerSub}>Upload any study material and LearnOS builds an AI tutor for it</p>
-        </div>
-
-        {today && (today.dueCount > 0 || today.nextConcept || today.studyStreak > 0) && (
-          <div style={{
-            background: "var(--bg-surface)", border: "1px solid var(--border)",
-            borderRadius: "var(--radius-lg)", padding: "20px 24px", marginBottom: 32,
-            display: "flex", flexWrap: "wrap", alignItems: "center", gap: 24,
-          }}>
-            <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-              <div style={{ fontSize: 13, fontWeight: 600, color: "var(--text-primary)", textTransform: "uppercase", letterSpacing: "0.05em" }}>Today</div>
-            </div>
-
-            {today.studyStreak > 0 && (
-              <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
-                <span style={{ fontSize: 22, fontWeight: 700, color: "var(--amber)" }}>{today.studyStreak}</span>
-                <span style={{ fontSize: 11, color: "var(--text-muted)" }}>day streak</span>
-              </div>
-            )}
-
-            {today.dueCount > 0 ? (
-              <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
-                <span style={{ fontSize: 22, fontWeight: 700, color: "var(--accent)" }}>{today.dueCount}</span>
-                <span style={{ fontSize: 11, color: "var(--text-muted)" }}>{today.dueCount === 1 ? "concept" : "concepts"} due ~{today.estimatedMinutes} min</span>
-              </div>
+        {/* 1. The NCERT course every user has */}
+        <section className="panel ncert-course" aria-labelledby="ncert-title">
+          <div className="ncert-course__main">
+            <h1 id="ncert-title" className="ncert-course__title">NCERT Mathematics, Class {grade}</h1>
+            {g ? (
+              <p className="ncert-course__text">{courseText}</p>
             ) : (
-              <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
-                <span style={{ fontSize: 14, fontWeight: 600, color: "var(--green)" }}>All caught up</span>
-                <span style={{ fontSize: 11, color: "var(--text-muted)" }}>nothing due - keep learning</span>
-              </div>
+              <p className="ncert-course__text">
+                {courseError ? "The course list could not be loaded. Stop the server, start it again and reload this page." : "Loading the course..."}
+              </p>
             )}
-
-            <div style={{ flex: 1 }} />
-
-            {today.reviewSessions && today.reviewSessions.length > 0 && (
-              <button
-                onClick={() => startReview(today.reviewSessions[0])}
-                style={{ background: "var(--accent)", color: "white", border: "none", borderRadius: "var(--radius-md)", padding: "10px 20px", fontSize: 14, fontWeight: 600, cursor: "pointer" }}
-              >
-                Review {today.reviewSessions[0].count} due in {today.reviewSessions[0].projectName}
-              </button>
-            )}
-
-            {(!today.reviewSessions || today.reviewSessions.length === 0) && today.nextConcept && (
-              <button
-                onClick={() => router.push(`/project/${today.nextConcept!.projectId}`)}
-                style={{ background: "var(--accent)", color: "white", border: "none", borderRadius: "var(--radius-md)", padding: "10px 20px", fontSize: 14, fontWeight: 600, cursor: "pointer" }}
-              >
-                Continue {today.nextConcept.topic}
-              </button>
-            )}
-          </div>
-        )}
-
-        {/* Goals / Study Plans */}
-        {goals.length > 0 && (
-          <div style={{ marginBottom: 28 }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
-              <h2 style={{ margin: 0, fontSize: 17, fontWeight: 700 }}>Active study plans</h2>
-              <button
-                onClick={() => router.push('/goal/new')}
-                style={{ fontSize: 12, padding: '6px 14px', borderRadius: 8, background: 'var(--accent)', color: '#0d1117', border: 'none', cursor: 'pointer', fontWeight: 600 }}
-              >
-                + New goal
-              </button>
-            </div>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-              {goals.map(g => {
-                const daysLeft = g.exam_date
-                  ? Math.max(0, Math.ceil((new Date(g.exam_date).getTime() - Date.now()) / 86400000))
-                  : null
-                const subjects = g.goal_projects.map(gp => gp.subject).filter(Boolean).join(' · ')
-                return (
-                  <div
-                    key={g.id}
-                    onClick={() => router.push('/goal/' + g.id)}
-                    style={{ background: 'var(--bg-surface)', border: '1px solid var(--border)', borderRadius: 12, padding: '14px 16px', cursor: 'pointer', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}
-                  >
-                    <div>
-                      <div style={{ fontWeight: 700, fontSize: 15 }}>{g.goal_name}</div>
-                      {subjects && <div style={{ fontSize: 12, color: 'var(--text-muted)', marginTop: 2 }}>{subjects}</div>}
-                    </div>
-                    <div style={{ display: 'flex', gap: 14, alignItems: 'center' }}>
-                      <div style={{ textAlign: 'center' }}>
-                        <div style={{ fontSize: 18, fontWeight: 700, color: 'var(--green)' }}>{g.exam_readiness ?? 0}%</div>
-                        <div style={{ fontSize: 10, color: 'var(--text-muted)' }}>ready</div>
-                      </div>
-                      {(g.current_streak ?? 0) > 0 && (
-                        <div style={{ textAlign: 'center' }}>
-                          <div style={{ fontSize: 18, fontWeight: 700, color: 'var(--amber)' }}>{g.current_streak}🔥</div>
-                          <div style={{ fontSize: 10, color: 'var(--text-muted)' }}>streak</div>
-                        </div>
-                      )}
-                      {daysLeft !== null && (
-                        <div style={{ textAlign: 'center' }}>
-                          <div style={{ fontSize: 18, fontWeight: 700, color: daysLeft < 30 ? 'var(--amber)' : 'var(--accent)' }}>{daysLeft}</div>
-                          <div style={{ fontSize: 10, color: 'var(--text-muted)' }}>days</div>
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                )
-              })}
+            <div className="class-picker" role="tablist" aria-label="Choose your class">
+              {GRADES.map(n => (
+                <button key={n} type="button" role="tab" aria-selected={n === grade} onClick={() => chooseGrade(n)}>
+                  {n}
+                </button>
+              ))}
             </div>
           </div>
-        )}
-        {goals.length === 0 && loaded && (
-          <div style={{ marginBottom: 20, padding: '16px 18px', background: 'var(--bg-surface)', border: '1px solid var(--border)', borderRadius: 12, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+          <div className="ncert-course__side">
             <div>
-              <div style={{ fontSize: 14, fontWeight: 600 }}>Set a study goal</div>
-              <div style={{ fontSize: 12, color: 'var(--text-muted)', marginTop: 2 }}>Get a daily AI-powered plan toward your exam or certification.</div>
+              <div className="today__figure">{g ? `${g.done} of ${g.topics}` : "-"}</div>
+              <div className="today__label">topics you have marked as done</div>
             </div>
-            <button
-              onClick={() => router.push('/goal/new')}
-              style={{ fontSize: 13, padding: '8px 16px', borderRadius: 8, background: 'var(--accent)', color: '#0d1117', border: 'none', cursor: 'pointer', fontWeight: 600, flexShrink: 0 }}
-            >
-              Get started
-            </button>
+            <div className="meter" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={percent} aria-label="Course progress">
+              <span style={{ width: `${percent}%` }} />
+            </div>
+            <Link href={`/learn?grade=${grade}`} className="btn btn--primary">
+              {g && g.done > 0 ? `Continue Class ${grade}` : `Start Class ${grade}`}
+            </Link>
           </div>
+        </section>
+
+        {/* 2. Today */}
+        {showToday && today && (
+          <>
+            <div className="section-head">
+              <h2 className="section-title">Today</h2>
+            </div>
+            <div className="panel today">
+              {today.studyStreak > 0 && (
+                <div>
+                  <div className="today__figure" style={{ color: "var(--amber)" }}>{today.studyStreak}</div>
+                  <div className="today__label">day streak</div>
+                </div>
+              )}
+              {today.dueCount > 0 ? (
+                <div>
+                  <div className="today__figure">{today.dueCount}</div>
+                  <div className="today__label">
+                    {today.dueCount === 1 ? "concept" : "concepts"} to review, about {today.estimatedMinutes} min
+                  </div>
+                </div>
+              ) : (
+                <div>
+                  <div className="today__figure" style={{ color: "var(--green)", fontSize: 18 }}>Nothing due</div>
+                  <div className="today__label">you are up to date with reviews</div>
+                </div>
+              )}
+              <div style={{ flex: 1 }} />
+              {today.reviewSessions && today.reviewSessions.length > 0 && (
+                <button type="button" className="btn btn--primary" onClick={() => startReview(today.reviewSessions[0])}>
+                  Review {today.reviewSessions[0].count} in {today.reviewSessions[0].projectName}
+                </button>
+              )}
+              {(!today.reviewSessions || today.reviewSessions.length === 0) && today.nextConcept && (
+                <button type="button" className="btn btn--primary" onClick={() => router.push(`/project/${today.nextConcept!.projectId}`)}>
+                  Continue {today.nextConcept.topic}
+                </button>
+              )}
+            </div>
+          </>
         )}
 
-        <div style={C.grid}>
-          {projects.length === 0 && loaded && (
-            <div style={{ gridColumn: "1 / -1", textAlign: "center", padding: "60px 24px", color: "var(--text-muted)" }}>
-              <div style={{ fontSize: 48, marginBottom: 16 }}>[books]</div>
-              <div style={{ fontSize: 18, fontWeight: 600, color: "var(--text-secondary)", marginBottom: 8 }}>No courses yet</div>
-              <div style={{ fontSize: 14, marginBottom: 24 }}>Create your first course and upload your study materials to get started.</div>
-            </div>
-          )}
+        {/* Study plans */}
+        <div className="section-head">
+          <h2 className="section-title">Study plans</h2>
+          <button type="button" className="btn btn--small" onClick={() => router.push("/goal/new")}>New study plan</button>
+        </div>
+        {goals.length === 0 && loaded && (
+          <div className="notice">
+            No study plan yet. Set an exam or a date and LearnOS lays out what to study each day.
+          </div>
+        )}
+        {goals.map(goal => {
+          const daysLeft = goal.exam_date
+            ? Math.max(0, Math.ceil((new Date(goal.exam_date).getTime() - Date.now()) / 86400000))
+            : null;
+          const subjects = goal.goal_projects.map(gp => gp.subject).filter(Boolean).join(", ");
+          return (
+            <button key={goal.id} type="button" className="panel plan-row" onClick={() => router.push("/goal/" + goal.id)}>
+              <span>
+                <span style={{ display: "block", fontWeight: 650, fontSize: 16 }}>{goal.goal_name}</span>
+                {subjects && <span className="today__label">{subjects}</span>}
+              </span>
+              <span style={{ display: "flex", gap: 22, alignItems: "center", textAlign: "center" }}>
+                <span>
+                  <span className="today__figure" style={{ display: "block", fontSize: 20, color: "var(--green)" }}>{goal.exam_readiness ?? 0}%</span>
+                  <span className="today__label">ready</span>
+                </span>
+                {(goal.current_streak ?? 0) > 0 && (
+                  <span>
+                    <span className="today__figure" style={{ display: "block", fontSize: 20, color: "var(--amber)" }}>{goal.current_streak}</span>
+                    <span className="today__label">day streak</span>
+                  </span>
+                )}
+                {daysLeft !== null && (
+                  <span>
+                    <span className="today__figure" style={{ display: "block", fontSize: 20, color: daysLeft < 30 ? "var(--amber)" : "var(--text-primary)" }}>{daysLeft}</span>
+                    <span className="today__label">days left</span>
+                  </span>
+                )}
+              </span>
+            </button>
+          );
+        })}
+
+        {/* 3. The student's own courses */}
+        <div className="section-head">
+          <h2 className="section-title">Your own courses</h2>
+          <span className="section-note">Upload notes or a PDF and study it with the AI tutor.</span>
+        </div>
+        <div className="course-grid">
           {projects.map(p => (
-            <div
-              key={p.id}
-              style={C.projectCard}
-              onMouseEnter={e => { (e.currentTarget as HTMLDivElement).style.borderColor = "var(--accent)"; (e.currentTarget as HTMLDivElement).style.boxShadow = "0 0 0 1px var(--accent), var(--shadow-md)"; }}
-              onMouseLeave={e => { (e.currentTarget as HTMLDivElement).style.borderColor = "var(--border)"; (e.currentTarget as HTMLDivElement).style.boxShadow = "none"; }}
-            >
-              <div style={C.projectName}>{p.name}</div>
-              <div style={C.projectDesc}>{p.description || "No description"}</div>
-              <div style={C.actions}>
-                <button style={C.openBtn} onClick={() => router.push(`/project/${p.id}`)}>
+            <div key={p.id} className="panel course-card">
+              <h3 className="course-card__name">{p.name}</h3>
+              <p className="course-card__desc">{p.description || "No goal set"}</p>
+              <div className="course-card__actions">
+                <button type="button" className="btn btn--primary btn--small" style={{ flex: 1 }} onClick={() => router.push(`/project/${p.id}`)}>
                   Open
                 </button>
-                <button style={C.deleteBtn} onClick={() => deleteProject(p.id)}>Delete</button>
+                <button type="button" className="btn btn--quiet btn--small" onClick={() => deleteProject(p.id)}>Delete</button>
               </div>
             </div>
           ))}
-
-          <div
-            style={C.newCard}
-            onClick={() => setShowForm(true)}
-            onMouseEnter={e => { (e.currentTarget as HTMLDivElement).style.borderColor = "var(--accent)"; }}
-            onMouseLeave={e => { (e.currentTarget as HTMLDivElement).style.borderColor = "var(--border)"; }}
-          >
-            <div style={{ fontSize: 28, color: "var(--accent)" }}>+</div>
-            <div style={C.newCardText}>New course</div>
-          </div>
+          <button type="button" className="panel course-card course-card--new" onClick={() => setShowForm(true)}>
+            <span style={{ fontSize: 26, lineHeight: 1, color: "var(--accent)" }}>+</span>
+            <span>New course</span>
+            {projects.length === 0 && loaded && (
+              <span style={{ fontWeight: 400, fontSize: 14, color: "var(--text-muted)" }}>
+                You have no courses of your own yet.
+              </span>
+            )}
+          </button>
         </div>
-      </div>
+      </main>
 
       {showForm && (
-        <div style={C.modal} onClick={e => { if (e.target === e.currentTarget) setShowForm(false); }}>
-          <div style={C.modalBox}>
-            <div style={C.modalTitle}>Create new course</div>
-            <div style={C.formGroup}>
-              <label style={C.label}>Course name *</label>
+        <div className="modal-backdrop" onClick={e => { if (e.target === e.currentTarget) setShowForm(false); }}>
+          <div className="modal" role="dialog" aria-modal="true" aria-labelledby="new-course-title">
+            <h2 id="new-course-title" className="section-title" style={{ marginBottom: 20 }}>New course</h2>
+            <div style={{ marginBottom: 18 }}>
+              <label className="field-label" htmlFor="course-name">Course name</label>
               <input
+                id="course-name"
                 value={projectName}
                 onChange={e => setProjectName(e.target.value)}
-                placeholder="e.g. Six Sigma Yellow Belt, AWS Cloud Practitioner..."
+                placeholder="Class 10 Science, Six Sigma Yellow Belt"
                 autoFocus
-                onKeyDown={e => e.key === 'Enter' && createProject()}
+                onKeyDown={e => e.key === "Enter" && createProject()}
               />
             </div>
-            <div style={C.formGroup}>
-              <label style={C.label}>Goal (optional)</label>
+            <div style={{ marginBottom: 24 }}>
+              <label className="field-label" htmlFor="course-goal">Goal (optional)</label>
               <input
+                id="course-goal"
                 value={projectDescription}
                 onChange={e => setProjectDescription(e.target.value)}
-                placeholder="e.g. Pass the exam by July 2026"
+                placeholder="Finish the syllabus before the half-yearly exam"
               />
             </div>
-            <div style={C.modalActions}>
-              <button
-                onClick={createProject}
-                disabled={creating || !projectName.trim()}
-                style={{ ...C.openBtn, flex: 1, opacity: (!projectName.trim() || creating) ? 0.5 : 1 }}
-              >
+            <div style={{ display: "flex", gap: 10 }}>
+              <button type="button" className="btn btn--primary" style={{ flex: 1 }} onClick={createProject} disabled={creating || !projectName.trim()}>
                 {creating ? "Creating..." : "Create course"}
               </button>
-              <button onClick={() => setShowForm(false)} style={{ ...C.deleteBtn, padding: "9px 20px" }}>
-                Cancel
-              </button>
+              <button type="button" className="btn btn--quiet" onClick={() => setShowForm(false)}>Cancel</button>
             </div>
           </div>
         </div>

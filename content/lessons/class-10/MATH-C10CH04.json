@@ -1,0 +1,955 @@
+[
+ {
+  "concept_id": "MATH-C10CH04-001",
+  "version": 1,
+  "status": "draft",
+  "source": {
+   "span": "ax² + bx + c = 0, a ≠ 0 is called the standard form of a quadratic equation.",
+   "where": "NCERT Mathematics, Class X, Chapter 4 Quadratic Equations, Section 4.2",
+   "file": "jemh104"
+  },
+  "covers": [
+   "S4.1",
+   "S4.2",
+   "R1"
+  ],
+  "imagine": "A room is 2 metres longer than it is wide, and its floor needs exactly 48 square metres of tiles. You do not know the width. But the width decides the length, and the two multiplied together must give 48. The unknown is about to be multiplied by itself.",
+  "predict": {
+   "q": "If the width is x metres, which equation must x satisfy?",
+   "options": [
+    "x² + 2x = 48",
+    "2x + 2 = 48",
+    "x + 2 = 48",
+    "x² + 2 = 48"
+   ],
+   "answer": 0,
+   "reveal": "The length is x + 2, so the area is x(x + 2) = x² + 2x, and this must equal 48. Written with 0 on one side: x² + 2x − 48 = 0. The unknown appears squared. An equation like this is called a quadratic equation, and it turns up whenever an unknown gets multiplied by itself: areas, products, right triangles."
+  },
+  "explain": [
+   {
+    "say": "A quadratic equation in the variable x is an equation of the form ax² + bx + c = 0, where a, b and c are real numbers and a ≠ 0. Examples: 2x² + x − 300 = 0, 2x² − 3x + 1 = 0, 4x − 3x² + 2 = 0 and 1 − x² + 300 = 0.",
+    "why": "The condition a ≠ 0 is what keeps the x² term alive. With a = 0 the equation collapses to bx + c = 0, which is only linear."
+   },
+   {
+    "say": "More generally, any equation p(x) = 0 in which p(x) is a polynomial of degree 2 is a quadratic equation. When the terms are written in descending order of degree, ax² + bx + c = 0, the equation is in standard form."
+   },
+   {
+    "say": "Where they come from: your textbook's prayer hall must have a carpet area of 300 m², with length one metre more than twice the breadth. If the breadth is x metres, the length is 2x + 1 and the area is x(2x + 1) = 2x² + x. So 2x² + x = 300, that is, 2x² + x − 300 = 0."
+   },
+   {
+    "say": "You often cannot tell by looking. Simplify first. (x − 2)² + 1 = 2x − 3 becomes x² − 4x + 5 = 2x − 3, that is, x² − 6x + 8 = 0: quadratic. But x(x + 1) + 8 = (x + 2)(x − 2) becomes x² + x + 8 = x² − 4, that is, x + 12 = 0: not quadratic.",
+    "why": "In the second equation both sides contain x², and the two x² terms cancel. What looked like degree 2 was really degree 1."
+   },
+   {
+    "say": "It can go the other way as well. (x + 2)³ = x³ − 4 looks cubic. Expand: x³ + 6x² + 12x + 8 = x³ − 4. The x³ terms cancel, leaving 6x² + 12x + 12 = 0, that is, x² + 2x + 2 = 0: a quadratic equation.",
+    "why": "The degree of an equation is decided only after everything is brought to one side and like terms are combined."
+   }
+  ],
+  "figure": {
+   "widget": "quadratic_graph",
+   "initial": {
+    "a": 1,
+    "b": -2,
+    "c": -3
+   },
+   "task": "Slide a towards 0. What happens to the curve at a = 0? Is the equation still quadratic?"
+  },
+  "example": {
+   "ref": "E1",
+   "problem": "Represent these situations mathematically. (i) John and Jivanti together have 45 marbles. Both of them lost 5 marbles each, and the product of the numbers of marbles they now have is 124. How many marbles did they have to start with? (ii) A cottage industry produces a certain number of toys in a day. The cost of production of each toy (in rupees) is 55 minus the number of toys produced in a day. On a particular day the total cost of production was ₹750. How many toys were produced that day?",
+   "steps": [
+    "(i) Let John have x marbles. Together they have 45, so Jivanti has 45 − x.",
+    "After each loses 5, John has x − 5 and Jivanti has 45 − x − 5 = 40 − x.",
+    "Their product is 124: (x − 5)(40 − x) = 124, that is, −x² + 45x − 200 = 124.",
+    "So −x² + 45x − 324 = 0, that is, x² − 45x + 324 = 0. This is the required equation.",
+    "(ii) Let x toys be produced that day. Each costs 55 − x rupees, so the total cost is x(55 − x).",
+    "x(55 − x) = 750 gives 55x − x² = 750, that is, x² − 55x + 750 = 0. This is the required equation."
+   ]
+  },
+  "more_examples": [
+   {
+    "ref": "E2",
+    "problem": "Check whether the following are quadratic equations: (i) (x − 2)² + 1 = 2x − 3 (ii) x(x + 1) + 8 = (x + 2)(x − 2) (iii) x(2x + 3) = x² + 1 (iv) (x + 2)³ = x³ − 4",
+    "steps": [
+     "(i) Left side: x² − 4x + 4 + 1 = x² − 4x + 5. So x² − 4x + 5 = 2x − 3, that is, x² − 6x + 8 = 0. It has the form ax² + bx + c = 0: a quadratic equation.",
+     "(ii) Left side: x² + x + 8. Right side: x² − 4. So x² + x + 8 = x² − 4, that is, x + 12 = 0. Not of the form ax² + bx + c = 0 with a ≠ 0: not a quadratic equation.",
+     "(iii) Left side: 2x² + 3x. So 2x² + 3x = x² + 1, that is, x² + 3x − 1 = 0: a quadratic equation.",
+     "(iv) Left side: x³ + 6x² + 12x + 8. So x³ + 6x² + 12x + 8 = x³ − 4, that is, 6x² + 12x + 12 = 0, or x² + 2x + 2 = 0: a quadratic equation."
+    ]
+   }
+  ],
+  "checks": [
+   {
+    "q": "Which of these is a quadratic equation?",
+    "options": [
+     "x² − 5x = x² + 3",
+     "x³ = 8",
+     "2x + 3 = 0",
+     "x(x + 3) = 10"
+    ],
+    "answer": 3,
+    "why": [
+     "The x² terms cancel, leaving −5x = 3, which is linear.",
+     "The highest power of x is 3: a cubic equation.",
+     "The highest power of x is 1: a linear equation.",
+     "Right: it simplifies to x² + 3x − 10 = 0, and the x² term survives."
+    ]
+   },
+   {
+    "q": "Write 4x − 3x² + 2 = 0 in standard form. What are a, b and c?",
+    "options": [
+     "a = 4, b = −3, c = 2",
+     "a = 3, b = 4, c = 2",
+     "a = −3, b = 4, c = 2",
+     "a = −3, b = 2, c = 4"
+    ],
+    "answer": 2,
+    "why": [
+     "a goes with x², not with the term that happens to be written first.",
+     "The coefficient of x² is −3. The sign belongs to the coefficient.",
+     "Right: in descending order it is −3x² + 4x + 2 = 0, so a = −3, b = 4, c = 2.",
+     "b is the coefficient of x, which is 4, and c is the constant, 2."
+    ]
+   },
+   {
+    "q": "The product of two consecutive positive integers is 72. If the smaller one is x, which equation does x satisfy?",
+    "options": [
+     "x² + x − 72 = 0",
+     "x² + 1 = 72",
+     "2x + 1 = 72",
+     "x² − 72 = 0"
+    ],
+    "answer": 0,
+    "why": [
+     "Right: x(x + 1) = 72 gives x² + x − 72 = 0.",
+     "The next integer after x is x + 1, and it must be multiplied by x.",
+     "That would be their sum, x + (x + 1), not their product.",
+     "That would be x times x. Consecutive integers are x and x + 1."
+    ]
+   }
+  ],
+  "mistake": "Deciding by appearance. An equation with x² written on both sides may turn out to be linear, and one with x³ on both sides may turn out to be quadratic. Bring every term to one side, combine like terms, and only then look at the highest power that is left.",
+  "practice": [
+   {
+    "ref": "X4.1.1",
+    "part": "(i)",
+    "stem": "Check whether each of these is a quadratic equation.",
+    "q": "(x + 1)² = 2(x − 3)",
+    "answer": "Yes",
+    "steps": [
+     "x² + 2x + 1 = 2x − 6 gives x² + 7 = 0, which has the form ax² + bx + c = 0 with a = 1."
+    ]
+   },
+   {
+    "ref": "X4.1.1",
+    "part": "(ii)",
+    "q": "x² − 2x = (−2)(3 − x)",
+    "answer": "Yes",
+    "steps": [
+     "x² − 2x = −6 + 2x gives x² − 4x + 6 = 0."
+    ]
+   },
+   {
+    "ref": "X4.1.1",
+    "part": "(iii)",
+    "q": "(x − 2)(x + 1) = (x − 1)(x + 3)",
+    "answer": "No",
+    "steps": [
+     "x² − x − 2 = x² + 2x − 3. The x² terms cancel: −3x + 1 = 0, a linear equation."
+    ]
+   },
+   {
+    "ref": "X4.1.1",
+    "part": "(iv)",
+    "q": "(x − 3)(2x + 1) = x(x + 5)",
+    "answer": "Yes",
+    "steps": [
+     "2x² − 5x − 3 = x² + 5x gives x² − 10x − 3 = 0."
+    ]
+   },
+   {
+    "ref": "X4.1.1",
+    "part": "(v)",
+    "q": "(2x − 1)(x − 3) = (x + 5)(x − 1)",
+    "answer": "Yes",
+    "steps": [
+     "2x² − 7x + 3 = x² + 4x − 5 gives x² − 11x + 8 = 0."
+    ]
+   },
+   {
+    "ref": "X4.1.1",
+    "part": "(vi)",
+    "q": "x² + 3x + 1 = (x − 2)²",
+    "answer": "No",
+    "steps": [
+     "x² + 3x + 1 = x² − 4x + 4. The x² terms cancel: 7x − 3 = 0, a linear equation."
+    ]
+   },
+   {
+    "ref": "X4.1.1",
+    "part": "(vii)",
+    "q": "(x + 2)³ = 2x(x² − 1)",
+    "answer": "No",
+    "steps": [
+     "x³ + 6x² + 12x + 8 = 2x³ − 2x gives x³ − 6x² − 14x − 8 = 0. The x³ term remains, so it is a cubic equation."
+    ]
+   },
+   {
+    "ref": "X4.1.1",
+    "part": "(viii)",
+    "q": "x³ − 4x² − x + 1 = (x − 2)³",
+    "answer": "Yes",
+    "steps": [
+     "(x − 2)³ = x³ − 6x² + 12x − 8. The x³ terms cancel: 2x² − 13x + 9 = 0."
+    ]
+   },
+   {
+    "ref": "X4.1.2",
+    "part": "(i)",
+    "stem": "Represent each situation in the form of a quadratic equation.",
+    "q": "The area of a rectangular plot is 528 m². The length of the plot (in metres) is one more than twice its breadth. We need to find the length and breadth of the plot.",
+    "answer": "2x² + x − 528 = 0, where x metres is the breadth",
+    "steps": [
+     "Breadth x, length 2x + 1. Area: x(2x + 1) = 528, that is, 2x² + x − 528 = 0."
+    ]
+   },
+   {
+    "ref": "X4.1.2",
+    "part": "(ii)",
+    "q": "The product of two consecutive positive integers is 306. We need to find the integers.",
+    "answer": "x² + x − 306 = 0, where x is the smaller integer",
+    "steps": [
+     "The integers are x and x + 1. x(x + 1) = 306, that is, x² + x − 306 = 0."
+    ]
+   },
+   {
+    "ref": "X4.1.2",
+    "part": "(iii)",
+    "q": "Rohan's mother is 26 years older than him. The product of their ages (in years) 3 years from now will be 360. We would like to find Rohan's present age.",
+    "answer": "x² + 32x − 273 = 0, where x years is Rohan's present age",
+    "steps": [
+     "Rohan is x, his mother x + 26. In 3 years: x + 3 and x + 29.",
+     "(x + 3)(x + 29) = 360 gives x² + 32x + 87 = 360, that is, x² + 32x − 273 = 0."
+    ]
+   },
+   {
+    "ref": "X4.1.2",
+    "part": "(iv)",
+    "q": "A train travels a distance of 480 km at a uniform speed. If the speed had been 8 km/h less, it would have taken 3 hours more to cover the same distance. We need to find the speed of the train.",
+    "answer": "u² − 8u − 1280 = 0, where u km/h is the speed of the train",
+    "steps": [
+     "Time at speed u is 480/u hours. Time at speed u − 8 is 480/(u − 8) hours, which is 3 hours more.",
+     "480/(u − 8) − 480/u = 3. Multiply by u(u − 8): 480u − 480(u − 8) = 3u(u − 8).",
+     "3840 = 3u² − 24u, that is, u² − 8u − 1280 = 0."
+    ]
+   }
+  ],
+  "notes": [
+   {
+    "title": "Remark: be careful",
+    "text": "In part (ii) of the example on checking equations, the equation appears to be quadratic but is not. In part (iv) the equation appears to be cubic, of degree 3, but turns out to be quadratic. Often an equation has to be simplified before you can decide whether it is quadratic."
+   },
+   {
+    "title": "Who solved quadratic equations first",
+    "text": "Many people believe the Babylonians were the first: they could find two positive numbers with a given sum and a given product, which amounts to solving x² − px + q = 0. The Greek mathematician Euclid developed a geometrical way of finding lengths that we would now call solutions of quadratic equations. Solving quadratic equations in general form is often credited to ancient Indian mathematicians. Brahmagupta (C.E. 598 to 665) gave an explicit formula for equations of the form ax² + bx = c. Later Sridharacharya (C.E. 1025) derived the formula now known as the quadratic formula, as quoted by Bhaskara II, by the method of completing the square. The Arab mathematician Al-Khwarizmi (about C.E. 800) also studied quadratic equations of different types, and Abraham bar Hiyya Ha-Nasi gave complete solutions of different quadratic equations in his book Liber embadorum, published in Europe in C.E. 1145."
+   },
+   {
+    "title": "What the chapter covers",
+    "text": "The introduction says the chapter studies quadratic equations and various ways of finding their roots, together with some applications in daily-life situations."
+   }
+  ],
+  "what_if": [
+   {
+    "q": "What if b and c are both 0?",
+    "think": "The equation is still quadratic, because a is not 0: ax² = 0. Its only solution is x = 0. A quadratic equation needs the x² term and nothing else."
+   },
+   {
+    "q": "Why do problems about areas so often lead to quadratic equations?",
+    "think": "An area is a length times a length. If both lengths depend on the same unknown x, multiplying them produces x². The same happens with products of ages, consecutive numbers, or the sides of a right triangle."
+   },
+   {
+    "q": "The room in the opening question gave x² + 2x − 48 = 0. Could a room have two different widths?",
+    "think": "The equation has two solutions, 6 and −8, but a width cannot be negative. The equation knows only arithmetic. You have to bring the meaning back: the room is 6 m wide."
+   }
+  ],
+  "your_question": "Write one question about equations in which the unknown is squared."
+ },
+ {
+  "concept_id": "MATH-C10CH04-002",
+  "version": 1,
+  "status": "draft",
+  "source": {
+   "span": "by factorising 2x² – 5x + 3 into two linear factors and equating each factor to zero",
+   "where": "NCERT Mathematics, Class X, Chapter 4 Quadratic Equations, Section 4.3",
+   "file": "jemh104"
+  },
+  "covers": [
+   "S4.3"
+  ],
+  "imagine": "I am thinking of two numbers. I will tell you nothing about either of them, except this: when I multiply them, the answer is 0. You are not allowed to ask a single question. Even so, there is one thing you can say about my numbers with complete certainty.",
+  "predict": {
+   "q": "(x − 3)(x + 5) = 0. Which values of x make this true?",
+   "options": [
+    "Only x = 3",
+    "x = 3 or x = −5",
+    "x = −3 or x = 5",
+    "Only x = 0"
+   ],
+   "answer": 1,
+   "reveal": "A product is 0 exactly when at least one of its factors is 0. So either x − 3 = 0, giving x = 3, or x + 5 = 0, giving x = −5. This one fact about zero is the whole engine of the factorisation method: turn the quadratic into a product, then let each factor be zero in turn."
+  },
+  "explain": [
+   {
+    "say": "A real number α is a root of the quadratic equation ax² + bx + c = 0 if aα² + bα + c = 0. We also say α is a solution of the equation, or that α satisfies it. For example, 1 is a root of 2x² − 3x + 1 = 0, because 2(1)² − 3(1) + 1 = 0."
+   },
+   {
+    "say": "The roots of the equation ax² + bx + c = 0 are the same as the zeroes of the polynomial ax² + bx + c. A quadratic polynomial has at most two zeroes, so a quadratic equation has at most two roots."
+   },
+   {
+    "say": "To solve 2x² − 5x + 3 = 0, split the middle term −5x into two terms whose product equals (2x²) × 3 = 6x². The terms −2x and −3x do it: they add up to −5x and multiply to 6x².",
+    "why": "Splitting this way guarantees that the four terms can be grouped in pairs with a common bracket."
+   },
+   {
+    "say": "Group: 2x² − 2x − 3x + 3 = 2x(x − 1) − 3(x − 1) = (2x − 3)(x − 1). The equation is now (2x − 3)(x − 1) = 0."
+   },
+   {
+    "say": "Set each factor equal to zero. 2x − 3 = 0 gives x = 3/2, and x − 1 = 0 gives x = 1. The roots are 3/2 and 1.",
+    "why": "This step is allowed only because the right side is 0. From (2x − 3)(x − 1) = 6 you could conclude nothing about either factor."
+   },
+   {
+    "say": "Verify by substituting: 2(1)² − 5(1) + 3 = 0, and 2(9/4) − 5(3/2) + 3 = 4.5 − 7.5 + 3 = 0."
+   },
+   {
+    "say": "If both factors are the same, as in (x − 4)(x − 4) = 0, the root 4 is counted twice: a repeated root. And in a word problem, look at each root again: a negative length or a negative number of toys has to be rejected."
+   }
+  ],
+  "figure": {
+   "widget": "quadratic_graph",
+   "initial": {
+    "a": 1,
+    "b": -5,
+    "c": 6
+   },
+   "task": "Find the roots by factorising on paper, then check where the curve crosses the x-axis. Then try a = 2, b = −5, c = 3."
+  },
+  "example": {
+   "ref": "E3",
+   "problem": "Find the roots of the equation 2x² − 5x + 3 = 0, by factorisation.",
+   "steps": [
+    "Split the middle term −5x as −2x − 3x, because (−2x) × (−3x) = 6x² = (2x²) × 3.",
+    "2x² − 5x + 3 = 2x² − 2x − 3x + 3 = 2x(x − 1) − 3(x − 1) = (2x − 3)(x − 1).",
+    "So the equation is (2x − 3)(x − 1) = 0. Either 2x − 3 = 0 or x − 1 = 0.",
+    "2x − 3 = 0 gives x = 3/2. x − 1 = 0 gives x = 1.",
+    "The roots are 1 and 3/2. Verify that both satisfy the given equation."
+   ]
+  },
+  "more_examples": [
+   {
+    "ref": "E4",
+    "problem": "Find the roots of the quadratic equation 6x² − x − 2 = 0.",
+    "steps": [
+     "The product of the first and last terms is (6x²)(−2) = −12x². Two terms that add to −x and multiply to −12x² are 3x and −4x.",
+     "6x² − x − 2 = 6x² + 3x − 4x − 2 = 3x(2x + 1) − 2(2x + 1) = (3x − 2)(2x + 1).",
+     "(3x − 2)(2x + 1) = 0 means 3x − 2 = 0 or 2x + 1 = 0.",
+     "So x = 2/3 or x = −1/2. The roots are 2/3 and −1/2.",
+     "Verify: 6(4/9) − 2/3 − 2 = 8/3 − 2/3 − 2 = 0, and 6(1/4) + 1/2 − 2 = 0."
+    ]
+   },
+   {
+    "ref": "E5",
+    "problem": "Find the roots of the quadratic equation 3x² − 2√6x + 2 = 0.",
+    "steps": [
+     "Split the middle term: −2√6x = −√6x − √6x, since (−√6x)(−√6x) = 6x² = (3x²)(2).",
+     "3x² − √6x − √6x + 2 = √3x(√3x − √2) − √2(√3x − √2) = (√3x − √2)(√3x − √2).",
+     "So the equation is (√3x − √2)(√3x − √2) = 0.",
+     "√3x − √2 = 0 gives x = √2/√3 = √(2/3).",
+     "The same factor appears twice, so this root is repeated. The roots are √(2/3) and √(2/3)."
+    ]
+   },
+   {
+    "ref": "E6",
+    "problem": "Find the dimensions of the prayer hall from the start of the chapter: its carpet area is 300 m² and its length is one metre more than twice its breadth.",
+    "steps": [
+     "If the breadth is x metres, x satisfies 2x² + x − 300 = 0.",
+     "Split the middle term: 2x² − 24x + 25x − 300 = 0.",
+     "2x(x − 12) + 25(x − 12) = 0, that is, (x − 12)(2x + 25) = 0.",
+     "So x = 12 or x = −12.5.",
+     "x is a breadth, so it cannot be negative. The breadth is 12 m.",
+     "The length is 2x + 1 = 25 m. Check: 12 × 25 = 300."
+    ]
+   }
+  ],
+  "checks": [
+   {
+    "q": "What are the roots of x² − 7x + 12 = 0?",
+    "options": [
+     "2 and 6",
+     "−3 and −4",
+     "3 and 4",
+     "1 and 12"
+    ],
+    "answer": 2,
+    "why": [
+     "2 × 6 = 12, but 2 + 6 = 8, not 7.",
+     "These multiply to 12 but add to −7, which would suit x² + 7x + 12 = 0.",
+     "Right: x² − 7x + 12 = (x − 3)(x − 4), so x = 3 or x = 4.",
+     "1 × 12 = 12, but 1 + 12 = 13, not 7."
+    ]
+   },
+   {
+    "q": "To factorise 6x² − x − 2 you split −x into two terms. Their coefficients must add to −1 and multiply to what?",
+    "options": [
+     "−2",
+     "6",
+     "12",
+     "−12"
+    ],
+    "answer": 3,
+    "why": [
+     "−2 is only the constant term. The coefficient of x² has to be multiplied in.",
+     "6 is only the coefficient of x². The constant term has to be multiplied in.",
+     "The sign matters: 6 × (−2) is −12.",
+     "Right: 6 × (−2) = −12. The numbers are 3 and −4."
+    ]
+   },
+   {
+    "q": "The breadth x of a hall, in metres, satisfies (x − 12)(2x + 25) = 0. What is the breadth?",
+    "options": [
+     "12 m or −12.5 m",
+     "12 m",
+     "12.5 m",
+     "25 m"
+    ],
+    "answer": 1,
+    "why": [
+     "Both numbers are roots of the equation, but a breadth cannot be negative.",
+     "Right: x = 12 or x = −12.5, and only the positive root can be a length.",
+     "The root is −12.5, and it is rejected because it is negative. Dropping the sign is not allowed.",
+     "25 comes from the factor 2x + 25. It is not a root."
+    ]
+   }
+  ],
+  "mistake": "Cancelling x from both sides. From x² = 5x some students divide by x and get x = 5. That throws away the root x = 0. Bring everything to one side instead: x² − 5x = 0, x(x − 5) = 0, so x = 0 or x = 5. Never divide an equation by something that could be zero.",
+  "practice": [
+   {
+    "ref": "X4.2.1",
+    "part": "(i)",
+    "stem": "Find the roots of each quadratic equation by factorisation.",
+    "q": "x² − 3x − 10 = 0",
+    "answer": "−2 and 5",
+    "steps": [
+     "x² − 5x + 2x − 10 = x(x − 5) + 2(x − 5) = (x − 5)(x + 2).",
+     "x = 5 or x = −2."
+    ]
+   },
+   {
+    "ref": "X4.2.1",
+    "part": "(ii)",
+    "q": "2x² + x − 6 = 0",
+    "answer": "−2 and 3/2",
+    "steps": [
+     "2x² + 4x − 3x − 6 = 2x(x + 2) − 3(x + 2) = (2x − 3)(x + 2).",
+     "x = 3/2 or x = −2."
+    ]
+   },
+   {
+    "ref": "X4.2.1",
+    "part": "(iii)",
+    "q": "√2x² + 7x + 5√2 = 0",
+    "answer": "−5/√2 and −√2",
+    "steps": [
+     "The product of the first and last terms is (√2x²)(5√2) = 10x². Split 7x as 2x + 5x.",
+     "√2x² + 2x + 5x + 5√2 = √2x(x + √2) + 5(x + √2) = (√2x + 5)(x + √2).",
+     "x = −5/√2 or x = −√2."
+    ]
+   },
+   {
+    "ref": "X4.2.1",
+    "part": "(iv)",
+    "q": "2x² − x + 1/8 = 0",
+    "answer": "1/4 and 1/4",
+    "steps": [
+     "Multiply by 8: 16x² − 8x + 1 = 0.",
+     "This is (4x − 1)² = 0, so x = 1/4, repeated."
+    ]
+   },
+   {
+    "ref": "X4.2.1",
+    "part": "(v)",
+    "q": "100x² − 20x + 1 = 0",
+    "answer": "1/10 and 1/10",
+    "steps": [
+     "100x² − 10x − 10x + 1 = 10x(10x − 1) − 1(10x − 1) = (10x − 1)².",
+     "x = 1/10, repeated."
+    ]
+   },
+   {
+    "ref": "X4.2.2",
+    "part": "(i)",
+    "stem": "Solve the two problems of the marbles-and-toys example.",
+    "q": "John and Jivanti together have 45 marbles. Both lost 5 marbles each, and the product of the numbers of marbles they now have is 124. How many marbles did they have to start with?",
+    "answer": "9 and 36",
+    "steps": [
+     "The equation is x² − 45x + 324 = 0, where x is the number John had.",
+     "x² − 36x − 9x + 324 = (x − 36)(x − 9) = 0, so x = 36 or x = 9.",
+     "If John had 36, Jivanti had 9. If John had 9, Jivanti had 36. Either way the numbers are 9 and 36."
+    ]
+   },
+   {
+    "ref": "X4.2.2",
+    "part": "(ii)",
+    "q": "The cost of production of each toy (in rupees) is 55 minus the number of toys produced in a day. On a particular day the total cost of production was ₹750. How many toys were produced that day?",
+    "answer": "25 or 30 toys",
+    "steps": [
+     "The equation is x² − 55x + 750 = 0.",
+     "x² − 25x − 30x + 750 = (x − 25)(x − 30) = 0, so x = 25 or x = 30.",
+     "Both fit: 25 toys at ₹30 each, or 30 toys at ₹25 each, cost ₹750."
+    ]
+   },
+   {
+    "ref": "X4.2.3",
+    "q": "Find two numbers whose sum is 27 and product is 182.",
+    "answer": "13 and 14",
+    "steps": [
+     "Let one number be x. The other is 27 − x.",
+     "x(27 − x) = 182 gives x² − 27x + 182 = 0.",
+     "(x − 13)(x − 14) = 0, so x = 13 or 14. The numbers are 13 and 14."
+    ]
+   },
+   {
+    "ref": "X4.2.4",
+    "q": "Find two consecutive positive integers, the sum of whose squares is 365.",
+    "answer": "13 and 14",
+    "steps": [
+     "Let the integers be x and x + 1.",
+     "x² + (x + 1)² = 365 gives 2x² + 2x − 364 = 0, that is, x² + x − 182 = 0.",
+     "(x + 14)(x − 13) = 0, so x = 13 (x = −14 is not positive). The integers are 13 and 14."
+    ]
+   },
+   {
+    "ref": "X4.2.5",
+    "q": "The altitude of a right triangle is 7 cm less than its base. If the hypotenuse is 13 cm, find the other two sides.",
+    "answer": "5 cm and 12 cm",
+    "steps": [
+     "Let the base be x cm. The altitude is x − 7 cm.",
+     "By the Pythagoras theorem, x² + (x − 7)² = 13², so 2x² − 14x − 120 = 0, that is, x² − 7x − 60 = 0.",
+     "(x − 12)(x + 5) = 0, so x = 12 (a side cannot be −5).",
+     "Base 12 cm, altitude 12 − 7 = 5 cm."
+    ]
+   },
+   {
+    "ref": "X4.2.6",
+    "q": "A cottage industry produces a certain number of pottery articles in a day. On a particular day the cost of production of each article (in rupees) was 3 more than twice the number of articles produced that day. If the total cost of production that day was ₹90, find the number of articles produced and the cost of each article.",
+    "answer": "6 articles, each costing ₹15",
+    "steps": [
+     "Let x articles be produced. Each costs 2x + 3 rupees.",
+     "x(2x + 3) = 90 gives 2x² + 3x − 90 = 0.",
+     "2x² + 15x − 12x − 90 = x(2x + 15) − 6(2x + 15) = (2x + 15)(x − 6) = 0.",
+     "x = 6 (the other root, −7.5, is rejected). Cost of each article: 2(6) + 3 = ₹15."
+    ]
+   }
+  ],
+  "notes": [
+   {
+    "title": "The method in one sentence",
+    "text": "If ax² + bx + c can be written as a product of two linear factors, the roots of ax² + bx + c = 0 are found by equating each factor to zero. The splitting of the middle term used for this is the one you learnt in Class IX."
+   }
+  ],
+  "what_if": [
+   {
+    "q": "What if no pair of whole numbers splits the middle term?",
+    "think": "Try x² − 4x + 1 = 0: you need two numbers with sum −4 and product 1, and no whole numbers do that. The equation still has roots, but factorising by inspection cannot find them. The quadratic formula, in the next topic, can."
+   },
+   {
+    "q": "Why can a quadratic equation never have three roots?",
+    "think": "A quadratic splits into at most two linear factors, and each linear factor is zero for exactly one value of x. Two factors, at most two roots. A third root would need a third factor, and then the degree would be 3."
+   },
+   {
+    "q": "How would you solve (x − 1)(x − 2) = 6?",
+    "think": "Not by setting x − 1 = 6. The zero-product rule needs a zero. Expand and collect: x² − 3x + 2 = 6, so x² − 3x − 4 = 0, so (x − 4)(x + 1) = 0 and x = 4 or x = −1."
+   }
+  ],
+  "your_question": "Write one question about factors, products and zero that this lesson raised for you."
+ },
+ {
+  "concept_id": "MATH-C10CH04-003",
+  "version": 1,
+  "status": "draft",
+  "source": {
+   "span": "Sridharacharya (C.E. 1025) derived a formula, now known as the quadratic formula",
+   "where": "NCERT Mathematics, Class X, Chapter 4 Quadratic Equations, Section 4.1",
+   "file": "jemh104"
+  },
+  "covers": [
+   "S4.4"
+  ],
+  "imagine": "Picture a machine with three dials marked a, b and c. Set the dials to the coefficients of any quadratic equation, pull the lever, and the roots drop out. No guessing, no clever splitting of the middle term. About a thousand years ago a mathematician in India wrote down exactly how to build that machine, using nothing but arithmetic and one square root.",
+  "predict": {
+   "q": "Try to factorise x² − 4x + 1 = 0: you need two whole numbers with sum −4 and product 1. What do you find?",
+   "options": [
+    "−1 and −3 work",
+    "−2 and −2 work",
+    "No whole numbers work, but the equation still has two roots",
+    "No whole numbers work, so the equation has no roots"
+   ],
+   "answer": 2,
+   "reveal": "No whole numbers work: −1 × −3 is 3, and −2 × −2 is 4. Yet the graph of y = x² − 4x + 1 cuts the x-axis at two points, near 0.27 and 3.73. The roots exist, and they are 2 − √3 and 2 + √3. Splitting the middle term by inspection cannot reach numbers like these. The quadratic formula can."
+  },
+  "explain": [
+   {
+    "say": "The quadratic formula: the roots of ax² + bx + c = 0 are x = (−b ± √(b² − 4ac)) / 2a, provided b² − 4ac is not negative.",
+    "why": "It comes from completing the square. Divide by a and move the constant: x² + (b/a)x = −c/a. Add (b/2a)² to both sides to make a perfect square: (x + b/2a)² = (b² − 4ac)/4a². Take square roots and move b/2a across. Your textbook states the formula and credits the derivation by completing the square to Sridharacharya."
+   },
+   {
+    "say": "To use it, first read off a, b and c with their signs. For x² − 4x + 1 = 0: a = 1, b = −4, c = 1.",
+    "why": "The formula was built for the standard form ax² + bx + c = 0. If the equation is not in that form, rearrange it first."
+   },
+   {
+    "say": "Work out b² − 4ac first: (−4)² − 4(1)(1) = 16 − 4 = 12."
+   },
+   {
+    "say": "Then x = (−(−4) ± √12)/2 = (4 ± 2√3)/2 = 2 ± √3. The two roots are 2 + √3 and 2 − √3.",
+    "why": "The sign ± is there because a positive number has two square roots. Taking + gives one root of the equation and taking − gives the other."
+   },
+   {
+    "say": "The formula never needs luck. It gives whole-number roots, fractions and roots with square roots in them by the same steps. Factorisation is quicker when it works; the formula works whenever real roots exist."
+   }
+  ],
+  "figure": {
+   "widget": "quadratic_graph",
+   "initial": {
+    "a": 1,
+    "b": 4,
+    "c": 1
+   },
+   "task": "Use the quadratic formula on paper for the equation shown, then compare with the roots here."
+  },
+  "example": {
+   "ref": "E8",
+   "problem": "A pole has to be erected at a point on the boundary of a circular park of diameter 13 metres in such a way that the difference of its distances from two diametrically opposite fixed gates A and B on the boundary is 7 metres. Is it possible to do so? If yes, at what distances from the two gates should the pole be erected?",
+   "steps": [
+    "Let P be the position of the pole and let BP = x metres. The distances differ by 7 m, so take AP = x + 7 metres.",
+    "AB = 13 m is a diameter, so angle APB = 90° (the angle in a semicircle).",
+    "By the Pythagoras theorem, AP² + PB² = AB²: (x + 7)² + x² = 13².",
+    "x² + 14x + 49 + x² = 169, so 2x² + 14x − 120 = 0, that is, x² + 7x − 60 = 0.",
+    "The pole can be placed if this equation has real roots. b² − 4ac = 7² − 4(1)(−60) = 289, which is positive. So it is possible.",
+    "By the quadratic formula, x = (−7 ± √289)/2 = (−7 ± 17)/2, so x = 5 or x = −12.",
+    "x is a distance, so x = −12 is ignored. x = 5.",
+    "The pole must be 5 m from gate B and 5 + 7 = 12 m from gate A."
+   ]
+  },
+  "checks": [
+   {
+    "q": "What are the roots of 2x² − 7x + 3 = 0?",
+    "options": [
+     "3 and 2",
+     "−3 and −1/2",
+     "7 and 3",
+     "3 and 1/2"
+    ],
+    "answer": 3,
+    "why": [
+     "Check 2 in the equation: 8 − 14 + 3 = −3, not 0.",
+     "The sign of −b was lost. b is −7, so −b is +7.",
+     "These are just coefficients of the equation, not its roots.",
+     "Right: b² − 4ac = 49 − 24 = 25, so x = (7 ± 5)/4, which is 3 or 1/2."
+    ]
+   },
+   {
+    "q": "In the equation x² − 4x + 1 = 0, what is the value of −b?",
+    "options": [
+     "4",
+     "−4",
+     "1",
+     "−1"
+    ],
+    "answer": 0,
+    "why": [
+     "Right: b = −4, so −b = +4.",
+     "−4 is b itself. The formula starts with −b.",
+     "1 is a (and also c).",
+     "−1 is neither b nor −b."
+    ]
+   },
+   {
+    "q": "For 3x² + 5x + 2 = 0, a student writes x = −5 ± √1 / 6 and reads it as −5 ± 1/6. What went wrong?",
+    "options": [
+     "b² − 4ac was worked out wrongly",
+     "Only the square root was divided by 2a: the whole of −b ± √(b² − 4ac) must be divided",
+     "The sign of b is wrong",
+     "Nothing is wrong"
+    ],
+    "answer": 1,
+    "why": [
+     "25 − 24 = 1 is correct.",
+     "Right: x = (−5 ± 1)/6, which gives −2/3 or −1. The fraction bar runs under the entire top.",
+     "b = 5, so −b = −5 is correct.",
+     "Test −5 + 1/6 in the equation: it does not give 0."
+    ]
+   }
+  ],
+  "mistake": "Dividing only part of the top by 2a. The formula is (−b ± √(b² − 4ac)) all over 2a. Write a long fraction bar under the whole numerator every time. The second classic slip is the sign of −b when b is already negative: for b = −7, −b is +7.",
+  "practice": [
+   {
+    "ref": "X4.3.1",
+    "part": "(i)",
+    "stem": "Find the nature of the roots of each quadratic equation. If real roots exist, find them.",
+    "q": "2x² − 3x + 5 = 0",
+    "answer": "Real roots do not exist",
+    "steps": [
+     "b² − 4ac = (−3)² − 4(2)(5) = 9 − 40 = −31.",
+     "This is negative, so there are no real roots."
+    ]
+   },
+   {
+    "ref": "X4.3.1",
+    "part": "(ii)",
+    "q": "3x² − 4√3x + 4 = 0",
+    "answer": "Two equal real roots: 2/√3 and 2/√3",
+    "steps": [
+     "b² − 4ac = (−4√3)² − 4(3)(4) = 48 − 48 = 0, so the roots are equal.",
+     "x = −b/2a = 4√3/6 = 2√3/3 = 2/√3."
+    ]
+   },
+   {
+    "ref": "X4.3.1",
+    "part": "(iii)",
+    "q": "2x² − 6x + 3 = 0",
+    "answer": "Two distinct real roots: (3 + √3)/2 and (3 − √3)/2",
+    "steps": [
+     "b² − 4ac = 36 − 24 = 12, which is positive, so there are two distinct real roots.",
+     "x = (6 ± √12)/4 = (6 ± 2√3)/4 = (3 ± √3)/2."
+    ]
+   }
+  ],
+  "notes": [
+   {
+    "title": "How the chapter states the formula",
+    "text": "The section on the nature of roots opens with the roots of ax² + bx + c = 0 written as x = (−b ± √(b² − 4ac))/2a, and the summary repeats it as the quadratic formula, adding the condition b² − 4ac ≥ 0. The two roots are −b/2a + √(b² − 4ac)/2a and −b/2a − √(b² − 4ac)/2a."
+   }
+  ],
+  "what_if": [
+   {
+    "q": "What if b² − 4ac comes out negative?",
+    "think": "Then the formula asks for the square root of a negative number, and no real number has a negative square. The equation has no real roots. The next topic is about exactly this quantity."
+   },
+   {
+    "q": "Is there a formula like this for cubic equations?",
+    "think": "Yes, and for degree 4 as well. They were found in Italy in the 1500s and are far more complicated. For degree 5 and higher it was later proved that no such general formula can exist at all, which surprised everyone."
+   },
+   {
+    "q": "Add the two roots given by the formula. What do you get?",
+    "think": "The square-root parts cancel and you get −2b/2a = −b/a. That is the sum of the zeroes you met in the Polynomials chapter. Multiply the two roots and you get c/a. The formula and those relations are the same fact in two forms."
+   }
+  ],
+  "your_question": "Write one question about the quadratic formula that you would like answered."
+ },
+ {
+  "concept_id": "MATH-C10CH04-004",
+  "version": 1,
+  "status": "draft",
+  "source": {
+   "span": "b² – 4ac is called the discriminant of this quadratic equation.",
+   "where": "NCERT Mathematics, Class X, Chapter 4 Quadratic Equations, Section 4.4",
+   "file": "jemh104"
+  },
+  "covers": [
+   "S4.4",
+   "S4.5"
+  ],
+  "imagine": "You have 30 metres of rope to mark out a rectangular vegetable bed. One neighbour says the bed should have an area of 50 square metres. Another says 60. Before anyone hammers in a single peg, can you tell whether each plan is even possible?",
+  "predict": {
+   "q": "With 30 m of rope around it, can the rectangular bed have an area of 60 m²?",
+   "options": [
+    "Yes, if it is made long and thin",
+    "Yes, if it is made square",
+    "No, 60 m² is impossible with 30 m of rope",
+    "It depends on which side is called the length"
+   ],
+   "answer": 2,
+   "reveal": "It is impossible. Length + breadth = 15, so if the length is x the area is x(15 − x). Asking for 60 gives x² − 15x + 60 = 0, and here b² − 4ac = 225 − 240 = −15. A negative number has no real square root, so no real length works. The same test passes the plan for 50 m²: 225 − 200 = 25, giving a bed of 10 m by 5 m. One small quantity, b² − 4ac, told you both answers before any solving."
+  },
+  "explain": [
+   {
+    "say": "In the quadratic formula x = (−b ± √(b² − 4ac))/2a, everything depends on the number under the square root. That number, b² − 4ac, is called the discriminant of the equation ax² + bx + c = 0.",
+    "why": "It 'discriminates' between the kinds of roots: it decides whether real roots exist, and whether they are different or equal."
+   },
+   {
+    "say": "If b² − 4ac > 0, the square root is a positive number, and the ± gives two different values. The equation has two distinct real roots: −b/2a + √(b² − 4ac)/2a and −b/2a − √(b² − 4ac)/2a."
+   },
+   {
+    "say": "If b² − 4ac = 0, the formula gives x = −b/2a ± 0. Both roots are −b/2a. The equation has two equal real roots.",
+    "why": "We still say 'two roots' because the polynomial has the same linear factor twice, as in (x − 3)(x − 3)."
+   },
+   {
+    "say": "If b² − 4ac < 0, there is no real number whose square is b² − 4ac. The equation has no real roots.",
+    "why": "The square of any real number, positive or negative, is never negative."
+   },
+   {
+    "say": "So you can state the nature of the roots without solving: work out b² − 4ac and look at its sign. The same test tells you whether a situation described by a quadratic equation is possible at all."
+   },
+   {
+    "say": "On a graph the three cases are the parabola cutting the x-axis at two points, touching it at one point, and not meeting it."
+   }
+  ],
+  "figure": {
+   "widget": "quadratic_graph",
+   "initial": {
+    "a": 2,
+    "b": -4,
+    "c": 5
+   },
+   "task": "Find values of c that give two roots, then two equal roots, then no real roots. Watch the discriminant change sign."
+  },
+  "example": {
+   "ref": "E7",
+   "problem": "Find the discriminant of the quadratic equation 2x² − 4x + 3 = 0, and hence find the nature of its roots.",
+   "steps": [
+    "Compare with ax² + bx + c = 0: a = 2, b = −4, c = 3.",
+    "Discriminant = b² − 4ac = (−4)² − (4 × 2 × 3) = 16 − 24 = −8.",
+    "−8 is less than 0.",
+    "So the equation has no real roots."
+   ]
+  },
+  "more_examples": [
+   {
+    "ref": "E9",
+    "problem": "Find the discriminant of the equation 3x² − 2x + 1/3 = 0 and hence find the nature of its roots. Find them, if they are real.",
+    "steps": [
+     "Here a = 3, b = −2 and c = 1/3.",
+     "Discriminant = b² − 4ac = (−2)² − 4 × 3 × (1/3) = 4 − 4 = 0.",
+     "So the equation has two equal real roots.",
+     "Each root is −b/2a = 2/6 = 1/3. The roots are 1/3 and 1/3."
+    ]
+   }
+  ],
+  "checks": [
+   {
+    "q": "What is the nature of the roots of x² + 4x + 4 = 0?",
+    "options": [
+     "Two equal real roots",
+     "Two distinct real roots",
+     "No real roots",
+     "One root is 0"
+    ],
+    "answer": 0,
+    "why": [
+     "Right: b² − 4ac = 16 − 16 = 0. Both roots are −b/2a = −2.",
+     "For distinct roots the discriminant must be positive. Here it is 16 − 16 = 0.",
+     "For no real roots the discriminant must be negative. Here it is 0.",
+     "Put x = 0: the left side is 4, not 0."
+    ]
+   },
+   {
+    "q": "What is the discriminant of 3x² − 5x + 2 = 0, and what does it tell you?",
+    "options": [
+     "−1, so no real roots",
+     "49, so two distinct real roots",
+     "1, so two distinct real roots",
+     "0, so equal roots"
+    ],
+    "answer": 2,
+    "why": [
+     "(−5)² is +25, not −25.",
+     "That adds 24 instead of subtracting it.",
+     "Right: (−5)² − 4(3)(2) = 25 − 24 = 1, which is positive.",
+     "25 − 24 is 1, not 0."
+    ]
+   },
+   {
+    "q": "For which values of k does x² + kx + 9 = 0 have two equal roots?",
+    "options": [
+     "k = 6 only",
+     "k = 9",
+     "k = 36",
+     "k = 6 or k = −6"
+    ],
+    "answer": 3,
+    "why": [
+     "6 works, but so does −6: both have square 36.",
+     "With k = 9 the discriminant is 81 − 36 = 45, which is positive.",
+     "36 is the value of k², not of k.",
+     "Right: equal roots need k² − 36 = 0, so k = 6 or k = −6."
+    ]
+   }
+  ],
+  "mistake": "Squaring a negative b wrongly. (−4)² is +16, never −16, so b² is never negative. The second slip is in the words: when the discriminant is negative, say 'no real roots', which is what your textbook says, not 'no roots' or 'the equation is wrong'.",
+  "practice": [
+   {
+    "ref": "X4.3.2",
+    "part": "(i)",
+    "stem": "Find the values of k for which each quadratic equation has two equal roots.",
+    "q": "2x² + kx + 3 = 0",
+    "answer": "k = 2√6 or k = −2√6",
+    "steps": [
+     "Equal roots need b² − 4ac = 0: k² − 4(2)(3) = 0.",
+     "k² = 24, so k = ±√24 = ±2√6."
+    ]
+   },
+   {
+    "ref": "X4.3.2",
+    "part": "(ii)",
+    "q": "kx(x − 2) + 6 = 0",
+    "answer": "k = 6",
+    "steps": [
+     "Standard form: kx² − 2kx + 6 = 0, so a = k, b = −2k, c = 6.",
+     "b² − 4ac = 4k² − 24k = 4k(k − 6) = 0 gives k = 0 or k = 6.",
+     "k = 0 is not allowed: the equation would become 6 = 0 and would not be quadratic. So k = 6."
+    ]
+   },
+   {
+    "ref": "X4.3.3",
+    "q": "Is it possible to design a rectangular mango grove whose length is twice its breadth, and whose area is 800 m²? If so, find its length and breadth.",
+    "answer": "Yes. Length 40 m, breadth 20 m",
+    "steps": [
+     "Let the breadth be x m. The length is 2x m and the area is 2x² = 800, that is, 2x² − 800 = 0.",
+     "Discriminant = 0² − 4(2)(−800) = 6400, which is positive, so real roots exist and the design is possible.",
+     "x² = 400 gives x = 20 (the root −20 is rejected). Breadth 20 m, length 40 m."
+    ]
+   },
+   {
+    "ref": "X4.3.4",
+    "q": "Is the following situation possible? If so, determine their present ages. The sum of the ages of two friends is 20 years. Four years ago, the product of their ages in years was 48.",
+    "answer": "No, the situation is not possible",
+    "steps": [
+     "Let one friend be x years old. The other is 20 − x.",
+     "Four years ago: (x − 4)(20 − x − 4) = 48, that is, (x − 4)(16 − x) = 48.",
+     "−x² + 20x − 64 = 48, so x² − 20x + 112 = 0.",
+     "Discriminant = 400 − 448 = −48, which is negative. No real root, so no such ages exist."
+    ]
+   },
+   {
+    "ref": "X4.3.5",
+    "q": "Is it possible to design a rectangular park of perimeter 80 m and area 400 m²? If so, find its length and breadth.",
+    "answer": "Yes. Length 20 m and breadth 20 m",
+    "steps": [
+     "Length + breadth = 40. Let the length be x m. The breadth is 40 − x.",
+     "x(40 − x) = 400 gives x² − 40x + 400 = 0.",
+     "Discriminant = 1600 − 1600 = 0, so there are two equal real roots and the design is possible.",
+     "x = 40/2 = 20. The park is 20 m by 20 m: a square."
+    ]
+   }
+  ],
+  "notes": [
+   {
+    "title": "Chapter summary",
+    "text": "The chapter lists five points. 1. A quadratic equation in x has the form ax² + bx + c = 0, where a, b, c are real numbers and a ≠ 0. 2. A real number α is a root of the equation if aα² + bα + c = 0. The zeroes of the polynomial ax² + bx + c and the roots of the equation ax² + bx + c = 0 are the same. 3. If ax² + bx + c can be factorised into two linear factors, the roots are found by equating each factor to zero. 4. Quadratic formula: the roots are (−b ± √(b² − 4ac))/2a, provided b² − 4ac ≥ 0. 5. The equation has two distinct real roots if b² − 4ac > 0, two equal roots (coincident roots) if b² − 4ac = 0, and no real roots if b² − 4ac < 0."
+   }
+  ],
+  "what_if": [
+   {
+    "q": "What if the discriminant is a perfect square, like 25 or 289?",
+    "think": "Then its square root is a whole number, and when a, b and c are whole numbers the roots are rational. Those are exactly the equations that can be solved by splitting the middle term."
+   },
+   {
+    "q": "Is there really no number whose square is −8?",
+    "think": "Not among the real numbers. But mathematicians did not leave it there: they later built a larger system, the complex numbers, in which such square roots exist, and in that system every quadratic equation has roots. You will meet it in a higher class."
+   },
+   {
+    "q": "Can a quadratic equation with real coefficients have exactly one real root and one that is not real?",
+    "think": "No. Both roots use the same √(b² − 4ac). Either that square root is real, and both roots are real, or it is not, and neither root is real."
+   }
+  ],
+  "your_question": "Write one question about telling what kind of roots an equation has without solving it."
+ }
+]

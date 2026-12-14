@@ -1,0 +1,592 @@
+[
+ {
+  "concept_id": "MATH-C10CH02-001",
+  "version": 1,
+  "status": "draft",
+  "source": {
+   "span": "The zeroes of a polynomial p(x) are precisely the x-coordinates of the points, where the graph of y = p(x) intersects the x-axis.",
+   "where": "NCERT Mathematics, Class X, Chapter 2 Polynomials, Summary, point 3",
+   "file": "jemh102"
+  },
+  "covers": [
+   "S2.1",
+   "S2.2",
+   "R1"
+  ],
+  "imagine": "Picture a path through hills drawn on graph paper. The x-axis is sea level. The path climbs above sea level, dips below it, and climbs again. Now walk along it and plant a flag at every spot where the path is exactly at sea level.",
+  "predict": {
+   "q": "The path is the graph of y = x² − 3x − 4. How many flags will you plant?",
+   "options": [
+    "None",
+    "Two",
+    "One",
+    "Three"
+   ],
+   "answer": 1,
+   "reveal": "Two flags, at x = −1 and x = 4, because (−1)² − 3(−1) − 4 = 0 and 4² − 3(4) − 4 = 0. These two values of x are called the zeroes of the polynomial. The flags and the zeroes are the same thing seen in two ways: one on the graph, one in the algebra."
+  },
+  "explain": [
+   {
+    "say": "The degree of a polynomial is the highest power of its variable. 4x + 2 has degree 1 (linear), 2y² − 3y + 4 has degree 2 (quadratic) and 5x³ − 4x² + x − 2 has degree 3 (cubic).",
+    "why": "In a polynomial the variable appears only with whole-number powers. That is why 1/(x − 1), √x + 2 and 1/(x² + 2x + 3) are not polynomials: the variable sits in a denominator or under a root."
+   },
+   {
+    "say": "The value of a polynomial p(x) at x = k is what you get by putting k in place of x. It is written p(k). For p(x) = x² − 3x − 4: p(2) = 4 − 6 − 4 = −6 and p(0) = −4."
+   },
+   {
+    "say": "A real number k is a zero of p(x) if p(k) = 0. Here p(−1) = 1 + 3 − 4 = 0 and p(4) = 16 − 12 − 4 = 0, so −1 and 4 are the zeroes of x² − 3x − 4.",
+    "why": "On the graph of y = p(x), the height of a point is the value of the polynomial. Height 0 means the point lies on the x-axis. So a zero is exactly an x-value where the graph meets the x-axis."
+   },
+   {
+    "say": "Linear: the graph of y = ax + b (a ≠ 0) is a straight line, and it crosses the x-axis at exactly one point, (−b/a, 0). So a linear polynomial has exactly one zero. For y = 2x + 3, the line passes through (−2, −1) and (2, 7) and crosses the x-axis at (−3/2, 0).",
+    "why": "Solve ax + b = 0 and you get x = −b/a, one answer and only one. A slanting straight line cannot come back to the axis a second time."
+   },
+   {
+    "say": "Quadratic: the graph of y = ax² + bx + c is a curve called a parabola. It opens upwards if a > 0 and downwards if a < 0. Its zeroes are the x-coordinates of the points where the parabola meets the x-axis."
+   },
+   {
+    "say": "Three things can happen. The parabola cuts the x-axis at two different points: two zeroes. It just touches the axis at one point: one zero (two equal zeroes). It stays completely above or completely below the axis: no zero. So a quadratic polynomial has at most 2 zeroes.",
+    "why": "A parabola turns only once. A curve with one turn can pass through a straight line at most twice."
+   },
+   {
+    "say": "Cubic: x³ − 4x is 0 at x = −2, 0 and 2, and its graph meets the x-axis at exactly those three points. x³ has only one zero, 0. And x³ − x² = x²(x − 1) has two, 0 and 1. A cubic polynomial has at most 3 zeroes."
+   },
+   {
+    "say": "In general, the graph of a polynomial of degree n meets the x-axis at at most n points, so the polynomial has at most n zeroes. To count zeroes from a graph, count the points where the graph meets the x-axis.",
+    "why": "The words are 'at most', not 'exactly'. A parabola floating above the x-axis has degree 2 and no zero at all."
+   }
+  ],
+  "figure": {
+   "widget": "polynomial_graph",
+   "initial": {
+    "p": 0,
+    "q": 1,
+    "r": 0,
+    "s": -4
+   },
+   "task": "Make the graph meet the x-axis 0 times, then once, twice and three times."
+  },
+  "example": {
+   "title": "Table 2.1 of your textbook",
+   "problem": "Work out y = x² − 3x − 4 for x = −2, −1, 0, 1, 2, 3, 4 and 5. Then read off the zeroes and say where the graph meets the x-axis.",
+   "steps": [
+    "x = −2: y = 4 + 6 − 4 = 6. x = −1: y = 1 + 3 − 4 = 0.",
+    "x = 0: y = −4. x = 1: y = 1 − 3 − 4 = −6. x = 2: y = 4 − 6 − 4 = −6. x = 3: y = 9 − 9 − 4 = −4.",
+    "x = 4: y = 16 − 12 − 4 = 0. x = 5: y = 25 − 15 − 4 = 6.",
+    "y is 0 at x = −1 and at x = 4. So −1 and 4 are the zeroes.",
+    "Plot the points and join them smoothly: you get a parabola that opens upwards (the coefficient of x² is positive) and cuts the x-axis at (−1, 0) and (4, 0), exactly at the zeroes."
+   ]
+  },
+  "more_examples": [
+   {
+    "title": "Table 2.2 of your textbook: a cubic",
+    "problem": "Work out y = x³ − 4x for x = −2, −1, 0, 1 and 2. What are the zeroes?",
+    "table": {
+     "head": [
+      "x",
+      "−2",
+      "−1",
+      "0",
+      "1",
+      "2"
+     ],
+     "rows": [
+      [
+       "y = x³ − 4x",
+       "0",
+       "3",
+       "0",
+       "−3",
+       "0"
+      ]
+     ]
+    },
+    "steps": [
+     "x = −2: y = −8 + 8 = 0. x = −1: y = −1 + 4 = 3. x = 0: y = 0.",
+     "x = 1: y = 1 − 4 = −3. x = 2: y = 8 − 8 = 0.",
+     "y is 0 at x = −2, 0 and 2, so these are zeroes of x³ − 4x.",
+     "The graph meets the x-axis at only these three points, so there are no other zeroes. A cubic can have at most three."
+    ]
+   },
+   {
+    "ref": "E1",
+    "problem": "Fig. 2.9 of your textbook shows six graphs of y = p(x), where p(x) is a polynomial. For each graph, find the number of zeroes of p(x).",
+    "steps": [
+     "The rule: the number of zeroes is the number of points where the graph meets the x-axis.",
+     "Graph (i) meets the x-axis at one point only: 1 zero.",
+     "Graph (ii) meets the x-axis at two points: 2 zeroes.",
+     "Graph (iii) meets the x-axis at three points: 3 zeroes.",
+     "Graph (iv) is a straight line that crosses the x-axis once: 1 zero.",
+     "Graph (v) comes down, touches the x-axis at one point and goes up again: 1 zero.",
+     "Graph (vi) meets the x-axis at four points: 4 zeroes."
+    ]
+   }
+  ],
+  "checks": [
+   {
+    "q": "The graph of y = p(x) cuts the x-axis at two points and only touches it at a third point. How many zeroes does p(x) have?",
+    "options": [
+     "2",
+     "3",
+     "4",
+     "It cannot be told from a graph"
+    ],
+    "answer": 1,
+    "why": [
+     "The point where the graph touches the axis counts too: the value there is 0.",
+     "Right: every point where the graph meets the x-axis, cutting or touching, gives a zero. That is 3.",
+     "A touching point is one point, so it is counted once.",
+     "It can: zeroes are exactly the x-coordinates of the points where the graph meets the x-axis."
+    ]
+   },
+   {
+    "q": "How many zeroes can a quadratic polynomial have?",
+    "options": [
+     "0, 1 or 2",
+     "Always exactly 2",
+     "1, 2 or 3",
+     "As many as you like"
+    ],
+    "answer": 0,
+    "why": [
+     "Right: two if the parabola cuts the axis twice, one if it only touches, none if it stays above or below.",
+     "Not always: a parabola may touch the x-axis once, or miss it completely.",
+     "Three is impossible for degree 2: a polynomial of degree n has at most n zeroes.",
+     "The degree sets the limit: at most 2."
+    ]
+   },
+   {
+    "q": "k is the zero of the linear polynomial 2x + 3. What is k?",
+    "options": [
+     "3/2",
+     "3",
+     "−2/3",
+     "−3/2"
+    ],
+    "answer": 3,
+    "why": [
+     "Check: 2 × (3/2) + 3 = 6, not 0. Watch the sign.",
+     "3 is the constant term. Put it in: 2 × 3 + 3 = 9, not 0.",
+     "That is −a/b. The zero is −b/a.",
+     "Right: 2k + 3 = 0 gives k = −3/2. In general the zero of ax + b is −b/a."
+    ]
+   }
+  ],
+  "mistake": "Counting the wrong thing on the graph: where it meets the y-axis, or how many bends it has. Zeroes live on the x-axis only. Count every point where the graph meets the x-axis, whether it cuts through or only touches.",
+  "practice": [
+   {
+    "ref": "X2.1.1",
+    "part": "(i)",
+    "stem": "Fig. 2.10 of your textbook shows six graphs of y = p(x) for some polynomials p(x). Find the number of zeroes of p(x) in each case.",
+    "q": "Graph (i)",
+    "needs": "Fig. 2.10",
+    "answer": "No zeroes",
+    "steps": [
+     "The graph is a straight line parallel to the x-axis. It never meets the x-axis, so p(x) has no zero."
+    ]
+   },
+   {
+    "ref": "X2.1.1",
+    "part": "(ii)",
+    "q": "Graph (ii)",
+    "needs": "Fig. 2.10",
+    "answer": "1 zero",
+    "steps": [
+     "The curve meets the x-axis at one point only."
+    ]
+   },
+   {
+    "ref": "X2.1.1",
+    "part": "(iii)",
+    "q": "Graph (iii)",
+    "needs": "Fig. 2.10",
+    "answer": "3 zeroes",
+    "steps": [
+     "The curve meets the x-axis at three points."
+    ]
+   },
+   {
+    "ref": "X2.1.1",
+    "part": "(iv)",
+    "q": "Graph (iv)",
+    "needs": "Fig. 2.10",
+    "answer": "2 zeroes",
+    "steps": [
+     "The U-shaped curve cuts the x-axis at two points."
+    ]
+   },
+   {
+    "ref": "X2.1.1",
+    "part": "(v)",
+    "q": "Graph (v)",
+    "needs": "Fig. 2.10",
+    "answer": "4 zeroes",
+    "steps": [
+     "The curve meets the x-axis at four points."
+    ]
+   },
+   {
+    "ref": "X2.1.1",
+    "part": "(vi)",
+    "q": "Graph (vi)",
+    "needs": "Fig. 2.10",
+    "answer": "3 zeroes",
+    "steps": [
+     "The curve meets the x-axis at three points. Count each meeting point once, whether the curve cuts the axis there or only touches it."
+    ]
+   }
+  ],
+  "notes": [
+   {
+    "title": "Names by degree",
+    "text": "A polynomial of degree 1 is a linear polynomial: 2x − 3, √3x + 5 and 3z + 4 are linear, while 2x + 5 − x² and x³ + 1 are not. A polynomial of degree 2 is a quadratic polynomial. The word comes from 'quadrate', which means square. Every quadratic polynomial in x has the form ax² + bx + c, where a, b and c are real numbers and a ≠ 0; y² − 2 and 4z² + 1/7 are examples. A polynomial of degree 3 is a cubic polynomial, with general form ax³ + bx² + cx + d, a ≠ 0; 2 − x³ and 3x³ − 2x² + x − 1 are examples."
+   },
+   {
+    "title": "The question the introduction asks",
+    "text": "The zero of the linear polynomial ax + b is −b/a, that is, −(constant term) ÷ (coefficient of x). So the zero of a linear polynomial is tied to its coefficients. The introduction asks whether the same happens for other polynomials, such as quadratics. The next topic answers it. The introduction also says the chapter will study the division algorithm for polynomials; this edition of the chapter has no section on it."
+   },
+   {
+    "title": "A footnote about drawing graphs",
+    "text": "Your textbook says that plotting the graphs of quadratic or cubic polynomials is not meant to be done by students and is not to be evaluated. You are expected to read such graphs, as in the examples here, not to draw them."
+   },
+   {
+    "title": "Remark: degree n",
+    "text": "In general, the graph of y = p(x), where p(x) has degree n, intersects the x-axis at at most n points. So a polynomial of degree n has at most n zeroes."
+   }
+  ],
+  "what_if": [
+   {
+    "q": "What if a polynomial has no zero at all? Is something wrong with it?",
+    "think": "Nothing is wrong. x² + 1 is never 0 for any real number x, because x² is never negative. Its parabola floats entirely above the x-axis. Later in mathematics, new numbers are invented precisely so that such polynomials get zeroes too."
+   },
+   {
+    "q": "Can a polynomial of degree 3 have exactly two zeroes?",
+    "think": "Yes: x³ − x² = x²(x − 1) has only 0 and 1. Its graph touches the x-axis at 0 and cuts it at 1. Touching uses up two of the three possible meetings at a single point."
+   },
+   {
+    "q": "Why should anyone care where a graph meets the x-axis?",
+    "think": "Because 'when is this quantity zero?' is one of the most common questions there is: when does a thrown ball land, when does a profit turn into a loss, when does a bridge cable hang at road level. Each is a zero of some expression."
+   }
+  ],
+  "your_question": "Write one question about graphs or zeroes that this lesson has left you wondering about."
+ },
+ {
+  "concept_id": "MATH-C10CH02-002",
+  "version": 1,
+  "status": "draft",
+  "source": {
+   "span": "are the zeroes of a quadratic polynomial also related to its coefficients?",
+   "where": "NCERT Mathematics, Class X, Chapter 2 Polynomials, Section 2.1 (the question that Section 2.3 answers)",
+   "file": "jemh102"
+  },
+  "covers": [
+   "S2.3",
+   "S2.4"
+  ],
+  "imagine": "A friend hides two numbers behind her back and tells you only two things: added together they make 7, multiplied together they make 10. You have never seen the numbers, yet you can name them. A quadratic polynomial plays the same game with its two zeroes, and it leaves both clues lying in plain sight.",
+  "predict": {
+   "q": "The zeroes of x² − 7x + 10 are 2 and 5. Look at the numbers −7 and 10 in the polynomial. What is the connection?",
+   "options": [
+    "The zeroes add up to 10 and multiply to 7",
+    "The zeroes add up to −7 and multiply to 10",
+    "The zeroes add up to 7 and multiply to 10",
+    "There is no connection"
+   ],
+   "answer": 2,
+   "reveal": "2 + 5 = 7 and 2 × 5 = 10. The product is the constant term. The sum is the coefficient of x with its sign changed. For any quadratic polynomial ax² + bx + c the rule is: sum of zeroes = −b/a and product of zeroes = c/a."
+  },
+  "explain": [
+   {
+    "say": "Start with what you know. The zero of the linear polynomial ax + b is −b/a: it comes straight from the coefficients. The question is whether the zeroes of a quadratic polynomial are tied to its coefficients too."
+   },
+   {
+    "say": "Take 2x² − 8x + 6. Split the middle term −8x into two terms whose product is 6 × 2x² = 12x²: they are −6x and −2x. Then 2x² − 6x − 2x + 6 = 2x(x − 3) − 2(x − 3) = (2x − 2)(x − 3) = 2(x − 1)(x − 3). So the zeroes are 1 and 3.",
+    "why": "A product is 0 only when one of its factors is 0. So the polynomial is 0 exactly when x − 1 = 0 or x − 3 = 0."
+   },
+   {
+    "say": "Now compare. Sum of zeroes = 1 + 3 = 4 = −(−8)/2, which is −(coefficient of x) ÷ (coefficient of x²). Product of zeroes = 1 × 3 = 3 = 6/2, which is (constant term) ÷ (coefficient of x²)."
+   },
+   {
+    "say": "Try another: 3x² + 5x − 2 = 3x² + 6x − x − 2 = 3x(x + 2) − 1(x + 2) = (3x − 1)(x + 2). The zeroes are 1/3 and −2. Sum = 1/3 − 2 = −5/3. Product = −2/3. The same pattern holds."
+   },
+   {
+    "say": "Why it always works: if α and β are the zeroes of ax² + bx + c, then x − α and x − β are its factors, so ax² + bx + c = k(x − α)(x − β) = kx² − k(α + β)x + kαβ for some constant k.",
+    "why": "Two polynomials that are equal for every value of x must have the same coefficient for each power of x. So we can match them: a = k, b = −k(α + β), c = kαβ."
+   },
+   {
+    "say": "Dividing: α + β = −b/a and αβ = c/a. In words: sum of zeroes = −(coefficient of x) ÷ (coefficient of x²), and product of zeroes = (constant term) ÷ (coefficient of x²)."
+   },
+   {
+    "say": "The rule also runs backwards. If you are told the sum S and the product P of the zeroes, then x² − Sx + P is a polynomial with those zeroes. So is k(x² − Sx + P) for any non-zero real number k.",
+    "why": "Multiplying a polynomial by a non-zero constant changes its values but not the places where it is 0."
+   },
+   {
+    "say": "Cubic polynomials have three such relations. If α, β and γ are the zeroes of ax³ + bx² + cx + d, then α + β + γ = −b/a, αβ + βγ + γα = c/a and αβγ = −d/a."
+   }
+  ],
+  "figure": {
+   "widget": "quadratic_graph",
+   "initial": {
+    "a": 1,
+    "b": -5,
+    "c": 6
+   },
+   "task": "Compare the two roots with the sum and product boxes as you move the sliders. Can you make the sum 0 without making the product 0?"
+  },
+  "example": {
+   "ref": "E2",
+   "problem": "Find the zeroes of the quadratic polynomial x² + 7x + 10, and verify the relationship between the zeroes and the coefficients.",
+   "steps": [
+    "Factorise by splitting the middle term: x² + 7x + 10 = x² + 2x + 5x + 10 = (x + 2)(x + 5).",
+    "The polynomial is 0 when x + 2 = 0 or x + 5 = 0. So the zeroes are −2 and −5.",
+    "Sum of zeroes = −2 + (−5) = −7, and −(coefficient of x) ÷ (coefficient of x²) = −7/1 = −7. They agree.",
+    "Product of zeroes = (−2) × (−5) = 10, and (constant term) ÷ (coefficient of x²) = 10/1 = 10. They agree."
+   ]
+  },
+  "more_examples": [
+   {
+    "ref": "E3",
+    "problem": "Find the zeroes of the polynomial x² − 3 and verify the relationship between the zeroes and the coefficients.",
+    "steps": [
+     "Use the identity a² − b² = (a − b)(a + b): x² − 3 = (x − √3)(x + √3).",
+     "So the polynomial is 0 when x = √3 or x = −√3. The zeroes are √3 and −√3.",
+     "Sum of zeroes = √3 − √3 = 0. The coefficient of x is 0, so −(coefficient of x) ÷ (coefficient of x²) = 0. They agree.",
+     "Product of zeroes = (√3)(−√3) = −3 = −3/1 = (constant term) ÷ (coefficient of x²). They agree."
+    ]
+   },
+   {
+    "ref": "E4",
+    "problem": "Find a quadratic polynomial, the sum and product of whose zeroes are −3 and 2, respectively.",
+    "steps": [
+     "Let the polynomial be ax² + bx + c with zeroes α and β.",
+     "α + β = −3 = −b/a and αβ = 2 = c/a.",
+     "Take a = 1. Then b = 3 and c = 2.",
+     "One polynomial that fits is x² + 3x + 2.",
+     "Every other one that fits has the form k(x² + 3x + 2), where k is a non-zero real number."
+    ]
+   },
+   {
+    "title": "The cubic your textbook explores: 2x³ − 5x² − 14x + 8",
+    "problem": "The zeroes of p(x) = 2x³ − 5x² − 14x + 8 are 4, −2 and 1/2. How are they related to the coefficients?",
+    "steps": [
+     "A cubic has at most three zeroes, so 4, −2 and 1/2 are all of them.",
+     "Sum of zeroes = 4 + (−2) + 1/2 = 5/2 = −(−5)/2. That is −(coefficient of x²) ÷ (coefficient of x³).",
+     "Product of zeroes = 4 × (−2) × 1/2 = −4 = −8/2. That is −(constant term) ÷ (coefficient of x³).",
+     "There is one more relation. Multiply the zeroes two at a time and add: 4 × (−2) + (−2) × 1/2 + 1/2 × 4 = −8 − 1 + 2 = −7 = −14/2. That is (coefficient of x) ÷ (coefficient of x³)."
+    ]
+   },
+   {
+    "ref": "E5",
+    "title": "Example 5 of your textbook (marked as not from the examination point of view)",
+    "problem": "Verify that 3, −1 and −1/3 are the zeroes of the cubic polynomial p(x) = 3x³ − 5x² − 11x − 3, and then verify the relationship between the zeroes and the coefficients.",
+    "steps": [
+     "Compare with ax³ + bx² + cx + d: a = 3, b = −5, c = −11, d = −3.",
+     "p(3) = 81 − 45 − 33 − 3 = 0. p(−1) = −3 − 5 + 11 − 3 = 0.",
+     "p(−1/3) = 3(−1/27) − 5(1/9) − 11(−1/3) − 3 = −1/9 − 5/9 + 11/3 − 3 = −2/3 + 2/3 = 0. So 3, −1 and −1/3 are the zeroes.",
+     "Take α = 3, β = −1, γ = −1/3. Sum: 3 − 1 − 1/3 = 5/3 = −(−5)/3 = −b/a.",
+     "Two at a time: 3(−1) + (−1)(−1/3) + (−1/3)(3) = −3 + 1/3 − 1 = −11/3 = c/a.",
+     "Product: 3 × (−1) × (−1/3) = 1 = −(−3)/3 = −d/a. All three relations hold."
+    ]
+   }
+  ],
+  "checks": [
+   {
+    "q": "Without finding the zeroes of 6x² − 5x + 1, what are their sum and product?",
+    "options": [
+     "Sum −5/6, product 1/6",
+     "Sum 5/6, product 1/6",
+     "Sum 5, product 1",
+     "Sum 1/6, product 5/6"
+    ],
+    "answer": 1,
+    "why": [
+     "The sum is −b/a, and b is −5, so the two minus signs cancel.",
+     "Right: sum = −b/a = −(−5)/6 = 5/6 and product = c/a = 1/6. (The zeroes are 1/2 and 1/3.)",
+     "Both must be divided by a, the coefficient of x², which is 6.",
+     "These are swapped: the sum uses b, the product uses c."
+    ]
+   },
+   {
+    "q": "Which quadratic polynomial has zeroes with sum 4 and product −5?",
+    "options": [
+     "x² − 4x − 5",
+     "x² + 4x − 5",
+     "x² − 4x + 5",
+     "x² − 5x + 4"
+    ],
+    "answer": 0,
+    "why": [
+     "Right: x² − (sum)x + (product) = x² − 4x − 5. Its zeroes are 5 and −1.",
+     "Here the sum of the zeroes would be −4, not 4.",
+     "Here the product of the zeroes would be 5, not −5.",
+     "Here the sum would be 5 and the product 4."
+    ]
+   },
+   {
+    "q": "The zeroes of a quadratic polynomial are equal in size and opposite in sign, like √3 and −√3. What must be true of the polynomial?",
+    "options": [
+     "Its constant term is 0",
+     "Its coefficient of x² is 0",
+     "Its coefficient of x is 0",
+     "All its coefficients are equal"
+    ],
+    "answer": 2,
+    "why": [
+     "A zero constant term means the product of the zeroes is 0, so one zero would be 0.",
+     "Then it would not be a quadratic polynomial at all.",
+     "Right: the zeroes add up to 0, and the sum is −b/a, so b = 0. The polynomial looks like ax² + c.",
+     "Nothing forces that. x² − 3 has coefficients 1, 0 and −3."
+    ]
+   }
+  ],
+  "mistake": "Losing the minus sign in the sum. The sum of the zeroes is −b/a, not b/a: for x² + 7x + 10 the zeroes add up to −7. The other slip is forgetting to divide by a when the coefficient of x² is not 1.",
+  "practice": [
+   {
+    "ref": "X2.2.1",
+    "part": "(i)",
+    "stem": "Find the zeroes of each quadratic polynomial and verify the relationship between the zeroes and the coefficients.",
+    "q": "x² − 2x − 8",
+    "answer": "Zeroes: −2 and 4",
+    "steps": [
+     "x² − 2x − 8 = x² − 4x + 2x − 8 = (x − 4)(x + 2). Zeroes: 4 and −2.",
+     "Sum = 4 − 2 = 2 = −(−2)/1. Product = 4 × (−2) = −8 = −8/1."
+    ]
+   },
+   {
+    "ref": "X2.2.1",
+    "part": "(ii)",
+    "q": "4s² − 4s + 1",
+    "answer": "Zeroes: 1/2 and 1/2",
+    "steps": [
+     "4s² − 4s + 1 = (2s − 1)². Both zeroes are 1/2.",
+     "Sum = 1/2 + 1/2 = 1 = −(−4)/4. Product = 1/4 = 1/4."
+    ]
+   },
+   {
+    "ref": "X2.2.1",
+    "part": "(iii)",
+    "q": "6x² − 3 − 7x",
+    "answer": "Zeroes: −1/3 and 3/2",
+    "steps": [
+     "Write it in order: 6x² − 7x − 3 = 6x² − 9x + 2x − 3 = 3x(2x − 3) + 1(2x − 3) = (3x + 1)(2x − 3).",
+     "Zeroes: −1/3 and 3/2.",
+     "Sum = −1/3 + 3/2 = 7/6 = −(−7)/6. Product = −1/2 = −3/6."
+    ]
+   },
+   {
+    "ref": "X2.2.1",
+    "part": "(iv)",
+    "q": "4u² + 8u",
+    "answer": "Zeroes: −2 and 0",
+    "steps": [
+     "4u² + 8u = 4u(u + 2). Zeroes: 0 and −2.",
+     "Sum = −2 = −8/4. Product = 0 = 0/4 (the constant term is 0)."
+    ]
+   },
+   {
+    "ref": "X2.2.1",
+    "part": "(v)",
+    "q": "t² − 15",
+    "answer": "Zeroes: −√15 and √15",
+    "steps": [
+     "t² − 15 = (t − √15)(t + √15). Zeroes: √15 and −√15.",
+     "Sum = 0 = −0/1 (the coefficient of t is 0). Product = −15 = −15/1."
+    ]
+   },
+   {
+    "ref": "X2.2.1",
+    "part": "(vi)",
+    "q": "3x² − x − 4",
+    "answer": "Zeroes: −1 and 4/3",
+    "steps": [
+     "3x² − x − 4 = 3x² − 4x + 3x − 4 = x(3x − 4) + 1(3x − 4) = (3x − 4)(x + 1).",
+     "Zeroes: 4/3 and −1.",
+     "Sum = 4/3 − 1 = 1/3 = −(−1)/3. Product = −4/3 = −4/3."
+    ]
+   },
+   {
+    "ref": "X2.2.2",
+    "part": "(i)",
+    "stem": "Find a quadratic polynomial with the given numbers as the sum and the product of its zeroes, in that order.",
+    "q": "1/4, −1",
+    "answer": "4x² − x − 4",
+    "steps": [
+     "x² − (sum)x + (product) = x² − (1/4)x − 1.",
+     "Multiply by 4 to clear the fraction: 4x² − x − 4."
+    ]
+   },
+   {
+    "ref": "X2.2.2",
+    "part": "(ii)",
+    "q": "√2, 1/3",
+    "answer": "3x² − 3√2x + 1",
+    "steps": [
+     "x² − √2x + 1/3.",
+     "Multiply by 3: 3x² − 3√2x + 1."
+    ]
+   },
+   {
+    "ref": "X2.2.2",
+    "part": "(iii)",
+    "q": "0, √5",
+    "answer": "x² + √5",
+    "steps": [
+     "x² − 0x + √5 = x² + √5."
+    ]
+   },
+   {
+    "ref": "X2.2.2",
+    "part": "(iv)",
+    "q": "1, 1",
+    "answer": "x² − x + 1",
+    "steps": [
+     "x² − (1)x + 1 = x² − x + 1."
+    ]
+   },
+   {
+    "ref": "X2.2.2",
+    "part": "(v)",
+    "q": "−1/4, 1/4",
+    "answer": "4x² + x + 1",
+    "steps": [
+     "x² − (−1/4)x + 1/4 = x² + (1/4)x + 1/4.",
+     "Multiply by 4: 4x² + x + 1."
+    ]
+   },
+   {
+    "ref": "X2.2.2",
+    "part": "(vi)",
+    "q": "4, 1",
+    "answer": "x² − 4x + 1",
+    "steps": [
+     "x² − 4x + 1."
+    ]
+   }
+  ],
+  "notes": [
+   {
+    "title": "The Greek letters",
+    "text": "The zeroes are usually named with the Greek letters α and β, pronounced alpha and beta. For a third zero the letter γ, pronounced gamma, is used."
+   },
+   {
+    "title": "Chapter summary",
+    "text": "The chapter lists six points. 1. Polynomials of degrees 1, 2 and 3 are called linear, quadratic and cubic. 2. A quadratic polynomial in x with real coefficients has the form ax² + bx + c, with a ≠ 0. 3. The zeroes of p(x) are the x-coordinates of the points where the graph of y = p(x) meets the x-axis. 4. A quadratic polynomial has at most 2 zeroes and a cubic polynomial at most 3. 5. If α and β are the zeroes of ax² + bx + c, then α + β = −b/a and αβ = c/a. 6. If α, β and γ are the zeroes of ax³ + bx² + cx + d, then α + β + γ = −b/a, αβ + βγ + γα = c/a and αβγ = −d/a."
+   }
+  ],
+  "what_if": [
+   {
+    "q": "If you know the sum and the product of two numbers, can you always find the numbers?",
+    "think": "Yes: they are the zeroes of x² − (sum)x + (product). But they may not be real numbers. Sum 2 and product 5 gives x² − 2x + 5, whose graph never meets the x-axis, so no two real numbers have that sum and that product."
+   },
+   {
+    "q": "Why does the sum carry a minus sign while the product does not?",
+    "think": "Expand (x − α)(x − β). The x term is −αx − βx: each zero arrives with a minus sign, so the sum comes out negated. In the constant term the two minus signs multiply, (−α)(−β) = αβ, and cancel."
+   },
+   {
+    "q": "Is there a pattern for degree 4 and beyond?",
+    "think": "Yes. The signs alternate: the sum of the zeroes is −b/a, the sum of products two at a time is +c/a, three at a time is −d/a, and so on. These are known as Vieta's relations, after a French mathematician of the 1500s."
+   }
+  ],
+  "your_question": "Write one question about zeroes and coefficients that you would like to explore."
+ }
+]

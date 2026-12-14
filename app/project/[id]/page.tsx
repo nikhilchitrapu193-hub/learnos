@@ -336,7 +336,7 @@ export default function ProjectPage() {
     sidebar: { width: sidebarOpen ? 240 : 0, minWidth: sidebarOpen ? 240 : 0, background: "var(--bg-surface)", borderRight: "1px solid var(--border)", display: "flex", flexDirection: "column" as const, overflow: "hidden", transition: "width 0.2s, min-width 0.2s" },
     sidebarInner: { display: "flex", flexDirection: "column" as const, height: "100%", padding: 16, gap: 16, minWidth: 208 },
     logoWrap: { display: "flex", alignItems: "center", justifyContent: "space-between", paddingBottom: 16, borderBottom: "1px solid var(--border)" },
-    logo: { fontSize: 15, fontWeight: 700, background: "linear-gradient(135deg, #2f81f7 0%, #8b5cf6 100%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" },
+    logo: { fontSize: 15, fontWeight: 700, color: "var(--text-primary)" },
     sidebarSection: { fontSize: 11, fontWeight: 600, color: "var(--text-muted)", textTransform: "uppercase" as const, letterSpacing: "0.08em", marginBottom: 8 },
     fileChip: { background: "var(--ai-bubble-bg)", border: "1px solid var(--ai-bubble-border)", borderRadius: "var(--radius-sm)", padding: "8px 10px", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, marginBottom: 6 },
     fileChipName: { fontSize: 12, color: "var(--nav-text)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" as const, flex: 1 },
@@ -349,7 +349,7 @@ export default function ProjectPage() {
     chatArea: { flex: 1, overflow: "auto", padding: "24px 0" },
     chatInner: { maxWidth: 740, margin: "0 auto", padding: "0 24px" },
     msgWrap: (role: string) => ({ display: "flex", justifyContent: role === "user" ? "flex-end" : "flex-start", marginBottom: 20, gap: 10, alignItems: "flex-start" }),
-    avatar: (role: string) => ({ width: 28, height: 28, borderRadius: "50%", background: role === "user" ? "var(--accent)" : "linear-gradient(135deg,#2f81f7,#8b5cf6)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 11, fontWeight: 700, flexShrink: 0, marginTop: 2 }),
+    avatar: (role: string) => ({ width: 28, height: 28, borderRadius: "50%", background: role === "user" ? "var(--accent)" : "var(--purple)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 11, fontWeight: 700, flexShrink: 0, marginTop: 2 }),
     userBubble: { background: "var(--user-bubble-bg)", color: "var(--user-bubble-text)", borderRadius: "18px 18px 4px 18px", padding: "10px 16px", fontSize: 14, maxWidth: "72%", lineHeight: 1.6 },
     aiBubble: { background: "var(--ai-bubble-bg)", border: "1px solid var(--ai-bubble-border)", borderRadius: "4px 18px 18px 18px", padding: "14px 18px", fontSize: 14, maxWidth: "88%", lineHeight: 1.7, boxShadow: "var(--shadow-sm)" },
     aiBubbleHeader: { display: "flex", alignItems: "center", gap: 8, marginBottom: 10, paddingBottom: 8, borderBottom: "1px solid var(--border)" },
@@ -360,7 +360,7 @@ export default function ProjectPage() {
     promptChips: { display: "flex", flexWrap: "wrap" as const, gap: 8 },
     inputRow: { display: "flex", gap: 10, alignItems: "flex-end" },
     textarea: { flex: 1, background: "var(--ai-bubble-bg)", border: "1px solid var(--ai-bubble-border)", borderRadius: "var(--radius-lg)", color: "var(--text-primary)", fontFamily: "var(--font-sans)", fontSize: 14, padding: "12px 16px", resize: "none" as const, outline: "none", lineHeight: 1.6, maxHeight: 160, minHeight: 48, transition: "border-color 0.15s, box-shadow 0.15s" },
-    sendBtn: { background: "var(--accent)", border: "none", borderRadius: "var(--radius-md)", color: "white", cursor: "pointer", fontSize: 18, padding: "12px 18px", flexShrink: 0, transition: "background 0.15s, opacity 0.15s", alignSelf: "flex-end" },
+    sendBtn: { background: "var(--accent)", border: "none", borderRadius: "var(--radius-md)", color: "var(--on-accent)", cursor: "pointer", fontSize: 18, padding: "12px 18px", flexShrink: 0, transition: "background 0.15s, opacity 0.15s", alignSelf: "flex-end" },
     typingWrap: { display: "flex", gap: 4, padding: "8px 0" },
     exploreCard: { background: "var(--bg-surface)", border: "1px solid var(--border)", borderRadius: "var(--radius-md)", padding: 14, marginTop: 12 },
     exploreTitle: { fontSize: 12, fontWeight: 600, color: "var(--text-muted)", marginBottom: 10, textTransform: "uppercase" as const, letterSpacing: "0.05em" },
@@ -479,7 +479,7 @@ export default function ProjectPage() {
           <div style={V.topbarTitle}>{projectName}</div>
           <div style={{ fontSize: 12, color: "var(--text-muted)" }}>{systemStatus}</div>
           <button style={V.topbarChip} onClick={() => router.push(`/project/${id}/overview`)}>Progress</button>
-          <button style={{ ...V.topbarChip, background: "var(--purple)", color: "white", border: "none", fontWeight: 600 }} onClick={() => router.push(`/project/${id}/quiz`)}>
+          <button style={{ ...V.topbarChip, background: "var(--purple)", color: "var(--on-accent)", border: "none", fontWeight: 600 }} onClick={() => router.push(`/project/${id}/quiz`)}>
             Quiz
           </button>
           <ThemeToggle />

@@ -79,22 +79,21 @@ export default function LoginPage() {
     <main className="login-page">
       <section className="login-rail" aria-label="LearnOS introduction">
         <div className="login-brand">LearnOS</div>
-        <h1>Adaptive tutoring from the material you already have.</h1>
+        <h1>NCERT maths you can try, and a tutor for your own notes.</h1>
         <p>
-          Upload notes, PDFs, or docs. LearnOS turns them into a tutor, roadmap,
-          practice loop, and progress system that adapts to each learner.
+          Every chapter of NCERT Mathematics for Classes 6 to 12, topic by topic, with figures you can change.
+          Upload your own notes and the AI tutor answers from them and shows which part it used.
         </p>
         <div className="login-proof">
-          <span>Diagnostic onboarding</span>
-          <span>Concept mastery</span>
-          <span>Spaced repetition</span>
+          <span>Classes 6 to 12</span>
+          <span>Textbook order</span>
+          <span>Your progress saved</span>
         </div>
       </section>
 
       <section className="login-panel" aria-label="Sign in">
         <div className="login-panel-top">
           <div>
-            <div className="login-kicker">Welcome back</div>
             <h2>Sign in to continue</h2>
           </div>
           <ThemeToggle />

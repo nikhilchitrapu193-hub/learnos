@@ -11,9 +11,14 @@
 |---|---|
 | `npm ci` | OK |
 | `npx tsc --noEmit` | 0 errors |
-| `npm test` (vitest) | **166/166 passing**, 13 test files |
-| `next build` | compiles; `/learn`, `/learn/[conceptId]`, `/api/learn`, `/api/learn/[conceptId]` build (run with placeholder keys) |
-| Known runtime warning | `@sentry/nextjs` is required by `lib/observability.ts` but is not in `package.json` -> "Module not found" in the dev log on `/api/projects/[id]` (request still returns 200). `posthog-node` IS now in `package.json`. |
+| `npm test` (vitest) | **264/264 passing**, 18 test files (verified 2026-12-14 session 3, Class 10 lessons) |
+| `next build` | compiles (placeholder keys); all 4 `/api/learn*` routes and both `/learn` pages build (re-run 2026-12-14 with all 43 Class 10 lessons) |
+| Class 10 lessons in a browser | All 43 lessons opened from a production build and clicked through by a script at 1280 px (Board) and 390 px (Notebook): every step, reason, example line, answer, working line, note and table in the lesson files was found on the page; no console errors, no sideways scrolling. The page data was mocked with the lesson files; sign-in and the database were not part of this check. |
+| Class 10 lesson content checks | Run by scripts outside `npm test`: every number printed in the 265 exercise questions and 117 worked examples of the textbook text is present in the lesson's copy; lesson answers agree with the textbook's answer key wherever the key prints a number; answers recomputed by program for chapters 1-5, 7-9 and 11-14 (6 and 10 are proofs). |
+| Screens | Dashboard, `/learn`, lesson page, topic page, landing, login, settings, goal pages checked in a browser in the Board and Notebook themes at 1280 px and 390 px, with mocked API data |
+| `/learn` data layer | The first version ran correctly on Rapa's machine against the live database (2026-12-14 18:32, every `/api/learn*` call 200). The snapshot version (`lib/course-snapshot.ts`, speed update) is covered by tests on a fake database and reads only plain columns, but has **not** yet been run against the live database. |
+| Dev log warning | FIXED 2026-12-14: the "Module not found: Can't resolve '@sentry/nextjs'" warning that was printed for every page and API route is gone (`lib/observability.ts` now marks the two optional `require()` calls with `turbopackIgnore`). The packages are still not installed; tracking stays dormant until keyed. |
+| Dev cache | `experimental.turbopackFileSystemCacheForDev` is **false** in `next.config.ts` (see D20). The first page after `npm run dev` compiles from scratch; a restart always gives a correct build. |
 | Git | `main` clean and pushed. Only work outstanding since 2026-08-04 was `expert-review-panel.mjs` (edit) and `test-all-apis.mjs` (new), both pushed in `37d4990`. |
 
 ## Live database truth (project wakgjnaquetspmfuscrl, verified 2026-12-14)
@@ -27,6 +32,7 @@ Supabase pauses idle free projects again after a period of inactivity.
 | Treatments | 476 |
 | Maths treatments by grade | g6 81, g7 58, g8 59, g9 38, g10 52, g11 112, g12 58 |
 | Source claims | 458 - one verbatim-span claim per maths treatment, **every grade 6-12 at 100%** |
+| `lesson_progress` | NEW 2026-12-14: one row per (user, concept) marked done on `/learn`. RLS on, owner-only policies, anon revoked. 0 rows. Migrations recorded: 55 |
 | Claims without provenance | science g6 (8) and social_science g6 (10): 0 claims |
 | Claim review status | unreviewed 456, verified 1, ambiguous 1 |
 | Typed edges | 447 (prerequisite 202, leads_to 144, has_component 42, is_type_of 34, sequential 25) |
@@ -63,7 +69,7 @@ The panel HAS been run across all 47 Class 10 entries (two full runs, last write
 | 6 Maths | yes | 11 | 81 | Gold standard |
 | 7 Maths | 15 | 15 | 58 | |
 | 8 Maths | 14 | 14 | 59 | Thin density (D5) |
-| 9 Maths | 8 | 8 | 38 | **4 chapters missing (iemh109-112); their PDFs are not on disk either** |
+| 9 Maths | 8 | 8 | 38 | Source is **Ganita Manjari, Grade 9 (Part I)**, first edition April 2026: its 8 chapters are all extracted. **Part II (Chapters 9-14) is not on disk.** The earlier "iemh109-112 missing" note assumed the old textbook and was wrong. |
 | 10 Maths | 14 | 14 | 52 | Thin density (D5) |
 | 11 Maths | 14 | 14 | 112 | Re-extracted in contract format (meta/objects/edges); provenance repaired |
 | 12 Maths | 13 | 13 | 58 | Re-extracted in contract format; provenance repaired |
@@ -91,34 +97,158 @@ Source PDFs (139 files) are gitignored on `main`; a copy is on branch
 | D13 | Claim spans for Classes 7-10 are heading-length (137 of 207 under 25 characters); only 38 of 458 spans contain a maths symbol; teaching `ncert_span` for MATH-C10CH04-003 holds a formula that is not verbatim in the source markdown | OPEN |
 | D14 | `knowledge/PIPELINE_RUNBOOK.md` documents Docling, but Classes 7-12 markdown is PyMuPDF4LLM output; `parser_name` is null on 297 claims | OPEN - doc and metadata |
 | D15 | MATH-C10CH05-003 gave the AP sum as 330 (correct: 345) | FIXED 2026-12-14 in `c10_interactive_specs_v1`; entry is still `ai_reviewed` and must pass the panel |
+| D16 | 43 Class 7-9 concepts name a term that does not occur in the chapter they are attributed to (e.g. Factor Theorem in Class 9 Ch 2; Class 8 Ch 8 "Fractions in Disguise" carries linear-equation concepts) | OPEN - held back from `/learn` by `HELD_BACK_IDS` in `lib/learn-catalog.ts`; nothing deleted. Fix: re-extract Classes 7-9 from source markdown. Evidence: `docs/AUDIT_2026-12-14_COURSE_TOPICS.md` |
+| D17 | Claim spans in the live DB differ from the committed `knowledge/extracted/*.json` in 32 of 88 maths chapters even after ignoring case, spacing and punctuation; some are fragments ("Linear Polynomials 2.1 Introdu", "nique to find the sum...") | OPEN - breaks rebuild-from-git for claims; fixed by the same re-extraction |
+| D18 | 30 `.ts`/`.tsx` files already in the repo contain non-ASCII characters (hard rule 4), e.g. `lib/knowledge-genome.ts`, `lib/study-planner.ts`, `app/share/[token]/page.tsx` | OPEN - the 5 files touched on 2026-12-14 were cleaned; the rest are untouched |
+| D19 | The CSP in `next.config.ts` (`style-src 'self'`, `font-src 'self'`) blocked the Google Fonts and cdnfonts stylesheets the layout linked, so Inter and OpenDyslexic never loaded | FIXED for the interface fonts (self-hosted in `public/fonts`, OFL licence file included). OPEN for the dyslexia option: no font file is shipped, it falls back to Comic Sans MS |
+| D20 | First run of the session-3 update on Rapa's machine (2026-12-14): `/learn` came up **unstyled** and every `/api/*` call answered 404. Reproduced here: after `app/globals.css` is replaced together with other files, `next dev` keeps serving the OLD stylesheet on every restart until `.next` is deleted. Cause: the Tailwind PostCSS plugin rebuilds by file time stamp, Turbopack can run it once with stale content, and the on-disk dev cache then keeps that stale result. The 404s could **not** be reproduced (on a clean `.next` all routes answer) and are assumed to come from the same stale build folder. | FIXED for the stylesheet: dev cache switched off in `next.config.ts`; the fix installer deletes `.next`. Rule: stop the dev server before running an installer; if a page looks unstyled, restart the server. 404s: CONFIRMED gone on Rapa's machine after the fix (2026-12-14 18:32, all API calls 200). |
+| D21 | `/teaching-review` and `/api/teaching-review` show unreviewed teaching entries to any signed-in user (only `requireUser()`, no reviewer list) | OPEN - gate it with the same `LESSON_PREVIEW_EMAILS` list before real students sign up |
+| D22 | Four Class 10 concepts are `syllabus_status = current` in the live DB but the 2026-27 reprint has no text for them: MATH-C10CH06-004 (Pythagoras Theorem Proof), MATH-C10CH06-005 (Areas of Similar Triangles), MATH-C10CH12-003 (Conversion of Solids), MATH-C10CH13-004 (Cumulative Frequency Curve; the chapter only mentions ogives in the introduction and in a note). Found while reading every chapter for the lesson files. | OPEN - no lesson was written for them (there is nothing to cite). Recommended: mark them `deleted_rationalised` like the 5 already marked, by migration. No DB change made. |
 
-## NCERT lesson section (built 2026-12-14)
+## Speed (measured on Rapa's machine, dev mode, 2026-12-14 18:32)
 
-- Pages: `/learn` (class picker, every chapter and concept with coverage status) and
-  `/learn/[conceptId]` (lesson: NCERT statement and source line, explanation, widget,
-  worked example, attempt-first question with hint ladder).
-- No AI call on this path. Text is the reviewed teaching entry; the widget is computed
-  in the browser from `interactive_spec`.
-- 15 reusable widgets in `app/components/InteractiveWidget.tsx`, maths in
-  `lib/interactive-spec.ts` (pure, unit-tested). Adding a concept to a widget is a
-  database row, not code.
-- Coverage on `/learn` today: Class 10 has 26 lessons live, 21 in review, 5 not in the
-  current syllabus. Every other class lists its concepts as "Coming soon" (no teaching
-  entries written yet).
-- Not wired yet: attempt-first answers do not feed `genome_mastery`; no link to `/learn`
-  from the dashboard.
+| What | Measured | Cause | Status |
+|---|---|---|---|
+| First open of a page after `npm run dev` | 28 s (`next.js: 23-25 s`) | Development mode compiles each page and API route the first time it is used. Not present in a production build. | Use `npm run build` then `npm run start` to look at the app; keep `npm run dev` for when code is being changed |
+| Every request, pages and API | 0.3-2.0 s in `proxy.ts` | The proxy asked the auth server (Sydney) who the user is on every request, and each API route then asked again | FIXED: the proxy no longer runs on `/api/*`, fonts or other static files |
+| Topic page data | 2.8-2.9 s of application code | About ten database reads one after another, each a round trip India to Sydney | FIXED: whole course read once (5 reads side by side) and kept in memory for 5 minutes; a topic page now needs one small read (the student's tick) |
+| Chapter list data | 1.5 s of application code | 3 reads one after another | FIXED: same snapshot, one read for progress |
+| Remaining floor | about 0.3-0.9 s per request | One sign-in check per API call plus one progress read, both to Sydney (`ap-southeast-2`) | OPEN: a database in Mumbai (`ap-south-1`) would cut each round trip several times over; needs a planned migration |
+
+## NCERT course (`/learn`), rebuilt 2026-12-14 session 3
+
+- **A common course for every signed-in user.** The dashboard opens with it (class
+  picker, progress, continue button); `/learn` lists every chapter and topic of the
+  chosen class in textbook order, with chapter titles read from the textbooks.
+- **Every topic in the current syllabus opens a page.** A concept with a reviewed
+  teaching entry opens the full lesson. Any other concept opens a topic page built only
+  from the genome: the claim span (shown as a quotation when it is 40+ characters,
+  otherwise as "look for ... in Chapter N"), the source, the study map from
+  `concept_edges` (prerequisite, leads_to, sequential; hypothesis-tier edges hidden) and
+  a figure when one fits. Unreviewed teaching text is never sent to the browser.
+- **Coverage today:** Class 10 has 26 full lessons from the database and, as reviewer-only
+  drafts, 43 interactive lesson files covering all 14 chapters (next section); all other
+  topics are topic pages.
+  Readable textbook passages: g6 53 of 81, g7 4 of 58, g8 25 of 59, g9 5 of 38,
+  g10 8 of 52, g11 103 of 112, g12 51 of 58. The rest are pointer pages until the
+  claims are re-extracted (D13, D17).
+- **Held back:** 43 Class 7-9 concepts (D16) are not listed; their chapters say so.
+- **Figures:** 25 widgets in `app/components/InteractiveWidget.tsx` (15 from session 2
+  plus number line, fraction strips, angles, unit-square grid, plot a point, function
+  graphs with slope and area, Venn diagram, counting, vectors and 2 x 2 matrices, square
+  roots). All 47 Class 10 topics now have a figure.
+  Class 10 entries carry their own `interactive_spec`; other classes get a default
+  figure by chapter and concept name from `lib/learn-widgets.ts` (about 150 topics).
+  Widget captions and tasks were written by the build agent and have **not** been
+  through the expert panel.
+- **Progress:** "Mark as done" writes `lesson_progress`; ticks, counts and "Continue"
+  read it. Attempt-first answers still do not feed `genome_mastery`.
+- No AI call anywhere on this path.
+
+## Interactive lessons (`content/lessons/`, started 2026-12-14)
+
+Rapa's direction: lessons must be more interactive and explanatory, and must trigger
+imagination and questioning. Then (2026-12-14, evening): "do the entire class 10 going
+through each sentence one by one and do not omit anything". Decision: lessons are **files
+in the repo** (`content/lessons/class-N/<chapter ref>.json`), built into the app, because
+the course is the same for everyone, reading a lesson should not need the database, and
+files can be diffed and reviewed. The 47 older entries stay in `concept_teaching_entries`.
+
+**Class 10 is written: 43 lessons in 14 chapter files, every chapter of the book, all `draft`.**
+
+| Ch | Title | Lessons | Sections | Theorems | Worked examples (book) | Exercise questions | Question parts with answers | Remarks, activities, notes |
+|---|---|---|---|---|---|---|---|---|
+| 1 | Real Numbers | 3 | 4 | 3 | 7 | 10 | 20 | 2 |
+| 2 | Polynomials | 2 | 4 | 0 | 5 | 3 | 18 | 1 |
+| 3 | Pair of Linear Equations in Two Variables | 5 | 6 | 0 | 10 | 12 | 41 | 2 |
+| 4 | Quadratic Equations | 4 | 5 | 0 | 9 | 13 | 31 | 1 |
+| 5 | Arithmetic Progressions | 3 | 5 | 0 | 16 | 49 | 98 | 3 |
+| 6 | Triangles | 3 | 5 | 5 | 8 | 29 | 47 | 10 |
+| 7 | Coordinate Geometry | 2 | 4 | 0 | 10 | 20 | 24 | 6 |
+| 8 | Introduction to Trigonometry | 3 | 5 | 0 | 12 | 19 | 49 | 4 |
+| 9 | Some Applications of Trigonometry | 3 | 2 | 0 | 7 | 15 | 15 | 0 |
+| 10 | Circles | 3 | 4 | 2 | 3 | 17 | 20 | 6 |
+| 11 | Areas Related to Circles | 3 | 2 | 0 | 2 | 14 | 19 | 2 |
+| 12 | Surface Areas and Volumes | 2 | 4 | 0 | 7 | 17 | 17 | 0 |
+| 13 | Statistics | 3 | 5 | 0 | 8 | 22 | 22 | 9 |
+| 14 | Probability | 4 | 2 | 0 | 13 | 25 | 56 | 7 |
+| | **Total** | **43** | **57** | **10** | **117** | **265** | **477** | **53** |
+
+- **What "everything" means, and how it is enforced.** `content/lessons/class-10/inventory.json`
+  lists what each chapter contains: sections, theorems, worked examples, remarks, activities,
+  notes and every exercise question part by part (714 items). `tests/unit/lesson-coverage.test.ts`
+  fails if any item is missing from the lessons, is given twice, or is claimed by a lesson
+  but not in the list; it also scans each chapter's source markdown and fails if the scan
+  finds a section, theorem, example, exercise question, remark, activity or note that the
+  list does not have. The scan misses some headings where the markdown is damaged, so the
+  list was completed by reading each chapter and cross-checked against the answer key.
+- Lessons are written in our own words: the textbook's prose is not reprinted. Exercise
+  questions and example problems are stated so the student can work them; each has its
+  answer and its working. Each lesson shows one short verbatim textbook line.
+- Format (`lib/rich-lesson.ts`): picture a scene -> commit to a guess -> the textbook's
+  line -> explanation uncovered step by step, each step with an optional "why" -> a figure
+  with a task -> worked example a line at a time -> more worked examples and proofs
+  (`more_examples`, with `ref` such as `E3`) -> check questions where every option explains
+  itself -> the common mistake -> exercises from the textbook (`practice`: `ref` such as
+  `X5.2.3`, `part`, question, optional table, answer, working) -> "Also in your textbook"
+  (`notes`: introductions, remarks, activities, historical boxes, summaries) -> questions
+  worth asking -> the student's own question. `covers` lists the sections, theorems,
+  remarks, activities and notes a lesson accounts for. Tables are supported.
+- Player: `app/components/LessonPlayer.tsx`. Nothing is fetched or generated at lesson time.
+- Checks in `npm test` for every lesson file: the format; a figure, at least 3 check
+  questions and 3 open questions; **the textbook line must occur in the chapter's source
+  markdown**; the coverage rules above; and **every character must be one that the font
+  files in `public/fonts` can draw** (new 2026-12-14: `learnos-sub-400/600.woff2`, a
+  59-character subset of Noto Sans with raised and lowered figures, fractions and the rupee
+  sign, because about 900 uses of such characters depended on the fonts of the device);
+  and **the right answer must not sit in a favourite position** (as first written, the
+  second option was right in 86 of 172 questions; the options were rearranged so that each
+  position is right about a quarter of the time, and a test keeps it between 15% and 35%).
+- Status per lesson: `draft` -> `ai_expert_reviewed` -> `human_approved`. Only the last two
+  are shown to students. A `draft` is shown only to the e-mail addresses listed in
+  `LESSON_PREVIEW_EMAILS` in `.env.local`, with a "Draft lesson" notice.
+- **Not covered, and why:** the 5 concepts already marked deleted, and the 4 concepts of D22
+  (no text in this edition). Questions that need a textbook figure say which figure; the
+  figure itself is not redrawn. Optional Exercise 5.4 and the starred examples and questions
+  ("not from the examination point of view") are included and labelled.
+- **Open:** no lesson has been reviewed by anyone but the author model. The expert panel
+  script reads the database, not these files, so drafts cannot be promoted yet. Decision
+  still wanted from Rapa: show drafts to students with an "AI-written, not yet reviewed"
+  label, or keep them hidden until reviewed. Source markdown has lost radicals and fractions
+  (D12), so textbook lines are chosen from intact prose. About 350 topics of the other
+  classes still have no lesson.
+
+## Interface (2026-12-14 session 3)
+
+- Design system "Board and Notebook" in `app/globals.css`: dark theme = blackboard green
+  with chalk yellow, light theme = ruled notebook with blue-black ink, high contrast
+  kept. One signature: the red margin rule. The textbook's words are the only serif.
+  New token `--on-accent` for text on filled buttons.
+- Fonts self-hosted in `public/fonts` (Anek Latin, Source Serif 4, a maths-symbol subset
+  of Noto Sans Math, and from 2026-12-14 a 59-character subset of Noto Sans for raised and
+  lowered figures, fractions and the rupee sign; all OFL 1.1, notice in `public/fonts/OFL.txt`).
+- Shared top bar `app/components/AppHeader.tsx` on dashboard, `/learn`, settings and the
+  goal pages. Dashboard, `/learn`, lesson page and landing page were rebuilt; login copy
+  updated. Quiz, flashcards, overview, project chat, onboarding, consent and age pages
+  were re-themed only (hard-coded colours replaced by tokens), not redesigned.
+  `healthcheck` and `teaching-review` (internal) still have hard-coded colours.
 
 ## Immediate next steps (priority order)
 
+0. Class 10 lesson files: (a) Rapa to install, look at them as a reviewer and decide how
+   drafts are shown (label or hidden); (b) teach the expert panel to read
+   `content/lessons/class-10/*.json` and write the status back into the file, then run it
+   on all 43; (c) resolve D22 by migration; (d) gate `/teaching-review` (D21).
 1. Run `node knowledge/scripts/test-all-apis.mjs` - the keys in `.env.local` are 4+ months old.
 2. Re-run the panel on the 21 pending entries: `node knowledge/scripts/expert-review-panel.mjs --grade 10`.
    Each pass makes one more lesson live on `/learn` with no code change.
 3. Commit the 4 missing migration files (D7).
 4. MinerU pilot on `jemh104.pdf` (D12), then decide on re-extraction and span repair (D13).
-5. Class 9: download and convert iemh109-112, then extract and seed with claims.
-6. Author teaching entries and widget settings for Classes 9, 8, 7, 6, then 11-12
-   (411 entries), each through the panel before it is served.
-7. Wire attempt-first results into the mastery engine; add a dashboard link to `/learn`.
+5. Re-extract Classes 7, 8, 9 from source markdown with sentence-length claim spans and re-seed (D5, D13, D16, D17); get the Class 9 Part II textbook (Chapters 9-14) first.
+6. Author teaching entries for Classes 6, 11, 12 (sound genome), then 7-9 after the
+   re-extraction, each through the panel before it is served. Put the widget captions
+   through the panel too.
+7. Wire attempt-first results and `lesson_progress` into the mastery engine.
 8. Claims review pass (456 unreviewed).
 9. Add `@sentry/nextjs` or guard the require.
 10. Phase 5/6: auth gates on all API routes, rate limiting, streaming, Razorpay, hosting
@@ -132,6 +262,53 @@ Source PDFs (139 files) are gitignored on `main`; a copy is on branch
 - Science, Social Science, Physics, Chemistry, Biology extraction beyond the two test chapters.
 
 ## Session log
+
+- **2026-12-14 (session 3, Class 10 complete)** - Rapa: "do the entire class 10 going through
+  each sentence one by one and do not omit anything". Lesson format extended (more worked
+  examples, exercises with answers and working, notes, tables, `covers`); coverage list
+  and coverage test added; all 14 chapters written as 43 draft lessons (142 worked
+  examples and proofs, 477 exercise answers, 121 notes). Found D22. Added the font subset
+  for raised and lowered figures, fractions and the rupee sign, with a test that keeps
+  lessons to characters the shipped fonts can draw. One installer for everything since
+  commit `3919def`: `install-learnos-class10.mjs` (replaces the four earlier installers).
+  Validated: tsc 0, vitest 264/264, `next build`, all 43 lessons clicked through in a
+  browser at two widths, question and example numbers matched against the textbook text,
+  answers matched against the answer key. Not validated: sign-in and the live database on
+  this path (unchanged code, still not run against the live DB since the speed update);
+  no lesson has been through the expert panel.
+
+- **2026-12-14 (session 3, interactive lessons)** - New lesson format and player, lessons as
+  files in the repo, reviewer-only preview of drafts, Class 10 Chapter 1 written (3 drafts,
+  textbook lines verified against `jemh101.md` by test). `install-learnos-lessons.mjs`
+  (includes the speed update). Validated: tsc 0, vitest 215/215, `next build`, the lesson
+  clicked through in a browser.
+
+- **2026-12-14 (session 3, speed update)** - After the fix the app ran on Rapa's machine
+  (all API calls 200). Rapa: pages are slow, lessons are thin and not interactive, why is
+  the course not hardcoded. Measured the causes from the dev log (see Speed). Built:
+  `lib/course-build.ts` + `lib/course-snapshot.ts` (whole course in memory, read once),
+  `lib/learn.ts` rewritten on top, proxy limited to pages, square-root figure for the one
+  Class 10 topic without a figure. 11 files, `install-learnos-speed.mjs`. Validated: tsc 0,
+  vitest 206/206, `next build`, proxy behaviour checked in a dev run. Open: lessons for the
+  ~360 topics that only have a topic page (decision needed on the review gate), build-time
+  export of the snapshot into the repo, database region.
+
+- **2026-12-14 (session 3, fix)** - Rapa's first run showed an unstyled `/learn` and 404 on
+  all API calls. Stale-stylesheet bug reproduced and fixed (D20): dev cache off, `.next`
+  cleared by `install-learnos-fix.mjs`. Sentry "Module not found" warning silenced. Load
+  errors on `/learn` now show the HTTP status. 6 files. Validated: tsc 0, vitest 191/191,
+  `next build`, the old -> update -> restart sequence serves the new stylesheet. Still to
+  confirm on Rapa's machine: API routes answer, and `lib/learn.ts` against the live DB.
+
+- **2026-12-14 (session 3)** - One combined update. NCERT course for every user: dashboard
+  block, `/learn` for all classes with verified chapter titles, a page for every
+  in-syllabus topic, per-user progress (`lesson_progress`, migration `20261214115019`),
+  9 new widgets and default figures for Classes 6-9, 11, 12. New interface (Board and
+  Notebook, self-hosted fonts, shared header). Audit of topic names against the chapters:
+  43 concepts held back (D16), DB/repo span drift recorded (D17). Corrected the Class 9
+  record (Ganita Manjari Part I complete, Part II missing). Validated: tsc 0, vitest
+  191/191, `next build` compiles, browser screenshots with mocked data. Not validated:
+  `lib/learn.ts` against the live DB.
 
 - **2026-12-14 (session 2)** - Built the NCERT lesson section: `/learn` pages and API,
   15 browser-side widgets, `interactive_spec` column and Class 10 settings (migrations

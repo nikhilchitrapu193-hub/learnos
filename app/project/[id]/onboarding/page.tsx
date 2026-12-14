@@ -129,8 +129,8 @@ export default function OnboardingPage() {
   const s: React.CSSProperties = {
     minHeight: '100vh',
     background: '#020617',
-    color: 'white',
-    fontFamily: 'Arial, sans-serif',
+    color: 'var(--text-primary)',
+    fontFamily: 'var(--font-sans)',
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
@@ -139,7 +139,7 @@ export default function OnboardingPage() {
 
   const card: React.CSSProperties = {
     background: '#0f172a',
-    border: '1px solid #1e293b',
+    border: '1px solid var(--border)',
     borderRadius: 20,
     padding: 40,
     maxWidth: 560,
@@ -149,10 +149,10 @@ export default function OnboardingPage() {
   const input: React.CSSProperties = {
     width: '100%',
     padding: '12px 14px',
-    background: '#1e293b',
-    border: '1px solid #334155',
+    background: 'var(--bg-elevated)',
+    border: '1px solid var(--border)',
     borderRadius: 10,
-    color: 'white',
+    color: 'var(--text-primary)',
     fontSize: 14,
     boxSizing: 'border-box' as const,
     marginTop: 6,
@@ -160,7 +160,7 @@ export default function OnboardingPage() {
 
   const label: React.CSSProperties = {
     fontSize: 13,
-    color: '#94a3b8',
+    color: 'var(--text-secondary)',
     display: 'block',
     marginBottom: 2,
   }
@@ -178,7 +178,7 @@ export default function OnboardingPage() {
           <h1 style={{ fontSize: 24, margin: '0 0 12px', textAlign: 'center' }}>
             Let's set up your learning profile
           </h1>
-          <p style={{ color: '#94a3b8', lineHeight: 1.7, textAlign: 'center', marginBottom: 32 }}>
+          <p style={{ color: 'var(--text-secondary)', lineHeight: 1.7, textAlign: 'center', marginBottom: 32 }}>
             2 quick steps - a short form, then 3 questions to understand your current level.
             Takes about 2 minutes.
           </p>
@@ -196,7 +196,7 @@ export default function OnboardingPage() {
           </div>
           <button
             onClick={() => setStep('form')}
-            style={{ width: '100%', padding: '14px', background: '#2563eb', border: 'none', borderRadius: 12, color: 'white', fontWeight: 'bold', fontSize: 15, cursor: 'pointer' }}
+            style={{ width: '100%', padding: '14px', background: 'var(--accent)', border: 'none', borderRadius: 12, color: 'var(--on-accent)', fontWeight: 'bold', fontSize: 15, cursor: 'pointer' }}
           >
             Get started
           </button>
@@ -279,9 +279,9 @@ export default function OnboardingPage() {
                   style={{
                     padding: '10px 12px',
                     borderRadius: 10,
-                    border: `1px solid ${form.learningStyle === opt.value ? '#2563eb' : '#334155'}`,
-                    background: form.learningStyle === opt.value ? '#2563eb22' : '#1e293b',
-                    color: form.learningStyle === opt.value ? '#60a5fa' : '#94a3b8',
+                    border: `1px solid ${form.learningStyle === opt.value ? 'var(--accent)' : 'var(--border)'}`,
+                    background: form.learningStyle === opt.value ? 'var(--bg-hover)' : 'var(--bg-elevated)',
+                    color: form.learningStyle === opt.value ? '#60a5fa' : 'var(--text-secondary)',
                     cursor: 'pointer',
                     fontSize: 12,
                     textAlign: 'left' as const,
@@ -302,9 +302,9 @@ export default function OnboardingPage() {
                   onClick={() => setForm(f => ({ ...f, timePerDay: mins }))}
                   style={{
                     flex: 1, padding: '10px', borderRadius: 10,
-                    border: `1px solid ${form.timePerDay === mins ? '#7c3aed' : '#334155'}`,
-                    background: form.timePerDay === mins ? '#7c3aed22' : '#1e293b',
-                    color: form.timePerDay === mins ? '#a78bfa' : '#94a3b8',
+                    border: `1px solid ${form.timePerDay === mins ? 'var(--purple)' : 'var(--border)'}`,
+                    background: form.timePerDay === mins ? 'var(--bg-hover)' : 'var(--bg-elevated)',
+                    color: form.timePerDay === mins ? '#a78bfa' : 'var(--text-secondary)',
                     cursor: 'pointer', fontSize: 13,
                   }}
                 >
@@ -330,7 +330,7 @@ export default function OnboardingPage() {
           <div style={{ display: 'flex', gap: 10, marginTop: 8 }}>
             <button
               onClick={() => setStep('intro')}
-              style={{ flex: 1, padding: '12px', background: '#1e293b', border: '1px solid #334155', borderRadius: 12, color: '#94a3b8', cursor: 'pointer', fontSize: 14 }}
+              style={{ flex: 1, padding: '12px', background: 'var(--bg-elevated)', border: '1px solid var(--border)', borderRadius: 12, color: 'var(--text-secondary)', cursor: 'pointer', fontSize: 14 }}
             >
         Back
             </button>
@@ -341,8 +341,8 @@ export default function OnboardingPage() {
               }}
               disabled={!form.goal.trim()}
               style={{
-                flex: 2, padding: '12px', background: form.goal.trim() ? '#2563eb' : '#475569',
-                border: 'none', borderRadius: 12, color: 'white', fontWeight: 'bold',
+                flex: 2, padding: '12px', background: form.goal.trim() ? 'var(--accent)' : '#475569',
+                border: 'none', borderRadius: 12, color: 'var(--on-accent)', fontWeight: 'bold',
                 cursor: form.goal.trim() ? 'pointer' : 'not-allowed', fontSize: 14,
               }}
             >
@@ -363,31 +363,31 @@ export default function OnboardingPage() {
             <div style={{ fontSize: 12, color: '#64748b', marginBottom: 8 }}>
               Question {currentCalQ + 1} of 3 - knowledge check
             </div>
-            <div style={{ height: 4, background: '#1e293b', borderRadius: 2, overflow: 'hidden' }}>
-              <div style={{ height: '100%', width: `${((currentCalQ + 1) / 3) * 100}%`, background: '#7c3aed', borderRadius: 2, transition: 'width 0.3s' }} />
+            <div style={{ height: 4, background: 'var(--bg-elevated)', borderRadius: 2, overflow: 'hidden' }}>
+              <div style={{ height: '100%', width: `${((currentCalQ + 1) / 3) * 100}%`, background: 'var(--purple)', borderRadius: 2, transition: 'width 0.3s' }} />
             </div>
           </div>
 
           {loadingCalibration ? (
             <div style={{ textAlign: 'center', padding: '40px 0' }}>
               <div style={{ fontSize: 32, marginBottom: 12 }}></div>
-              <div style={{ color: '#94a3b8' }}>Reading your study materials...</div>
+              <div style={{ color: 'var(--text-secondary)' }}>Reading your study materials...</div>
             </div>
           ) : calibrationQuestions.length === 0 ? (
             <div style={{ textAlign: 'center', padding: '40px 0' }}>
-              <div style={{ color: '#94a3b8', marginBottom: 16 }}>
+              <div style={{ color: 'var(--text-secondary)', marginBottom: 16 }}>
                 No study materials uploaded yet - we'll skip the calibration for now.
               </div>
               <button
                 onClick={finishOnboarding}
-                style={{ padding: '12px 24px', background: '#2563eb', border: 'none', borderRadius: 12, color: 'white', cursor: 'pointer', fontWeight: 'bold' }}
+                style={{ padding: '12px 24px', background: 'var(--accent)', border: 'none', borderRadius: 12, color: 'var(--on-accent)', cursor: 'pointer', fontWeight: 'bold' }}
               >
                 Finish setup
               </button>
             </div>
           ) : (
             <>
-              <p style={{ color: '#94a3b8', fontSize: 13, marginBottom: 20, lineHeight: 1.6 }}>
+              <p style={{ color: 'var(--text-secondary)', fontSize: 13, marginBottom: 20, lineHeight: 1.6 }}>
                 These 3 questions help us understand your starting point. There's no pressure - wrong answers just help us teach you better.
               </p>
 
@@ -402,8 +402,8 @@ export default function OnboardingPage() {
                     onClick={() => selectCalibrationAnswer(opt)}
                     style={{
                       padding: '12px 16px', borderRadius: 12, textAlign: 'left' as const,
-                      border: `1px solid ${calibrationAnswers[currentCalQ] === opt ? '#7c3aed' : '#334155'}`,
-                      background: calibrationAnswers[currentCalQ] === opt ? '#7c3aed22' : '#1e293b',
+                      border: `1px solid ${calibrationAnswers[currentCalQ] === opt ? 'var(--purple)' : 'var(--border)'}`,
+                      background: calibrationAnswers[currentCalQ] === opt ? 'var(--bg-hover)' : 'var(--bg-elevated)',
                       color: calibrationAnswers[currentCalQ] === opt ? '#a78bfa' : 'white',
                       cursor: 'pointer', fontSize: 14, lineHeight: 1.5,
                     }}
@@ -417,7 +417,7 @@ export default function OnboardingPage() {
                 {currentCalQ > 0 && (
                   <button
                     onClick={() => setCurrentCalQ(q => q - 1)}
-                    style={{ flex: 1, padding: '12px', background: '#1e293b', border: '1px solid #334155', borderRadius: 12, color: '#94a3b8', cursor: 'pointer', fontSize: 14 }}
+                    style={{ flex: 1, padding: '12px', background: 'var(--bg-elevated)', border: '1px solid var(--border)', borderRadius: 12, color: 'var(--text-secondary)', cursor: 'pointer', fontSize: 14 }}
                   >
            Back
                   </button>
@@ -433,8 +433,8 @@ export default function OnboardingPage() {
                   disabled={!calibrationAnswers[currentCalQ] || saving}
                   style={{
                     flex: 2, padding: '12px',
-                    background: calibrationAnswers[currentCalQ] ? '#7c3aed' : '#475569',
-                    border: 'none', borderRadius: 12, color: 'white', fontWeight: 'bold',
+                    background: calibrationAnswers[currentCalQ] ? 'var(--purple)' : '#475569',
+                    border: 'none', borderRadius: 12, color: 'var(--on-accent)', fontWeight: 'bold',
                     cursor: calibrationAnswers[currentCalQ] ? 'pointer' : 'not-allowed', fontSize: 14,
                   }}
                 >
@@ -458,7 +458,7 @@ export default function OnboardingPage() {
       <div style={card}>
         <div style={{ fontSize: 48, marginBottom: 16, textAlign: 'center' }}></div>
         <h2 style={{ fontSize: 22, textAlign: 'center', margin: '0 0 8px' }}>You're all set!</h2>
-        <p style={{ color: '#94a3b8', textAlign: 'center', marginBottom: 28 }}>
+        <p style={{ color: 'var(--text-secondary)', textAlign: 'center', marginBottom: 28 }}>
           Your learning profile is ready. Here's what the AI now knows about you:
         </p>
 
@@ -479,14 +479,14 @@ export default function OnboardingPage() {
         </div>
 
         {score < 2 && (
-          <div style={{ padding: '12px 16px', background: '#2563eb22', border: '1px solid #2563eb33', borderRadius: 12, marginBottom: 20, fontSize: 13, color: '#60a5fa', lineHeight: 1.6 }}>
+          <div style={{ padding: '12px 16px', background: 'var(--bg-hover)', border: '1px solid #2563eb33', borderRadius: 12, marginBottom: 20, fontSize: 13, color: '#60a5fa', lineHeight: 1.6 }}>
              The AI will start from the fundamentals and build up gradually. As you answer quizzes correctly, it will automatically increase the depth and pace.
           </div>
         )}
 
         <button
           onClick={() => router.push(`/project/${projectId}`)}
-          style={{ width: '100%', padding: '14px', background: '#2563eb', border: 'none', borderRadius: 12, color: 'white', fontWeight: 'bold', fontSize: 15, cursor: 'pointer' }}
+          style={{ width: '100%', padding: '14px', background: 'var(--accent)', border: 'none', borderRadius: 12, color: 'var(--on-accent)', fontWeight: 'bold', fontSize: 15, cursor: 'pointer' }}
         >
           Start learning
         </button>

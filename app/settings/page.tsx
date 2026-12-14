@@ -5,6 +5,7 @@
 "use client"
 import { useEffect, useState } from "react"
 import { useRouter } from "next/navigation"
+import AppHeader from "@/app/components/AppHeader"
 
 type ProviderMeta = {
   id: string; label: string; kind: string
@@ -103,7 +104,7 @@ export default function SettingsPage() {
     chip: { fontSize: 11, padding: "3px 9px", borderRadius: 99, fontWeight: 500 },
     inputRow: { display: "flex", gap: 8 },
     input: { flex: 1, padding: "9px 12px", fontSize: 13, borderRadius: 8, border: "1px solid var(--border)", background: "var(--bg-elevated)", color: "var(--text-primary)", outline: "none" },
-    saveBtn: { padding: "9px 16px", fontSize: 13, fontWeight: 600, borderRadius: 8, border: "none", background: "var(--accent)", color: "white", cursor: "pointer" },
+    saveBtn: { padding: "9px 16px", fontSize: 13, fontWeight: 600, borderRadius: 8, border: "none", background: "var(--accent)", color: "var(--on-accent)", cursor: "pointer" },
     delBtn: { padding: "6px 12px", fontSize: 12, borderRadius: 8, border: "1px solid var(--border)", background: "transparent", color: "var(--text-muted)", cursor: "pointer" },
   }
 
@@ -176,6 +177,7 @@ export default function SettingsPage() {
 
   return (
     <div style={V.page}>
+      <AppHeader />
       <div style={V.topbar}>
         <button style={V.back} onClick={() => router.back()}>Back</button>
         <span style={{ fontSize: 17, fontWeight: 600 }}>API Keys</span>

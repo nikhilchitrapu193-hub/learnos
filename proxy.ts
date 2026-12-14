@@ -1,10 +1,10 @@
-// middleware.ts  (place at PROJECT ROOT, next to package.json - NOT in app/)
+// proxy.ts  <- REPLACE  (PROJECT ROOT, next to package.json - NOT in app/)
 // Two jobs:
 //   1. Refresh the Supabase session on every request (keeps cookies fresh).
 //   2. Redirect unauthenticated users away from protected pages.
 //
 // API routes do their own check via requireUser() (returns 401 for fetch
-// callers), so this middleware focuses on page protection + session refresh.
+// callers) and are not routed through this file at all (see the matcher below).
 import { createServerClient } from '@supabase/ssr'
 import { NextResponse, type NextRequest } from 'next/server'
 
@@ -52,8 +52,13 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  // Run on everything except static assets and the login page itself.
+  // Run on pages only. Skipped on purpose:
+  //   - /api/...   every API route checks the user itself with requireUser(); running
+  //                this proxy as well made each API call wait for a second sign-in
+  //                check (a round trip to the auth server) before it even started.
+  //   - static files (build output, images, the self-hosted fonts, the manifest) and
+  //     the login page itself: nothing to protect, nothing to refresh.
   matcher: [
-    '/((?!_next/static|_next/image|favicon.ico|login|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)',
+    '/((?!api/|_next/static|_next/image|fonts/|favicon.ico|manifest.json|login|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico|woff2|woff|ttf|txt)$).*)',
   ],
 }

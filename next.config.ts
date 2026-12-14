@@ -1,4 +1,4 @@
-// next.config.ts
+// next.config.ts  <- REPLACE
 // Sprint 1: security headers + taint
 // Sprint 2: dev/prod CSP split so React eval() works in dev without warning
 import type { NextConfig } from 'next'
@@ -32,6 +32,16 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   experimental: {
     taint: true,
+    // The on-disk Turbopack cache for `next dev` is switched off on purpose.
+    // With it on, replacing app/globals.css together with other files (an update
+    // installer, a git pull) left the OLD stylesheet being served on every later
+    // start until the .next folder was deleted: the Tailwind PostCSS plugin
+    // decides by file time stamp whether to rebuild, can be run once with stale
+    // content, and that stale result was then kept in the cache (drift D20,
+    // found and reproduced 2026-12-14).
+    // Cost: the first page after `npm run dev` is compiled from scratch.
+    // A restart is now always enough to get a correct build.
+    turbopackFileSystemCacheForDev: false,
   },
   // Tell Next.js not to bundle these optional observability packages.
   // They're loaded at runtime only when keys are present (see lib/observability.ts).

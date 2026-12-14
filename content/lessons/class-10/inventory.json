@@ -1,0 +1,583 @@
+{
+ "MATH-C10CH01": {
+  "file": "jemh101",
+  "title": "Real Numbers",
+  "sections": [
+   "1.1",
+   "1.2",
+   "1.3",
+   "1.4"
+  ],
+  "theorems": [
+   "1.1",
+   "1.2",
+   "1.3"
+  ],
+  "examples": 7,
+  "exercises": {
+   "1.1": [
+    5,
+    3,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "1.2": [
+    0,
+    0,
+    3
+   ]
+  },
+  "remarks": 1,
+  "activities": 0,
+  "notes": 1
+ },
+ "MATH-C10CH02": {
+  "file": "jemh102",
+  "title": "Polynomials",
+  "sections": [
+   "2.1",
+   "2.2",
+   "2.3",
+   "2.4"
+  ],
+  "theorems": [],
+  "examples": 5,
+  "exercises": {
+   "2.1": [
+    6
+   ],
+   "2.2": [
+    6,
+    6
+   ]
+  },
+  "remarks": 1,
+  "activities": 0,
+  "notes": 0
+ },
+ "MATH-C10CH03": {
+  "file": "jemh103",
+  "title": "Pair of Linear Equations in Two Variables",
+  "sections": [
+   "3.1",
+   "3.2",
+   "3.3",
+   "3.3.1",
+   "3.3.2",
+   "3.4"
+  ],
+  "theorems": [],
+  "examples": 10,
+  "exercises": {
+   "3.1": [
+    2,
+    3,
+    5,
+    4,
+    0,
+    3,
+    0
+   ],
+   "3.2": [
+    6,
+    0,
+    6
+   ],
+   "3.3": [
+    4,
+    5
+   ]
+  },
+  "remarks": 2,
+  "activities": 0,
+  "notes": 0
+ },
+ "MATH-C10CH04": {
+  "file": "jemh104",
+  "title": "Quadratic Equations",
+  "sections": [
+   "4.1",
+   "4.2",
+   "4.3",
+   "4.4",
+   "4.5"
+  ],
+  "theorems": [],
+  "examples": 9,
+  "exercises": {
+   "4.1": [
+    8,
+    4
+   ],
+   "4.2": [
+    5,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "4.3": [
+    3,
+    2,
+    0,
+    0,
+    0
+   ]
+  },
+  "remarks": 1,
+  "activities": 0,
+  "notes": 0
+ },
+ "MATH-C10CH05": {
+  "file": "jemh105",
+  "title": "Arithmetic Progressions",
+  "sections": [
+   "5.1",
+   "5.2",
+   "5.3",
+   "5.4",
+   "5.5"
+  ],
+  "theorems": [],
+  "examples": 16,
+  "exercises": {
+   "5.1": [
+    4,
+    5,
+    4,
+    15
+   ],
+   "5.2": [
+    5,
+    2,
+    5,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "5.3": [
+    4,
+    3,
+    10,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "5.4": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "remarks": 2,
+  "activities": 0,
+  "notes": 1
+ },
+ "MATH-C10CH06": {
+  "file": "jemh106",
+  "title": "Triangles",
+  "sections": [
+   "6.1",
+   "6.2",
+   "6.3",
+   "6.4",
+   "6.5"
+  ],
+  "theorems": [
+   "6.1",
+   "6.2",
+   "6.3",
+   "6.4",
+   "6.5"
+  ],
+  "examples": 8,
+  "exercises": {
+   "6.1": [
+    4,
+    2,
+    0
+   ],
+   "6.2": [
+    2,
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "6.3": [
+    6,
+    0,
+    0,
+    0,
+    0,
+    0,
+    4,
+    0,
+    2,
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "remarks": 3,
+  "activities": 6,
+  "notes": 1
+ },
+ "MATH-C10CH07": {
+  "file": "jemh107",
+  "title": "Coordinate Geometry",
+  "sections": [
+   "7.1",
+   "7.2",
+   "7.3",
+   "7.4"
+  ],
+  "theorems": [],
+  "examples": 10,
+  "exercises": {
+   "7.1": [
+    3,
+    0,
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "7.2": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "remarks": 2,
+  "activities": 0,
+  "notes": 4
+ },
+ "MATH-C10CH08": {
+  "file": "jemh108",
+  "title": "Introduction to Trigonometry",
+  "sections": [
+   "8.1",
+   "8.2",
+   "8.3",
+   "8.4",
+   "8.5"
+  ],
+  "theorems": [],
+  "examples": 12,
+  "exercises": {
+   "8.1": [
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    0,
+    2,
+    0,
+    5
+   ],
+   "8.2": [
+    5,
+    4,
+    0,
+    5
+   ],
+   "8.3": [
+    0,
+    0,
+    4,
+    10
+   ]
+  },
+  "remarks": 3,
+  "activities": 0,
+  "notes": 1
+ },
+ "MATH-C10CH09": {
+  "file": "jemh109",
+  "title": "Some Applications of Trigonometry",
+  "sections": [
+   "9.1",
+   "9.2"
+  ],
+  "theorems": [],
+  "examples": 7,
+  "exercises": {
+   "9.1": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "remarks": 0,
+  "activities": 0,
+  "notes": 0
+ },
+ "MATH-C10CH10": {
+  "file": "jemh110",
+  "title": "Circles",
+  "sections": [
+   "10.1",
+   "10.2",
+   "10.3",
+   "10.4"
+  ],
+  "theorems": [
+   "10.1",
+   "10.2"
+  ],
+  "examples": 3,
+  "exercises": {
+   "10.1": [
+    0,
+    4,
+    0,
+    0
+   ],
+   "10.2": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "remarks": 2,
+  "activities": 3,
+  "notes": 1
+ },
+ "MATH-C10CH11": {
+  "file": "jemh111",
+  "title": "Areas Related to Circles",
+  "sections": [
+   "11.1",
+   "11.2"
+  ],
+  "theorems": [],
+  "examples": 2,
+  "exercises": {
+   "11.1": [
+    0,
+    0,
+    0,
+    2,
+    3,
+    0,
+    0,
+    2,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "remarks": 1,
+  "activities": 0,
+  "notes": 1
+ },
+ "MATH-C10CH12": {
+  "file": "jemh112",
+  "title": "Surface Areas and Volumes",
+  "sections": [
+   "12.1",
+   "12.2",
+   "12.3",
+   "12.4"
+  ],
+  "theorems": [],
+  "examples": 7,
+  "exercises": {
+   "12.1": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "12.2": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "remarks": 0,
+  "activities": 0,
+  "notes": 0
+ },
+ "MATH-C10CH13": {
+  "file": "jemh113",
+  "title": "Statistics",
+  "sections": [
+   "13.1",
+   "13.2",
+   "13.3",
+   "13.4",
+   "13.5"
+  ],
+  "theorems": [],
+  "examples": 8,
+  "exercises": {
+   "13.1": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "13.2": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "13.3": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "remarks": 5,
+  "activities": 3,
+  "notes": 1
+ },
+ "MATH-C10CH14": {
+  "file": "jemh114",
+  "title": "Probability",
+  "sections": [
+   "14.1",
+   "14.2"
+  ],
+  "theorems": [],
+  "examples": 13,
+  "exercises": {
+   "14.1": [
+    5,
+    4,
+    0,
+    0,
+    0,
+    2,
+    0,
+    2,
+    3,
+    2,
+    0,
+    4,
+    3,
+    6,
+    2,
+    0,
+    2,
+    3,
+    2,
+    0,
+    2,
+    2,
+    0,
+    2,
+    2
+   ]
+  },
+  "remarks": 3,
+  "activities": 0,
+  "notes": 4
+ }
+}

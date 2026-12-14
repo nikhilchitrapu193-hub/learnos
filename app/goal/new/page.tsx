@@ -2,10 +2,11 @@
 // app/goal/new/page.tsx
 // Goal creation: student picks their target (JEE / CBSE / CFA / anything),
 // sets their exam date, available time per day, and links one or more projects.
-// Single project (Option A) and multi-project (Option B) are identical here —
+// Single project (Option A) and multi-project (Option B) are identical here -
 // just link one project or multiple.
 import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
+import AppHeader from '@/app/components/AppHeader'
 import { supabase } from '@/lib/supabase'
 
 type Project = { id: string; name: string; description: string }
@@ -87,7 +88,7 @@ export default function NewGoalPage() {
   }
 
   const s: Record<string, React.CSSProperties> = {
-    page: { minHeight: '100vh', background: 'var(--bg-base)', color: 'var(--text-primary)', padding: '32px 16px' },
+    page: { padding: '32px 16px' },
     card: { maxWidth: 640, margin: '0 auto', background: 'var(--bg-surface)', border: '1px solid var(--border)', borderRadius: 16, padding: 32 },
     h1: { margin: '0 0 4px', fontSize: 24, fontWeight: 700 },
     sub: { margin: '0 0 28px', color: 'var(--text-secondary)', fontSize: 14 },
@@ -101,22 +102,24 @@ export default function NewGoalPage() {
     dayBox: { textAlign: 'center' as const },
     dayLabel: { fontSize: 11, color: 'var(--text-muted)', marginBottom: 4 },
     dayInput: { width: '100%', padding: '6px 4px', textAlign: 'center' as const, background: 'var(--bg-elevated)', border: '1px solid var(--border)', borderRadius: 6, color: 'var(--text-primary)', fontSize: 12 },
-    btn: { width: '100%', padding: '13px', borderRadius: 10, fontSize: 15, fontWeight: 600, cursor: 'pointer', background: 'var(--accent)', color: '#0d1117', border: 'none', marginTop: 8 },
+    btn: { width: '100%', padding: '13px', borderRadius: 10, fontSize: 15, fontWeight: 600, cursor: 'pointer', background: 'var(--accent)', color: 'var(--on-accent)', border: 'none', marginTop: 8 },
     err: { color: 'var(--red)', fontSize: 13, marginTop: 12, textAlign: 'center' as const },
     hint: { fontSize: 11, color: 'var(--text-muted)', marginTop: 4 },
     subjectRow: { display: 'flex', alignItems: 'center', gap: 8, marginTop: 8 },
   }
 
   function projectBtn(selected: boolean): React.CSSProperties {
-    return { padding: '8px 14px', borderRadius: 8, fontSize: 13, cursor: 'pointer', background: selected ? 'var(--accent)' : 'var(--bg-elevated)', color: selected ? '#0d1117' : 'var(--text-primary)', border: '1px solid ' + (selected ? 'var(--accent)' : 'var(--border)'), fontWeight: selected ? 600 : 400 }
+    return { padding: '8px 14px', borderRadius: 8, fontSize: 13, cursor: 'pointer', background: selected ? 'var(--accent)' : 'var(--bg-elevated)', color: selected ? 'var(--on-accent)' : 'var(--text-primary)', border: '1px solid ' + (selected ? 'var(--accent)' : 'var(--border)'), fontWeight: selected ? 600 : 400 }
   }
   function typeBtn(active: boolean): React.CSSProperties {
-    return { padding: '7px 16px', borderRadius: 8, fontSize: 13, cursor: 'pointer', background: active ? 'var(--accent)' : 'var(--bg-elevated)', color: active ? '#0d1117' : 'var(--text-primary)', border: '1px solid ' + (active ? 'var(--accent)' : 'var(--border)') }
+    return { padding: '7px 16px', borderRadius: 8, fontSize: 13, cursor: 'pointer', background: active ? 'var(--accent)' : 'var(--bg-elevated)', color: active ? 'var(--on-accent)' : 'var(--text-primary)', border: '1px solid ' + (active ? 'var(--accent)' : 'var(--border)') }
   }
 
   const totalWeeklyMins = Object.values(weeklyMinutes).reduce((a, b) => a + b, 0)
 
   return (
+    <div style={{ minHeight: '100vh', background: 'var(--bg-base)', color: 'var(--text-primary)' }}>
+      <AppHeader />
     <div style={s.page}>
       <div style={s.card}>
         <h1 style={s.h1}>Set your study goal</h1>
@@ -244,6 +247,7 @@ export default function NewGoalPage() {
         </button>
         {error && <p style={s.err}>{error}</p>}
       </div>
+    </div>
     </div>
   )
 }

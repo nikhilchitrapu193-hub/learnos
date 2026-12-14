@@ -653,7 +653,7 @@ function OverviewPageInner() {
                   {!editingProfile ? (
                     <button
                       onClick={openEditProfile}
-                      style={{ padding: '10px 16px', background: 'var(--blue)', border: 'none', borderRadius: 10, color: 'white', cursor: 'pointer', fontSize: 13, fontWeight: 600 }}
+                      style={{ padding: '10px 16px', background: 'var(--blue)', border: 'none', borderRadius: 10, color: 'var(--on-accent)', cursor: 'pointer', fontSize: 13, fontWeight: 600 }}
                     >
                       Edit Learning Profile
                     </button>
@@ -731,7 +731,7 @@ function OverviewPageInner() {
                         <button
                           onClick={saveProfile}
                           disabled={savingProfile}
-                          style={{ padding: '10px 20px', background: 'var(--blue)', border: 'none', borderRadius: 10, color: 'white', cursor: 'pointer', fontSize: 13, fontWeight: 600 }}
+                          style={{ padding: '10px 20px', background: 'var(--blue)', border: 'none', borderRadius: 10, color: 'var(--on-accent)', cursor: 'pointer', fontSize: 13, fontWeight: 600 }}
                         >
                           {savingProfile ? 'Saving...' : 'Save changes'}
                         </button>

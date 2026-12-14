@@ -1,4 +1,9 @@
 "use client"
+
+// app/components/ThemeToggle.tsx  <- REPLACE
+// Theme switcher. The stored values stay "dark" | "light" | "high-contrast"
+// so existing preferences keep working; only the names shown changed:
+// the dark theme is the Board, the light theme is the Notebook.
 import { useState, useEffect } from "react"
 
 type Theme = "dark" | "light" | "high-contrast"
@@ -32,64 +37,66 @@ export function useTheme() {
   return { theme, setTheme, dyslexia, setDyslexia, mounted }
 }
 
+// Fixed colours on purpose: each swatch previews a theme other than the one
+// in use, so it cannot read the current theme's tokens.
+const THEMES: { value: Theme; label: string; note: string; swatch: string; edge: string }[] = [
+  { value: "dark", label: "Board", note: "Dark green, chalk", swatch: "#162a23", edge: "#f2d16b" },
+  { value: "light", label: "Notebook", note: "White paper, blue ink", swatch: "#ffffff", edge: "#1d47b5" },
+  { value: "high-contrast", label: "High contrast", note: "Black and yellow", swatch: "#000000", edge: "#ffff00" },
+]
+
 export default function ThemeToggle() {
   const { theme, setTheme, dyslexia, setDyslexia, mounted } = useTheme()
   const [open, setOpen] = useState(false)
 
-  // Render nothing until mounted - this is the correct SSR hydration pattern
-  // Prevents server "D" vs client "L" mismatch
+  // Render a neutral placeholder until mounted: the server cannot know the
+  // saved theme, so anything theme-specific here would mismatch on hydration.
   if (!mounted) {
     return (
       <button className="theme-toggle" aria-label="Change theme" disabled>
-        <span style={{ fontSize: 12, fontWeight: 700 }}>...</span>
-        <span style={{ fontSize: 12 }}>Theme</span>
+        <span>Theme</span>
       </button>
     )
   }
 
-  const themes: { value: Theme; label: string; icon: string }[] = [
-    { value: "dark", label: "Dark", icon: "D" },
-    { value: "light", label: "Light", icon: "L" },
-    { value: "high-contrast", label: "High Contrast", icon: "HC" },
-  ]
-
-  const currentIcon = theme === "dark" ? "D" : theme === "light" ? "L" : "HC"
+  const current = THEMES.find(t => t.value === theme) ?? THEMES[0]
 
   return (
     <div style={{ position: "relative" }}>
       <button
         className="theme-toggle"
         onClick={() => setOpen(!open)}
-        aria-label="Change theme"
+        aria-label={`Theme: ${current.label}. Change theme`}
         aria-expanded={open}
       >
-        <span style={{ fontSize: 12, fontWeight: 700 }}>{currentIcon}</span>
-        <span style={{ fontSize: 12 }}>Theme</span>
+        <span className="theme-swatch" style={{ background: current.swatch, borderColor: current.edge }} aria-hidden="true" />
+        <span>{current.label}</span>
       </button>
 
       {open && (
         <div
-          style={{ position: "absolute", top: "calc(100% + 8px)", right: 0, background: "var(--bg-elevated)", border: "1.5px solid var(--border)", borderRadius: "var(--radius-lg)", padding: 12, minWidth: 200, boxShadow: "var(--shadow-lg)", zIndex: 200 }}
+          style={{ position: "absolute", top: "calc(100% + 8px)", right: 0, background: "var(--bg-surface)", border: "1px solid var(--border)", borderRadius: "var(--radius-lg)", padding: 8, minWidth: 250, zIndex: 200, boxShadow: "var(--shadow-lg)" }}
           role="menu"
         >
-          <div style={{ fontSize: 11, fontWeight: 600, color: "var(--text-muted)", marginBottom: 8, textTransform: "uppercase", letterSpacing: "0.05em" }}>
-            Appearance
-          </div>
-          {themes.map(t => (
+          {THEMES.map(t => (
             <button
               key={t.value}
               onClick={() => { setTheme(t.value); setOpen(false) }}
-              role="menuitem"
-              style={{ display: "flex", alignItems: "center", gap: 10, width: "100%", padding: "9px 10px", background: theme === t.value ? "var(--accent-glow)" : "transparent", border: theme === t.value ? "1.5px solid var(--accent)" : "1.5px solid transparent", borderRadius: "var(--radius-md)", color: theme === t.value ? "var(--accent)" : "var(--text-primary)", cursor: "pointer", fontSize: 14, fontWeight: theme === t.value ? 600 : 400, marginBottom: 4, textAlign: "left" }}
+              role="menuitemradio"
+              aria-checked={theme === t.value}
+              style={{ display: "flex", alignItems: "center", gap: 12, width: "100%", padding: "9px 10px", background: theme === t.value ? "var(--bg-elevated)" : "transparent", border: "none", borderRadius: "var(--radius-md)", color: "var(--text-primary)", cursor: "pointer", fontSize: 15, textAlign: "left" }}
             >
-              <span style={{ fontSize: 11, fontWeight: 700, minWidth: 24, textAlign: "center" }}>{t.icon}</span>
-              {t.label}
-              {theme === t.value && <span style={{ marginLeft: "auto" }}>On</span>}
+              <span className="theme-swatch" style={{ background: t.swatch, borderColor: t.edge, width: 18, height: 18 }} aria-hidden="true" />
+              <span style={{ display: "flex", flexDirection: "column", lineHeight: 1.3 }}>
+                <span style={{ fontWeight: 600 }}>{t.label}</span>
+                <span style={{ fontSize: 13, color: "var(--text-muted)" }}>{t.note}</span>
+              </span>
+              {theme === t.value && <span style={{ marginLeft: "auto", fontSize: 13, color: "var(--green)", fontWeight: 600 }}>In use</span>}
             </button>
           ))}
           <div style={{ borderTop: "1px solid var(--border)", marginTop: 8, paddingTop: 8 }}>
-            <label style={{ display: "flex", alignItems: "center", gap: 10, padding: "9px 10px", cursor: "pointer", borderRadius: "var(--radius-md)", fontSize: 14, color: dyslexia ? "var(--accent)" : "var(--text-primary)", background: dyslexia ? "var(--accent-glow)" : "transparent" }}>
-              <input type="checkbox" checked={dyslexia} onChange={e => setDyslexia(e.target.checked)} style={{ width: 16, height: 16, cursor: "pointer", accentColor: "var(--accent)" }} />
+            <label style={{ display: "flex", alignItems: "center", gap: 10, padding: "9px 10px", cursor: "pointer", borderRadius: "var(--radius-md)", fontSize: 15, color: "var(--text-primary)" }}>
+              <input type="checkbox" checked={dyslexia} onChange={e => setDyslexia(e.target.checked)} style={{ width: 16, height: 16, cursor: "pointer" }} />
               Dyslexia-friendly font
             </label>
           </div>
