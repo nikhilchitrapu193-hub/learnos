@@ -91,7 +91,7 @@ Source PDFs (139 files) are gitignored on `main`; a copy is on branch
 | D4 | Class 7 source markdown missing | FIXED |
 | D5 | g8-10 density collapse | OPEN - re-extraction optional |
 | D6 | g11-12 seeded without provenance | **FIXED - verified 2026-12-14: 112/112 and 58/58 treatments have verbatim spans** |
-| D7 | 4 live migrations are not committed in `supabase/migrations/`: `20260726142640_c10_resolve_panel_needs_human_2entries_v1`, `20260726143747_c10_quadratic_formula_human_resolution_v2`, `20260727044306_c10_reset_false_rejections_and_requeue_v1`, `20260804001932_c10_run2_resolutions_and_requeue_v1` | **OPEN - violates rebuild-from-git** |
+| D7 | The 4 live migrations of 2026-07-26 to 2026-08-04 were not committed. **RESOLVED 2026-12-15**: their SQL was recovered verbatim from the live database's own history (`supabase_migrations.schema_migrations.statements`, md5-verified against live) into `supabase/migrations/`. This also clears the failing Supabase Preview check on GitHub ("Remote migration versions not found in local migrations directory"). Nothing was applied; the files only record what already ran. |
 | D8 | Serving gate mismatch (served only `human_approved`) | FIXED 2026-12-14 - `getApprovedTeachingEntry()` and `lib/learn.ts` serve `ai_expert_reviewed` and `human_approved`, with the attempt-first fields. 26 Class 10 entries now servable. |
 | D9 | `CLAUDE.md` lists a 6-provider cascade; `lib/ai.ts` also has NVIDIA (8B) and Mistral | OPEN - doc only |
 | D10 | `docs/STATE.md` (tracker written 2026-07-26) was never saved to the repo; this file supersedes it | CLOSED |
@@ -353,6 +353,16 @@ references, the other chapters have 56 between them). No chapter passes the gate
 
 ## Immediate next steps (priority order)
 
+-1. **URGENT (2026-12-15): the GitHub repository is PUBLIC** (`visibility: public`, confirmed
+   without signing in), and the branch `local-snapshot-2026-12-14` carries 141 PDFs including
+   the NCERT textbook source PDFs for Classes 6-12. A public repo is redistributing those
+   textbooks, which NCERT's terms forbid without permission; the lesson exercises also follow
+   NCERT wording closely. Rapa to make the repository private again (GitHub -> Settings ->
+   General -> Danger Zone -> Change visibility), or at the very least delete the snapshot
+   branch from GitHub at once: `git push origin --delete local-snapshot-2026-12-14` (the
+   branch stays safe locally). Give the outside reviewer access as a collaborator or with a
+   `git archive` zip instead of public visibility.
+
 0. Class 10 lesson files: (a) Rapa to install `install-learnos-chapter1-thinking.mjs`, try
    Chapter 1, and arrange the independent audit of Chapter 1 against the release gate
    above (share the repo or a `git archive` zip with the outside reviewer); decide how
@@ -362,7 +372,8 @@ references, the other chapters have 56 between them). No chapter passes the gate
 1. Run `node knowledge/scripts/test-all-apis.mjs` - the keys in `.env.local` are 4+ months old.
 2. Re-run the panel on the 21 pending entries: `node knowledge/scripts/expert-review-panel.mjs --grade 10`.
    Each pass makes one more lesson live on `/learn` with no code change.
-3. Commit the 4 missing migration files (D7).
+3. Push the 4 restored migration files (D7, done on disk 2026-12-15) and confirm the
+   Supabase Preview check turns green on the next commit.
 4. MinerU pilot on `jemh104.pdf` (D12), then decide on re-extraction and span repair (D13).
 5. Re-extract Classes 7, 8, 9 from source markdown with sentence-length claim spans and re-seed (D5, D13, D16, D17); get the Class 9 Part II textbook (Chapters 9-14) first.
 6. Author teaching entries for Classes 6, 11, 12 (sound genome), then 7-9 after the
@@ -382,6 +393,20 @@ references, the other chapters have 56 between them). No chapter passes the gate
 - Science, Social Science, Physics, Chemistry, Biology extraction beyond the two test chapters.
 
 ## Session log
+
+- **2026-12-15 (repository audit response)** - The outside reviewer read the pushed code
+  (main @ `aae85f6`) and reported: a failing Supabase Preview check (real: D7, now resolved,
+  see the drift register), the bit-grid message risking being taken for the real Arecibo
+  transmission (fixed: the widget now says on the picture itself that it is our own drawing,
+  and the card says the grid carries a message of our own making), the Jupiter-moons card
+  overstating the LCM (fixed: now described as a resonance that is only close to 1 : 2 : 4,
+  with the model labelled idealised; basis reworded), the gears needing a model label
+  (fixed: the task now says it counts which teeth meet and does not draw real tooth shapes),
+  and the code-breaker timer needing framing (fixed: "the clock measures the method, not
+  you; nothing here is recorded"). Found during the same check, not by the reviewer: the
+  repository is public and the snapshot branch exposes the NCERT PDFs - see the urgent item
+  above. Validated after the fixes: tsc 0, vitest 297/297, browser scenarios re-run, build.
+  Live DB: read-only queries only (migration history); no data changed.
 
 - **2026-12-15 (print pass)** - Rapa brought a second independent review, done from a
   21-page print of lesson 01-002 with the laboratories. Its mathematics audit agreed on

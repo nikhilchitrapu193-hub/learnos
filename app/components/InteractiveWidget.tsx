@@ -1991,7 +1991,7 @@ function BitGrid({ spec }: { spec: InteractiveSpec }) {
       </svg>
       <p style={sx.note} role="status">
         {cols === 23
-          ? `A picture. 1679 = 23 ${TIMES} 73, both prime, so a receiver who factorises the length knows there are only two tidy rectangles to try, and this one speaks: the number 10, a rocket, and a factor tree.`
+          ? `A picture. 1679 = 23 ${TIMES} 73, both prime, so a receiver who factorises the length knows there are only two tidy rectangles to try, and this one speaks: the number 10, a rocket, and a factor tree. (Our own drawing, made for this lesson. It is not what Arecibo sent; only the length is the same.)`
           : exact
             ? 'A tidy rectangle too, since 73 also divides 1679. But the picture is scrambled: the bits were written 23 to a row, so only that width lines them up.'
             : `${cols} does not divide 1679: the last row is short (dashed box), so this width cannot be the intended shape. Which widths fit exactly?`}
@@ -2050,7 +2050,7 @@ function CodeBreaker({ spec }: { spec: InteractiveSpec }) {
       )}
       {say !== '' && <p style={{ ...sx.note, color: state === 'solved' ? C.point : C.text }} role="status">{say}</p>}
       <p style={sx.note}>
-        Take the levels in order. Around 3- and 4-digit primes, trying divisors stops being fun; real codes use primes with hundreds of digits, and that hunt is what protects the message. (RSA is one such method; modern systems also rest on other mathematics, so factoring is not the only lock in use.)
+        Take the levels in order. Around 3- and 4-digit primes, trying divisors stops being fun; real codes use primes with hundreds of digits, and that hunt is what protects the message. (RSA is one such method; modern systems also rest on other mathematics, so factoring is not the only lock in use.) The clock measures the method, not you: nothing here is recorded or marked.
       </p>
     </div>
   )

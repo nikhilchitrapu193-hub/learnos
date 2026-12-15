@@ -503,7 +503,7 @@
    {
     "field": "Space",
     "title": "A message to the stars",
-    "text": "In 1974 the Arecibo radio telescope beamed a message of 1679 bits towards a cluster of stars. The length was chosen because 1679 = 23 × 73, a product of two primes. Whoever receives it can arrange the bits in a rectangle in only two ways, 23 by 73 or 73 by 23, and one of them shows a picture.",
+    "text": "In 1974 the Arecibo radio telescope beamed a message of 1679 bits towards a cluster of stars. The length was chosen because 1679 = 23 × 73, a product of two primes. Whoever receives it can arrange the bits in a rectangle in only two ways, 23 by 73 or 73 by 23, and one of them shows a picture. The grid below carries a 1679-bit message of our own making, the same length, so you can make the same discovery a receiver would.",
     "basis": "Arecibo message, 16 November 1974: 1679 bits = 23 × 73 (Wikipedia, 'Arecibo message'; Wolfram Demonstrations, 'Decoding the Arecibo Message').",
     "figure": {
      "widget": "bit_grid",
@@ -1599,7 +1599,7 @@
       "a": 8,
       "b": 9
      },
-     "task": "The painted tooth meets how many of the other gear's teeth? Guess for 8 and 9, run it, then try 8 and 10. What decides the answer?"
+     "task": "The painted tooth meets how many of the other gear's teeth? Guess for 8 and 9, run it, then try 8 and 10. What decides the answer? (A simplified picture: it counts which teeth meet, it does not draw real tooth shapes.)"
     },
     "check": {
      "kind": "numbers",
@@ -1823,8 +1823,8 @@
    {
     "field": "Space",
     "title": "Moons that keep time",
-    "text": "Three of Jupiter's large moons keep step with one another. In the time Ganymede goes round Jupiter once, Europa goes round twice and Io four times. Their periods are close to 7.15, 3.55 and 1.77 days, so the whole pattern repeats about every 7.15 days: the LCM of the three periods.",
-    "basis": "Orbital resonance of Io, Europa and Ganymede: periods of about 1.769, 3.551 and 7.155 days, in the ratio 1 : 2 : 4.",
+    "text": "Three of Jupiter's large moons keep step with one another: in the time Ganymede goes round Jupiter once, Europa goes round close to twice and Io close to four times. This is a resonance, and the real periods are not exact whole numbers. If the ratio were exactly 1 : 2 : 4, the whole pattern would repeat once every Ganymede orbit, about 7.15 days - that is the LCM idea, and the model below plays this idealised version.",
+    "basis": "Io, Europa and Ganymede: periods of about 1.769, 3.551 and 7.155 days, close to (not exactly) 1 : 2 : 4; a Laplace resonance.",
     "figure": {
      "widget": "circle_track",
      "initial": {
@@ -1833,7 +1833,7 @@
       "c": 4
      },
      "variant": "moons",
-     "task": "Io takes 1 unit of time to go round, Europa 2, Ganymede 4. Predict when all three line up at the start again, then play."
+     "task": "In this idealised model io takes 1 unit of time to go round, Europa 2, Ganymede 4. Predict when all three line up at the start again, then play."
     }
    },
    {
