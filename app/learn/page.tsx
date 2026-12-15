@@ -11,10 +11,30 @@ import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import AppHeader from '@/app/components/AppHeader'
 import { GRADES, opensPage, type CoverageCounts, type LessonStatus } from '@/lib/learn-catalog'
+import type { ChapterCover } from '@/lib/lesson-coverage'
 
 type IndexConcept = { concept_id: string; name: string; status: LessonStatus; has_widget: boolean; done: boolean; rich?: 'ready' | 'draft' }
 type IndexChapter = {
   chapter_ref: string; number: number; title: string; concepts: IndexConcept[]; coverage: CoverageCounts; held_back: number
+  draft_cover?: ChapterCover
+}
+
+// One line under a chapter title, for the reviewer: how much of the chapter the
+// draft lessons account for. The server sends it to reviewers only.
+function DraftCover({ cover }: { cover: ChapterCover }) {
+  const parts = [
+    `${cover.sections} ${cover.sections === 1 ? 'section' : 'sections'}`,
+    ...(cover.theorems > 0 ? [`${cover.theorems} ${cover.theorems === 1 ? 'theorem' : 'theorems'}`] : []),
+    `${cover.examples} worked examples`,
+    `${cover.questions} exercise questions (${cover.answers} answers with working)`,
+  ]
+  return (
+    <p className="section-note" style={{ padding: '0 0 10px', margin: 0 }}>
+      {cover.missing === 0
+        ? `Only you see this line. The ${cover.lessons} draft lessons account for everything in this chapter of the textbook: ${parts.join(', ')}, and every remark, activity and note. ${cover.items} things in all, none missing.`
+        : `Only you see this line. ${cover.missing} of the ${cover.items} things in this chapter of the textbook are not in a lesson yet.`}
+    </p>
+  )
 }
 type LearnIndex = {
   grade: number
@@ -82,6 +102,7 @@ export default function LearnIndexPage() {
   }
 
   const percent = index && index.open_topics > 0 ? Math.round((index.done / index.open_topics) * 100) : 0
+  const drafts = index ? index.chapters.reduce((n, ch) => n + ch.concepts.filter(c => c.rich === 'draft').length, 0) : 0
 
   return (
     <div style={{ minHeight: '100vh', background: 'var(--bg-base)', color: 'var(--text-primary)' }}>
@@ -106,6 +127,7 @@ export default function LearnIndexPage() {
               <div><strong>{index.chapters.length}</strong><span>chapters</span></div>
               <div><strong>{index.open_topics}</strong><span>topics</span></div>
               <div><strong>{index.coverage.live}</strong><span>full lessons</span></div>
+              {drafts > 0 && <div><strong>{drafts}</strong><span>draft lessons (only you)</span></div>}
               <div><strong>{index.done}</strong><span>done by you</span></div>
             </div>
           )}
@@ -145,6 +167,7 @@ export default function LearnIndexPage() {
                     </h2>
                     {open.length > 0 && <span className="chapter__meta">{doneCount} of {open.length} done</span>}
                   </div>
+                  {ch.draft_cover && <DraftCover cover={ch.draft_cover} />}
 
                   {ch.concepts.map(c => opensPage(c.status) ? (
                     <Link key={c.concept_id} href={`/learn/${encodeURIComponent(c.concept_id)}`} className="topic">

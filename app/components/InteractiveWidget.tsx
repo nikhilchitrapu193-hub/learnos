@@ -17,7 +17,7 @@ import {
   addFractions, angleBetween, classifyAngle, compareFractions, degToRad, det2, dot, evalFunction, factorial,
   FUNCTION_KINDS, mixedNumber, multiplesUpTo, multiplyFractions, nCr, nPr, numericIntegral, numericSlope,
   isPerfectSquare, pascalRow, quadrantOf, rootApproximations, setRegions, simplifyFraction, thirdAngle,
-  type AngleKind, type Fraction, type FunctionKind, type InteractiveSpec, type ProbabilityVariant, type SolidShape,
+  type AngleKind, type Fraction, type FunctionKind, type InteractiveSpec, type ProbabilityVariant, type SolidShape, factorPairs,
 } from '@/lib/interactive-spec'
 
 // ---------------------------------------------------------------------------
@@ -349,8 +349,8 @@ function PrimeFactors({ spec }: { spec: InteractiveSpec }) {
       </div>
       {err && <p style={{ ...sx.note, color: C.warn, marginTop: 8 }}>{err}</p>}
       <div style={sx.stats}>
-        <Stat label={`Prime factors of ${m}`} value={formatFactorisation(m, times)} />
-        {!single && <Stat label={`Prime factors of ${n}`} value={formatFactorisation(n, times)} />}
+        <Stat label={`Prime factors of ${m}`} value={formatFactorisation(m, times, true)} />
+        {!single && <Stat label={`Prime factors of ${n}`} value={formatFactorisation(n, times, true)} />}
         {!single && <Stat label="HCF (smallest power of each common prime)" value={String(h)} />}
         {!single && <Stat label="LCM (greatest power of every prime)" value={String(l)} />}
         {!single && <Stat label={`HCF ${TIMES} LCM`} value={`${h} ${TIMES} ${l} = ${h * l}`} />}
@@ -361,6 +361,13 @@ function PrimeFactors({ spec }: { spec: InteractiveSpec }) {
           ? 'However you start splitting the number, you always end with the same primes. Only their order can change.'
           : `For any two positive integers, HCF ${TIMES} LCM equals the product of the two numbers. Change the numbers and check that the last two boxes always agree.`}
       </p>
+      {!single && (
+        <p style={{ ...sx.note, color: h === 1 ? C.point : C.text }}>
+          {h === 1
+            ? `These two numbers share no prime, so their HCF is 1 and their LCM, ${l}, is simply their product.`
+            : `These two numbers share the factor ${h}, so their LCM, ${l}, is their product divided by ${h}.`}
+        </p>
+      )}
     </div>
   )
 }
@@ -1739,6 +1746,96 @@ function RootExplorer({ spec }: { spec: InteractiveSpec }) {
 }
 
 // ---------------------------------------------------------------------------
+// 26. Factor tree the student builds (Class 10, Fundamental Theorem of Arithmetic)
+// The student chooses every split. The figure keeps each finished route and
+// says so when two routes that began differently end in the same primes.
+// ---------------------------------------------------------------------------
+function FactorTree({ spec }: { spec: InteractiveSpec }) {
+  const start = Math.min(99999, Math.max(4, Math.floor(init(spec, 'n', 360))))
+  const [n, setN] = useState(start)
+  const [pieces, setPieces] = useState<number[]>([start])
+  const [picked, setPicked] = useState<number | null>(null)
+  const [first, setFirst] = useState<string | null>(null)
+  const [routes, setRoutes] = useState<{ first: string; primes: string }[]>([])
+  const [err, setErr] = useState('')
+  const times = ` ${TIMES} `
+  const splits = (v: number) => factorPairs(v)
+  const done = pieces.length > 1 && pieces.every(v => splits(v).length === 0)
+  const restart = (value: number) => { setPieces([value]); setPicked(null); setFirst(null) }
+  const split = (i: number, a: number, b: number) => {
+    const next = [...pieces.slice(0, i), a, b, ...pieces.slice(i + 1)]
+    const opening = first ?? `${a}${times}${b}`
+    setFirst(opening)
+    setPieces(next)
+    setPicked(null)
+    if (next.every(v => splits(v).length === 0)) {
+      const primes = [...next].sort((x, y) => x - y).join(times)
+      setRoutes(r => [...r, { first: opening, primes }].slice(-4))
+    }
+  }
+  const change = (e: ChangeEvent<HTMLInputElement>) => {
+    const v = Math.floor(Number(e.target.value))
+    if (!Number.isFinite(v) || v < 4 || v > 99999) { setErr('Enter a whole number from 4 to 99999.'); return }
+    if (splits(v).length === 0) { setErr(`${v} is prime, so it cannot be split. Try another number.`); return }
+    setErr('')
+    setN(v)
+    setRoutes([])
+    restart(v)
+  }
+  // Every route ends with the same primes (the splits are computed, so no
+  // route can slip); the goal is to have seen that from two different starts.
+  const reached = new Set(routes.map(r => r.first)).size >= 2
+  return (
+    <div>
+      <label style={sx.control}><span style={sx.label}>Number</span>
+        <input type="number" min={4} max={99999} defaultValue={n} onChange={change} style={sx.number} /></label>
+      {err && <p style={{ ...sx.note, color: C.warn, marginTop: 8 }}>{err}</p>}
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center', marginTop: 14 }} aria-label="Pieces so far">
+        {pieces.map((v, i) => {
+          const prime = splits(v).length === 0
+          return (
+            <span key={i} style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+              {i > 0 && <span style={{ color: C.axis }}>{TIMES}</span>}
+              {prime
+                ? <span style={{ ...sx.button, cursor: 'default', borderColor: C.point }}>{v}</span>
+                : <button type="button" aria-pressed={picked === i} aria-label={`Split ${v}`} onClick={() => setPicked(picked === i ? null : i)}
+                    style={{ ...sx.button, fontWeight: 700, borderColor: picked === i ? C.line : 'var(--border)' }}>{v}</button>}
+            </span>
+          )
+        })}
+      </div>
+      {picked !== null && pieces[picked] !== undefined && (
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 10 }} aria-label={`Ways to split ${pieces[picked]}`}>
+          {splits(pieces[picked]).map(([a, b]) => (
+            <button key={a} type="button" style={sx.button} onClick={() => split(picked, a, b)}>{`${a}${times}${b}`}</button>
+          ))}
+        </div>
+      )}
+      <p style={sx.note}>
+        {done
+          ? `Only primes are left: ${[...pieces].sort((x, y) => x - y).join(times)}, which is ${formatFactorisation(n, times, true)}. You began with ${first}.`
+          : first
+            ? 'Click any number that can still be split. Numbers with a green edge are prime.'
+            : `Click ${pieces[0]} and choose how to split it. There is more than one way to begin.`}
+      </p>
+      {first && <button type="button" style={sx.button} onClick={() => restart(n)}>Start again a different way</button>}
+      {routes.length > 0 && (
+        <div style={sx.stats}>
+          {routes.map((r, i) => <Stat key={i} label={`Route ${i + 1}: began with ${r.first}`} value={r.primes} />)}
+        </div>
+      )}
+      {routes.length > 0 && (
+        <p style={{ ...sx.note, color: reached ? C.point : C.text }}>
+          {reached
+            ? 'You began in different ways and ended with exactly the same primes. No route can end anywhere else: that is the Fundamental Theorem of Arithmetic.'
+            : 'Now start again and choose a different first split. Will the primes at the end be different?'}
+        </p>
+      )}
+    </div>
+  )
+}
+
+// ---------------------------------------------------------------------------
 // Dispatcher
 // ---------------------------------------------------------------------------
 export default function InteractiveWidget({ spec }: { spec: InteractiveSpec }) {
@@ -1747,6 +1844,7 @@ export default function InteractiveWidget({ spec }: { spec: InteractiveSpec }) {
     case 'polynomial_graph': return <PolynomialGraph spec={spec} />
     case 'linear_pair': return <LinearPair spec={spec} />
     case 'prime_factors': return <PrimeFactors spec={spec} />
+    case 'factor_tree': return <FactorTree spec={spec} />
     case 'ap_sequence': return <ApSequence spec={spec} />
     case 'similar_triangles': return <SimilarTriangles spec={spec} />
     case 'bpt': return <Bpt spec={spec} />

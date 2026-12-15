@@ -101,6 +101,63 @@ export function exerciseOf(ref: string): string {
   return x ? x[1] : ''
 }
 
+// ---------------------------------------------------------------------------
+// Summaries for the person checking the lessons: what one lesson holds, and how
+// much of a chapter its lessons account for. Shown next to draft lessons only.
+// ---------------------------------------------------------------------------
+export type LessonContents = {
+  steps: number
+  worked: string[]
+  exercises: { exercise: string; questions: number; answers: number }[]
+  notes: number
+  checks: number
+  open_questions: number
+  covers: string[]
+}
+
+export function lessonContents(lesson: RichLesson): LessonContents {
+  const worked = [lesson.example, ...(lesson.more_examples ?? [])].map(w => (w.ref ? refLabel(w.ref) : (w.title ?? 'Worked example')))
+  const byExercise = new Map<string, { questions: Set<string>; answers: number }>()
+  for (const p of lesson.practice ?? []) {
+    const exercise = exerciseOf(p.ref)
+    const cur = byExercise.get(exercise) ?? { questions: new Set<string>(), answers: 0 }
+    cur.questions.add(p.ref)
+    cur.answers += 1
+    byExercise.set(exercise, cur)
+  }
+  return {
+    steps: lesson.explain.length,
+    worked,
+    exercises: [...byExercise.entries()].map(([exercise, v]) => ({ exercise, questions: v.questions.size, answers: v.answers })),
+    notes: (lesson.notes ?? []).length,
+    checks: lesson.checks.length,
+    open_questions: lesson.what_if.length,
+    covers: (lesson.covers ?? []).map(refLabel),
+  }
+}
+
+// items: everything the chapter contains (sections, theorems, examples, remarks,
+// activities, notes and exercise questions part by part). missing: how many of
+// them no lesson accounts for; 0 means the chapter is complete.
+export type ChapterCover = {
+  lessons: number; items: number; missing: number
+  sections: number; theorems: number; examples: number; questions: number; answers: number
+}
+
+export function chapterCover(inv: ChapterInventory, lessons: RichLesson[]): ChapterCover {
+  const c = chapterCoverage(inv, lessons)
+  return {
+    lessons: lessons.length,
+    items: c.total,
+    missing: c.missing.length,
+    sections: inv.sections.length,
+    theorems: inv.theorems.length,
+    examples: inv.examples,
+    questions: Object.values(inv.exercises).reduce((n, qs) => n + qs.length, 0),
+    answers: lessons.reduce((n, l) => n + (l.practice ?? []).length, 0),
+  }
+}
+
 export type Found = {
   sections: string[]
   theorems: string[]

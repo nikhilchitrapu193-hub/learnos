@@ -1,13 +1,18 @@
-// tests/unit/rich-lessons.test.ts  <- NEW
+// tests/unit/rich-lessons.test.ts  <- REPLACE
 // Checks every interactive lesson file that ships in the app: the format, that
 // each textbook line really is in the source markdown of its chapter, and that
-// drafts are shown to reviewers only.
+// drafts are shown to reviewers only. For the lessons that carry thinking,
+// connections and real-world uses (lesson format 3), it also checks that every
+// problem has all three, that every link leads to a lesson that exists, and
+// that every answer the page checks agrees with the answer stored beside it.
 import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { RICH_LESSONS, RICH_LESSON_ERRORS } from '../../content/lessons/index'
-import { comparable, isLessonReviewer, richLessonServable, validateRichLesson } from '../../lib/rich-lesson'
+import { comparable, enrichmentGaps, isLessonReviewer, richLessonServable, USE_FIELDS, validateRichLesson } from '../../lib/rich-lesson'
 import { isHeldBack } from '../../lib/learn-catalog'
+import { checkChoice, checkNumbers, checkPrimes } from '../../lib/answer-check'
+import { primeFactors } from '../../lib/interactive-spec'
 
 function findMarkdown(dir: string, name: string): string | null {
   for (const entry of readdirSync(dir)) {
@@ -100,6 +105,110 @@ describe('interactive lesson files', () => {
   })
 })
 
+// Lessons in format 3: the ones that carry "connect".
+const enriched = lessons.filter(l => l.connect)
+const problemsOf = (l: (typeof lessons)[number]) => [l.example, ...(l.more_examples ?? []), ...(l.practice ?? [])]
+
+describe('lessons that make the student think and connect', () => {
+  it('cover a chapter as a whole or not at all', () => {
+    // The lessons of a chapter point to one another, so a chapter is done together.
+    expect(enriched.length).toBeGreaterThanOrEqual(3)
+    const chapters = new Set(enriched.map(l => l.concept_id.slice(0, 12)))
+    for (const l of lessons) {
+      if (chapters.has(l.concept_id.slice(0, 12))) expect(l.connect, `${l.concept_id}: its chapter has started, this lesson has not`).toBeDefined()
+    }
+    for (const l of enriched) expect(l.version).toBeGreaterThanOrEqual(3)
+  })
+  it('give every problem a real-world use, a question to think about and a link', () => {
+    for (const l of enriched) expect(enrichmentGaps(l), l.concept_id).toEqual([])
+  })
+  it('say what a lesson builds on and where it leads, with links that exist', () => {
+    for (const l of enriched) {
+      const before = l.connect?.before ?? []
+      const after = l.connect?.after ?? []
+      expect(before.length, l.concept_id).toBeGreaterThanOrEqual(2)
+      expect(after.length, l.concept_id).toBeGreaterThanOrEqual(2)
+      const ids: string[] = []
+      for (const c of before) if (c.concept_id) { ids.push(c.concept_id); expect(c.concept_id < l.concept_id, `${l.concept_id}: "before" names a later lesson`).toBe(true) }
+      for (const c of after) if (c.concept_id) { ids.push(c.concept_id); expect(c.concept_id > l.concept_id, `${l.concept_id}: "after" names an earlier lesson`).toBe(true) }
+      for (const item of problemsOf(l)) {
+        const link = item.link
+        if (!link?.concept_id) continue
+        ids.push(link.concept_id)
+        expect(link.to === 'earlier' ? link.concept_id < l.concept_id : link.concept_id > l.concept_id, `${l.concept_id}: a link points the wrong way`).toBe(true)
+      }
+      // at least one way back and one way forward can be clicked
+      expect(after.some(c => !!c.concept_id), `${l.concept_id}: no link to a later lesson`).toBe(true)
+      for (const id of ids) {
+        expect(RICH_LESSONS[id], `${l.concept_id} links to ${id}, which has no lesson`).toBeDefined()
+        expect(id).not.toBe(l.concept_id)
+      }
+    }
+  })
+  it('draw the real-world material from several walks of life', () => {
+    for (const l of enriched) {
+      const items = problemsOf(l)
+      const used = new Set<string>((l.in_the_world ?? []).map(w => w.field))
+      const count: Record<string, number> = {}
+      for (const item of items) {
+        const field = item.use?.field ?? ''
+        expect(USE_FIELDS).toContain(field)
+        used.add(field)
+        count[field] = (count[field] ?? 0) + 1
+      }
+      expect(used.size, `${l.concept_id}: too few walks of life`).toBeGreaterThanOrEqual(5)
+      for (const [field, n] of Object.entries(count)) {
+        expect(n / items.length, `${l.concept_id}: ${field} is used for too many of the problems`).toBeLessThanOrEqual(0.4)
+      }
+      // the thinking questions of a lesson are all different, and none repeats an open question of the lesson
+      const questions = [...items.map(i => i.think?.q ?? ''), ...l.what_if.map(w => w.q)]
+      expect(new Set(questions).size, `${l.concept_id}: a thinking question is repeated`).toBe(questions.length)
+    }
+  })
+  it('check typed answers against the answer stored beside them', () => {
+    let checked = 0
+    for (const l of enriched) {
+      for (const p of l.practice ?? []) {
+        const c = p.check
+        if (!c) continue
+        checked++
+        const label = `${l.concept_id} ${p.ref}${p.part ?? ''}`
+        const shown = [p.answer, ...(p.steps ?? [])].join(' ')
+        if (c.kind === 'primes') {
+          const primes = primeFactors(c.n)
+          expect(checkPrimes(c.n, primes.join(' x ')).ok, label).toBe(true)
+          expect(checkPrimes(c.n, [...primes].reverse().join(' x ')).ok, label).toBe(true)
+          expect(checkPrimes(c.n, String(c.n)).ok, label).toBe(false)
+          // the number asked about is the number that is checked ...
+          expect(p.q.replace(/[^0-9]/g, ''), label).toBe(String(c.n))
+          // ... and the stored answer shows the same primes
+          for (const prime of new Set(primes)) expect(new RegExp(`(^|[^0-9])${prime}([^0-9]|$)`).test(p.answer), `${label}: ${prime} is not in the stored answer`).toBe(true)
+        } else if (c.kind === 'numbers') {
+          expect(checkNumbers(c.fields, c.fields.map(f => String(f.value)), c.traps).ok, label).toBe(true)
+          expect(checkNumbers(c.fields, c.fields.map(f => String(f.value + 1)), c.traps).ok, label).toBe(false)
+          for (const f of c.fields) expect(new RegExp(`(^|[^0-9])${f.value}([^0-9]|$)`).test(shown), `${label}: ${f.value} is not in the stored answer`).toBe(true)
+          // every trap gives its own reply when the student falls into it
+          for (const t of c.traps ?? []) {
+            const typed = c.fields.map((f, i) => String(i === t.field ? t.value : f.value))
+            expect(checkNumbers(c.fields, typed, c.traps), label).toEqual({ ok: false, say: t.say })
+          }
+        } else {
+          expect(checkChoice(c, c.answer).ok, label).toBe(true)
+          expect(c.why, `${label}: every option needs its own reply`).toBeDefined()
+          for (const [i, why] of (c.why ?? []).entries()) expect(why.startsWith('Right'), `${label}: reply ${i + 1}`).toBe(i === c.answer)
+        }
+        expect((p.hints ?? []).length, `${label}: hints`).toBeGreaterThanOrEqual(2)
+      }
+    }
+    expect(checked).toBeGreaterThanOrEqual(20)
+  })
+  it('do not keep the right option of a key-step question in one place', () => {
+    const places = new Set<number>()
+    for (const l of enriched) for (const p of l.practice ?? []) if (p.check?.kind === 'choice' && p.check.options.length === 4) places.add(p.check.answer)
+    expect(places.size).toBeGreaterThanOrEqual(3)
+  })
+})
+
 describe('interactive lesson rules', () => {
   const good = JSON.parse(JSON.stringify(lessons[0]))
   const broken = (change: (l: Record<string, any>) => void) => { const l = JSON.parse(JSON.stringify(good)); change(l); return validateRichLesson(l) }
@@ -116,6 +225,31 @@ describe('interactive lesson rules', () => {
     expect(broken(l => { l.source.span = '' }).ok).toBe(false)
     expect(broken(l => { delete l.your_question }).ok).toBe(false)
     expect(validateRichLesson(null).ok).toBe(false)
+  })
+  it('lists what a format 3 lesson still lacks', () => {
+    const full = enriched[0]
+    const gaps = (change: (l: Record<string, any>) => void) => {
+      const l = JSON.parse(JSON.stringify(full))
+      change(l)
+      const check = validateRichLesson(l)
+      return check.ok ? enrichmentGaps(check.lesson) : [check.error]
+    }
+    expect(gaps(() => {})).toEqual([])
+    expect(gaps(l => { delete l.connect })).toEqual([])
+    expect(gaps(l => { delete l.example.think })).toEqual([`${full.example.ref}: no question to think about`])
+    expect(gaps(l => { delete l.practice[0].use })).toEqual([`${full.practice?.[0].ref}${full.practice?.[0].part ?? ''}: no real-world use`])
+    expect(gaps(l => { delete l.more_examples[0].link })[0]).toContain('no link to another lesson')
+    expect(gaps(l => { l.practice[1].use.text = l.practice[0].use.text })[0]).toContain('same real-world text')
+    expect(gaps(l => { l.practice[0].hints = [l.practice[0].hints[0]] })[0]).toContain('at least 2 hints')
+    expect(gaps(l => { l.in_the_world = l.in_the_world.slice(0, 2) })).toContain('in_the_world needs at least 3 entries')
+    expect(gaps(l => { delete l.in_the_world[0].basis })[0]).toContain('without a basis')
+    expect(gaps(l => { l.example.use = { field: 'Space', text: 'Rockets use this all the time.' } })[0]).toContain('states a fact without a basis')
+    expect(gaps(l => { l.example.use = { field: 'Space', text: 'Suppose a rocket needs this.' } })).toEqual([])
+    // and the format itself refuses what cannot be shown
+    expect(gaps(l => { l.example.use.field = 'Astrology' })[0]).toContain('use.field')
+    expect(gaps(l => { l.example.link.to = 'sideways' })[0]).toContain('link.to')
+    expect(gaps(l => { l.practice[0].check = { kind: 'primes', n: 7 } })[0]).toContain('composite')
+    expect(gaps(l => { l.connect.after = [] })[0]).toContain('connect.after')
   })
   it('shows drafts only to listed reviewers', () => {
     expect(isLessonReviewer('Owner@Example.com', 'owner@example.com, second@example.com')).toBe(true)

@@ -14,7 +14,9 @@ import 'server-only'
 import { getSupabaseAdmin } from './supabase-admin'
 import { getCourse } from './course-snapshot'
 import { RICH_LESSONS } from '../content/lessons/index'
+import inventoryClass10 from '../content/lessons/class-10/inventory.json'
 import { isLessonReviewer, richLessonServable, type RichLesson } from './rich-lesson'
+import { chapterCover, type ChapterCover, type ChapterInventory } from './lesson-coverage'
 import type { CourseConcept, CourseTopic } from './course-build'
 import {
   bookFor, gradeOf, GRADES, isConceptId, isHeldBack, nextUp, opensPage,
@@ -28,8 +30,22 @@ export type { LessonBody, MapLink, TextbookLine, TopicLink } from './course-buil
 export type IndexConcept = {
   concept_id: string; name: string; status: LessonStatus; has_widget: boolean; done: boolean; rich?: 'ready' | 'draft'
 }
+// draft_cover: for reviewers only, and only while a chapter has draft lessons:
+// how much of the chapter (as listed in the class's inventory.json) they account for.
 export type IndexChapter = {
   chapter_ref: string; number: number; title: string; concepts: IndexConcept[]; coverage: CoverageCounts; held_back: number
+  draft_cover?: ChapterCover
+}
+
+// What each chapter contains, by chapter ref. Only Class 10 has a list so far.
+const INVENTORY = inventoryClass10 as unknown as Record<string, ChapterInventory>
+
+// The reviewer's summary line for a chapter, or null when it has no list or no lessons.
+export function draftCoverFor(chapterRef: string, lessons: Record<string, RichLesson> = RICH_LESSONS): ChapterCover | null {
+  const inv = INVENTORY[chapterRef]
+  if (!inv) return null
+  const mine = Object.values(lessons).filter(l => l.concept_id.startsWith(chapterRef + '-'))
+  return mine.length > 0 ? chapterCover(inv, mine) : null
 }
 export type LearnIndex = {
   grade: number
@@ -88,7 +104,11 @@ export async function getLearnIndex(grade: number, userId?: string | null, email
     const rich = opensPage(c.status) ? richFor(c.concept_id, email) : null
     return { ...c, done: done.has(c.concept_id), ...(rich ? { rich: rich.draft ? 'draft' as const : 'ready' as const } : {}) }
   }
-  const chapters: IndexChapter[] = g.chapters.map(ch => ({ ...ch, concepts: ch.concepts.map(withDone) }))
+  const chapters: IndexChapter[] = g.chapters.map(ch => {
+    const concepts = ch.concepts.map(withDone)
+    const cover = concepts.some(c => c.rich === 'draft') ? draftCoverFor(ch.chapter_ref) : null
+    return { ...ch, concepts, ...(cover ? { draft_cover: cover } : {}) }
+  })
   const all = chapters.flatMap(ch => ch.concepts)
   const next = nextUp(all)
   return {

@@ -168,7 +168,7 @@ export default function TopicPage() {
             )}
 
             <div className="lesson-body">
-              {rich ? <LessonPlayer lesson={rich} /> : (
+              {rich ? <LessonPlayer lesson={rich} review={topic.rich_draft} /> : (
                 <>
               {/* The textbook's own words */}
               {lesson ? (

@@ -33,6 +33,7 @@ export const WIDGET_KINDS = [
   'counting',
   'vectors_2d',
   'root_explorer',
+  'factor_tree',
 ] as const
 
 export type WidgetKind = (typeof WIDGET_KINDS)[number]
@@ -164,6 +165,15 @@ export function solveLinearPair(a1: number, b1: number, c1: number, a2: number, 
 // Real numbers
 // ---------------------------------------------------------------------------
 
+// Every way to split n into two factors bigger than 1, smaller factor first.
+// An empty list means n is prime (or too small to split).
+export function factorPairs(n: number): [number, number][] {
+  const out: [number, number][] = []
+  const m = Math.floor(Math.abs(n))
+  for (let a = 2; a * a <= m; a++) if (m % a === 0) out.push([a, m / a])
+  return out
+}
+
 export function primeFactors(n: number): number[] {
   const out: number[] = []
   let m = Math.floor(Math.abs(n))
@@ -194,8 +204,18 @@ export function lcm(a: number, b: number): number {
   return h === 0 ? 0 : Math.abs(Math.floor(a) * Math.floor(b)) / h
 }
 
-// "2^3 x 3 x 5" style, with a caller-supplied multiplication sign
-export function formatFactorisation(n: number, times = ' x '): string {
+// The figures 0 to 9 as raised figures (character codes, so that this file
+// stays plain ASCII).
+const RAISED = [0x2070, 0xb9, 0xb2, 0xb3, 0x2074, 0x2075, 0x2076, 0x2077, 0x2078, 0x2079]
+
+// 12 -> the figures 1 and 2 raised, the way a power is written in the textbook
+export function raisedFigures(n: number): string {
+  return String(Math.floor(Math.abs(n))).split('').map(d => String.fromCharCode(RAISED[Number(d)])).join('')
+}
+
+// "2^3 x 3 x 5" style, with a caller-supplied multiplication sign. With
+// raised = true the powers are written as raised figures instead of ^3.
+export function formatFactorisation(n: number, times = ' x ', raised = false): string {
   const f = primeFactors(n)
   if (f.length === 0) return String(Math.floor(Math.abs(n)))
   const groups: string[] = []
@@ -204,7 +224,7 @@ export function formatFactorisation(n: number, times = ' x '): string {
     let j = i
     while (j < f.length && f[j] === f[i]) j++
     const power = j - i
-    groups.push(power === 1 ? String(f[i]) : `${f[i]}^${power}`)
+    groups.push(power === 1 ? String(f[i]) : raised ? `${f[i]}${raisedFigures(power)}` : `${f[i]}^${power}`)
     i = j
   }
   return groups.join(times)

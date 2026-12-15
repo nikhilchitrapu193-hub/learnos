@@ -3,6 +3,7 @@
 > **Update this file at the end of every working session.** It is the single source of
 > continuity across chats, models, and tools. Last verified against the LIVE database
 > via Supabase MCP and against GitHub `main` @ `326da7b` plus the lesson-section build on **2026-12-14**.
+> Lesson format 3 (Class 10, Chapter 1) was added on **2026-12-15**: files only, no database change.
 > Session history and chat-by-chat timeline: Claude project doc `SESSION_MAP.md`.
 
 ## Build health (verified 2026-12-14, real runs on a clean clone of main)
@@ -11,15 +12,16 @@
 |---|---|
 | `npm ci` | OK |
 | `npx tsc --noEmit` | 0 errors |
-| `npm test` (vitest) | **264/264 passing**, 18 test files (verified 2026-12-14 session 3, Class 10 lessons) |
+| `npm test` (vitest) | **291/291 passing**, 19 test files (verified 2026-12-15, lesson format 3) |
 | `next build` | compiles (placeholder keys); all 4 `/api/learn*` routes and both `/learn` pages build (re-run 2026-12-14 with all 43 Class 10 lessons) |
 | Class 10 lessons in a browser | All 43 lessons opened from a production build and clicked through by a script at 1280 px (Board) and 390 px (Notebook): every step, reason, example line, answer, working line, note and table in the lesson files was found on the page; no console errors, no sideways scrolling. The page data was mocked with the lesson files; sign-in and the database were not part of this check. |
+| Lesson format 3 in a browser (2026-12-15) | From a production build, by script, at 1280 px and 390 px in both themes. Chapter 1 used as a student would: wrong answers get the reply written for that mistake, hints come one at a time, "Show the answer" always works, the factor tree reaches its goal only after two different routes, the three parts switch, links between lessons open (340 checks, 0 failures). All 43 lessons clicked through in the three-part page (20 answers entered and accepted, 457 opened the paper way) and opened by a reviewer with one click: everything in the lesson files was on the page, no console errors, no sideways scrolling. The page data was mocked with the lesson files; sign-in and the database were not part of this check. |
 | Class 10 lesson content checks | Run by scripts outside `npm test`: every number printed in the 265 exercise questions and 117 worked examples of the textbook text is present in the lesson's copy; lesson answers agree with the textbook's answer key wherever the key prints a number; answers recomputed by program for chapters 1-5, 7-9 and 11-14 (6 and 10 are proofs). |
 | Screens | Dashboard, `/learn`, lesson page, topic page, landing, login, settings, goal pages checked in a browser in the Board and Notebook themes at 1280 px and 390 px, with mocked API data |
 | `/learn` data layer | The first version ran correctly on Rapa's machine against the live database (2026-12-14 18:32, every `/api/learn*` call 200). The snapshot version (`lib/course-snapshot.ts`, speed update) is covered by tests on a fake database and reads only plain columns, but has **not** yet been run against the live database. |
 | Dev log warning | FIXED 2026-12-14: the "Module not found: Can't resolve '@sentry/nextjs'" warning that was printed for every page and API route is gone (`lib/observability.ts` now marks the two optional `require()` calls with `turbopackIgnore`). The packages are still not installed; tracking stays dormant until keyed. |
 | Dev cache | `experimental.turbopackFileSystemCacheForDev` is **false** in `next.config.ts` (see D20). The first page after `npm run dev` compiles from scratch; a restart always gives a correct build. |
-| Git | `main` clean and pushed. Only work outstanding since 2026-08-04 was `expert-review-panel.mjs` (edit) and `test-all-apis.mjs` (new), both pushed in `37d4990`. |
+| Git | `main` @ `9a45493` (2026-12-14 22:37) holds the Class 10 lessons: checked against the installer, all 69 files identical byte for byte, nothing else in the commit, no `.env` file. tsc 0 and vitest 264/264 on that exact commit. Not yet pushed (2026-12-15): the reviewer view and lesson format 3, together 18 files in `install-learnos-chapter1-thinking.mjs` (it includes the 8 files of the reviewer view and works with or without them). |
 
 ## Live database truth (project wakgjnaquetspmfuscrl, verified 2026-12-14)
 
@@ -207,6 +209,64 @@ files can be diffed and reviewed. The 47 older entries stay in `concept_teaching
 - Status per lesson: `draft` -> `ai_expert_reviewed` -> `human_approved`. Only the last two
   are shown to students. A `draft` is shown only to the e-mail addresses listed in
   `LESSON_PREVIEW_EMAILS` in `.env.local`, with a "Draft lesson" notice.
+- **Reviewer view (2026-12-14, late):** for a listed reviewer `/learn` shows the number of
+  draft lessons and, under each chapter title, one line saying how much of the chapter the
+  drafts account for (`draft_cover`, computed from `inventory.json` by `chapterCover()`).
+  A draft lesson opens with a box "For you, the reviewer" listing what it holds and a button
+  "Open everything on this page" that uncovers every step, example line, option feedback,
+  answer and working at once. Students get neither: their lesson still opens a step at a time.
+- **Lesson format 3 (2026-12-15): thinking, connections, real-world uses. Chapter 1 is the
+  pattern; the other 13 chapters wait for Rapa's verdict.** Rapa, after printing a lesson
+  with everything opened: "is this interactive enough?" (it was not: 25 clicks that only
+  uncover text, 7 self-marked answers, one thing to type), then: "I want to induce thinking
+  thought provocation and connection between previous lessons and future lessons and
+  applications and other in world examples for every problem could include defense, space,
+  manufacturing etc".
+  - **Every problem** (worked example, proof, exercise question part) can carry `use`
+    (where it is used: a field, a text, an optional `basis`), `think` (a question that goes
+    one step further, with one answer) and `link` (the earlier or later lesson it connects
+    to, with the lesson id when that lesson exists). **Every lesson** can carry `connect`
+    (`before`: what it stands on; `after`: where it leads) and `in_the_world` (uses in
+    defence, space, manufacturing, computing, music, nature and so on).
+  - **Rule, enforced by `enrichmentGaps()` and the tests:** a lesson with `connect` must have
+    all three extras on every problem, no real-world text twice, at least 3 uses in the world
+    from at least 3 fields, and a lesson's material from at least 5 fields with no field on
+    more than 40% of its problems. A chapter is done as a whole or not at all. Links must
+    lead to lessons that exist and point the right way.
+  - **Decision: this material is marked as an addition and every statement of fact carries
+    its basis, because NCERT provenance does not cover it.** On the page it has a dashed
+    edge (`.beyond-note`) and the words "not from NCERT and not needed for the examination".
+    A real-world use is either a made-up setting, which must begin with "Suppose", or a
+    statement of fact, which must have `basis`; the reviewer sees the basis under each one.
+    Defence examples are kept general (codes, patrol schedules, parade formations).
+    Facts looked up on 2026-12-15: 15 decimals of pi at NASA/JPL, the 1679-bit Arecibo
+    message, hunting-tooth gears, the wheel sizes of the Lorenz cipher machine, the 2024
+    double emergence of cicada broods, the LCM rule for pattern repeats in weaving. The
+    rest is standard knowledge (RSA, ISO paper sizes, equal temperament, floating-point
+    arithmetic, ISBN-10, the moons of Jupiter, GPS orbits). Every number was recomputed by
+    a script (47 checks). **None of it has been reviewed by a person.**
+  - **Answers the page checks (`lib/answer-check.ts`, in the browser, no AI call):**
+    `primes` (any way of writing the number as a product of primes; replies such as "70 is
+    not prime: it still splits into 2 x 35"), `numbers` (one to four boxes, with `traps`:
+    wrong answers the author expects, each with its own reply, such as the product typed
+    in place of the LCM) and `choice`. **Decision: for a proof the page checks the key step
+    (`ask`), because a typed proof cannot be marked by fixed rules; the student then writes
+    the proof on paper and opens the working.** Hints come one at a time (`hints`). "Show
+    the answer" is always there. An empty or unreadable entry is not counted as an attempt.
+  - **Player:** three parts, one on screen at a time: Learn, Practise, Beyond the textbook.
+    A reviewer's "Open everything" shows all three, with the basis of every fact and exactly
+    what each checked answer is compared with.
+  - **Figures:** new `factor_tree` (the student chooses every split; the goal is reached
+    after two routes that begin differently). `prime_factors` now writes powers as raised
+    figures and says what the HCF means for the LCM.
+  - **Chapter 1 now holds:** 30 problems with all three extras (10 + 9 + 11), 20 checked
+    answers (7 + 5 + 8, which is every exercise part of the chapter), 13 uses in the world,
+    18 connections.
+  - **Not done:** the other 13 chapters (589 problems). Figures for the 56 questions that
+    point to a textbook figure. Checked answers are not yet sent to the mastery engine.
+- **If the lessons do not show:** the page looks exactly as before the install when the
+  signed-in address is not in `LESSON_PREVIEW_EMAILS`. The address is the one shown at the
+  top right of the app. The server must be restarted after `.env.local` changes.
 - **Not covered, and why:** the 5 concepts already marked deleted, and the 4 concepts of D22
   (no text in this edition). Questions that need a textbook figure say which figure; the
   figure itself is not redrawn. Optional Exercise 5.4 and the starred examples and questions
@@ -235,8 +295,10 @@ files can be diffed and reviewed. The 47 older entries stay in `concept_teaching
 
 ## Immediate next steps (priority order)
 
-0. Class 10 lesson files: (a) Rapa to install, look at them as a reviewer and decide how
-   drafts are shown (label or hidden); (b) teach the expert panel to read
+0. Class 10 lesson files: (a) Rapa to install `install-learnos-chapter1-thinking.mjs`, try
+   Chapter 1 and say whether the other 13 chapters should get the same treatment (thinking
+   question, link and real-world use on every problem; checked answers; three parts), and
+   to decide how drafts are shown (label or hidden); (b) teach the expert panel to read
    `content/lessons/class-10/*.json` and write the status back into the file, then run it
    on all 43; (c) resolve D22 by migration; (d) gate `/teaching-review` (D21).
 1. Run `node knowledge/scripts/test-all-apis.mjs` - the keys in `.env.local` are 4+ months old.
@@ -262,6 +324,32 @@ files can be diffed and reviewed. The 47 older entries stay in `concept_teaching
 - Science, Social Science, Physics, Chemistry, Biology extraction beyond the two test chapters.
 
 ## Session log
+
+- **2026-12-15 (lesson format 3, Chapter 1)** - Rapa printed lesson 01-002 with everything
+  opened and asked whether it was interactive enough. Answer: no (counts in the lessons
+  section). He then asked for thinking, connections between earlier and later lessons, and
+  real-world uses for every problem. Built for Chapter 1 as the pattern: lesson format 3
+  (`use`, `think`, `link`, `connect`, `in_the_world`), answers the page checks with replies
+  that fit the mistake and a hint ladder (`lib/answer-check.ts`), the lesson page in three
+  parts, the factor tree figure, and the rule that additions to the textbook are marked and
+  facts carry a basis. 18 files in `install-learnos-chapter1-thinking.mjs` (includes the
+  reviewer view, which had not been pushed). Validated: tsc 0, vitest 291/291, `next build`,
+  browser tests as listed under Build health, every number in the new material recomputed.
+  Not validated: sign-in and the live database on this path (page data was mocked); no
+  person has read the new material; the six looked-up facts rest on one or two web sources
+  each. No database change. Lesson for Claude: the Write tool turns `\u` escapes into
+  characters, so TypeScript written with it must be checked for non-ASCII afterwards.
+
+- **2026-12-14 (session 3, reviewer view)** - Rapa installed and pushed the Class 10 update
+  (`9a45493`) and reported that he still did not see everything. Checked: GitHub holds all
+  69 files, identical to the installer; 43 lessons; tests pass on that commit; in the live
+  DB all 43 lesson ids are open Class 10 topics. Likely cause on his screen: the install
+  command carried the example address `you@example.com`, so no draft was shown (not
+  confirmed). Built: draft count and per-chapter completeness line on `/learn`, reviewer
+  box and "Open everything" on a draft lesson, installer that asks for the sign-in address
+  and refuses the example one. 8 files, `install-learnos-review-view.mjs`. Validated: tsc 0,
+  vitest 266/266, `next build`, reviewer view tested in a browser on all 43 lessons.
+  Lesson for Claude: never put a working-looking example value in a command for Rapa.
 
 - **2026-12-14 (session 3, Class 10 complete)** - Rapa: "do the entire class 10 going through
   each sentence one by one and do not omit anything". Lesson format extended (more worked

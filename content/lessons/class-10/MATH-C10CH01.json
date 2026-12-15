@@ -1,7 +1,7 @@
 [
  {
   "concept_id": "MATH-C10CH01-002",
-  "version": 2,
+  "version": 3,
   "status": "draft",
   "source": {
    "span": "this factorisation is unique, apart from the order in which the prime factors occur.",
@@ -46,27 +46,44 @@
    }
   ],
   "figure": {
-   "widget": "prime_factors",
-   "variant": "single",
+   "widget": "factor_tree",
    "initial": {
-    "m": 360
+    "n": 360
    },
-   "task": "Find a number below 500 whose prime factorisation uses four different primes."
+   "task": "Split 360 into primes, choosing every split yourself. Then start again and begin with a different split. Do the two routes end with the same primes?"
   },
   "example": {
    "ref": "E1",
    "problem": "Consider the numbers 4ⁿ, where n is a natural number. Is there any value of n for which 4ⁿ ends with the digit 0?",
+   "use": {
+    "field": "Computing",
+    "text": "Programmers use this reasoning to count the zeros at the end of a huge number without ever calculating it. A zero at the end needs one 2 and one 5 among the prime factors, so they simply count the 5s.",
+    "basis": "The number of zeros at the end of n! equals the number of factors 5 in it (Legendre's formula); counting them is a standard programming exercise."
+   },
    "steps": [
     "A number that ends in 0 is divisible by 10, so it is divisible by 5. The prime 5 would have to appear in its prime factorisation.",
     "4ⁿ = (2²)ⁿ = 2²ⁿ, so the only prime in the factorisation of 4ⁿ is 2.",
     "The factorisation is unique, so no other prime can turn up. 5 is not there.",
     "So there is no natural number n for which 4ⁿ ends with the digit 0."
-   ]
+   ],
+   "think": {
+    "q": "How many zeros does 100 × 99 × 98 × ... × 2 × 1 end with? You do not need to multiply anything.",
+    "a": "Each zero needs one 2 and one 5, and 5s are the scarce ones. The multiples of 5 up to 100 supply 20 fives, and 25, 50, 75 and 100 supply one more each: 24 in all. So the product ends with 24 zeros."
+   },
+   "link": {
+    "to": "later",
+    "concept_id": "MATH-C10CH01-003",
+    "text": "The same question, 'which primes are inside?', proves in the next lesson that √2 is irrational."
+   }
   },
   "more_examples": [
    {
     "title": "The factor tree in your textbook",
     "problem": "Factorise 32760 with a factor tree: keep splitting off the smallest prime you can until only primes are left.",
+    "use": {
+     "field": "Manufacturing",
+     "text": "Suppose a packing line has 32760 tablets and must fill identical boxes with none left over. Every possible box size is a divisor of 32760, and every divisor is built from 2³ × 3² × 5 × 7 × 13. The line can pack 8, 13 or 360 to a box, but never 11."
+    },
     "steps": [
      "32760 = 2 × 16380",
      "16380 = 2 × 8190, and 8190 = 2 × 4095. No more 2s: 4095 is odd.",
@@ -74,18 +91,39 @@
      "455 = 5 × 91, and 91 = 7 × 13. Both 7 and 13 are prime, so the tree stops.",
      "Read off the ends of the branches: 32760 = 2 × 2 × 2 × 3 × 3 × 5 × 7 × 13.",
      "As powers of primes: 32760 = 2³ × 3² × 5 × 7 × 13."
-    ]
+    ],
+    "think": {
+     "q": "How many different box sizes are possible in all?",
+     "a": "A divisor can use the prime 2 from zero to three times (4 choices), the prime 3 from zero to two times (3 choices), and each of 5, 7 and 13 once or not at all (2 choices each). That gives 4 × 3 × 2 × 2 × 2 = 96 divisors."
+    },
+    "link": {
+     "to": "earlier",
+     "text": "This is the factor tree of Class 6. The new part is the promise that whichever prime you split off first, the ends of the branches are the same."
+    }
    },
    {
     "title": "A much larger number",
     "problem": "Your textbook also factorises 123456789. What does it come apart into?",
+    "use": {
+     "field": "Defence",
+     "text": "This is a small picture of what a code-breaker faces. Splitting off 9 was easy, but nothing tells you quickly that 13717421 is 3803 × 3607. With primes hundreds of digits long, no known method lets even the fastest computers find the two factors in a lifetime, and secure communication depends on that.",
+     "basis": "The security of RSA encryption rests on the difficulty of factoring a product of two large primes."
+    },
     "steps": [
      "The digits add up to 45, which is divisible by 9, so 9 = 3² divides the number.",
      "123456789 ÷ 9 = 13717421.",
      "13717421 = 3803 × 3607.",
      "So 123456789 = 3² × 3803 × 3607. As the textbook says, you still have to check that 3803 and 3607 are primes. They are.",
      "Small numbers and huge ones behave the same way. That is what leads to the guess that every composite number is a product of powers of primes."
-    ]
+    ],
+    "think": {
+     "q": "To make sure that 3607 is prime, up to which number do you need to try dividing?",
+     "a": "Only up to its square root, about 60. If 3607 were a × b, the smaller of the two would be at most 60. And only primes need trying: 2, 3, 5, 7 and so on up to 59. That is 17 divisions."
+    },
+    "link": {
+     "to": "later",
+     "text": "Trying primes up to the square root is how you know a factorisation is finished. You will need it in Question 1 (v) of the exercise."
+    }
    }
   ],
   "checks": [
@@ -145,68 +183,247 @@
     "part": "(i)",
     "stem": "Express each number as a product of its prime factors.",
     "q": "140",
+    "use": {
+     "field": "Everyday",
+     "text": "Suppose a hall has 140 chairs to set out in equal rows. The prime factors give every layout with more than one row: 2 × 70, 4 × 35, 5 × 28, 7 × 20 and 10 × 14. There is no layout with 3 or 6 in a row, because 3 is not among the primes."
+    },
+    "check": {
+     "kind": "primes",
+     "n": 140
+    },
+    "hints": [
+     "Start with the smallest prime that divides 140.",
+     "140 = 2 × 70. Now split 70.",
+     "70 = 2 × 35, and 35 = 5 × 7."
+    ],
     "answer": "140 = 2² × 5 × 7",
     "steps": [
      "140 = 2 × 70 = 2 × 2 × 35 = 2 × 2 × 5 × 7."
-    ]
+    ],
+    "think": {
+     "q": "Without dividing, can 140 chairs be set out in rows of 8?",
+     "a": "No. 8 = 2³ needs three 2s, and 140 = 2² × 5 × 7 has only two."
+    },
+    "link": {
+     "to": "earlier",
+     "text": "Class 6: the divisibility tests for 2, 5 and 10 tell you at a glance which primes to try first."
+    }
    },
    {
     "ref": "X1.1.1",
     "part": "(ii)",
     "q": "156",
+    "use": {
+     "field": "Engineering",
+     "text": "Suppose one gear has 156 teeth and the gear it drives has 140. A gear ratio is stated in lowest terms. Cancel the primes the two numbers share, 2 × 2, and 156 : 140 becomes 39 : 35."
+    },
+    "check": {
+     "kind": "primes",
+     "n": 156
+    },
+    "hints": [
+     "156 is even, so start with 2.",
+     "156 = 2 × 78 = 2 × 2 × 39.",
+     "39 = 3 × 13."
+    ],
     "answer": "156 = 2² × 3 × 13",
     "steps": [
      "156 = 2 × 78 = 2 × 2 × 39 = 2 × 2 × 3 × 13."
-    ]
+    ],
+    "think": {
+     "q": "Without dividing: which of 6, 8, 9, 12 and 26 divide 156?",
+     "a": "6 = 2 × 3 does. 8 = 2³ does not: 156 has only two 2s. 9 = 3² does not: only one 3. 12 = 2² × 3 does, and so does 26 = 2 × 13. A number divides 156 exactly when its primes, with their powers, fit inside 2² × 3 × 13."
+    },
+    "link": {
+     "to": "later",
+     "concept_id": "MATH-C10CH01-004",
+     "text": "Cancelling the primes that two numbers share is finding their HCF: for 156 and 140 it is 4. That is the subject of the lesson after next."
+    }
    },
    {
     "ref": "X1.1.1",
     "part": "(iii)",
     "q": "3825",
+    "use": {
+     "field": "Defence",
+     "text": "Suppose 3825 cadets at a parade are to stand in identical square blocks with nobody left out. A block with s cadets on each side holds s² cadets, so s² must divide 3825. From 3² × 5² × 17 the only possible sides are 3, 5 and 15, giving 425, 153 or 17 blocks."
+    },
+    "check": {
+     "kind": "primes",
+     "n": 3825
+    },
+    "hints": [
+     "It ends in 5, so 5 divides it. Its digits add up to 18, so 9 divides it too.",
+     "3825 = 5 × 765 = 5 × 5 × 153.",
+     "153 = 9 × 17 = 3 × 3 × 17."
+    ],
     "answer": "3825 = 3² × 5² × 17",
     "steps": [
      "3825 = 3 × 1275 = 3 × 3 × 425.",
      "425 = 5 × 85 = 5 × 5 × 17."
-    ]
+    ],
+    "think": {
+     "q": "Is 3825 a perfect square? Decide from the prime factors alone.",
+     "a": "No. In a perfect square every prime appears an even number of times, and here 17 appears once. Multiply by 17 and you do get one: 3825 × 17 = 65025 = 255²."
+    },
+    "link": {
+     "to": "earlier",
+     "text": "Class 8: finding a square root by prime factorisation means pairing up equal primes. This is the same test."
+    }
    },
    {
     "ref": "X1.1.1",
     "part": "(iv)",
     "q": "5005",
+    "use": {
+     "field": "Computing",
+     "text": "5005 is divisible by 11. Divisibility by 11 is also used to catch typing mistakes. The older ten-digit book number, ISBN-10, is built so that a weighted sum of its digits is divisible by 11. One wrong digit, or two neighbouring digits swapped, breaks the divisibility and the computer rejects the number.",
+     "basis": "ISBN-10 check digit: the weighted sum of the ten digits (weights 10 down to 1) must be divisible by 11; this detects any single-digit error and any swap of two adjacent digits."
+    },
+    "check": {
+     "kind": "primes",
+     "n": 5005
+    },
+    "hints": [
+     "It ends in 5.",
+     "5005 = 5 × 1001.",
+     "1001 = 7 × 143, and 143 = 11 × 13."
+    ],
     "answer": "5005 = 5 × 7 × 11 × 13",
     "steps": [
      "5005 = 5 × 1001.",
      "1001 = 7 × 143 = 7 × 11 × 13."
-    ]
+    ],
+    "think": {
+     "q": "Why is 247247 certainly divisible by 13, whatever you think of the number 247?",
+     "a": "247247 = 247 × 1001, and 1001 = 7 × 11 × 13. So 7, 11 and 13 divide every six-digit number of the form abcabc."
+    },
+    "link": {
+     "to": "earlier",
+     "text": "Class 6: the test for 11 uses the alternating sum of the digits. For 5005 it is 5 − 0 + 0 − 5 = 0, so 11 is a factor."
+    }
    },
    {
     "ref": "X1.1.1",
     "part": "(v)",
     "q": "7429",
+    "use": {
+     "field": "Construction",
+     "text": "Suppose 7429 square paving stones are to be laid as one full rectangle. Apart from a single row, only three shapes are possible: 17 × 437, 19 × 391 and 23 × 323. A number of nearly the same size, 7560, allows 31 shapes, because it is built from many small primes. The primes inside a number decide how flexible it is."
+    },
+    "check": {
+     "kind": "primes",
+     "n": 7429
+    },
+    "hints": [
+     "None of 2, 3, 5, 7, 11 and 13 divides it. Try the next prime.",
+     "7429 = 17 × 437.",
+     "437 = 19 × 23."
+    ],
     "answer": "7429 = 17 × 19 × 23",
     "steps": [
      "No small prime (2, 3, 5, 7, 11, 13) divides 7429. Try 17: 7429 = 17 × 437.",
      "437 = 19 × 23, and both are prime."
-    ]
+    ],
+    "think": {
+     "q": "How far would you have had to search if 7429 had been prime?",
+     "a": "Up to its square root, about 86, which means every prime up to 83. That is 23 primes. Having found 17 on the seventh try, you were spared the rest."
+    },
+    "link": {
+     "to": "later",
+     "concept_id": "MATH-C10CH01-004",
+     "text": "Question 3 (ii) of this exercise uses three primes again (17, 23 and 29) to show what happens to an HCF when numbers share nothing."
+    }
    },
    {
     "ref": "X1.1.5",
     "q": "Check whether 6ⁿ can end with the digit 0 for any natural number n.",
+    "use": {
+     "field": "Everyday",
+     "text": "Suppose someone hands you a long calculation that claims 6²⁰ = 3656158440062970. You can reject it in a second: a power of 6 cannot end in 0. A quick look at the last digit is a habit worth having, because it catches slips before they matter."
+    },
+    "check": {
+     "kind": "choice",
+     "options": [
+      "Yes, for some value of n",
+      "No, never"
+     ],
+     "answer": 1,
+     "why": [
+      "Try a few: 6, 36, 216, 1296. They all end in 6. A power of 6 contains only the primes 2 and 3, so 5 can never divide it.",
+      "Right. 6ⁿ = 2ⁿ × 3ⁿ has no 5 among its primes, and a number ending in 0 must be divisible by 5."
+     ]
+    },
+    "hints": [
+     "A number that ends in 0 is divisible by 10. Which primes does that need?",
+     "Write 6ⁿ as a product of primes, starting from 6 = 2 × 3."
+    ],
     "answer": "No. 6ⁿ never ends with the digit 0.",
     "steps": [
      "A number that ends in 0 is divisible by 10, so it is divisible by both 2 and 5.",
      "6ⁿ = (2 × 3)ⁿ = 2ⁿ × 3ⁿ, so the only primes in its factorisation are 2 and 3.",
      "The factorisation is unique, so 5 cannot appear. So 5 does not divide 6ⁿ."
-    ]
+    ],
+    "think": {
+     "q": "Which digit does 6ⁿ always end with, and why?",
+     "a": "6. If a number ends in 6, multiplying it by 6 gives a last digit that comes from 6 × 6 = 36, which is 6 again. So the last digit never changes."
+    },
+    "link": {
+     "to": "earlier",
+     "text": "This is Example 1 again with 6 in place of 4. Compare them: 4ⁿ contains only the prime 2, and 6ⁿ contains 2 and 3. Neither contains 5."
+    }
    },
    {
     "ref": "X1.1.6",
     "q": "Explain why 7 × 11 × 13 + 13 and 7 × 6 × 5 × 4 × 3 × 2 × 1 + 5 are composite numbers.",
+    "use": {
+     "field": "Manufacturing",
+     "text": "Suppose a warehouse holds 7 × 11 = 77 crates of 13 bottles, and one more crate of 13 arrives. Nobody recounts the bottles: there are now 78 crates of 13. Seeing a total as so many equal groups is what taking out a common factor means."
+    },
+    "check": {
+     "kind": "numbers",
+     "ask": "Every term of each number shares a factor. Take it out. First box: 7 × 11 × 13 + 13 = 13 × what? Second box: 7 × 6 × 5 × 4 × 3 × 2 × 1 + 5 = 5 × what?",
+     "fields": [
+      {
+       "label": "First box",
+       "value": 78
+      },
+      {
+       "label": "Second box",
+       "value": 1009
+      }
+     ],
+     "traps": [
+      {
+       "field": 0,
+       "value": 77,
+       "say": "77 is 7 × 11, what is left of the first term. The second term, 13, leaves a 1 behind: 13 × (77 + 1)."
+      },
+      {
+       "field": 1,
+       "value": 1008,
+       "say": "1008 is 7 × 6 × 4 × 3 × 2 × 1, what is left of the first term. The + 5 leaves a 1 behind: 5 × (1008 + 1)."
+      }
+     ]
+    },
+    "hints": [
+     "Look for a number that divides every term of the sum.",
+     "7 × 11 × 13 + 13 = 13 × (7 × 11 + 1). Do the same with 5 in the second number."
+    ],
     "answer": "Each one can be written as a product of two numbers bigger than 1, so each has factors other than 1 and itself.",
     "steps": [
      "7 × 11 × 13 + 13 = 13 × (7 × 11 + 1) = 13 × 78. It is divisible by 13 and by 78, so it is composite. (78 = 2 × 3 × 13, so the number is 2 × 3 × 13².)",
      "7 × 6 × 5 × 4 × 3 × 2 × 1 + 5 = 5 × (7 × 6 × 4 × 3 × 2 × 1 + 1) = 5 × 1009. It is divisible by 5 and by 1009, so it is composite."
-    ]
+    ],
+    "think": {
+     "q": "Is 2 × 3 × 5 × 7 + 1 composite as well?",
+     "a": "No: it is 211, a prime. The + 1 leaves remainder 1 on division by 2, 3, 5 and 7, so none of them divides it. Euclid used numbers built this way to show that the primes never run out. But such a number is not always prime: 2 × 3 × 5 × 7 × 11 × 13 + 1 = 30031 = 59 × 509."
+    },
+    "link": {
+     "to": "later",
+     "concept_id": "MATH-C10CH02-002",
+     "text": "Taking a common factor out of a sum is the first move when you factorise polynomials in Chapter 2."
+    }
    }
   ],
   "notes": [
@@ -227,6 +444,65 @@
     "text": "The theorem says there is one and only one way to write a composite number as a product of primes, as long as we do not care about the order: 2 × 3 × 5 × 7 counts as the same as 3 × 5 × 7 × 2. Another way to state it: the prime factorisation of a natural number is unique, except for the order of its factors. In general a composite number x is written as x = p₁p₂...pₙ with the primes in ascending order, p₁ ≤ p₂ ≤ ... ≤ pₙ, and equal primes are then combined into powers, as in 32760 = 2³ × 3² × 5 × 7 × 13. Once the order is fixed as ascending, the way the number is written is unique."
    }
   ],
+  "connect": {
+   "before": [
+    {
+     "title": "Prime and composite numbers (Class 6)",
+     "text": "A prime has exactly two factors, 1 and itself. Everything in this lesson is built by multiplying primes."
+    },
+    {
+     "title": "Factor trees (Class 6)",
+     "text": "You have split numbers such as 60 into primes before. Nobody told you then why two different trees always end the same way. That is today's theorem."
+    },
+    {
+     "title": "Rational and irrational numbers (Class 9)",
+     "text": "Class 9 told you that numbers such as √2 are irrational, without proof. The theorem you meet now is the tool that proves it in the next lesson."
+    }
+   ],
+   "after": [
+    {
+     "concept_id": "MATH-C10CH01-003",
+     "title": "Irrational Numbers Proof (next lesson)",
+     "text": "The proof that √2 is irrational needs one fact: if a prime divides a², it divides a. That fact comes straight from unique factorisation."
+    },
+    {
+     "concept_id": "MATH-C10CH01-004",
+     "title": "HCF and LCM using Prime Factorisation",
+     "text": "Once two numbers are written as products of primes, their HCF and LCM can be read off by comparing powers."
+    },
+    {
+     "concept_id": "MATH-C10CH02-002",
+     "title": "Relationship Between Zeroes and Coefficients (Chapter 2)",
+     "text": "A polynomial can be factorised too: x² − 5x + 6 = (x − 2)(x − 3). Its factors play the part of primes, and its zeroes are read off the factors."
+    }
+   ]
+  },
+  "in_the_world": [
+   {
+    "field": "Defence",
+    "title": "Codes that guard secrets",
+    "text": "The RSA method, published in 1977, locks a message with a number that is the product of two very large primes. Multiplying the two primes takes a computer an instant. Going back from the product to the primes is another matter: for numbers hundreds of digits long, no known method finishes in a lifetime. The theorem guarantees there is only one pair of primes to find. Banks, messaging apps and defence networks rely on public-key methods of this kind.",
+    "basis": "RSA public-key cryptosystem (Rivest, Shamir and Adleman, 1977): its security rests on the difficulty of factoring a product of two large primes."
+   },
+   {
+    "field": "Space",
+    "title": "A message to the stars",
+    "text": "In 1974 the Arecibo radio telescope beamed a message of 1679 bits towards a cluster of stars. The length was chosen because 1679 = 23 × 73, a product of two primes. Whoever receives it can arrange the bits in a rectangle in only two ways, 23 by 73 or 73 by 23, and one of them shows a picture.",
+    "basis": "Arecibo message, 16 November 1974: 1679 bits = 23 × 73 (Wikipedia, 'Arecibo message'; Wolfram Demonstrations, 'Decoding the Arecibo Message')."
+   },
+   {
+    "field": "Manufacturing",
+    "title": "Why things come in dozens",
+    "text": "A carton of 12 can be divided into equal lots of 2, 3, 4 or 6. A carton of 10 can only be divided into lots of 2 or 5. The reason is in the primes: 12 = 2² × 3 can be split in more ways than 10 = 2 × 5. That is what makes a dozen so handy for packing. The same convenience makes 60 minutes and 360 degrees easy to divide: 360 = 2³ × 3² × 5 has 24 divisors.",
+    "basis": "Divisor counts read from the prime factorisation: 12 has 6 divisors, 10 has 4, 60 has 12 and 360 has 24."
+   },
+   {
+    "field": "Nature",
+    "title": "Insects that count in primes",
+    "text": "Some cicadas in North America come out of the ground only once every 13 or 17 years. Both numbers are prime. One explanation scientists have proposed is that a prime cycle rarely lines up with the shorter cycles of the animals that eat them.",
+    "basis": "Periodical cicadas (genus Magicicada) have 13-year and 17-year life cycles; the predator-avoidance explanation is a hypothesis, not settled fact."
+   }
+  ],
   "what_if": [
    {
     "q": "What if we allowed 1 to be a prime?",
@@ -245,7 +521,7 @@
  },
  {
   "concept_id": "MATH-C10CH01-003",
-  "version": 2,
+  "version": 3,
   "status": "draft",
   "source": {
    "span": "If p divides a², then p divides a, where a is a positive integer.",
@@ -302,7 +578,12 @@
    "task": "For n = 2, look at the squares of 1.4, 1.41, 1.414 and so on. Do they ever reach exactly 2? Then find the values of n where the answer changes."
   },
   "example": {
+   "ref": "E6",
    "problem": "Show that 5 − √3 is irrational.",
+   "use": {
+    "field": "Manufacturing",
+    "text": "Suppose a machine part must be exactly 5 − √3 cm long, about 3.268 cm. The proof tells the engineer that no ruler marked in fractions has a mark at exactly that length, however fine it is. So a drawing never asks for 'exact'. It gives a length with a tolerance, such as 32.68 mm, give or take 0.01 mm."
+   },
    "steps": [
     "Suppose 5 − √3 is rational. Then 5 − √3 = a/b for some integers a and b, with b not 0.",
     "Rearrange: √3 = 5 − a/b = (5b − a)/b.",
@@ -310,23 +591,49 @@
     "That would make √3 rational. But √3 is irrational.",
     "This is a contradiction, so 5 − √3 is irrational."
    ],
-   "ref": "E6"
+   "think": {
+    "q": "The proof never used the fact that the number was 5. What is the most general statement that the same lines prove?",
+    "a": "For any rational number r, the number r − √3 is irrational. In fact, for any rational r and any irrational s, r − s is irrational: if r − s were rational, then s = r − (r − s) would be a difference of two rational numbers, which is rational."
+   },
+   "link": {
+    "to": "earlier",
+    "text": "Class 9 stated, without proof, that a rational number minus an irrational number is irrational. This example is the proof, done for one case."
+   }
   },
   "more_examples": [
    {
     "title": "Proof of Theorem 1.2 (your textbook marks this proof as not from the examination point of view)",
     "problem": "Let p be a prime number. Show that if p divides a², then p divides a, where a is a positive integer.",
+    "use": {
+     "field": "Computing",
+     "text": "Programs called proof assistants check a proof line by line, as you are doing now. They are used to verify the designs of processor chips and of software that must never fail. A small result like this one is what they are fed: proved once, then used inside hundreds of bigger proofs.",
+     "basis": "Proof assistants such as Coq, Isabelle and Lean are used for formal verification of hardware and software."
+    },
     "steps": [
      "Write the prime factorisation of a: a = p₁p₂...pₙ, where p₁, p₂, ..., pₙ are primes, not necessarily all different.",
      "Then a² = (p₁p₂...pₙ)(p₁p₂...pₙ) = p₁²p₂²...pₙ².",
      "We are given that p divides a². By the Fundamental Theorem of Arithmetic, p must be one of the prime factors of a².",
      "By the uniqueness part of the theorem, the only prime factors of a² are p₁, p₂, ..., pₙ. So p is one of p₁, p₂, ..., pₙ.",
      "But a = p₁p₂...pₙ. So p divides a."
-    ]
+    ],
+    "think": {
+     "q": "The theorem needs p to be prime. Find a number that is not prime for which it fails.",
+     "a": "Take 4 and a = 6. Then 4 divides a² = 36, but 4 does not divide 6. A composite number can be shared out between the two copies of a. A prime cannot be split, so it must sit inside a itself."
+    },
+    "link": {
+     "to": "earlier",
+     "concept_id": "MATH-C10CH01-002",
+     "text": "Every line of this proof is the Fundamental Theorem of Arithmetic at work: the primes of a² are the primes of a, each written twice."
+    }
    },
    {
     "ref": "E5",
     "problem": "Prove that √3 is irrational.",
+    "use": {
+     "field": "Engineering",
+     "text": "The height of an equilateral triangle with sides of 2 m is exactly √3 m, about 1.732 m. The frames of bridges, roofs and towers are built from triangles, and whenever one of them is equilateral its height is an irrational number of this kind, which the fabricator has to round.",
+     "basis": "The height of an equilateral triangle of side s is (√3/2) × s, by the Pythagoras theorem; for s = 2 it is √3."
+    },
     "steps": [
      "Suppose, to the contrary, that √3 is rational. Then √3 = a/b for some integers a and b, with b not 0.",
      "If a and b have a common factor other than 1, divide it out. So we may take a and b to be coprime.",
@@ -336,18 +643,40 @@
      "So b² is divisible by 3, and by Theorem 1.2 again (with p = 3), b is divisible by 3.",
      "Then a and b have at least 3 as a common factor. This contradicts the fact that a and b are coprime.",
      "The contradiction came from assuming that √3 is rational. So √3 is irrational."
-    ]
+    ],
+    "think": {
+     "q": "Try the same proof on √4. Where exactly does it break down?",
+     "a": "You reach a² = 4b², so 4 divides a². But 4 is not prime, so Theorem 1.2 does not let you conclude that 4 divides a. The chain stops, as it must: √4 = 2 is rational."
+    },
+    "link": {
+     "to": "later",
+     "concept_id": "MATH-C10CH08-002",
+     "text": "tan 60° = √3 and sin 60° = √3/2. In Chapter 8 the number you have just proved irrational is the exact value of a trigonometric ratio."
+    }
    },
    {
     "ref": "E7",
     "problem": "Show that 3√2 is irrational.",
+    "use": {
+     "field": "Construction",
+     "text": "Builders check that a square foundation is truly square by measuring both diagonals. For a 3 m by 3 m square each diagonal should be 3√2 m, about 4.243 m. The proof says a tape measure can only ever come close to that value, never hit it, so the plan states how close is close enough.",
+     "basis": "A parallelogram with equal diagonals is a rectangle; comparing the two diagonals is the standard site check for squareness. Diagonal of a square of side s = s√2."
+    },
     "steps": [
      "Suppose, to the contrary, that 3√2 is rational. Then 3√2 = a/b for some coprime integers a and b, with b not 0.",
      "Rearrange: √2 = a/(3b).",
      "3, a and b are integers, so a/(3b) is rational. That would make √2 rational.",
      "But √2 is irrational. This is a contradiction.",
      "So 3√2 is irrational."
-    ]
+    ],
+    "think": {
+     "q": "Is the product of two irrational numbers always irrational?",
+     "a": "No. 3√2 × √2 = 6, and √2 × √2 = 2. The rule proved here needs one of the two numbers to be rational, and not zero."
+    },
+    "link": {
+     "to": "earlier",
+     "text": "Class 9 stated that a non-zero rational number times an irrational number is irrational. This is that statement, proved for 3 and √2."
+    }
    }
   ],
   "checks": [
@@ -405,6 +734,33 @@
    {
     "ref": "X1.2.1",
     "q": "Prove that √5 is irrational.",
+    "use": {
+     "field": "Nature",
+     "text": "The golden ratio, (1 + √5)/2, is about 1.618. It is the ratio of a diagonal of a regular pentagon to its side. It turns up in plants too: the seeds of a sunflower usually form two sets of spirals whose counts are neighbouring Fibonacci numbers, such as 34 and 55, and the ratio of such numbers is close to the golden ratio. Since √5 is irrational, so is the golden ratio.",
+     "basis": "Regular pentagon: diagonal ÷ side = (1 + √5)/2. Sunflower heads commonly show Fibonacci numbers of spirals (34 and 55, or 55 and 89); ratios of consecutive Fibonacci numbers approach the golden ratio."
+    },
+    "check": {
+     "kind": "choice",
+     "ask": "Find the key step before you write the proof. You have reached 5b² = a². What may you conclude next?",
+     "options": [
+      "5 divides b",
+      "a = 5b",
+      "5 divides a",
+      "a² is odd"
+     ],
+     "answer": 2,
+     "why": [
+      "Not yet. That comes later, after you have shown that 5 divides a and written a = 5c.",
+      "No. a² = 5b² gives a = b√5, and whether √5 is a ratio of whole numbers is the very thing in question.",
+      "Right. 5 divides a², and 5 is prime, so by Theorem 1.2 it divides a. Now write a = 5c and repeat the argument for b.",
+      "Not necessarily, and it would not help. The proof needs a factor shared by a and b."
+     ]
+    },
+    "hints": [
+     "Copy the proof for √3 (Example 5) with 5 in place of 3.",
+     "Start: suppose √5 = a/b with a and b coprime. Square both sides.",
+     "You should reach 5b² = a². What does Theorem 1.2 say now?"
+    ],
     "answer": "Assume √5 = a/b with a and b coprime, and show that 5 would then divide both a and b.",
     "steps": [
      "Suppose √5 is rational: √5 = a/b, where a and b are coprime integers and b is not 0.",
@@ -412,52 +768,198 @@
      "Write a = 5c. Then 5b² = 25c², so b² = 5c². So 5 divides b², and therefore 5 divides b.",
      "So a and b have 5 as a common factor, which contradicts the fact that they are coprime.",
      "The assumption was wrong. √5 is irrational."
-    ]
+    ],
+    "think": {
+     "q": "For which whole numbers n does this kind of proof show that √n is irrational?",
+     "a": "With a little care, for every n that is not a perfect square: pick a prime that divides n an odd number of times. So √n is either a whole number or irrational. It is never a fraction in between."
+    },
+    "link": {
+     "to": "later",
+     "concept_id": "MATH-C10CH04-003",
+     "text": "The equation x² − x − 1 = 0 has roots (1 + √5)/2 and (1 − √5)/2. In Chapter 4 the quadratic formula hands you √5 whether you want it or not."
+    }
    },
    {
     "ref": "X1.2.2",
     "q": "Prove that 3 + 2√5 is irrational.",
+    "use": {
+     "field": "Computing",
+     "text": "Programs that do algebra exactly store a number like 3 + 2√5 as the pair (3, 2) together with the label √5, instead of a rounded decimal. They can do so safely because of results like this one: the rational part and the √5 part can never cancel each other.",
+     "basis": "Computer algebra systems (for example SymPy and Mathematica) represent numbers of the form a + b√n exactly rather than as decimals."
+    },
+    "check": {
+     "kind": "choice",
+     "ask": "Find the key step before you write the proof. If 3 + 2√5 = a/b, what does √5 equal?",
+     "options": [
+      "(a − 3b)/(2b)",
+      "(a − 3)/(2b)",
+      "(a − 3b)/2",
+      "a/(2b) − 3"
+     ],
+     "answer": 0,
+     "why": [
+      "Right. 2√5 = a/b − 3 = (a − 3b)/b, so √5 = (a − 3b)/(2b): a ratio of two integers, which is impossible.",
+      "Close. Subtracting 3 from a/b gives (a − 3b)/b, not (a − 3)/b: write the 3 as 3b/b first.",
+      "The b has gone missing. 2√5 = (a − 3b)/b, and dividing by 2 keeps the b underneath.",
+      "You divided a/b by 2 but not the 3. Both terms must be divided: √5 = a/(2b) − 3/2."
+     ]
+    },
+    "hints": [
+     "Assume the number is rational: 3 + 2√5 = a/b.",
+     "Get √5 alone on one side. What kind of number is on the other side?"
+    ],
     "answer": "Assume it is rational and solve for √5: this would make √5 rational, which it is not.",
     "steps": [
      "Suppose 3 + 2√5 is rational: 3 + 2√5 = a/b, where a and b are coprime integers and b is not 0.",
      "Rearrange: 2√5 = a/b − 3, so √5 = (a − 3b)/(2b).",
      "a − 3b and 2b are integers, so the right side is rational. That would make √5 rational.",
      "But √5 is irrational (Question 1). This is a contradiction, so 3 + 2√5 is irrational."
-    ]
+    ],
+    "think": {
+     "q": "Can p + q√5 equal 0 for rational numbers p and q, other than p = q = 0?",
+     "a": "No. If q were not 0, then √5 = −p/q would be rational. So q = 0, and then p = 0 as well. This means a number can be written as p + q√5 in only one way, just as a point has only one pair of coordinates."
+    },
+    "link": {
+     "to": "earlier",
+     "text": "Class 9: you rationalised denominators such as 1/(3 + 2√5) by multiplying by 3 − 2√5. Numbers of this form were already your working tools. Now you know they cannot be rational."
+    }
    },
    {
     "ref": "X1.2.3",
     "part": "(i)",
     "stem": "Prove that each of these is irrational.",
     "q": "1/√2",
+    "use": {
+     "field": "Everyday",
+     "text": "Your science textbook gives the mains supply at home as 220 volts. That figure is the peak voltage multiplied by 1/√2. The supply rises and falls 50 times a second, peaking at about 311 volts, and 220 volts is the steady voltage that would deliver the same power.",
+     "basis": "RMS value of a sinusoidal voltage = peak ÷ √2. NCERT Class 10 Science states 220 V, 50 Hz for domestic supply; 220 × √2 = 311."
+    },
+    "check": {
+     "kind": "choice",
+     "ask": "Find the key step before you write the proof. If 1/√2 = a/b, what does that make √2?",
+     "options": [
+      "a/b",
+      "b/a",
+      "a × b",
+      "b − a"
+     ],
+     "answer": 1,
+     "why": [
+      "That would make √2 equal to 1/√2, and then 2 would equal 1.",
+      "Right. Turn both sides upside down: √2 = b/a, a ratio of integers, which is impossible.",
+      "Multiplying a and b does not undo a reciprocal. Turn the fraction upside down.",
+      "Subtracting does not undo a reciprocal. Turn the fraction upside down."
+     ]
+    },
+    "hints": [
+     "Suppose 1/√2 is rational and call it a/b.",
+     "What can you do to both sides so that √2 stands alone?"
+    ],
     "answer": "If 1/√2 were a/b, then √2 would be b/a, a rational number.",
     "steps": [
      "Suppose 1/√2 = a/b, where a and b are coprime integers and b is not 0. The number is not 0, so a is not 0 either.",
      "Turn both sides upside down: √2 = b/a, which is rational.",
      "But √2 is irrational. This is a contradiction, so 1/√2 is irrational."
-    ]
+    ],
+    "think": {
+     "q": "1/√2 and √2/2 look different. Are they the same number?",
+     "a": "Yes. Multiply the top and bottom of 1/√2 by √2 and you get √2/2. Both are about 0.7071. This is rationalising the denominator, and it shows the number is half of √2: half of an irrational number is still irrational."
+    },
+    "link": {
+     "to": "later",
+     "concept_id": "MATH-C10CH08-002",
+     "text": "sin 45° = cos 45° = 1/√2. You will meet this number again as an exact value in the trigonometric table of Chapter 8."
+    }
    },
    {
     "ref": "X1.2.3",
     "part": "(ii)",
     "q": "7√5",
+    "use": {
+     "field": "Engineering",
+     "text": "Changing units multiplies a length by a rational number: 100 for metres to centimetres, 2.54 for inches to centimetres. This result says that a length which is irrational in one unit stays irrational in every other. No choice of unit can make both the side and the diagonal of a square come out as whole numbers.",
+     "basis": "Unit conversions multiply by rational numbers (1 inch = 2.54 cm exactly). The ratio diagonal : side of a square is √2 in every unit."
+    },
+    "check": {
+     "kind": "choice",
+     "ask": "Find the key step before you write the proof. If 7√5 = a/b, what does √5 equal?",
+     "options": [
+      "(a − 7)/b",
+      "7a/b",
+      "a/b − 7",
+      "a/(7b)"
+     ],
+     "answer": 3,
+     "why": [
+      "The 7 is a multiplier, not something added. Divide both sides by 7.",
+      "You multiplied by 7 instead of dividing. 7√5 = a/b gives √5 = a/(7b).",
+      "7 multiplies √5 here. It is not added to it. Undo a multiplication by dividing.",
+      "Right. Divide both sides by 7: √5 = a/(7b), a ratio of integers, which is impossible."
+     ]
+    },
+    "hints": [
+     "Suppose 7√5 is rational and call it a/b.",
+     "Divide both sides by 7. What kind of number is on the right?"
+    ],
     "answer": "If 7√5 were a/b, then √5 would be a/(7b), a rational number.",
     "steps": [
      "Suppose 7√5 = a/b, where a and b are coprime integers and b is not 0.",
      "Then √5 = a/(7b). Since 7, a and b are integers, a/(7b) is rational.",
      "But √5 is irrational. This is a contradiction, so 7√5 is irrational."
-    ]
+    ],
+    "think": {
+     "q": "Which rational numbers can you multiply √5 by to get a rational answer?",
+     "a": "Only 0. For any other rational number r, the product r√5 is irrational, by the proof you have just written with r in place of 7. That is why the Class 9 rule says 'non-zero rational'."
+    },
+    "link": {
+     "to": "earlier",
+     "text": "This is Example 7 with 7 and √5 in place of 3 and √2. If you can see that, you have understood the method and not just one proof."
+    }
    },
    {
     "ref": "X1.2.3",
     "part": "(iii)",
     "q": "6 + √2",
+    "use": {
+     "field": "Construction",
+     "text": "Suppose a garden path runs 6 m along a wall and then crosses a square corner of side 1 m along its diagonal. Its length is exactly 6 + √2 m, about 7.414 m. The contractor ordering edging has to round, and has to round up: 7.42 m covers the path, 7.41 m falls short."
+    },
+    "check": {
+     "kind": "choice",
+     "ask": "Find the key step before you write the proof. If 6 + √2 = a/b, what does √2 equal?",
+     "options": [
+      "a/(b − 6)",
+      "(a − 6)/b",
+      "(a − 6b)/b",
+      "a/(6b)"
+     ],
+     "answer": 2,
+     "why": [
+      "Subtract 6 from the whole fraction, not from its denominator.",
+      "Write 6 as 6b/b before you subtract: a/b − 6 = (a − 6b)/b.",
+      "Right. √2 = a/b − 6 = (a − 6b)/b, a ratio of integers, which is impossible.",
+      "6 is added to √2 here, not multiplied. Undo an addition by subtracting."
+     ]
+    },
+    "hints": [
+     "Suppose 6 + √2 is rational and call it a/b.",
+     "Subtract 6 from both sides. Is a/b − 6 rational?"
+    ],
     "answer": "If 6 + √2 were a/b, then √2 would be (a − 6b)/b, a rational number.",
     "steps": [
      "Suppose 6 + √2 = a/b, where a and b are coprime integers and b is not 0.",
      "Then √2 = a/b − 6 = (a − 6b)/b. Since a − 6b and b are integers, this is rational.",
      "But √2 is irrational. This is a contradiction, so 6 + √2 is irrational."
-    ]
+    ],
+    "think": {
+     "q": "Between 7.41 and 7.42 there are endlessly many fractions. Is one of them closer to 6 + √2 than all the others?",
+     "a": "No. Whichever fraction you choose, it is not equal to 6 + √2, so there is a gap, and a fraction with a larger denominator fits inside that gap. You can get as close as you like and never arrive."
+    },
+    "link": {
+     "to": "later",
+     "concept_id": "MATH-C10CH07-001",
+     "text": "The distance between two points with whole-number coordinates is often irrational: from (0, 0) to (1, 1) it is √2. In Chapter 7 the distance formula produces such numbers all the time."
+    }
    }
   ],
   "notes": [
@@ -482,6 +984,66 @@
     "text": "The chapter lists three points. 1. The Fundamental Theorem of Arithmetic: every composite number can be factorised as a product of primes, and the factorisation is unique apart from the order of the prime factors. 2. If p is a prime and p divides a², then p divides a, where a is a positive integer. 3. How to prove that √2 and √3 are irrational."
    }
   ],
+  "connect": {
+   "before": [
+    {
+     "concept_id": "MATH-C10CH01-002",
+     "title": "Fundamental Theorem of Arithmetic (previous lesson)",
+     "text": "Every proof here leans on one consequence of unique factorisation: if a prime p divides a², then p divides a."
+    },
+    {
+     "title": "Irrational numbers (Class 9)",
+     "text": "You placed √2 on the number line and were told that its decimal never ends and never repeats. Now you prove that it cannot be a fraction."
+    },
+    {
+     "title": "Pythagoras property (Class 7)",
+     "text": "The diagonal of a square of side 1 has length √2. That is why this number turns up the moment you draw a square."
+    }
+   ],
+   "after": [
+    {
+     "concept_id": "MATH-C10CH04-003",
+     "title": "Quadratic Formula (Chapter 4)",
+     "text": "The roots of x² − 4x + 1 = 0 are 2 + √3 and 2 − √3. The formula hands you irrational numbers of exactly the kind you learn to handle here."
+    },
+    {
+     "concept_id": "MATH-C10CH08-002",
+     "title": "Trigonometric Ratios of Standard Angles (Chapter 8)",
+     "text": "sin 45° = 1/√2 and tan 60° = √3. The exact values of trigonometry are full of the numbers you prove irrational in this lesson."
+    },
+    {
+     "concept_id": "MATH-C10CH11-001",
+     "title": "Area of Circle (Chapter 11)",
+     "text": "π is irrational too, though the proof is far harder. Every time you use 22/7 or 3.14 you are using a rational stand-in for it."
+    }
+   ]
+  },
+  "in_the_world": [
+   {
+    "field": "Manufacturing",
+    "title": "Paper that keeps its shape",
+    "text": "A sheet of A4 paper measures 210 mm by 297 mm. The sides are in the ratio 1 : √2, as nearly as whole millimetres allow. That is the only ratio for which a sheet cut in half across its long side keeps the same shape, so A4 halves into A5 and doubles into A3 with nothing wasted. Because √2 is irrational, no whole numbers of millimetres give the ratio exactly: the standard rounds.",
+    "basis": "ISO 216 paper sizes: aspect ratio 1 : √2; A4 is 210 mm × 297 mm (297 ÷ 210 = 1.4143, against √2 = 1.4142)."
+   },
+   {
+    "field": "Space",
+    "title": "How many digits does a spacecraft need?",
+    "text": "π is irrational, so its decimal never ends. Yet engineers at NASA's Jet Propulsion Laboratory have said that their most accurate work, steering spacecraft between the planets, uses π to just 15 decimal places: 3.141592653589793. Knowing that a number is irrational tells you no decimal is exact. Engineering is knowing how many digits are enough.",
+    "basis": "NASA/JPL Education, 'How Many Decimals of Pi Do We Really Need?' (Marc Rayman): 3.141592653589793 is used for JPL's highest-accuracy interplanetary navigation."
+   },
+   {
+    "field": "Music",
+    "title": "The twelve keys of an octave",
+    "text": "On a keyboard tuned in the modern way, each key sounds higher than the one before by the same factor: the twelfth root of 2, about 1.0595. Twelve steps then double the pitch exactly, which is one octave. That factor is irrational, by the same kind of proof as for √2. So seven steps give 1.4983, not the pure ratio 3 : 2. Every keyboard carries this tiny mismatch on purpose, so that a tune sounds the same in every key.",
+    "basis": "Twelve-tone equal temperament: semitone ratio 2^(1/12) = 1.05946; seven semitones give 2^(7/12) = 1.49831, against the just perfect fifth 3/2."
+   },
+   {
+    "field": "Computing",
+    "title": "Why a computer says 2 is not 2",
+    "text": "A computer stores a number in a fixed number of binary digits, so it cannot hold √2 exactly. Ask most programming languages for √2 × √2 and the answer is 2.0000000000000004, not 2. People who write software for aircraft or for banks have to plan for this.",
+    "basis": "IEEE 754 double-precision arithmetic: sqrt(2) * sqrt(2) evaluates to 2.0000000000000004 (for example in Python and JavaScript)."
+   }
+  ],
   "what_if": [
    {
     "q": "If you add two irrational numbers, is the answer always irrational?",
@@ -500,7 +1062,7 @@
  },
  {
   "concept_id": "MATH-C10CH01-004",
-  "version": 2,
+  "version": 3,
   "status": "draft",
   "source": {
    "span": "Product of the smallest power of each common prime factor in the numbers.",
@@ -555,34 +1117,72 @@
   "example": {
    "ref": "E3",
    "problem": "Find the HCF of 96 and 404 by the prime factorisation method. Hence, find their LCM.",
+   "use": {
+    "field": "Manufacturing",
+    "text": "Suppose a workshop has two steel rods, 96 cm and 404 cm long, to be cut into equal pieces with nothing wasted. The longest possible piece is the HCF, 4 cm. The LCM answers a different question: 9696 cm is the shortest length that can be made up from whole rods of either kind laid end to end."
+   },
    "steps": [
     "96 = 2⁵ × 3.",
     "404 = 2² × 101.",
     "HCF: the only common prime is 2, and its smallest power is 2² = 4.",
     "Hence: for two numbers, HCF × LCM = product, so LCM = (96 × 404) ÷ 4 = 38784 ÷ 4 = 9696.",
     "Check with the primes: every prime with its greatest power gives 2⁵ × 3 × 101 = 9696."
-   ]
+   ],
+   "think": {
+    "q": "404 = 2² × 101 contains the large prime 101. What does that tell you about the HCF of 404 and any number smaller than 101?",
+    "a": "101 cannot divide a number smaller than itself, so the HCF can only be built from the 2s: it is 1, 2 or 4. One large prime in a factorisation limits the HCF a great deal."
+   },
+   "link": {
+    "to": "earlier",
+    "concept_id": "MATH-C10CH01-002",
+    "text": "Both factorisations come from the method of the previous lessons. If 2⁵ × 3 and 2² × 101 were not the only ways to write 96 and 404, reading the HCF off them would not be safe."
+   }
   },
   "more_examples": [
    {
     "ref": "E2",
     "problem": "Find the LCM and HCF of 6 and 20 by the prime factorisation method.",
+    "use": {
+     "field": "Everyday",
+     "text": "Suppose one bus leaves the depot every 6 minutes and another every 20 minutes, and both leave at 8:00. They next leave together after the LCM, 60 minutes, at 9:00. A timetable planner does exactly this calculation to find when two services meet."
+    },
     "steps": [
      "6 = 2¹ × 3¹ and 20 = 2 × 2 × 5 = 2² × 5¹.",
      "HCF: the only common prime is 2, and its smallest power is 2¹. So HCF(6, 20) = 2.",
      "LCM: every prime that appears, each with its greatest power: 2² × 3¹ × 5¹ = 60. So LCM(6, 20) = 60.",
      "Notice: HCF × LCM = 2 × 60 = 120, and 6 × 20 = 120. For any two positive integers a and b, HCF(a, b) × LCM(a, b) = a × b."
-    ]
+    ],
+    "think": {
+     "q": "Why does the HCF of two numbers always divide their LCM?",
+     "a": "The HCF uses each common prime with its smallest power, and the LCM contains every prime with its greatest power. So every prime power in the HCF is already inside the LCM. Here 2 divides 60."
+    },
+    "link": {
+     "to": "earlier",
+     "text": "Class 6: you found the LCM of 6 and 20 by listing multiples of 20 (20, 40, 60, ...) until one was also a multiple of 6. The prime method reaches 60 without the list."
+    }
    },
    {
     "ref": "E4",
     "problem": "Find the HCF and LCM of 6, 72 and 120, using the prime factorisation method.",
+    "use": {
+     "field": "Medicine",
+     "text": "Suppose a hospital machine needs one check every 6 hours, a second kind every 72 hours and a third every 120 hours, and all three have just been done. They fall due together again after the LCM, 360 hours, which is 15 days. The ward can plan extra time for that day in advance."
+    },
     "steps": [
      "6 = 2 × 3, 72 = 2³ × 3², 120 = 2³ × 3 × 5.",
      "The common primes are 2 and 3. Their smallest powers are 2¹ and 3¹. So HCF(6, 72, 120) = 2 × 3 = 6.",
      "The primes involved are 2, 3 and 5. Their greatest powers are 2³, 3² and 5¹.",
      "So LCM(6, 72, 120) = 2³ × 3² × 5 = 360."
-    ]
+    ],
+    "think": {
+     "q": "72 is a multiple of 6. Does the 6 make any difference to the LCM of 6, 72 and 120? Does it make a difference to the HCF?",
+     "a": "Not to the LCM: every multiple of 72 is already a multiple of 6, so the LCM is that of 72 and 120, which is 360. But it matters a great deal to the HCF. The HCF of 72 and 120 is 24, and the 6 pulls it down to 6."
+    },
+    "link": {
+     "to": "later",
+     "concept_id": "MATH-C10CH05-001",
+     "text": "The multiples of 72 are an arithmetic progression: 72, 144, 216, ... The LCM is the first term that this progression shares with the multiples of 120. Chapter 5 studies such lists."
+    }
    }
   ],
   "checks": [
@@ -642,85 +1242,431 @@
     "part": "(i)",
     "stem": "Find the LCM and HCF of each pair, and verify that LCM × HCF = product of the two numbers.",
     "q": "26 and 91",
+    "use": {
+     "field": "Defence",
+     "text": "Suppose two patrol vessels leave a naval base together. One completes its circuit every 26 hours and the other every 91 hours. They are next at the base together after 182 hours, a little over a week, and not after 26 × 91 = 2366 hours. The shared factor 13 brings the meeting about three months closer."
+    },
+    "check": {
+     "kind": "numbers",
+     "fields": [
+      {
+       "label": "HCF",
+       "value": 13
+      },
+      {
+       "label": "LCM",
+       "value": 182
+      }
+     ],
+     "traps": [
+      {
+       "field": 1,
+       "value": 2366,
+       "say": "2366 is 26 × 91, the product. The LCM is smaller: divide the product by the HCF."
+      },
+      {
+       "field": 0,
+       "value": 1,
+       "say": "They do share a prime. 91 is not prime: try dividing it by 7."
+      }
+     ]
+    },
+    "hints": [
+     "Factorise both. 26 = 2 × 13. What is 91?",
+     "91 = 7 × 13. Which prime is in both numbers?",
+     "LCM: every prime that appears, with its greatest power: 2 × 7 × 13."
+    ],
     "answer": "HCF = 13, LCM = 182",
     "steps": [
      "26 = 2 × 13 and 91 = 7 × 13.",
      "HCF = 13. LCM = 2 × 7 × 13 = 182.",
      "Check: 13 × 182 = 2366 and 26 × 91 = 2366."
-    ]
+    ],
+    "think": {
+     "q": "91 looks prime to many people. How could you be sure, quickly, that it is not?",
+     "a": "Test the primes up to its square root, which is less than 10: 2, 3, 5 and 7. It fails at 7, since 91 = 7 × 13. Numbers such as 91, 119 and 133 look prime and are not: each is 7 times another prime."
+    },
+    "link": {
+     "to": "earlier",
+     "concept_id": "MATH-C10CH01-002",
+     "text": "Testing primes only up to the square root comes from the lesson on the Fundamental Theorem of Arithmetic."
+    }
    },
    {
     "ref": "X1.1.2",
     "part": "(ii)",
     "q": "510 and 92",
+    "use": {
+     "field": "Manufacturing",
+     "text": "Suppose a conveyor carries bottles past two machines. One stamps a date on every 92nd bottle and the other takes every 510th bottle as a sample. A bottle is both stamped and sampled only once in every 23460, the LCM. If a fault shows up exactly that often, the engineer knows where to look."
+    },
+    "check": {
+     "kind": "numbers",
+     "fields": [
+      {
+       "label": "HCF",
+       "value": 2
+      },
+      {
+       "label": "LCM",
+       "value": 23460
+      }
+     ],
+     "traps": [
+      {
+       "field": 1,
+       "value": 46920,
+       "say": "46920 is 510 × 92, the product. Divide it by the HCF to get the LCM."
+      },
+      {
+       "field": 0,
+       "value": 1,
+       "say": "Both numbers are even, so they share at least the prime 2."
+      },
+      {
+       "field": 0,
+       "value": 4,
+       "say": "92 contains 2², but 510 has only one 2. For the HCF take the smaller power."
+      }
+     ]
+    },
+    "hints": [
+     "510 = 2 × 3 × 5 × 17. Now factorise 92.",
+     "92 = 2² × 23. The only shared prime is 2. Which power of it goes into the HCF?",
+     "LCM = 2² × 3 × 5 × 17 × 23, or (510 × 92) ÷ HCF."
+    ],
     "answer": "HCF = 2, LCM = 23460",
     "steps": [
      "510 = 2 × 3 × 5 × 17 and 92 = 2² × 23.",
      "HCF = 2. LCM = 2² × 3 × 5 × 17 × 23 = 23460.",
      "Check: 2 × 23460 = 46920 and 510 × 92 = 46920."
-    ]
+    ],
+    "think": {
+     "q": "The HCF is only 2, so the LCM is half the product. What would two numbers have to be like for their LCM to equal their product exactly?",
+     "a": "They would need HCF 1: no prime in common. For example 255 and 92 share nothing (255 = 3 × 5 × 17), so their LCM is 255 × 92 = 23460. That is the same LCM as before: halving 510 removed the shared 2 and nothing else."
+    },
+    "link": {
+     "to": "later",
+     "concept_id": "MATH-C10CH14-001",
+     "text": "A probability such as 92/510 is written in lowest terms by dividing the top and the bottom by their HCF: 46/255."
+    }
    },
    {
     "ref": "X1.1.2",
     "part": "(iii)",
     "q": "336 and 54",
+    "use": {
+     "field": "Construction",
+     "text": "Suppose a strip of floor 336 cm long and 54 cm wide is to be covered with identical square tiles, with no tile cut. The largest tile that works has a side equal to the HCF, 6 cm, and the job takes 56 × 9 = 504 tiles."
+    },
+    "check": {
+     "kind": "numbers",
+     "fields": [
+      {
+       "label": "HCF",
+       "value": 6
+      },
+      {
+       "label": "LCM",
+       "value": 3024
+      }
+     ],
+     "traps": [
+      {
+       "field": 1,
+       "value": 18144,
+       "say": "18144 is 336 × 54, the product. Divide it by the HCF to get the LCM."
+      },
+      {
+       "field": 0,
+       "value": 2,
+       "say": "2 is common, but so is 3: 336 = 2⁴ × 3 × 7 and 54 = 2 × 3³."
+      },
+      {
+       "field": 0,
+       "value": 3,
+       "say": "3 is common, but so is 2: both numbers are even."
+      }
+     ]
+    },
+    "hints": [
+     "336 = 2⁴ × 3 × 7. Now factorise 54.",
+     "54 = 2 × 3³. The common primes are 2 and 3, each with its smaller power.",
+     "LCM = 2⁴ × 3³ × 7."
+    ],
     "answer": "HCF = 6, LCM = 3024",
     "steps": [
      "336 = 2⁴ × 3 × 7 and 54 = 2 × 3³.",
      "HCF = 2 × 3 = 6. LCM = 2⁴ × 3³ × 7 = 3024.",
      "Check: 6 × 3024 = 18144 and 336 × 54 = 18144."
-    ]
+    ],
+    "think": {
+     "q": "Would square tiles of side 4 cm fit without cutting? Decide from the prime factors.",
+     "a": "No. 4 = 2² divides 336 but not 54, which has only one 2. A tile fits only if its side divides both lengths, which means it must divide the HCF, 6. So the possible sides are 1, 2, 3 and 6 cm."
+    },
+    "link": {
+     "to": "later",
+     "concept_id": "MATH-C10CH06-001",
+     "text": "Dividing both sides by the HCF gives the ratio of the sides in lowest terms, 56 : 9. Ratios of sides are the language of similar figures in Chapter 6."
+    }
    },
    {
     "ref": "X1.1.3",
     "part": "(i)",
     "stem": "Find the LCM and HCF by the prime factorisation method.",
     "q": "12, 15 and 21",
+    "use": {
+     "field": "Navigation",
+     "text": "Every lighthouse flashes with its own published rhythm, and sailors identify a light at night by timing it. Suppose three lights flash every 12, 15 and 21 seconds and have just flashed together. They next flash together after 420 seconds, which is 7 minutes.",
+     "basis": "Each lighthouse has a published light characteristic (flash pattern and period), listed for mariners so that a light can be identified."
+    },
+    "check": {
+     "kind": "numbers",
+     "fields": [
+      {
+       "label": "HCF",
+       "value": 3
+      },
+      {
+       "label": "LCM",
+       "value": 420
+      }
+     ],
+     "traps": [
+      {
+       "field": 1,
+       "value": 3780,
+       "say": "3780 is 12 × 15 × 21, the product. For three numbers build the LCM from the greatest powers: 2², 3, 5 and 7."
+      },
+      {
+       "field": 1,
+       "value": 1260,
+       "say": "1260 is the product divided by the HCF. That shortcut works for two numbers only. Take each prime with its greatest power: 2², 3, 5 and 7."
+      }
+     ]
+    },
+    "hints": [
+     "12 = 2² × 3, 15 = 3 × 5, 21 = 3 × 7.",
+     "HCF: which prime is in all three?",
+     "LCM: 2² × 3 × 5 × 7."
+    ],
     "answer": "HCF = 3, LCM = 420",
     "steps": [
      "12 = 2² × 3, 15 = 3 × 5, 21 = 3 × 7.",
      "The only common prime is 3, so HCF = 3.",
      "LCM = 2² × 3 × 5 × 7 = 420."
-    ]
+    ],
+    "think": {
+     "q": "For two numbers, HCF × LCM equals their product. Test it here: is 3 × 420 equal to 12 × 15 × 21?",
+     "a": "No: 3 × 420 = 1260, but the product is 3780. The prime 3 is in all three numbers, so the product counts it three times, while HCF × LCM counts it only twice. The rule is for two numbers only."
+    },
+    "link": {
+     "to": "earlier",
+     "text": "The remark after Example 4 in your textbook makes the same point with 6, 72 and 120."
+    }
    },
    {
     "ref": "X1.1.3",
     "part": "(ii)",
     "q": "17, 23 and 29",
+    "use": {
+     "field": "Nature",
+     "text": "Some cicadas in North America come out of the ground every 13 years and others every 17 years. Both numbers are prime, so the HCF is 1 and the LCM is 13 × 17 = 221. A particular 13-year brood and a particular 17-year brood appear in the same year only once in 221 years. It happened in 2024, for the first time since 1803.",
+     "basis": "Periodical cicada Broods XIX (13-year) and XIII (17-year) emerged together in 2024, last in 1803, next expected in 2245."
+    },
+    "check": {
+     "kind": "numbers",
+     "fields": [
+      {
+       "label": "HCF",
+       "value": 1
+      },
+      {
+       "label": "LCM",
+       "value": 11339
+      }
+     ],
+     "traps": [
+      {
+       "field": 0,
+       "value": 0,
+       "say": "The HCF is never 0. When numbers share no prime, their only common factor is 1."
+      }
+     ]
+    },
+    "hints": [
+     "Are 17, 23 and 29 prime?",
+     "Primes share no prime factor. So what is the only common factor?",
+     "With nothing shared, the LCM is the product: 17 × 23 × 29."
+    ],
     "answer": "HCF = 1, LCM = 11339",
     "steps": [
      "All three are primes, so they share no prime factor: HCF = 1.",
      "LCM = 17 × 23 × 29 = 11339."
-    ]
+    ],
+    "think": {
+     "q": "Numbers with HCF 1 need not be primes. Can you find three numbers, none of them prime, whose HCF is 1?",
+     "a": "8, 9 and 25 will do: that is the next question. What matters is not being prime but sharing no prime. Even 6, 10 and 15 have HCF 1, although every pair of them shares a factor."
+    },
+    "link": {
+     "to": "earlier",
+     "concept_id": "MATH-C10CH01-002",
+     "text": "You factorised 7429 = 17 × 19 × 23 in an earlier lesson by hunting for these same medium-sized primes."
+    }
    },
    {
     "ref": "X1.1.3",
     "part": "(iii)",
     "q": "8, 9 and 25",
+    "use": {
+     "field": "Engineering",
+     "text": "Suppose three gears in a train have 8, 9 and 25 teeth, and each carries a dot of paint. No two of the numbers share a factor, so the three dots return to their starting positions together only after 1800 teeth have passed. Gear designers choose tooth counts with HCF 1 on purpose: every tooth then meets every tooth of the other gear, and the wear is shared evenly.",
+     "basis": "Hunting-tooth gear sets: tooth counts that are relatively prime, so each tooth meets every tooth of the mating gear before any pair repeats (Wikipedia, 'Gear train')."
+    },
+    "check": {
+     "kind": "numbers",
+     "fields": [
+      {
+       "label": "HCF",
+       "value": 1
+      },
+      {
+       "label": "LCM",
+       "value": 1800
+      }
+     ],
+     "traps": [
+      {
+       "field": 1,
+       "value": 30,
+       "say": "30 = 2 × 3 × 5 uses each prime once. Take the greatest power of each: 2³, 3² and 5²."
+      }
+     ]
+    },
+    "hints": [
+     "8 = 2³, 9 = 3², 25 = 5².",
+     "Is any prime shared by all three? By any two?",
+     "No prime is shared, so the LCM is the product: 8 × 9 × 25."
+    ],
     "answer": "HCF = 1, LCM = 1800",
     "steps": [
      "8 = 2³, 9 = 3², 25 = 5². No prime is common, so HCF = 1.",
      "LCM = 2³ × 3² × 5² = 1800."
-    ]
+    ],
+    "think": {
+     "q": "Two gears have 12 and 18 teeth. How many different teeth of the large gear does one particular tooth of the small gear ever touch?",
+     "a": "Only 3. The pair is back where it started after LCM(12, 18) = 36 teeth, which is 3 turns of the small gear, so that tooth has met just 3 of the 18. The count is 18 ÷ HCF. With 12 and 17 teeth, HCF 1, it would meet all 17."
+    },
+    "link": {
+     "to": "earlier",
+     "text": "The lesson's first step used the same pair, 12 and 18. Their HCF, 6, is the reason so few teeth meet."
+    }
    },
    {
     "ref": "X1.1.4",
     "q": "Given that HCF(306, 657) = 9, find LCM(306, 657).",
+    "use": {
+     "field": "Computing",
+     "text": "Computers do not factorise to find an LCM. They find the HCF first, by a fast method that Euclid described about 2300 years ago, and then divide the product by it, just as you do here. For large numbers factorising would be hopelessly slow.",
+     "basis": "Standard libraries compute lcm(a, b) from gcd(a, b) by the Euclidean algorithm (for example Python's math.lcm and C++'s std::lcm)."
+    },
+    "check": {
+     "kind": "numbers",
+     "fields": [
+      {
+       "label": "LCM",
+       "value": 22338
+      }
+     ],
+     "traps": [
+      {
+       "field": 0,
+       "value": 201042,
+       "say": "201042 is 306 × 657, the product. Divide it by the HCF, 9."
+      },
+      {
+       "field": 0,
+       "value": 9,
+       "say": "9 is the HCF you were given. The LCM is (306 × 657) ÷ 9."
+      }
+     ]
+    },
+    "hints": [
+     "For two numbers, HCF × LCM = product of the numbers.",
+     "LCM = (306 × 657) ÷ 9. Divide first to keep the numbers small: 306 ÷ 9 = 34."
+    ],
     "answer": "LCM = 22338",
     "steps": [
      "For two numbers, HCF × LCM = product of the numbers.",
      "LCM = (306 × 657) ÷ 9 = 201042 ÷ 9 = 22338."
-    ]
+    ],
+    "think": {
+     "q": "Euclid's method finds an HCF with no factorising: replace the larger number by its remainder on division by the smaller, and repeat. Try it on 657 and 306.",
+     "a": "657 = 2 × 306 + 45. Then 306 = 6 × 45 + 36, then 45 = 1 × 36 + 9, then 36 = 4 × 9 + 0. The last remainder that is not zero, 9, is the HCF. This is Euclid's division algorithm, which the introduction to your chapter mentions."
+    },
+    "link": {
+     "to": "earlier",
+     "text": "The rule HCF × LCM = product was checked in Example 2 for 6 and 20. Here you rely on it for numbers too large to check by listing multiples."
+    }
    },
    {
     "ref": "X1.1.7",
     "q": "A circular path runs around a sports field. Sonia takes 18 minutes to drive one round and Ravi takes 12 minutes. They start at the same point, at the same time, in the same direction. After how many minutes will they meet again at the starting point?",
+    "use": {
+     "field": "Space",
+     "text": "A GPS satellite goes round the Earth twice while the Earth turns once. After one turn of the Earth both are back where they started, like Sonia and Ravi, so the satellite passes over the same places again. That is why each GPS satellite appears in the same part of your sky at nearly the same time every day.",
+     "basis": "GPS satellites have an orbital period of about 11 hours 58 minutes, half a sidereal day, so the ground track repeats once a sidereal day (about 4 minutes earlier each day by the clock)."
+    },
+    "check": {
+     "kind": "numbers",
+     "fields": [
+      {
+       "label": "Minutes",
+       "value": 36
+      }
+     ],
+     "traps": [
+      {
+       "field": 0,
+       "value": 6,
+       "say": "6 is the HCF of 18 and 12. They meet when both have completed whole rounds, so you need a common multiple."
+      },
+      {
+       "field": 0,
+       "value": 216,
+       "say": "After 216 minutes they are together at the start, but not for the first time. Find the smallest common multiple."
+      },
+      {
+       "field": 0,
+       "value": 72,
+       "say": "After 72 minutes they are together at the start, but not for the first time. Find the smallest common multiple."
+      },
+      {
+       "field": 0,
+       "value": 30,
+       "say": "Adding the two times does not help. At which times is Sonia at the start? At which times is Ravi?"
+      }
+     ]
+    },
+    "hints": [
+     "Sonia is at the start after 18, 36, 54, ... minutes. When is Ravi there?",
+     "You need the first time that is in both lists: the LCM of 18 and 12."
+    ],
     "answer": "After 36 minutes",
     "steps": [
      "Sonia is back at the start after every 18 minutes, Ravi after every 12 minutes. They are both there at a time that is a multiple of 18 and of 12. The first such time is the LCM.",
      "18 = 2 × 3² and 12 = 2² × 3, so LCM = 2² × 3² = 36.",
      "In 36 minutes Sonia completes 2 rounds and Ravi completes 3."
-    ]
+    ],
+    "think": {
+     "q": "Ravi is faster. Does he catch up with Sonia somewhere on the path before the 36 minutes are up?",
+     "a": "No. Each minute Ravi covers 1/12 of a round and Sonia 1/18, so he gains 1/36 of a round per minute and is level with her again only after 36 minutes. With other times it can differ: at 10 and 14 minutes a round, the first overtaking comes after 35 minutes, halfway round, and they are together at the start only after 70."
+    },
+    "link": {
+     "to": "later",
+     "concept_id": "MATH-C10CH05-001",
+     "text": "Sonia's times at the start, 18, 36, 54, ..., and Ravi's, 12, 24, 36, ..., are two arithmetic progressions. The answer is the first number in both. Chapter 5 gives you the tools to describe such lists."
+    }
    }
   ],
   "notes": [
@@ -735,6 +1681,72 @@
    {
     "title": "A note to the reader: what does hold for three numbers",
     "text": "At the end of the chapter the textbook gives two results that are true for three positive integers p, q and r. LCM(p, q, r) = p × q × r × HCF(p, q, r) ÷ [HCF(p, q) × HCF(q, r) × HCF(p, r)]. HCF(p, q, r) = p × q × r × LCM(p, q, r) ÷ [LCM(p, q) × LCM(q, r) × LCM(p, r)]. Try the first with 6, 72 and 120: HCF(6, 72) = 6, HCF(72, 120) = 24, HCF(6, 120) = 6, so LCM = 51840 × 6 ÷ (6 × 24 × 6) = 360, as found before."
+   }
+  ],
+  "connect": {
+   "before": [
+    {
+     "concept_id": "MATH-C10CH01-002",
+     "title": "Fundamental Theorem of Arithmetic",
+     "text": "HCF and LCM are read straight off the prime factorisations. If a number could be factorised in two different ways, the method would not be safe."
+    },
+    {
+     "title": "HCF and LCM (Class 6)",
+     "text": "You found HCF and LCM by listing factors and multiples. The prime-power method does the same job and shows why it works."
+    },
+    {
+     "title": "Laws of exponents (Class 7)",
+     "text": "Smallest power for the HCF, greatest power for the LCM: comparing 2² with 2⁵ is the only skill the method needs."
+    }
+   ],
+   "after": [
+    {
+     "concept_id": "MATH-C10CH04-002",
+     "title": "Solving by Factorisation (Chapter 4)",
+     "text": "To factorise x² + 7x + 12 you look for two numbers with product 12 and sum 7. Searching the factor pairs of a number is this chapter's skill, used on a new problem."
+    },
+    {
+     "concept_id": "MATH-C10CH05-001",
+     "title": "Arithmetic Progression (Chapter 5)",
+     "text": "The multiples of 12 form an arithmetic progression: 12, 24, 36, ... So do the multiples of 18. The LCM is the first number the two progressions share."
+    },
+    {
+     "concept_id": "MATH-C10CH14-001",
+     "title": "Classical Probability (Chapter 14)",
+     "text": "A probability such as 12/18 is given in lowest terms, 2/3. Dividing the top and the bottom by their HCF is how you get there."
+    }
+   ]
+  },
+  "in_the_world": [
+   {
+    "field": "Defence",
+    "title": "A cipher machine built on the LCM",
+    "text": "In the Second World War a German cipher machine, later called the Lorenz machine, scrambled messages with twelve wheels. Five of them had 41, 31, 29, 26 and 23 positions. No two of these numbers share a factor, so their LCM is their product: the five wheels came back to their starting positions together only after 22,041,682 letters. The designers chose numbers with HCF 1 on purpose, to make the pattern as long as possible.",
+    "basis": "Lorenz SZ40/42 cipher machine: wheels with 43, 47, 51, 53, 59, 37, 61, 41, 31, 29, 26 and 23 cams, all co-prime, giving the longest possible period (Wikipedia, 'Lorenz cipher'). 41 × 31 × 29 × 26 × 23 = 22,041,682."
+   },
+   {
+    "field": "Space",
+    "title": "Moons that keep time",
+    "text": "Three of Jupiter's large moons keep step with one another. In the time Ganymede goes round Jupiter once, Europa goes round twice and Io four times. Their periods are close to 7.15, 3.55 and 1.77 days, so the whole pattern repeats about every 7.15 days: the LCM of the three periods.",
+    "basis": "Orbital resonance of Io, Europa and Ganymede: periods of about 1.769, 3.551 and 7.155 days, in the ratio 1 : 2 : 4."
+   },
+   {
+    "field": "Manufacturing",
+    "title": "Patterns on a loom",
+    "text": "A woven cloth has two repeats: the weave, say every 4 threads, and the colour order of the threads, say every 6. The pattern you see repeats only when both start again together: every 12 threads, the LCM. Textile designers work this out before a loom is set up.",
+    "basis": "Textile design (colour-and-weave effects): the repeat of the pattern equals the LCM of the weave repeat and the colour repeat."
+   },
+   {
+    "field": "Computing",
+    "title": "The shape of your screen",
+    "text": "A full-HD screen is 1920 pixels wide and 1080 pixels high. The HCF of the two numbers is 120. Divide both by it and you get 16 : 9, the shape printed on the box. Every time you have written a fraction or a ratio in lowest terms, an HCF was at work.",
+    "basis": "1920 = 2⁷ × 3 × 5 and 1080 = 2³ × 3³ × 5, so HCF = 2³ × 3 × 5 = 120 and 1920 : 1080 = 16 : 9 (the full-HD aspect ratio)."
+   },
+   {
+    "field": "Music",
+    "title": "Three against four",
+    "text": "In a 'three against four' rhythm one hand plays 3 evenly spaced notes while the other plays 4 in the same time. Musicians count it on a grid of 12 small beats, because 12 is the smallest number that both 3 and 4 divide: the LCM.",
+    "basis": "A 3 : 4 polyrhythm is counted on a cycle of 12 pulses, the LCM of 3 and 4."
    }
   ],
   "what_if": [

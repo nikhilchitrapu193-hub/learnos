@@ -83,6 +83,13 @@ describe('real numbers', () => {
     expect(hcf(6, 20) * lcm(6, 20)).toBe(6 * 20)
   })
   it('formats with powers', () => expect(formatFactorisation(360, ' * ')).toBe('2^3 * 3^2 * 5'))
+  it('writes powers as raised figures when asked to', () => {
+    const cubed = String.fromCharCode(0xb3)
+    const squared = String.fromCharCode(0xb2)
+    expect(formatFactorisation(360, ' * ', true)).toBe(`2${cubed} * 3${squared} * 5`)
+    expect(formatFactorisation(1024, ' * ', true)).toBe('2' + String.fromCharCode(0xb9) + String.fromCharCode(0x2070))
+    expect(formatFactorisation(97, ' * ', true)).toBe('97')
+  })
 })
 
 describe('arithmetic progressions', () => {

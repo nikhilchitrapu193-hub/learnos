@@ -222,6 +222,12 @@ describe('read layer on the in-memory snapshot', () => {
       const row = (index: Awaited<ReturnType<typeof getLearnIndex>>) => index.chapters[0].concepts.find(c => c.concept_id === 'MATH-C10CH01-003')
       expect(row(await getLearnIndex(10, 'student', 'owner@example.com'))?.rich).toBe('draft')
       expect(row(await getLearnIndex(10, 'student', 'student@example.com'))?.rich).toBeUndefined()
+      // the reviewer also gets one line per chapter saying how much of the chapter the drafts account for
+      const cover = (await getLearnIndex(10, 'student', 'owner@example.com')).chapters[0].draft_cover
+      expect(cover?.lessons).toBe(3)
+      expect(cover?.missing).toBe(0)
+      expect(cover?.examples).toBe(7)
+      expect((await getLearnIndex(10, 'student', 'student@example.com')).chapters[0].draft_cover).toBeUndefined()
       delete process.env.LESSON_PREVIEW_EMAILS
       expect((await getTopic('MATH-C10CH01-003', 'student', 'owner@example.com'))?.rich).toBeNull()
     } finally {

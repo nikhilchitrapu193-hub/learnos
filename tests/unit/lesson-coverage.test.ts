@@ -10,7 +10,7 @@ import { describe, expect, it } from 'vitest'
 import inventoryFile from '../../content/lessons/class-10/inventory.json'
 import { RICH_LESSONS } from '../../content/lessons/index'
 import {
-  chapterCoverage, exerciseOf, findInMarkdown, inventoryItems, lessonItems, notInInventory, partLabels, refLabel,
+  chapterCover, chapterCoverage, exerciseOf, findInMarkdown, inventoryItems, lessonContents, lessonItems, notInInventory, partLabels, refLabel,
   type ChapterInventory,
 } from '../../lib/lesson-coverage'
 import type { RichLesson } from '../../lib/rich-lesson'
@@ -74,6 +74,24 @@ describe('coverage rules', () => {
     expect(c.missing).toEqual(['A1', 'X1.1.2(ii)', 'X1.1.3(a)', 'X1.1.3(b)'])
     expect(c.unknown).toEqual(['S9.9'])
     expect(c.twice).toEqual(['E1'])
+  })
+  it('sums up a lesson and a chapter for the person reviewing', () => {
+    const a = lesson({
+      covers: ['S1.1', 'T1.1'], explain: [{ say: 'a' }, { say: 'b' }], example: { ref: 'E1', problem: 'p', steps: ['a', 'b'] },
+      more_examples: [{ title: 'A proof', problem: 'p', steps: ['a', 'b'] }], notes: [{ title: 't', text: 'x' }],
+      practice: [{ ref: 'X1.1.1', q: 'q', answer: 'a' }, { ref: 'X1.1.2', part: '(i)', q: 'q', answer: 'a' }, { ref: 'X1.1.2', part: '(ii)', q: 'q', answer: 'a' }],
+    })
+    expect(lessonContents(a)).toEqual({
+      steps: 2, worked: ['Example 1', 'A proof'], exercises: [{ exercise: '1.1', questions: 2, answers: 3 }],
+      notes: 1, checks: 0, open_questions: 0, covers: ['Section 1.1', 'Theorem 1.1'],
+    })
+    expect(chapterCover(inv, [a])).toEqual({ lessons: 1, items: 12, missing: 6, sections: 2, theorems: 1, examples: 2, questions: 3, answers: 3 })
+  })
+  it('finds every Class 10 chapter complete, with 43 lessons, 117 examples and 265 questions in all', () => {
+    const covers = chapters.map(([chapter, chapterInv]) => chapterCover(chapterInv, lessonsOf(chapter)))
+    for (const c of covers) expect(c.missing).toBe(0)
+    const sum = (pick: (c: ReturnType<typeof chapterCover>) => number) => covers.reduce((n, c) => n + pick(c), 0)
+    expect([sum(c => c.lessons), sum(c => c.examples), sum(c => c.questions), sum(c => c.answers), sum(c => c.items)]).toEqual([43, 117, 265, 477, 714])
   })
   it('names things the way the textbook does', () => {
     expect(refLabel('E3')).toBe('Example 3')

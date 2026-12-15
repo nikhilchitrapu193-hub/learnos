@@ -2,7 +2,7 @@
 // Pure maths behind the widgets added for Classes 6 to 9, 11 and 12.
 import { describe, it, expect } from 'vitest'
 import {
-  addFractions, angleBetween, classifyAngle, compareFractions, degToRad, det2, dot, evalFunction, factorial,
+  addFractions, angleBetween, classifyAngle, compareFractions, degToRad, det2, dot, evalFunction, factorial, factorPairs,
   FUNCTION_KINDS, mixedNumber, multiplesUpTo, multiplyFractions, nCr, nPr, numericIntegral, numericSlope,
   isPerfectSquare, pascalRow, quadrantOf, rootApproximations, setRegions, simplifyFraction, thirdAngle,
   validateInteractiveSpec, WIDGET_KINDS,
@@ -145,9 +145,29 @@ describe('vectors and 2 x 2 matrices', () => {
 
 describe('widget list', () => {
   it('accepts every widget kind and still rejects unknown ones', () => {
-    expect(WIDGET_KINDS.length).toBe(25)
+    expect(WIDGET_KINDS.length).toBe(26)
     for (const w of WIDGET_KINDS) expect(validateInteractiveSpec({ widget: w }).ok).toBe(true)
     expect(validateInteractiveSpec({ widget: 'number_lines' }).ok).toBe(false)
+  })
+})
+
+describe('factor tree', () => {
+  it('lists every way to split a number into two factors bigger than 1', () => {
+    expect(factorPairs(360).length).toBe(11)
+    expect(factorPairs(360)[0]).toEqual([2, 180])
+    expect(factorPairs(360)).toContainEqual([8, 45])
+    expect(factorPairs(360)).toContainEqual([18, 20])
+    expect(factorPairs(36)).toEqual([[2, 18], [3, 12], [4, 9], [6, 6]])
+    for (const [a, b] of factorPairs(32760)) { expect(a * b).toBe(32760); expect(a).toBeLessThanOrEqual(b); expect(a).toBeGreaterThan(1) }
+  })
+  it('has no split for a prime, which is how the tree knows where to stop', () => {
+    for (const p of [2, 3, 5, 7, 13, 97, 3607]) expect(factorPairs(p)).toEqual([])
+    expect(factorPairs(1)).toEqual([])
+    expect(factorPairs(4)).toEqual([[2, 2]])
+  })
+  it('accepts a starting number in its settings', () => {
+    const check = validateInteractiveSpec({ widget: 'factor_tree', initial: { n: 360 }, task: 'Split 360 two different ways.' })
+    expect(check.ok && check.spec.initial?.n).toBe(360)
   })
 })
 
