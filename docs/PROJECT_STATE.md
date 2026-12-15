@@ -12,10 +12,11 @@
 |---|---|
 | `npm ci` | OK |
 | `npx tsc --noEmit` | 0 errors |
-| `npm test` (vitest) | **291/291 passing**, 19 test files (verified 2026-12-15, lesson format 3) |
+| `npm test` (vitest) | **297/297 passing**, 19 test files (verified 2026-12-15, laboratories) |
 | `next build` | compiles (placeholder keys); all 4 `/api/learn*` routes and both `/learn` pages build (re-run 2026-12-14 with all 43 Class 10 lessons) |
 | Class 10 lessons in a browser | All 43 lessons opened from a production build and clicked through by a script at 1280 px (Board) and 390 px (Notebook): every step, reason, example line, answer, working line, note and table in the lesson files was found on the page; no console errors, no sideways scrolling. The page data was mocked with the lesson files; sign-in and the database were not part of this check. |
-| Lesson format 3 in a browser (2026-12-15) | From a production build, by script, at 1280 px and 390 px in both themes. Chapter 1 used as a student would: wrong answers get the reply written for that mistake, hints come one at a time, "Show the answer" always works, the factor tree reaches its goal only after two different routes, the three parts switch, links between lessons open (340 checks, 0 failures). All 43 lessons clicked through in the three-part page (20 answers entered and accepted, 457 opened the paper way) and opened by a reviewer with one click: everything in the lesson files was on the page, no console errors, no sideways scrolling. The page data was mocked with the lesson files; sign-in and the database were not part of this check. |
+| Printing a lesson (2026-12-15) | Reviewers print to PDF, and the first independent review was done from such a print, which exposed two defects the screen tests missed: the bit-grid laboratory at its starting width scaled itself into a tower thousands of pixels tall (a scroll on screen, four smeared pages in print, squares painted over the text that follows), and figures could be torn across pages. Fixed: the bit grid renders at its natural size and never scales up, and `@media print` rules keep each laboratory, answer and quotation on one page. All three Chapter 1 lessons now print clean (19, 20 and 23 pages, checked page by page by script using the browser's own PDF engine). Lesson: screen tests check sideways overflow only; every future chapter is also printed and checked. |
+| Lesson format 3 in a browser (2026-12-15) | From a production build, by script, at 1280 px and 390 px in both themes. Chapter 1 used as a student would: wrong answers get the reply written for that mistake, hints come one at a time, "Show the answer" always works, the factor tree reaches its goal only after two different routes, the three parts switch, links between lessons open, and every laboratory was worked (chairs rearranged, the 36-minute meeting stepped out and the guess checked, gears run to the hunting-tooth ending and to the worn-teeth ending, the bit grid read at 23, 24 and 73 columns, a code cracked with the right primes after a wrong try, cycles compared, paper cut, pi truncated, the float error produced): 404 checks, 0 failures. All 43 lessons clicked through in the three-part page (20 answers entered and accepted, 457 opened the paper way) and opened by a reviewer with one click: everything in the lesson files was on the page, no console errors, no sideways scrolling. The page data was mocked with the lesson files; sign-in and the database were not part of this check. |
 | Class 10 lesson content checks | Run by scripts outside `npm test`: every number printed in the 265 exercise questions and 117 worked examples of the textbook text is present in the lesson's copy; lesson answers agree with the textbook's answer key wherever the key prints a number; answers recomputed by program for chapters 1-5, 7-9 and 11-14 (6 and 10 are proofs). |
 | Screens | Dashboard, `/learn`, lesson page, topic page, landing, login, settings, goal pages checked in a browser in the Board and Notebook themes at 1280 px and 390 px, with mocked API data |
 | `/learn` data layer | The first version ran correctly on Rapa's machine against the live database (2026-12-14 18:32, every `/api/learn*` call 200). The snapshot version (`lib/course-snapshot.ts`, speed update) is covered by tests on a fake database and reads only plain columns, but has **not** yet been run against the live database. |
@@ -262,6 +263,24 @@ files can be diffed and reviewed. The 47 older entries stay in `concept_teaching
   - **Chapter 1 now holds:** 30 problems with all three extras (10 + 9 + 11), 20 checked
     answers (7 + 5 + 8, which is every exercise part of the chapter), 13 uses in the world,
     18 connections.
+  - **Laboratories (2026-12-15, second pass, after Rapa raised the standard: "interact with
+    the concept before the explanation", "Beyond the textbook should feel like a
+    laboratory").** Eleven new widget kinds (37 in all): chair_rows, circle_track (2-3
+    runners or moons, with a guess box), gear_pair (painted tooth; hunting tooth), bit_grid
+    (1679 bits that become a picture only at 23 columns), code_breaker (seeded, 4 levels,
+    timed; uses checkPrimes for its replies), pulse_ring (LCM ring), cycle_sim (timeline of
+    two cycles), paper_fold, float_check, pi_digits, semitone_steps (with sound, WebAudio,
+    fails silently). A `figure` can now sit on an exercise question and on an
+    in_the_world card; the player renders it in place; `enrichmentGaps()` requires every
+    real-world card of an enriched lesson to carry an experiment and at least one exercise
+    question to carry a scene. Chapter 1: all 13 cards have laboratories, 4 exercise parts
+    have scenes (chairs; the proof of root 5 watches squares creep toward 5; Sonia and
+    Ravi's track; the gears). Each laboratory follows predict -> interact -> observe ->
+    discover (the lesson's Step by step and the checked exercises are the explain and
+    apply steps). **Decision: the bit-grid message is our own 1679-bit drawing (the number
+    10, a rocket, a factor tree), not the real Arecibo bitmap, so nothing is reproduced
+    and decoding it is still the same discovery.** All computation stays in the browser;
+    no AI call, no network; everything works offline once the page is loaded.
   - **Not done:** the other 13 chapters (589 problems). Figures for the 56 questions that
     point to a textbook figure. Checked answers are not yet sent to the mastery engine.
 - **If the lessons do not show:** the page looks exactly as before the install when the
@@ -293,12 +312,51 @@ files can be diffed and reviewed. The 47 older entries stay in `concept_teaching
   were re-themed only (hard-coded colours replaced by tokens), not redesigned.
   `healthcheck` and `teaching-review` (internal) still have hard-coded colours.
 
+## Per-chapter release gate (mandatory, adopted 2026-12-15)
+
+Decision (Rapa, 2026-12-15, after an independent review of the printed Chapter 1 lesson):
+**no chapter's lessons are served to students until the chapter passes this gate, and no
+further chapters are built until Chapter 1 passes it as the reference implementation.**
+The automated parts already run in `npm test`; the rest is tracked here per chapter.
+
+| Area | Required before a chapter is released | Checked how |
+|---|---|---|
+| Content completeness | Every inventoried NCERT item accounted for (sections, theorems, examples, exercise parts, remarks, activities, notes) | Automated: `tests/unit/lesson-coverage.test.ts` against `inventory.json` |
+| Mathematical accuracy | Every worked example, exercise answer and stated number recalculated by a program that did not write the content | Scripts (answers recomputed; Chapter 1 facts script); matched against the answer key |
+| Conceptual quality | Theorems, proofs, explanations and prerequisite connections read and judged sound | Expert panel or human reviewer; NOT yet possible for lesson files |
+| Interactive learning | Figures and checked answers work, tried as a student at laptop and phone width | Automated browser click-through; real devices still manual |
+| Reasoning-aware mastery | Calculate, explain and apply credited separately; a right answer alone is not mastery | NOT BUILT: mastery engine does not yet receive lesson results |
+| Figures | No unresolved reference to a textbook figure | Count of `needs` entries per chapter |
+| Accessibility | Dyslexia-friendly type option, readable layouts, keyboard use, no sideways scrolling | Partly automated (overflow, focus); dyslexia font still missing |
+| Sources | Every factual claim beyond the textbook carries a basis; made-up settings say so | Automated: `enrichmentGaps()` + tests |
+| Exam relevance | NCERT content, supplementary material and rationalised topics visibly distinguished | Lesson labels + `deleted_rationalised` + D22 |
+| Independent review | Someone other than the content's author audits the chapter | Not done for any chapter |
+| Legal clearance | NCERT permission (or an approved alternative) before any commercial use | Platform-level, open; see the caution under Class 10 |
+
+Release policy:
+- **P0 blockers** (a chapter cannot be served): content completeness, mathematical
+  accuracy, unresolved critical defects; legal clearance before anything is sold.
+- **P1 blockers** (serve only with Rapa's explicit say-so): accessibility, figure
+  coverage, independent review.
+- A passing coverage test proves completeness, never teaching quality. Each chapter
+  therefore carries three separate statuses:
+  1. **Content complete** - inventory and automated checks pass.
+  2. **Learning experience complete** - interactions, checked answers, accessibility
+     and mastery tracking in place.
+  3. **Independently validated** - a reviewer who did not write it approves it.
+
+Standing today (2026-12-15): chapters 1-14 are all *content complete*. Chapter 1 is
+the only chapter with the format 3 learning experience, and it is still short of
+*learning experience complete* (mastery not wired, dyslexia font missing) and of
+*independently validated* (no outside reviewer yet; Chapter 1 has 0 unresolved figure
+references, the other chapters have 56 between them). No chapter passes the gate yet.
+
 ## Immediate next steps (priority order)
 
 0. Class 10 lesson files: (a) Rapa to install `install-learnos-chapter1-thinking.mjs`, try
-   Chapter 1 and say whether the other 13 chapters should get the same treatment (thinking
-   question, link and real-world use on every problem; checked answers; three parts), and
-   to decide how drafts are shown (label or hidden); (b) teach the expert panel to read
+   Chapter 1, and arrange the independent audit of Chapter 1 against the release gate
+   above (share the repo or a `git archive` zip with the outside reviewer); decide how
+   drafts are shown (label or hidden); (b) teach the expert panel to read
    `content/lessons/class-10/*.json` and write the status back into the file, then run it
    on all 43; (c) resolve D22 by migration; (d) gate `/teaching-review` (D21).
 1. Run `node knowledge/scripts/test-all-apis.mjs` - the keys in `.env.local` are 4+ months old.
@@ -324,6 +382,34 @@ files can be diffed and reviewed. The 47 older entries stay in `concept_teaching
 - Science, Social Science, Physics, Chemistry, Biology extraction beyond the two test chapters.
 
 ## Session log
+
+- **2026-12-15 (print pass)** - Rapa brought a second independent review, done from a
+  21-page print of lesson 01-002 with the laboratories. Its mathematics audit agreed on
+  every number; its two P0 layout defects were real and reproduced here with the
+  browser's PDF engine (details under Build health, Printing a lesson). Fixed the
+  bit-grid sizing and added print rules; re-ran all browser scenarios (404/0) and the
+  43-lesson click-through; all three Chapter 1 lessons print clean. The review's other
+  asks were already built (every activity a working experiment with changeable inputs)
+  or already on the gate (mastery dimensions, independent teacher review, NCERT
+  permissions, accessibility audit). Same installer, rebuilt.
+
+- **2026-12-15 (laboratories, Chapter 1)** - Rapa raised the standard: students should
+  interact with the concept before the explanation, Practise needs scenes, Beyond the
+  textbook should feel like a laboratory, and gamification should be playable mathematics,
+  not points. Built the eleven laboratory widgets (list under Interactive lessons), put a
+  figure slot on exercise questions and real-world cards, enforced "every card is an
+  experiment" by test, and drew our own 1679-bit message. Still not built, by scope
+  decision: reasoning-aware mastery (needs the live DB; next delivery after Chapter 1 is
+  approved) and the dyslexia font. Validated: tsc 0, vitest 297/297, `next build`, browser
+  scenarios 404/0 at two widths and both themes, all 43 lessons as student and reviewer,
+  installer re-tested. Delivered as the same single installer, rebuilt.
+
+- **2026-12-15 (release gate)** - Rapa commissioned an independent review of the printed
+  Chapter 1 lesson. Its two chapter-level gap claims were wrong (it saw one lesson of
+  three and had no repo access), but four points were real: reasoning-aware mastery,
+  independent validation before scaling, NCERT permission before commercial use, and
+  figures/accessibility. Adopted its checklist as the mandatory per-chapter release gate
+  above, with three statuses per chapter. No code change; doc only.
 
 - **2026-12-15 (lesson format 3, Chapter 1)** - Rapa printed lesson 01-002 with everything
   opened and asked whether it was interactive enough. Answer: no (counts in the lessons

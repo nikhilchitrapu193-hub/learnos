@@ -34,6 +34,18 @@ export const WIDGET_KINDS = [
   'vectors_2d',
   'root_explorer',
   'factor_tree',
+  // the laboratory widgets (lesson format 3): the student experiments first
+  'chair_rows',
+  'circle_track',
+  'gear_pair',
+  'bit_grid',
+  'code_breaker',
+  'pulse_ring',
+  'cycle_sim',
+  'paper_fold',
+  'float_check',
+  'pi_digits',
+  'semitone_steps',
 ] as const
 
 export type WidgetKind = (typeof WIDGET_KINDS)[number]
@@ -172,6 +184,88 @@ export function factorPairs(n: number): [number, number][] {
   const m = Math.floor(Math.abs(n))
   for (let a = 2; a * a <= m; a++) if (m % a === 0) out.push([a, m / a])
   return out
+}
+
+// ---------------------------------------------------------------------------
+// Laboratory helpers (pure, so the unit tests can check every one)
+// ---------------------------------------------------------------------------
+
+// A small deterministic random generator, so a challenge with the same seed is
+// the same challenge (and the tests can know the answer).
+export function mulberry32(seed: number): () => number {
+  let a = seed >>> 0
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0
+    let t = a
+    t = Math.imul(t ^ (t >>> 15), t | 1)
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61)
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296
+  }
+}
+
+function isPrimeInt(n: number): boolean {
+  if (!Number.isInteger(n) || n < 2) return false
+  for (let p = 2; p * p <= n; p++) if (n % p === 0) return false
+  return true
+}
+
+// The code-breaker challenge: two different primes, sized by level 1 to 4.
+export function pickTwoPrimes(level: number, seed: number): [number, number] {
+  const lo = [2, 10, 100, 1000][clamp(Math.floor(level), 1, 4) - 1]
+  const hi = [9, 99, 999, 9999][clamp(Math.floor(level), 1, 4) - 1]
+  const rng = mulberry32(seed)
+  const draw = () => {
+    for (;;) {
+      const n = lo + Math.floor(rng() * (hi - lo + 1))
+      if (isPrimeInt(n)) return n
+    }
+  }
+  const p = draw()
+  let q = draw()
+  while (q === p) q = draw()
+  return p < q ? [p, q] : [q, p]
+}
+
+// Our own message for the bit-grid laboratory: 1679 = 23 x 73 bits drawn by us
+// (the number 10, a rocket and a factor tree). It is NOT the Arecibo message;
+// only the length and the idea are borrowed.
+export const MESSAGE_LENGTH = 1679
+const MESSAGE_HEX = '000000000000000000387f8070ff01618600c30c018618030c300618600c30c018618030ff01f9fe00000000000000000000000000400001c00007c0001fc0003f80007f0000fe0001fc0003f8000630000c600018c000318000630000fe0001fc0003f80007f0000fe0001fc0003f8000ff8003ff800fff803e0f807c1f000280000a80000a000008000000000020000000000000000000000000000e00001c00003800008800020800380e00701c00e038000088000208001c1c0038380070700000000000004101008202000000000000'
+export function messageBit(i: number): 0 | 1 {
+  if (i < 0 || i >= MESSAGE_LENGTH) return 0
+  const nibble = parseInt(MESSAGE_HEX[i >> 2], 16)
+  return ((nibble >> (3 - (i & 3))) & 1) as 0 | 1
+}
+
+// The years (or ticks) up to span at which two cycles coincide.
+export function coincidences(a: number, b: number, span: number): number[] {
+  const step = lcm(Math.max(1, Math.floor(a)), Math.max(1, Math.floor(b)))
+  const out: number[] = []
+  for (let t = step; t <= span && step > 0; t += step) out.push(t)
+  return out
+}
+
+// pi truncated to a number of decimal places (for the "how many digits does a
+// spacecraft need" laboratory).
+const PI_30 = '3.141592653589793238462643383279'
+export function truncatedPi(digits: number): number {
+  return Number(PI_30.slice(0, 2 + clamp(Math.floor(digits), 1, 15)))
+}
+
+// The error, in metres, of a circumference computed from truncated pi.
+export function circumferenceError(radiusMetres: number, digits: number): number {
+  return 2 * radiusMetres * Math.abs(Math.PI - truncatedPi(digits))
+}
+
+// A length in metres written in a unit a student can picture.
+export function humanLength(metres: number): string {
+  const abs = Math.abs(metres)
+  if (abs >= 1000) return `${round(metres / 1000, 1)} km`
+  if (abs >= 1) return `${round(metres, 2)} m`
+  if (abs >= 0.01) return `${round(metres * 100, 2)} cm`
+  if (abs >= 0.001) return `${round(metres * 1000, 2)} mm`
+  if (abs >= 1e-6) return `${round(metres * 1e6, 2)} micrometres (a hair is about 70)`
+  return `${round(metres * 1e9, 2)} nanometres (an atom is about 0.1)`
 }
 
 export function primeFactors(n: number): number[] {

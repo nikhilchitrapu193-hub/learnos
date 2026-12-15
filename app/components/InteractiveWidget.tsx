@@ -9,7 +9,7 @@
 // One reusable widget serves many concepts. Adding a concept to a widget is a
 // database row, not new code.
 
-import { useState, type ChangeEvent, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useState, type ChangeEvent, type CSSProperties, type ReactNode } from 'react'
 import {
   apSum, apTerm, arcLength, clamp, countRealZeros, distance, evalPoly, formatFactorisation, groupedStats,
   hcf, lcm, PROBABILITY_VARIANTS, round, sectionPoint, sectorArea, segmentArea, SOLID_SHAPES, solidMeasures,
@@ -18,7 +18,9 @@ import {
   FUNCTION_KINDS, mixedNumber, multiplesUpTo, multiplyFractions, nCr, nPr, numericIntegral, numericSlope,
   isPerfectSquare, pascalRow, quadrantOf, rootApproximations, setRegions, simplifyFraction, thirdAngle,
   type AngleKind, type Fraction, type FunctionKind, type InteractiveSpec, type ProbabilityVariant, type SolidShape, factorPairs,
+  circumferenceError, coincidences, humanLength, MESSAGE_LENGTH, messageBit, pickTwoPrimes, truncatedPi,
 } from '@/lib/interactive-spec'
+import { checkPrimes } from '@/lib/answer-check'
 
 // ---------------------------------------------------------------------------
 // Symbols (kept as escapes so this file stays ASCII) and number formatting
@@ -1750,6 +1752,605 @@ function RootExplorer({ spec }: { spec: InteractiveSpec }) {
 // The student chooses every split. The figure keeps each finished route and
 // says so when two routes that began differently end in the same primes.
 // ---------------------------------------------------------------------------
+// ---------------------------------------------------------------------------
+// Laboratory widgets (lesson format 3). The pattern in each one: the student
+// predicts, then moves something, observes, and only then meets the rule.
+// ---------------------------------------------------------------------------
+
+// A labelled whole-number input with - and + buttons (easier on a phone than
+// typing, and the tests can click it).
+function NumBox(p: { label: string; value: number; min: number; max: number; onChange: (v: number) => void }) {
+  const put = (v: number) => p.onChange(clamp(Math.floor(v), p.min, p.max))
+  return (
+    <label style={sx.control}>
+      <span style={sx.label}>{p.label}</span>
+      <button type="button" style={sx.button} aria-label={`${p.label}: one less`} onClick={() => put(p.value - 1)}>{MINUS}</button>
+      <input
+        type="number" min={p.min} max={p.max} value={p.value} style={{ ...sx.number, width: 80 }} aria-label={p.label}
+        onChange={e => { const v = Number(e.target.value); if (Number.isFinite(v)) put(v) }}
+      />
+      <button type="button" style={sx.button} aria-label={`${p.label}: one more`} onClick={() => put(p.value + 1)}>+</button>
+    </label>
+  )
+}
+
+function usePulse(playing: boolean, ms: number, tick: () => void) {
+  useEffect(() => {
+    if (!playing) return
+    const id = setInterval(tick, ms)
+    return () => clearInterval(id)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [playing, ms])
+}
+
+// Chairs in rows: change the row size, watch the leftovers. Divisibility you
+// can see. Also used for the carton-of-12 card.
+function ChairRows({ spec }: { spec: InteractiveSpec }) {
+  const [n, setN] = useState(clamp(Math.floor(init(spec, 'n', 140)), 4, 400))
+  const [per, setPer] = useState(clamp(Math.floor(init(spec, 'per', 6)), 1, 400))
+  const [divisors, setDivisors] = useState(false)
+  const cols = clamp(per, 1, n)
+  const rows = Math.ceil(n / cols)
+  const full = Math.floor(n / cols)
+  const left = n % cols
+  const cs = Math.min(22, 650 / cols, 300 / rows)
+  const r = cs * 0.32
+  const width = cols * cs + 20
+  const height = rows * cs + 20
+  const works = factorPairs(n).flatMap(([x, y]) => (x === y ? [x] : [x, y])).sort((u, v) => u - v)
+  return (
+    <div>
+      <div style={sx.controls}>
+        <NumBox label="Chairs" value={n} min={4} max={400} onChange={v => { setN(v); setPer(clamp(per, 1, v)) }} />
+        <NumBox label="In each row" value={per} min={1} max={400} onChange={setPer} />
+      </div>
+      <svg viewBox={`0 0 ${width} ${height}`} style={{ ...sx.svg, maxWidth: width * 1.4 }} role="img" aria-label={`${n} chairs in rows of ${cols}`}>
+        {Array.from({ length: n }, (_, i) => {
+          const x = 10 + (i % cols) * cs + cs / 2
+          const y = 10 + Math.floor(i / cols) * cs + cs / 2
+          const spare = i >= full * cols
+          return <circle key={i} cx={x} cy={y} r={r} fill={spare ? 'none' : C.point} stroke={spare ? C.warn : 'none'} strokeWidth={1.5} />
+        })}
+      </svg>
+      <p style={sx.note} role="status">
+        {left === 0
+          ? `${cols} ${TIMES} ${full} = ${n} exactly. Every row is full: ${cols} divides ${n}.`
+          : `${full} full ${full === 1 ? 'row' : 'rows'} of ${cols}, and ${left} ${left === 1 ? 'chair' : 'chairs'} left over (the hollow ones): ${cols} does not divide ${n}.`}
+      </p>
+      <button type="button" style={{ ...sx.button, marginTop: 10 }} onClick={() => setDivisors(!divisors)}>
+        {divisors ? 'Hide the answer' : 'I have tried a few. Show every row size that works'}
+      </button>
+      {divisors && (
+        <p style={sx.note}>
+          {works.length === 0 ? `None between 2 and ${n - 1}: ${n} is prime.` : `Between 2 and ${n - 1}: ${works.join(', ')}. Each one is built only from the primes inside ${n} (${formatFactorisation(n, ` ${TIMES} `, true)}).`}
+        </p>
+      )}
+    </div>
+  )
+}
+
+// Runners on a circular track (or moons around a planet). When are they all
+// back at the start together? The LCM, seen happening.
+function CircleTrack({ spec }: { spec: InteractiveSpec }) {
+  const [a, setA] = useState(clamp(Math.floor(init(spec, 'a', 18)), 1, 99))
+  const [b, setB] = useState(clamp(Math.floor(init(spec, 'b', 12)), 1, 99))
+  const [c, setC] = useState(clamp(Math.floor(init(spec, 'c', 0)), 0, 99))
+  const [t, setT] = useState(0)
+  const [playing, setPlaying] = useState(false)
+  const [guess, setGuess] = useState('')
+  const moons = spec.variant === 'moons'
+  const unit = moons ? 'days' : 'minutes'
+  const periods = [a, b, ...(c > 0 ? [c] : [])]
+  const together = t > 0 && periods.every(period => t % period === 0)
+  useEffect(() => { if (together) setPlaying(false) }, [together])
+  usePulse(playing, 220, () => setT(v => Math.min(v + 1, 9999)))
+  const reset = () => { setT(0); setPlaying(false) }
+  const guessed = Number(guess.trim())
+  const cx = 170
+  const cy = 150
+  const radii = [120, 92, 64]
+  const colors = [C.line, C.point, C.line2]
+  return (
+    <div>
+      <div style={sx.controls}>
+        <NumBox label={moons ? 'Moon 1 (days)' : 'Runner 1 (min/round)'} value={a} min={1} max={99} onChange={v => { setA(v); reset() }} />
+        <NumBox label={moons ? 'Moon 2 (days)' : 'Runner 2 (min/round)'} value={b} min={1} max={99} onChange={v => { setB(v); reset() }} />
+        <NumBox label={moons ? 'Moon 3 (0 = none)' : 'Runner 3 (0 = none)'} value={c} min={0} max={99} onChange={v => { setC(v); reset() }} />
+      </div>
+      <label style={{ ...sx.control, marginBottom: 12 }}>
+        <span style={sx.label}>Your guess first</span>
+        <input
+          type="text" inputMode="numeric" placeholder={`together after ... ${unit}`} value={guess} style={{ ...sx.number, width: 180 }}
+          aria-label={`Your guess: together after how many ${unit}`} onChange={e => setGuess(e.target.value)}
+        />
+      </label>
+      <svg viewBox="0 0 340 300" style={{ ...sx.svg, maxWidth: 420 }} role="img" aria-label="Circular track with the runners">
+        {periods.map((_, i) => <circle key={i} cx={cx} cy={cy} r={radii[i]} fill="none" stroke={C.grid} />)}
+        <line x1={cx} y1={cy - radii[0] - 8} x2={cx} y2={cy - radii[periods.length - 1] + 8} stroke={C.axis} strokeDasharray="3 3" />
+        <text x={cx} y={16} textAnchor="middle" fill={C.axis} fontSize="12">start</text>
+        {periods.map((period, i) => {
+          const ang = -Math.PI / 2 + (2 * Math.PI * (t % period)) / period
+          return <circle key={'d' + i} cx={cx + radii[i] * Math.cos(ang)} cy={cy + radii[i] * Math.sin(ang)} r={9} fill={colors[i]} />
+        })}
+        <text x={cx} y={cy + 5} textAnchor="middle" fill={C.text} fontSize="16" fontWeight="600">{`${t} ${unit}`}</text>
+      </svg>
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 12 }}>
+        <button type="button" style={sx.button} onClick={() => setT(v => Math.min(v + 1, 9999))}>{moons ? 'Step 1 day' : 'Step 1 minute'}</button>
+        <button type="button" style={sx.button} onClick={() => setPlaying(!playing)}>{playing ? 'Pause' : 'Play'}</button>
+        <button type="button" style={sx.button} onClick={reset}>Back to the start</button>
+      </div>
+      <p style={sx.note} role="status">
+        {together
+          ? `All together at the start after ${t} ${unit}.` +
+            (guess.trim() !== '' && Number.isFinite(guessed)
+              ? guessed === t ? ' Your guess was right.' : ` Your guess was ${guessed}: ${guessed < t ? 'at that moment they were not all there' : 'they had already met earlier'}. How is ${t} built from ${periods.join(' and ')}?`
+              : ` How is ${t} built from ${periods.join(' and ')}?`)
+          : t === 0
+            ? 'Make a guess, then press Play and watch.'
+            : periods.map((period, i) => `${moons ? 'moon' : 'runner'} ${i + 1}: ${t % period === 0 ? 'at the start' : 'on the way'}`).join('; ') + '.'}
+      </p>
+    </div>
+  )
+}
+
+// Two meshing gears with one painted tooth. Which teeth does it ever touch?
+// The HCF decides, and worn machines know it.
+function GearPair({ spec }: { spec: InteractiveSpec }) {
+  const [a, setA] = useState(clamp(Math.floor(init(spec, 'a', 12)), 4, 40))
+  const [b, setB] = useState(clamp(Math.floor(init(spec, 'b', 18)), 4, 40))
+  const [s, setS] = useState(0)
+  const [playing, setPlaying] = useState(false)
+  const h = hcf(a, b)
+  const reachable = b / h
+  const met = new Set<number>()
+  for (let k = 0; k * a <= s; k++) met.add((k * a) % b)
+  const done = met.size === reachable && s > 0
+  useEffect(() => { if (done) setPlaying(false) }, [done])
+  usePulse(playing, 160, () => setS(v => Math.min(v + 1, 4000)))
+  const reset = (na: number, nb: number) => { setA(na); setB(nb); setS(0); setPlaying(false) }
+  const ra = 26 + a * 2.1
+  const rb = 26 + b * 2.1
+  const ax = 20 + ra
+  const bx = ax + ra + rb + 14
+  const cy = 8 + Math.max(ra, rb)
+  const height = cy * 2 + 16
+  const angA = -Math.PI / 2 - (2 * Math.PI * s) / a
+  const angB = Math.PI / 2 + (2 * Math.PI * s) / b
+  const teeth = (gcx: number, r: number, count: number, angle: number, color: (i: number) => string, painted: boolean) =>
+    Array.from({ length: count }, (_, i) => {
+      const ang = angle + (2 * Math.PI * i) / count
+      return (
+        <line
+          key={i} x1={gcx + (r - 9) * Math.cos(ang)} y1={cy + (r - 9) * Math.sin(ang)}
+          x2={gcx + r * Math.cos(ang)} y2={cy + r * Math.sin(ang)}
+          stroke={color(i)} strokeWidth={painted && i === 0 ? 5 : 3}
+        />
+      )
+    })
+  return (
+    <div>
+      <div style={sx.controls}>
+        <NumBox label="Small gear teeth" value={a} min={4} max={40} onChange={v => reset(v, b)} />
+        <NumBox label="Large gear teeth" value={b} min={4} max={40} onChange={v => reset(a, v)} />
+      </div>
+      <svg viewBox={`0 0 ${bx + rb + 16} ${height}`} style={{ ...sx.svg, maxWidth: 560 }} role="img" aria-label="Two meshing gears">
+        <circle cx={ax} cy={cy} r={ra - 5} fill="none" stroke={C.grid} />
+        <circle cx={bx} cy={cy} r={rb - 5} fill="none" stroke={C.grid} />
+        {teeth(ax, ra, a, angA, i => (i === 0 ? C.warn : C.axis), true)}
+        {teeth(bx, rb, b, angB, i => (met.has(((i % b) + b) % b) ? C.point : C.axis), false)}
+        <text x={ax} y={cy + 4} textAnchor="middle" fill={C.text} fontSize="13">{a}</text>
+        <text x={bx} y={cy + 4} textAnchor="middle" fill={C.text} fontSize="13">{b}</text>
+      </svg>
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 12 }}>
+        <button type="button" style={sx.button} onClick={() => setS(v => Math.min(v + 1, 4000))}>Advance one tooth</button>
+        <button type="button" style={sx.button} onClick={() => setS(v => Math.min(v + a, 4000))}>One full turn of the small gear</button>
+        <button type="button" style={sx.button} onClick={() => setPlaying(!playing)}>{playing ? 'Pause' : 'Play'}</button>
+        <button type="button" style={sx.button} onClick={() => { setS(0); setPlaying(false) }}>Reset</button>
+      </div>
+      <div style={sx.stats}>
+        <Stat label="Teeth passed" value={String(s)} />
+        <Stat label="Large-gear teeth met by the painted tooth" value={`${met.size} of ${b}`} />
+      </div>
+      <p style={sx.note} role="status">
+        {done
+          ? h === 1
+            ? `Every one of the ${b} teeth has been met: ${a} and ${b} share no factor (HCF 1), so the wear is spread over all of them. Gear designers call this a hunting tooth.`
+            : `It will never meet more than ${reachable} of the ${b} teeth, however long it runs: HCF(${a}, ${b}) = ${h}, so the painted tooth returns to the same ${reachable} slots. Those few teeth take all the wear.`
+          : 'The red tooth is painted. Green marks the large-gear teeth it has touched so far. Keep going: how many will it ever reach?'}
+      </p>
+    </div>
+  )
+}
+
+// 1679 bits, one width control: the only tidy rectangle that shows the picture
+// is 23 across, because 1679 = 23 x 73 and both are prime.
+function BitGrid({ spec }: { spec: InteractiveSpec }) {
+  const [cols, setCols] = useState(clamp(Math.floor(init(spec, 'cols', 10)), 4, 80))
+  const rows = Math.ceil(MESSAGE_LENGTH / cols)
+  const exact = MESSAGE_LENGTH % cols === 0
+  const cs = Math.min(12, 650 / cols, 560 / rows)
+  const width = cols * cs + 12
+  const height = rows * cs + 12
+  const cells: ReactNode[] = []
+  for (let i = 0; i < MESSAGE_LENGTH; i++) {
+    if (messageBit(i) === 0) continue
+    cells.push(<rect key={i} x={6 + (i % cols) * cs} y={6 + Math.floor(i / cols) * cs} width={Math.max(cs - 0.6, 0.8)} height={Math.max(cs - 0.6, 0.8)} fill={cols === 23 ? C.point : C.line} />)
+  }
+  return (
+    <div>
+      <div style={sx.controls}>
+        <NumBox label="Columns" value={cols} min={4} max={80} onChange={setCols} />
+        <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+          <button type="button" style={sx.button} onClick={() => setCols(23)}>Try 23</button>
+          <button type="button" style={sx.button} onClick={() => setCols(73)}>Try 73</button>
+        </div>
+      </div>
+      <svg viewBox={`0 0 ${width} ${height}`} style={{ ...sx.svg, width, maxWidth: '100%' }} role="img" aria-label={`The 1679 bits arranged in ${cols} columns`}>
+        {cells}
+        {!exact && <rect x={6 + (MESSAGE_LENGTH % cols) * cs} y={6 + (rows - 1) * cs} width={(cols - (MESSAGE_LENGTH % cols)) * cs} height={cs} fill="none" stroke={C.warn} strokeDasharray="3 2" />}
+      </svg>
+      <p style={sx.note} role="status">
+        {cols === 23
+          ? `A picture. 1679 = 23 ${TIMES} 73, both prime, so a receiver who factorises the length knows there are only two tidy rectangles to try, and this one speaks: the number 10, a rocket, and a factor tree.`
+          : exact
+            ? 'A tidy rectangle too, since 73 also divides 1679. But the picture is scrambled: the bits were written 23 to a row, so only that width lines them up.'
+            : `${cols} does not divide 1679: the last row is short (dashed box), so this width cannot be the intended shape. Which widths fit exactly?`}
+      </p>
+    </div>
+  )
+}
+
+// Multiplying two primes is instant; undoing it is a hunt. The student feels
+// the one-way street that public-key codes are built on.
+function CodeBreaker({ spec }: { spec: InteractiveSpec }) {
+  const [level, setLevel] = useState(clamp(Math.floor(init(spec, 'level', 1)), 1, 4))
+  const [round, setRound] = useState(0)
+  const [typed, setTyped] = useState('')
+  const [say, setSay] = useState('')
+  const [state, setState] = useState<'open' | 'solved' | 'shown'>('open')
+  const [elapsed, setElapsed] = useState(0)
+  const seed = Math.floor(init(spec, 'seed', 1)) + round * 101 + level * 17
+  const [pp, qq] = pickTwoPrimes(level, seed)
+  const n = pp * qq
+  usePulse(state === 'open', 1000, () => setElapsed(v => v + 1))
+  const fresh = (nextLevel: number, nextRound: number) => {
+    setLevel(nextLevel); setRound(nextRound); setTyped(''); setSay(''); setState('open'); setElapsed(0)
+  }
+  const check = () => {
+    if (state !== 'open') return
+    const result = checkPrimes(n, typed)
+    if (result.ok) { setState('solved'); setSay(`Cracked in ${elapsed} ${elapsed === 1 ? 'second' : 'seconds'}: ${n} = ${pp} ${TIMES} ${qq}.`) }
+    else setSay(result.say)
+  }
+  return (
+    <div>
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+        {['1-digit primes', '2-digit primes', '3-digit primes', '4-digit primes'].map((name, i) => (
+          <button key={i} type="button" style={{ ...sx.button, borderColor: level === i + 1 ? C.line : 'var(--border)' }} aria-pressed={level === i + 1} onClick={() => fresh(i + 1, round)}>
+            {name}
+          </button>
+        ))}
+        <button type="button" style={sx.button} onClick={() => fresh(level, round + 1)}>New challenge</button>
+      </div>
+      <div style={sx.stats}>
+        <Stat label="The machine multiplied two secret primes in under a millisecond. Their product:" value={String(n)} />
+        <Stat label="Your time so far" value={`${elapsed} s`} />
+      </div>
+      {state === 'open' && (
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center', marginTop: 12 }}>
+          <input
+            type="text" autoComplete="off" placeholder="the two primes, e.g. 7 x 11" value={typed} style={{ ...sx.number, width: 220 }}
+            aria-label="The two primes" onChange={e => { setTyped(e.target.value); setSay('') }} onKeyDown={e => { if (e.key === 'Enter') check() }}
+          />
+          <button type="button" style={sx.button} onClick={check}>Check</button>
+          <button type="button" style={sx.button} onClick={() => { setState('shown'); setSay(`${n} = ${pp} ${TIMES} ${qq}. Multiplying them back takes the machine no time at all: that one-way difficulty is the whole trick.`) }}>
+            I give up: show the primes
+          </button>
+        </div>
+      )}
+      {say !== '' && <p style={{ ...sx.note, color: state === 'solved' ? C.point : C.text }} role="status">{say}</p>}
+      <p style={sx.note}>
+        Take the levels in order. Around 3- and 4-digit primes, trying divisors stops being fun; real codes use primes with hundreds of digits, and that hunt is what protects the message. (RSA is one such method; modern systems also rest on other mathematics, so factoring is not the only lock in use.)
+      </p>
+    </div>
+  )
+}
+
+// Two repeating pulses on one ring of LCM(a, b) positions: a rhythm, or a loom.
+function PulseRing({ spec }: { spec: InteractiveSpec }) {
+  const [a, setA] = useState(clamp(Math.floor(init(spec, 'a', 3)), 2, 12))
+  const [b, setB] = useState(clamp(Math.floor(init(spec, 'b', 4)), 2, 12))
+  const [t, setT] = useState(0)
+  const [playing, setPlaying] = useState(false)
+  const n = lcm(a, b)
+  usePulse(playing, 300, () => setT(v => v + 1))
+  const pos = t % n
+  const cx = 150
+  const cy = 140
+  const rr = 108
+  return (
+    <div>
+      <div style={sx.controls}>
+        <NumBox label="First: every ... pulses" value={a} min={2} max={12} onChange={v => { setA(v); setT(0); setPlaying(false) }} />
+        <NumBox label="Second: every ... pulses" value={b} min={2} max={12} onChange={v => { setB(v); setT(0); setPlaying(false) }} />
+      </div>
+      {n > 48 ? (
+        <p style={sx.note}>These two numbers need a ring of {n} positions, too many to see. Pick smaller ones.</p>
+      ) : (
+        <>
+          <svg viewBox="0 0 300 280" style={{ ...sx.svg, maxWidth: 380 }} role="img" aria-label={`A ring of ${n} pulses`}>
+            {Array.from({ length: n }, (_, i) => {
+              const ang = -Math.PI / 2 + (2 * Math.PI * i) / n
+              const x = cx + rr * Math.cos(ang)
+              const y = cy + rr * Math.sin(ang)
+              const hitA = i % a === 0
+              const hitB = i % b === 0
+              return (
+                <g key={i}>
+                  {hitA && hitB && <circle cx={x} cy={y} r={13} fill="none" stroke={C.warn} strokeWidth={2} />}
+                  <circle cx={x} cy={y} r={hitA || hitB ? 8 : 3.5} fill={hitA && hitB ? C.line : hitA ? C.point : hitB ? C.line2 : C.grid} />
+                  {i === pos && <circle cx={x} cy={y} r={17} fill="none" stroke={C.text} strokeDasharray="2 3" />}
+                </g>
+              )
+            })}
+            <text x={cx} y={cy + 5} textAnchor="middle" fill={C.text} fontSize="15" fontWeight="600">{`pulse ${pos}`}</text>
+          </svg>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 12 }}>
+            <button type="button" style={sx.button} onClick={() => setT(v => v + 1)}>Step</button>
+            <button type="button" style={sx.button} onClick={() => setPlaying(!playing)}>{playing ? 'Pause' : 'Play'}</button>
+            <button type="button" style={sx.button} onClick={() => { setT(0); setPlaying(false) }}>Reset</button>
+          </div>
+          <p style={sx.note} role="status">
+            {pos === 0 && t > 0
+              ? `Both land together again: after exactly ${n} pulses, the LCM of ${a} and ${b}. The whole pattern starts over.`
+              : `Green hits every ${a} pulses, amber every ${b}. They land together (red ring) only at pulse 0 and every ${n} after it.`}
+          </p>
+        </>
+      )}
+    </div>
+  )
+}
+
+// Two cycles on a timeline of years: when do they coincide? Cicadas dodging
+// shorter cycles, or two cipher wheels returning to their start together.
+function CycleSim({ spec }: { spec: InteractiveSpec }) {
+  const [a, setA] = useState(clamp(Math.floor(init(spec, 'a', 13)), 2, 40))
+  const [b, setB] = useState(clamp(Math.floor(init(spec, 'b', 4)), 2, 40))
+  const span = clamp(Math.floor(init(spec, 'span', 100)), 20, 1300)
+  const unit = spec.variant === 'letters' ? 'letters' : 'years'
+  const step = lcm(a, b)
+  const hits = coincidences(a, b, span)
+  const x = (t: number) => 14 + (t / span) * 652
+  const ticks = (every: number) => {
+    const out: number[] = []
+    for (let t = every; t <= span; t += every) out.push(t)
+    return out
+  }
+  return (
+    <div>
+      <div style={sx.controls}>
+        <NumBox label={`First cycle (${unit})`} value={a} min={2} max={40} onChange={setA} />
+        <NumBox label={`Second cycle (${unit})`} value={b} min={2} max={40} onChange={setB} />
+      </div>
+      <svg viewBox="0 0 680 150" style={sx.svg} role="img" aria-label={`Two cycles over ${span} ${unit}`}>
+        <line x1={14} y1={45} x2={666} y2={45} stroke={C.grid} />
+        <line x1={14} y1={95} x2={666} y2={95} stroke={C.grid} />
+        {ticks(a).map(t => <line key={'a' + t} x1={x(t)} y1={32} x2={x(t)} y2={58} stroke={C.point} strokeWidth={2} />)}
+        {ticks(b).map(t => <line key={'b' + t} x1={x(t)} y1={82} x2={x(t)} y2={108} stroke={C.line2} strokeWidth={2} />)}
+        {hits.map(t => <line key={'c' + t} x1={x(t)} y1={20} x2={x(t)} y2={126} stroke={C.warn} strokeWidth={2.5} />)}
+        <text x={16} y={16} fill={C.text} fontSize="12">{`every ${a} ${unit} (upper) | every ${b} ${unit} (lower) | both at once (tall red) | window: ${span} ${unit}`}</text>
+        <text x={16} y={144} fill={C.axis} fontSize="12">0</text>
+        <text x={620} y={144} fill={C.axis} fontSize="12">{String(span)}</text>
+      </svg>
+      <div style={sx.stats}>
+        <Stat label="They coincide every" value={`${step} ${unit} (the LCM)`} />
+        <Stat label={`Times both happen within ${span} ${unit}`} value={String(hits.length)} />
+      </div>
+      <p style={sx.note} role="status">
+        {step > span
+          ? `Never inside this window: the first coincidence would be at ${step}. Sharing no factor pushes it far away.`
+          : hcf(a, b) === 1
+            ? `${a} and ${b} share no factor, so the gap is as long as it can be: ${a} ${TIMES} ${b} = ${step} ${unit}.`
+            : `${a} and ${b} share the factor ${hcf(a, b)}, which pulls the coincidences closer: every ${step} ${unit} instead of every ${a * b}.`}
+      </p>
+    </div>
+  )
+}
+
+// Cut a sheet in half again and again. Only one shape survives halving, and
+// its side ratio is the square root of 2.
+function PaperFold({ spec }: { spec: InteractiveSpec }) {
+  const [shape, setShape] = useState<'root2' | 'classic'>(init(spec, 'classic', 0) === 1 ? 'classic' : 'root2')
+  const [cuts, setCuts] = useState(0)
+  const ratio0 = shape === 'root2' ? Math.SQRT2 : 1.5
+  const rects: { w: number; h: number; ratio: number }[] = []
+  let long = 252
+  let short = 252 / ratio0
+  for (let i = 0; i <= Math.min(cuts, 4); i++) {
+    rects.push({ w: long, h: short, ratio: long / short })
+    const nextLong = short
+    const nextShort = long / 2
+    long = Math.max(nextLong, nextShort)
+    short = Math.min(nextLong, nextShort)
+  }
+  let atX = 12
+  return (
+    <div>
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+        <button type="button" style={{ ...sx.button, borderColor: shape === 'root2' ? C.line : 'var(--border)' }} aria-pressed={shape === 'root2'} onClick={() => { setShape('root2'); setCuts(0) }}>
+          A-series sheet (sides 1 : 1.414)
+        </button>
+        <button type="button" style={{ ...sx.button, borderColor: shape === 'classic' ? C.line : 'var(--border)' }} aria-pressed={shape === 'classic'} onClick={() => { setShape('classic'); setCuts(0) }}>
+          Ordinary sheet (sides 1 : 1.5)
+        </button>
+        <button type="button" style={sx.button} onClick={() => setCuts(v => Math.min(v + 1, 4))}>Cut the long side in half</button>
+        <button type="button" style={sx.button} onClick={() => setCuts(0)}>Start again</button>
+      </div>
+      <svg viewBox="0 0 680 205" style={{ ...sx.svg, marginTop: 12 }} role="img" aria-label="The sheet and its successive halves">
+        {rects.map((r, i) => {
+          const g = (
+            <g key={i}>
+              <rect x={atX} y={178 - r.h} width={r.w} height={r.h} fill="none" stroke={i === rects.length - 1 ? C.line : C.axis} strokeWidth={i === rects.length - 1 ? 2 : 1} />
+              <text x={atX + r.w / 2} y={196} textAnchor="middle" fill={C.text} fontSize="12">{`1 : ${fmt(r.ratio, 3)}`}</text>
+            </g>
+          )
+          atX += r.w + 14
+          return g
+        })}
+      </svg>
+      <p style={sx.note} role="status">
+        {cuts === 0
+          ? 'Predict first: after one cut across the long side, will the half have the same shape as the sheet? Then cut, and watch the ratio under each piece.'
+          : shape === 'root2'
+            ? `Every half keeps the ratio 1 : 1.414. That works only because 1.414... squared is 2: the ratio is the square root of 2, and since no fraction equals it, A4 is printed as 210 ${TIMES} 297 mm, a rounding. A4 halves into A5 with nothing wasted.`
+            : 'The shape keeps flipping between 1 : 1.5 and 1 : 1.333. A sheet like this cannot be halved into its own shape, so cut-down sizes waste paper.'}
+      </p>
+    </div>
+  )
+}
+
+// The computer's own arithmetic: doubles cannot hold the square root of 2, and
+// the student sees the error with their own eyes.
+function FloatCheck(_props: { spec: InteractiveSpec }) {
+  const ROOT = String.fromCharCode(0x221a)
+  const tasks = [
+    { label: `${ROOT}2 ${TIMES} ${ROOT}2`, ideal: '2', run: () => Math.sqrt(2) * Math.sqrt(2) },
+    { label: '0.1 + 0.2', ideal: '0.3', run: () => 0.1 + 0.2 },
+    { label: '0.1 + 0.7', ideal: '0.8', run: () => 0.1 + 0.7 },
+    { label: `1.1 ${TIMES} 1.1`, ideal: '1.21', run: () => 1.1 * 1.1 },
+  ]
+  const [picked, setPicked] = useState(-1)
+  const [expect, setExpect] = useState('')
+  const [ran, setRan] = useState(false)
+  const current = picked >= 0 ? tasks[picked] : null
+  return (
+    <div>
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+        {tasks.map((task, i) => (
+          <button key={i} type="button" style={{ ...sx.button, borderColor: picked === i ? C.line : 'var(--border)' }} aria-pressed={picked === i} onClick={() => { setPicked(i); setRan(false) }}>
+            {task.label}
+          </button>
+        ))}
+      </div>
+      {current ? (
+        <>
+          <label style={{ ...sx.control, marginTop: 12, flexWrap: 'wrap' }}>
+            <span style={sx.label}>Your prediction</span>
+            <input type="text" autoComplete="off" placeholder="what should it equal?" value={expect} style={{ ...sx.number, width: 160 }} aria-label="Your prediction" onChange={e => setExpect(e.target.value)} />
+            <button type="button" style={sx.button} onClick={() => setRan(true)}>Make the computer do it</button>
+          </label>
+          {ran && (
+            <>
+              <div style={sx.stats}>
+                <Stat label="Exact answer" value={current.ideal} />
+                <Stat label="What this computer stored" value={String(current.run())} />
+              </div>
+              <p style={sx.note} role="status">
+                {String(current.run()) === current.ideal
+                  ? 'This one happens to come out exact. Try the others.'
+                  : `Not quite ${current.ideal}. A computer keeps about 16 correct figures of a number and no more, so anything it cannot write exactly in binary, such as 0.1 or ${ROOT}2, is stored very slightly wrong, and the error peeps out in the last figures. People who write software for banks and aircraft plan for exactly this.`}
+              </p>
+            </>
+          )}
+        </>
+      ) : (
+        <p style={sx.note}>Pick a calculation, write down what it should equal, then let the computer try.</p>
+      )}
+    </div>
+  )
+}
+
+// How many decimal places of pi does a job really need? Fewer than most
+// people guess, even for a spacecraft.
+function PiDigits({ spec }: { spec: InteractiveSpec }) {
+  const objects = [
+    { label: 'Bicycle wheel (radius 0.35 m)', r: 0.35 },
+    { label: 'The Earth (radius 6371 km)', r: 6371000 },
+    { label: 'Earth to Sun (150 million km)', r: 1.496e11 },
+    { label: 'Most distant spacecraft (24 billion km)', r: 2.4e13 },
+  ]
+  const [which, setWhich] = useState(clamp(Math.floor(init(spec, 'object', 0)), 0, 3))
+  const [digits, setDigits] = useState(clamp(Math.floor(init(spec, 'digits', 2)), 1, 15))
+  const err = circumferenceError(objects[which].r, digits)
+  return (
+    <div>
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+        {objects.map((o, i) => (
+          <button key={i} type="button" style={{ ...sx.button, borderColor: which === i ? C.line : 'var(--border)' }} aria-pressed={which === i} onClick={() => setWhich(i)}>
+            {o.label}
+          </button>
+        ))}
+      </div>
+      <div style={{ marginTop: 12 }}>
+        <NumBox label={`Decimal places of ${PI}`} value={digits} min={1} max={15} onChange={setDigits} />
+      </div>
+      <div style={sx.stats}>
+        <Stat label={`${PI} cut off after ${digits} ${digits === 1 ? 'place' : 'places'}`} value={String(truncatedPi(digits))} />
+        <Stat label="Error in the circle's length" value={err < 1e-9 ? 'under 1 nanometre' : humanLength(err)} />
+      </div>
+      <p style={sx.note} role="status">
+        {PI} is irrational, so no number of places is ever exact. Find the fewest places that put the error under 1 cm for each object. Engineering is not chasing the endless digits; it is knowing how many are enough.
+      </p>
+    </div>
+  )
+}
+
+// Twelve equal steps to the octave: each is the twelfth root of 2, and seven
+// of them land achingly close to the pure 3 : 2.
+function SemitoneSteps({ spec }: { spec: InteractiveSpec }) {
+  const [k, setK] = useState(clamp(Math.floor(init(spec, 'k', 0)), 0, 12))
+  const ratio = Math.pow(2, k / 12)
+  const x = (v: number) => 20 + (v - 1) * 640
+  const play = () => {
+    try {
+      const ctx = new AudioContext()
+      const tone = (freq: number, at: number, sec: number) => {
+        const osc = ctx.createOscillator()
+        const gain = ctx.createGain()
+        osc.frequency.value = freq
+        gain.gain.setValueAtTime(0.0001, ctx.currentTime + at)
+        gain.gain.exponentialRampToValueAtTime(0.12, ctx.currentTime + at + 0.03)
+        gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + at + sec)
+        osc.connect(gain)
+        gain.connect(ctx.destination)
+        osc.start(ctx.currentTime + at)
+        osc.stop(ctx.currentTime + at + sec + 0.05)
+      }
+      tone(220, 0, 0.45)
+      tone(220 * ratio, 0.5, 0.45)
+      tone(220, 1.05, 0.8)
+      tone(220 * ratio, 1.05, 0.8)
+      setTimeout(() => { ctx.close().catch(() => undefined) }, 2300)
+    } catch { /* no sound on this device; the picture still tells the story */ }
+  }
+  return (
+    <div>
+      <NumBox label="Steps up (of 12)" value={k} min={0} max={12} onChange={setK} />
+      <svg viewBox="0 0 680 110" style={{ ...sx.svg, marginTop: 12 }} role="img" aria-label="Frequency ratio of the chosen step">
+        <line x1={20} y1={62} x2={660} y2={62} stroke={C.grid} />
+        {Array.from({ length: 13 }, (_, i) => {
+          const v = Math.pow(2, i / 12)
+          return <line key={i} x1={x(v)} y1={56} x2={x(v)} y2={68} stroke={C.axis} />
+        })}
+        <line x1={x(1.5)} y1={30} x2={x(1.5)} y2={86} stroke={C.line2} strokeWidth={2} />
+        <text x={x(1.5)} y={22} textAnchor="middle" fill={C.line2} fontSize="12">pure 3 : 2 = 1.5</text>
+        <circle cx={x(ratio)} cy={62} r={8} fill={C.line} />
+        <text x={x(ratio)} y={100} textAnchor="middle" fill={C.text} fontSize="13" fontWeight="600">{fmt(ratio, 5)}</text>
+        <text x={24} y={100} fill={C.axis} fontSize="12">1 (start)</text>
+        <text x={620} y={100} fill={C.axis} fontSize="12">2 (octave)</text>
+      </svg>
+      <p style={sx.note} role="status">
+        {k === 7
+          ? 'Seven steps give 1.49831, and the pure ratio is 1.5. The miss is about 0.0017, too small for most ears, and it is the price of making all twelve steps equal: the step is the twelfth root of 2, an irrational number.'
+          : k === 12
+            ? 'Twelve steps double the pitch exactly: one octave. Every single step multiplies by the twelfth root of 2.'
+            : 'Each step multiplies the pitch by the same irrational factor, about 1.0595. Move to 7 steps and compare with the pure 3 : 2.'}
+      </p>
+      <button type="button" style={{ ...sx.button, marginTop: 10 }} onClick={play}>Hear it (your note, then both together)</button>
+    </div>
+  )
+}
+
 function FactorTree({ spec }: { spec: InteractiveSpec }) {
   const start = Math.min(99999, Math.max(4, Math.floor(init(spec, 'n', 360))))
   const [n, setN] = useState(start)
@@ -1845,6 +2446,17 @@ export default function InteractiveWidget({ spec }: { spec: InteractiveSpec }) {
     case 'linear_pair': return <LinearPair spec={spec} />
     case 'prime_factors': return <PrimeFactors spec={spec} />
     case 'factor_tree': return <FactorTree spec={spec} />
+    case 'chair_rows': return <ChairRows spec={spec} />
+    case 'circle_track': return <CircleTrack spec={spec} />
+    case 'gear_pair': return <GearPair spec={spec} />
+    case 'bit_grid': return <BitGrid spec={spec} />
+    case 'code_breaker': return <CodeBreaker spec={spec} />
+    case 'pulse_ring': return <PulseRing spec={spec} />
+    case 'cycle_sim': return <CycleSim spec={spec} />
+    case 'paper_fold': return <PaperFold spec={spec} />
+    case 'float_check': return <FloatCheck spec={spec} />
+    case 'pi_digits': return <PiDigits spec={spec} />
+    case 'semitone_steps': return <SemitoneSteps spec={spec} />
     case 'ap_sequence': return <ApSequence spec={spec} />
     case 'similar_triangles': return <SimilarTriangles spec={spec} />
     case 'bpt': return <Bpt spec={spec} />

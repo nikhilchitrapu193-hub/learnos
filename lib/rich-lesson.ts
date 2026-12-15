@@ -30,6 +30,8 @@
 //   in_the_world    where the idea is used: defence, space, manufacturing ...
 // and every worked example and exercise question can carry:
 //   use             a real-world setting for that very problem
+//   figure          (exercise questions and in_the_world cards) a laboratory:
+//                   a scene or experiment the student works before explaining
 //   think           a question that pushes one step further, with a thought
 //   link            the earlier or later lesson this problem connects to
 //   check, hints    (exercise questions) what a typed answer is compared with,
@@ -55,7 +57,8 @@ export type RichUse = { field: string; text: string; basis?: string }
 export type RichThink = { q: string; a: string }
 export type RichLink = { to: 'earlier' | 'later'; text: string; concept_id?: string }
 export type RichConnect = { title: string; text: string; concept_id?: string }
-export type RichWorld = { field: string; title: string; text: string; basis?: string }
+// figure: a small laboratory for the card (built like any lesson figure).
+export type RichWorld = { field: string; title: string; text: string; basis?: string; figure?: InteractiveSpec }
 
 export type RichChoice = { q: string; options: string[]; answer: number; why: string[] }
 // A small table of data (frequency tables and the like).
@@ -69,6 +72,8 @@ export type RichWorked = {
 export type RichPractice = {
   ref: string; part?: string; stem?: string; q: string; table?: RichTable; needs?: string; answer: string; steps?: string[]
   use?: RichUse; think?: RichThink; link?: RichLink; check?: AnswerCheck; hints?: string[]
+  // a scene for this very problem (chairs to arrange, a track to run on)
+  figure?: InteractiveSpec
 }
 export type RichNote = { title: string; text: string }
 export type RichLesson = {
@@ -165,6 +170,10 @@ function practiceError(p: unknown, label: string): string | null {
     if (err) return err
   }
   if (r.hints !== undefined && (!list(r.hints, 1, 4) || !r.hints.every(h => text(h, 300)))) return `${label}: hints must be 1 to 4 short lines`
+  if (r.figure !== undefined) {
+    const f = validateInteractiveSpec(r.figure)
+    if (!f.ok) return `${label}: figure: ${f.error}`
+  }
   return tableError(r.table, label)
 }
 
@@ -275,6 +284,10 @@ export function validateRichLesson(raw: unknown): Check {
       if (typeof entry.field !== 'string' || !USE_FIELDS.includes(entry.field)) return fail('in_the_world: unknown field')
       if (!text(entry.title, 90) || !text(entry.text, 600)) return fail('in_the_world: an entry needs a title and text')
       if (entry.basis !== undefined && !text(entry.basis, 240)) return fail('in_the_world: basis is empty')
+      if (entry.figure !== undefined) {
+        const f = validateInteractiveSpec(entry.figure)
+        if (!f.ok) return fail(`in_the_world: figure: ${f.error}`)
+      }
     }
   }
 
@@ -291,6 +304,9 @@ export function enrichmentGaps(lesson: RichLesson): string[] {
   if (world.length < 3) gaps.push('in_the_world needs at least 3 entries')
   if (new Set(world.map(w => w.field)).size < 3) gaps.push('in_the_world needs at least 3 different fields')
   for (const w of world) if (!w.basis) gaps.push(`in_the_world "${w.title}" states a fact without a basis`)
+  // the laboratory rule: a card is an experiment, not a paragraph
+  for (const w of world) if (!w.figure) gaps.push(`in_the_world "${w.title}" has no experiment to try`)
+  if (!(lesson.practice ?? []).some(q => q.figure)) gaps.push('no exercise question has a scene to experiment with')
   const seen = new Map<string, string>()
   const problem = (label: string, item: { use?: RichUse; think?: RichThink; link?: RichLink }) => {
     if (!item.use) gaps.push(`${label}: no real-world use`)

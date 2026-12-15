@@ -25,6 +25,7 @@ import Link from 'next/link'
 import InteractiveWidget from '@/app/components/InteractiveWidget'
 import { checkChoice, checkNumbers, checkPrimes, type AnswerCheck, type CheckResult } from '@/lib/answer-check'
 import { exerciseOf, lessonContents, refLabel } from '@/lib/lesson-coverage'
+import type { InteractiveSpec } from '@/lib/interactive-spec'
 import type { RichChoice, RichLesson, RichLink, RichPractice, RichTable, RichThink, RichUse, RichWorked } from '@/lib/rich-lesson'
 
 const QUESTION_KEY = 'learnos-my-question-'
@@ -93,6 +94,16 @@ function DataTable({ table }: { table: RichTable }) {
           ))}
         </tbody>
       </table>
+    </div>
+  )
+}
+
+// A laboratory inside an item or card: the task line and the live figure.
+function Lab({ figure }: { figure: InteractiveSpec }) {
+  return (
+    <div className="widget-panel graph-paper" style={{ marginTop: 14 }}>
+      {figure.task && <p className="widget-task">{figure.task}</p>}
+      <InteractiveWidget spec={figure} />
     </div>
   )
 }
@@ -243,6 +254,7 @@ function PracticeItem({ item, showNumber, openAll, review }: { item: RichPractic
       {item.table && <DataTable table={item.table} />}
       {item.needs && <p className="today__label" style={{ marginTop: 6 }}>{`This question uses ${item.needs} of your textbook. Keep the book open at that figure.`}</p>}
       {item.use && <UseBlock use={item.use} review={review} />}
+      {item.figure && <Lab figure={item.figure} />}
 
       {check && check.ask && <p style={{ marginTop: 12 }}>{check.ask}</p>}
       {check && check.kind === 'primes' && !answered && (
@@ -421,7 +433,7 @@ export default function LessonPlayer({ lesson, review = false }: { lesson: RichL
       </nav>
       {lesson.connect && (
         <p className="today__label" style={{ margin: '-8px 0 20px', maxWidth: '44em' }}>
-          The problems and their answers follow your NCERT chapter. Lines with a dashed edge (Where this is used, Think further, Connects) are additions and are not needed for the examination.
+          The problems and their answers follow your NCERT chapter. Lines with a dashed edge (Where this is used, Think further, Connects) and the small laboratories are additions and are not needed for the examination.
         </p>
       )}
 
@@ -577,6 +589,7 @@ export default function LessonPlayer({ lesson, review = false }: { lesson: RichL
                 <div key={i} className="beyond-note" style={{ marginTop: 18 }}>
                   <p style={{ fontWeight: 600 }}>{`${w.field}: ${w.title}`}</p>
                   <p style={{ marginTop: 4 }}>{w.text}</p>
+                  {w.figure && <Lab figure={w.figure} />}
                   {review && w.basis && <span className="beyond-note__basis">{`Basis, shown to the reviewer only: ${w.basis}`}</span>}
                 </div>
               ))}

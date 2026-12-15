@@ -3,6 +3,7 @@
 import { describe, it, expect } from 'vitest'
 import {
   addFractions, angleBetween, classifyAngle, compareFractions, degToRad, det2, dot, evalFunction, factorial, factorPairs,
+  circumferenceError, coincidences, humanLength, MESSAGE_LENGTH, messageBit, mulberry32, pickTwoPrimes, truncatedPi,
   FUNCTION_KINDS, mixedNumber, multiplesUpTo, multiplyFractions, nCr, nPr, numericIntegral, numericSlope,
   isPerfectSquare, pascalRow, quadrantOf, rootApproximations, setRegions, simplifyFraction, thirdAngle,
   validateInteractiveSpec, WIDGET_KINDS,
@@ -145,7 +146,7 @@ describe('vectors and 2 x 2 matrices', () => {
 
 describe('widget list', () => {
   it('accepts every widget kind and still rejects unknown ones', () => {
-    expect(WIDGET_KINDS.length).toBe(26)
+    expect(WIDGET_KINDS.length).toBe(37)
     for (const w of WIDGET_KINDS) expect(validateInteractiveSpec({ widget: w }).ok).toBe(true)
     expect(validateInteractiveSpec({ widget: 'number_lines' }).ok).toBe(false)
   })
@@ -168,6 +169,58 @@ describe('factor tree', () => {
   it('accepts a starting number in its settings', () => {
     const check = validateInteractiveSpec({ widget: 'factor_tree', initial: { n: 360 }, task: 'Split 360 two different ways.' })
     expect(check.ok && check.spec.initial?.n).toBe(360)
+  })
+})
+
+describe('laboratory helpers', () => {
+  const prime = (n: number) => { for (let p = 2; p * p <= n; p++) if (n % p === 0) return false; return n >= 2 }
+  it('deals two distinct primes of the right size, the same ones for the same seed', () => {
+    for (let level = 1; level <= 4; level++) {
+      const lo = [2, 10, 100, 1000][level - 1]
+      const hi = [9, 99, 999, 9999][level - 1]
+      for (let seed = 1; seed <= 30; seed++) {
+        const [p, q] = pickTwoPrimes(level, seed)
+        expect(prime(p) && prime(q)).toBe(true)
+        expect(p).toBeLessThan(q)
+        expect(p).toBeGreaterThanOrEqual(lo)
+        expect(q).toBeLessThanOrEqual(hi)
+        expect(pickTwoPrimes(level, seed)).toEqual([p, q])
+      }
+    }
+    expect(pickTwoPrimes(2, 1)).not.toEqual(pickTwoPrimes(2, 2))
+  })
+  it('spreads its random numbers over the unit interval', () => {
+    const rng = mulberry32(42)
+    const values = Array.from({ length: 1000 }, rng)
+    expect(values.every(v => v >= 0 && v < 1)).toBe(true)
+    expect(values.filter(v => v < 0.5).length).toBeGreaterThan(400)
+    expect(values.filter(v => v < 0.5).length).toBeLessThan(600)
+  })
+  it('carries a 1679-bit message, 23 x 73, with the right ink', () => {
+    expect(MESSAGE_LENGTH).toBe(1679)
+    let ones = 0
+    for (let i = 0; i < MESSAGE_LENGTH; i++) ones += messageBit(i)
+    expect(ones).toBe(330)
+    expect(messageBit(-1)).toBe(0)
+    expect(messageBit(MESSAGE_LENGTH)).toBe(0)
+  })
+  it('lists the coincidences of two cycles', () => {
+    expect(coincidences(13, 4, 100)).toEqual([52])
+    expect(coincidences(12, 4, 100)).toEqual([12, 24, 36, 48, 60, 72, 84, 96])
+    expect(coincidences(13, 17, 200)).toEqual([])
+    expect(coincidences(26, 23, 650)).toEqual([598])
+  })
+  it('truncates pi and prices the error in plain units', () => {
+    expect(truncatedPi(2)).toBe(3.14)
+    expect(truncatedPi(5)).toBe(3.14159)
+    expect(truncatedPi(15)).toBe(3.141592653589793)
+    expect(circumferenceError(1, 15)).toBeLessThan(1e-9)
+    const earthAt2 = circumferenceError(6371000, 2)
+    expect(earthAt2).toBeGreaterThan(20000)
+    expect(earthAt2).toBeLessThan(21000)
+    expect(humanLength(20300)).toBe('20.3 km')
+    expect(humanLength(0.0083)).toBe('8.3 mm')
+    expect(humanLength(0.83)).toBe('83 cm')
   })
 })
 

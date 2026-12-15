@@ -187,6 +187,14 @@
      "field": "Everyday",
      "text": "Suppose a hall has 140 chairs to set out in equal rows. The prime factors give every layout with more than one row: 2 × 70, 4 × 35, 5 × 28, 7 × 20 and 10 × 14. There is no layout with 3 or 6 in a row, because 3 is not among the primes."
     },
+    "figure": {
+     "widget": "chair_rows",
+     "initial": {
+      "n": 140,
+      "per": 6
+     },
+     "task": "Before you factorise: guess which row sizes leave no chair over. Then try them. What do the sizes that work have in common?"
+    },
     "check": {
      "kind": "primes",
      "n": 140
@@ -482,25 +490,57 @@
     "field": "Defence",
     "title": "Codes that guard secrets",
     "text": "The RSA method, published in 1977, locks a message with a number that is the product of two very large primes. Multiplying the two primes takes a computer an instant. Going back from the product to the primes is another matter: for numbers hundreds of digits long, no known method finishes in a lifetime. The theorem guarantees there is only one pair of primes to find. Banks, messaging apps and defence networks rely on public-key methods of this kind.",
-    "basis": "RSA public-key cryptosystem (Rivest, Shamir and Adleman, 1977): its security rests on the difficulty of factoring a product of two large primes."
+    "basis": "RSA public-key cryptosystem (Rivest, Shamir and Adleman, 1977): its security rests on the difficulty of factoring a product of two large primes.",
+    "figure": {
+     "widget": "code_breaker",
+     "initial": {
+      "level": 1,
+      "seed": 11
+     },
+     "task": "Predict first: will cracking get much harder as the primes grow, or only a little? Take the levels in order and watch your own times."
+    }
    },
    {
     "field": "Space",
     "title": "A message to the stars",
     "text": "In 1974 the Arecibo radio telescope beamed a message of 1679 bits towards a cluster of stars. The length was chosen because 1679 = 23 × 73, a product of two primes. Whoever receives it can arrange the bits in a rectangle in only two ways, 23 by 73 or 73 by 23, and one of them shows a picture.",
-    "basis": "Arecibo message, 16 November 1974: 1679 bits = 23 × 73 (Wikipedia, 'Arecibo message'; Wolfram Demonstrations, 'Decoding the Arecibo Message')."
+    "basis": "Arecibo message, 16 November 1974: 1679 bits = 23 × 73 (Wikipedia, 'Arecibo message'; Wolfram Demonstrations, 'Decoding the Arecibo Message').",
+    "figure": {
+     "widget": "bit_grid",
+     "initial": {
+      "cols": 10
+     },
+     "task": "You have just received 1679 bits. Predict how many tidy rectangles they can form, then hunt for the width that makes them speak."
+    }
    },
    {
     "field": "Manufacturing",
     "title": "Why things come in dozens",
     "text": "A carton of 12 can be divided into equal lots of 2, 3, 4 or 6. A carton of 10 can only be divided into lots of 2 or 5. The reason is in the primes: 12 = 2² × 3 can be split in more ways than 10 = 2 × 5. That is what makes a dozen so handy for packing. The same convenience makes 60 minutes and 360 degrees easy to divide: 360 = 2³ × 3² × 5 has 24 divisors.",
-    "basis": "Divisor counts read from the prime factorisation: 12 has 6 divisors, 10 has 4, 60 has 12 and 360 has 24."
+    "basis": "Divisor counts read from the prime factorisation: 12 has 6 divisors, 10 has 4, 60 has 12 and 360 has 24.",
+    "figure": {
+     "widget": "chair_rows",
+     "initial": {
+      "n": 12,
+      "per": 5
+     },
+     "task": "Predict: which splits into more equal lots, a carton of 12 or a carton of 10? Try both, then try 60."
+    }
    },
    {
     "field": "Nature",
     "title": "Insects that count in primes",
     "text": "Some cicadas in North America come out of the ground only once every 13 or 17 years. Both numbers are prime. One explanation scientists have proposed is that a prime cycle rarely lines up with the shorter cycles of the animals that eat them.",
-    "basis": "Periodical cicadas (genus Magicicada) have 13-year and 17-year life cycles; the predator-avoidance explanation is a hypothesis, not settled fact."
+    "basis": "Periodical cicadas (genus Magicicada) have 13-year and 17-year life cycles; the predator-avoidance explanation is a hypothesis, not settled fact.",
+    "figure": {
+     "widget": "cycle_sim",
+     "initial": {
+      "a": 13,
+      "b": 4,
+      "span": 100
+     },
+     "task": "A predator returns every 4 years. Predict: does it meet a 12-year insect more often than a 13-year one? Try both and watch the red lines."
+    }
    }
   ],
   "what_if": [
@@ -738,6 +778,13 @@
      "field": "Nature",
      "text": "The golden ratio, (1 + √5)/2, is about 1.618. It is the ratio of a diagonal of a regular pentagon to its side. It turns up in plants too: the seeds of a sunflower usually form two sets of spirals whose counts are neighbouring Fibonacci numbers, such as 34 and 55, and the ratio of such numbers is close to the golden ratio. Since √5 is irrational, so is the golden ratio.",
      "basis": "Regular pentagon: diagonal ÷ side = (1 + √5)/2. Sunflower heads commonly show Fibonacci numbers of spirals (34 and 55, or 55 and 89); ratios of consecutive Fibonacci numbers approach the golden ratio."
+    },
+    "figure": {
+     "widget": "root_explorer",
+     "initial": {
+      "n": 5
+     },
+     "task": "Watch the squares of 2.2, 2.23, 2.236, ... creep towards 5 and never land on it. The proof you are about to write says why they never can."
     },
     "check": {
      "kind": "choice",
@@ -1023,25 +1070,48 @@
     "field": "Manufacturing",
     "title": "Paper that keeps its shape",
     "text": "A sheet of A4 paper measures 210 mm by 297 mm. The sides are in the ratio 1 : √2, as nearly as whole millimetres allow. That is the only ratio for which a sheet cut in half across its long side keeps the same shape, so A4 halves into A5 and doubles into A3 with nothing wasted. Because √2 is irrational, no whole numbers of millimetres give the ratio exactly: the standard rounds.",
-    "basis": "ISO 216 paper sizes: aspect ratio 1 : √2; A4 is 210 mm × 297 mm (297 ÷ 210 = 1.4143, against √2 = 1.4142)."
+    "basis": "ISO 216 paper sizes: aspect ratio 1 : √2; A4 is 210 mm × 297 mm (297 ÷ 210 = 1.4143, against √2 = 1.4142).",
+    "figure": {
+     "widget": "paper_fold",
+     "task": "Predict first: which sheet shape survives halving unchanged? Cut both kinds and watch the ratio under each piece."
+    }
    },
    {
     "field": "Space",
     "title": "How many digits does a spacecraft need?",
     "text": "π is irrational, so its decimal never ends. Yet engineers at NASA's Jet Propulsion Laboratory have said that their most accurate work, steering spacecraft between the planets, uses π to just 15 decimal places: 3.141592653589793. Knowing that a number is irrational tells you no decimal is exact. Engineering is knowing how many digits are enough.",
-    "basis": "NASA/JPL Education, 'How Many Decimals of Pi Do We Really Need?' (Marc Rayman): 3.141592653589793 is used for JPL's highest-accuracy interplanetary navigation."
+    "basis": "NASA/JPL Education, 'How Many Decimals of Pi Do We Really Need?' (Marc Rayman): 3.141592653589793 is used for JPL's highest-accuracy interplanetary navigation.",
+    "figure": {
+     "widget": "pi_digits",
+     "initial": {
+      "digits": 2,
+      "object": 1
+     },
+     "task": "Guess how many decimal places of pi bring the error in the Earth's circumference under 1 cm. Then find the answer for all four objects."
+    }
    },
    {
     "field": "Music",
     "title": "The twelve keys of an octave",
     "text": "On a keyboard tuned in the modern way, each key sounds higher than the one before by the same factor: the twelfth root of 2, about 1.0595. Twelve steps then double the pitch exactly, which is one octave. That factor is irrational, by the same kind of proof as for √2. So seven steps give 1.4983, not the pure ratio 3 : 2. Every keyboard carries this tiny mismatch on purpose, so that a tune sounds the same in every key.",
-    "basis": "Twelve-tone equal temperament: semitone ratio 2^(1/12) = 1.05946; seven semitones give 2^(7/12) = 1.49831, against the just perfect fifth 3/2."
+    "basis": "Twelve-tone equal temperament: semitone ratio 2^(1/12) = 1.05946; seven semitones give 2^(7/12) = 1.49831, against the just perfect fifth 3/2.",
+    "figure": {
+     "widget": "semitone_steps",
+     "initial": {
+      "k": 0
+     },
+     "task": "Climb the twelve steps. Predict where the pure ratio 3 : 2 should sit, then see, and hear, how close step 7 comes."
+    }
    },
    {
     "field": "Computing",
     "title": "Why a computer says 2 is not 2",
     "text": "A computer stores a number in a fixed number of binary digits, so it cannot hold √2 exactly. Ask most programming languages for √2 × √2 and the answer is 2.0000000000000004, not 2. People who write software for aircraft or for banks have to plan for this.",
-    "basis": "IEEE 754 double-precision arithmetic: sqrt(2) * sqrt(2) evaluates to 2.0000000000000004 (for example in Python and JavaScript)."
+    "basis": "IEEE 754 double-precision arithmetic: sqrt(2) * sqrt(2) evaluates to 2.0000000000000004 (for example in Python and JavaScript).",
+    "figure": {
+     "widget": "float_check",
+     "task": "Write down what each calculation should equal before you let the computer try it. Then look closely at the last figures."
+    }
    }
   ],
   "what_if": [
@@ -1523,6 +1593,14 @@
      "text": "Suppose three gears in a train have 8, 9 and 25 teeth, and each carries a dot of paint. No two of the numbers share a factor, so the three dots return to their starting positions together only after 1800 teeth have passed. Gear designers choose tooth counts with HCF 1 on purpose: every tooth then meets every tooth of the other gear, and the wear is shared evenly.",
      "basis": "Hunting-tooth gear sets: tooth counts that are relatively prime, so each tooth meets every tooth of the mating gear before any pair repeats (Wikipedia, 'Gear train')."
     },
+    "figure": {
+     "widget": "gear_pair",
+     "initial": {
+      "a": 8,
+      "b": 9
+     },
+     "task": "The painted tooth meets how many of the other gear's teeth? Guess for 8 and 9, run it, then try 8 and 10. What decides the answer?"
+    },
     "check": {
      "kind": "numbers",
      "fields": [
@@ -1616,6 +1694,14 @@
      "field": "Space",
      "text": "A GPS satellite goes round the Earth twice while the Earth turns once. After one turn of the Earth both are back where they started, like Sonia and Ravi, so the satellite passes over the same places again. That is why each GPS satellite appears in the same part of your sky at nearly the same time every day.",
      "basis": "GPS satellites have an orbital period of about 11 hours 58 minutes, half a sidereal day, so the ground track repeats once a sidereal day (about 4 minutes earlier each day by the clock)."
+    },
+    "figure": {
+     "widget": "circle_track",
+     "initial": {
+      "a": 18,
+      "b": 12
+     },
+     "task": "Guess first: after how many minutes are Sonia and Ravi together at the start again? Type your guess, press Play, and check yourself."
     },
     "check": {
      "kind": "numbers",
@@ -1722,31 +1808,75 @@
     "field": "Defence",
     "title": "A cipher machine built on the LCM",
     "text": "In the Second World War a German cipher machine, later called the Lorenz machine, scrambled messages with twelve wheels. Five of them had 41, 31, 29, 26 and 23 positions. No two of these numbers share a factor, so their LCM is their product: the five wheels came back to their starting positions together only after 22,041,682 letters. The designers chose numbers with HCF 1 on purpose, to make the pattern as long as possible.",
-    "basis": "Lorenz SZ40/42 cipher machine: wheels with 43, 47, 51, 53, 59, 37, 61, 41, 31, 29, 26 and 23 cams, all co-prime, giving the longest possible period (Wikipedia, 'Lorenz cipher'). 41 × 31 × 29 × 26 × 23 = 22,041,682."
+    "basis": "Lorenz SZ40/42 cipher machine: wheels with 43, 47, 51, 53, 59, 37, 61, 41, 31, 29, 26 and 23 cams, all co-prime, giving the longest possible period (Wikipedia, 'Lorenz cipher'). 41 × 31 × 29 × 26 × 23 = 22,041,682.",
+    "figure": {
+     "widget": "cycle_sim",
+     "initial": {
+      "a": 26,
+      "b": 23,
+      "span": 650
+     },
+     "variant": "letters",
+     "task": "Two cipher wheels with 26 and 23 positions step together, one step per letter. Predict how many letters pass before both are back at their start."
+    }
    },
    {
     "field": "Space",
     "title": "Moons that keep time",
     "text": "Three of Jupiter's large moons keep step with one another. In the time Ganymede goes round Jupiter once, Europa goes round twice and Io four times. Their periods are close to 7.15, 3.55 and 1.77 days, so the whole pattern repeats about every 7.15 days: the LCM of the three periods.",
-    "basis": "Orbital resonance of Io, Europa and Ganymede: periods of about 1.769, 3.551 and 7.155 days, in the ratio 1 : 2 : 4."
+    "basis": "Orbital resonance of Io, Europa and Ganymede: periods of about 1.769, 3.551 and 7.155 days, in the ratio 1 : 2 : 4.",
+    "figure": {
+     "widget": "circle_track",
+     "initial": {
+      "a": 1,
+      "b": 2,
+      "c": 4
+     },
+     "variant": "moons",
+     "task": "Io takes 1 unit of time to go round, Europa 2, Ganymede 4. Predict when all three line up at the start again, then play."
+    }
    },
    {
     "field": "Manufacturing",
     "title": "Patterns on a loom",
     "text": "A woven cloth has two repeats: the weave, say every 4 threads, and the colour order of the threads, say every 6. The pattern you see repeats only when both start again together: every 12 threads, the LCM. Textile designers work this out before a loom is set up.",
-    "basis": "Textile design (colour-and-weave effects): the repeat of the pattern equals the LCM of the weave repeat and the colour repeat."
+    "basis": "Textile design (colour-and-weave effects): the repeat of the pattern equals the LCM of the weave repeat and the colour repeat.",
+    "figure": {
+     "widget": "pulse_ring",
+     "initial": {
+      "a": 4,
+      "b": 6
+     },
+     "task": "The weave repeats every 4 threads and the colour order every 6. Predict when the whole pattern starts over, then step round the ring."
+    }
    },
    {
     "field": "Computing",
     "title": "The shape of your screen",
     "text": "A full-HD screen is 1920 pixels wide and 1080 pixels high. The HCF of the two numbers is 120. Divide both by it and you get 16 : 9, the shape printed on the box. Every time you have written a fraction or a ratio in lowest terms, an HCF was at work.",
-    "basis": "1920 = 2⁷ × 3 × 5 and 1080 = 2³ × 3³ × 5, so HCF = 2³ × 3 × 5 = 120 and 1920 : 1080 = 16 : 9 (the full-HD aspect ratio)."
+    "basis": "1920 = 2⁷ × 3 × 5 and 1080 = 2³ × 3³ × 5, so HCF = 2³ × 3 × 5 = 120 and 1920 : 1080 = 16 : 9 (the full-HD aspect ratio).",
+    "figure": {
+     "widget": "prime_factors",
+     "initial": {
+      "m": 1920,
+      "n": 1080
+     },
+     "task": "Predict the simplest ratio of 1920 : 1080, then read the HCF off the primes. Now try 1366 and 768: why is that screen's shape harder to name?"
+    }
    },
    {
     "field": "Music",
     "title": "Three against four",
     "text": "In a 'three against four' rhythm one hand plays 3 evenly spaced notes while the other plays 4 in the same time. Musicians count it on a grid of 12 small beats, because 12 is the smallest number that both 3 and 4 divide: the LCM.",
-    "basis": "A 3 : 4 polyrhythm is counted on a cycle of 12 pulses, the LCM of 3 and 4."
+    "basis": "A 3 : 4 polyrhythm is counted on a cycle of 12 pulses, the LCM of 3 and 4.",
+    "figure": {
+     "widget": "pulse_ring",
+     "initial": {
+      "a": 3,
+      "b": 4
+     },
+     "task": "One hand plays every 3 pulses, the other every 4. Predict the pulse where they land together, then play the ring and count."
+    }
    }
   ],
   "what_if": [

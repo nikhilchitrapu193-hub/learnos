@@ -145,6 +145,26 @@ describe('lessons that make the student think and connect', () => {
       }
     }
   })
+  it('give every real-world card a laboratory and name every widget correctly', () => {
+    let practiceLabs = 0
+    const kinds = new Set<string>()
+    for (const l of enriched) {
+      for (const w of l.in_the_world ?? []) {
+        expect(w.figure, `${l.concept_id}: "${w.title}" has no experiment`).toBeDefined()
+        expect(w.figure?.task, `${l.concept_id}: "${w.title}": a laboratory needs its task`).toBeDefined()
+        kinds.add(w.figure?.widget ?? '')
+      }
+      for (const q of l.practice ?? []) {
+        if (!q.figure) continue
+        practiceLabs++
+        expect(q.figure.task, `${l.concept_id} ${q.ref}: a scene needs its task`).toBeDefined()
+        kinds.add(q.figure.widget)
+      }
+    }
+    expect(practiceLabs).toBeGreaterThanOrEqual(3)
+    // the chapter's laboratories are varied, not one widget everywhere
+    expect(kinds.size).toBeGreaterThanOrEqual(8)
+  })
   it('draw the real-world material from several walks of life', () => {
     for (const l of enriched) {
       const items = problemsOf(l)
@@ -245,6 +265,9 @@ describe('interactive lesson rules', () => {
     expect(gaps(l => { delete l.in_the_world[0].basis })[0]).toContain('without a basis')
     expect(gaps(l => { l.example.use = { field: 'Space', text: 'Rockets use this all the time.' } })[0]).toContain('states a fact without a basis')
     expect(gaps(l => { l.example.use = { field: 'Space', text: 'Suppose a rocket needs this.' } })).toEqual([])
+    expect(gaps(l => { delete l.in_the_world[1].figure })[0]).toContain('no experiment to try')
+    expect(gaps(l => { for (const q of l.practice) delete q.figure })).toContain('no exercise question has a scene to experiment with')
+    expect(gaps(l => { l.practice[0].figure = { widget: 'no_such_lab' } })[0]).toContain('figure')
     // and the format itself refuses what cannot be shown
     expect(gaps(l => { l.example.use.field = 'Astrology' })[0]).toContain('use.field')
     expect(gaps(l => { l.example.link.to = 'sideways' })[0]).toContain('link.to')
